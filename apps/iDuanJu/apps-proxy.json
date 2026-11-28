@@ -24,12 +24,12 @@
       "tintColor": "#F05060",
       "versions": [
         {
-          "version": "1.6b41",
-          "buildVersion": "41",
-          "date": "2026-11-26T14:44:55Z",
-          "localizedDescription": "i短剧 iOS 1.6b41 (v1.6b41)\n\n包内版本为 1.6 build 41。IPA 未签名（最低 iOS 16），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：2fe0b4969274cca1eccd8697af1a6f4fe82ddb4f\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/45838169992",
-          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b41/STV-1.6b41-unsigned.ipa",
-          "size": 54330260,
+          "version": "1.6b47",
+          "buildVersion": "47",
+          "date": "2026-11-28T17:17:08Z",
+          "localizedDescription": "### 更新内容\n\n- **全新「听歌 / 音乐」模块（双端 100% 直连上游，零代理服务器）**：\n  - 支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐四源聚合搜索、榜单、无损/高品音质切换、歌词同步（含逐字 KRC 解析与 HTML 实体解码）、私人 FM、每日推荐与个性化推荐歌单。\n  - 支持四平台账号登录（含修复汽水音乐扫码 404 问题，改为直连 `scan_login` 码并多跳采集登录 Cookie）与云端歌单自动同步。\n  - 顶部主推升级为 5 张可左右滑动轮播卡片，并严格按「音源开关」过滤首页推荐、私人 FM、榜单与搜索。\n  - 全面优化播放页封面/歌词切换流畅度与瞬时定位，隔离 60fps 旋转动画避免高频重绘卡顿。\n- **修复小说目录直接跳转指定章节白屏卡死（双端）**：\n  - iOS 上下滚动及图文章节改用滑动章节窗口（$O(1)$ 瞬时切章，避免全书 `LazyVStack` 遍历排版与并发书源线程风暴）；翻页模式（仿真/滑动/覆盖/无动画）复用 `UIPageViewController` 并包裹无动画事务，修复动画冲突与覆盖拖拽状态残留；优化大章节网络书缓存迁移至 $O(1)$。\n  - Android 切章立即取消前序慢加载，防止空正文卸载阅读器，并修复滚动模式跳转后 `scrollTarget` 卡死与失败重试问题。\n- **Legado 书源完整能力对齐与红果扫码登录（双端）**：\n  - 补全书源 JS 扩展、替换规则、限流、段评、字体解密、调试工具及红果短剧 Web/扫码登录体验。\n- **平板横屏与全局播放器体验优化（双端）**：\n  - 适配平板沉浸式界面，修复 iOS 播放黑屏与音频丢失问题。\n\n---\n包内版本为 1.6 build 47。IPA 未签名（最低 iOS 16），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：2b55e886b496abaaf2c5c4cd33dab80e673a6793\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46167694049",
+          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b47/STV-1.6b47-unsigned.ipa",
+          "size": 57771555,
           "minOSVersion": "16.0"
         }
       ]
@@ -38,14 +38,14 @@
   "news": [
     {
       "appID": "com.local.STV",
-      "title": "i短剧 1.6b41 · 26 Nov 2026",
-      "identifier": "i短剧-release-v1.6b41",
-      "caption": "i短剧 1.6b41 is available.",
-      "date": "2026-11-26T14:44:55Z",
+      "title": "i短剧 1.6b47 · 28 Nov 2026",
+      "identifier": "i短剧-release-v1.6b47",
+      "caption": "i短剧 1.6b47 is available.",
+      "date": "2026-11-28T17:17:08Z",
       "tintColor": "#F05060",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.6b41"
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.6b47"
     }
   ]
 }

@@ -21,11 +21,11 @@
       "tintColor": "#8844F6",
       "versions": [
         {
-          "version": "2.0.12",
-          "date": "2026-11-28T11:26:06Z",
-          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.12`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端，带来一致的核心功能闭环与地道原生界面体验。\n\n### 本版本核心亮点\n\n- **三端 Agent 助手形象系统**：支持读取插件提供的助手形象、管理员默认项和用户选择；新增原生形象选择弹层、插件舞台与渲染层、状态及交互事件桥接。插件形象加载失败时自动回退内置机器人，内置助手仍支持拖动、贴边和动作动画。\n- **订阅规则编辑增强**：补齐全局默认规则编辑，并完善订阅参数输入；支持自定义质量、分辨率和特效规则，影视类别与剧集分组选择，季号和集数输入、目录建议，以及音乐订阅的音质参数。\n- **原生插件壳与页面体验更新**：同步三端联邦插件运行时资源；完善文件管理、站点、系统设置与诊断页面，并优化社区勋章的原生 3D 展示。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.12` | `MoviePilot-2.0.12-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.12` | `MoviePilot-2.0.12-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.12` | `MoviePilot-2.0.12-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.12` | `MoviePilot-2.0.12-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[5cf6f2089c63db239a98c24a534211c39f3627b3](https://github.com/jxxghp/MoviePilot-App/commit/5cf6f2089c63db239a98c24a534211c39f3627b3)。",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.12/MoviePilot-2.0.12-ios-unsigned.ipa",
-          "size": 52166351,
+          "version": "2.0.13",
+          "date": "2026-11-28T18:33:04Z",
+          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.13`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端，带来一致的核心功能闭环与地道原生界面体验。\n\n### 本版本核心亮点\n\n- **播放器控制条更紧凑**：Android 与 Harmony 视频底栏采用图标按钮，减少遮挡并保留字幕、音轨、弹幕、比例、倍速与选集操作。\n- **助手贴边与插件形象修复**：助手弹层关闭后保持显示；默认形象贴边时更靠近屏幕边缘，插件形象资源请求沿用当前登录会话。\n- **插件与界面稳定性**：修复插件进度弹层更新、联邦资源加载与原生助手生命周期问题，并统一识别规则及词表切换按钮尺寸。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.13` | `MoviePilot-2.0.13-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.13` | `MoviePilot-2.0.13-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.13` | `MoviePilot-2.0.13-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.13` | `MoviePilot-2.0.13-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[e851a6fe3c4d865a4b181d03f2b68763e184a491](https://github.com/jxxghp/MoviePilot-App/commit/e851a6fe3c4d865a4b181d03f2b68763e184a491)。",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.13/MoviePilot-2.0.13-ios-unsigned.ipa",
+          "size": 52184889,
           "minOSVersion": "17.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "org.moviepilot.app",
-      "title": "MoviePilot 2.0.12 · 28 Nov 2026",
-      "identifier": "MoviePilot-release-v2.0.12",
-      "caption": "MoviePilot 2.0.12 is available.",
-      "date": "2026-11-28T11:26:06Z",
+      "title": "MoviePilot 2.0.13 · 28 Nov 2026",
+      "identifier": "MoviePilot-release-v2.0.13",
+      "caption": "MoviePilot 2.0.13 is available.",
+      "date": "2026-11-28T18:33:04Z",
       "tintColor": "#8844F6",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
       "notify": true,
-      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.12"
+      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.13"
     }
   ]
 }
