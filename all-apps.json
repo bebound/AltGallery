@@ -264,11 +264,11 @@
       "tintColor": "#3CAEFF",
       "versions": [
         {
-          "version": "2.6.1-nightly.20261128.1811",
-          "date": "2026-11-28T18:40:59Z",
-          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- iOS(fix): fixed airplay on iOS 27+\n- Credit katsanva in code for PR #1069\n- GS: guard copy road, DATE chain, and hash cache limits against deferred scratch copies\n- GS: defer plain scratch copies and cache derived mip steps\n- Android: a row a game doesn't show keeps its place in the first tab's order\n- Shader Resolution: 67 percent by default on Android, as on ARMSX3\n- Shader Resolution: the RetroArch shader chain at 100, 75, 67 or 50 percent of full size\n- Android: RetroPoints by RetroAchievements' own name\n- Android: a row dragged in the arrange view follows the finger\n- Android: saves stay in their card, the menu reopens at its scroll, a dragged row stays put, RA key without a sync\n- Android: slider arrows, a reorderable first tab, peek, swipe between tabs, disc choices, Vertical Stretch, RetroPoints\n- Android: accept typed VIEW intents from launchers\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261126...c727c2d13c973a8144cf5abfb553b060d0c90d01",
-          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261128/ARMSX2-nightly-20261128-c727c2d13c-iOS-arm64.ipa",
-          "size": 41401943,
+          "version": "2.6.1-nightly.20261129.1658",
+          "date": "2026-11-29T17:28:06Z",
+          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- No notable changes since the last nightly.\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261128...c727c2d13c973a8144cf5abfb553b060d0c90d01",
+          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261129/ARMSX2-nightly-20261129-c727c2d13c-iOS-arm64.ipa",
+          "size": 41401946,
           "minOSVersion": "17.0"
         }
       ]
@@ -533,11 +533,11 @@
       "tintColor": "#EC4949",
       "versions": [
         {
-          "version": "0.1.3",
-          "date": "2026-11-27T06:37:17Z",
-          "localizedDescription": "### 新增\n\n- 新增波点音乐：支持波点音乐 App 扫码登录与会员状态；首页按波点发现页展示个性化歌单、偶遇心动单曲、宝藏歌单库、心动收藏相似推荐、你的主题歌单与波波排行榜，「每日推荐」对应潮趣日推，并提供私人漫游按钮；搜索歌曲、歌手、专辑与歌单，并提供搜索建议与热搜；歌单广场分类、歌单、专辑与歌手页、私人漫游、歌曲评论、逐字歌词；我的歌单的新建、删除、重命名与增删歌曲，收藏歌单与专辑、关注歌手、红心收藏；「最近播放」读取波点账号的播放历史，在 Coda 里起播的歌也会同步到波点手机端的最近播放。\n- 歌词自动优选与手动切换来源新增波点音乐，其他平台的歌曲也可匹配波点的逐字歌词。\n- 新增「设置 → 自定义音源」：可从文件或链接导入Lx自定义音源。\n\n### 修复\n\n- 修复 Mac 主窗口在内容区按住拖动（含触控板单指拖动）时整个窗口跟着移动的问题，现在只有顶部标题栏可以拖动窗口。\n\n### 改进\n\n- iPhone 与竖屏播放详情页的歌词、评论、待播清单与加入歌单改为互相独立的页面：从封面直接切到对应面板，关闭后直接回到封面，不再途经歌词页。\n- Mac 与 iPad 宽屏播放详情页左侧按屏幕高度自适应：封面、歌曲信息、进度条与播放控件随可用高度同步缩放，多余空间均分到上下两侧，不再在 4:3 iPad、4:3 与 5:4 外接显示器或竖放显示器上留下大块空白。\n- 改善 iPadOS 26 等系统上的窗口与转场流畅度：底部播放栏与播放详情页的进度条由逐帧刷新改为每秒 30 次，逐字歌词也不再让屏幕维持高刷新率；进入后台卡片、下拉控制中心等应用不在前台时，播放页背景动画、逐字歌词与进度条暂停，回到前台后恢复。\n- 打开和关闭播放详情页、以及应用不在前台时，歌词列暂时取消逐行模糊，转场结束后恢复，减轻 iPad 横屏歌词较多时的转场卡顿；非当前歌词行去掉不可见的阴影。\n- 优化推荐页在窗口缩放与转场时的卡顿：歌单播放量角标改为纯色底，不再为每个角标实时模糊背景；顶部大卡片与歌单、专辑封面卡各自合成为单张图像绘制。\n- 侧边栏、底部播放栏等玻璃表面在指针悬停时高光跟随指针，按钮按下时有弹性形变并回弹。\n- QQ 音乐（QQ、QQ 音乐 App 扫码）与酷狗音乐扫码登录支持单设备切屏：切到官方 App 扫码期间网络中断不再直接报错，回到 Coda 后沿用原二维码继续等待确认；iOS 上提示可截图二维码到官方 App 相册识别，并说明可能同时需要另一个设备用以登录，微信扫码则提示可能不支持相册识别。\n\n---\n\n### macOS 安装说明 / Installing on macOS\n\n本版 Mac 应用未经 Apple 公证（ad-hoc 签名）。首次打开时 macOS 会提示无法验证开发者：\n\n1. 解压 `Coda-*.zip`，把 **Coda** 拖到「应用程序」。\n2. 双击打开，出现提示后点「完成」。\n3. 打开「系统设置 → 隐私与安全性」，在页面下方点「仍要打开」，输入密码确认。\n\n也可以在终端移除下载隔离标记后直接打开：\n\n```sh\nxattr -dr com.apple.quarantine /Applications/Coda.app\n```\n\nThis build is ad-hoc signed and not notarized. After the first launch is blocked, open **System Settings → Privacy & Security** and click **Open Anyway**, or run the command above.",
-          "downloadURL": "https://github.com/Wow-CaiCai/Coda/releases/download/v0.1.3/Coda-iOS-0.1.3.ipa",
-          "size": 8828035,
+          "version": "0.1.4",
+          "date": "2026-11-29T19:36:07Z",
+          "localizedDescription": "### 新增\n\n- iOS 与 iPadOS 新增「设置 → 杂项 → 播放页常亮」：开启后停留在播放页时屏幕不会自动锁定，默认关闭。\n- iOS 与 iPadOS 新增「设置 → 杂项 → 允许与其他应用同时播放」：开启后 Coda 与其他应用的声音可同时播放，锁屏、控制中心与车载将不显示播放的歌曲，默认关闭。\n- 「设置 → 自定义音源」新增「检测延迟」：显示每个已启用音源从请求播放地址到收到音频数据的时间，检测失败时说明原因；也可在音源的右键或长按菜单中单独检测。\n- 「设置 → 关于」新增「交流群」入口，欢迎大家加入Coda的[Telegram 交流群](https://t.me/+pn4N_e-CBCZiMTc9)。\n\n### 修复\n\n- 修复 QQ 音乐歌曲无法播放或一直加载的问题：播放地址不再被改成未经验证的协议；弱网下个别节点拒绝时不再误判为整首不可播；登录凭证失效时自动续期并重试一次；播放失败后会重新获取地址而不是复用失效地址。\n- 修复自定义音源在其他应用可用、在 Coda 中无法播放的问题：目标音质不可用时逐档降级；加长脚本、搜索与取地址的等待时间；支持含中文与空格的地址；修复多首歌同时首次加载音源时误报未加载。\n- 修复 iOS 与 iPadOS 上音频服务器连不上时一直缓冲、不会切换到其他音源的问题；备用音源打不开时会继续尝试下一个，而不是直接跳过歌曲。\n- 修复 Mac 上官方音频流中断后直接跳过、不尝试其他音源的问题。\n- 修复 iOS 与 iPadOS 上「设置 → 自定义音源 → 从文件导入」时点击音源文件没有反应、无法选中的问题：文件选择改用系统文档选择器，任意文件均可选中，选好后点右上角「打开」确认，选中的文件会先复制到应用内再读取；同时支持一次导入多个音源。\n- 修复播放页歌词有时闪烁、突然放大、消失的问题：开始播放、拖动进度与重新校准时不再重建当前行；逐字歌词激活前后使用同一套排版，不会重新折行；Mac 上滑出的歌词行不再提前消失；播放时钟的微小抖动不再让歌词来回跳行。\n- 修复播放页歌词换行与逐字动画掉帧的问题：逐字动画提高到每秒 60 帧，只重绘正在变化的文字；换行动画不再从错误的位置起步。\n\n### 改进\n\n- 网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐统一为同一条播放链路：官方音源 → 自定义音源 → 其他平台 → 试听片段；汽水音乐登录失效等情况也会继续尝试其他音源。\n- 播放失败时逐项说明原因，例如登录已失效、需要会员、连接超时、音源脚本返回的错误等，不再只提示「无法播放」。\n- 重做播放详情页背景的律动：取色与画面沿用此前由专辑封面多层旋转、融合而成的流动效果；音乐频谱细分为 6 个频段（底鼓、贝斯、中低频、人声、高中频、空气感），各自驱动画面中的一块区域，以局部放大、扭转、椭圆形变与外移表现节奏，底鼓与贝斯带动画面整体舒张；频段只改变形状，不再叠加颜色与提亮；底鼓与旋律起音的放大约为此前的四成，扭曲与微转约为此前的六成，且在数帧内渐入而非一帧跳到最大，减轻此前背景随节奏一闪一跳的刺眼感；暂停时形变缓缓回落而不是突然消失。\n\n---\n\n### macOS 安装说明 / Installing on macOS\n\n本版 Mac 应用未经 Apple 公证（ad-hoc 签名）。首次打开时 macOS 会提示无法验证开发者：\n\n1. 解压 `Coda-*.zip`，把 **Coda** 拖到「应用程序」。\n2. 双击打开，出现提示后点「完成」。\n3. 打开「系统设置 → 隐私与安全性」，在页面下方点「仍要打开」，输入密码确认。\n\n也可以在终端移除下载隔离标记后直接打开：\n\n```sh\nxattr -dr com.apple.quarantine /Applications/Coda.app\n```\n\nThis build is ad-hoc signed and not notarized. After the first launch is blocked, open **System Settings → Privacy & Security** and click **Open Anyway**, or run the command above.",
+          "downloadURL": "https://github.com/Wow-CaiCai/Coda/releases/download/v0.1.4/Coda-iOS-0.1.4.ipa",
+          "size": 8940737,
           "minOSVersion": "16.0"
         }
       ]
@@ -700,11 +700,11 @@
       "tintColor": "#FE2C55",
       "versions": [
         {
-          "version": "2.0.2",
-          "date": "2026-11-29T11:04:07Z",
-          "localizedDescription": "# DouDuo 2.0.2 · 私信表情与发图 · 转发找得到群 · 多项修复\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 私信\n- **表情显示成表情图**：聊天气泡里的 `[微笑]` 这类表情代码，现在显示成表情图片。\n- **原生表情面板**：输入框旁点表情，弹出官方表情面板（和评论、直播间同一套）；直板 iPhone 上表情面板点不动的问题修好了。\n- **发图改原生**：相册选图和「发送给…」确认框都换成原生界面。\n- **群聊头像**：群聊里每个人显示自己的头像，不再全部显示成群头像。\n- **陌生人消息进错会话**：从「陌生人消息」点进聊天，不会再显示成上一个打开的会话（看起来像进了别的群）。\n- **展开屏输入框**：经典模式展开屏下，私信输入框不再被底部导航栏盖住。\n\n## 转发\n- **转发时找得到群**：私信里的群聊不再从转发列表里消失，选群聊也能直接发送。\n\n## 其他\n- **画中画**：关掉自动画中画后，清屏播放切到后台也不会再进画中画。\n- **弹幕**：顶部起始位置往下挪，不再被频道页签挡住。\n- **右侧胶囊菜单**：灵动岛有其他信息（外卖、导航等）时，信息页右侧胶囊不再往左挤，改为往下让开。\n- **问题上报**：「我的上报」里能看到每条问题的处理进度。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n\n## 验证与仍需确认的边界\n- 转发找得到群、灵动岛下胶囊位置：作者 iPhone Duo 上试过。\n- 表情、发图、群聊头像、陌生人会话、展开屏输入框、画中画、弹幕位置：按问题日志修复，编译和检查脚本通过，未逐项在多机型上复测。\n- 选群聊直接发送沿用官方分享面板的发送方式，网页名单里没有的群会临时补进去再发；若发送失败会提示到消息里核对，不会重复发送。",
-          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v2.0.2/DouDuo-2.0.2-unsigned.ipa",
-          "size": 21942303,
+          "version": "2.0.4",
+          "date": "2026-11-29T19:19:27Z",
+          "localizedDescription": "# DouDuo 2.0.4 · 长视频不再断续卡顿 · 清晰度可选 · 设置加回三个开关\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 播放\n- **长视频不再断断续续**：前后画面复杂程度差别大的长视频，之前没快进也会每隔几秒卡一下，现在会按实际剩余的缓冲继续下载。\n- **清晰度可选**：设置里新增「清晰度」，Wi-Fi 和蜂窝数据分开选，可选自动、1080p、720p、540p。默认自动，用这条视频最清晰的一档，蜂窝网络下不再自动降画质。选的档没有时，用比它低的最近一档。\n\n## 设置\n- **加回三个开关**：\n  - 应用内私信通知（默认开）\n  - 横屏时只放横屏内容（默认关）\n  - 竖屏时固定 70% 竖屏视频（默认关）\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n\n## 验证与仍需确认的边界\n- 长视频卡顿：模拟器上用前高后低码率的长视频、同一网速做前后对比：修复前前 70 秒卡 19 次，修复后不卡；作者真机上的长视频还在观察。\n- 清晰度：模拟器上逐档切换核对过选中的档位；真机只确认了默认自动档。\n- 三个开关：模拟器上确认显示与默认值，切换后的推荐排序沿用之前的逻辑。",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v2.0.4/DouDuo-2.0.4-unsigned.ipa",
+          "size": 21959206,
           "minOSVersion": "26.0"
         }
       ]
@@ -964,11 +964,11 @@
       "tintColor": "#009051",
       "versions": [
         {
-          "version": "1.6.43",
-          "date": "2026-11-29T13:50:49Z",
-          "localizedDescription": "iGhostVT 1.6.43 teaches Check for Updates to read releases by their build number, so it keeps finding the updates that follow; it connects to devices on any 1.6 release.\n\n- Releases after this one keep the version 1.6.43 and raise only the build, tagged like `v1.6.43-456`. Check for Updates in Settings ▸ Advanced, the Mac's Check for Updates… menu item, `ighostvt-cli update`, and updating a paired Mac from another device now compare the version and then the build, so they offer those releases. On 1.6.42 and earlier they would have said iGhostVT is up to date.\n- When iGhostVT is up to date, the message names its build too, as in 1.6.43-455, and so does the version listed for a paired Mac.\n- Nothing else changes: the APT repository and AltStore deliver updates as before.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.6.43-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.6.43.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.6.43/GhostRemote-1.6.43.ipa",
-          "size": 7320068,
+          "version": "1.6.43-456",
+          "date": "2026-11-29T15:20:34Z",
+          "localizedDescription": "iGhostVT 1.6.43-456 moves the iPhone's bottom bar down to just above the Home indicator, so the terminal gets more of the screen; it connects to devices on any 1.6 release.\n\n- On an iPhone with a Home indicator, the bottom bar's tabs and buttons sat 26 pt above the indicator. They now end 8 pt above it, and the terminal above them gains the 17 pt.\n- Held sideways, the bar was closer to the terminal's text on the right than on the left. It now stays 16 pt from the screen's left edge and ends 16 pt short of where the terminal's text ends on the right.\n- An iPhone with a Home button, the iPad, the sidebar layout, the accessory bar and the software keyboard are unchanged.\n- Releases now carry their build: this one is tagged `v1.6.43-456`, its files are named `…-1.6.43-456…`, and the package's version is 1.6.43-456. Check for Updates on 1.6.43 offers it. 1.6.42 and earlier do not see it, and update through the APT repository, AltStore, or by hand.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.6.43-456-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.6.43-456.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.6.43-456/GhostRemote-1.6.43-456.ipa",
+          "size": 7328410,
           "minOSVersion": "15.0"
         }
       ]
@@ -1229,12 +1229,12 @@
       "tintColor": "#F05060",
       "versions": [
         {
-          "version": "1.6b48",
-          "buildVersion": "48",
-          "date": "2026-11-29T13:46:22Z",
-          "localizedDescription": "i短剧 iOS 1.6b48 (v1.6b48)\n\n包内版本为 1.6 build 48。IPA 未签名（最低 iOS 16），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：98feb0408e4e1d268a3fffa3ba77064a318a53d6\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46267007809",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b48/STV-1.6b48-unsigned.ipa",
-          "size": 58105353,
+          "version": "1.6b49",
+          "buildVersion": "49",
+          "date": "2026-11-29T15:15:12Z",
+          "localizedDescription": "i短剧 iOS 1.6b49 (v1.6b49)\n\n包内版本为 1.6 build 49。IPA 未签名（最低 iOS 16），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：a547138f2815b8c1ebdca0f8e52f23f213a07090\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46275081419",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b49/STV-1.6b49-unsigned.ipa",
+          "size": 58139607,
           "minOSVersion": "16.0"
         }
       ]
@@ -1699,11 +1699,11 @@
       "tintColor": "#8844F6",
       "versions": [
         {
-          "version": "2.0.15",
-          "date": "2026-11-29T11:07:41Z",
-          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.15`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **媒体库显示真实未看集数**：三端剧集与季海报按当前绑定账号显示已入库单集的真实未看数量，与最新入库一致；正数优先于已观看勾选，未知状态不推断为看完。\n- **单集支持手动标记观看状态**：媒体库单集可标记或取消已播放；已播放条目的剧照右下角显示绿色勾选，操作成功后刷新相关页面。\n- **继续观看直接续播**：从继续观看入口播放时默认恢复历史进度，无需再选择；起播前完成定位，修复先播放片头再跳转的问题。\n- **播放器快捷切换上下集**：有多集播放队列时，中央前进／后退 10 秒按钮改为上一集／下一集，队列边界自动禁用。\n\n配套后端请更新至包含 [#7651](https://github.com/jxxghp/MoviePilot/pull/7651)、[#7652](https://github.com/jxxghp/MoviePilot/pull/7652) 与 [#7654](https://github.com/jxxghp/MoviePilot/pull/7654) 的版本：补齐当前账号的媒体库观看状态与未看计数、修复部分 Emby 实例最近入库加载失败，并提供手动标记接口。媒体服务器不支持或未返回计数时，客户端保持未知状态，不制造数字。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.15` | `MoviePilot-2.0.15-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.15` | `MoviePilot-2.0.15-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.15` | `MoviePilot-2.0.15-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.15` | `MoviePilot-2.0.15-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[a43d0d4b1c7a536e5ae2d46f4504daa9b2e79a98](https://github.com/jxxghp/MoviePilot-App/commit/a43d0d4b1c7a536e5ae2d46f4504daa9b2e79a98)。",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.15/MoviePilot-2.0.15-ios-unsigned.ipa",
-          "size": 52234418,
+          "version": "2.0.16",
+          "date": "2026-11-29T15:01:52Z",
+          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.16`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **媒体库显示真实未看集数**：三端剧集与季海报按当前绑定账号显示已入库单集的真实未看数量，与最新入库一致；正数优先于已观看勾选，未知状态不推断为看完。\n- **单集支持手动标记观看状态**：媒体库单集可标记或取消已播放；已播放条目的剧照右下角显示绿色勾选，操作成功后刷新相关页面。\n- **继续观看直接续播**：从继续观看入口播放时默认恢复历史进度，无需再选择；起播前完成定位，修复先播放片头再跳转的问题。\n- **播放器快捷切换上下集**：有多集播放队列时，中央前进／后退 10 秒按钮改为上一集／下一集，队列边界自动禁用。\n- **播放器稳定性与详情体验**：修复 AVPlayer／MPV 起播自动回退、横屏退出方向恢复和加载阶段控件闪现；统一三端媒体库详情页剧情简介与加载占位样式，并修复 iOS 详情页点击闪退及 Android 资源筛选遇到负数站点计数时闪退。\n\n配套后端请更新至包含 [#7651](https://github.com/jxxghp/MoviePilot/pull/7651)、[#7652](https://github.com/jxxghp/MoviePilot/pull/7652) 与 [#7654](https://github.com/jxxghp/MoviePilot/pull/7654) 的版本：补齐当前账号的媒体库观看状态与未看计数、修复部分 Emby 实例最近入库加载失败，并提供手动标记接口。媒体服务器不支持或未返回计数时，客户端保持未知状态，不制造数字。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.16` | `MoviePilot-2.0.16-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.16` | `MoviePilot-2.0.16-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.16` | `MoviePilot-2.0.16-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.16` | `MoviePilot-2.0.16-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[1f36353cd0f112b14fdcb550fb2473c40a5aa1fb](https://github.com/jxxghp/MoviePilot-App/commit/1f36353cd0f112b14fdcb550fb2473c40a5aa1fb)。",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.16/MoviePilot-2.0.16-ios-unsigned.ipa",
+          "size": 52233186,
           "minOSVersion": "17.0"
         }
       ]
@@ -2583,12 +2583,12 @@
       "tintColor": "#2090E0",
       "versions": [
         {
-          "version": "1.18.5",
-          "buildVersion": "254",
-          "date": "2026-11-25T04:24:33Z",
-          "localizedDescription": "### 正式发布与鸿蒙下载\n\n- 发布 `1.18.5+254`，鸿蒙与 Android 手机／TV、Windows、macOS、iOS、Linux 从同一正式标签重新构建，统一在 GitHub Releases 提供安装包；鸿蒙取消 Beta 分类，用户可从公开发布页直接取得 HAP，应用内稳定更新检查可识别同版本的 HAP 和 manifest。\n- 鸿蒙采用 `distribution: bundled`、`channel: harmonyos` 与可选真机报告，HAP、来源 manifest 和 SHA-256 随 Release 长期提供，四种语言 README 与安装指南同步统一下载入口。保持现有包名、桌面名称及递增构建号，覆盖升级仍需沿用用户原签名密钥。\n- 构建、源码、版本、原生库及原始包摘要核验仍为发布前置条件；HAP 继续如实记录 `signed: false`、`runtime_verified: false` 和已知平台能力限制。缺少真机报告不阻止发布，主动提供的无效或失败报告仍会被拒绝；历史标签读取原提交的分发、渠道和验收策略。\n\n### 新增语言\n\n- 新增德语和日语各 1067 条界面翻译，覆盖设置、阅读器、收藏、导入导出、备份恢复和错误提示；语言设置、系统语言匹配、Flutter 组件及 JS `APP.locale` 同步支持 `de_DE`、`ja_JP`，德语不同地区与日语无地区设置均能识别，保留已有语言选择和系统默认策略。\n- 补充 Apple 平台支持语言声明，日语桌面显示优先使用日文字体；语言菜单的「系统」随界面语言翻译，德日继续保留英文未知文案回退和第三方标签原文，新增实际资源、语言切换以及真实字体下的手机／横屏／桌面与两倍字号设置、菜单、覆盖确认回归。\n- 设置选择器限制长选项的占宽，为标题保留空间；确认窗口的长标题支持换行，操作按钮在空间不足时改为纵向排列，避免德语、日语及大字号下布局失败、省略关键标题或挤出确认操作。\n- GitHub 全平台正式构建和手动构建在实际安装包中核对翻译词典与来源提交一致，避免漏打包或携带旧版译文；继续使用指定 commit 的工作流产物验证新增语言。\n\n### 语言与翻译修复\n\n- 补齐下载备份覆盖本地修改确认提示的繁体翻译，以及漫画源更新取消提示的简繁翻译；润色阅读器横／竖屏图片数量的英文文案并统一中文括号。\n- 将语言选项、持久化标识、Flutter 支持列表和翻译标识集中维护，保留现有简／繁／英文选择及系统语言匹配行为；JS 的 `APP.locale` 在英文下返回约定的 `en_US`，修复原先的 `en_null`，补齐 Flutter 组件本地化代理。\n- 启动时载入简繁内置标签词库，查找按当前语言选择，显式切换和系统语言变化立即生效；避免继续使用启动时的旧词库，并保留英文原标签及未知标签回退。\n- 文案参数按完整名称替换所有出现位置，避免短参数名替换其他名称的前缀或将参数值再次当作文案参数处理；未知参数继续保留原文。\n\n### 应用启动诊断\n\n- Windows 启动记录细化到 COM、工程与参数准备、实例检查、窗口类、显示器／DPI、窗口、引擎和插件阶段，补充应用版本、系统架构与 CPU 指令能力；主线程异常通过预先准备的句柄记录原始异常代码、模块文件名和相对偏移，捕获边界与 C++ 对象生命周期隔离，保留原异常传播及 Windows 错误报告，并验证日志轮转、不可写时的行为及真实安装包启动记录。用于继续定位 #190 的原设备启动失败，尚未确认原始兼容故障已修复。\n\n### 阅读器修复\n\n- 连续／瀑布流阅读在图片旁的空白区域右键保存或复制时，按当前可见图片行确定原图，复用活动滚动视口的几何与来源校验，保留缩放、平移、重复图片及跨章节的实际页码和章节归属；章节分隔和阅读区域外不选择图片，避免返回「没有图片」或选中隐藏预加载页面（#193）。\n\n### 开发维护\n\n- 阅读器保存失败后恢复悬浮章节导航的回归复用受控帧与真实 I/O 推进，等待退出处理完成后再验证恢复结果，修复鸿蒙 SDK 宿主测试中直接等待退出 Future 可能停滞的问题；保留保存期间禁止导航及失败后可重试的实际行为验证。\n- 鸿蒙真机验收报告改为显式 `optional` 策略，随版正式版和候选版均可在缺报告时发布或恢复草稿；已附报告仍核对维护者权限、准确 HAP、源码、版本、摘要和测试结果。继续强制包体与原生库核验，保留未签名和未完成真机验收标记，历史 `required`／`stable_required` 标签仍按原策略恢复。\n- 新增德语和日语完整 README，四份项目说明互相提供语言入口，默认 README 继续使用中文；同步更新翻译贡献、术语与验收说明，赞助名单生成、校验和自动同步覆盖全部四份 README。\n- 使用现有独立 Dart 语法分析工具核对翻译，覆盖跨行、相邻拼接、转义、条件及列表中的静态文案，校验词典键集合、重复 JSON 键、空值／类型、占位符名称与次数及静态调用参数；替换原来的正则扫描，保留动态文案的校验边界，补充真实资源加载、语言切换、英文回退、所有漫画源失败枚举提示和 JS 语言标识回归，以及中英文翻译维护说明。\n- 将正式安装包核验整理为公共工具，按配置推导手机／TV、Windows、macOS、iOS、Linux x64／ARM64 的完整附件清单；实际解包核对版本、架构、源码资源与原生库声明，用 libarchive 读取现有 DEB 的 zstd 压缩内容，明确验证安装目录、ARM64 字体补丁及 Flutter 字体路径编码，采用兼容 Python 3.10 的流式 SHA-256 生成绑定提交、构建运行号与安装包摘要的回执。\n- 发布安装包与平台核验回执的 Actions 保留期统一为 30 天；鸿蒙随版 HAP 的构建产物同步保留 30 天，公开 Release 附件长期保留。\n- 完整构建将固定版本 cargo-audit 的最新 RustSec 扫描和实际包核验汇总作为必需门禁，从审计程序自身读取版本并准备完整锁定依赖索引，查询失败保留诊断并阻止发布，安全回执有效期为 24 小时；手动构建共用核验入口，新增不公开的真实草稿上传、下载回读及中断后原包恢复演练，演练后清理仅属于本次运行的草稿。\n- 正式发布与恢复支持补传缺失原包及复核已经公开的版本，保留已有附件并阻止摘要冲突；恢复按原提交中的门禁政策检查旧构建，并重新扫描原锁文件。来源、安全与平台核验清单作为发布附件长期保留，各阶段和渠道同步状态分别报告。\n- 更新检查的超时回归改用受控时钟，在假 HTTP 请求进入后推进截止时间，继续验证取消与原生收尾的顺序，消除繁忙 CI 运行器上依赖真实 30 毫秒启动窗口的竞态。\n- 完善中英文翻译贡献入口，提供新语种需求、校对和维护的提报要求，以及现有简繁术语参考与同提交的词典、组件、手机／桌面和大字号验收清单；首批语种按实际需求和校对能力确定。\n\n### 安全与依赖\n\n- 将 Rhttp 的 `cookie` 锁定版本从 0.18.1 更新至 0.18.3，消除最新完整锁文件扫描发现的 RUSTSEC-2026-0594；该公告涉及 Unix `fork()` 后生成私有加密 Cookie 的 nonce 重复，当前依赖未启用此功能。仅更新该 crate 的版本与校验值，继续核验现有原生平台兼容性。\n\n鸿蒙安装指南 / HarmonyOS installation: [简体中文](https://github.com/CyrilPeng/Venera-Next/blob/v1.18.5/doc/distribution/harmonyos-reader.zh.md) · [English](https://github.com/CyrilPeng/Venera-Next/blob/v1.18.5/doc/distribution/harmonyos-reader.en.md)",
-          "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.18.5/VeneraNext-ios-1.18.5%2B254.ipa",
-          "size": 21685908,
+          "version": "1.18.6",
+          "buildVersion": "255",
+          "date": "2026-11-29T15:55:36Z",
+          "localizedDescription": "- 章节升序和降序统一在漫画详情页切换，应用记住最近一次选择，适用于所有漫画。升级沿用已保存的顺序。\n- 探索页面、分类页面、网络收藏页面和搜索源改从各自的功能页面管理。设置列表末尾的「赞助项目」横幅取代「关于」里的赞助者入口。\n- 公开鸣谢直接使用爱发电账号昵称，订单备注可留空。同名赞助者可以同时显示，达到金额门槛的一次性赞助在本人同意后列入历史鸣谢。\n- 首页默认在同一行显示「赞助项目」和「首页布局」。关闭布局入口后，赞助按钮紧接最后一个可见模块，随首页内容滚动。设置列表末尾提供「赞助项目」横幅，和赞助页一同说明项目免费开源、靠自愿赞助维持更新。赞助页主推 ¥30/月档，爱发电按钮可在赞助名单加载中或加载失败时使用。\n- 「当前赞助者」和「历史赞助者」之间新增「¥10/月爱心赞助」入口，打开后按需渲染名单，停止赞助后仍保留昵称。公开数据兼容旧版应用，GitHub 赞助名单也提供独立的爱心档区块。\n- 四种语言的 README 移除版本沿革，按当前功能和安装要求编写，简化鸿蒙下载说明。\n- 网络漫画详情、追更检查和历史信息刷新只记录待校验的封面地址，等新图解码并缓存后再更新收藏和历史；新版首次遇到乱码、错误页或下载失败时，重开仍可使用旧版已有的封面缓存。\n- 网络漫画封面按独立的 24 小时校验期限更新，仅对当前可见作品发起有并发限制的后台请求；复用源的请求配置和 HTTP 条件校验，封面地址同步到已有收藏与历史，同一地址的内容变化也能更新。详情页新增「刷新封面」，保留旧图直到新图可解码并写入缓存，使用不可变的封面缓存版本排除旧下载覆盖新图。隐藏页面与应用退出时取消并等待已接收任务收尾，删除收藏或换源后拒绝过期写入；本地与离线漫画继续使用本地封面。\n- 修复 Android 在进程仍存活、Flutter 引擎已退出时遗留 SQLite 所有权锁的问题。回归测试验证持锁 isolate 终止后可以重新打开数据库，并能读到原有历史记录。已有一台 Android 14 手机确认覆盖安装后恢复启动，原先的鸿蒙 2.0 平板待复测（#209）。\n- 阅读器在 Windows、Linux 和 Android 支持本机默认图片保存目录，底栏与右键保存共用原图命名，长按底栏或右键「图片另存为」可临时选择位置；长标题保留完整 Unicode 字符及章节／页码后缀，同名文件自动加序号，目录或 Android 持久授权失效时可重新选择并保存已选原图，目录配置不进入便携备份或 WebDAV，补齐四语提示与原生 Provider 的新文档写入、错误清理及收尾回归（#192）。\n- 图片保存目录归入阅读设置末尾的文件选项，保留常用选项的位置。Android 文档存储回归检查保存接口返回的错误，并保留完整的模拟器诊断报告。\n- 收藏（含源站收藏）、历史、本地漫画、稍后阅读和追更默认保留命中关键词的漫画。可在关键词屏蔽设置中打开「同时过滤个人漫画列表」。搜索、探索和推荐仍执行屏蔽规则（#173）。\n- 归档导入的单文件与批量入口支持本应用导出的 `comics_export.zip`，识别根目录或一个外层目录中的独立 CBZ，保留各漫画元数据与章节，准确报告成功数量、损坏子包和重名冲突；原始归档保留，取消等待当前子包收尾，合集与内层 CBZ 共用路径、CRC 及累计解压资源限制（#203）。\n- CBZ 与多本导出 ZIP 改用后台流式编码，修复 Windows 原生压缩器读取中文文件名时写入错误内容的问题，保留 Unicode 文件名并限制压缩时的内存占用；使用真实 JPEG 页面覆盖多本导出再导入的完整往返。\n- 阅读器右键保存与底栏保存统一使用「标题_EP章节_P原图页码」命名，打开右键菜单时捕获原图、章节身份和来源页码，同屏多图、重复图片及跨章节可见页均按实际点击的原图命名；保存窗口打开后的导航不改变原文件名或内容，保留连续阅读的缩放、空白区域选图及关闭时的任务收尾行为（#194）。\n- 返回上一页时，阅读器在后台保存最后的章节、原图页码和阅读时长。较慢时在右下角显示保存状态，失败可以查看原因、重试或关闭提示。保存未完成时可立刻按最新进度重开，正常关闭应用会等待保存完成。删除历史或恢复备份后，旧会话不会写回已移除的数据（#174）。\n- 在 Linux 和 Windows 上验证后台保存、快速重开、窗口关闭与失败提示。\n- 归档导入结果展示的回归代理同步批量取消检查参数，保持实际目录入口与鸿蒙多文件入口的结果统计验证。\n- 关键词屏蔽原因弹窗支持默认关闭的封面显示开关，按需查看被隐藏漫画封面并点击打开对应详情，返回后保留原因列表与滚动位置；封面与规则编辑分别操作，补齐简繁中、德语、日语提示以及多语种大字号回归（#175，社区 PR #183）。\n- 关键词规则编辑器支持确认后直接删除当前规则，保存失败可重试，目标规则已改变或移除时阻止误删，新增规则不显示删除入口；操作按钮适配当前弹窗的自动换行布局，补齐四语删除提示并验证窄屏大字号及显示封面后编辑／删除的组合行为；回归在点击前等待滚动布局完成，覆盖真实字体和默认测试字体下的长文本定位（#176，社区 PR #182）。\n- Issue 表单检查在版本号或提交号与中文等非 ASCII 文字直接相连时也能识别应用版本，例如「版本1.18.2」「1.18.2手机版」「commit 4337ed6自编译」，不再误加 `needs: information` 标签并要求补充版本。\n- 首页新增「首页布局」，可以选择显示哪些模块、拖动或用上移和下移按钮排序，也可以恢复默认布局；搜索和同步状态保留在顶部。隐藏历史模块后仍会记录阅读历史和进度（#205）。\n\n鸿蒙安装指南 / HarmonyOS installation: [简体中文](https://github.com/CyrilPeng/Venera-Next/blob/v1.18.6/doc/distribution/harmonyos-reader.zh.md) · [English](https://github.com/CyrilPeng/Venera-Next/blob/v1.18.6/doc/distribution/harmonyos-reader.en.md)",
+          "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.18.6/VeneraNext-ios-1.18.6%2B255.ipa",
+          "size": 21983825,
           "minOSVersion": "14.0"
         }
       ]
@@ -2788,6 +2788,83 @@
   ],
   "news": [
     {
+      "appID": "wow.caicai.coda",
+      "title": "Coda 0.1.4 · 29 Nov 2026",
+      "identifier": "Coda-release-v0.1.4",
+      "caption": "Coda 0.1.4 is available.",
+      "date": "2026-11-29T19:36:07Z",
+      "tintColor": "#EC4949",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Coda/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Wow-CaiCai/Coda/releases/tag/v0.1.4"
+    },
+    {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 2.0.4 · 29 Nov 2026",
+      "identifier": "DouDuo-release-v2.0.4",
+      "caption": "DouDuo 2.0.4 is available.",
+      "date": "2026-11-29T19:19:27Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.0.4"
+    },
+    {
+      "appID": "com.armsx2.ios",
+      "title": "ARMSX2 2.6.1-nightly.20261129.1658 · 29 Nov 2026",
+      "identifier": "ARMSX2-release-nightly-20261129",
+      "caption": "ARMSX2 2.6.1-nightly.20261129.1658 is available.",
+      "date": "2026-11-29T17:28:06Z",
+      "tintColor": "#3CAEFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261129"
+    },
+    {
+      "appID": "com.github.cyrilpeng.veneranext",
+      "title": "VeneraNext 1.18.6 · 29 Nov 2026",
+      "identifier": "VeneraNext-release-v1.18.6",
+      "caption": "VeneraNext 1.18.6 is available.",
+      "date": "2026-11-29T15:55:36Z",
+      "tintColor": "#2090E0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Venera-Next/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.18.6"
+    },
+    {
+      "appID": "wiki.qaq.GhostRemote",
+      "title": "Ghost Remote 1.6.43-456 · 29 Nov 2026",
+      "identifier": "Ghost Remote-release-v1.6.43-456",
+      "caption": "Ghost Remote 1.6.43-456 is available.",
+      "date": "2026-11-29T15:20:34Z",
+      "tintColor": "#009051",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.43-456"
+    },
+    {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.6b49 · 29 Nov 2026",
+      "identifier": "i短剧-release-v1.6b49",
+      "caption": "i短剧 1.6b49 is available.",
+      "date": "2026-11-29T15:15:12Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.6b49"
+    },
+    {
+      "appID": "org.moviepilot.app",
+      "title": "MoviePilot 2.0.16 · 29 Nov 2026",
+      "identifier": "MoviePilot-release-v2.0.16",
+      "caption": "MoviePilot 2.0.16 is available.",
+      "date": "2026-11-29T15:01:52Z",
+      "tintColor": "#8844F6",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.16"
+    },
+    {
       "appID": "com.suversal.wrappin",
       "title": "WrapPin 1.0.28 · 29 Nov 2026",
       "identifier": "WrapPin-release-v1.0.28",
@@ -2797,28 +2874,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WrapPin/images/news.webp",
       "notify": true,
       "url": "https://github.com/suversal/WrapPin/releases/tag/v1.0.28"
-    },
-    {
-      "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.6.43 · 29 Nov 2026",
-      "identifier": "Ghost Remote-release-v1.6.43",
-      "caption": "Ghost Remote 1.6.43 is available.",
-      "date": "2026-11-29T13:50:49Z",
-      "tintColor": "#009051",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.43"
-    },
-    {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.6b48 · 29 Nov 2026",
-      "identifier": "i短剧-release-v1.6b48",
-      "caption": "i短剧 1.6b48 is available.",
-      "date": "2026-11-29T13:46:22Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.6b48"
     },
     {
       "appID": "com.ligg.animeflow",
@@ -2843,17 +2898,6 @@
       "url": "https://github.com/optimalabsistem/NusaNX/releases/tag/NusaNX-0.3.1"
     },
     {
-      "appID": "org.moviepilot.app",
-      "title": "MoviePilot 2.0.15 · 29 Nov 2026",
-      "identifier": "MoviePilot-release-v2.0.15",
-      "caption": "MoviePilot 2.0.15 is available.",
-      "date": "2026-11-29T11:07:41Z",
-      "tintColor": "#8844F6",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.15"
-    },
-    {
       "appID": "me.rrmm.hongguo",
       "title": "GuoDuo 1.1.1 · 29 Nov 2026",
       "identifier": "GuoDuo-release-v1.1.1",
@@ -2863,17 +2907,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
       "notify": true,
       "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.1"
-    },
-    {
-      "appID": "me.rrmm.douduo",
-      "title": "DouDuo 2.0.2 · 29 Nov 2026",
-      "identifier": "DouDuo-release-v2.0.2",
-      "caption": "DouDuo 2.0.2 is available.",
-      "date": "2026-11-29T11:04:07Z",
-      "tintColor": "#FE2C55",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.0.2"
     },
     {
       "appID": "com.liuliuya.PiliNative",
@@ -2953,17 +2986,6 @@
       "url": "https://github.com/coflyn/Mori/releases/tag/v4.7.0"
     },
     {
-      "appID": "com.armsx2.ios",
-      "title": "ARMSX2 2.6.1-nightly.20261128.1811 · 28 Nov 2026",
-      "identifier": "ARMSX2-release-nightly-20261128",
-      "caption": "ARMSX2 2.6.1-nightly.20261128.1811 is available.",
-      "date": "2026-11-28T18:40:59Z",
-      "tintColor": "#3CAEFF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261128"
-    },
-    {
       "appID": "moye.MeloX",
       "title": "MeloX 1.5.0 · 28 Nov 2026",
       "identifier": "MeloX-release-v1.5.0",
@@ -3039,17 +3061,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilotLite/images/news.webp",
       "notify": true,
       "url": "https://github.com/singleton-altman/MoviePilotLite/releases/tag/release-v1.3.3-2026-11-27"
-    },
-    {
-      "appID": "wow.caicai.coda",
-      "title": "Coda 0.1.3 · 27 Nov 2026",
-      "identifier": "Coda-release-v0.1.3",
-      "caption": "Coda 0.1.3 is available.",
-      "date": "2026-11-27T06:37:17Z",
-      "tintColor": "#EC4949",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Coda/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Wow-CaiCai/Coda/releases/tag/v0.1.3"
     },
     {
       "appID": "app.anich",
@@ -3138,17 +3149,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Rich4Renew/images/news.webp",
       "notify": true,
       "url": "https://github.com/iam567/rich4-renew-app/releases/tag/v1.3.0"
-    },
-    {
-      "appID": "com.github.cyrilpeng.veneranext",
-      "title": "VeneraNext 1.18.5 · 25 Nov 2026",
-      "identifier": "VeneraNext-release-v1.18.5",
-      "caption": "VeneraNext 1.18.5 is available.",
-      "date": "2026-11-25T04:24:33Z",
-      "tintColor": "#2090E0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Venera-Next/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.18.5"
     },
     {
       "appID": "app.lightnovel.shelf",
