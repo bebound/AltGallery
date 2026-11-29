@@ -167,11 +167,11 @@
       "tintColor": "#124EB3",
       "versions": [
         {
-          "version": "2.7.0",
-          "date": "2026-11-22T04:50:04Z",
-          "localizedDescription": "### 🔄 更新内容\n\n## 2.7.0 更新\n\n## 新增\n\n- 在数据源弹窗右上角点击文件按钮支持导入播放本地视频进行播放\n- android(ExoPlayer)、ios(AVPlayer)原生播放器支持超分辨效率挡\n- 字体库支持多线路下载资源\n\n## 优化\n\n- 优化播放器亮度、音量调节ui效果\n\n## 修复\n\n- 修复切换播放源时没有立即结束当前正在播放的视频\n- 修复播放器亮度、音量调节ui抖动问题\n- 修复Linux平台在NVIDIA上窗口画面偏移问题\n\n---\n\n### 📦 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``",
-          "downloadURL": "https://gh-proxy.com/https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.0/AnimeFlow-ios-2.7.0.ipa",
-          "size": 29735422,
+          "version": "2.7.1",
+          "date": "2026-11-29T12:08:42Z",
+          "localizedDescription": "## 更新内容\n\n## 2.7.1 更新\n\n## 新增\n\n- 播放页设置中新增播放器状态信息展示\n- 联网情况下播放下载的视频时也支持自动标记剧集观看状态 #135\n- 页面设置不在提供退回旧布局样式按钮\n- 播放页选择本地视频时只显示支持的视频文件\n\n## 优化\n\n- 全面优化下拉菜单动画效果\n- 优化番剧详情页头部信息布局\n- 调整详情页的吐槽按钮至吐槽列表位置\n- 优化收藏番剧状态的局部刷新范围避免整页刷新\n- 优化播放页推荐卡片内容布局溢出\n- 视频解析失败或播放错误会在播放器内显示，不在使用提示框展示\n- 优化用户收藏页面的整体布局\n- 改进字体库布局内容表现会更明确\n- 改进弹幕设置页面布局，更加清晰的分类效果\n- 改善设置页整体布局样式\n- 改进数据源弹窗的配色对比\n\n## 修复\n\n- 修复弹幕设置弹窗的密集模式按钮点击后ui未更新刷新问题\n- 修复mpv、mdk播放器内核切换数据源时没有立即清理播放画面问题\n\n---\n\n## 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``",
+          "downloadURL": "https://gh-proxy.com/https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.1/AnimeFlow-ios-2.7.1.ipa",
+          "size": 29762308,
           "minOSVersion": "15.0"
         }
       ]
@@ -700,11 +700,11 @@
       "tintColor": "#FE2C55",
       "versions": [
         {
-          "version": "2.0.0",
-          "date": "2026-11-29T04:05:31Z",
-          "localizedDescription": "# DouDuo 2.0.0 · 原生内核 · 全新私信 · 直播与滑动重做 · 问题反馈\n\n包为**未签名 IPA**，需要自行签名安装。\n\n这是 DouDuo 到目前为止改动最大的一版：登录、私信、评论、搜索这些以前靠后台网页转一道的功能，大部分改成了 App 自己直接和抖音通信；推荐流滑动、直播、右侧栏也重新做了一遍。\n\n## 原生内核：更快，更少卡住\n- **登录只留原生方式**：扫码登录、手机号验证码登录都由 App 自己完成，不再经过网页。扫码后需要短信二次验证的账号，会在 App 里直接输验证码。二维码过期会自动换新码。\n- **评论、点赞、收藏、推荐、搜索、主页**等接口改为 App 直连，不用等后台网页加载好，打开更快；被抖音要求安全验证时，会弹出官方验证页，通过后自动继续。\n- **多账号切换更稳**：切换时整份换回该账号的登录状态，切来切去不会再被要求重新登录。退出账号会清掉本机记录。\n\n## 私信：全新原生界面\n- 会话列表直接读取，不用等网页、不用往下翻；好友和陌生人分得更准，列表 15 秒自动同步。\n- 聊天记录原生显示：文字、表情、图片、视频卡片、团购和地点卡片，带时间分隔，往上滑加载更早的消息，再次打开秒出。\n- 私信里的图片能正常显示了。\n\n## 推荐流：滑动重做\n- 改成三页分页，滑动时主线程更轻，跟手、不掉帧；页面停稳那一刻就出画面，声音无缝衔接上一条。\n- 转屏、折叠屏开合后自动对齐到当前这一条，不再露出相邻视频。\n- 视频超过 0.8 秒没出画面，会自动换一种解码方式重试。\n\n## 直播：划到就播\n- 切台时提前在后台准备好下一个直播间，划过去基本没有等待；低电量、用流量或手机发热时改为只预载一张封面，省电。\n- 更多直播间能用更快的线路起播，出画从过去的 2–7 秒缩短到 2 秒以内。\n- 推荐里的直播卡点进直播间，沿用正在播的画面，不再重新连接。\n- 直播卡显示本场看过的人数；语音直播显示封面。\n- 直播间：新增铺满开关，弹幕行数固定，进房自动隐藏状态栏；弹幕里显示礼物和表情徽章。\n- 修复：退出直播间偶尔卡死、铺满后画面越缩越小。\n\n## 界面\n- **右侧栏统一**：推荐视频、直播卡、直播频道用同一套胶囊按钮，大小与 GuoDuo 一致。\n- **环境光**：视频两侧加镜像倒影，光从视频边缘向外扩散，换帧时平滑过渡。\n- **经典模式**：底部改成文字导航，新增沉浸按钮；顶部频道居中均分；标题可两行展开。\n- **设置页精简**：改成图标行样式，去掉「高级设置」，常用项保留默认值。\n\n## 新增：问题反馈\n- 「更多 → 设置 → 问题反馈」可以直接把问题发给开发者：机型和系统版本自动填好，可以附截图和一段录屏（超过 10MB 自动压缩），可选附带操作日志（抖音昵称会先换成代号）。\n- 「我的反馈」里能看到处理进度和开发者回复；开发者没能复现时，可以补充说明或补一段录屏。\n- 只有点「提交」时才会发送，隐私说明已同步更新。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n\n## 验证\n- 原生登录、私信、推荐流滑动、直播、经典模式、环境光、多账号切换、问题反馈：作者在 iPhone Duo 和 iPhone Air 上真机验证过。\n- 抖音风控会变：个别账号仍可能被要求安全验证，按提示完成即可。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v2.0.0/DouDuo-2.0.0-unsigned.ipa",
-          "size": 24707836,
+          "version": "2.0.2",
+          "date": "2026-11-29T11:04:07Z",
+          "localizedDescription": "# DouDuo 2.0.2 · 私信表情与发图 · 转发找得到群 · 多项修复\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 私信\n- **表情显示成表情图**：聊天气泡里的 `[微笑]` 这类表情代码，现在显示成表情图片。\n- **原生表情面板**：输入框旁点表情，弹出官方表情面板（和评论、直播间同一套）；直板 iPhone 上表情面板点不动的问题修好了。\n- **发图改原生**：相册选图和「发送给…」确认框都换成原生界面。\n- **群聊头像**：群聊里每个人显示自己的头像，不再全部显示成群头像。\n- **陌生人消息进错会话**：从「陌生人消息」点进聊天，不会再显示成上一个打开的会话（看起来像进了别的群）。\n- **展开屏输入框**：经典模式展开屏下，私信输入框不再被底部导航栏盖住。\n\n## 转发\n- **转发时找得到群**：私信里的群聊不再从转发列表里消失，选群聊也能直接发送。\n\n## 其他\n- **画中画**：关掉自动画中画后，清屏播放切到后台也不会再进画中画。\n- **弹幕**：顶部起始位置往下挪，不再被频道页签挡住。\n- **右侧胶囊菜单**：灵动岛有其他信息（外卖、导航等）时，信息页右侧胶囊不再往左挤，改为往下让开。\n- **问题上报**：「我的上报」里能看到每条问题的处理进度。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n\n## 验证与仍需确认的边界\n- 转发找得到群、灵动岛下胶囊位置：作者 iPhone Duo 上试过。\n- 表情、发图、群聊头像、陌生人会话、展开屏输入框、画中画、弹幕位置：按问题日志修复，编译和检查脚本通过，未逐项在多机型上复测。\n- 选群聊直接发送沿用官方分享面板的发送方式，网页名单里没有的群会临时补进去再发；若发送失败会提示到消息里核对，不会重复发送。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v2.0.2/DouDuo-2.0.2-unsigned.ipa",
+          "size": 21942303,
           "minOSVersion": "26.0"
         }
       ]
@@ -964,11 +964,11 @@
       "tintColor": "#009051",
       "versions": [
         {
-          "version": "1.6.42",
-          "date": "2026-11-29T06:10:30Z",
-          "localizedDescription": "iGhostVT 1.6.42 lets Ghost Remote's bottom edge sit just above the Home indicator on an iPad and an iPhone Duo; it connects to devices on any 1.6 release.\n\n- In the sidebar layout, the terminal's last row and the settings gear now end as far above the Home indicator as the tab bar's capsule stands below the status bar, 16 pt on an iPad, instead of leaving a wider empty band at the bottom. The part of a row the terminal cannot fill now goes above the first row instead of below the last.\n- On an iPhone Duo's inner display held sideways, where there is no Home indicator, the terminal and sidebar now run past the unused bottom inset.\n- The phone layout, Mac, and any layout with the keyboard up are unchanged.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.6.42-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.6.42.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.6.42/GhostRemote-1.6.42.ipa",
-          "size": 7316184,
+          "version": "1.6.43",
+          "date": "2026-11-29T13:50:49Z",
+          "localizedDescription": "iGhostVT 1.6.43 teaches Check for Updates to read releases by their build number, so it keeps finding the updates that follow; it connects to devices on any 1.6 release.\n\n- Releases after this one keep the version 1.6.43 and raise only the build, tagged like `v1.6.43-456`. Check for Updates in Settings ▸ Advanced, the Mac's Check for Updates… menu item, `ighostvt-cli update`, and updating a paired Mac from another device now compare the version and then the build, so they offer those releases. On 1.6.42 and earlier they would have said iGhostVT is up to date.\n- When iGhostVT is up to date, the message names its build too, as in 1.6.43-455, and so does the version listed for a paired Mac.\n- Nothing else changes: the APT repository and AltStore deliver updates as before.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.6.43-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.6.43.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.6.43/GhostRemote-1.6.43.ipa",
+          "size": 7320068,
           "minOSVersion": "15.0"
         }
       ]
@@ -1013,11 +1013,11 @@
       "tintColor": "#EE3B45",
       "versions": [
         {
-          "version": "1.1.0",
-          "date": "2026-11-29T03:59:05Z",
-          "localizedDescription": "# GuoDuo 1.1.0 · 清晰度调节 · 问题反馈 · 普通投屏\n\n## 新增：清晰度调节\n- 播放页「更多」里可以选清晰度：自动（按网速）/ 1080P / 720P / 480P / 360P，选一次全局记住，预下载和推荐也按它取。\n- 这一集没有你选的档位时，自动用最接近的更高一档。\n\n## 新增：问题反馈\n- 「我的 → 设置 → 问题反馈」可以直接把问题发给开发者：机型和系统版本自动填好，可以附截图和一段录屏（超过 10MB 自动压缩），可选附带播放日志。\n- 「我的反馈」里能看到处理进度和开发者回复，有新进度会提示；开发者没能复现时，可以补充说明或补一段录屏。\n- 只有点「提交」时才会发送，新增隐私说明（PRIVACY.md）写明会发送哪些内容。\n\n## 投到电视\n- 没有绑定 GuoDuo TV 时也能投屏：支持 AirPlay 和 DLNA 电视，投出去后手机可以继续看别的剧。\n\n## 播放\n- 播放时屏幕常亮，暂停或离开播放页后恢复自动锁屏。\n- 极简模式：播放时隐藏顶部频道，暂停时显示；沉浸式：隐藏顶部频道，退出键只在暂停时出现。\n\n## 适配\n- 直板 iPhone：推荐页顶部频道不再被灵动岛和状态栏挡住。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/GuoDuo/releases/download/v1.1.0/GuoDuo-1.1.0-unsigned.ipa",
-          "size": 5847328,
+          "version": "1.1.1",
+          "date": "2026-11-29T11:04:30Z",
+          "localizedDescription": "# GuoDuo 1.1.1 · 播放更稳 · 收藏显示看到第几集 · 问题反馈看进度\n\n## 播放\n- **部分剧集放不了**：有些剧集的片源只有 iPhone 解不了的编码，现在会先换一条能放的片源再播，不再直接报错。\n- **「匿名播放设备注册失败」**：注册服务器连不上时自动换备用地址重试，不用再手动重进。\n\n## 收藏与点赞\n- 收藏页和点赞列表显示「看到第 N 集 · 共 M 集」，接着看更方便。\n\n## 剧集详情\n- 分集列表两个来源都读不到时，显示明确提示，不再是一片空白。\n\n## 问题反馈\n- 「我的反馈」里能看到每条问题的处理进度：待审查 → 调查中 → 待合并 → 已合并 → 已发布。\n\n## 验证与仍需确认的边界\n- 以上修复均按问题日志定位，编译通过；片源切换和备用注册地址依赖服务器当时的状态，未覆盖所有剧集。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/GuoDuo/releases/download/v1.1.1/GuoDuo-1.1.1-unsigned.ipa",
+          "size": 5873716,
           "minOSVersion": "18.4"
         }
       ]
@@ -1036,10 +1036,10 @@
       "versions": [
         {
           "version": "1.0",
-          "date": "2026-11-19T02:24:27Z",
-          "localizedDescription": "Added support for watchOS 27.2 beta 2 (24S5091f). (**NOT 27.3 beta 2**)",
-          "downloadURL": "https://gh-proxy.com/https://github.com/pookjw/HermesEnabler/releases/download/1.6.3/HermesEnabler.ipa",
-          "size": 964226,
+          "date": "2026-11-29T07:34:30Z",
+          "localizedDescription": "Added support for watchOS 27.2 RC (24S116)\r\n**NOT 27.3 beta 2**\r\n**NOT 26.x**",
+          "downloadURL": "https://gh-proxy.com/https://github.com/pookjw/HermesEnabler/releases/download/1.6.4/HermesEnabler.ipa",
+          "size": 964401,
           "minOSVersion": "17.0"
         }
       ]
@@ -1229,12 +1229,12 @@
       "tintColor": "#F05060",
       "versions": [
         {
-          "version": "1.6b47",
-          "buildVersion": "47",
-          "date": "2026-11-28T17:17:08Z",
-          "localizedDescription": "### 更新内容\n\n- **全新「听歌 / 音乐」模块（双端 100% 直连上游，零代理服务器）**：\n  - 支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐四源聚合搜索、榜单、无损/高品音质切换、歌词同步（含逐字 KRC 解析与 HTML 实体解码）、私人 FM、每日推荐与个性化推荐歌单。\n  - 支持四平台账号登录（含修复汽水音乐扫码 404 问题，改为直连 `scan_login` 码并多跳采集登录 Cookie）与云端歌单自动同步。\n  - 顶部主推升级为 5 张可左右滑动轮播卡片，并严格按「音源开关」过滤首页推荐、私人 FM、榜单与搜索。\n  - 全面优化播放页封面/歌词切换流畅度与瞬时定位，隔离 60fps 旋转动画避免高频重绘卡顿。\n- **修复小说目录直接跳转指定章节白屏卡死（双端）**：\n  - iOS 上下滚动及图文章节改用滑动章节窗口（$O(1)$ 瞬时切章，避免全书 `LazyVStack` 遍历排版与并发书源线程风暴）；翻页模式（仿真/滑动/覆盖/无动画）复用 `UIPageViewController` 并包裹无动画事务，修复动画冲突与覆盖拖拽状态残留；优化大章节网络书缓存迁移至 $O(1)$。\n  - Android 切章立即取消前序慢加载，防止空正文卸载阅读器，并修复滚动模式跳转后 `scrollTarget` 卡死与失败重试问题。\n- **Legado 书源完整能力对齐与红果扫码登录（双端）**：\n  - 补全书源 JS 扩展、替换规则、限流、段评、字体解密、调试工具及红果短剧 Web/扫码登录体验。\n- **平板横屏与全局播放器体验优化（双端）**：\n  - 适配平板沉浸式界面，修复 iOS 播放黑屏与音频丢失问题。\n\n---\n包内版本为 1.6 build 47。IPA 未签名（最低 iOS 16），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：2b55e886b496abaaf2c5c4cd33dab80e673a6793\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46167694049",
-          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b47/STV-1.6b47-unsigned.ipa",
-          "size": 57771555,
+          "version": "1.6b48",
+          "buildVersion": "48",
+          "date": "2026-11-29T13:46:22Z",
+          "localizedDescription": "i短剧 iOS 1.6b48 (v1.6b48)\n\n包内版本为 1.6 build 48。IPA 未签名（最低 iOS 16），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：98feb0408e4e1d268a3fffa3ba77064a318a53d6\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46267007809",
+          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b48/STV-1.6b48-unsigned.ipa",
+          "size": 58105353,
           "minOSVersion": "16.0"
         }
       ]
@@ -1377,11 +1377,11 @@
       "tintColor": "#14C8F5",
       "versions": [
         {
-          "version": "1.0.49",
-          "date": "2026-11-29T06:00:22Z",
-          "localizedDescription": "**弹窗与输入栏动画**\n\n- 弹幕栏、评论输入面板、竖屏视频的弹幕栏和直播间输入栏的开合重做：跟着键盘从屏幕底边升起、一起落下，背后的页面和画面不再被推动。\n- 弹幕样式、表情、更多面板与键盘互换时，输入栏留在原处；键盘滑下露出面板，滑上盖住。\n- 修复评论面板关闭时先往上跳一下的问题。\n- 全屏「更多」侧边抽屉关闭时滑出，不再一帧消失；退出全屏时画面不再黑一下。\n- 应用内小窗关闭时缩小淡出；点弹幕弹出的操作条加上弹出、收回动画。\n\n**点按**\n\n- 修复「弹幕样式」等图标按钮点好几次才有反应的问题：整个按钮都能点，其他同类按钮的点击区一并扩大。\n- 竖屏视频底部的「发个弹幕」整条可点。\n\n**我的**\n\n- 头像上移到顶部，上滑时收进灵动岛，名字收成顶栏标题；下拉刷新的圆环画在头像四周。\n- 观看记录、收藏等卡片重新排版。四个快捷按钮拆掉：历史和收藏从各自卡片进入，稍后再看和离线缓存移到「资料库」。\n- 顶部「我的」标题去掉。\n\n**其他**\n\n- 加回「滚动时隐藏发评论按钮」开关（设置 › 评论设置）。\n- 修复番剧播放特别篇时，「选集」只列出特别篇、没有正片，以及列表滚动时被拉回的问题。\n- 修复专栏、音乐详情正文贴着屏幕边的问题。\n- 动态附加卡片按内容定高，不再多出空白。\n- 下拉刷新圆环的颜色跟随主题色。\n- iPhone Duo：「我的」页适配外屏和展开布局；展开横屏时动态页顶栏去掉多余空白。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.49/LiLite-1.0.49-unsigned.ipa",
-          "size": 29023476,
+          "version": "1.0.50",
+          "date": "2026-11-29T10:12:39Z",
+          "localizedDescription": "**弹幕**\n\n- 修复弹幕闪烁：画面尺寸、弹幕样式或规则变化时，屏上的弹幕原地换到新位置，不再整屏清掉重来；切清晰度、换线路时等新画面出来再继续。\n- 暂停、缓冲、拖动进度后，弹幕不再来回抽动。\n- 弹幕提前加载下一段，失败会自动重试。\n- 被撤回、被屏蔽的弹幕立即消失。\n- 切换账号后，离线视频的弹幕会重新读取。\n\n**输入**\n\n- 修复微信输入法语音转文字说一个字就被打断的问题（评论、动态、私信、弹幕和直播间）。\n- 修复直播间用拼音输入时，没选完的字被改写的问题。\n- 输入栏贴键盘更紧，不再躲到键盘后面。\n\n**直播间**\n\n- 点一条留言，操作改成贴着那一行弹出的菜单：回复、复制、主页、屏蔽、举报，不再弹出整页。点飞行中的弹幕只停住那一条。\n- 写弹幕时聊天跟着输入栏一起上移，不再闪到旧消息，聊天较长时也不再往回滚。\n\n**视频页**\n\n- 按官方调整评论排版：时间和属地移到名字下面，赞、踩、分享、回复排成一行，正文行距加大；评论数字小一号，标签栏收矮。\n- 「赞助」等标签与标题放在同一行。\n- iPad 和 iPhone Duo：点作者时，面板从右栏滑入，播放器下的简介不再消失，左上角「返回视频」可以关掉；列表里有日期、播放和弹幕数。\n- 修复评论滚动时，点赞、点踩图标偶尔从上方掉下来的问题。\n- 竖屏视频发弹幕、看评论时，画面缩放跟着输入栏走，不再缩过头又弹回，弹幕也不再闪一下。\n\n**我的**\n\n- 头像收进灵动岛的动画重做，松手时会顺势收起或展开。\n- 去掉下拉刷新：打开页面自动更新，每张卡片有自己的刷新按钮。\n- 从首页点头像进来时先回到顶部。\n- 修复 iOS 18 上等级和 UID 没有对齐的问题。\n\n**其他**\n\n- 下拉刷新需要拉的距离缩短：圆环画满时震动一下，松手就刷新。\n- iPad 和 iPhone Duo：首页和动态的顶栏改成浮在卡片上的玻璃块，两端与卡片对齐；半折时左右各对齐自己那一半。\n- iPhone Duo 外屏：「我的」页头像和名字不再随顶栏收起、展开跳动。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.50/LiLite-1.0.50-unsigned.ipa",
+          "size": 29162122,
           "minOSVersion": "17.0"
         }
       ]
@@ -1699,11 +1699,11 @@
       "tintColor": "#8844F6",
       "versions": [
         {
-          "version": "2.0.14",
-          "date": "2026-11-29T05:18:21Z",
-          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.14`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **原生动图播放**：三端统一图片链路支持 GIF、动态 WebP 等动画；APNG 按系统解码能力播放或显示首帧，离屏暂停并保留鉴权与缓存。\n- **最新入库显示未看集数**：三端剧集海报优先显示当前媒体服务器用户的真实未看集数，明确看完时显示勾选，未知时隐藏。需同步更新包含 [MoviePilot #7649](https://github.com/jxxghp/MoviePilot/pull/7649) 的后端。\n- **插件弹窗方便关闭**：iOS Vue 联邦插件弹窗始终显示顶部下拉横杠，没有关闭按钮的插件也能下拉退出。\n- **通行密钥在应用内认证**：修复 Android 直接跳转外部浏览器的问题，改用系统认证标签页；鸿蒙先打开应用内认证页，系统不支持时可手动选择浏览器重试。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.14` | `MoviePilot-2.0.14-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.14` | `MoviePilot-2.0.14-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.14` | `MoviePilot-2.0.14-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.14` | `MoviePilot-2.0.14-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[e177f22098eb4212b3869456dfd9fe7198e2652c](https://github.com/jxxghp/MoviePilot-App/commit/e177f22098eb4212b3869456dfd9fe7198e2652c)。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.14/MoviePilot-2.0.14-ios-unsigned.ipa",
-          "size": 52202591,
+          "version": "2.0.15",
+          "date": "2026-11-29T11:07:41Z",
+          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.15`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **媒体库显示真实未看集数**：三端剧集与季海报按当前绑定账号显示已入库单集的真实未看数量，与最新入库一致；正数优先于已观看勾选，未知状态不推断为看完。\n- **单集支持手动标记观看状态**：媒体库单集可标记或取消已播放；已播放条目的剧照右下角显示绿色勾选，操作成功后刷新相关页面。\n- **继续观看直接续播**：从继续观看入口播放时默认恢复历史进度，无需再选择；起播前完成定位，修复先播放片头再跳转的问题。\n- **播放器快捷切换上下集**：有多集播放队列时，中央前进／后退 10 秒按钮改为上一集／下一集，队列边界自动禁用。\n\n配套后端请更新至包含 [#7651](https://github.com/jxxghp/MoviePilot/pull/7651)、[#7652](https://github.com/jxxghp/MoviePilot/pull/7652) 与 [#7654](https://github.com/jxxghp/MoviePilot/pull/7654) 的版本：补齐当前账号的媒体库观看状态与未看计数、修复部分 Emby 实例最近入库加载失败，并提供手动标记接口。媒体服务器不支持或未返回计数时，客户端保持未知状态，不制造数字。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.15` | `MoviePilot-2.0.15-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.15` | `MoviePilot-2.0.15-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.15` | `MoviePilot-2.0.15-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.15` | `MoviePilot-2.0.15-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[a43d0d4b1c7a536e5ae2d46f4504daa9b2e79a98](https://github.com/jxxghp/MoviePilot-App/commit/a43d0d4b1c7a536e5ae2d46f4504daa9b2e79a98)。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.15/MoviePilot-2.0.15-ios-unsigned.ipa",
+          "size": 52234418,
           "minOSVersion": "17.0"
         }
       ]
@@ -1769,11 +1769,11 @@
       "tintColor": "#00C2FF",
       "versions": [
         {
-          "version": "NusaNX-0.3",
-          "date": "2026-11-28T11:43:42Z",
-          "localizedDescription": "## Fixes\r\n\r\n    - Fixed shader translation and runtime recompile\r\n    crashes on heavy open-world and legacy SDK0 titles.\r\n    - Fixed shader array-pool syntax rewriting and\r\n    added `early_fragment_tests` injection for\r\n    rendering accuracy.\r\n    - Separated packaged texture data from sparse\r\n    allocations to prevent corruption and memory\r\n    stalls.\r\n    - Fixed Base + Update + DLC bundling and merged\r\n    `.xci` + DLC extraction, including package metadata\r\n    classification and mismatch alerts.\r\n    - Improved the direct multi-select file picker so\r\n    base games, updates, and DLC can be queued together\r\n    cleanly.\r\n    - Broadened runtime memory-region handling and\r\n    fixed startup content-filter version checks.\r\n    - Fixed packed filesystem directory ordering and\r\n    added dynamic module packing inside converted\r\n    assets.\r\n    - Isolated iOS frame-pacing tuning for smoother\r\n    pacing on high-refresh titles and preserved\r\n    pre-crash logs for diagnostics.\r\n    - Polished the iPad cockpit column layout,\r\n    tightened the header pill, truncated long share\r\n    subtitles, and standardized English UI strings.\r\n\r\n    ## Experimental\r\n\r\n    - Added on-device shader translation and local SSD\r\n    porting pipeline.\r\n    - Added a Support Me section in the interface and\r\n    beta build hardening.\r\n    - Some shaders, textures, and runtime behaviors may\r\n    still vary depending on title and device.\r\n\r\n    ## Requirements\r\n\r\n    **For running NusaNX & converted games:**\r\n    - **iPad:** Apple A14 Bionic / Apple M1 chip or\r\n    later, running **iPadOS 26.0 or later**.\r\n    - **iPhone:** Apple A14 Bionic chip or later,\r\n    running **iOS 26.0 or later** *(A17 Pro+ uses\r\n    hardware BC textures; A14–A16 uses ASTC/software\r\n    fallback)*.\r\n    - **Architecture & Graphics:** Apple Silicon\r\n    `arm64` with **Metal 4** support.\r\n\r\n    **For conversion and installation:**\r\n    - Your own legally obtained game dumps (`.nsp`,\r\n    `.xci`, `.nsz`, `.xcz`, or `.nup`).\r\n    - Your own `prod.keys` for encrypted containers\r\n    *(not required for `.nup`)*.\r\n    - Sufficient free storage for extraction, staging,\r\n    and IPA generation.\r\n    - **AltStore**, **SideStore**, **LiveContainer**,\r\n    or a personal `.p12` signing setup *(enable\r\n    **Increased Memory Limit** when running larger\r\n    titles)*.\r\n\r\n    ## Installation\r\n\r\n    1. Download `NusaNX.ipa` from the release assets.\r\n    2. Sign and sideload the app using AltStore,\r\n    SideStore, LiveContainer, or your preferred signing\r\n    method.\r\n    3. Import your `prod.keys` (for `.nsp` / `.xci` /\r\n    `.nsz` / `.xcz`) and your legally dumped game file.\r\n    4. Build the game's IPA (or Split IPA + RomFS\r\n    package), then sign and sideload it separately — or\r\n    launch via Direct Play / LiveContainer.\r\n\r\n    ## Known Limitations\r\n\r\n    - This is a release (`v0.3`, Build `3`);\r\n    stability, performance, and compatibility vary by\r\n    game and device memory headroom.\r\n    - Successful conversion does not guarantee that\r\n    every title will boot or render without issues.\r\n    - A14–A16 devices fall back to ASTC/software\r\n    texture handling where hardware BC textures are\r\n    unavailable, which may impact performance or memory\r\n    usage on demanding titles.\r\n    - Both `NusaNX.ipa` and generated output IPA\r\n    packages are unsigned and require user signing.\r\n\r\n\r\n    ## Legal Notice\r\n\r\n    No Nintendo firmware, decryption keys, or game\r\n    assets are included. Use only game dumps and keys\r\n    you are legally authorized to use.\r\n\r\n    This project is not affiliated with or endorsed by\r\n    Nintendo.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3/NusaNX.0.3.ipa",
-          "size": 11544337,
+          "version": "NusaNX-0.3.1",
+          "date": "2026-11-29T11:54:38Z",
+          "localizedDescription": "### Fixes & Improvements\r\n    - **Unreal Engine Shader Scanning:** Added support for\r\n    unencrypted UE4 v9 FrozenIndex `.pak` files, raised scan limits\r\n    (512 MB per member / 4 GB total), split archive vs. inline scan\r\n    budgets, and improved IoStore TOC diagnostics.\r\n    - **NVN / OpenGL & Metal Runtime:** Clamped and vertically scaled\r\n    tall 2D/buffer textures to stay within Metal's 16,384 px texture\r\n    height limit, added non-black frame & GL shader/PSO diagnostics,\r\n    and removed false `[RED]` log warnings on missing optional\r\n    pipeline prewarm seed lists.\r\n    - **Service Stubs:** Added host `hid` service session handling\r\n    and per-command log deduplication in `hle_sf`.\r\n    - **Addons & Compatibility UI:** Enabled `Add Update / DLC…` for\r\n    external ports, separated **`Not Verify`** vs **`Not Playable`**\r\n    badges (keeping `Not Verify` titles testable), and added explicit\r\n    **`NusaNX <version>`** badges (`0.3` / `0.3.1`) to the Playable\r\n    list.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3.1/NusaNX-0.3.1.ipa",
+          "size": 11600073,
           "minOSVersion": "15.0"
         }
       ]
@@ -2072,11 +2072,11 @@
       "tintColor": "#FD7A65",
       "versions": [
         {
-          "version": "1.0.6",
-          "date": "2026-11-28T17:54:27Z",
-          "localizedDescription": "## Reloc v1.0.6\n\n### 更新\n- 新增**手绘轨迹**模式：支持单指在地图上自由描画路径（靠近起点松手自动平滑闭合绕圈，双指可随时平移与缩放地图），适合操场跑步、公园环线等非道路场景。\n- 新增**虚拟摇杆**模式：独立 360° 悬浮摇杆自由漫游，支持实时推杆转向、4 档快捷速度与无级调速，并支持**锁定航向后台巡航**。\n- 新增 **GPX 导入 / 导出**与 **JSON 整库备份**：支持标准 GPX 1.0 / 1.1 轨迹、路线与航点导入导出，以及收藏与路线的 JSON 一键备份导出和去重合并导入。\n- 增强**轨迹模拟**能力：新增目标里程 / 目标圈数自动停止、步行与跑步 `min/km` 配速显示、模拟红绿灯 / 短暂停顿、中段起跑（0%–95%）以及贴路模式长按拖动途经点微调。\n- 全面升级**收藏与路线**管理：新增跨标签关键词搜索、彩色分组标签与数量筛选、备注及经纬度完整编辑、路线矢量缩略图预览与最近记录一键收藏。\n- 增强**远距离（>15 km）定位与防回弹**：选点前自动测距并预警、支持自定义刷新浮窗倒计时（自动 7s / 18s、7s、15s、30s），内置 Surge / Shadowrocket / Loon / Clash 安全防回弹代理规则（仅屏蔽 `gs-loc`，不影响 Apple 地图与搜索），并优化远距离及飞行模式下的刷新唤醒与二次深度倒计时流程。\n- 扩展**海外搜索与自动化**：新增免 API Key 的 OpenStreetMap（Nominatim）搜索兜底；新增「开始收藏路线」「指定坐标定位」原生快捷指令及浮窗开关，支持 `reloc://` URL Scheme 联动。\n- 新增**繁體中文、日本語、한국어**全量多语言支持（现共支持 5 种语言）。\n- 修复中国大陆外与港澳台区域的 GCJ-02 边界判定偏移问题，改用精确中国大陆多边形边界与系统国家码优先判定，确保海外与港澳台坐标零偏移；同时优化轨迹 `$GPGGA` / `$GPRMC` 运动学一致性以提升稳定性。\n- 提示：超过 15 km 的远距离轨迹或定格定位若配合飞行模式使用，建议同时前往系统「设置 → 无线局域网」彻底关闭 Wi-Fi（控制中心仅断开仍会在后台扫描），或搭配设置页内的防回弹规则使用。\n\n---\n\n### What's New\n- **Freehand Route Drawing**: Trace custom paths directly on the map with one finger (release near the start to auto-close smooth loops; pan and zoom with two fingers), ideal for stadium tracks and park circuits.\n- **Virtual Joystick Mode**: Dedicated 360° floating thumb joystick with live steering, 4 speed presets, continuous speed control, and background-safe **Heading Cruise Lock**.\n- **GPX Import/Export & JSON Backup**: Import and export standard GPX 1.0 / 1.1 tracks, routes, and waypoints, plus full JSON backup export and deduplicated merge import for saved places and routes.\n- **Advanced Route Controls**: Added distance/lap auto-stop goals, `min/km` pace display for walking and running, optional simulated brief stops, mid-route start slider (0%–95%), and long-press draggable waypoints on road routes.\n- **Redesigned Saved Places & Routes**: Cross-tab search, color-coded group filter pills, full favorite editor (notes, groups, WGS-84/GCJ-02 coordinates), live vector route thumbnails, one-tap favorite from recents, and quick action menus.\n- **Distant (>15 km) Anti-Snapback & Refresh**: Pre-start distance warning, customizable PiP refresh countdown (`Auto 7s / 18s`, `7s`, `15s`, `30s`), built-in safe proxy rules for Surge / Shadowrocket / Loon / Clash (blocking `gs-loc` only while keeping Apple Maps intact), and improved post-refresh wake-up & Airplane Mode handling.\n- **Search Fallback & Expanded Automation**: Keyless OpenStreetMap (Nominatim) search fallback; new \"Start Saved Route\" and \"Locate at Coordinates\" App Intents with optional PiP toggle, plus `reloc://` URL scheme support.\n- **New Localizations**: Added full Traditional Chinese (`zh-Hant`), Japanese (`ja`), and Korean (`ko`) localizations (5 languages total).\n- **Overseas Coordinate Accuracy & Trajectory Stability**: Replaced the coarse bounding box with an accurate Mainland China polygon + HK/Macau/Kinmen/Matsu exclusions and country-code checks for zero overseas GCJ-02 shift, and aligned `$GPRMC` speed/course with actual `$GPGGA` displacement for smoother tracking.\n- **Tips**: When using Airplane Mode for distant (>15 km) targets, also turn Wi-Fi completely OFF in iOS Settings → Wi-Fi (Control Center still scans in the background), or use the built-in anti-snapback proxy rules.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Reukix/Reloc/releases/download/v1.0.6/Reloc.ipa",
-          "size": 4452977,
+          "version": "1.0.7",
+          "date": "2026-11-29T08:58:46Z",
+          "localizedDescription": "## Reloc v1.0.7\r\n\r\n### 更新\r\n\r\n- **内部地图方向箭头跟随**：Apple 地图与自绘瓦片地图（OSM / ArcGIS / 卫星）在轨迹模拟、虚拟摇杆及中段起跑预览时自动切换为可旋转方向箭头标点，实时随轨迹前进航向旋转（Apple 地图双指旋转视角时同步保持方向锁定）。\r\n- **手绘轨迹支持续画与分段撤销**：单指画完一节后支持保留绘图态，双指平移或缩放地图后可从蓝色终点磁吸续接下一节（靠近最初绿色起点松手自动闭合绕圈），退出绘图后也提供独立「续画」入口，撤销升级为最多 20 层分段撤销栈。\r\n- **轨迹模拟自由调节配速**：步行与跑步模式下支持按配速（步进 `5s/km`）直接滑动及 `-` / `+` 微调；点击配速或速度胶囊可在模拟前与模拟中途实时打开自由配速面板，支持精确到 1 秒的「分 / 秒」调节、常用配速一键切换及 `km/h` 直接输入。\r\n- **页面内一键切换预设路线**：轨迹卡片新增横向已保存预设快捷栏，一键切换已保存路线及对应配速、循环与停靠目标配置，标题栏右侧新增独立书签按钮快速保存当前路线。\r\n- **拟真卫星遥测与 EGM96 大地水准面**：在 `$GPGGA` / `$GPRMC` 报文中引入随时间自然缓慢波动的卫星数、HDOP、微漂移速度/航向与内置 EGM96 全球大地水准面起伏值，并新增 Stash 防回弹代理规则支持。\r\n- **新增阿拉伯语支持与动态 RTL 排版**：新增完整阿拉伯语（`ar`）界面与系统权限本地化（现共支持 6 种语言），修复阿拉伯语与其他语言动态切换后界面及画中画引导页未及时反转排版方向的问题；同步提供中 / 英 / 日 / 阿四语 README 与完整常见问题说明。\r\n\r\n---\r\n\r\n### What's New\r\n\r\n- **Directional Heading Arrow on Internal Maps**: Both Apple Maps and custom Web Mercator tile maps (OSM / ArcGIS / Satellite) now switch to a smoothly rotating directional arrow puck during trajectory simulation, joystick roaming, and mid-route start previews, staying aligned with movement bearing (including when rotating Apple Maps).\r\n- **Freehand Stroke Continuation & Multi-Segment Undo**: Stay in drawing mode after finishing a stroke to pan/zoom with two fingers and magnetically continue drawing from the blue tail dot (or return to the green start dot to close a loop), plus a dedicated Continue button on the route card and a 20-step segment undo stack.\r\n- **Free Pace & Speed Adjustment**: Walking and running modes now use a pace-native slider (`5s/km` steps) with `-` / `+` fine-step buttons; tap the pace/speed pill before or during live simulation to open the custom pace editor with 1-second minute/second controls, quick pace chips, and direct `km/h` input.\r\n- **In-Page One-Tap Preset Switcher**: Added a horizontal saved-presets strip directly inside the route card to switch saved routes (along with their pace, loop, and goal settings) in one tap, plus a direct bookmark button in the card header.\r\n- **Realistic NMEA Telemetry & EGM96 Geoid**: Synthesizes smoothly varying satellite counts, HDOP, subtle velocity/course drift, and accurate EGM96 geoid separation in `$GPGGA` / `$GPRMC` sentences, and adds Stash proxy rules for anti-snapback.\r\n- **Arabic Localization & Dynamic RTL/LTR Switching**: Added full Arabic (`ar`) localization (6 languages total) with live RTL/LTR layout switching across both the app UI and PiP refresh guide, plus synchronized Chinese, English, Japanese, and Arabic READMEs with expanded FAQs.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Reukix/Reloc/releases/download/v1.0.7/Reloc.ipa",
+          "size": 4749498,
           "minOSVersion": "17.0"
         }
       ]
@@ -2341,11 +2341,11 @@
       "tintColor": "#24A7EB",
       "versions": [
         {
-          "version": "1.13.3",
-          "date": "2026-11-08T13:17:59Z",
-          "localizedDescription": "# Simple Live v1.13.3 更新速览\r\n\r\n发布日期：2026-10-25\r\n\r\n本版主题：发热优化、Windows 退出修复、桌面端快捷键中文输入法适配、B站弹幕缺失修复与虎牙 4K 断流调查结论。2026-11-01 追加全屏四角时钟（#160），2026-11-02 追加音量增强与音量手势修复（#161），2026-11-03 修复抖音部分房间登录墙导致进不去、关注页刷不出，2026-11-08 追加 iOS 系统画中画、取消关注不再触发全量刷新（#163）与 WebDAV 恢复 500 根因修复（#164）。\r\n\r\n经过19次构建，终于解决了，连media_kit都没解决的iOS PIP问题，在一个PR中，获得了思路，经过一些修复，与我们项目实现了兼容。\r\n\r\n在此，感谢各位提供日志的用户：@laobai95 等等多位用户（请在群内提供git用户名）。\r\n## 省电模式（新增，默认关闭）\r\n\r\n- 针对安卓端观看时发热严重的反馈，新增一键「省电模式」（设置 → 直播间设置 → 播放器，置于首位）：视频缩放降档（均衡 → bilinear、画质 → spline36）、弹幕限 60 帧、关闭弹幕描边、放宽安卓播放检测频率、多开上限 4 个且压至最低清晰度。\r\n- 默认关闭，关闭时所有行为与 v1.13.2 完全一致；打开后进入下一个直播间生效。全端开关一致可见（iOS 上为弹幕部分生效）。\r\n\r\n## 弹幕渲染降耗\r\n\r\n- 弹幕描边开关（默认开）：关闭后每条弹幕少一次整段文本绘制，弹幕越密越省。\r\n- 帧率上限（默认跟随屏幕）：高刷屏可限 60 帧，视觉无差异、GPU 负担约减半。\r\n- 修复「描边宽度」设置从未生效的问题（渲染侧此前硬编码为 2）。\r\n- 弹幕层透明度改为逐条并入颜色 alpha，去掉整层离屏合成（视觉不变）。\r\n\r\n## 性能与修复\r\n\r\n- 高热房间 CPU：屏蔽词正则从「每条消息每个词重新编译」改为编译一次缓存，消息量越大收益越明显。\r\n- Windows 退出修复：关闭应用时偶发的「快速异常检测失败」fast-fail 弹窗与进程挂死；本地 fork media_kit_video Windows 部分，纹理与 mpv render context 释放改为同步等待，退出时等待 mpv 关停。\r\n- 关闭窗口弹「Unknown Hard Error」：装有搜狗输入法等第三方输入法的电脑，每次关闭都会弹出系统错误（出错模块 `SogouPY.ime`）；现退出时跳过第三方模块的卸载回调，不再弹窗。\r\n\r\n## 桌面端快捷键（Windows / macOS / Linux）\r\n\r\n- 中文输入法下 F、R、空格等单键快捷键可直接使用，无需先切英文；输入框内照常打中文。\r\n- 带 Ctrl / Alt / Win（macOS 为 Cmd / Ctrl / Option）的组合键不再被拦截，修复 macOS 直播间内 Cmd+Q 无法退出等问题；macOS / Linux 补上空格键播放/暂停；长按只触发一次。\r\n\r\n## B站弹幕缺失修复（#150）\r\n\r\n- B站对弹幕接口的登录态风控（账号被标记后带 cookie 请求被拒）导致弹幕缺失、换号才能恢复；现登录态请求失败时自动回退未登录获取 token，以游客身份连接弹幕。\r\n- 回退不粘连：每次进房先走登录态，风控解除后自动恢复；清晰度与账号其他功能不受影响（取流仍走登录态）。\r\n\r\n## 全屏四角时钟（新增，#160，2026-11-01 追加）\r\n\r\n- 全屏直播画面四角（左上/右上/左下/右下）常驻显示当前时间（HH:mm），不随控制栏隐藏；仅全屏显示，默认关闭、右上角，入口在 直播间设置 → 四角时钟。\r\n- 时钟层不拦截触摸，滑动手势不受影响；组件自管定时器、关闭时零开销。TV 端同版合入同款功能。\r\n\r\n## 音量增强与音量手势修复（#161，2026-11-02 追加）\r\n\r\n- 新增「音量增强」开关（默认关，直播间设置 → 播放器 → 音量）：开启后音量上限 0–300%，超过 100% 为播放器软件增益（最高 ×3.0），不动系统音量；关闭时全部音量入口回到 0–100，与旧版一致。\r\n- 音量弹窗（底栏音量图标，移动端本版起也开放）：滑条 + 预设 0/50/100/200/300（关=0/50/100），增益区显示倍率。\r\n- 修复安卓快速上下滑调音量「实际没有反应」：终值落地不再被丢弃，快速滑动必生效。\r\n- 纯增益在音源响度大时可能破音，调回 200% 以内即可。TV 端同版合入音量控制。\r\n\r\n## 虎牙 4K 断流调查结论（#156，2026-10-31）\r\n\r\n- 虎牙已将 4K / 4K HDR 设为 VIP 专属画质（登录网页端画质列表实测标注）。非 VIP 账号拉 4K 会被 CDN 随机拒绝（`Failed to open`）或限速至不可用带宽，表现为断流卡顿；与客户端参数、登录态、IP 均无关，客户端无解。\r\n- 2K 及以下不受影响，追求流畅建议选 2K；调查中试行的参数修改已验证无效并撤回。\r\n- TV 端结论相同；TV 版本另有轮播列表、标签批量管理与全屏四角时钟。\r\n\r\n## 抖音登录墙房间进不去修复（2026-11-03 追加）\r\n\r\n- 部分抖音房间（如「赛雷三分钟」）App 内报 room 为空进不去、关注页刷不出，但直链导入外部播放器能播。根因是匿名访问被 web 端按房间维度下发扫码登录墙（`enter_mode=1`、不下发 room），换 ttwid / 移动端 UA 均无效。\r\n- 新增移动端 reflow 匿名取房：凭登录墙响应里仍可匿名拿到的主播 `sec_user_id`，请求 reflow 接口（无需 Cookie 与签名）取回真实房间与流地址，在 API 与 HTML 两条路径都做兜底；关注页状态判断同步修复。\r\n- 实网验证 4 档画质真实可播、`getLiveStatus` 正常。TV 端共享核心库同步生效。\r\n\r\n## iOS 系统画中画（新增，2026-11-08 追加）\r\n\r\n- iOS 端新增系统级小窗（画中画，要求 iOS 15+）：直播画面悬浮于桌面与其他应用之上，后台持续观看；采用 AVSampleBufferDisplayLayer 路线，mpv 渲染帧零拷贝桥接进系统小窗。\r\n- 「后台保持画面」开关（设置 → 播放设置 → iOS 小窗，默认开）：开启后进小窗先停播重建管线至软解码+软渲染（纯 CPU，不依赖后台 GPU 权限），切后台画面持续显示，实测连续 76 秒 30fps 零丢帧；关闭为即显省电路线，秒开，切后台画面停住、声音正常。\r\n- 返回 App 自动关闭小窗并恢复应用内播放；小窗内可暂停/恢复播放，与 App 内状态同步。\r\n- 已知说明：重建路线进小窗有 1~2 秒重连空窗；后台持续画面耗电略增，部分设备后台渲染表现不一致，可按实测用开关选择；其他平台（Android 系统小窗、TV）不受本项影响。\r\n\r\n## 取消关注不再触发全量刷新（#163，2026-11-08 追加）\r\n\r\n- 清理关注列表时，每次取消关注都会触发**全部**关注的开播状态刷新（上百关注等于上百次请求），容易触发平台风控。\r\n- 现取消关注仅本地移除（标签归属同步清理），不再发起任何网络请求；开播状态按原有的定时刷新 / 手动刷新节奏更新。\r\n\r\n## WebDAV 恢复 500 根因修复（#164，2026-11-08 追加）\r\n\r\n- 「能上传、不能恢复」的根因确认：Alist 等网关把恢复（GET）请求代理转发到阿里云盘 OSS 签名直链时，应用携带的多余 `Content-Type: text/xml` 头被透传参与签名计算，与直链签名不一致（`SignatureDoesNotMatch`），403 被转成 500 返回。\r\n- 修复：GET 请求不再携带该头（PROPFIND 所需的 XML Content-Type 由组件按规范自行设置，不受影响）。\r\n- 同步失败时的报错增强：附带请求方法、URL、状态码与服务器响应体摘要（300 字符），便于定位服务端问题。\r\n\r\n## 设置页重排\r\n\r\n- 我的-设置入口：直播设置、弹幕设置、多开设置提前聚拢（外观 → 主页 → 直播 → 弹幕 → 多开 → 播放页 → 关注 → 定时 → 其他）。\r\n- 直播设置：省电模式置顶；移动端后台播放相关项并入「直播间」段；实时字幕（实验）移至末尾。\r\n- 弹幕设置拆为屏蔽 / 显示 / 重点动态 / 过滤与延迟四段，屏蔽保持第一。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/June6699/dart_simple_live/releases/download/v1.13.3/ios_no_sign.ipa",
-          "size": 35414735,
+          "version": "1.13.4",
+          "date": "2026-11-29T09:34:13Z",
+          "localizedDescription": "# Simple Live v1.13.4 更新速览\r\n\r\n更新日期：2026-11-29\r\n\r\n本版主题：IPTV跨源聚合与多线路播放、全量公开源扩容、自定义分区管理（社区贡献）、IPTV播放稳定性与加载速度优化、探活体系与频道排序优化、主页底栏与平台标签显隐自定义（社区贡献）、移动端安全区域适配、Android 快速切房稳定性、Windows 播放兼容性设置、平板横屏灰屏修复、抖音画质修复。\r\n\r\n追加更新：移动端IPTV无法全屏问题。\r\n\r\n## IPTV 功能全面升级\r\n> [!IMPORTANT]\r\n> \r\n> 注意，不接受IPTV源任何形式的关于不稳定的issue和Discussion，仅支持PR提交\r\n> 另外你可以自定义/自建你自己的IP源.\r\n\r\n- 移除原 12 个频道的精选源，接入 4 个社区稳定公开源，频道扩容至 400+，覆盖央视、卫视、体育、电影及全国各省市地方频道。\r\n- 自动拆分地方频道到对应省份分组，无需手动整理；多源多镜像自动容灾，5 秒超时自动切换，加载页显示完整进度提示。\r\n- 账号管理页新增源开关，支持自由启用/禁用预置源，状态持久化，强制保留至少 1 个启用源。\r\n- 修复横向选择条无法滑动问题，全平台支持手动滚动，选中项自动平滑居中，桌面端适配鼠标滚轮与拖动。\r\n- 完整保留源作者公告、赞助频道与官方提示，文档标注所有源作者、项目地址与版权声明；自动兼容系统代理。\r\n- 保留频道搜索、收藏、上下切台、配置备份等原有能力。\r\n- 修复双击全屏失效，桌面端仅顶部栏可拖动窗口，播放器手势正常；全链路展示频道所属源名称。\r\n- 央视频道、卫视频道固定置顶，打开即可看到核心央视频道；新增支持自定义命名的用户自建源，账号管理统一管理。\r\n- 跨启用源同名频道自动聚合，每个频道明确列出所有支持的具体源名称与线路数，彻底移除模糊源表述。\r\n- 播放器支持无缝线路切换，内置线路选择列表；完整对齐普通直播控件，包含音量调节、上下切台、完整手势与控制栏。\r\n- 账号管理页展示每个源全部镜像实际链接，支持一键复制；频道页新增手动刷新入口。\r\n- IPTV收藏支持远程同步，可完整还原到对应源的对应频道，支持覆盖/合并导入。\r\n\r\n## 自定义分区管理（社区贡献）\r\n\r\n- 分类页新增自定义分区：直播间链接、分享口令、分区网页链接或手动填写均可添加，抖音分区 ID 自动规范化。\r\n- 分类顶部聚合「自定义分区」分组，支持置顶、编辑、删除与 JSON 导入导出；直播间、子分区页可一键固定当前分区。\r\n- 接入配置包备份与 WebDAV 同步（「同步自定义分区」开关，默认开启）；无图标分区显示关键词绘制的默认图标。\r\n- TV 端分类页同步展示；修复抖音、斗鱼分区识别的接口兼容问题（PR #175，感谢 @unifan）。\r\n- 分区解析加固：抖音分区 ID 须为纯数字、B 站分区链接校验路径合法性，异常输入不再误识别。\r\n\r\n## IPTV 播放稳定性与加载速度\r\n\r\n- 修复 Windows 端 IPTV 频道页顶部出现灰色条块的问题（刷新按钮提示缺少响应式数据依赖导致页面异常）。\r\n- 播放失败或反复缓冲自动切换同频道下一条可用线路，全部线路不可用才提示；TV 端补齐缓冲自动重试。\r\n- 多源并行拉取，首次加载耗时降为最慢单源；频道数据本地缓存，冷启动秒开，源站全部不可达时沿用上次缓存不白屏。\r\n- 线路状态检测结果缓存并去重，进页不再大量重复探测；镜像源重复线路不再重复展示。\r\n- 音量增强开关对 IPTV 生效（最高 300%）；切台优先使用上次手动选择的线路源，线路弹窗显示红黄绿状态。\r\n- 播放器先开播后加载节目单（EPG），加载失败有明确提示；XMLTV 时间解析容错，坏节目不再拖垮整份节目单。\r\n- 修复分组排序比较器不自洽的问题，分组排序结果更稳定。\r\n\r\n## 主页底栏与平台标签显隐（社区贡献）\r\n\r\n- 「主页设置」每行新增显示开关，底栏入口与平台标签均可单独隐藏，排序与显隐即时生效，无需重启。\r\n- 「我的」固定可见，平台至少保留一个（隐藏最后一个时弹窗提示），异常配置自动恢复；隐藏仅作用于首页/分类/搜索，关注页不受影响。\r\n- 排序键跨版本兼容：降级回旧版本不再出现启动灰屏崩溃，降级期间在旧版本里调整过的顺序重新升级后自动保留（PR #176，感谢 @zhonglixun）。\r\n\r\n## 移动端显示适配\r\n\r\n- 修正可能截短 Pixel 等挖孔屏顶部安全区域的兼容处理，保留系统真实的状态栏、导航栏及横屏挖孔区域。\r\n- 设置 → 外观设置，新增顶部、底部额外留白，各 0–80dp，默认 0，支持一键恢复自动。\r\n- 调整只保存在本设备，不随备份或同步迁移；普通页面生效，全屏、画中画及小窗单独处理。\r\n- 修正窄屏手机看不到全屏按钮的问题，按宽度收纳播放器次要操作，保留全屏入口。\r\n- 直播间「更多」菜单支持滚动，修复 Windows 小窗口下末尾项目不可见的问题（discussion #170）。\r\n\r\n## 关注页筛选与操作\r\n\r\n- 关注列表下滚后显示「回到顶部」按钮，保留现有筛选面板与状态提示。\r\n- 标签/分组筛选面板改为随列表滚动的自适应头部，支持折叠并记忆；切换筛选后自动回到顶部（PR #173）。\r\n- 筛选条保留「仅显示开播」「进页自动刷新」一键关闭入口；面板默认展开，主动收起后记忆。\r\n\r\n## 直播间入口与菜单\r\n\r\n- 桌面竖屏保留悬浮「更多」入口，横屏展开侧栏时按钮内嵌到侧栏标题栏；弹层限高 85% 可滚动。\r\n- 播放器播放设置与紧凑操作改用 tune 图标，避免与「更多」图标混淆。\r\n\r\n## 平板横屏灰屏修复\r\n\r\n- 修复平板/大屏横屏（短边 ≥600dp）进入直播间整页灰屏的问题（issue #174）：布局响应式组件在 Android 上未订阅数据源导致构建中断，release 表现为灰色空白。\r\n- 1.13.3 正常，属本版播放器重构引入的回归；手机竖屏与桌面端不受影响。\r\n\r\n## 快速切房与播放兼容性\r\n\r\n- 修复 Windows 端窗口已最大化时进入直播间全屏出现空边、以及退出全屏后取消最大化回不到原窗口尺寸的问题；IPTV 播放页全屏行为与普通直播间对齐。\r\n- Android 优化旧播放器释放与新房间启动的交接，处理迟到请求、清理异常和字幕收尾，异常等待时给出重试提示。\r\n- Windows「硬件解码」与新增的「视频渲染加速」可分别调整；关闭硬解后真正使用软件解码，重新进入直播间后生效。\r\n- Windows GPU 偏好改为通用显卡说明，AMD、NVIDIA、Intel 均适用，修改偏好后需完全重启应用。\r\n- 播放信息和日志补充解码、渲染设置及播放器生命周期诊断。\r\n\r\n## 探活体系升级\r\n\r\n- 线路探活结果持久化：重启后红绿灯与线路排序直接暖启动，不再全部退回灰色「检测中」；存储容量4000条按最旧淘汰。\r\n- 差异化重验：绿/黄线路30分钟内不重复探测，红色失效线路10分钟即复核，探测资源集中在最需要的地方。\r\n- 探测并发从5提升到10，单轮500条线路的反馈时间减半。\r\n- 探活胶囊改为渲染时按最新探活实时排序（绿前黄中红后），修复线路排序在列表上不生效的显示问题；同源多线路序号按当前显示顺序分配。\r\n- 主App搜索框移入AppBar：点放大镜后标题变为搜索输入框，去掉占据整行的灰色搜索条。\r\n\r\n## IPTV 频道排序与交互优化\r\n\r\n- 频道列表排序算法升级：频道层级（央视/卫视/其他）→ 可用性（可用>未探测>全失败，可用数降序）→ CCTV编号 → 名称；探测结果到达时频道与线路两级动态重排，可用多的频道和线路实时靠前。\r\n- 手动刷新改为建议制：按钮始终可点，当日已刷新过时弹确认提示（提示今日更新时间与源站压力），坚持即刷新，不再置灰拦截。\r\n- 桌面端鼠标滚轮可直接横向滚动分组/来源/标签选择条；TV-Windows 同样生效。\r\n- 频道页头部选择区加底色与底部分隔线，滚动内容不再从选择条缝隙透出。\r\n- 收藏模式新增退出按钮；收藏匹配改为任意线路，线路重排后星标不再丢失、同频道不会重复收藏多条。\r\n- 线路选择弹窗展示完整地址，区分同源多条容灾线路。\r\n\r\n## IPTV 源扩容与选源刷新\r\n\r\n- 预置源扩容至 11 个（新增 fanmingming 咪咕/IPv6、hujingguang 实时、zhi35 聚合、hacks.tools 日更、xisohi 全量、iptv-org 国际源），镜像兜底链换为 ghfast.top。\r\n- 刷新可选部分源并记忆选择，未选中源沿用上次结果；聚合缓存按自然日失效，当日刷新后按钮置灰。\r\n- 频道页按分组/按来源双维度浏览；探活胶囊美化并显示可用线路数；线路列表标注延迟；起播自动寻优。\r\n- 自定义源添加三重校验（格式/查重/实拉测试），TV 端新增直播源管理页并修复首页 IPTV 入口。\r\n\r\n## 抖音画质修复\r\n\r\n- 游客态「假原画」自动隐藏：2026-11 改版后游客最高档（原画/蓝光）直链实为 720p 超清流改名，现按实际流标识识别并去虚标，画质列表按真实内容展示，全平台生效。\r\n- 配置抖音 Cookie 后取流携带登录态：真原画（or4 独立流）与「高清」档解锁；登录态请求失败自动回退匿名 ttwid。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/June6699/dart_simple_live/releases/download/v1.13.4/ios_no_sign.ipa",
+          "size": 31996317,
           "minOSVersion": "13.0"
         }
       ]
@@ -2728,11 +2728,11 @@
       "tintColor": "#1060F0",
       "versions": [
         {
-          "version": "1.0.27",
-          "date": "2026-11-26T14:45:47Z",
-          "localizedDescription": "## WrapPin 1.0.27（Build 106）\n\n### 更新内容\n- **支持保存自定义路线**：可在“收藏与历史”中管理、重命名或删除已保存的自定义路线，一键载入路线途经点、坐标模式与速度。\n- **地图最近搜索记录**：在搜索框下方展示近期搜过的地点，点击即可快速复用。\n- **iOS 26+ Liquid Glass 与交互打磨**：适配 Liquid Glass 视觉风格，优化底部面板拖拽物理手感，以及首页地图、路线编辑和精确选点的浮层细节。\n\n### What's New\n- **Saved Custom Routes**: Save custom routes for reuse, rename or delete them in Saved Places, and reload their waypoints, coordinate mode and speed in one tap.\n- **Recent Map Searches**: Show recent searches below the map search bar for quick reuse without retyping.\n- **iOS 26+ Liquid Glass & Interaction Polish**: Refined Liquid Glass styling, smoother bottom-dock drag physics, and cleaner map overlays across the home map, route editors and precision picker.\n\n### 安装包与校验（iOS/iPadOS 18.0+，未签名）\n- **Standard（SideStore 推荐）**：`WrapPin-Standard-1.0.27-build106-unsigned.ipa`\n  - SHA-256: `e4391ec3f1c0bdc04d90551363fd85212e593cb74a0a40a1b4fec27611ecac1a`\n- **Tunnel（内置隧道，需匹配 Packet Tunnel 签名配置）**：`WrapPin-Tunnel-1.0.27-build106-unsigned.ipa`\n  - SHA-256: `4c20b5b1438e4da4aba38bc1cf0ddac716d008715f6d6d1330c51d260e665653`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/suversal/WrapPin/releases/download/v1.0.27/WrapPin-Standard-1.0.27-build106-unsigned.ipa",
-          "size": 7254821,
+          "version": "1.0.28",
+          "date": "2026-11-29T14:42:45Z",
+          "localizedDescription": "## WrapPin 1.0.28（Build 107）\n\n### 更新内容\n\n- 修复 iOS 26+ 返回与关闭按钮失效（#70）：修复自定义线路编辑器返回按钮、选点卡片及线路预览关闭按钮在 Liquid Glass 交互下无法触发的问题，并补齐图标按钮 44×44 点击热区。\n- 适配 iPhone Duo 与横屏双栏（#71）：支持 iPhone Duo 外屏、展开内屏及书本/桌面折痕避让，同时开放 iPhone 横屏双栏侧边栏与自定义线路宽屏分栏编辑。\n- 界面与安全区优化：修复精准选点控件贴入非对称安全区、较矮窗口弹窗截断及短屏底部面板碰撞问题。\n\n### What's New\n\n- Liquid Glass Back & Close Button Fixes (#70): Fixed back and close buttons failing to trigger in the custom route editor, location selection card, and route preview card on iOS 26+, and restored full 44×44 tap targets on icon buttons.\n- iPhone Duo & Landscape Split-Sidebar Adaptation (#71): Adapted layouts and orientations for iPhone Duo (outer display, unfolded inner display, and book/tabletop hinge postures) and enabled landscape sidebar layouts on iPhone, iPad, and custom route editing.\n- Safe-Area & Compact Viewport Polish: Kept precision selection controls clear of asymmetric safe areas, prevented modal card clipping on shorter screens, and avoided bottom-dock collisions on compact viewports.\n\n### 安装包与校验（iOS/iPadOS 18.0+，未签名）\n\n- Standard（SideStore 推荐）：`WrapPin-Standard-1.0.28-build107-unsigned.ipa`\n  - SHA-256: `8921ecb36b825e95c6b406467f1ecbc61e0a601df215c913df2bbf06d7892ee8`\n- Tunnel（内置隧道，需匹配 Packet Tunnel 签名配置）：`WrapPin-Tunnel-1.0.28-build107-unsigned.ipa`\n  - SHA-256: `5b3d3f3ba22a483b9906b02231ce921573c9529ed25b4abd8494c62d0c205423`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/suversal/WrapPin/releases/download/v1.0.28/WrapPin-Standard-1.0.28-build107-unsigned.ipa",
+          "size": 7290189,
           "minOSVersion": "18.0"
         }
       ]
@@ -2788,26 +2788,136 @@
   ],
   "news": [
     {
+      "appID": "com.suversal.wrappin",
+      "title": "WrapPin 1.0.28 · 29 Nov 2026",
+      "identifier": "WrapPin-release-v1.0.28",
+      "caption": "WrapPin 1.0.28 is available.",
+      "date": "2026-11-29T14:42:45Z",
+      "tintColor": "#1060F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WrapPin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/suversal/WrapPin/releases/tag/v1.0.28"
+    },
+    {
       "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.6.42 · 29 Nov 2026",
-      "identifier": "Ghost Remote-release-v1.6.42",
-      "caption": "Ghost Remote 1.6.42 is available.",
-      "date": "2026-11-29T06:10:30Z",
+      "title": "Ghost Remote 1.6.43 · 29 Nov 2026",
+      "identifier": "Ghost Remote-release-v1.6.43",
+      "caption": "Ghost Remote 1.6.43 is available.",
+      "date": "2026-11-29T13:50:49Z",
       "tintColor": "#009051",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
       "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.42"
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.43"
+    },
+    {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.6b48 · 29 Nov 2026",
+      "identifier": "i短剧-release-v1.6b48",
+      "caption": "i短剧 1.6b48 is available.",
+      "date": "2026-11-29T13:46:22Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.6b48"
+    },
+    {
+      "appID": "com.ligg.animeflow",
+      "title": "AnimeFlow 2.7.1 · 29 Nov 2026",
+      "identifier": "AnimeFlow-release-v2.7.1",
+      "caption": "AnimeFlow 2.7.1 is available.",
+      "date": "2026-11-29T12:08:42Z",
+      "tintColor": "#124EB3",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AnimeFlow/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.7.1"
+    },
+    {
+      "appID": "com.nusanx.studio",
+      "title": "NusaNX NusaNX-0.3.1 · 29 Nov 2026",
+      "identifier": "NusaNX-release-NusaNX-0.3.1",
+      "caption": "NusaNX NusaNX-0.3.1 is available.",
+      "date": "2026-11-29T11:54:38Z",
+      "tintColor": "#00C2FF",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NusaNX/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/optimalabsistem/NusaNX/releases/tag/NusaNX-0.3.1"
+    },
+    {
+      "appID": "org.moviepilot.app",
+      "title": "MoviePilot 2.0.15 · 29 Nov 2026",
+      "identifier": "MoviePilot-release-v2.0.15",
+      "caption": "MoviePilot 2.0.15 is available.",
+      "date": "2026-11-29T11:07:41Z",
+      "tintColor": "#8844F6",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.15"
+    },
+    {
+      "appID": "me.rrmm.hongguo",
+      "title": "GuoDuo 1.1.1 · 29 Nov 2026",
+      "identifier": "GuoDuo-release-v1.1.1",
+      "caption": "GuoDuo 1.1.1 is available.",
+      "date": "2026-11-29T11:04:30Z",
+      "tintColor": "#EE3B45",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.1"
+    },
+    {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 2.0.2 · 29 Nov 2026",
+      "identifier": "DouDuo-release-v2.0.2",
+      "caption": "DouDuo 2.0.2 is available.",
+      "date": "2026-11-29T11:04:07Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.0.2"
     },
     {
       "appID": "com.liuliuya.PiliNative",
-      "title": "LiLite 1.0.49 · 29 Nov 2026",
-      "identifier": "LiLite-release-v1.0.49",
-      "caption": "LiLite 1.0.49 is available.",
-      "date": "2026-11-29T06:00:22Z",
+      "title": "LiLite 1.0.50 · 29 Nov 2026",
+      "identifier": "LiLite-release-v1.0.50",
+      "caption": "LiLite 1.0.50 is available.",
+      "date": "2026-11-29T10:12:39Z",
       "tintColor": "#14C8F5",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
       "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.49"
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.50"
+    },
+    {
+      "appID": "com.xycz.simple-live",
+      "title": "Simple Live 1.13.4 · 29 Nov 2026",
+      "identifier": "Simple Live-release-v1.13.4",
+      "caption": "Simple Live 1.13.4 is available.",
+      "date": "2026-11-29T09:34:13Z",
+      "tintColor": "#24A7EB",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/SimpleLive/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/June6699/dart_simple_live/releases/tag/v1.13.4"
+    },
+    {
+      "appID": "dev.reloc.ios",
+      "title": "Reloc 1.0.7 · 29 Nov 2026",
+      "identifier": "Reloc-release-v1.0.7",
+      "caption": "Reloc 1.0.7 is available.",
+      "date": "2026-11-29T08:58:46Z",
+      "tintColor": "#FD7A65",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Reloc/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Reukix/Reloc/releases/tag/v1.0.7"
+    },
+    {
+      "appID": "com.example.HermesEnabler",
+      "title": "HermesEnabler 1.0 · 29 Nov 2026",
+      "identifier": "HermesEnabler-release-1.6.4",
+      "caption": "HermesEnabler 1.0 is available.",
+      "date": "2026-11-29T07:34:30Z",
+      "tintColor": "#70C0F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HermesEnabler/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pookjw/HermesEnabler/releases/tag/1.6.4"
     },
     {
       "appID": "mumu.pduola.WQManager",
@@ -2821,17 +2931,6 @@
       "url": "https://github.com/hseons/WQManager/releases/tag/v0.6.1"
     },
     {
-      "appID": "org.moviepilot.app",
-      "title": "MoviePilot 2.0.14 · 29 Nov 2026",
-      "identifier": "MoviePilot-release-v2.0.14",
-      "caption": "MoviePilot 2.0.14 is available.",
-      "date": "2026-11-29T05:18:21Z",
-      "tintColor": "#8844F6",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.14"
-    },
-    {
       "appID": "dev.huichen.atlas",
       "title": "Account Atlas 2.6 · 29 Nov 2026",
       "identifier": "Account Atlas-release-v2.6",
@@ -2841,28 +2940,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
       "notify": true,
       "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.6"
-    },
-    {
-      "appID": "me.rrmm.douduo",
-      "title": "DouDuo 2.0.0 · 29 Nov 2026",
-      "identifier": "DouDuo-release-v2.0.0",
-      "caption": "DouDuo 2.0.0 is available.",
-      "date": "2026-11-29T04:05:31Z",
-      "tintColor": "#FE2C55",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.0.0"
-    },
-    {
-      "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.1.0 · 29 Nov 2026",
-      "identifier": "GuoDuo-release-v1.1.0",
-      "caption": "GuoDuo 1.1.0 is available.",
-      "date": "2026-11-29T03:59:05Z",
-      "tintColor": "#EE3B45",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.0"
     },
     {
       "appID": "com.mori.downloader",
@@ -2887,28 +2964,6 @@
       "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261128"
     },
     {
-      "appID": "dev.reloc.ios",
-      "title": "Reloc 1.0.6 · 28 Nov 2026",
-      "identifier": "Reloc-release-v1.0.6",
-      "caption": "Reloc 1.0.6 is available.",
-      "date": "2026-11-28T17:54:27Z",
-      "tintColor": "#FD7A65",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Reloc/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Reukix/Reloc/releases/tag/v1.0.6"
-    },
-    {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.6b47 · 28 Nov 2026",
-      "identifier": "i短剧-release-v1.6b47",
-      "caption": "i短剧 1.6b47 is available.",
-      "date": "2026-11-28T17:17:08Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.6b47"
-    },
-    {
       "appID": "moye.MeloX",
       "title": "MeloX 1.5.0 · 28 Nov 2026",
       "identifier": "MeloX-release-v1.5.0",
@@ -2929,17 +2984,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
       "notify": true,
       "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.31"
-    },
-    {
-      "appID": "com.nusanx.studio",
-      "title": "NusaNX NusaNX-0.3 · 28 Nov 2026",
-      "identifier": "NusaNX-release-NusaNX-0.3",
-      "caption": "NusaNX NusaNX-0.3 is available.",
-      "date": "2026-11-28T11:43:42Z",
-      "tintColor": "#00C2FF",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NusaNX/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/optimalabsistem/NusaNX/releases/tag/NusaNX-0.3"
     },
     {
       "appID": "io.nekohasekai.swipt",
@@ -3017,17 +3061,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/news.webp",
       "notify": true,
       "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.28"
-    },
-    {
-      "appID": "com.suversal.wrappin",
-      "title": "WrapPin 1.0.27 · 26 Nov 2026",
-      "identifier": "WrapPin-release-v1.0.27",
-      "caption": "WrapPin 1.0.27 is available.",
-      "date": "2026-11-26T14:45:47Z",
-      "tintColor": "#1060F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WrapPin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/suversal/WrapPin/releases/tag/v1.0.27"
     },
     {
       "appID": "com.example.kazumi",
@@ -3261,17 +3294,6 @@
       "url": "https://github.com/yangokok886/dylix/releases/tag/v1.1.4"
     },
     {
-      "appID": "com.ligg.animeflow",
-      "title": "AnimeFlow 2.7.0 · 22 Nov 2026",
-      "identifier": "AnimeFlow-release-v2.7.0",
-      "caption": "AnimeFlow 2.7.0 is available.",
-      "date": "2026-11-22T04:50:04Z",
-      "tintColor": "#124EB3",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AnimeFlow/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.7.0"
-    },
-    {
       "appID": "com.nuvio.media",
       "title": "Nuvio 1.0.1 · 21 Nov 2026",
       "identifier": "Nuvio-release-1.0.1",
@@ -3347,17 +3369,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Camlo/images/news.webp",
       "notify": true,
       "url": "https://github.com/Kianuni/Camlo/releases/tag/v1.3.4"
-    },
-    {
-      "appID": "com.example.HermesEnabler",
-      "title": "HermesEnabler 1.0 · 19 Nov 2026",
-      "identifier": "HermesEnabler-release-1.6.3",
-      "caption": "HermesEnabler 1.0 is available.",
-      "date": "2026-11-19T02:24:27Z",
-      "tintColor": "#70C0F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HermesEnabler/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pookjw/HermesEnabler/releases/tag/1.6.3"
     },
     {
       "appID": "org.animeko.animeko",
@@ -3578,17 +3589,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/StikDebug/images/news.webp",
       "notify": true,
       "url": "https://github.com/StikDebug/StikDebug/releases/tag/3.2.2"
-    },
-    {
-      "appID": "com.xycz.simple-live",
-      "title": "Simple Live 1.13.3 · 08 Nov 2026",
-      "identifier": "Simple Live-release-v1.13.3",
-      "caption": "Simple Live 1.13.3 is available.",
-      "date": "2026-11-08T13:17:59Z",
-      "tintColor": "#24A7EB",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/SimpleLive/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/June6699/dart_simple_live/releases/tag/v1.13.3"
     },
     {
       "appID": "com.llayerlinux.LSX4RuntimeProbe",

@@ -20,11 +20,11 @@
       "tintColor": "#FD7A65",
       "versions": [
         {
-          "version": "1.0.6",
-          "date": "2026-11-28T17:54:27Z",
-          "localizedDescription": "## Reloc v1.0.6\n\n### 更新\n- 新增**手绘轨迹**模式：支持单指在地图上自由描画路径（靠近起点松手自动平滑闭合绕圈，双指可随时平移与缩放地图），适合操场跑步、公园环线等非道路场景。\n- 新增**虚拟摇杆**模式：独立 360° 悬浮摇杆自由漫游，支持实时推杆转向、4 档快捷速度与无级调速，并支持**锁定航向后台巡航**。\n- 新增 **GPX 导入 / 导出**与 **JSON 整库备份**：支持标准 GPX 1.0 / 1.1 轨迹、路线与航点导入导出，以及收藏与路线的 JSON 一键备份导出和去重合并导入。\n- 增强**轨迹模拟**能力：新增目标里程 / 目标圈数自动停止、步行与跑步 `min/km` 配速显示、模拟红绿灯 / 短暂停顿、中段起跑（0%–95%）以及贴路模式长按拖动途经点微调。\n- 全面升级**收藏与路线**管理：新增跨标签关键词搜索、彩色分组标签与数量筛选、备注及经纬度完整编辑、路线矢量缩略图预览与最近记录一键收藏。\n- 增强**远距离（>15 km）定位与防回弹**：选点前自动测距并预警、支持自定义刷新浮窗倒计时（自动 7s / 18s、7s、15s、30s），内置 Surge / Shadowrocket / Loon / Clash 安全防回弹代理规则（仅屏蔽 `gs-loc`，不影响 Apple 地图与搜索），并优化远距离及飞行模式下的刷新唤醒与二次深度倒计时流程。\n- 扩展**海外搜索与自动化**：新增免 API Key 的 OpenStreetMap（Nominatim）搜索兜底；新增「开始收藏路线」「指定坐标定位」原生快捷指令及浮窗开关，支持 `reloc://` URL Scheme 联动。\n- 新增**繁體中文、日本語、한국어**全量多语言支持（现共支持 5 种语言）。\n- 修复中国大陆外与港澳台区域的 GCJ-02 边界判定偏移问题，改用精确中国大陆多边形边界与系统国家码优先判定，确保海外与港澳台坐标零偏移；同时优化轨迹 `$GPGGA` / `$GPRMC` 运动学一致性以提升稳定性。\n- 提示：超过 15 km 的远距离轨迹或定格定位若配合飞行模式使用，建议同时前往系统「设置 → 无线局域网」彻底关闭 Wi-Fi（控制中心仅断开仍会在后台扫描），或搭配设置页内的防回弹规则使用。\n\n---\n\n### What's New\n- **Freehand Route Drawing**: Trace custom paths directly on the map with one finger (release near the start to auto-close smooth loops; pan and zoom with two fingers), ideal for stadium tracks and park circuits.\n- **Virtual Joystick Mode**: Dedicated 360° floating thumb joystick with live steering, 4 speed presets, continuous speed control, and background-safe **Heading Cruise Lock**.\n- **GPX Import/Export & JSON Backup**: Import and export standard GPX 1.0 / 1.1 tracks, routes, and waypoints, plus full JSON backup export and deduplicated merge import for saved places and routes.\n- **Advanced Route Controls**: Added distance/lap auto-stop goals, `min/km` pace display for walking and running, optional simulated brief stops, mid-route start slider (0%–95%), and long-press draggable waypoints on road routes.\n- **Redesigned Saved Places & Routes**: Cross-tab search, color-coded group filter pills, full favorite editor (notes, groups, WGS-84/GCJ-02 coordinates), live vector route thumbnails, one-tap favorite from recents, and quick action menus.\n- **Distant (>15 km) Anti-Snapback & Refresh**: Pre-start distance warning, customizable PiP refresh countdown (`Auto 7s / 18s`, `7s`, `15s`, `30s`), built-in safe proxy rules for Surge / Shadowrocket / Loon / Clash (blocking `gs-loc` only while keeping Apple Maps intact), and improved post-refresh wake-up & Airplane Mode handling.\n- **Search Fallback & Expanded Automation**: Keyless OpenStreetMap (Nominatim) search fallback; new \"Start Saved Route\" and \"Locate at Coordinates\" App Intents with optional PiP toggle, plus `reloc://` URL scheme support.\n- **New Localizations**: Added full Traditional Chinese (`zh-Hant`), Japanese (`ja`), and Korean (`ko`) localizations (5 languages total).\n- **Overseas Coordinate Accuracy & Trajectory Stability**: Replaced the coarse bounding box with an accurate Mainland China polygon + HK/Macau/Kinmen/Matsu exclusions and country-code checks for zero overseas GCJ-02 shift, and aligned `$GPRMC` speed/course with actual `$GPGGA` displacement for smoother tracking.\n- **Tips**: When using Airplane Mode for distant (>15 km) targets, also turn Wi-Fi completely OFF in iOS Settings → Wi-Fi (Control Center still scans in the background), or use the built-in anti-snapback proxy rules.",
-          "downloadURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.6/Reloc.ipa",
-          "size": 4452977,
+          "version": "1.0.7",
+          "date": "2026-11-29T08:58:46Z",
+          "localizedDescription": "## Reloc v1.0.7\r\n\r\n### 更新\r\n\r\n- **内部地图方向箭头跟随**：Apple 地图与自绘瓦片地图（OSM / ArcGIS / 卫星）在轨迹模拟、虚拟摇杆及中段起跑预览时自动切换为可旋转方向箭头标点，实时随轨迹前进航向旋转（Apple 地图双指旋转视角时同步保持方向锁定）。\r\n- **手绘轨迹支持续画与分段撤销**：单指画完一节后支持保留绘图态，双指平移或缩放地图后可从蓝色终点磁吸续接下一节（靠近最初绿色起点松手自动闭合绕圈），退出绘图后也提供独立「续画」入口，撤销升级为最多 20 层分段撤销栈。\r\n- **轨迹模拟自由调节配速**：步行与跑步模式下支持按配速（步进 `5s/km`）直接滑动及 `-` / `+` 微调；点击配速或速度胶囊可在模拟前与模拟中途实时打开自由配速面板，支持精确到 1 秒的「分 / 秒」调节、常用配速一键切换及 `km/h` 直接输入。\r\n- **页面内一键切换预设路线**：轨迹卡片新增横向已保存预设快捷栏，一键切换已保存路线及对应配速、循环与停靠目标配置，标题栏右侧新增独立书签按钮快速保存当前路线。\r\n- **拟真卫星遥测与 EGM96 大地水准面**：在 `$GPGGA` / `$GPRMC` 报文中引入随时间自然缓慢波动的卫星数、HDOP、微漂移速度/航向与内置 EGM96 全球大地水准面起伏值，并新增 Stash 防回弹代理规则支持。\r\n- **新增阿拉伯语支持与动态 RTL 排版**：新增完整阿拉伯语（`ar`）界面与系统权限本地化（现共支持 6 种语言），修复阿拉伯语与其他语言动态切换后界面及画中画引导页未及时反转排版方向的问题；同步提供中 / 英 / 日 / 阿四语 README 与完整常见问题说明。\r\n\r\n---\r\n\r\n### What's New\r\n\r\n- **Directional Heading Arrow on Internal Maps**: Both Apple Maps and custom Web Mercator tile maps (OSM / ArcGIS / Satellite) now switch to a smoothly rotating directional arrow puck during trajectory simulation, joystick roaming, and mid-route start previews, staying aligned with movement bearing (including when rotating Apple Maps).\r\n- **Freehand Stroke Continuation & Multi-Segment Undo**: Stay in drawing mode after finishing a stroke to pan/zoom with two fingers and magnetically continue drawing from the blue tail dot (or return to the green start dot to close a loop), plus a dedicated Continue button on the route card and a 20-step segment undo stack.\r\n- **Free Pace & Speed Adjustment**: Walking and running modes now use a pace-native slider (`5s/km` steps) with `-` / `+` fine-step buttons; tap the pace/speed pill before or during live simulation to open the custom pace editor with 1-second minute/second controls, quick pace chips, and direct `km/h` input.\r\n- **In-Page One-Tap Preset Switcher**: Added a horizontal saved-presets strip directly inside the route card to switch saved routes (along with their pace, loop, and goal settings) in one tap, plus a direct bookmark button in the card header.\r\n- **Realistic NMEA Telemetry & EGM96 Geoid**: Synthesizes smoothly varying satellite counts, HDOP, subtle velocity/course drift, and accurate EGM96 geoid separation in `$GPGGA` / `$GPRMC` sentences, and adds Stash proxy rules for anti-snapback.\r\n- **Arabic Localization & Dynamic RTL/LTR Switching**: Added full Arabic (`ar`) localization (6 languages total) with live RTL/LTR layout switching across both the app UI and PiP refresh guide, plus synchronized Chinese, English, Japanese, and Arabic READMEs with expanded FAQs.",
+          "downloadURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.7/Reloc.ipa",
+          "size": 4749498,
           "minOSVersion": "17.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "dev.reloc.ios",
-      "title": "Reloc 1.0.6 · 28 Nov 2026",
-      "identifier": "Reloc-release-v1.0.6",
-      "caption": "Reloc 1.0.6 is available.",
-      "date": "2026-11-28T17:54:27Z",
+      "title": "Reloc 1.0.7 · 29 Nov 2026",
+      "identifier": "Reloc-release-v1.0.7",
+      "caption": "Reloc 1.0.7 is available.",
+      "date": "2026-11-29T08:58:46Z",
       "tintColor": "#FD7A65",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Reloc/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Reukix/Reloc/releases/tag/v1.0.6"
+      "url": "https://github.com/Reukix/Reloc/releases/tag/v1.0.7"
     }
   ]
 }

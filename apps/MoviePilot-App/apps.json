@@ -21,11 +21,11 @@
       "tintColor": "#8844F6",
       "versions": [
         {
-          "version": "2.0.14",
-          "date": "2026-11-29T05:18:21Z",
-          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.14`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **原生动图播放**：三端统一图片链路支持 GIF、动态 WebP 等动画；APNG 按系统解码能力播放或显示首帧，离屏暂停并保留鉴权与缓存。\n- **最新入库显示未看集数**：三端剧集海报优先显示当前媒体服务器用户的真实未看集数，明确看完时显示勾选，未知时隐藏。需同步更新包含 [MoviePilot #7649](https://github.com/jxxghp/MoviePilot/pull/7649) 的后端。\n- **插件弹窗方便关闭**：iOS Vue 联邦插件弹窗始终显示顶部下拉横杠，没有关闭按钮的插件也能下拉退出。\n- **通行密钥在应用内认证**：修复 Android 直接跳转外部浏览器的问题，改用系统认证标签页；鸿蒙先打开应用内认证页，系统不支持时可手动选择浏览器重试。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.14` | `MoviePilot-2.0.14-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.14` | `MoviePilot-2.0.14-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.14` | `MoviePilot-2.0.14-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.14` | `MoviePilot-2.0.14-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[e177f22098eb4212b3869456dfd9fe7198e2652c](https://github.com/jxxghp/MoviePilot-App/commit/e177f22098eb4212b3869456dfd9fe7198e2652c)。",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.14/MoviePilot-2.0.14-ios-unsigned.ipa",
-          "size": 52202591,
+          "version": "2.0.15",
+          "date": "2026-11-29T11:07:41Z",
+          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.15`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **媒体库显示真实未看集数**：三端剧集与季海报按当前绑定账号显示已入库单集的真实未看数量，与最新入库一致；正数优先于已观看勾选，未知状态不推断为看完。\n- **单集支持手动标记观看状态**：媒体库单集可标记或取消已播放；已播放条目的剧照右下角显示绿色勾选，操作成功后刷新相关页面。\n- **继续观看直接续播**：从继续观看入口播放时默认恢复历史进度，无需再选择；起播前完成定位，修复先播放片头再跳转的问题。\n- **播放器快捷切换上下集**：有多集播放队列时，中央前进／后退 10 秒按钮改为上一集／下一集，队列边界自动禁用。\n\n配套后端请更新至包含 [#7651](https://github.com/jxxghp/MoviePilot/pull/7651)、[#7652](https://github.com/jxxghp/MoviePilot/pull/7652) 与 [#7654](https://github.com/jxxghp/MoviePilot/pull/7654) 的版本：补齐当前账号的媒体库观看状态与未看计数、修复部分 Emby 实例最近入库加载失败，并提供手动标记接口。媒体服务器不支持或未返回计数时，客户端保持未知状态，不制造数字。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.15` | `MoviePilot-2.0.15-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.15` | `MoviePilot-2.0.15-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.15` | `MoviePilot-2.0.15-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.15` | `MoviePilot-2.0.15-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[a43d0d4b1c7a536e5ae2d46f4504daa9b2e79a98](https://github.com/jxxghp/MoviePilot-App/commit/a43d0d4b1c7a536e5ae2d46f4504daa9b2e79a98)。",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.15/MoviePilot-2.0.15-ios-unsigned.ipa",
+          "size": 52234418,
           "minOSVersion": "17.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "org.moviepilot.app",
-      "title": "MoviePilot 2.0.14 · 29 Nov 2026",
-      "identifier": "MoviePilot-release-v2.0.14",
-      "caption": "MoviePilot 2.0.14 is available.",
-      "date": "2026-11-29T05:18:21Z",
+      "title": "MoviePilot 2.0.15 · 29 Nov 2026",
+      "identifier": "MoviePilot-release-v2.0.15",
+      "caption": "MoviePilot 2.0.15 is available.",
+      "date": "2026-11-29T11:07:41Z",
       "tintColor": "#8844F6",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
       "notify": true,
-      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.14"
+      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.15"
     }
   ]
 }

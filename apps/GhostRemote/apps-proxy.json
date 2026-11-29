@@ -20,11 +20,11 @@
       "tintColor": "#009051",
       "versions": [
         {
-          "version": "1.6.42",
-          "date": "2026-11-29T06:10:30Z",
-          "localizedDescription": "iGhostVT 1.6.42 lets Ghost Remote's bottom edge sit just above the Home indicator on an iPad and an iPhone Duo; it connects to devices on any 1.6 release.\n\n- In the sidebar layout, the terminal's last row and the settings gear now end as far above the Home indicator as the tab bar's capsule stands below the status bar, 16 pt on an iPad, instead of leaving a wider empty band at the bottom. The part of a row the terminal cannot fill now goes above the first row instead of below the last.\n- On an iPhone Duo's inner display held sideways, where there is no Home indicator, the terminal and sidebar now run past the unused bottom inset.\n- The phone layout, Mac, and any layout with the keyboard up are unchanged.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.6.42-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.6.42.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.6.42/GhostRemote-1.6.42.ipa",
-          "size": 7316184,
+          "version": "1.6.43",
+          "date": "2026-11-29T13:50:49Z",
+          "localizedDescription": "iGhostVT 1.6.43 teaches Check for Updates to read releases by their build number, so it keeps finding the updates that follow; it connects to devices on any 1.6 release.\n\n- Releases after this one keep the version 1.6.43 and raise only the build, tagged like `v1.6.43-456`. Check for Updates in Settings ▸ Advanced, the Mac's Check for Updates… menu item, `ighostvt-cli update`, and updating a paired Mac from another device now compare the version and then the build, so they offer those releases. On 1.6.42 and earlier they would have said iGhostVT is up to date.\n- When iGhostVT is up to date, the message names its build too, as in 1.6.43-455, and so does the version listed for a paired Mac.\n- Nothing else changes: the APT repository and AltStore deliver updates as before.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.6.43-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.6.43.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.6.43/GhostRemote-1.6.43.ipa",
+          "size": 7320068,
           "minOSVersion": "15.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.6.42 · 29 Nov 2026",
-      "identifier": "Ghost Remote-release-v1.6.42",
-      "caption": "Ghost Remote 1.6.42 is available.",
-      "date": "2026-11-29T06:10:30Z",
+      "title": "Ghost Remote 1.6.43 · 29 Nov 2026",
+      "identifier": "Ghost Remote-release-v1.6.43",
+      "caption": "Ghost Remote 1.6.43 is available.",
+      "date": "2026-11-29T13:50:49Z",
       "tintColor": "#009051",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
       "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.42"
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.43"
     }
   ]
 }
