@@ -425,6 +425,7 @@
       button.disabled = !data;
     });
     $("#mode-note").textContent = t(state.mirror ? "hero.modeMirror" : "hero.modeDirect");
+    syncUmamiMode();
     if (!data) $("#hero-meta").textContent = t("load.loading");
   }
 
@@ -1069,6 +1070,7 @@
         "data-subscribe": app.bundleID,
         "data-umami-event": "Add single source",
         "data-umami-event-app": app.name,
+        "data-umami-event-mode": state.mirror ? "mirror" : "direct",
         "aria-label": t("card.add") + " — " + app.name
       },
       svgIcon(PLUS_ICON, 12),
@@ -1131,9 +1133,11 @@
   // ones already on screen instead of rebuilding the grid, which would throw
   // away the reader's place in it (and restart the rail's drift).
   function refreshSubscriptions() {
+    const mode = state.mirror ? "mirror" : "direct";
     for (const link of document.querySelectorAll("[data-subscribe]")) {
       const app = appById.get(link.dataset.subscribe);
       if (app) link.href = addSourceLink(subscribeURL(app));
+      link.setAttribute("data-umami-event-mode", mode);
     }
   }
 
@@ -1149,7 +1153,8 @@
           rel: "noopener",
           "data-subscribe": app.bundleID,
           "data-umami-event": "Add single source",
-          "data-umami-event-app": app.name
+          "data-umami-event-app": app.name,
+          "data-umami-event-mode": state.mirror ? "mirror" : "direct"
         },
         svgIcon(PLUS_ICON, 14),
         h("span", { text: t("card.add") })
@@ -1523,6 +1528,12 @@
     applyData();
     refreshSubscriptions();
     if (state.modalId) renderModalBody();
+  }
+
+  function syncUmamiMode() {
+    const mode = state.mirror ? "mirror" : "direct";
+    const addAll = $("#add-all");
+    if (addAll) addAll.setAttribute("data-umami-event-mode", mode);
   }
 
   function initState() {
