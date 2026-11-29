@@ -26,11 +26,11 @@
       "tintColor": "#27282A",
       "versions": [
         {
-          "version": "4.6.1",
-          "date": "2026-11-20T23:42:35Z",
-          "localizedDescription": "# What's New in Mori 4.6.1\r\n\r\n### New Features & Enhancements\r\n\r\n* **Direct iOS Camera Roll Save (#27)**: Added native Photos framework integration (`saveToCameraRoll`) in AppDelegate to save downloaded videos and photos directly to iOS Camera Roll without third-party dialogs.\r\n* **Full Spanish (es) Localization (#30)**: Added complete Spanish language translation across app UI, tools, settings, and documentation.\r\n* **Chinese Share Link Extraction (#26)**: Added parser preserving extraction codes from Chinese cloud drive and media share captions (Quark, UC, Baidu, 115, Lanzou).\r\n* **Multilingual Documentation**: Added localized README and installation guides for Indonesian (`id`), Simplified Chinese (`zh-CN`), and Spanish (`es`) with interactive language switchers.\r\n* **Full i18n Key Synchronization**: Synchronized all 9 locale dictionaries to 630 translation keys and added native Android Indonesian string resources (`values-in`).\r\n\r\n### Bug Fixes & Scraper Repairs\r\n\r\n* **iOS Auto-Zoom on Input Focus (#31)**: Enforced 16px font sizing and locked viewport scale to prevent WebKit auto-zooming when tapping the input or paste bar.\r\n* **Bilibili Akamai 403 & Stream Headers (#31)**: Injected required Referer (`https://www.bilibili.com/`) and User-Agent headers on Akamai CDN streams, removed universal byte-range header to prevent broken HTTP 206 responses, and added HTML error page detection to stop saving corrupt error responses.\r\n* **Mori CLI Playlist Downloads**: Fixed playlist downloads and dynamic version resolution in `@coflyn/mori` (v1.2.2).\r\n\r\n### Performance & Reliability\r\n\r\n* **History & Gallery Memory Optimization**: Cached video thumbnails directly to disk via Filesystem, added paginated progressive rendering for large media lists, and removed redundant background scanning loops.\r\n\r\n**Full Changelog**: https://github.com/coflyn/Mori/compare/v4.6.0...v4.6.1",
-          "downloadURL": "https://github.com/coflyn/Mori/releases/download/v4.6.1/Mori-v4.6.1-iOS-Unsigned.ipa",
-          "size": 2214932,
+          "version": "4.7.0",
+          "date": "2026-11-28T23:53:24Z",
+          "localizedDescription": "# What's New in Mori 4.7.0\r\n\r\n### New Features & Enhancements\r\n\r\n* **Multi-Link Destination Resolver**: Upgraded resolver into universal Link Resolver supporting Safelinku (`sfl.gl`, `sfl.ink`), Move2Link (`move2link.co`, `move2link.com`), Boost.ink, and generic `.ink` shortlinks with instant direct extraction and client-side base64 decoding.\r\n* **Images to PDF Tool (`img2pdf`)**: Combine multiple photos (JPG, PNG, WebP) into a single PDF with Fit (Original) and A4 presets via `pdf-lib`.\r\n* **PDF to Images Tool (`pdf2img`)**: Render PDF document pages into high-resolution JPG or PNG images with 1.5x and 2.0x HD scale presets via `pdf.js`.\r\n* **Offline Video Compressor Tool**: 100% client-side video compressor using Canvas 2D downscaling and MediaRecorder bitrate regulation (Low, Medium, High, and Custom presets) with zero WASM/FFmpeg dependencies and accurate MP4/WebM duration header patching (`patchMediaDuration`).\r\n* **Offline Video FPS Converter Tool**: Hardware-accelerated video frame rate converter supporting 15, 24, 30, 60, and custom 1–120 FPS via canvas stream recording with Web Audio API pass-through.\r\n* **Copy Caption Button**: Added `#copyCaptionBtn` next to result title to copy full raw post captions/titles (including hashtags and emojis) directly to clipboard with visual checkmark feedback.\r\n* **Central Kurdish (ckb) Localization (#34)**: Added Central Kurdish (کوردی / Sorani) translation across 680+ keys with full RTL (Right-to-Left) layout support.\r\n\r\n### Bug Fixes & Scraper Repairs\r\n\r\n* **TikTok Server 1 (TikTokIO) Endpoint**: Migrated deprecated TikTokIO endpoint `/api/v1/tk/html` to new `/api-tik/html`.\r\n* **Facebook SnapSave Parser**: Removed render row filtering in SnapSave scraper so direct download links with class `render` are properly extracted.\r\n* **YouTube Server 2 (ytmp3.gl) HTTP 403**: Updated Server 2 default API key to resolve 403 authorization error.\r\n* **Settings & Language Dropdown Viewport Clipping (#33)**: Added maximum height limit with scrollable container to language dropdown to prevent off-screen flip and layout clipping.\r\n\r\n### Performance & Reliability\r\n\r\n* **Scrapers Bundle v8**: Upgraded core scrapers bundle with browser CORS preflight headers sanitization and live hot-reload support.\r\n* **Duration Header Injection**: Native seekable duration header patching (`patchMediaDuration`) for MP4 (`mvhd`/`tkhd`/`mdhd`) and WebM (EBML Segment Info Duration) ensuring proper seekable metadata in system galleries and video players.\r\n\r\n**Full Changelog**: https://github.com/coflyn/Mori/compare/v4.6.1...v4.7.0",
+          "downloadURL": "https://github.com/coflyn/Mori/releases/download/v4.7.0/Mori-v4.7.0-iOS-Unsigned.ipa",
+          "size": 2257092,
           "minOSVersion": "14.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.mori.downloader",
-      "title": "Mori 4.6.1 · 20 Nov 2026",
-      "identifier": "Mori-release-v4.6.1",
-      "caption": "Mori 4.6.1 is available.",
-      "date": "2026-11-20T23:42:35Z",
+      "title": "Mori 4.7.0 · 28 Nov 2026",
+      "identifier": "Mori-release-v4.7.0",
+      "caption": "Mori 4.7.0 is available.",
+      "date": "2026-11-28T23:53:24Z",
       "tintColor": "#27282A",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mori/images/news.webp",
       "notify": true,
-      "url": "https://github.com/coflyn/Mori/releases/tag/v4.6.1"
+      "url": "https://github.com/coflyn/Mori/releases/tag/v4.7.0"
     }
   ]
 }

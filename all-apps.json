@@ -19,11 +19,11 @@
       "tintColor": "#0A84FF",
       "versions": [
         {
-          "version": "2.5",
-          "date": "2026-11-27T07:11:04Z",
-          "localizedDescription": "## 更新内容\n\n- version.json：2.5 更新说明\n- 编辑 App：更换图标菜单加入「从 App Store 搜索」（iOS / 安卓 / 网页）。打开即用当前名称搜索，改名后防抖再搜；点结果立刻显示图标，并按添加流程下载、缩成 128px 保存；取消不改动；没有结果显示「没有找到」，断网显示「网络不可用」；图标下载中暂不能保存，下载失败保留原图标\n- 安卓：弹出页上滑时不画阴影（整屏圆角层的 20dp 阴影每帧重算），停稳后随玻璃一起淡入\n- iOS：切回「全部 App」时分类标签仍会闪成灰白块（录屏确认是页面已显示后玻璃重新生成），未选中标签改用平面玻璃底色、不再用实时 glassEffect；同时恢复 fad995e（关系图页切换主题用定格位图，之前误以为是它导致闪烁而撤回）\n- 安卓：弹出页上滑一直有点卡（液态玻璃之前就有）。加入 profileinstaller，安装时就装好 Compose / Material3 自带的 baseline profile；蓝奏云侧载的 APK 拿不到 Play 的云端配置，之前 Compose 长期以解释 / JIT 运行\n- 安卓：弹出页上滑卡顿（滑动时每帧都对整屏背景重新模糊 + 透镜着色器）。弹出页移动 / 拖动时先用不透明底色，停稳后 0.22 秒淡入液态玻璃；标签栏不变\n- 撤回 fad995e：drawHierarchy 画不出液态玻璃，定格图和屏幕不一致，切换主题时反而闪烁；恢复 snapshotView\n- iOS：关系图页切换白天 / 夜间会闪一下直接变黑（snapshotView 是实时镜像，不是定格画面），改为 drawHierarchy 渲染一张定格位图再做圆形展开\n- iOS 分类管理：拖动排序后点分类改名会卡住（列表常驻编辑模式 + 行内按钮弹文本框 alert）。改为右上角「排序 / 完成」切换排序模式，平时点分类改名、左滑删除；改名 / 添加用小弹页，输入框自动聚焦，名字不行就在原地提示\n- 自定义分类：默认加入「生活」（美团 / 饿了么 / 大众点评归入）；设置 › 分类管理 可添加、改名（用到它的 App 一起改）、删除（App 移到「其他」）、拖动排序，「其他」固定在最后；分类表存在同步数据里（categories + categoriesAt，同步取最近改过的一方，账号用到但表里没有的分类补在末尾）；编辑 App 的分类选择里加「编辑分类…」；全部 App 分组、筛选、添加 App 分组、分享图都按这个顺序；备份 / 恢复点 / 导入带上分类；App Store 的 Lifestyle / 美食佳饮 归入生活（仅在没有更具体的分类时）\n- WebDAV：首次开启坚果云报「找不到这个目录」（坚果云对还没建的 AccountAtlas 文件夹返回 409 而不是 404，读取时 409 也按「还没有文件」处理，随后自动建目录）\n- WebDAV 支持任意服务器：不再预填坚果云地址，改为一排预设（坚果云 / 群晖 NAS / Nextcloud / AList / InfiniCLOUD / Koofr / pCloud / 自定义），点了只填服务器地址；模板地址点后聚焦让用户改主机，没改完会提示；401 等错误不再默认说坚果云；局域网 NAS 可用 http（iOS 仅加 NSAllowsLocalNetworking，安卓仅允许 IP / .local / 单段主机名走 http，外网提示用 https）\n- WebDAV 同步（iOS / 安卓）：同步方式可选 GitHub Gist / Gitee / WebDAV（默认坚果云 dav.jianguoyun.com/dav/，需第三方应用密码）；文件存于 <服务器>/AccountAtlas/atlas.enc.json，与 Gist 同一加密格式和合并逻辑，ETag + If-Match 防覆盖；网页版仍只支持 Gist（坚果云无 CORS），加一行说明\n- iOS：关系图右侧 App 小块偶尔点了没反应 / 延迟（空白处取消聚焦改为底层图层，不再和节点按钮抢手势）；读数据时去掉重复 id，防止列表因重复 id 闪退\n- iOS：从关系图切回「全部 App」时分类标签闪白（iOS 26 液态玻璃不能在半透明父视图里绘制，切页改为只滑入不淡入；标签玻璃合并为一组）\n- 安卓：Liquid Glass 液态玻璃（底部标签栏、弹出页、对话框）\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v2.4...v2.5",
-          "downloadURL": "https://github.com/Ckxkx/account-atlas/releases/download/v2.5/Atlas.ipa",
-          "size": 4468980,
+          "version": "2.6",
+          "date": "2026-11-29T04:50:31Z",
+          "localizedDescription": "## 更新内容\n\n- 卡片背景：去掉官方背景（删除 b1–b3 三张图片，三端登记清空，编号作废不再复用），只保留「无」和自己上传的图片；网页缓存 atlas-v32；version.json 写好 2.6 更新说明\n- iOS：首页 RootView 的 body 拆成几段（标签页 / 浮层 / 弹窗 / 启动时），修复加入启动画面后 Xcode 26 报「表达式过于复杂、无法在合理时间内完成类型检查」导致 iOS 编译失败\n- 卡片背景：加入 3 张官方背景（b1 人民大会堂、b2 海绵宝宝、b3 蜡笔小新，1200×757 JPEG，去掉 EXIF，每张 ≤150 KB），三端登记同一组编号；网页部署带上 backgrounds/\n- 启动画面「星图点亮」（iOS / 安卓）：图标居中在页面底色上（跟随系统浅色 / 深色），几条细星座线和小星点从图标向外画出并淡入（约 0.8 秒），图标 0.92→1 放大并带柔光，随后整体淡出进入首页；总长 ≤1.2 秒，点一下跳过\n- 网页：新建身份的 5 个选项（邮箱 手机号 微信 QQ Facebook）放不下时换行，不再挤在一行\n- 安卓：桌面小组件「账号星图」——只显示 App 图标（够高时下面加「账号星图」），可横竖自由缩放（最小 40dp，默认 1×1，最大 600dp），图标按比例缩放居中、圆角和启动器图标一致；点一下打开 App。经典 RemoteViews AppWidgetProvider（不用 Glance）；Android 12+ 用 previewLayout，旧版用 previewImage；圆角图标在构建时从 icon-src 生成\n- Facebook 登录身份（网页 / iOS / 安卓）：和微信、QQ 一样作为登录卡（provider \"facebook\"）\n- 卡片背景：合并 iOS 与安卓；网页缓存 atlas-v29\n- 卡片背景（安卓）：钱包卡可换成官方背景或自己的图片；身份表单「卡片背景」（无 / 官方 / 我的图片 / 其他设备上的图片 / 从相册选，实时预览，保存才生效）；自己的图片裁成 1.586:1、1080 宽、JPEG 82，按内容编号存在 filesDir/pics，启动时清掉没人用的；WebDAV 同步时加密上传 / 下载图片（pics/<id>.bin，失败不算同步出错）；Gist / Gitee 不带图片；构建时把仓库 backgrounds/ 打进 assets\n- 卡片背景（iOS）：卡片可换成官方背景或自己的图片；自己的图片按内容编号存在 Application Support/pics，启动时清理没人用的；WebDAV 同步时加密上传 / 下载图片（AccountAtlas/pics/<id>.bin），Gist / Gitee 不带图片；编辑身份在卡面后加「卡片背景」；ios.yml 把 backgrounds/ 打进 App\n- 卡片背景：官方背景统一放在 backgrounds/\n- 卡片背景（网页）：卡片可换成官方背景或自己的图片；官方背景按编号同步，自己的图片只存本浏览器（按内容编号），网页版不同步图片；设计文档 docs/card-backgrounds.md\n- 网页关系图：按 App 的排法重排。卡片按邮箱 / 手机号 / 微信 QQ 分组从上往下排（64 高、间距 12、组间 30），不再按右侧 App 居中后再推开——原来的推开只比累计下限，不比上一张，导致主力手机号压住开发专用、卡片之间空隙忽大忽小；右侧改成 46 高的玻璃小块、30px 图标；卡片头部改成 图标 + 数量 + Apple/尾号 标签靠左，手机号卡片切 SIM 角；连线粗细透明度与 App 一致\n- 安卓：Android 11 上点「+」和「…」闪退（用户反馈 vivo V2046A，2.5）\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v2.5...v2.6",
+          "downloadURL": "https://github.com/Ckxkx/account-atlas/releases/download/v2.6/Atlas.ipa",
+          "size": 4720976,
           "minOSVersion": "17.0"
         }
       ]
@@ -700,11 +700,11 @@
       "tintColor": "#FE2C55",
       "versions": [
         {
-          "version": "1.7.5",
-          "date": "2026-11-26T20:01:46Z",
-          "localizedDescription": "# DouDuo 1.7.5 · 长视频开头、快进不卡 · 好友消息加载得出来\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 长视频：开头不卡、快进不卡\n- **刚划到长视频不再卡在开头**：以前有时缓冲已经有好几秒，画面还停在第一帧不动，要等十几二十秒。现在内容够了就直接开播。\n- **快进拖完马上接着播**：以前拖到远处，画面会停住不动，要再拖一下才走。现在松手 2 秒内就开始播。\n\n## 信息：好友消息加载得出来了\n- 粉丝私信多的账号，好友的会话以前被挤在后面，一直显示「加载更多会话」却加载不出来。现在点一下会一直往下翻，直到翻出好友会话；翻到底会显示「没有更多会话了」。好友会话太少时，进信息页会自动翻一次。\n- 顶部朋友头像排有时是空的，现在先用最近联系人补上。\n\n## 修复\n- 推荐里刷到直播时偶尔闪退（工单 B48）。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n\n## 验证与仍需确认的边界\n- 长视频开头卡、快进卡：根据作者 iPhone Duo 真机日志修的；快进在模拟器上限速复现过，修前修后对比过，作者真机试过，确认好了很多。\n- 信息页好友会话：作者真机确认能加载出来了。\n- 直播闪退：根据真机崩溃报告修的，没有专门长时间复测。",
-          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v1.7.5/DouDuo-1.7.5-unsigned.ipa",
-          "size": 23627752,
+          "version": "2.0.0",
+          "date": "2026-11-29T04:05:31Z",
+          "localizedDescription": "# DouDuo 2.0.0 · 原生内核 · 全新私信 · 直播与滑动重做 · 问题反馈\n\n包为**未签名 IPA**，需要自行签名安装。\n\n这是 DouDuo 到目前为止改动最大的一版：登录、私信、评论、搜索这些以前靠后台网页转一道的功能，大部分改成了 App 自己直接和抖音通信；推荐流滑动、直播、右侧栏也重新做了一遍。\n\n## 原生内核：更快，更少卡住\n- **登录只留原生方式**：扫码登录、手机号验证码登录都由 App 自己完成，不再经过网页。扫码后需要短信二次验证的账号，会在 App 里直接输验证码。二维码过期会自动换新码。\n- **评论、点赞、收藏、推荐、搜索、主页**等接口改为 App 直连，不用等后台网页加载好，打开更快；被抖音要求安全验证时，会弹出官方验证页，通过后自动继续。\n- **多账号切换更稳**：切换时整份换回该账号的登录状态，切来切去不会再被要求重新登录。退出账号会清掉本机记录。\n\n## 私信：全新原生界面\n- 会话列表直接读取，不用等网页、不用往下翻；好友和陌生人分得更准，列表 15 秒自动同步。\n- 聊天记录原生显示：文字、表情、图片、视频卡片、团购和地点卡片，带时间分隔，往上滑加载更早的消息，再次打开秒出。\n- 私信里的图片能正常显示了。\n\n## 推荐流：滑动重做\n- 改成三页分页，滑动时主线程更轻，跟手、不掉帧；页面停稳那一刻就出画面，声音无缝衔接上一条。\n- 转屏、折叠屏开合后自动对齐到当前这一条，不再露出相邻视频。\n- 视频超过 0.8 秒没出画面，会自动换一种解码方式重试。\n\n## 直播：划到就播\n- 切台时提前在后台准备好下一个直播间，划过去基本没有等待；低电量、用流量或手机发热时改为只预载一张封面，省电。\n- 更多直播间能用更快的线路起播，出画从过去的 2–7 秒缩短到 2 秒以内。\n- 推荐里的直播卡点进直播间，沿用正在播的画面，不再重新连接。\n- 直播卡显示本场看过的人数；语音直播显示封面。\n- 直播间：新增铺满开关，弹幕行数固定，进房自动隐藏状态栏；弹幕里显示礼物和表情徽章。\n- 修复：退出直播间偶尔卡死、铺满后画面越缩越小。\n\n## 界面\n- **右侧栏统一**：推荐视频、直播卡、直播频道用同一套胶囊按钮，大小与 GuoDuo 一致。\n- **环境光**：视频两侧加镜像倒影，光从视频边缘向外扩散，换帧时平滑过渡。\n- **经典模式**：底部改成文字导航，新增沉浸按钮；顶部频道居中均分；标题可两行展开。\n- **设置页精简**：改成图标行样式，去掉「高级设置」，常用项保留默认值。\n\n## 新增：问题反馈\n- 「更多 → 设置 → 问题反馈」可以直接把问题发给开发者：机型和系统版本自动填好，可以附截图和一段录屏（超过 10MB 自动压缩），可选附带操作日志（抖音昵称会先换成代号）。\n- 「我的反馈」里能看到处理进度和开发者回复；开发者没能复现时，可以补充说明或补一段录屏。\n- 只有点「提交」时才会发送，隐私说明已同步更新。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n\n## 验证\n- 原生登录、私信、推荐流滑动、直播、经典模式、环境光、多账号切换、问题反馈：作者在 iPhone Duo 和 iPhone Air 上真机验证过。\n- 抖音风控会变：个别账号仍可能被要求安全验证，按提示完成即可。",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v2.0.0/DouDuo-2.0.0-unsigned.ipa",
+          "size": 24707836,
           "minOSVersion": "26.0"
         }
       ]
@@ -964,11 +964,11 @@
       "tintColor": "#009051",
       "versions": [
         {
-          "version": "1.6.41",
-          "date": "2026-11-24T08:59:44Z",
-          "localizedDescription": "iGhostVT 1.6.41 includes the MCP server helper in Mac self-update signature checks and in the Mac install and update scripts; it connects to devices on any 1.6 release.\n\n- Mac self-updates checked the Developer ID team signature of `ighostvtd`, `ighostvtd-io`, `ighostvtd-remote` and `ighostvt-cli`, but omitted `ighostvt-mcp`. The updater now verifies `ighostvt-mcp` on its own alongside the other bundled helpers before installing an update.\n- `Scripts/mac-update-from-github.sh` now re-signs and stops `ighostvt-mcp` when replacing an installed Mac bundle, and `Scripts/mac-install.sh` stops `ighostvt-mcp` alongside the other helpers during an in-place Mac upgrade.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.6.41-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.6.41.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.6.41/GhostRemote-1.6.41.ipa",
-          "size": 7304124,
+          "version": "1.6.42",
+          "date": "2026-11-29T06:10:30Z",
+          "localizedDescription": "iGhostVT 1.6.42 lets Ghost Remote's bottom edge sit just above the Home indicator on an iPad and an iPhone Duo; it connects to devices on any 1.6 release.\n\n- In the sidebar layout, the terminal's last row and the settings gear now end as far above the Home indicator as the tab bar's capsule stands below the status bar, 16 pt on an iPad, instead of leaving a wider empty band at the bottom. The part of a row the terminal cannot fill now goes above the first row instead of below the last.\n- On an iPhone Duo's inner display held sideways, where there is no Home indicator, the terminal and sidebar now run past the unused bottom inset.\n- The phone layout, Mac, and any layout with the keyboard up are unchanged.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.6.42-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.6.42.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.6.42/GhostRemote-1.6.42.ipa",
+          "size": 7316184,
           "minOSVersion": "15.0"
         }
       ]
@@ -1013,11 +1013,11 @@
       "tintColor": "#EE3B45",
       "versions": [
         {
-          "version": "1.0.1",
-          "date": "2026-11-26T16:49:45Z",
-          "localizedDescription": "# GuoDuo 1.0.1\n\n## 修复\n- 修复每部剧只显示前 3 集的问题：红果官网收紧了分集列表，现在改从红果 App 接口取完整分集，所有集数都能看到、都能播。\n\n## 播放\n- 边下边播：点开一集，文件头一到就开始播，不用等整集下完；往后拖到还没下到的地方也能接着播。\n- 上滑下一集更顺：下一集提前准备好，滑过去直接接上，不再闪黑、不再先铺满再缩回。\n- 滑动切集时不再闪出暂停键和标题（极简模式同样）。\n- 折叠屏外屏：横竖屏切换不再从头播放，竖屏转横屏不再黑一下。",
-          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.0.1/GuoDuo-1.0.1-unsigned.ipa",
-          "size": 5439351,
+          "version": "1.1.0",
+          "date": "2026-11-29T03:59:05Z",
+          "localizedDescription": "# GuoDuo 1.1.0 · 清晰度调节 · 问题反馈 · 普通投屏\n\n## 新增：清晰度调节\n- 播放页「更多」里可以选清晰度：自动（按网速）/ 1080P / 720P / 480P / 360P，选一次全局记住，预下载和推荐也按它取。\n- 这一集没有你选的档位时，自动用最接近的更高一档。\n\n## 新增：问题反馈\n- 「我的 → 设置 → 问题反馈」可以直接把问题发给开发者：机型和系统版本自动填好，可以附截图和一段录屏（超过 10MB 自动压缩），可选附带播放日志。\n- 「我的反馈」里能看到处理进度和开发者回复，有新进度会提示；开发者没能复现时，可以补充说明或补一段录屏。\n- 只有点「提交」时才会发送，新增隐私说明（PRIVACY.md）写明会发送哪些内容。\n\n## 投到电视\n- 没有绑定 GuoDuo TV 时也能投屏：支持 AirPlay 和 DLNA 电视，投出去后手机可以继续看别的剧。\n\n## 播放\n- 播放时屏幕常亮，暂停或离开播放页后恢复自动锁屏。\n- 极简模式：播放时隐藏顶部频道，暂停时显示；沉浸式：隐藏顶部频道，退出键只在暂停时出现。\n\n## 适配\n- 直板 iPhone：推荐页顶部频道不再被灵动岛和状态栏挡住。",
+          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.1.0/GuoDuo-1.1.0-unsigned.ipa",
+          "size": 5847328,
           "minOSVersion": "18.4"
         }
       ]
@@ -1377,11 +1377,11 @@
       "tintColor": "#14C8F5",
       "versions": [
         {
-          "version": "1.0.47",
-          "date": "2026-11-28T13:28:53Z",
-          "localizedDescription": "**弹窗与动画**\n\n- 评论输入框和发弹幕输入栏改用系统键盘机制：输入框跟着键盘一起升起和收回，不再跳动、错位或留白；表情、更多、弹幕样式面板直接换到键盘的位置，切换时工具栏不动，点文字即可切回键盘。\n- 评论详情、对话列表、选集、更多内容、展开的播放列表改为系统面板：停在播放器下方，视频保持可见，可下拉关闭，进入下一级也有系统动画。\n- 直播间竖屏的高能用户、醒目留言、弹幕屏蔽等面板，以及动态页的 UP 主面板，改为系统面板。\n- 下拉刷新改为系统样式。\n- 图片查看器改用系统分页滑动；观看历史和云收藏的搜索改为系统搜索框；多选和保存操作栏改为系统底部工具栏。\n- 全屏发弹幕面板打开时，键盘与面板同时弹出。\n\n**更新提醒**\n\n- 修复 GitHub 版不再提醒新版本的问题：回到前台时也会检查（至多每 6 小时一次），提醒不再被其他弹层挡住，GitHub 接口访问失败时改从发布附件读取版本信息。\n\n**搜索**\n\n- 搜索结果各分类页加上左右留白，专栏、直播间、用户和视频结果不再贴边，各页风格统一。\n- 修复切换搜索分类和结果加载时的掉帧。\n\n**播放**\n\n- 修复视频暂停后接续播放时，横版封面一直盖在画面上的问题；竖屏视频不再用横版封面占位。\n\n**iPhone Duo 与大屏**\n\n- 动态页分类栏、视频详情左右分栏的标签栏、搜索结果分类栏、动态详情操作栏改为悬浮液态玻璃胶囊。\n- 动态列表在侧边栏旁留出间隙。\n- 视频详情左右分栏和直播间放大时隐藏系统状态栏。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.47/LiLite-1.0.47-unsigned.ipa",
-          "size": 28875149,
+          "version": "1.0.49",
+          "date": "2026-11-29T06:00:22Z",
+          "localizedDescription": "**弹窗与输入栏动画**\n\n- 弹幕栏、评论输入面板、竖屏视频的弹幕栏和直播间输入栏的开合重做：跟着键盘从屏幕底边升起、一起落下，背后的页面和画面不再被推动。\n- 弹幕样式、表情、更多面板与键盘互换时，输入栏留在原处；键盘滑下露出面板，滑上盖住。\n- 修复评论面板关闭时先往上跳一下的问题。\n- 全屏「更多」侧边抽屉关闭时滑出，不再一帧消失；退出全屏时画面不再黑一下。\n- 应用内小窗关闭时缩小淡出；点弹幕弹出的操作条加上弹出、收回动画。\n\n**点按**\n\n- 修复「弹幕样式」等图标按钮点好几次才有反应的问题：整个按钮都能点，其他同类按钮的点击区一并扩大。\n- 竖屏视频底部的「发个弹幕」整条可点。\n\n**我的**\n\n- 头像上移到顶部，上滑时收进灵动岛，名字收成顶栏标题；下拉刷新的圆环画在头像四周。\n- 观看记录、收藏等卡片重新排版。四个快捷按钮拆掉：历史和收藏从各自卡片进入，稍后再看和离线缓存移到「资料库」。\n- 顶部「我的」标题去掉。\n\n**其他**\n\n- 加回「滚动时隐藏发评论按钮」开关（设置 › 评论设置）。\n- 修复番剧播放特别篇时，「选集」只列出特别篇、没有正片，以及列表滚动时被拉回的问题。\n- 修复专栏、音乐详情正文贴着屏幕边的问题。\n- 动态附加卡片按内容定高，不再多出空白。\n- 下拉刷新圆环的颜色跟随主题色。\n- iPhone Duo：「我的」页适配外屏和展开布局；展开横屏时动态页顶栏去掉多余空白。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.49/LiLite-1.0.49-unsigned.ipa",
+          "size": 29023476,
           "minOSVersion": "17.0"
         }
       ]
@@ -1650,11 +1650,11 @@
       "tintColor": "#27282A",
       "versions": [
         {
-          "version": "4.6.1",
-          "date": "2026-11-20T23:42:35Z",
-          "localizedDescription": "# What's New in Mori 4.6.1\r\n\r\n### New Features & Enhancements\r\n\r\n* **Direct iOS Camera Roll Save (#27)**: Added native Photos framework integration (`saveToCameraRoll`) in AppDelegate to save downloaded videos and photos directly to iOS Camera Roll without third-party dialogs.\r\n* **Full Spanish (es) Localization (#30)**: Added complete Spanish language translation across app UI, tools, settings, and documentation.\r\n* **Chinese Share Link Extraction (#26)**: Added parser preserving extraction codes from Chinese cloud drive and media share captions (Quark, UC, Baidu, 115, Lanzou).\r\n* **Multilingual Documentation**: Added localized README and installation guides for Indonesian (`id`), Simplified Chinese (`zh-CN`), and Spanish (`es`) with interactive language switchers.\r\n* **Full i18n Key Synchronization**: Synchronized all 9 locale dictionaries to 630 translation keys and added native Android Indonesian string resources (`values-in`).\r\n\r\n### Bug Fixes & Scraper Repairs\r\n\r\n* **iOS Auto-Zoom on Input Focus (#31)**: Enforced 16px font sizing and locked viewport scale to prevent WebKit auto-zooming when tapping the input or paste bar.\r\n* **Bilibili Akamai 403 & Stream Headers (#31)**: Injected required Referer (`https://www.bilibili.com/`) and User-Agent headers on Akamai CDN streams, removed universal byte-range header to prevent broken HTTP 206 responses, and added HTML error page detection to stop saving corrupt error responses.\r\n* **Mori CLI Playlist Downloads**: Fixed playlist downloads and dynamic version resolution in `@coflyn/mori` (v1.2.2).\r\n\r\n### Performance & Reliability\r\n\r\n* **History & Gallery Memory Optimization**: Cached video thumbnails directly to disk via Filesystem, added paginated progressive rendering for large media lists, and removed redundant background scanning loops.\r\n\r\n**Full Changelog**: https://github.com/coflyn/Mori/compare/v4.6.0...v4.6.1",
-          "downloadURL": "https://github.com/coflyn/Mori/releases/download/v4.6.1/Mori-v4.6.1-iOS-Unsigned.ipa",
-          "size": 2214932,
+          "version": "4.7.0",
+          "date": "2026-11-28T23:53:24Z",
+          "localizedDescription": "# What's New in Mori 4.7.0\r\n\r\n### New Features & Enhancements\r\n\r\n* **Multi-Link Destination Resolver**: Upgraded resolver into universal Link Resolver supporting Safelinku (`sfl.gl`, `sfl.ink`), Move2Link (`move2link.co`, `move2link.com`), Boost.ink, and generic `.ink` shortlinks with instant direct extraction and client-side base64 decoding.\r\n* **Images to PDF Tool (`img2pdf`)**: Combine multiple photos (JPG, PNG, WebP) into a single PDF with Fit (Original) and A4 presets via `pdf-lib`.\r\n* **PDF to Images Tool (`pdf2img`)**: Render PDF document pages into high-resolution JPG or PNG images with 1.5x and 2.0x HD scale presets via `pdf.js`.\r\n* **Offline Video Compressor Tool**: 100% client-side video compressor using Canvas 2D downscaling and MediaRecorder bitrate regulation (Low, Medium, High, and Custom presets) with zero WASM/FFmpeg dependencies and accurate MP4/WebM duration header patching (`patchMediaDuration`).\r\n* **Offline Video FPS Converter Tool**: Hardware-accelerated video frame rate converter supporting 15, 24, 30, 60, and custom 1–120 FPS via canvas stream recording with Web Audio API pass-through.\r\n* **Copy Caption Button**: Added `#copyCaptionBtn` next to result title to copy full raw post captions/titles (including hashtags and emojis) directly to clipboard with visual checkmark feedback.\r\n* **Central Kurdish (ckb) Localization (#34)**: Added Central Kurdish (کوردی / Sorani) translation across 680+ keys with full RTL (Right-to-Left) layout support.\r\n\r\n### Bug Fixes & Scraper Repairs\r\n\r\n* **TikTok Server 1 (TikTokIO) Endpoint**: Migrated deprecated TikTokIO endpoint `/api/v1/tk/html` to new `/api-tik/html`.\r\n* **Facebook SnapSave Parser**: Removed render row filtering in SnapSave scraper so direct download links with class `render` are properly extracted.\r\n* **YouTube Server 2 (ytmp3.gl) HTTP 403**: Updated Server 2 default API key to resolve 403 authorization error.\r\n* **Settings & Language Dropdown Viewport Clipping (#33)**: Added maximum height limit with scrollable container to language dropdown to prevent off-screen flip and layout clipping.\r\n\r\n### Performance & Reliability\r\n\r\n* **Scrapers Bundle v8**: Upgraded core scrapers bundle with browser CORS preflight headers sanitization and live hot-reload support.\r\n* **Duration Header Injection**: Native seekable duration header patching (`patchMediaDuration`) for MP4 (`mvhd`/`tkhd`/`mdhd`) and WebM (EBML Segment Info Duration) ensuring proper seekable metadata in system galleries and video players.\r\n\r\n**Full Changelog**: https://github.com/coflyn/Mori/compare/v4.6.1...v4.7.0",
+          "downloadURL": "https://github.com/coflyn/Mori/releases/download/v4.7.0/Mori-v4.7.0-iOS-Unsigned.ipa",
+          "size": 2257092,
           "minOSVersion": "14.0"
         }
       ]
@@ -1699,11 +1699,11 @@
       "tintColor": "#8844F6",
       "versions": [
         {
-          "version": "2.0.13",
-          "date": "2026-11-28T18:33:04Z",
-          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.13`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端，带来一致的核心功能闭环与地道原生界面体验。\n\n### 本版本核心亮点\n\n- **播放器控制条更紧凑**：Android 与 Harmony 视频底栏采用图标按钮，减少遮挡并保留字幕、音轨、弹幕、比例、倍速与选集操作。\n- **助手贴边与插件形象修复**：助手弹层关闭后保持显示；默认形象贴边时更靠近屏幕边缘，插件形象资源请求沿用当前登录会话。\n- **插件与界面稳定性**：修复插件进度弹层更新、联邦资源加载与原生助手生命周期问题，并统一识别规则及词表切换按钮尺寸。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.13` | `MoviePilot-2.0.13-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.13` | `MoviePilot-2.0.13-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.13` | `MoviePilot-2.0.13-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.13` | `MoviePilot-2.0.13-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[e851a6fe3c4d865a4b181d03f2b68763e184a491](https://github.com/jxxghp/MoviePilot-App/commit/e851a6fe3c4d865a4b181d03f2b68763e184a491)。",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.13/MoviePilot-2.0.13-ios-unsigned.ipa",
-          "size": 52184889,
+          "version": "2.0.14",
+          "date": "2026-11-29T05:18:21Z",
+          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.14`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **原生动图播放**：三端统一图片链路支持 GIF、动态 WebP 等动画；APNG 按系统解码能力播放或显示首帧，离屏暂停并保留鉴权与缓存。\n- **最新入库显示未看集数**：三端剧集海报优先显示当前媒体服务器用户的真实未看集数，明确看完时显示勾选，未知时隐藏。需同步更新包含 [MoviePilot #7649](https://github.com/jxxghp/MoviePilot/pull/7649) 的后端。\n- **插件弹窗方便关闭**：iOS Vue 联邦插件弹窗始终显示顶部下拉横杠，没有关闭按钮的插件也能下拉退出。\n- **通行密钥在应用内认证**：修复 Android 直接跳转外部浏览器的问题，改用系统认证标签页；鸿蒙先打开应用内认证页，系统不支持时可手动选择浏览器重试。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.14` | `MoviePilot-2.0.14-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.14` | `MoviePilot-2.0.14-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.14` | `MoviePilot-2.0.14-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.14` | `MoviePilot-2.0.14-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[e177f22098eb4212b3869456dfd9fe7198e2652c](https://github.com/jxxghp/MoviePilot-App/commit/e177f22098eb4212b3869456dfd9fe7198e2652c)。",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.14/MoviePilot-2.0.14-ios-unsigned.ipa",
+          "size": 52202591,
           "minOSVersion": "17.0"
         }
       ]
@@ -2679,11 +2679,11 @@
       "tintColor": "#242529",
       "versions": [
         {
-          "version": "0.6.0",
-          "date": "2026-11-28T13:39:34Z",
-          "localizedDescription": "## 这次多了什么\n\n- **共享容器可以清理了**（issue #4 的后半）：应用工具 →「共享容器」，只有本构建拥有 App Group 的那个容器标「可清理」。选中文件或文件夹 →「移到回收站」→ 确认。项目进入 WQManager 自己的回收站（设置 → 回收站），随时还原；每次移动都记进「记录」。\n- **无法证明归属的容器仍然只读**：其他 App 的 Group 只给浏览和导出，不提供删除。这是刻意的——拆掉别人正在用的数据是找不回来的。\n- **空间变化折线更好读**：涨红、跌绿，右上直接给本次增量，左上给最新大小；长历史自动抽稀，容器变化处才断开。\n\n## 顺手修掉\n\n- 扫描历史里一条日期越界会让整份历史读不出来（无符号乘法回绕写坏了 plist）。现在记录时拒绝越界日期，加载时跳过坏行。\n\n## 安装\n\n未签名包，需要用自己的描述文件重签，**保留 App Group `group.mumu.wqmanager`**（App 与分享扩展都要）。构建号 6，比 5 大，覆盖安装是升级。\n\n## 验证\n\n- 26 个单元测试程序全过；20 个 UI 用例全过（新增清理全流程：可清理标记 → 选择 → 销毁按钮 → 确认 → 文件离开容器 → 空态）。\n- Release 构建主 App 与扩展均为 0.6.0 / 6。\n\n`WQManager-0.6.0-build6-unsigned.ipa` · `WQManager-0.6.0-build6-dSYM.zip`",
-          "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.6.0/WQManager-0.6.0-build6-unsigned.ipa",
-          "size": 1022757,
+          "version": "0.6.1",
+          "date": "2026-11-29T05:25:27Z",
+          "localizedDescription": "**共享容器列出全部 App Group**\n\n- 列出本机所有 App Group 容器，每个带真实标识符与大小。\n- 任意可读的容器都能清理：别人的容器会先提示可能被共用，文件进回收站，随时还原。\n- 长按单个文件或文件夹可直接移到回收站。\n\n**安装**\n\n扩展与 App 容器数量在第二次启动后出现（首次启动为索引）。签名里保留 App Group 后重新安装即可。\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.6.1.ipa` | 0.6.1 (build 7)，ldid 签名，`mumu.pduola.WQManager` |\n| `WQManager-0.6.1.ipa.sha256` | SHA-256 |\n| `WQManager-0.6.1-dSYM.zip` | 调试符号 |\n\n```\n4af68eb34c3a7c268457bf8bc96c71f2f9738252d7eac56943b7ba28c08a186b  WQManager-0.6.1.ipa\n```",
+          "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.6.1/WQManager-0.6.1.ipa",
+          "size": 1057835,
           "minOSVersion": "26.0"
         }
       ]
@@ -2788,6 +2788,94 @@
   ],
   "news": [
     {
+      "appID": "wiki.qaq.GhostRemote",
+      "title": "Ghost Remote 1.6.42 · 29 Nov 2026",
+      "identifier": "Ghost Remote-release-v1.6.42",
+      "caption": "Ghost Remote 1.6.42 is available.",
+      "date": "2026-11-29T06:10:30Z",
+      "tintColor": "#009051",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.42"
+    },
+    {
+      "appID": "com.liuliuya.PiliNative",
+      "title": "LiLite 1.0.49 · 29 Nov 2026",
+      "identifier": "LiLite-release-v1.0.49",
+      "caption": "LiLite 1.0.49 is available.",
+      "date": "2026-11-29T06:00:22Z",
+      "tintColor": "#14C8F5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.49"
+    },
+    {
+      "appID": "mumu.pduola.WQManager",
+      "title": "WQManager 0.6.1 · 29 Nov 2026",
+      "identifier": "WQManager-release-v0.6.1",
+      "caption": "WQManager 0.6.1 is available.",
+      "date": "2026-11-29T05:25:27Z",
+      "tintColor": "#242529",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQManager/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/hseons/WQManager/releases/tag/v0.6.1"
+    },
+    {
+      "appID": "org.moviepilot.app",
+      "title": "MoviePilot 2.0.14 · 29 Nov 2026",
+      "identifier": "MoviePilot-release-v2.0.14",
+      "caption": "MoviePilot 2.0.14 is available.",
+      "date": "2026-11-29T05:18:21Z",
+      "tintColor": "#8844F6",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.14"
+    },
+    {
+      "appID": "dev.huichen.atlas",
+      "title": "Account Atlas 2.6 · 29 Nov 2026",
+      "identifier": "Account Atlas-release-v2.6",
+      "caption": "Account Atlas 2.6 is available.",
+      "date": "2026-11-29T04:50:31Z",
+      "tintColor": "#0A84FF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.6"
+    },
+    {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 2.0.0 · 29 Nov 2026",
+      "identifier": "DouDuo-release-v2.0.0",
+      "caption": "DouDuo 2.0.0 is available.",
+      "date": "2026-11-29T04:05:31Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.0.0"
+    },
+    {
+      "appID": "me.rrmm.hongguo",
+      "title": "GuoDuo 1.1.0 · 29 Nov 2026",
+      "identifier": "GuoDuo-release-v1.1.0",
+      "caption": "GuoDuo 1.1.0 is available.",
+      "date": "2026-11-29T03:59:05Z",
+      "tintColor": "#EE3B45",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.0"
+    },
+    {
+      "appID": "com.mori.downloader",
+      "title": "Mori 4.7.0 · 28 Nov 2026",
+      "identifier": "Mori-release-v4.7.0",
+      "caption": "Mori 4.7.0 is available.",
+      "date": "2026-11-28T23:53:24Z",
+      "tintColor": "#27282A",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mori/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/coflyn/Mori/releases/tag/v4.7.0"
+    },
+    {
       "appID": "com.armsx2.ios",
       "title": "ARMSX2 2.6.1-nightly.20261128.1811 · 28 Nov 2026",
       "identifier": "ARMSX2-release-nightly-20261128",
@@ -2797,17 +2885,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
       "notify": true,
       "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261128"
-    },
-    {
-      "appID": "org.moviepilot.app",
-      "title": "MoviePilot 2.0.13 · 28 Nov 2026",
-      "identifier": "MoviePilot-release-v2.0.13",
-      "caption": "MoviePilot 2.0.13 is available.",
-      "date": "2026-11-28T18:33:04Z",
-      "tintColor": "#8844F6",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.13"
     },
     {
       "appID": "dev.reloc.ios",
@@ -2852,28 +2929,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
       "notify": true,
       "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.31"
-    },
-    {
-      "appID": "mumu.pduola.WQManager",
-      "title": "WQManager 0.6.0 · 28 Nov 2026",
-      "identifier": "WQManager-release-v0.6.0",
-      "caption": "WQManager 0.6.0 is available.",
-      "date": "2026-11-28T13:39:34Z",
-      "tintColor": "#242529",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQManager/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/hseons/WQManager/releases/tag/v0.6.0"
-    },
-    {
-      "appID": "com.liuliuya.PiliNative",
-      "title": "LiLite 1.0.47 · 28 Nov 2026",
-      "identifier": "LiLite-release-v1.0.47",
-      "caption": "LiLite 1.0.47 is available.",
-      "date": "2026-11-28T13:28:53Z",
-      "tintColor": "#14C8F5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.47"
     },
     {
       "appID": "com.nusanx.studio",
@@ -2931,17 +2986,6 @@
       "url": "https://github.com/LiveContainer/LiveContainer/releases/tag/nightly"
     },
     {
-      "appID": "dev.huichen.atlas",
-      "title": "Account Atlas 2.5 · 27 Nov 2026",
-      "identifier": "Account Atlas-release-v2.5",
-      "caption": "Account Atlas 2.5 is available.",
-      "date": "2026-11-27T07:11:04Z",
-      "tintColor": "#0A84FF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.5"
-    },
-    {
       "appID": "com.altman.moviepilot",
       "title": "MoviePilotLite 1.3.3 · 27 Nov 2026",
       "identifier": "MoviePilotLite-release-release-v1.3.3-2026-11-27",
@@ -2973,28 +3017,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/news.webp",
       "notify": true,
       "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.28"
-    },
-    {
-      "appID": "me.rrmm.douduo",
-      "title": "DouDuo 1.7.5 · 26 Nov 2026",
-      "identifier": "DouDuo-release-v1.7.5",
-      "caption": "DouDuo 1.7.5 is available.",
-      "date": "2026-11-26T20:01:46Z",
-      "tintColor": "#FE2C55",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v1.7.5"
-    },
-    {
-      "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.0.1 · 26 Nov 2026",
-      "identifier": "GuoDuo-release-v1.0.1",
-      "caption": "GuoDuo 1.0.1 is available.",
-      "date": "2026-11-26T16:49:45Z",
-      "tintColor": "#EE3B45",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.0.1"
     },
     {
       "appID": "com.suversal.wrappin",
@@ -3151,17 +3173,6 @@
       "url": "https://github.com/mornyeapp/Mornye/releases/tag/v5.4.5"
     },
     {
-      "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.6.41 · 24 Nov 2026",
-      "identifier": "Ghost Remote-release-v1.6.41",
-      "caption": "Ghost Remote 1.6.41 is available.",
-      "date": "2026-11-24T08:59:44Z",
-      "tintColor": "#009051",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.41"
-    },
-    {
       "appID": "com.coolapk.desktop",
       "title": "CoolapkDesktop 1.48.0 · 24 Nov 2026",
       "identifier": "CoolapkDesktop-release-v1.48.0",
@@ -3281,17 +3292,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Breeze/images/news.webp",
       "notify": true,
       "url": "https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.0"
-    },
-    {
-      "appID": "com.mori.downloader",
-      "title": "Mori 4.6.1 · 20 Nov 2026",
-      "identifier": "Mori-release-v4.6.1",
-      "caption": "Mori 4.6.1 is available.",
-      "date": "2026-11-20T23:42:35Z",
-      "tintColor": "#27282A",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mori/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/coflyn/Mori/releases/tag/v4.6.1"
     },
     {
       "appID": "nl.jknaapen.fladder",
