@@ -32,6 +32,10 @@ include_prereleases = false
 # asset_pattern is a regex (not glob): releases also ship a macOS app, debs
 # and dSYM bundles, so match the Ghost Remote ipa name only.
 asset_pattern = "GhostRemote-.*\\.ipa$"
+# Tags/assets like v1.6.43-456 / GhostRemote-1.6.43-456.ipa carry the build
+# number as a suffix; split it out so version/build match the IPA Info.plist.
+version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
+build_version_pattern = "-(\\d+)\\.ipa$"
 
 [news]
 title_template = "{name} {version} · {date}"
