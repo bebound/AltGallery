@@ -1,0 +1,51 @@
+# altgen config for the NeoFreeBird AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "NeoFreeBird/app"
+
+[source]
+name = "NeoFreeBird"
+subtitle = "NeoFreeBird AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for NeoFreeBird"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/icon.webp"
+website = "https://github.com/NeoFreeBird/app"
+tint_color = "#1DA1F2"
+
+[app]
+name = "NeoFreeBird"
+# Read from the release ipa: the sideloaded Twitter build keeps Twitter's
+# own bundle identifier.
+bundle_identifier = "com.atebits.Tweetie2"
+developer_name = "NeoFreeBird"
+subtitle = "Modified Twitter with classic branding and QoL tweaks"
+description = "NeoFreeBird is a modified Twitter app with classic branding reverts, BHTwitter, and other quality-of-life modifications. Open the NeoFreeBird settings by holding the Twitter/X icon at the top of the main feed."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/timeline1.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/timeline3.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/timeline4.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/timeline5.webp",
+]
+tint_color = "#1DA1F2"
+min_os_version = "15.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): match only the Twitter-branded
+# sideloaded ipa requested for this source, not the X or TrollStore builds.
+asset_pattern = "NeoFreeBird-sideloaded-Twitter_.*\\.ipa$"
+# Take the Twitter app version from the asset filename: the release tag
+# (v7.4.0) is the NeoFreeBird tweak version, while the ipa filename carries
+# the Twitter app version (12.46.1) that matches Info.plist.
+version_pattern = "_(\\d+\\.\\d+(?:\\.\\d+)?)\\.ipa$"
+version_source = "filename"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/news.webp"
+
+[output]
+path = "apps.json"

@@ -1,0 +1,16 @@
+# news promo image config for NeoFreeBird
+# Render: uv run tools/render_news.py --out apps/NeoFreeBird
+
+# App name shown at the top of the image (required).
+name = "NeoFreeBird"
+
+# Tagline shown below the icon + name (required). Supports \n for line breaks.
+tagline = "Classic Twitter branding\nand QoL tweaks"
+
+# [colors]
+# tint = "#RRGGBB"
+# tint_alt = "#RRGGBB"
+# background = "#RRGGBB"
+# bg_mid = "#RRGGBB"
+# bg_dark = "#RRGGBB"
+# tagline_color = "#RRGGBB"
