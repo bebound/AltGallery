@@ -24,12 +24,12 @@
       "tintColor": "#F05060",
       "versions": [
         {
-          "version": "1.0.5-release",
-          "buildVersion": "6",
-          "date": "2026-12-01T02:08:24Z",
-          "localizedDescription": "### i短剧 v1.0.5\n\n本版本针对 **PC 桌面端（macOS / Windows）** 进行了全页面实机 UI 驱动逐屏审查与集中修复，彻底解决了 v1.0.4 升级后出现的横向栏全部居中、切换标签页面鬼影重叠串台、亮色模式断层以及多处布局与弹窗细节 Bug。\n\n#### 核心修复（P0）\n- **修复横向导航/分类栏全部居中**：重构 `HorizontalWheelScrollView` 为全宽左对齐，顶部片源栏、首页分组栏（全部/真人剧/漫剧/AI剧）、二级分类芯片与多维筛选行全部恢复严格左对齐，并加宽边缘渐隐遮罩避免箭头后透出半截文字。\n- **修复切换 Tab 后旧页面鬼影叠加串台**：重构 `DesktopShell` 保活标签层，将失活页面严格 `Offstage` 并停用 `TickerMode`、为每个页面补充不透明背景画布，彻底消除首页 / 找剧 / 音乐多页透明重叠，同时保留滚动与图片缓存。\n- **修复 `Wrap` 内胶囊按钮撑满整行并居中**：全站统一修正 `YMControlSurface` / `YMAsyncButton` 内 `Center(widthFactor: 1.0)`，修复设置页与播放页 7 档 EQ 音效芯片、插件配置选项等被撑成整行宽条的问题。\n- **修复亮色模式（暖纸昼光）首屏以下黑底断层与头图灰带折痕**：修复页面切换层读取到外层暗色主题的问题，修正首页头图渐变末端透明黑插值灰带，亮色全页无缝过渡 `#F6F5F1`，并增强亮色虚线边框对比度。\n- **修复 ⌘K 全局搜索面板运行时异常**：`YMDockSurface` 改用 `Material` 背景，消除 `ListTile` 框架断言并恢复悬停/点击水波纹反馈。\n\n#### 页面布局、播放器与交互细节精修\n- **详情页与演员页**：选集列表改为等宽对齐的 `GridView` 矩阵；主演栏与常合作演员栏接入滚轮横滑与头像居中翻页箭头；修正详情页封面无缝加载与演员页网格行距。\n- **找剧与多维筛选**：统一榜单 3 行筛选激活态；7 行多维筛选改为带左右箭头的横滑栏，消除右边缘芯片被切半的问题，并补齐筛选结果计数标题。\n- **音乐馆与播放工作台**：修复「今日乐签」撕裂虚线未撑满高度的问题；排行榜「全部平台」去重；音源卡片移除英文内部能力键改为中文标签与首字徽标；音源页隐藏无关搜歌框；受限宽度下分段选项卡自动均分不留空尾；放宽音质徽标宽度（完整展示 `FLAC 无损 · 网易云音乐`），优化歌词顶部留白与黑胶唱针落点。\n- **热度与播放量格式化**：统一将裸露的大整数与超亿万数格式化为易读中文单位（如 `777.7万热度`、`81.5万`、`1.5亿`）。\n- **播放器、9:16 小窗与弹幕**：9:16 竖屏弹幕裁切在视频画框内并转换常见方括号表情（如 `[笑哭]` → `😂`）；统一设置页与播放器弹幕顶部区域滑块范围（15%–75%）；9:16 小窗顶栏下移彻底避让 macOS 红绿灯、画面 `BoxFit.cover` 消除左右黑边、选集弹窗加高使 30 集完整展示。\n- **顶部片源管理弹窗与迷你条**：片源管理弹窗改为内容自适应高度（消除少源时底部大片空白）；macOS 顶栏品牌左侧留白增至 `84pt`；优化悬浮音乐迷你条右侧边距与按钮均衡。\n\n---\n- **iOS**：包内版本 1.0.5 build 6（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：59a35ed2d988198962d055b017ea51fea6c688ac\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46549264947",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.5-release/STV-1.0.5b6-unsigned.ipa",
-          "size": 58406943,
+          "version": "1.0.6-release",
+          "buildVersion": "7",
+          "date": "2026-12-01T06:20:32Z",
+          "localizedDescription": "### i短剧 v1.0.6\n\n本版本重点完成了 **iOS / Android 手机端发热与功耗专项优化**，并全面修复了 **全端漫画插件加载、漫画三层预加载与桌面端键盘翻话体验**。\n\n#### 移动端（iOS / Android）发热与功耗深度优化\n- **消除静置与后台 Tab 持续渲染**：\n  - **iOS**：为根 Tab 容器注入 `rootTabActive` 可见状态，停用「我的」与空状态页常驻 60/120Hz `YMAnimatedWave` 波浪动画；音乐页私人 FM 波浪仅在播放且可见时动画；首页 `PosterHero` 6 秒自动轮播仅在当前可见来源与前台活跃时运行，彻底消除后台静置 CPU/GPU 空转（模拟器实测静置 CPU 降至 **0.0%**）。\n  - **Android**：移除 `RootScreen`、`HomeScreen`、`SiteFeedPage`、`DetailScreen`、`MangaDetailScreen`、`PlayerStage` 多处无效或叠加的全屏离屏 `layerBackdrop` 捕获；停用空状态页及音乐暂停时的 `DoodleCrayonWave` 无限动画。\n- **视频播放与弹幕渲染降耗**：\n  - **iOS**：弹幕移除每帧全屏高斯离屏滤镜 `addFilter(.shadow)` 与全屏 `.mask(LinearGradient)`，改用单次 `ResolvedText` 复用描边阴影，且在缓冲/画中画/非活跃时暂停；`MPVPlayerEngine` 仅在真实 HDR 或开启 SDR→HDR 时启用 Metal 16-bit EDR，事件循环改为零轮询 `mpv_wait_event(-1)` 与整型 `reply_userdata` 分发；暂停播放时挂起 4Hz 定时器和 `Prefetcher` 后台下载，长视频默认预缓冲调整为 `128MB`（并发 2）；修复短剧预加载重复全量下载同一集的问题，并限制为仅预载下一集。\n  - **Android**：视频 `TextureView` 开启 `isOpaque = true` 消除全屏视频帧 Alpha 混合；弹幕阴影取消每帧高斯模糊（`blurRadius = 0f`），暂停或无弹幕时完全退出协程循环（0Hz）；仅在手动切换横竖屏等待贴合时启用重力旋转传感器 `OrientationEventListener`。\n- **解密、解码、轮询与 WebView 生命周期优化**：\n  - **iOS / Android**：CENC AES-CTR 解密复用单次密钥调度（`CCCryptorRef` / `Cipher` + `SecretKeySpec`）；暂停/空闲时挂起音乐播放器、视频播放器及有声书进度轮询；回收超时与闲置隐藏 `WKWebView` 并禁用后台自动播放媒体；`PluginLog` 日志写入防抖合并落盘；Android 修复 `PluginStore.mediaPolicy` 拉图时误启 64MB QuickJS 虚拟机的问题，漫画拼图反混淆直接返回 `BitmapDrawable` 并即时回收源图（省去重复 JPEG 编码与二次解码），音乐 EQ 复用 PCM 浮点缓冲区减少 GC 抖动；双端漫画页解码均按屏宽等比限制像素（保护长条漫清晰度同时防止 4K 扫图内存暴涨）。\n\n#### 漫画阅读与插件体验全面修复（桌面端 + 移动端）\n- **15 个漫画插件全量修复**：修复 `plugin.pages` 透传 `id`/`mangaId`、兼容对象/纯 URL 数组两种图集格式、桌面端 Rust HTML 宿主补齐完整文档规范序列化与表格片段（`<tr>`/`<td>`/`<th>`/`<tbody>`）上下文解析，修复 `jm18comic` 拼图还原 RGBA→RGB JPEG 编码及镜像域名，同步更新 `baozimh`、`mangadex`、`jm18comic` 与多款图集插件。\n- **三层漫画预加载**：桌面端 Rust 代理层新增 96MB LRU 图片缓存、并发请求合并（in-flight coalescing）与 `proxy.prefetch_images` 批量预取；Flutter 与 iOS/Android 移动端同步支持后续多页预热与章末静默预加载下一话。\n- **桌面端键盘翻页与自动下一话**：改用 `HardwareKeyboard` 全局监听彻底修复切换工具栏/模式后的键盘失焦问题；双页模式、条漫模式与日漫 RTL 模式下方向键 / 空格 / `PageDown`/`PageUp` 到达章末/章首均支持平滑自动切换下一话/上一话。\n\n---\n- **iOS**：包内版本 1.0.6 build 7（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：4bd83e59f7a9e993529578f3b0f25adc14831ca6\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46586780205",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.6-release/STV-1.0.6b7-unsigned.ipa",
+          "size": 58414585,
           "minOSVersion": "16.0"
         }
       ]
@@ -38,14 +38,14 @@
   "news": [
     {
       "appID": "com.local.STV",
-      "title": "i短剧 1.0.5-release · 01 Dec 2026",
-      "identifier": "i短剧-release-v1.0.5-release",
-      "caption": "i短剧 1.0.5-release is available.",
-      "date": "2026-12-01T02:08:24Z",
+      "title": "i短剧 1.0.6-release · 01 Dec 2026",
+      "identifier": "i短剧-release-v1.0.6-release",
+      "caption": "i短剧 1.0.6-release is available.",
+      "date": "2026-12-01T06:20:32Z",
       "tintColor": "#F05060",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.5-release"
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.6-release"
     }
   ]
 }
