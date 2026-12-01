@@ -700,11 +700,11 @@
       "tintColor": "#FE2C55",
       "versions": [
         {
-          "version": "2.0.4",
-          "date": "2026-11-29T19:19:27Z",
-          "localizedDescription": "# DouDuo 2.0.4 · 长视频不再断续卡顿 · 清晰度可选 · 设置加回三个开关\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 播放\n- **长视频不再断断续续**：前后画面复杂程度差别大的长视频，之前没快进也会每隔几秒卡一下，现在会按实际剩余的缓冲继续下载。\n- **清晰度可选**：设置里新增「清晰度」，Wi-Fi 和蜂窝数据分开选，可选自动、1080p、720p、540p。默认自动，用这条视频最清晰的一档，蜂窝网络下不再自动降画质。选的档没有时，用比它低的最近一档。\n\n## 设置\n- **加回三个开关**：\n  - 应用内私信通知（默认开）\n  - 横屏时只放横屏内容（默认关）\n  - 竖屏时固定 70% 竖屏视频（默认关）\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n\n## 验证与仍需确认的边界\n- 长视频卡顿：模拟器上用前高后低码率的长视频、同一网速做前后对比：修复前前 70 秒卡 19 次，修复后不卡；作者真机上的长视频还在观察。\n- 清晰度：模拟器上逐档切换核对过选中的档位；真机只确认了默认自动档。\n- 三个开关：模拟器上确认显示与默认值，切换后的推荐排序沿用之前的逻辑。",
-          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v2.0.4/DouDuo-2.0.4-unsigned.ipa",
-          "size": 21959206,
+          "version": "2.0.5",
+          "date": "2026-12-01T13:03:04Z",
+          "localizedDescription": "# DouDuo 2.0.5 · 直播发言更稳 · 图文音乐可暂停 · 横屏右侧栏不再顶出屏幕\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 直播\n- **发言更稳**：消息直接发出去，不再依赖网页输入框。没登录会直接提示；直播间还没连上时先排队，连上后自动发出。\n\n## 图文\n- **背景音乐单击可暂停**；没有单独配乐的图文，用作品原声播放。\n- 照片和背景音乐提前加载，翻到就能看、能听。\n\n## 分享\n- 分享给好友时好友列表出得更快；列表来得晚也会补上，不会混进上一条作品的结果。\n\n## 登录\n- 抖音要求二次验证时，会显示官方的验证页面，按提示完成就能登录。\n\n## 界面\n- 横屏且屏幕较矮时，右侧按钮列收紧，不再顶出屏幕；外屏横屏、摄像头在下方时，右侧栏也跟着下移。\n- 宽屏下视频设置和分享面板居中显示。\n- 默认和简洁模式点赞时有轻微震动。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n\n## 验证\n- 作者在 iPhone Duo 和 iPhone Air 上真机验证过。",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v2.0.5/DouDuo-2.0.5-unsigned.ipa",
+          "size": 21986304,
           "minOSVersion": "26.0"
         }
       ]
@@ -1014,11 +1014,11 @@
       "tintColor": "#EE3B45",
       "versions": [
         {
-          "version": "1.1.2",
-          "date": "2026-11-30T14:54:03Z",
-          "localizedDescription": "# GuoDuo 1.1.2 · 换上绿果播放核心，选集和起播更快\n\n## 播放\n- **全集列表和取流换成绿果核心**：几百集的剧也能很快列出全集，点开一集通常不到 1 秒就能拿到片源，清晰度最高到 1080p。核心出问题时会自动退回原来的方式，不会因此放不了。\n- **切到后台再回来也能接着放**：修复了切出 App 一会儿再回来，后面的剧集一直加载失败的问题。\n- **个别剧集只有声音没有画面**：已修复。之前缓存下来的有问题的剧集，第一次打开新版时会自动清掉重新下载。\n\n## 账号\n- 设备身份在重启 App 后继续沿用，减少重复注册设备和登录状态丢失。\n\n## 验证\n- 作者在 iPhone 真机上验证过：选集、起播、切后台回来继续播放，之前只有声音的剧集现在画面正常。",
-          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.1.2/GuoDuo-1.1.2-unsigned.ipa",
-          "size": 8011626,
+          "version": "1.1.3",
+          "date": "2026-12-01T13:00:47Z",
+          "localizedDescription": "# GuoDuo 1.1.3 · 选集分页对齐\n\n## 播放\n- **选集列表按页对齐**：翻页停稳后只显示当前这一页，选集铺满时不再露出半截下一集。\n\n## 验证\n- 作者在 iPhone Duo 和 iPhone Air 上真机验证过。",
+          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.1.3/GuoDuo-1.1.3-unsigned.ipa",
+          "size": 8024292,
           "minOSVersion": "18.4"
         }
       ]
@@ -1753,6 +1753,31 @@
           "localizedDescription": "## 🎉 Musly v2.0.3\n\n### 📦 Downloads\n\n**Android:**\n- `app-release.apk` (universal APK for all devices)\n\n**iOS:**\n- `musly-ios.ipa` (sideload with AltStore, Sideloadly, or similar — not signed, iOS 15.0+)\n\n**Windows:**\n- `musly-setup.exe` (setup installer, run to install Musly)\n- `musly-windows.zip` (portable version, extract and run)\n\n**macOS:**\n- `musly-macos.dmg` (drag Musly.app to Applications — not notarized)\n\n**Linux:**\n- `*.deb` (Debian, Ubuntu, Linux Mint)\n- `*.rpm` (Fedora, RHEL, openSUSE)\n- `*.pkg.tar.zst` (Arch Linux, Manjaro)\n- `*.AppImage` (Universal AppImage for any distro)\n- `*.flatpak` (Flatpak standalone bundle)\n- `*.snap` (Snap package)\n- `*.tar.gz` (portable standalone tarball)\n\n**Tizen Smart TV:**\n- `*.tpk` (Native version for Tizen 4.0+ / 2018 or newer TVs)\n\n### 📝 Changelog\nSee [CHANGELOG.md](https://github.com/dddevid/Musly/blob/master/CHANGELOG.md)\n\n### 🌍 Translations\nContribute translations at [Crowdin](https://crowdin.com/project/musly)",
           "downloadURL": "https://github.com/dddevid/Musly/releases/download/v2.0.3/musly-ios.ipa",
           "size": 14317899,
+          "minOSVersion": "15.0"
+        }
+      ]
+    },
+    {
+      "name": "NeoFreeBird",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "developerName": "NeoFreeBird",
+      "subtitle": "Modified Twitter with classic branding and QoL tweaks",
+      "localizedDescription": "NeoFreeBird is a modified Twitter app with classic branding reverts, BHTwitter, and other quality-of-life modifications. Open the NeoFreeBird settings by holding the Twitter/X icon at the top of the main feed.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/timeline1.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/timeline3.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/timeline4.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/timeline5.webp"
+      ],
+      "tintColor": "#1DA1F2",
+      "versions": [
+        {
+          "version": "12.46.1",
+          "date": "2026-11-30T17:48:50Z",
+          "localizedDescription": "# Version 7.4.0\r\n\r\n## New Features\r\n- Added option to disable double-tap to like\r\n- Removed the “Calls” button\r\n- Added an option to stop rendering all media (helps with limited data)\r\n- Updated “Block Link Tracking” to skip [t.co](http://t.co/) altogether\r\n- Added options to hide Tweets labeled as AI or Promoted\r\n- Added options to hide the “Videos” and “Articles” tabs in the History section\r\n- Added the option to enable a vertical tab bar for the iPhone\r\n- Enabled the experimental “Undo refresh” option for all users\r\n- Added a vertical tab bar option for iPhone Duo by @SeahDev in https://github.com/NeoFreeBird/app/pull/317\r\n\r\n## Fixes\r\n- Fixed the message bar not showing up on iPad\r\n- Fixed X icons showing up in Twitter-branded apps and Twitter icons disappearing\r\n- Fixed some issues with forced LTR mode\r\n- Updated how blocking the typing indicator works\r\n- Fixed XChat attachments not loading\r\n- Fixed a few stale keys with the web reply option\r\n- Fixed some small bugs in timeline filtering\r\n- Fixed the tweak not bypassing all sensitive media warnings by @lemonteaau in https://github.com/NeoFreeBird/app/pull/246\r\n- Fixed the app hiding the old Twitter logo by @so-5699 in https://github.com/NeoFreeBird/app/pull/286\r\n- Fixed the Dim theme not rendering some elements as white\r\n- Fixed a crash with custom fonts by @so-5699 in https://github.com/NeoFreeBird/app/pull/270\r\n- Fixed longer tweets (only for X Premium users) not being able to be sent\r\n- Fixed the “Live” banner on users still appearing round when the “Square avatars” option was enabled\r\n- Fixed the Glass tab bar shrinking when exiting the app forcefully\r\n- Fixed major network stalls (should speed up the app considerably now) by @SeahDev in https://github.com/NeoFreeBird/app/pull/292\r\n- Fixed the dim theme so that it no longer needs a restart to take effect by @jleroy in https://github.com/NeoFreeBird/app/pull/278\r\n- Fixed the app being extremely slow when run in LiveContainer\r\n- Fixed the web login option not working for users with the new web client and past 12.46\r\n\r\n## Localizations\r\n* Fix and expand Ukrainian settings localisation by @ytrav in https://github.com/NeoFreeBird/app/pull/235\r\n* Update Japanese localization strings by @so-5699 in https://github.com/NeoFreeBird/app/pull/251\r\n* Revise GitHub download warning and add toast notification by @so-5699 in https://github.com/NeoFreeBird/app/pull/260\r\n* Updated localization languages for Simplified Chinese by @shy1248 in https://github.com/NeoFreeBird/app/pull/266\r\n* Update tr Localizable.strings by @HsynKrkmz1991 in https://github.com/NeoFreeBird/app/pull/274\r\n* Update Brazilian Portuguese localization and add Twitter terminology restoration by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/276\r\n* Complete Arabic localization by @ipapplus in https://github.com/NeoFreeBird/app/pull/281\r\n* Update Brazilian Portuguese translation for custom tab bar message by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/291\r\n* Update and complete Simplified Chinese translation by @ismudkipx in https://github.com/NeoFreeBird/app/pull/294\r\n* Update Simplified Chinese translation by @ismudkipx in https://github.com/NeoFreeBird/app/pull/295\r\n* Update Turkish localization strings by @HsynKrkmz1991 in https://github.com/NeoFreeBird/app/pull/296\r\n* Update Brazilian Portuguese localization for new timeline filters and Dim theme by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/297\r\n* Add localization for hiding AI and paid tweets by @so-5699 in https://github.com/NeoFreeBird/app/pull/302\r\n* Add hidden AI and paid tweets to the Simplified Chinese translation by @ismudkipx in https://github.com/NeoFreeBird/app/pull/303\r\n* Update Brazilian Portuguese localization for History tab controls by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/305\r\n* Update Turkish localization strings by @HsynKrkmz1991 in https://github.com/NeoFreeBird/app/pull/306\r\n* Add hidden AI and paid tweets to the Simplified Chinese translation by @ismudkipx in https://github.com/NeoFreeBird/app/pull/309\r\n* Update Japanese localization strings by @so-5699 in https://github.com/NeoFreeBird/app/pull/313\r\n* Arabic Language Update by @ipapplus in https://github.com/NeoFreeBird/app/pull/310\r\n* Update Russian localization for v7 (2026-11-30) by @TimmySly in https://github.com/NeoFreeBird/app/pull/319\r\n* Update Simplified Chinese translation by @ismudkipx in https://github.com/NeoFreeBird/app/pull/320\r\n\r\n## New Contributors\r\n* @ytrav made their first contribution in https://github.com/NeoFreeBird/app/pull/235\r\n* @lemonteaau made their first contribution in https://github.com/NeoFreeBird/app/pull/246\r\n* @SeahDev made their first contribution in https://github.com/NeoFreeBird/app/pull/292\r\n\r\n**Full Changelog**: https://github.com/NeoFreeBird/app/compare/v7.3.1...v7.4.0",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.4.0/NeoFreeBird-sideloaded-Twitter_7.4.0_12.46.1.ipa",
+          "size": 322963218,
           "minOSVersion": "15.0"
         }
       ]
@@ -2793,6 +2818,28 @@
   ],
   "news": [
     {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 2.0.5 · 01 Dec 2026",
+      "identifier": "DouDuo-release-v2.0.5",
+      "caption": "DouDuo 2.0.5 is available.",
+      "date": "2026-12-01T13:03:04Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.0.5"
+    },
+    {
+      "appID": "me.rrmm.hongguo",
+      "title": "GuoDuo 1.1.3 · 01 Dec 2026",
+      "identifier": "GuoDuo-release-v1.1.3",
+      "caption": "GuoDuo 1.1.3 is available.",
+      "date": "2026-12-01T13:00:47Z",
+      "tintColor": "#EE3B45",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.3"
+    },
+    {
       "appID": "com.zarz.mornye",
       "title": "Mornye 5.5.0 · 01 Dec 2026",
       "identifier": "Mornye-release-v5.5.0",
@@ -2870,6 +2917,17 @@
       "url": "https://github.com/Rone89/cilicili/releases/tag/v2.0.0"
     },
     {
+      "appID": "com.atebits.Tweetie2",
+      "title": "NeoFreeBird 12.46.1 · 30 Nov 2026",
+      "identifier": "NeoFreeBird-release-v7.4.0",
+      "caption": "NeoFreeBird 12.46.1 is available.",
+      "date": "2026-11-30T17:48:50Z",
+      "tintColor": "#1DA1F2",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/NeoFreeBird/app/releases/tag/v7.4.0"
+    },
+    {
       "appID": "com.example.HermesEnabler",
       "title": "HermesEnabler 1.0 · 30 Nov 2026",
       "identifier": "HermesEnabler-release-1.6.6",
@@ -2879,17 +2937,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HermesEnabler/images/news.webp",
       "notify": true,
       "url": "https://github.com/pookjw/HermesEnabler/releases/tag/1.6.6"
-    },
-    {
-      "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.1.2 · 30 Nov 2026",
-      "identifier": "GuoDuo-release-v1.1.2",
-      "caption": "GuoDuo 1.1.2 is available.",
-      "date": "2026-11-30T14:54:03Z",
-      "tintColor": "#EE3B45",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.2"
     },
     {
       "appID": "com.suversal.wrappin",
@@ -2967,17 +3014,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Coda/images/news.webp",
       "notify": true,
       "url": "https://github.com/Wow-CaiCai/Coda/releases/tag/v0.1.4"
-    },
-    {
-      "appID": "me.rrmm.douduo",
-      "title": "DouDuo 2.0.4 · 29 Nov 2026",
-      "identifier": "DouDuo-release-v2.0.4",
-      "caption": "DouDuo 2.0.4 is available.",
-      "date": "2026-11-29T19:19:27Z",
-      "tintColor": "#FE2C55",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.0.4"
     },
     {
       "appID": "com.armsx2.ios",

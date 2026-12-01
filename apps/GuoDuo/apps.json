@@ -21,11 +21,11 @@
       "tintColor": "#EE3B45",
       "versions": [
         {
-          "version": "1.1.2",
-          "date": "2026-11-30T14:54:03Z",
-          "localizedDescription": "# GuoDuo 1.1.2 · 换上绿果播放核心，选集和起播更快\n\n## 播放\n- **全集列表和取流换成绿果核心**：几百集的剧也能很快列出全集，点开一集通常不到 1 秒就能拿到片源，清晰度最高到 1080p。核心出问题时会自动退回原来的方式，不会因此放不了。\n- **切到后台再回来也能接着放**：修复了切出 App 一会儿再回来，后面的剧集一直加载失败的问题。\n- **个别剧集只有声音没有画面**：已修复。之前缓存下来的有问题的剧集，第一次打开新版时会自动清掉重新下载。\n\n## 账号\n- 设备身份在重启 App 后继续沿用，减少重复注册设备和登录状态丢失。\n\n## 验证\n- 作者在 iPhone 真机上验证过：选集、起播、切后台回来继续播放，之前只有声音的剧集现在画面正常。",
-          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.1.2/GuoDuo-1.1.2-unsigned.ipa",
-          "size": 8011626,
+          "version": "1.1.3",
+          "date": "2026-12-01T13:00:47Z",
+          "localizedDescription": "# GuoDuo 1.1.3 · 选集分页对齐\n\n## 播放\n- **选集列表按页对齐**：翻页停稳后只显示当前这一页，选集铺满时不再露出半截下一集。\n\n## 验证\n- 作者在 iPhone Duo 和 iPhone Air 上真机验证过。",
+          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.1.3/GuoDuo-1.1.3-unsigned.ipa",
+          "size": 8024292,
           "minOSVersion": "18.4"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.1.2 · 30 Nov 2026",
-      "identifier": "GuoDuo-release-v1.1.2",
-      "caption": "GuoDuo 1.1.2 is available.",
-      "date": "2026-11-30T14:54:03Z",
+      "title": "GuoDuo 1.1.3 · 01 Dec 2026",
+      "identifier": "GuoDuo-release-v1.1.3",
+      "caption": "GuoDuo 1.1.3 is available.",
+      "date": "2026-12-01T13:00:47Z",
       "tintColor": "#EE3B45",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.2"
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.3"
     }
   ]
 }

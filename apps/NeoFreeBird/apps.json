@@ -1,0 +1,48 @@
+{
+  "name": "NeoFreeBird",
+  "subtitle": "NeoFreeBird AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for NeoFreeBird",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/icon.webp",
+  "website": "https://github.com/NeoFreeBird/app",
+  "tintColor": "#1DA1F2",
+  "apps": [
+    {
+      "name": "NeoFreeBird",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "developerName": "NeoFreeBird",
+      "subtitle": "Modified Twitter with classic branding and QoL tweaks",
+      "localizedDescription": "NeoFreeBird is a modified Twitter app with classic branding reverts, BHTwitter, and other quality-of-life modifications. Open the NeoFreeBird settings by holding the Twitter/X icon at the top of the main feed.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/timeline1.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/timeline3.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/timeline4.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/timeline5.webp"
+      ],
+      "tintColor": "#1DA1F2",
+      "versions": [
+        {
+          "version": "12.46.1",
+          "date": "2026-11-30T17:48:50Z",
+          "localizedDescription": "# Version 7.4.0\r\n\r\n## New Features\r\n- Added option to disable double-tap to like\r\n- Removed the “Calls” button\r\n- Added an option to stop rendering all media (helps with limited data)\r\n- Updated “Block Link Tracking” to skip [t.co](http://t.co/) altogether\r\n- Added options to hide Tweets labeled as AI or Promoted\r\n- Added options to hide the “Videos” and “Articles” tabs in the History section\r\n- Added the option to enable a vertical tab bar for the iPhone\r\n- Enabled the experimental “Undo refresh” option for all users\r\n- Added a vertical tab bar option for iPhone Duo by @SeahDev in https://github.com/NeoFreeBird/app/pull/317\r\n\r\n## Fixes\r\n- Fixed the message bar not showing up on iPad\r\n- Fixed X icons showing up in Twitter-branded apps and Twitter icons disappearing\r\n- Fixed some issues with forced LTR mode\r\n- Updated how blocking the typing indicator works\r\n- Fixed XChat attachments not loading\r\n- Fixed a few stale keys with the web reply option\r\n- Fixed some small bugs in timeline filtering\r\n- Fixed the tweak not bypassing all sensitive media warnings by @lemonteaau in https://github.com/NeoFreeBird/app/pull/246\r\n- Fixed the app hiding the old Twitter logo by @so-5699 in https://github.com/NeoFreeBird/app/pull/286\r\n- Fixed the Dim theme not rendering some elements as white\r\n- Fixed a crash with custom fonts by @so-5699 in https://github.com/NeoFreeBird/app/pull/270\r\n- Fixed longer tweets (only for X Premium users) not being able to be sent\r\n- Fixed the “Live” banner on users still appearing round when the “Square avatars” option was enabled\r\n- Fixed the Glass tab bar shrinking when exiting the app forcefully\r\n- Fixed major network stalls (should speed up the app considerably now) by @SeahDev in https://github.com/NeoFreeBird/app/pull/292\r\n- Fixed the dim theme so that it no longer needs a restart to take effect by @jleroy in https://github.com/NeoFreeBird/app/pull/278\r\n- Fixed the app being extremely slow when run in LiveContainer\r\n- Fixed the web login option not working for users with the new web client and past 12.46\r\n\r\n## Localizations\r\n* Fix and expand Ukrainian settings localisation by @ytrav in https://github.com/NeoFreeBird/app/pull/235\r\n* Update Japanese localization strings by @so-5699 in https://github.com/NeoFreeBird/app/pull/251\r\n* Revise GitHub download warning and add toast notification by @so-5699 in https://github.com/NeoFreeBird/app/pull/260\r\n* Updated localization languages for Simplified Chinese by @shy1248 in https://github.com/NeoFreeBird/app/pull/266\r\n* Update tr Localizable.strings by @HsynKrkmz1991 in https://github.com/NeoFreeBird/app/pull/274\r\n* Update Brazilian Portuguese localization and add Twitter terminology restoration by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/276\r\n* Complete Arabic localization by @ipapplus in https://github.com/NeoFreeBird/app/pull/281\r\n* Update Brazilian Portuguese translation for custom tab bar message by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/291\r\n* Update and complete Simplified Chinese translation by @ismudkipx in https://github.com/NeoFreeBird/app/pull/294\r\n* Update Simplified Chinese translation by @ismudkipx in https://github.com/NeoFreeBird/app/pull/295\r\n* Update Turkish localization strings by @HsynKrkmz1991 in https://github.com/NeoFreeBird/app/pull/296\r\n* Update Brazilian Portuguese localization for new timeline filters and Dim theme by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/297\r\n* Add localization for hiding AI and paid tweets by @so-5699 in https://github.com/NeoFreeBird/app/pull/302\r\n* Add hidden AI and paid tweets to the Simplified Chinese translation by @ismudkipx in https://github.com/NeoFreeBird/app/pull/303\r\n* Update Brazilian Portuguese localization for History tab controls by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/305\r\n* Update Turkish localization strings by @HsynKrkmz1991 in https://github.com/NeoFreeBird/app/pull/306\r\n* Add hidden AI and paid tweets to the Simplified Chinese translation by @ismudkipx in https://github.com/NeoFreeBird/app/pull/309\r\n* Update Japanese localization strings by @so-5699 in https://github.com/NeoFreeBird/app/pull/313\r\n* Arabic Language Update by @ipapplus in https://github.com/NeoFreeBird/app/pull/310\r\n* Update Russian localization for v7 (2026-11-30) by @TimmySly in https://github.com/NeoFreeBird/app/pull/319\r\n* Update Simplified Chinese translation by @ismudkipx in https://github.com/NeoFreeBird/app/pull/320\r\n\r\n## New Contributors\r\n* @ytrav made their first contribution in https://github.com/NeoFreeBird/app/pull/235\r\n* @lemonteaau made their first contribution in https://github.com/NeoFreeBird/app/pull/246\r\n* @SeahDev made their first contribution in https://github.com/NeoFreeBird/app/pull/292\r\n\r\n**Full Changelog**: https://github.com/NeoFreeBird/app/compare/v7.3.1...v7.4.0",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.4.0/NeoFreeBird-sideloaded-Twitter_7.4.0_12.46.1.ipa",
+          "size": 322963218,
+          "minOSVersion": "15.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.atebits.Tweetie2",
+      "title": "NeoFreeBird 12.46.1 · 30 Nov 2026",
+      "identifier": "NeoFreeBird-release-v7.4.0",
+      "caption": "NeoFreeBird 12.46.1 is available.",
+      "date": "2026-11-30T17:48:50Z",
+      "tintColor": "#1DA1F2",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/NeoFreeBird/app/releases/tag/v7.4.0"
+    }
+  ]
+}
