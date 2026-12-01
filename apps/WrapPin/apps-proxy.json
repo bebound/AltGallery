@@ -22,11 +22,11 @@
       "tintColor": "#1060F0",
       "versions": [
         {
-          "version": "1.0.28",
-          "date": "2026-11-29T14:42:45Z",
-          "localizedDescription": "## WrapPin 1.0.28（Build 107）\n\n### 更新内容\n\n- 修复 iOS 26+ 返回与关闭按钮失效（#70）：修复自定义线路编辑器返回按钮、选点卡片及线路预览关闭按钮在 Liquid Glass 交互下无法触发的问题，并补齐图标按钮 44×44 点击热区。\n- 适配 iPhone Duo 与横屏双栏（#71）：支持 iPhone Duo 外屏、展开内屏及书本/桌面折痕避让，同时开放 iPhone 横屏双栏侧边栏与自定义线路宽屏分栏编辑。\n- 界面与安全区优化：修复精准选点控件贴入非对称安全区、较矮窗口弹窗截断及短屏底部面板碰撞问题。\n\n### What's New\n\n- Liquid Glass Back & Close Button Fixes (#70): Fixed back and close buttons failing to trigger in the custom route editor, location selection card, and route preview card on iOS 26+, and restored full 44×44 tap targets on icon buttons.\n- iPhone Duo & Landscape Split-Sidebar Adaptation (#71): Adapted layouts and orientations for iPhone Duo (outer display, unfolded inner display, and book/tabletop hinge postures) and enabled landscape sidebar layouts on iPhone, iPad, and custom route editing.\n- Safe-Area & Compact Viewport Polish: Kept precision selection controls clear of asymmetric safe areas, prevented modal card clipping on shorter screens, and avoided bottom-dock collisions on compact viewports.\n\n### 安装包与校验（iOS/iPadOS 18.0+，未签名）\n\n- Standard（SideStore 推荐）：`WrapPin-Standard-1.0.28-build107-unsigned.ipa`\n  - SHA-256: `8921ecb36b825e95c6b406467f1ecbc61e0a601df215c913df2bbf06d7892ee8`\n- Tunnel（内置隧道，需匹配 Packet Tunnel 签名配置）：`WrapPin-Tunnel-1.0.28-build107-unsigned.ipa`\n  - SHA-256: `5b3d3f3ba22a483b9906b02231ce921573c9529ed25b4abd8494c62d0c205423`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/suversal/WrapPin/releases/download/v1.0.28/WrapPin-Standard-1.0.28-build107-unsigned.ipa",
-          "size": 7290189,
+          "version": "1.0.29",
+          "date": "2026-11-30T13:16:28Z",
+          "localizedDescription": "## WrapPin 1.0.29（Build 108）\n\n### 更新内容\n\n- 自定义路线支持「直线连接 / 步行 / 驾车」道路规划（#74）：选择起终点时可生成最多 3 条备选道路路线，添加途经点（最多 25 个）时按顺序沿道路规划，收藏与历史会同时保留原始途经点与道路轨迹以便离线秒开与再次编辑。\n- 修复关闭自定义路线预览残留终点选点（#75）：在未开启模拟前关闭自定义路线预览，直接退回未选中状态，不再变成路线终点的单点选点卡片。\n- 优化自定义路线停止模拟体验：停止模拟并恢复真实位置后，自动回到自定义路线编辑页，保留刚才的途经点、规划方式、坐标模式与速度，无需重新选点。\n\n### What's New\n\n- Custom Route Road Planning (#74): Added a Straight line / Walking / Driving routing selector to the custom route editor, with up to 3 alternative routes for 2-point routes, sequential road routing for up to 25 waypoints, and offline-cached saved road routes.\n- Fix Custom Route Preview Close (#75): Closing a custom route preview now clears the temporary destination pin instead of leaving the destination selected on the map.\n- Reopen Custom Route Editor on Stop: Stopping a custom route simulation automatically returns to the custom route editor with your waypoints, routing style, coordinate mode, and speed preserved.\n\n### 安装包与校验（iOS/iPadOS 18.0+，未签名）\n\n- Standard（SideStore 推荐）：`WrapPin-Standard-1.0.29-build108-unsigned.ipa`\n  - SHA-256: `4e50863757114cf4a3bc01fdca99affa11b523ada76c5e62b72fdad896753748`\n- Tunnel（内置隧道，需匹配 Packet Tunnel 签名配置）：`WrapPin-Tunnel-1.0.29-build108-unsigned.ipa`\n  - SHA-256: `2b00230736444015236743df295fbc38e25e0549cca20e8975b2c8042fa5b689`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/suversal/WrapPin/releases/download/v1.0.29/WrapPin-Standard-1.0.29-build108-unsigned.ipa",
+          "size": 7310602,
           "minOSVersion": "18.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.suversal.wrappin",
-      "title": "WrapPin 1.0.28 · 29 Nov 2026",
-      "identifier": "WrapPin-release-v1.0.28",
-      "caption": "WrapPin 1.0.28 is available.",
-      "date": "2026-11-29T14:42:45Z",
+      "title": "WrapPin 1.0.29 · 30 Nov 2026",
+      "identifier": "WrapPin-release-v1.0.29",
+      "caption": "WrapPin 1.0.29 is available.",
+      "date": "2026-11-30T13:16:28Z",
       "tintColor": "#1060F0",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WrapPin/images/news.webp",
       "notify": true,
-      "url": "https://github.com/suversal/WrapPin/releases/tag/v1.0.28"
+      "url": "https://github.com/suversal/WrapPin/releases/tag/v1.0.29"
     }
   ]
 }

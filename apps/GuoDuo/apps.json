@@ -21,11 +21,11 @@
       "tintColor": "#EE3B45",
       "versions": [
         {
-          "version": "1.1.1",
-          "date": "2026-11-29T11:04:30Z",
-          "localizedDescription": "# GuoDuo 1.1.1 · 播放更稳 · 收藏显示看到第几集 · 问题反馈看进度\n\n## 播放\n- **部分剧集放不了**：有些剧集的片源只有 iPhone 解不了的编码，现在会先换一条能放的片源再播，不再直接报错。\n- **「匿名播放设备注册失败」**：注册服务器连不上时自动换备用地址重试，不用再手动重进。\n\n## 收藏与点赞\n- 收藏页和点赞列表显示「看到第 N 集 · 共 M 集」，接着看更方便。\n\n## 剧集详情\n- 分集列表两个来源都读不到时，显示明确提示，不再是一片空白。\n\n## 问题反馈\n- 「我的反馈」里能看到每条问题的处理进度：待审查 → 调查中 → 待合并 → 已合并 → 已发布。\n\n## 验证与仍需确认的边界\n- 以上修复均按问题日志定位，编译通过；片源切换和备用注册地址依赖服务器当时的状态，未覆盖所有剧集。",
-          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.1.1/GuoDuo-1.1.1-unsigned.ipa",
-          "size": 5873716,
+          "version": "1.1.2",
+          "date": "2026-11-30T14:54:03Z",
+          "localizedDescription": "# GuoDuo 1.1.2 · 换上绿果播放核心，选集和起播更快\n\n## 播放\n- **全集列表和取流换成绿果核心**：几百集的剧也能很快列出全集，点开一集通常不到 1 秒就能拿到片源，清晰度最高到 1080p。核心出问题时会自动退回原来的方式，不会因此放不了。\n- **切到后台再回来也能接着放**：修复了切出 App 一会儿再回来，后面的剧集一直加载失败的问题。\n- **个别剧集只有声音没有画面**：已修复。之前缓存下来的有问题的剧集，第一次打开新版时会自动清掉重新下载。\n\n## 账号\n- 设备身份在重启 App 后继续沿用，减少重复注册设备和登录状态丢失。\n\n## 验证\n- 作者在 iPhone 真机上验证过：选集、起播、切后台回来继续播放，之前只有声音的剧集现在画面正常。",
+          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.1.2/GuoDuo-1.1.2-unsigned.ipa",
+          "size": 8011626,
           "minOSVersion": "18.4"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.1.1 · 29 Nov 2026",
-      "identifier": "GuoDuo-release-v1.1.1",
-      "caption": "GuoDuo 1.1.1 is available.",
-      "date": "2026-11-29T11:04:30Z",
+      "title": "GuoDuo 1.1.2 · 30 Nov 2026",
+      "identifier": "GuoDuo-release-v1.1.2",
+      "caption": "GuoDuo 1.1.2 is available.",
+      "date": "2026-11-30T14:54:03Z",
       "tintColor": "#EE3B45",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.1"
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.2"
     }
   ]
 }

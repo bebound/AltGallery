@@ -24,12 +24,12 @@
       "tintColor": "#F05060",
       "versions": [
         {
-          "version": "1.0.0-release",
-          "buildVersion": "1",
-          "date": "2026-11-30T06:52:18Z",
-          "localizedDescription": "### i短剧 v1.0.0 正式版\n\n全新 `1.0.0` 正式起点：应用本体为**纯净插件驱动空壳**（不内置任何第三方片源、漫画源、音乐源或 `.idjplugin` 预装包），所有内容能力均由用户自行导入插件、书源或自定义源驱动。\n\n#### 核心能力\n- **纯净空壳与多协议插件生态（双端）**\n  - 支持 `idj1` 插件格式（短剧 / 视频 / 漫画 / 音乐，支持文件导入、URL 安装、订阅列表一键安装、插件内登录态与受控 `cookieShare` 共享）。\n  - 音乐模块支持 `idj1` 音乐插件、**洛雪音乐（LX Music）音源脚本**（含高品质/无损/Hi-Res/Master 音质与多平台映射）以及 **MusicFree 插件协议**（支持单插件 JS 与 `plugins.json` 订阅源）。\n  - 小说模块完整兼容「阅读 Legado」书源（含发现好书、正文净化、JS 规则、目录瞬时跳转与多翻页模式）。\n- **TVBox & 苹果 CMS 可选配置与 Android JAR 安全隔离**\n  - 底部 TVBox 入口与苹果 CMS 源默认关闭，可在「我的 → 片源与模块管理」按需开启。\n  - Android 端默认关闭第三方 TVBox `.jar` 代码执行，开启后强制运行于 `SandboxedJarContext` 隔离笼，并默认拦截内置 `.so` / ELF 二进制的 JAR，提供一键清理隔离笼与历史 `.so` 残留工具。\n- **跨平台同步、备份与体验打磨（双端）**\n  - 支持 WebDAV 同步与无损 `.idjbackup` 备份/恢复（覆盖收藏、播放进度、已安装插件与源配置）。\n  - 统一优化双端播放器、同系列剧集季数识别排序、内容过滤词表用户自定义，以及平板大屏自适应布局。\n  - Android 端恢复应用内检查更新，版本以 `1.0.0`（`versionCode 100`）作为全新起点。\n\n> **升级提示**：本次正式版将 Android `versionCode` 重置为 `100`；若设备曾安装旧版 `1.5/1.6` 测试包，请先在旧版导出 `.idjbackup` 备份并卸载旧版，再安装 `v1.0.0-release` 导入恢复数据。\n\n---\n包内版本为 1.0.0 build 1。IPA 未签名（最低 iOS 16），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：cf83fb8792ec44b50df1edf2ba50054bdc9822b8\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46367039446",
-          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.0-release/STV-1.0.0b1-unsigned.ipa",
-          "size": 58198343,
+          "version": "1.0.5-release",
+          "buildVersion": "6",
+          "date": "2026-12-01T02:08:24Z",
+          "localizedDescription": "### i短剧 v1.0.5\n\n本版本针对 **PC 桌面端（macOS / Windows）** 进行了全页面实机 UI 驱动逐屏审查与集中修复，彻底解决了 v1.0.4 升级后出现的横向栏全部居中、切换标签页面鬼影重叠串台、亮色模式断层以及多处布局与弹窗细节 Bug。\n\n#### 核心修复（P0）\n- **修复横向导航/分类栏全部居中**：重构 `HorizontalWheelScrollView` 为全宽左对齐，顶部片源栏、首页分组栏（全部/真人剧/漫剧/AI剧）、二级分类芯片与多维筛选行全部恢复严格左对齐，并加宽边缘渐隐遮罩避免箭头后透出半截文字。\n- **修复切换 Tab 后旧页面鬼影叠加串台**：重构 `DesktopShell` 保活标签层，将失活页面严格 `Offstage` 并停用 `TickerMode`、为每个页面补充不透明背景画布，彻底消除首页 / 找剧 / 音乐多页透明重叠，同时保留滚动与图片缓存。\n- **修复 `Wrap` 内胶囊按钮撑满整行并居中**：全站统一修正 `YMControlSurface` / `YMAsyncButton` 内 `Center(widthFactor: 1.0)`，修复设置页与播放页 7 档 EQ 音效芯片、插件配置选项等被撑成整行宽条的问题。\n- **修复亮色模式（暖纸昼光）首屏以下黑底断层与头图灰带折痕**：修复页面切换层读取到外层暗色主题的问题，修正首页头图渐变末端透明黑插值灰带，亮色全页无缝过渡 `#F6F5F1`，并增强亮色虚线边框对比度。\n- **修复 ⌘K 全局搜索面板运行时异常**：`YMDockSurface` 改用 `Material` 背景，消除 `ListTile` 框架断言并恢复悬停/点击水波纹反馈。\n\n#### 页面布局、播放器与交互细节精修\n- **详情页与演员页**：选集列表改为等宽对齐的 `GridView` 矩阵；主演栏与常合作演员栏接入滚轮横滑与头像居中翻页箭头；修正详情页封面无缝加载与演员页网格行距。\n- **找剧与多维筛选**：统一榜单 3 行筛选激活态；7 行多维筛选改为带左右箭头的横滑栏，消除右边缘芯片被切半的问题，并补齐筛选结果计数标题。\n- **音乐馆与播放工作台**：修复「今日乐签」撕裂虚线未撑满高度的问题；排行榜「全部平台」去重；音源卡片移除英文内部能力键改为中文标签与首字徽标；音源页隐藏无关搜歌框；受限宽度下分段选项卡自动均分不留空尾；放宽音质徽标宽度（完整展示 `FLAC 无损 · 网易云音乐`），优化歌词顶部留白与黑胶唱针落点。\n- **热度与播放量格式化**：统一将裸露的大整数与超亿万数格式化为易读中文单位（如 `777.7万热度`、`81.5万`、`1.5亿`）。\n- **播放器、9:16 小窗与弹幕**：9:16 竖屏弹幕裁切在视频画框内并转换常见方括号表情（如 `[笑哭]` → `😂`）；统一设置页与播放器弹幕顶部区域滑块范围（15%–75%）；9:16 小窗顶栏下移彻底避让 macOS 红绿灯、画面 `BoxFit.cover` 消除左右黑边、选集弹窗加高使 30 集完整展示。\n- **顶部片源管理弹窗与迷你条**：片源管理弹窗改为内容自适应高度（消除少源时底部大片空白）；macOS 顶栏品牌左侧留白增至 `84pt`；优化悬浮音乐迷你条右侧边距与按钮均衡。\n\n---\n- **iOS**：包内版本 1.0.5 build 6（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：59a35ed2d988198962d055b017ea51fea6c688ac\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46549264947",
+          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.5-release/STV-1.0.5b6-unsigned.ipa",
+          "size": 58406943,
           "minOSVersion": "16.0"
         }
       ]
@@ -38,14 +38,14 @@
   "news": [
     {
       "appID": "com.local.STV",
-      "title": "i短剧 1.0.0-release · 30 Nov 2026",
-      "identifier": "i短剧-release-v1.0.0-release",
-      "caption": "i短剧 1.0.0-release is available.",
-      "date": "2026-11-30T06:52:18Z",
+      "title": "i短剧 1.0.5-release · 01 Dec 2026",
+      "identifier": "i短剧-release-v1.0.5-release",
+      "caption": "i短剧 1.0.5-release is available.",
+      "date": "2026-12-01T02:08:24Z",
       "tintColor": "#F05060",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.0-release"
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.5-release"
     }
   ]
 }

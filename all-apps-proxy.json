@@ -43,11 +43,11 @@
       "tintColor": "#FF375F",
       "versions": [
         {
-          "version": "0.9",
-          "date": "2026-10-16T22:25:27Z",
-          "localizedDescription": "A small build update for 0.9 with a number of bug fixes.\r\n\r\n- Fixed some pages not loading in webtoon reader\r\n- Improved webtoon reader memory usage (hopefully fixes crash after reading multiple chapters)\r\n- Fixed crash when searching anywhere in the macOS app\r\n- Various other bug fixes",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Aidoku/Aidoku/releases/download/v0.9-4/Aidoku.ipa",
-          "size": 14753154,
+          "version": "0.9.1",
+          "date": "2026-11-30T19:57:32Z",
+          "localizedDescription": "- Aidoku Year in Review 2026: check settings on December 1st!\r\n- More download options: download next unread 1, 5, or 10 chapters (@bcmeireles).\r\n- Improved source search: search installed sources by URL and alternate names.\r\n- Fixed webtoon reader incorrectly marking chapters as read.\r\n- Other small bug fixes and features: see [the website](https://aidoku.app/release-notes/) for a more complete list.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Aidoku/Aidoku/releases/download/v0.9.1/Aidoku.ipa",
+          "size": 15039389,
           "minOSVersion": "15.0"
         }
       ]
@@ -313,11 +313,11 @@
       "tintColor": "#F070F0",
       "versions": [
         {
-          "version": "0.1.721",
-          "date": "2026-11-25T12:47:58Z",
-          "localizedDescription": "**BCD is in alpha:** an early stage of development, before beta. Many games run, many do not yet, and things can break between builds. When a game fails, please send a log.\n\n> **Everything new in this release is experimental and has been tried on only a few devices so far.** It may work great on yours, or it may not work at all. Either way, a log helps a lot.\n\n> **Tried a game on an earlier build? Reset its settings first.** On the game's page: **Options › Recommended settings › Reset to Recommended**. The recommended list changed for 17 games in this release.\n\nThis build brings everything since 0.1.712:\n- a fix for the launch crash on the iOS 27.2 beta;\n- Steam Cloud saves that games could not see;\n- a round of fixes from the logs you sent and from the #game-reports channel;\n- LiveContainer 3.8.14 support for the built-in JIT helper;\n- live logs over Wi-Fi;\n- an option to see the game's cursor in Mouse-look;\n- a fix for bcd.cfg losing every setting over one odd character, fixes for videos in 32-bit games and two new switches that save CPU time.\n\n## Fixed: the launch crash on the iOS 27.2 beta\n\n0.1.712 crashed at once on the iOS 27.2 beta when a Steam account was signed in. Two of Apple's date comparisons are new in iOS 27.2, and the beta says it is 27.2 without having them yet. BCD now compares dates in a way that gives the same result on every iOS. The build now also fails on my build Mac if a new call of that kind ever comes in.\n\n## Steam Cloud: saves the game could not see (changed default)\n\nSome games keep their saves through Steam Cloud's own interface: The Binding of Isaac, Don't Starve and Slay the Spire 2, for example. Players reported \"no cloud saves\" in such games. BCD downloaded the files, but the game started a new profile.\n\n- **Why:** in a BCD Dock session such a game sees only the files Valve's client lists in its own file list (`remotecache.vdf`). BCD downloaded your saves next to that list but did not add them to it. The game saw no saves, started a new profile, and that new profile could later be uploaded over the old one.\n- **What changed:** after each comparison, before the game starts, BCD now writes Valve's list when a save that is the same on the device and in the cloud is missing from it. A game whose list already names its saves, and a game with no such saves, gets no write. The rewrite existed before, but it was off.\n- **Going back:** in **Settings › All settings**, `env.MADEIRA_STEAM_CLOUD_REMOTECACHE` (Steam Cloud: Valve's client's file list) offers three choices:\n  - **When a save is missing from it** (the new default);\n  - **After every comparison**;\n  - **Never** (as before).\n- **Not covered:** games that keep their saves in their own folders through Steam's automatic cloud (Cult of the Lamb, for example). If yours lost its save, please send the log of a start right after you see the empty save.\n- The log now counts, at each comparison, how many saves the list names and how many it misses. It counts only and names no files.\n\n## Fixed in games (from the logs you sent and #game-reports)\n\nEach was made from a log and checked by tests on a Mac.\n\n- **Cyberpunk 2077** now gets far: on one 12 GB iPhone it played for one to two minutes at about 30 FPS. Then Metal ended it for a blend setting it does not allow on a second render target. BCD now builds such a pipeline without that blend.\n- **The Binding of Isaac: Repentance+** still crashed with the 32-bit memory settings that 0.1.712 put in its recommended settings: the game's memory library asks for memory without naming an upper limit, and the settings only looked at requests that name one. Such a request now also stays inside the game's own part of the address space.\n- **Hitman: Blood Money** stopped in its start-up code every time (14 logs). Its recommended settings now make BCD's translator check every instruction against the program's current bytes (`env.FEX_SMCCHECKS = full`). It is slower.\n- **Resident Evil 7, The Witcher 3, Just Cause 3, Devil May Cry 5 and other Direct3D 11 games that hang the GPU:** the 64-bit Direct3D 11 layer BCD ships was built before a fix in its own source for draws with tessellation or geometry shaders. With that fix missing, a batch of such draws could keep the GPU busy until iOS reset it.\n  - BCD carries a newer build of that layer, the \"fresh\" set. `env.MADEIRA_DXMT_FRESH = 1` in a game's settings uses it.\n  - Resident Evil 7's recommended settings now carry the line: a player's freeze at one place was gone with it.\n  - For other games, auto-tune offers it once after a start that ended with the GPU hang, except for the heavy games that have settings of their own, such as GTA V and Red Dead Redemption 2.\n- **ULTRAKILL and other games played with a mouse or trackpad:** pressing Escape ended the mouse lock, and the mouse then stayed dead until you switched apps. When iPadOS ends a lock BCD still wants, BCD now takes it as your own release of the pointer. `env.MADEIRA_POINTER_LOCK_END = 0` turns this off.\n- **FINAL FANTASY TACTICS - The Ivalice Chronicles and Kingdom Come: Deliverance II** stopped on a Direct3D 12 pipeline library. Their recommended settings now turn BCD's pipeline library on (`d3d12-pipeline-library = 1`).\n- **Trails in the Sky 1st Chapter (demo):** the demo has its own Steam App ID, so the full game's recommended settings never reached it. They do now.\n- **FINAL FANTASY XIII** showed its \"not enough video memory\" box. It reads the 128 MB that Windows' DirectX diagnostics reports, and its recommended settings now report 2000 MB.\n- **S.T.A.L.K.E.R. (Shadow of Chernobyl, Clear Sky, Call of Pripyat) through BCD Dock:** the first Play ran only the game's DirectX setup, which failed, and you had to restart BCD. BCD already ships what that setup installs, so the setup is now skipped and the first Play starts the game.\n- **Stardew Valley** stopped after one frame while GOG Galaxy's online library waited for a Galaxy program that is not there. Its recommended settings switch that library off for this game. GOG's online features are not available then.\n- **MudRunner (Epic)** started without BCD's sign-in helper, so its Epic online services had no sign-in and the game faulted. It now starts through the helper.\n- **Borderlands 2** copied a whole vertex buffer for every draw (13 to 21 FPS in a player's report). It now gets the Direct3D 9 change that copies only what a draw reads (`env.DXMT_D9_VB_RANGE = 1`, see 0.1.712).\n- **Little Nightmares Enhanced Edition** on devices whose GPU cannot read compressed textures (A14 and older): coloured noise on every texture. BCD now decodes those textures on the CPU for it. Devices with less than 10 GB of RAM also get the memory settings of the one run that lasted.\n- **Kingdom Come: Deliverance** (the first game) was closed by iOS at the memory limit on an 8 GB phone. Devices with less than 10 GB of RAM now get the swap file of the other 8 GB rows.\n- **Dead Space 2:** EA's activation program read garbled text and the game ended. Its recommended settings try the emulator's exact x87 mode. This is an experiment.\n- **Crysis (2007):** the 64-bit program stops in `CrySystem.dll` on a pointer it keeps in 32 bits. Use the 32-bit program, `Bin32\\Crysis.exe`. The game's page says so.\n- **Games with a large program at a fixed address** (DRAGON BALL FighterZ, eFootball PES 2021):\n  - **The cause:** in some starts of BCD, iOS puts memory of its own where the program must load, and the game does not start.\n  - **What changed:** BCD now also uses the free room below it when that room holds the program's own size.\n  - **When it still happens:** quit BCD completely (swipe it away in the app switcher), open it again and start the game. iOS lays memory out anew at every start.\n- **Steam games whose files Steam prepares for your account (copy protection), through BCD Dock:**\n  - **The stop:** in some starts of BCD, Valve's helper service ends at once after its first call to Windows' service manager is lost, and the start fails with code 49 (Mafia II, Call of Duty: Black Ops and others).\n  - **The experiment:** when that happens in a service manager BCD Dock started itself, it now starts one fresh service manager and tries the service once more. This costs about 25 seconds, and only on a start that would fail anyway. `env.MADEIRA_DOCK_CEG_SCM_RESTART = 0` turns it off.\n  - **The text:** the code 55 message now says that this does not happen in every start of BCD.\n- **Path of Exile 2** could open neither its shader cache nor its pipeline cache:\n  - **The stop:** the game opens each cache as a 100 GB view over a small file and grows it as it writes. Windows allows that. BCD refused it (`c000001f` in the log).\n  - **What changed:** BCD now extends the file to the end of such a view, at most 16 GB by default (`env.MADEIRA_SECTION_VIEW_CAP_GB`). The empty part takes no storage. Only a request BCD refused before takes this path; every other one is handled as before.\n  - **Going back:** `env.MADEIRA_SECTION_VIEW_GROW = 0` brings the refusal back.\n- **Logs:** Grim Dawn's and Neon Abyss's recommended settings now put the game's own log into the next Send Log, so their stops can be found. They fix nothing yet.\n\n## LiveContainer 3.8.14: the built-in JIT helper works again (from a pull request)\n\nLiveContainer 3.8.14 changed how it hands a guest app its helper. 0.1.712 did not recognise the new way, so inside LiveContainer the built-in JIT helper and the helper memory stayed off (\"not-ready: noHook\" in the log). BCD now sees the prepared helper. LiveContainer's Helper Process Support, a full-screen launch and the install-time preparation are still required. (pull request #74)\n\n## Live logs over Wi-Fi (from a pull request, off by default)\n\n**Settings › Logs › Live logs** shows the log of the running session on a computer on the same Wi-Fi, as it is written, for example in a browser. (pull request #71)\n\n- Only devices on the same Wi-Fi network can connect, and at most four at a time.\n- The address carries a secret key. **Copy live log URL** copies the address with the key in it. The key changes each time you turn live logs on and each time BCD starts. Without the key the log is refused.\n- The log holds your account names and folder paths. Turn this on only on a Wi-Fi you trust. On a café's or a hotel's Wi-Fi, other people on that network could try to connect, and the key is what keeps them out.\n\n## Mouse-look: see the game's own cursor in its menus (new, off unless set)\n\nWith Mouse-look as the finger mode your finger turns the camera, and BCD drew no cursor, so a game's menus had no visible pointer. In **Settings › All settings**, `env.MADEIRA_RELATIVE_CURSOR` (Mouse-look: show the game's cursor in its menus) changes that:\n- the game's own cursor is shown while the game shows it, in its menus;\n- it is hidden while the game hides it, in play.\n\nSome things stay the same:\n- A tap still does not click in Mouse-look. Use the on-screen buttons, or switch to Trackpad to press a menu item.\n- It works for games started directly, not in a Windows desktop or BCD Dock session.\n- Restart BCD after you change it.\n\n## Other fixes and new switches\n\n- **Settings no longer lose bcd.cfg over one character:**\n  - **The fault:** one character in bcd.cfg that is not UTF-8 (a comment saved by an editor on a PC, for example) made Settings show no keys. The next change in Settings then rewrote the file with only that one key, and every other setting was gone.\n  - **What changed:** Settings now reads such a file and writes every other line back as it was. A file that exists but cannot be read is left alone, not rewritten.\n- **Videos in 32-bit games** (and in 64-bit games only with `env.MADEIRA_WIN64_FRESH = 1`): three fixes in Windows' media libraries.\n  - A video whose frames the GPU has no format for no longer loses its video output, which left the video without a single frame. Its frames now come through ordinary memory.\n  - The Windows Media reader no longer crashes after it was refused a compressed stream (the movie player of KiriKiri games, for example).\n  - Copying a frame into a Direct3D 9 surface no longer waits for the GPU to read that surface back first.\n- **Direct3D 11 games that keep a CPU core busy asking the GPU \"done yet?\"** (new, off unless set):\n  - **The problem:** some games ask whether the GPU has finished in a tight loop, 100,000 to 15 million times a second. BCD's logs show it in 21 games, such as Schedule I, Palworld and Rocket League.\n  - **The switch:** with `env.MADEIRA_D3D11_QUERY_PARK = 1` such a burst waits for the GPU's signal, at most 1 ms each time, instead of spinning. A single question never waits.\n  - **Where it works:** 32-bit games, and 64-bit games with `env.MADEIRA_D3D11_SRC = 1` or `env.MADEIRA_DXMT_FRESH = 1`. The default 64-bit Direct3D 11 layer does not have it.\n- **Less work for the x86 translator when a game unmaps streamed data** (new, off unless set):\n  - **The problem:** when a game unmaps a file view that never held code, the translator still locked and searched its translated code for that range. Some games do this tens of thousands of times in a session (Red Dead Redemption 2, GTA IV and V, Fallout 4).\n  - **The switch:** `env.MADEIRA_FEX_SECTION_SKIP = 1` skips that search for such a view.\n\n## Auto-tune\n\n11 rules are new and 7 changed. Each has a log it was made from.\n\n- **New fixes it can try:**\n  - a Direct3D 11 game whose GPU hung while it drew gets the fresh Direct3D 11 set (not the heavy games, see above);\n  - Hitman: Blood Money's start-up stop gets the instruction check;\n  - an Epic game that ended in a fault in Epic's online services, and had not started through BCD's sign-in helper, gets the helper;\n  - a 32-bit program whose oversized data section took the code memory's execute right behind it gets that protection kept inside the module.\n- **Answers that say what to do:**\n  - a stop on GOG Galaxy's online library: the line that switches it off;\n  - the copy-protection service stop (code 49 after the lost call, and code 55 after about 100 seconds): what is known and that it does not happen in every start;\n  - a game that waits for an NVIDIA card's answer that never comes: send the log;\n  - a device whose address space is too small for the emulator itself: the increased memory limit (GetMoreRam with SideStore or LiveContainer, or a paid developer account), or that the device is too small;\n  - Cyberpunk 2077's blend stop and Isaac's memory outside its part: update BCD.\n- **Narrowed:**\n  - Unity games are no longer offered BCD's OpenGL;\n  - a game that ran out of memory is no longer told its Steam files are missing;\n  - the emulator's own address-space stop is no longer counted as a runtime fault;\n  - the fixed-address program stop now gives the advice above instead of \"Update BCD\".\n\n## Recommended settings\n\nThe list went from 96 to 98: 6 games are new and 11 changed.\n\n- **New:**\n  - Dead Space 2\n  - Crysis\n  - Kingdom Come: Deliverance\n  - Grim Dawn\n  - Little Nightmares Enhanced Edition\n  - Neon Abyss\n- **Updated:**\n  - Resident Evil 7 biohazard\n  - Trails in the Sky 1st Chapter\n  - FINAL FANTASY TACTICS - The Ivalice Chronicles\n  - MudRunner\n  - Stardew Valley\n  - Hitman: Blood Money\n  - S.T.A.L.K.E.R. (X-Ray engine games)\n  - The Binding of Isaac: Rebirth (notes only)\n  - Borderlands 2\n  - Kingdom Come: Deliverance II\n  - FINAL FANTASY XIII\n\n## The November 2026 Steam client in BCD Dock, and why you don't need Steam for Windows to play (experimental)\n\nNothing in this part changed since 0.1.712. It is here again for everyone who skipped that release.\n\n### What BCD Dock is\n- BCD Dock starts your Steam games through **Valve's own Steam client library** (`steamclient64.dll`, the file the full Steam app for Windows also uses). It runs inside BCD without Steam's window, its web browser (Chromium) and its library.\n- BCD Dock signs in with your own Steam sign-in. Valve's client then does what a game needs from Steam, as it does on a PC:\n  - the online sign-in and the check that you own the game;\n  - the game's Steam calls and any Steam DRM the game carries;\n  - the per-account programs some games need (BCD Dock asks the client to prepare them before the start);\n  - signing in offline;\n  - Friends in games, when you turn them on in **Settings › Accounts › Steam**.\n- BCD Dock is not a Steam emulator and bypasses nothing. Without Valve's sign-in and licence answer, a game does not start.\n\n### What the November 2026 client adds\n- **Settings › BCD Dock › Steam client** offers three builds of Valve's client:\n  - **Jan 2026**, the default;\n  - **Sep 2026**: for games that ask for a newer Steam interface than January's has, such as Grim Dawn, Hades II and Enshrouded. No Friends;\n  - **Nov 2026**: the client Valve published on 13 November 2026.\n- **Newer Steam interfaces.** Nov 2026 has five interfaces that the January client lacks: `SteamUser024`, `SteamInput007`, `SteamNetworkingSockets013`, `SteamGameServer016` and `SteamMatchMakingServers003`. A game built with a newer Steam library can stop at its start with \"Missing interface adapter\", with \"No SteamUtils011\" or with a \"Steam is not running\" box. Nov 2026 has the newer interfaces such a game asks for. A game may still ask for something newer than Valve's client of 13 November has.\n- **Friends** work with Nov 2026, as with Jan 2026. Sep 2026 has none.\n- **BCD's suggestions** name Nov 2026 when a game stops because its Steam library is newer than the client (for `SteamUtils011`, Sep 2026 has the interface too).\n- **Switching** moves your installed games, saves and settings to the chosen client, and you can switch back at any time. The old client's folder is renamed and kept. Nothing is deleted.\n- **A build BCD Dock does not know is refused before sign-in** with report code 30, not guessed at. BCD Dock checks the exact client file and the exact calls it makes into it, build by build. Valve moved four of the client's internal calls (the two ownership questions and the two offline sign-in calls) by one slot in this build, so each build has its own table.\n- **Tried so far, on one iPhone:**\n  - the switch to Nov 2026 and back;\n  - games started through BCD Dock;\n  - a game whose per-account program Steam prepares;\n  - an offline start;\n  - Friends;\n  - a game that stopped on a missing Steam interface.\n- **January 2026 stays the default.** Nov 2026 is less tested. Choose it when a game needs it. If a game no longer starts with it, switch back.\n\n### Why you don't need Steam for Windows to play\n- **The game already talks to Valve's real client.** Sign-in, ownership, Steam's calls, per-account programs, offline play and Friends all go through the same client library that BCD Dock runs. The full Steam app adds a window around that library. A game does not need the window.\n- **Memory.** Steam's window is a web browser. On the one iPhone tried, it held:\n  - 2.3 to 3.4 GB of the 8 GB iOS gives BCD;\n  - much of BCD's address space;\n  - a JIT pool of up to 1.1 GB for its own code.\n\n  Heavy games need all of that for themselves. Through BCD Dock they get it.\n- **Each game's own BCD settings.** Through BCD Dock every game starts with its recommended settings and the ones you set on its page. A game started from Steam for Windows runs inside Steam's session, with that session's settings. X-Plane 12, started that way, found no Vulkan driver and quit after nine seconds.\n- **BCD's own library covers the rest:** downloads and updates, DLC you own, beta versions, Workshop items, Steam Cloud saves and Launch options.\n\n### When Steam for Windows can still help\nThese are things BCD itself does not do:\n- buying games or DLC in the Steam store;\n- Steam's own settings and account pages, and Steam's community pages;\n- your friends list and chat outside a game (BCD offers Friends in a game);\n- your achievements: BCD does not show them;\n- updating a game that Valve's client installed in its own library folder. BCD lists and starts such a game but does not update it.\n\nSteam's app on your phone, or Steam's website, can do most of these too. Steam for Windows (experimental, off unless you turn it on in **Settings › BCD Dock › Steam for Windows**) is for those things, not for playing games.\n\n## Known issues\n\n- **Cyberpunk 2077:** past the blend stop, the next limit is likely memory. In the logs it reached 7.4 to 7.8 GB of the 8 GB limit within two minutes.\n- **Steam Cloud for games with automatic cloud saves in their own folders** (Cult of the Lamb, for example): not solved. A log helps.\n- **Copy-protected Steam games through BCD Dock** can still fail with code 49 or 55 in some starts of BCD. Quitting BCD completely and starting again helps in many cases.\n\nInstall help, game reports and ideas: the BCD-Games Discord is open, https://discord.gg/43TmupTVug",
-          "downloadURL": "https://gh-proxy.com/https://github.com/thebcd69/bcd-games/releases/download/v0.1.721/BCD.ipa",
-          "size": 231480629,
+          "version": "0.1.724",
+          "date": "2026-11-30T09:42:15Z",
+          "localizedDescription": "BCD can put the game on an external display while keeping the controls on your device. This release also fixes specific shutdown and startup failures in Reignbreaker, Slay the Spire 2, Unravel and Trine 2, and adds new Auto-Tune options based on the logs players sent.\n\n## TV and external displays\n\n- Connect through AirPlay or a cable and start a game. When iOS provides BCD with an external display, BCD puts the game picture on that screen and keeps the touch controls and session menus on your iPhone or iPad. The picture uses the external screen's bounds and your **Aspect & scaling** setting.\n- Touch input on your device works as a trackpad for the game on the other screen. A connected mouse uses device-side pointer mapping while the picture is on the external display.\n- If the external display disconnects mid-game, the picture moves back to the device. When the game ends, iOS can return to mirroring.\n- To keep regular mirroring during games, choose **Mirror the device** under **Settings › All settings › External display or TV**, or set `tv-output = mirror` in `bcd.cfg`. The setting is read when the display connects.\n\n## Game and launcher fixes\n\n- **Reignbreaker.** BCD returns to the library when the game exits normally and the system Dock host subsequently crashes during shutdown and stays down. The game and the host are checked separately so a running game keeps its session.\n- **Slay the Spire 2.** Fixed a reservation bug in the `pool-window-cut` option. The temporary reservation now stops before the chosen address, leaving room for the JIT pool.\n- **Unravel and the EA app.** When the EA service's 64-bit child fails to map its Windows runtime under BCD's advisory address limit, BCD can retry above that limit if the optional hook zone is disabled.\n- **Trine 2 on Epic Games.** The signed-in launcher reads the effective Auto-Tune settings before deciding whether to hold BCD Host for the game start. This makes the host-start option take effect when supplied by Auto-Tune.\n- **Grand Theft Auto V Enhanced.** For local starts using the Rockstar services option, BCD writes the services batch with the effective game settings before starting Wine.\n- **Sword Art Online: Integral Factor.** Wine can complete a memory protection change when a DLL export name is outside readable memory.\n- **Risk of Rain 2.** The source-built Direct3D 11 renderer skips draws that depend on a graphics pipeline Metal failed to create.\n- **DELTARUNE.** BCD Dock measures the executable window in the selected Steam installation.\n\n## Auto-Tune compatibility options\n\nAuto-Tune offers these settings when it sees the matching failure. Each option applies to the game when enabled.\n\n| Game or launcher | What Auto-Tune can try |\n| --- | --- |\n| F1 2020 in Direct3D 12 | `d3d12-make-resident = 1` can acknowledge supported, already-backed resources when the game keeps calling MakeResident before its first frame. |\n| Cyberpunk 2077 | `oversize-reserve-spread = 1` can move an overlapping 32 GiB reservation beyond the earlier 16 GiB range. The pipeline-library setting is offered separately when startup stalls in CreatePipelineLibrary. |\n| Dead or Alive 4 | Enable AVX emulation when its runtime tries to execute an AVX instruction with AVX disabled. |\n| Borderlands 2 | Try emulated Direct3D 9 when the native launcher exhausts its 32-bit address space. |\n| The EA app | Try a split JIT pool or retry the second pool region, depending on which allocation failed. |\n| Tape to Tape and Spyro Reignited Trilogy | Keep compatible x64 images in their original mappings when image copies are filling the JIT pool. |\n| The Elder Scrolls III: Morrowind | Try the Direct3D 8 path through Direct3D 9 when Wine cannot create the game's OpenGL context. |\n| Trails in the Sky demo | Supply a virtual display path when the launch produced an empty display list and a one-pixel window. |\n| ARC Raiders | Make Wine's optional Windows Installer libraries available when the startup loader needs them. |\n| Age of Empires II HD | Make the 32-bit MFC runtime available to the launcher after it is downloaded through **Settings › Visual C++**. |\n| Mafia: Definitive Edition and Eglantine | Make Wine's colour-management library available when the Epic launcher or Qt startup requires it. |\n| Half-Life 2: Update | Offer the guard-page compatibility setting for the matching startup fault. |\n| Crimson Desert | Make Wine's optional `tbs.dll` available when the game cannot load that import. |\n| Cities: Skylines | Use separate 32-bit and 64-bit Windows Installer workers if the launcher's installer tries to open the same 32-bit channel twice. |\n| Dark Souls III | Try an early 1536 MiB address reservation when a matching allocation fails on a device with a limited address map. |\n| Sonic Adventure 2 | Offer a file-open trace when the game cannot load its user configuration. |\n\n## Setup messages and logs\n\n- **JIT startup.** Auto-Tune pairs requests and answers by region. If setup stops after a request was answered, the next-start notice says the JIT pool was still being prepared and points to **Settings › JIT** and **Settings › Logs**. A stop just after the built-in debugger detaches now has its own wording.\n- **Addresses and memory.** A 32-bit address-space suggestion checks that the required four-GiB window and the two-GiB remainder can fit. Memory and JIT-pool messages distinguish an address reservation that failed after cleanup, a game that drew frames before losing room for a library, and a launcher or helper that stopped earlier. This improves the messages for Celeste, Enter the Gungeon, Social Club and other affected starts.\n- **Loader and graphics diagnosis.** Redirecting to Wine's optional `qwave.dll` requires the import and loader error to come from the same thread. The Unity display-mode trial requires the matching startup fault. The WineD3D adapter trial stays scoped to the demonstrated Call of Duty: Modern Warfare 2 path. Improved logs identify the last graphics-profile step, the Wine reply header or payload that could not be copied, and whether the requested code-page table is bundled.\n- **Game-specific failures.** Auto-Tune identifies distinct startup problems in F1 2014, Grand Theft Auto IV, Grand Theft Auto V Enhanced, The Last of Us Part I, Running With Rifles, S.T.A.L.K.E.R.: Clear Sky, Ultimate Spider-Man and Ys I. It explains the affected step, including C++ runtime loading, unsupported layouts, graphics or audio initialization, and opening an intro video.\n- **Installation guidance.** New messages point to the relevant game files or dependencies for Sonic Generations, HedgeModManager, Sonic Adventure 2 Mod Manager, The Sims 3, Pro Evolution Soccer 2013 and installers whose source path is missing. The Steam edition of The Jackbox Party Pack 12 is directed to the signed-in BCD Dock library for launch.\n- **Additional log detail.** Fault logs distinguish a readable small stack word from an unsuccessful read. Pointer-lock logs describe the denial reported by iPadOS and record the scene size. Logs can identify a later BASS protection fault and xemu's unsupported geometry-shader path.\n- **Recommended settings.** BCD ships recommendation list v98. The changes above come from the Auto-Tune rules and the engine.\n- **Wine desktop.** The optional navigation-pane guard keeps native Explorer's folder-window close handler from reading a missing pane.\n- **Startup diagnostics.** Fixed-base executable failures report their preferred mapping range. JIT logs mark the network restore step, and an ARM64EC call-site report verifies its base register before reporting a pointer address.\n- **Game settings.** A launch log identifies a numeric value that contains the next configuration assignment so you can restore the missing line break.\n- **Resident Evil Requiem.** The optional Wine service library checks device notification handles before it unregisters them during BCD Dock teardown.\n- **Assetto Corsa.** Auto-Tune names the managed CEF3 assembly when the launcher reports that specific binding error.\n- **Memory protection.** Wine keeps the host protection when a fault occurs on a page with no tracked Wine mapping.\n\n## The November 2026 Steam client in BCD Dock (experimental)\n\n### How BCD Dock starts Steam games\n\nBCD Dock runs Valve's own Steam client library, `steamclient64.dll`, inside BCD. It uses your Steam sign-in and Valve's ownership and licence checks, provides the Steam interfaces games call, prepares per-account programs where required, and handles offline sign-in. You can enable Friends during games in **Settings › Accounts › Steam**.\n\n### Choosing a Steam client\n\n**Settings › BCD Dock › Steam client** offers three builds.\n\n- **Jan 2026** is the default. It supports Friends.\n- **Sep 2026** provides newer interfaces for games such as Grim Dawn, Hades II and Enshrouded. Choose January or November when you need Friends.\n- **Nov 2026** is the client Valve published on November 13. It supports Friends and includes `SteamUser024`, `SteamInput007`, `SteamNetworkingSockets013`, `SteamGameServer016` and `SteamMatchMakingServers003`. Auto-Tune can suggest it when a game requests a Steam interface the selected client lacks. September also supplies `SteamUtils011`.\n\nSwitching carries over installed games, saves and settings, and keeps the earlier client's folder so you can switch back. BCD Dock checks the exact client build before signing in and gives report code 30 when the file is unrecognized.\n\n### Why BCD Dock can launch games on its own\n\nThe game's Steam calls already go through Valve's client library. Launching from BCD Dock gives each game its own configuration and leaves the memory, address space and JIT capacity used by the full Steam window available to the game. BCD's library handles downloads and updates for its game library, owned DLC, beta branches, Workshop items, Steam Cloud and launch options.\n\nSteam for Windows is an optional tool for the Steam store, account and community pages, achievements, the friends list and chat outside games, and updating games installed in Steam's own library folder. It is off by default under **Settings › BCD Dock › Steam for Windows**. The Steam phone app or website also covers many of those tasks.\n\n## Known issues\n\n- Cyberpunk 2077 can still encounter memory pressure after startup. The two Auto-Tune options address specific startup signatures.\n- Steam Cloud issues can persist for games that manage automatic cloud saves in their own folders, including Cult of the Lamb.\n- Some protected Steam games can still return BCD Dock report code 49 or 55. Fully quit BCD and reopen it before trying that launch again.\n\nInstall help, game reports and ideas are welcome on [BCD-Games Discord](https://discord.gg/43TmupTVug).\n\n**BCD.ipa** is the public app package for sideloading.\n\n**BCD-source.tar.xz** contains the corresponding source and pinned submodules.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/thebcd69/bcd-games/releases/download/v0.1.724/BCD.ipa",
+          "size": 236294165,
           "minOSVersion": "18.0"
         }
       ]
@@ -411,11 +411,11 @@
       "tintColor": "#E03030",
       "versions": [
         {
-          "version": "3.1.0",
-          "date": "2026-11-21T13:52:36Z",
-          "localizedDescription": "## 📝 更新日志\r\n## [v3.1.0]\r\n\r\n### 功能更新\r\n\r\n- 添加鸿蒙（HarmonyOS NEXT）支持\r\n- 添加导入外部漫画功能，支持文件夹与 CBZ / CBR / CB7 / CBT 等压缩包\r\n- 编辑已下载漫画时支持导入章节与图片、编辑分卷\r\n- 外观设置新增「漫画详情页」样式，可分别隐藏点赞、评论、本地收藏与云收藏按钮\r\n- 新增显示滚动条与滚动条常驻开关\r\n- 同步设置支持自定义自动同步间隔\r\n- 阅读设置新增「条漫放大后连续滚动」实验性开关 by [0kitasan](https://github.com/0kitasan)\r\n\r\n### 修复\r\n\r\n- 修复书架文件夹的漫画数量不随来源筛选变化的问题\r\n- 修复下载任务重启后进度丢失的问题\r\n- 修复不包含下载内容的备份无法导入的问题\r\n\r\n### 优化\r\n\r\n- 优化插件启动速度\r\n- 优化内存占用\r\n\r\n### ui调整\r\n\r\n- 调整部分ui样式\r\n\r\n### 杂项\r\n\r\n- 数据存储全面迁移到 SQLite\r\n\r\n---\r\n\r\n### 📦 推荐下载\r\n| 平台 | 下载链接 |\r\n| :--- | :--- |\r\n| **Windows** | [windows-installer-v3.1.0.exe](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.0/windows-installer-v3.1.0.exe) |\r\n| **macOS** | [Breeze-macOS-v3.1.0.dmg](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.0/Breeze-macOS-v3.1.0.dmg) |\r\n| **Android** | [app-arm64-v8a-release-v3.1.0.apk](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.0/app-arm64-v8a-release-v3.1.0.apk) |\r\n| **iOS** | [Breeze-iOS-v3.1.0.ipa](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.0/Breeze-iOS-v3.1.0.ipa) |\r\n| **Linux** | [breeze-v3.1.0.flatpak](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.0/breeze-v3.1.0.flatpak) |\r\n| **Linux (DEB)** | [breeze_3.1.0_amd64-v3.1.0.deb](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.0/breeze_3.1.0_amd64-v3.1.0.deb) |\r\n| **HarmonyOS** | [Breeze-ohos-arm64-v3.1.0.hap](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.0/Breeze-ohos-arm64-v3.1.0.hap) |\r\n\r\n> 💡 **不知道该下载哪个文件？**\r\n> 请查看 [详细安装指南](https://github.com/breeze-project-org/Breeze#-%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85)。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/breeze-project-org/Breeze/releases/download/v3.1.0/Breeze-iOS-v3.1.0.ipa",
-          "size": 27861953,
+          "version": "3.1.1",
+          "date": "2026-11-30T09:52:33Z",
+          "localizedDescription": "## 📝 更新日志\n## [v3.1.1]\n\n### 功能更新\n\n- 书架文件夹支持显示封面，默认使用最新加入的漫画封面，也可手动从文件夹内挑选封面\n- 书架筛选新增「不显示文件夹」开关，开启后可直接平铺展示所有漫画\n- 搜索历史支持按当前输入内容实时模糊过滤（支持忽略大小写与简繁匹配）\n- 新增评论区屏蔽词功能，可在设置中添加关键词，自动过滤包含屏蔽词的评论与楼中楼回复\n- 完善云同步功能：\n  - 优化设置同步逻辑\n  - 支持自定义同步密钥，并在密钥不匹配时给出提示与手动覆盖确认\n  - 调整手上上传下载逻辑，调整为与自动同步逻辑一致\n  - 已读章节状态纳入云同步\n\n### 修复\n\n- 修复部分 32 位安卓设备无法正常使用的问题\n- 修复移动端滚动条无法直接拖动的问题\n- 修复进入书架子文件夹后返回上级目录时滚动位置重置的问题\n- 修复书架文件夹未将子文件夹内的漫画计入总数的问题\n- 修复部分情况下自动同步触发异常报错的问题\n\n### 优化\n\n- 优化性能\n- 优化首页与云收藏页切换漫画源的交互体验（窄屏支持右下角浮空胶囊滑动快切与自动隐藏，宽屏顶栏展示漫画源图标）\n- 优化搜索历史、弹出菜单、悬浮操作按钮与插件卡片的交互细节与多端适配\n\n### ui调整\n\n- 修改ui样式\n\n---\n\n### 📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| **Windows** | [windows-installer-v3.1.1.exe](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/windows-installer-v3.1.1.exe) |\n| **macOS** | [Breeze-macOS-v3.1.1.dmg](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/Breeze-macOS-v3.1.1.dmg) |\n| **Android** | [app-arm64-v8a-release-v3.1.1.apk](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/app-arm64-v8a-release-v3.1.1.apk) |\n| **iOS** | [Breeze-iOS-v3.1.1.ipa](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/Breeze-iOS-v3.1.1.ipa) |\n| **Linux** | [breeze-v3.1.1.flatpak](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/breeze-v3.1.1.flatpak) |\n| **Linux (DEB)** | [breeze_3.1.1_amd64-v3.1.1.deb](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/breeze_3.1.1_amd64-v3.1.1.deb) |\n| **HarmonyOS** | [Breeze-ohos-arm64-v3.1.1.hap](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/Breeze-ohos-arm64-v3.1.1.hap) |\n\n> 💡 **不知道该下载哪个文件？**\n> 请查看 [详细安装指南](https://github.com/breeze-project-org/Breeze#-%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85)。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/Breeze-iOS-v3.1.1.ipa",
+          "size": 27816907,
           "minOSVersion": "15.0"
         }
       ]
@@ -483,11 +483,11 @@
       "tintColor": "#F06090",
       "versions": [
         {
-          "version": "1.1.8",
-          "date": "2026-11-23T17:50:55Z",
-          "localizedDescription": "## v1.1.8 更新内容\n\n### ✨ 新增功能与正式转正\n- **大屏自适应布局正式转正（iPad / iPhone Duo）**：\n  - 宽屏、iPad、iPhone Duo 展开态及分屏窗口全面启用自适应多栏网格、自适应侧边/底部导航、双栏视频详情页与双栏直播间，并移除实验室开关固化为正式默认体验。\n  - 折叠态 iPhone Duo 适配左侧 9:16 主内容区与右侧竖向功能栏，弹窗严格限定在内容区内不遮挡侧边栏。\n- **动态页新增多栏布局与纯文本引用卡排版**：\n  - 支持**列表**、**瀑布流**、**16:9 等高网格**三种布局自由切换，可在动态页顶部菜单或设置页随时调整。\n  - 纯文本短动态按字数自动阶梯放大并居中排布，搭配极淡引号角标与柔和微渐变底纹，消除短句卡片留白空洞感。\n- **播放器长按滑动调速与上滑锁定**：\n  - 长按默认触发 `1.5x` 倍速，左右滑动可丝滑切换档位（`1.25x / 1.5x / 2.0x`），上滑锁定持续倍速播放；点按锁定胶囊即可恢复原速且不唤醒播放控件。\n- **内容过滤新增充电专属屏蔽**：\n  - 支持在过滤设置中按需开启屏蔽首页推荐与动态流中的充电专属及提前看视频（默认关闭）。\n- **搜索与「我的」页交互升级**：\n  - 搜索页支持原生 TabBar 形态切换与宽屏多栏发现/结果网格；「我的」页内嵌原生分组搜索栏。\n\n### 🎨 界面与交互优化\n- **视频详情页 UP 主关注角标优化**：移除头像外圈描边，改为右下角带背景镂空环的微角标（未关注为主题色 `+`，已关注平滑切换为克制的 `✓`）。\n- **卡片视觉更轻盈**：首页有边框自适应布局与动态页瀑布流/等高网格卡片统一去除厚重阴影，并调低描边不透明度（浅色 `0.06` / 深色 `0.10`）。\n- **根 TabBar 过渡与内嵌弹窗打磨**：\n  - 修复详情页返回时根 TabBar 闪现及搜索 Tab 对接异常。\n  - 展开态竖屏与双栏分屏下的分P、合集、分集与评论回复弹窗采用原生 Liquid Glass 内嵌卡片，弹窗弹出时自动隐藏底部工具栏并在关闭后即时恢复页面滚动。\n\n### 🐛 问题修复\n- 修复动态页下拉刷新偶发被取消或阻塞的问题。\n- 修复评论楼中楼回复取消加载后状态卡死、再次进入无法自动重试的问题。\n- 修复外部深链跳转用户主页路由、多账号切换及部分搜索筛选按钮在深浅模式下的文字反色问题。\n\n### 📦 未签名 IPA 信息\n- **Bundle ID**：`com.rayc.cilicili`\n- **版本**：`1.1.8 (233)`\n- **SHA-256**：`03109c17f6a16eee9d3ec175059ec917c78c4a14d7290bcd787f52de227f4434`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Rone89/cilicili/releases/download/v1.1.8/bili-release-unsigned.ipa",
-          "size": 25470044,
+          "version": "2.0.0",
+          "date": "2026-11-30T18:44:55Z",
+          "localizedDescription": "## v2.0.0 更新说明\n\n### 界面与 Apple HIG 体验升级\n- **首页重构**：卡片字号、圆角、间距与原生顶栏动效对齐 Apple HIG，支持自适应多列网格，优化卡片排版与封面角标精简展示。\n- **动态页优化**：默认采用「等高网格」布局，统一经典列表、等高网格与瀑布流在各尺寸屏幕下的标准左右边距（iPhone 16pt / 20pt，平板 24 / 28 / 32pt），规范空白/错误态与卡片视觉层次。\n- **「我的」页与设置分组重构**：新增显式「账号管理与分流」入口、独立页尾退出区与柔和低饱和度图标徽章；将设置按功能域重组为「外观与显示」「首页、动态与搜索」「详情与评论」「播放设置」「内容过滤」「隐私」「缓存空间与清理」「开发者与诊断」，并移除应用内版本号后的构建号显示。\n- **视频详情与评论区**：优化竖屏进度条交互热区与视频简介排版，新增无评论空状态友好提示，修复评论输入框时间点按钮图标。\n\n### 性能优化\n- **首页推荐流**：提升上传时间（`pubdate`）流式分批补全并发与优先级，首屏卡片更快显示发布时间。\n- **动态页**：合并 `ScrollView` 双重几何监听，隔离列表/网格状态订阅，改为尾部第 4 条哨兵预分页，新增瀑布流布局 $O(1)$ 缓存并缩短翻页图片预取延迟。\n- **「我的」页**：隔离全局状态订阅避免播放期无效重绘，历史/收藏/稍后再看改为按需懒加载。\n\n### 产物校验\n- 未签名 Release IPA：`bili-release-unsigned.ipa`（Bundle ID: `com.rayc.cilicili`）\n- SHA-256：`4b79143ab0b0028c5cc51b1c610b7b1d717258cf710d0dfe15b50cb7df266761`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Rone89/cilicili/releases/download/v2.0.0/bili-release-unsigned.ipa",
+          "size": 27322877,
           "minOSVersion": "26.1"
         }
       ]
@@ -1014,11 +1014,11 @@
       "tintColor": "#EE3B45",
       "versions": [
         {
-          "version": "1.1.1",
-          "date": "2026-11-29T11:04:30Z",
-          "localizedDescription": "# GuoDuo 1.1.1 · 播放更稳 · 收藏显示看到第几集 · 问题反馈看进度\n\n## 播放\n- **部分剧集放不了**：有些剧集的片源只有 iPhone 解不了的编码，现在会先换一条能放的片源再播，不再直接报错。\n- **「匿名播放设备注册失败」**：注册服务器连不上时自动换备用地址重试，不用再手动重进。\n\n## 收藏与点赞\n- 收藏页和点赞列表显示「看到第 N 集 · 共 M 集」，接着看更方便。\n\n## 剧集详情\n- 分集列表两个来源都读不到时，显示明确提示，不再是一片空白。\n\n## 问题反馈\n- 「我的反馈」里能看到每条问题的处理进度：待审查 → 调查中 → 待合并 → 已合并 → 已发布。\n\n## 验证与仍需确认的边界\n- 以上修复均按问题日志定位，编译通过；片源切换和备用注册地址依赖服务器当时的状态，未覆盖所有剧集。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/GuoDuo/releases/download/v1.1.1/GuoDuo-1.1.1-unsigned.ipa",
-          "size": 5873716,
+          "version": "1.1.2",
+          "date": "2026-11-30T14:54:03Z",
+          "localizedDescription": "# GuoDuo 1.1.2 · 换上绿果播放核心，选集和起播更快\n\n## 播放\n- **全集列表和取流换成绿果核心**：几百集的剧也能很快列出全集，点开一集通常不到 1 秒就能拿到片源，清晰度最高到 1080p。核心出问题时会自动退回原来的方式，不会因此放不了。\n- **切到后台再回来也能接着放**：修复了切出 App 一会儿再回来，后面的剧集一直加载失败的问题。\n- **个别剧集只有声音没有画面**：已修复。之前缓存下来的有问题的剧集，第一次打开新版时会自动清掉重新下载。\n\n## 账号\n- 设备身份在重启 App 后继续沿用，减少重复注册设备和登录状态丢失。\n\n## 验证\n- 作者在 iPhone 真机上验证过：选集、起播、切后台回来继续播放，之前只有声音的剧集现在画面正常。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/GuoDuo/releases/download/v1.1.2/GuoDuo-1.1.2-unsigned.ipa",
+          "size": 8011626,
           "minOSVersion": "18.4"
         }
       ]
@@ -1037,10 +1037,10 @@
       "versions": [
         {
           "version": "1.0",
-          "date": "2026-11-29T07:34:30Z",
-          "localizedDescription": "Added support for watchOS 27.2 RC (24S116)\r\n**NOT 27.3 beta 2**\r\n**NOT 26.x**",
-          "downloadURL": "https://gh-proxy.com/https://github.com/pookjw/HermesEnabler/releases/download/1.6.4/HermesEnabler.ipa",
-          "size": 964401,
+          "date": "2026-11-30T15:21:19Z",
+          "localizedDescription": "Added support for watchOS 27.0 beta 1~8\r\n**NOT 27.3 beta 2**\r\n**NOT 26.x**",
+          "downloadURL": "https://gh-proxy.com/https://github.com/pookjw/HermesEnabler/releases/download/1.6.6/HermesEnabler.ipa",
+          "size": 964996,
           "minOSVersion": "17.0"
         }
       ]
@@ -1230,12 +1230,12 @@
       "tintColor": "#F05060",
       "versions": [
         {
-          "version": "1.0.0-release",
-          "buildVersion": "1",
-          "date": "2026-11-30T06:52:18Z",
-          "localizedDescription": "### i短剧 v1.0.0 正式版\n\n全新 `1.0.0` 正式起点：应用本体为**纯净插件驱动空壳**（不内置任何第三方片源、漫画源、音乐源或 `.idjplugin` 预装包），所有内容能力均由用户自行导入插件、书源或自定义源驱动。\n\n#### 核心能力\n- **纯净空壳与多协议插件生态（双端）**\n  - 支持 `idj1` 插件格式（短剧 / 视频 / 漫画 / 音乐，支持文件导入、URL 安装、订阅列表一键安装、插件内登录态与受控 `cookieShare` 共享）。\n  - 音乐模块支持 `idj1` 音乐插件、**洛雪音乐（LX Music）音源脚本**（含高品质/无损/Hi-Res/Master 音质与多平台映射）以及 **MusicFree 插件协议**（支持单插件 JS 与 `plugins.json` 订阅源）。\n  - 小说模块完整兼容「阅读 Legado」书源（含发现好书、正文净化、JS 规则、目录瞬时跳转与多翻页模式）。\n- **TVBox & 苹果 CMS 可选配置与 Android JAR 安全隔离**\n  - 底部 TVBox 入口与苹果 CMS 源默认关闭，可在「我的 → 片源与模块管理」按需开启。\n  - Android 端默认关闭第三方 TVBox `.jar` 代码执行，开启后强制运行于 `SandboxedJarContext` 隔离笼，并默认拦截内置 `.so` / ELF 二进制的 JAR，提供一键清理隔离笼与历史 `.so` 残留工具。\n- **跨平台同步、备份与体验打磨（双端）**\n  - 支持 WebDAV 同步与无损 `.idjbackup` 备份/恢复（覆盖收藏、播放进度、已安装插件与源配置）。\n  - 统一优化双端播放器、同系列剧集季数识别排序、内容过滤词表用户自定义，以及平板大屏自适应布局。\n  - Android 端恢复应用内检查更新，版本以 `1.0.0`（`versionCode 100`）作为全新起点。\n\n> **升级提示**：本次正式版将 Android `versionCode` 重置为 `100`；若设备曾安装旧版 `1.5/1.6` 测试包，请先在旧版导出 `.idjbackup` 备份并卸载旧版，再安装 `v1.0.0-release` 导入恢复数据。\n\n---\n包内版本为 1.0.0 build 1。IPA 未签名（最低 iOS 16），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：cf83fb8792ec44b50df1edf2ba50054bdc9822b8\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46367039446",
-          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.0-release/STV-1.0.0b1-unsigned.ipa",
-          "size": 58198343,
+          "version": "1.0.5-release",
+          "buildVersion": "6",
+          "date": "2026-12-01T02:08:24Z",
+          "localizedDescription": "### i短剧 v1.0.5\n\n本版本针对 **PC 桌面端（macOS / Windows）** 进行了全页面实机 UI 驱动逐屏审查与集中修复，彻底解决了 v1.0.4 升级后出现的横向栏全部居中、切换标签页面鬼影重叠串台、亮色模式断层以及多处布局与弹窗细节 Bug。\n\n#### 核心修复（P0）\n- **修复横向导航/分类栏全部居中**：重构 `HorizontalWheelScrollView` 为全宽左对齐，顶部片源栏、首页分组栏（全部/真人剧/漫剧/AI剧）、二级分类芯片与多维筛选行全部恢复严格左对齐，并加宽边缘渐隐遮罩避免箭头后透出半截文字。\n- **修复切换 Tab 后旧页面鬼影叠加串台**：重构 `DesktopShell` 保活标签层，将失活页面严格 `Offstage` 并停用 `TickerMode`、为每个页面补充不透明背景画布，彻底消除首页 / 找剧 / 音乐多页透明重叠，同时保留滚动与图片缓存。\n- **修复 `Wrap` 内胶囊按钮撑满整行并居中**：全站统一修正 `YMControlSurface` / `YMAsyncButton` 内 `Center(widthFactor: 1.0)`，修复设置页与播放页 7 档 EQ 音效芯片、插件配置选项等被撑成整行宽条的问题。\n- **修复亮色模式（暖纸昼光）首屏以下黑底断层与头图灰带折痕**：修复页面切换层读取到外层暗色主题的问题，修正首页头图渐变末端透明黑插值灰带，亮色全页无缝过渡 `#F6F5F1`，并增强亮色虚线边框对比度。\n- **修复 ⌘K 全局搜索面板运行时异常**：`YMDockSurface` 改用 `Material` 背景，消除 `ListTile` 框架断言并恢复悬停/点击水波纹反馈。\n\n#### 页面布局、播放器与交互细节精修\n- **详情页与演员页**：选集列表改为等宽对齐的 `GridView` 矩阵；主演栏与常合作演员栏接入滚轮横滑与头像居中翻页箭头；修正详情页封面无缝加载与演员页网格行距。\n- **找剧与多维筛选**：统一榜单 3 行筛选激活态；7 行多维筛选改为带左右箭头的横滑栏，消除右边缘芯片被切半的问题，并补齐筛选结果计数标题。\n- **音乐馆与播放工作台**：修复「今日乐签」撕裂虚线未撑满高度的问题；排行榜「全部平台」去重；音源卡片移除英文内部能力键改为中文标签与首字徽标；音源页隐藏无关搜歌框；受限宽度下分段选项卡自动均分不留空尾；放宽音质徽标宽度（完整展示 `FLAC 无损 · 网易云音乐`），优化歌词顶部留白与黑胶唱针落点。\n- **热度与播放量格式化**：统一将裸露的大整数与超亿万数格式化为易读中文单位（如 `777.7万热度`、`81.5万`、`1.5亿`）。\n- **播放器、9:16 小窗与弹幕**：9:16 竖屏弹幕裁切在视频画框内并转换常见方括号表情（如 `[笑哭]` → `😂`）；统一设置页与播放器弹幕顶部区域滑块范围（15%–75%）；9:16 小窗顶栏下移彻底避让 macOS 红绿灯、画面 `BoxFit.cover` 消除左右黑边、选集弹窗加高使 30 集完整展示。\n- **顶部片源管理弹窗与迷你条**：片源管理弹窗改为内容自适应高度（消除少源时底部大片空白）；macOS 顶栏品牌左侧留白增至 `84pt`；优化悬浮音乐迷你条右侧边距与按钮均衡。\n\n---\n- **iOS**：包内版本 1.0.5 build 6（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：59a35ed2d988198962d055b017ea51fea6c688ac\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46549264947",
+          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.5-release/STV-1.0.5b6-unsigned.ipa",
+          "size": 58406943,
           "minOSVersion": "16.0"
         }
       ]
@@ -1378,11 +1378,11 @@
       "tintColor": "#14C8F5",
       "versions": [
         {
-          "version": "1.0.50",
-          "date": "2026-11-29T10:12:39Z",
-          "localizedDescription": "**弹幕**\n\n- 修复弹幕闪烁：画面尺寸、弹幕样式或规则变化时，屏上的弹幕原地换到新位置，不再整屏清掉重来；切清晰度、换线路时等新画面出来再继续。\n- 暂停、缓冲、拖动进度后，弹幕不再来回抽动。\n- 弹幕提前加载下一段，失败会自动重试。\n- 被撤回、被屏蔽的弹幕立即消失。\n- 切换账号后，离线视频的弹幕会重新读取。\n\n**输入**\n\n- 修复微信输入法语音转文字说一个字就被打断的问题（评论、动态、私信、弹幕和直播间）。\n- 修复直播间用拼音输入时，没选完的字被改写的问题。\n- 输入栏贴键盘更紧，不再躲到键盘后面。\n\n**直播间**\n\n- 点一条留言，操作改成贴着那一行弹出的菜单：回复、复制、主页、屏蔽、举报，不再弹出整页。点飞行中的弹幕只停住那一条。\n- 写弹幕时聊天跟着输入栏一起上移，不再闪到旧消息，聊天较长时也不再往回滚。\n\n**视频页**\n\n- 按官方调整评论排版：时间和属地移到名字下面，赞、踩、分享、回复排成一行，正文行距加大；评论数字小一号，标签栏收矮。\n- 「赞助」等标签与标题放在同一行。\n- iPad 和 iPhone Duo：点作者时，面板从右栏滑入，播放器下的简介不再消失，左上角「返回视频」可以关掉；列表里有日期、播放和弹幕数。\n- 修复评论滚动时，点赞、点踩图标偶尔从上方掉下来的问题。\n- 竖屏视频发弹幕、看评论时，画面缩放跟着输入栏走，不再缩过头又弹回，弹幕也不再闪一下。\n\n**我的**\n\n- 头像收进灵动岛的动画重做，松手时会顺势收起或展开。\n- 去掉下拉刷新：打开页面自动更新，每张卡片有自己的刷新按钮。\n- 从首页点头像进来时先回到顶部。\n- 修复 iOS 18 上等级和 UID 没有对齐的问题。\n\n**其他**\n\n- 下拉刷新需要拉的距离缩短：圆环画满时震动一下，松手就刷新。\n- iPad 和 iPhone Duo：首页和动态的顶栏改成浮在卡片上的玻璃块，两端与卡片对齐；半折时左右各对齐自己那一半。\n- iPhone Duo 外屏：「我的」页头像和名字不再随顶栏收起、展开跳动。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.50/LiLite-1.0.50-unsigned.ipa",
-          "size": 29162122,
+          "version": "1.0.52",
+          "date": "2026-11-30T22:51:54Z",
+          "localizedDescription": "**播放**\n\n- 点开视频更快：详情、上次看到的位置和播放地址同时请求，从列表点进去时提前准备好。\n- 修复「弹幕速度」对横屏视频不生效：拖动后正在滚动的弹幕马上变速。\n- 隔空播放（AirPlay）改为经本机在局域网内转发，修复电视停在「载入中」；手机和电视要在同一个局域网。\n- 播放器「更多」里点「稍后再看」「加入待播」「保存封面」，提示改在上方弹出，不再像没反应。\n- 横屏面板滚动时，内容不再透到标题下面。\n\n**直播间**\n\n- 修复部分直播间声音断续。\n\n**稍后再看与收藏**\n\n- 稍后再看左滑移除直接生效：不再先消失又弹回来，也不再出现第一次删不掉。\n- 收藏夹、观看历史、消息等列表左滑删除时，这一行不再先消失再回来；收藏夹的确认就在那一行旁边。\n- 删除或移动之后停在原处，不再回到第一页。\n- 收藏夹「播放全部」「分享」的图标不再看不见、间距过宽。\n\n**我的与搜索**\n\n- 「我的」下半页精简合并，常用入口排成一行，不常用的收进账号管理和设置。\n- 第一次打开搜索页更快：键盘提前在首页备好。\n\n**iPhone Duo、iPad**\n\n- Duo：半折全屏时，下半屏显示画面的倒影，模糊和明暗随折叠角度变化；在播放设置里可以关掉。\n- Duo、iPad：「我的」左右分栏重做，切到这一页时左栏不再抽动，右栏的搜索框对齐，各二级页的列表样式统一。\n\n**外观与 iOS 18 等旧系统**\n\n- 「深色模式使用纯黑背景」关掉后真的换成深灰底，不再始终纯黑。\n- iOS 18：进视频页时底栏跟着上一页一起移走、返回时跟着回来，不再在画面上闪一下。\n- 「卡片一镜到底」收起时封面不再闪黑。\n- 评论区完全展开后，顶部不再露出一条滑块。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.52/LiLite-1.0.52-unsigned.ipa",
+          "size": 34346227,
           "minOSVersion": "17.0"
         }
       ]
@@ -1700,11 +1700,11 @@
       "tintColor": "#8844F6",
       "versions": [
         {
-          "version": "2.0.16",
-          "date": "2026-11-29T15:01:52Z",
-          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.16`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **媒体库显示真实未看集数**：三端剧集与季海报按当前绑定账号显示已入库单集的真实未看数量，与最新入库一致；正数优先于已观看勾选，未知状态不推断为看完。\n- **单集支持手动标记观看状态**：媒体库单集可标记或取消已播放；已播放条目的剧照右下角显示绿色勾选，操作成功后刷新相关页面。\n- **继续观看直接续播**：从继续观看入口播放时默认恢复历史进度，无需再选择；起播前完成定位，修复先播放片头再跳转的问题。\n- **播放器快捷切换上下集**：有多集播放队列时，中央前进／后退 10 秒按钮改为上一集／下一集，队列边界自动禁用。\n- **播放器稳定性与详情体验**：修复 AVPlayer／MPV 起播自动回退、横屏退出方向恢复和加载阶段控件闪现；统一三端媒体库详情页剧情简介与加载占位样式，并修复 iOS 详情页点击闪退及 Android 资源筛选遇到负数站点计数时闪退。\n\n配套后端请更新至包含 [#7651](https://github.com/jxxghp/MoviePilot/pull/7651)、[#7652](https://github.com/jxxghp/MoviePilot/pull/7652) 与 [#7654](https://github.com/jxxghp/MoviePilot/pull/7654) 的版本：补齐当前账号的媒体库观看状态与未看计数、修复部分 Emby 实例最近入库加载失败，并提供手动标记接口。媒体服务器不支持或未返回计数时，客户端保持未知状态，不制造数字。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.16` | `MoviePilot-2.0.16-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.16` | `MoviePilot-2.0.16-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.16` | `MoviePilot-2.0.16-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.16` | `MoviePilot-2.0.16-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[1f36353cd0f112b14fdcb550fb2473c40a5aa1fb](https://github.com/jxxghp/MoviePilot-App/commit/1f36353cd0f112b14fdcb550fb2473c40a5aa1fb)。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.16/MoviePilot-2.0.16-ios-unsigned.ipa",
-          "size": 52233186,
+          "version": "2.0.18",
+          "date": "2026-11-30T23:03:38Z",
+          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.18`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **修复 AgentPets 自主移动失效（#120）**：移除联邦插件壳 `plugin-shell` 对 AgentPets `/settings` 接口的 `surfaces -> { roam: \"free\", movement: \"fixed\" }` 强行改写，三端完整保留用户的「自主活动」与漫游范围配置；同时修正 iOS 舞台状态中 `reducedMotion` 字段使其仅反映系统「减少动态效果」设置。\n- **「继续观看」支持自动连播下一集与选集切集（#121 / #122）**：iOS、Android、HarmonyOS NEXT 三端从发现页「继续观看」卡片进入剧集播放时，自动并发解析同季分集队列与当前集索引，播完自动连播下一集并支持播放器内选集与上下集切换（电影与单集季静默跳过，拉取失败不影响正常起播）。\n- **订阅卡片支持触发订阅搜索**：对齐 Web 端 `POST /api/v1/subscribe/search/{id}` 实现，三端订阅卡片长按菜单与「更多」菜单新增「立即搜索」，提交期间防连点并区分「已安排搜索」与「已在搜索中」状态提示。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.18` | `MoviePilot-2.0.18-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.18` | `MoviePilot-2.0.18-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.18` | `MoviePilot-2.0.18-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.18` | `MoviePilot-2.0.18-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[4cbafb183dd31e5311d6d11978dc63c32fc8a329](https://github.com/jxxghp/MoviePilot-App/commit/4cbafb183dd31e5311d6d11978dc63c32fc8a329)。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.18/MoviePilot-2.0.18-ios-unsigned.ipa",
+          "size": 52368450,
           "minOSVersion": "17.0"
         }
       ]
@@ -2056,29 +2056,6 @@
           "downloadURL": "https://gh-proxy.com/https://github.com/liuchuancong/pure_live/releases/download/v3.1.19/PureLive-3.1.19-4108-ios-arm64-trollstore.ipa",
           "size": 66858114,
           "minOSVersion": "15.6"
-        }
-      ]
-    },
-    {
-      "name": "Reloc",
-      "bundleIdentifier": "dev.reloc.ios",
-      "developerName": "Reukix",
-      "subtitle": "面向 iPhone 的外设级定位模拟工具",
-      "localizedDescription": "通过本机回环连接系统的 com.apple.carkit.service 服务，以 iAP2 / MFi-v3 / NMEA 外设身份向系统下发实时坐标。需要外部代理提供指向 10.7.0.1 的本机回环，并先导入配对文件；仅支持 iPhone（iOS 17.0+）。",
-      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Reloc/icon.webp",
-      "screenshots": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Reloc/images/location.webp",
-        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Reloc/images/pair.webp"
-      ],
-      "tintColor": "#FD7A65",
-      "versions": [
-        {
-          "version": "1.0.7",
-          "date": "2026-11-29T08:58:46Z",
-          "localizedDescription": "## Reloc v1.0.7\r\n\r\n### 更新\r\n\r\n- **内部地图方向箭头跟随**：Apple 地图与自绘瓦片地图（OSM / ArcGIS / 卫星）在轨迹模拟、虚拟摇杆及中段起跑预览时自动切换为可旋转方向箭头标点，实时随轨迹前进航向旋转（Apple 地图双指旋转视角时同步保持方向锁定）。\r\n- **手绘轨迹支持续画与分段撤销**：单指画完一节后支持保留绘图态，双指平移或缩放地图后可从蓝色终点磁吸续接下一节（靠近最初绿色起点松手自动闭合绕圈），退出绘图后也提供独立「续画」入口，撤销升级为最多 20 层分段撤销栈。\r\n- **轨迹模拟自由调节配速**：步行与跑步模式下支持按配速（步进 `5s/km`）直接滑动及 `-` / `+` 微调；点击配速或速度胶囊可在模拟前与模拟中途实时打开自由配速面板，支持精确到 1 秒的「分 / 秒」调节、常用配速一键切换及 `km/h` 直接输入。\r\n- **页面内一键切换预设路线**：轨迹卡片新增横向已保存预设快捷栏，一键切换已保存路线及对应配速、循环与停靠目标配置，标题栏右侧新增独立书签按钮快速保存当前路线。\r\n- **拟真卫星遥测与 EGM96 大地水准面**：在 `$GPGGA` / `$GPRMC` 报文中引入随时间自然缓慢波动的卫星数、HDOP、微漂移速度/航向与内置 EGM96 全球大地水准面起伏值，并新增 Stash 防回弹代理规则支持。\r\n- **新增阿拉伯语支持与动态 RTL 排版**：新增完整阿拉伯语（`ar`）界面与系统权限本地化（现共支持 6 种语言），修复阿拉伯语与其他语言动态切换后界面及画中画引导页未及时反转排版方向的问题；同步提供中 / 英 / 日 / 阿四语 README 与完整常见问题说明。\r\n\r\n---\r\n\r\n### What's New\r\n\r\n- **Directional Heading Arrow on Internal Maps**: Both Apple Maps and custom Web Mercator tile maps (OSM / ArcGIS / Satellite) now switch to a smoothly rotating directional arrow puck during trajectory simulation, joystick roaming, and mid-route start previews, staying aligned with movement bearing (including when rotating Apple Maps).\r\n- **Freehand Stroke Continuation & Multi-Segment Undo**: Stay in drawing mode after finishing a stroke to pan/zoom with two fingers and magnetically continue drawing from the blue tail dot (or return to the green start dot to close a loop), plus a dedicated Continue button on the route card and a 20-step segment undo stack.\r\n- **Free Pace & Speed Adjustment**: Walking and running modes now use a pace-native slider (`5s/km` steps) with `-` / `+` fine-step buttons; tap the pace/speed pill before or during live simulation to open the custom pace editor with 1-second minute/second controls, quick pace chips, and direct `km/h` input.\r\n- **In-Page One-Tap Preset Switcher**: Added a horizontal saved-presets strip directly inside the route card to switch saved routes (along with their pace, loop, and goal settings) in one tap, plus a direct bookmark button in the card header.\r\n- **Realistic NMEA Telemetry & EGM96 Geoid**: Synthesizes smoothly varying satellite counts, HDOP, subtle velocity/course drift, and accurate EGM96 geoid separation in `$GPGGA` / `$GPRMC` sentences, and adds Stash proxy rules for anti-snapback.\r\n- **Arabic Localization & Dynamic RTL/LTR Switching**: Added full Arabic (`ar`) localization (6 languages total) with live RTL/LTR layout switching across both the app UI and PiP refresh guide, plus synchronized Chinese, English, Japanese, and Arabic READMEs with expanded FAQs.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Reukix/Reloc/releases/download/v1.0.7/Reloc.ipa",
-          "size": 4749498,
-          "minOSVersion": "17.0"
         }
       ]
     },
@@ -2631,11 +2608,11 @@
       "tintColor": "#1E8FC7",
       "versions": [
         {
-          "version": "0.9.31",
-          "date": "2026-11-28T15:25:42Z",
-          "localizedDescription": "> **Requires:** iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. **Not supported:** iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see [Tested devices](https://github.com/kolbicz/WQFiles#tested-devices).\n> **Needs:** a sideloading tool that keeps the App Group entitlement; see [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) in the README.\n\n# Worse Query Files 0.9.31\n\nChange permissions in Get Info, Import as Backup works on iOS 27.2.1, and a clearer \"Backup was edited\" warning.\n\n## New\n\n- **Change permissions:** in the file browser, long-press an item → **Get Info** → tap **Permissions**. Turn **Read**, **Write** and **Execute** on or off for **Owner**, **Group** and **Everyone**, or tap the top row and type a value like `644` or `755`.\n  - Taking read or write away from the owner (or execute, for a folder) asks first: the app the item belongs to, and WQ Files itself, may no longer be able to use it.\n  - Only the owner of an item can change its permissions, so most system files can't be changed; WQ Files says so.\n  - Links, app containers, the folders above them, and WQ Files' backups are never changed. Where the file browser is read-only, the Permissions row is too.\n- **\"Backup was edited\" names the files:** new app backups keep a list of their files. When a backup no longer matches what was saved, the warning names up to three files per folder that were changed, removed or added, and the Log lists all of them with their sizes. Backups made with earlier versions have no list, so the warning says that instead.\n\n## Fixed\n\n- **Import as Backup on iOS 27.2.1** ([#72](https://github.com/kolbicz/WQFiles/issues/72)): every import of an Apps Manager backup (and of any ZIP holding an app's container metadata file) failed with \"Operation not permitted\", because iOS refuses to create a file with that name. WQ Files now unpacks it under another name and still uses it to check that the backup belongs to the app you tapped.\n- **No message after an import** ([#72](https://github.com/kolbicz/WQFiles/issues/72)): when an import finished while the Files sheet was still closing, its result (success or error) was never shown, so nothing seemed to happen. The message now appears once the sheet has closed.\n\n## Known issue\n\n- **Import as Backup → Folder** still doesn't return the picked folder on some devices ([#72](https://github.com/kolbicz/WQFiles/issues/72)). Picking a ZIP or `.adbk` file with **File** works.\n\n## Credit\n\nNew design: GpGp700. Sandbox technique: [worse_query](https://github.com/forcequitOS/worse_query) by Taj C (forcequit). Container enumeration: [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Translations: iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to truongtv22 for tracking down the Import as Backup failure on device and for the first fix ([#79](https://github.com/kolbicz/WQFiles/pull/79)), and to everyone who sent screenshots and Logs. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: `ea22834e373c020305f639b6ca683ddf45a813963a9f47652096b5f517d48db8`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/kolbicz/WQFiles/releases/download/v0.9.31/WQFiles.ipa",
-          "size": 2291693,
+          "version": "0.9.32",
+          "date": "2026-11-30T11:23:15Z",
+          "localizedDescription": "> **Requires:** iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. **Not supported:** iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see [Tested devices](https://github.com/kolbicz/WQFiles#tested-devices).\n> **Needs:** a sideloading tool that keeps the App Group entitlement; see [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) in the README.\n\n# Worse Query Files 0.9.32\n\nBack up an app's App Groups, release notes in the app, file actions that work while searching, and restore errors that name the file.\n\n## New\n\n- **Back up App Groups:** many apps keep most of their data in an App Group rather than in their own folder (WhatsApp keeps its chats and media there, see [#78](https://github.com/kolbicz/WQFiles/issues/78)). In **Apps**, tap an app → **App Groups… (n)** to see the groups it probably uses, with their sizes.\n  - Each group has **Back Up Data**, **Restore Backup**, **Share Latest Backup (AirDrop…)**, **Open Data Folder** and **Copy Identifier**. **Back Up All** backs up every group of the app at once.\n  - Group backups appear in **App Backups** under the group's identifier, with the same checks as app backups: a content hash, the file list, the \"Backup was edited\" warning, and a backup of the current data before every restore.\n  - Restoring a group asks first and names the installed apps that probably use it, since they all see the change. Close those apps before restoring.\n  - Group backups are separate from the app's own backup: back up both when you need everything.\n  - iOS doesn't record which app owns a group, so groups are matched by name: groups named after the app, and other groups from the same developer. A group named unlike its app isn't listed; open it from the App Groups folder instead.\n- **Release notes in the app:** **Settings** → **Release Notes** lists every version, newest first, and shows its notes without a connection ([#75](https://github.com/kolbicz/WQFiles/issues/75)). In the classic design the row is in the tools list on the start screen. The notes are in English.\n\n## Fixed\n\n- **Language in LiveContainer:** the language picked in **Settings** → **Language** had no effect when WQ Files ran inside LiveContainer, so the app could stay in a language you couldn't change ([#77](https://github.com/kolbicz/WQFiles/issues/77)). WQ Files now loads the picked language itself. Not yet confirmed in LiveContainer: if it still doesn't switch, please send the Log.\n  - **System Default** still follows the language iOS starts the app in. If that is the wrong one in LiveContainer, pick a language from the list.\n- **File actions while searching:** with the search field open in the file browser, **Share as ZIP**, **Share**, **Rename**, **Delete** and the other actions that open a sheet or ask first did nothing, and their messages weren't shown. They now work from search results, and closing a progress window no longer closes the search.\n- **\"Backup was edited\" for older backups:** backups made before 0.9.31 have no file list, so the warning now says plainly that it can't name the changed files, instead of listing nothing.\n\n## Changed\n\n- **Clearer restore errors:** when a restore stops because its copy of the backup doesn't match the backup (\"The copied tree could not be verified\"), the message now names the first file that differs, and the Log lists up to 20 differences with sizes and permissions. If the backup itself changed during the restore, it says that instead. Nothing is changed in either case. If you see this, please send the Log.\n\n## Known issue\n\n- **Import as Backup → Folder** does nothing when WQ Files was installed directly over USB with `ios-deploy` or `ideviceinstaller`: iOS then doesn't hand the picked folder back to the app ([#72](https://github.com/kolbicz/WQFiles/issues/72), found by truongtv22 on iOS 27.2.1). Install with AltStore, SideStore or another tool from [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) instead, or zip the folder and pick the ZIP with **File**. See [Troubleshooting](https://github.com/kolbicz/WQFiles#troubleshooting).\n\n## Credit\n\nNew design: GpGp700. Sandbox technique: [worse_query](https://github.com/forcequitOS/worse_query) by Taj C (forcequit). Container enumeration: [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Translations: iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to everyone who asked for App Group backups and sent screenshots and Logs. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: `00a1f4dbae9adcd63c358d1ed0d3db5b4b5150dcfbd8fd3481e0f85a2801e3a6`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/kolbicz/WQFiles/releases/download/v0.9.32/WQFiles.ipa",
+          "size": 2368670,
           "minOSVersion": "26.0"
         }
       ]
@@ -2729,11 +2706,11 @@
       "tintColor": "#1060F0",
       "versions": [
         {
-          "version": "1.0.28",
-          "date": "2026-11-29T14:42:45Z",
-          "localizedDescription": "## WrapPin 1.0.28（Build 107）\n\n### 更新内容\n\n- 修复 iOS 26+ 返回与关闭按钮失效（#70）：修复自定义线路编辑器返回按钮、选点卡片及线路预览关闭按钮在 Liquid Glass 交互下无法触发的问题，并补齐图标按钮 44×44 点击热区。\n- 适配 iPhone Duo 与横屏双栏（#71）：支持 iPhone Duo 外屏、展开内屏及书本/桌面折痕避让，同时开放 iPhone 横屏双栏侧边栏与自定义线路宽屏分栏编辑。\n- 界面与安全区优化：修复精准选点控件贴入非对称安全区、较矮窗口弹窗截断及短屏底部面板碰撞问题。\n\n### What's New\n\n- Liquid Glass Back & Close Button Fixes (#70): Fixed back and close buttons failing to trigger in the custom route editor, location selection card, and route preview card on iOS 26+, and restored full 44×44 tap targets on icon buttons.\n- iPhone Duo & Landscape Split-Sidebar Adaptation (#71): Adapted layouts and orientations for iPhone Duo (outer display, unfolded inner display, and book/tabletop hinge postures) and enabled landscape sidebar layouts on iPhone, iPad, and custom route editing.\n- Safe-Area & Compact Viewport Polish: Kept precision selection controls clear of asymmetric safe areas, prevented modal card clipping on shorter screens, and avoided bottom-dock collisions on compact viewports.\n\n### 安装包与校验（iOS/iPadOS 18.0+，未签名）\n\n- Standard（SideStore 推荐）：`WrapPin-Standard-1.0.28-build107-unsigned.ipa`\n  - SHA-256: `8921ecb36b825e95c6b406467f1ecbc61e0a601df215c913df2bbf06d7892ee8`\n- Tunnel（内置隧道，需匹配 Packet Tunnel 签名配置）：`WrapPin-Tunnel-1.0.28-build107-unsigned.ipa`\n  - SHA-256: `5b3d3f3ba22a483b9906b02231ce921573c9529ed25b4abd8494c62d0c205423`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/suversal/WrapPin/releases/download/v1.0.28/WrapPin-Standard-1.0.28-build107-unsigned.ipa",
-          "size": 7290189,
+          "version": "1.0.29",
+          "date": "2026-11-30T13:16:28Z",
+          "localizedDescription": "## WrapPin 1.0.29（Build 108）\n\n### 更新内容\n\n- 自定义路线支持「直线连接 / 步行 / 驾车」道路规划（#74）：选择起终点时可生成最多 3 条备选道路路线，添加途经点（最多 25 个）时按顺序沿道路规划，收藏与历史会同时保留原始途经点与道路轨迹以便离线秒开与再次编辑。\n- 修复关闭自定义路线预览残留终点选点（#75）：在未开启模拟前关闭自定义路线预览，直接退回未选中状态，不再变成路线终点的单点选点卡片。\n- 优化自定义路线停止模拟体验：停止模拟并恢复真实位置后，自动回到自定义路线编辑页，保留刚才的途经点、规划方式、坐标模式与速度，无需重新选点。\n\n### What's New\n\n- Custom Route Road Planning (#74): Added a Straight line / Walking / Driving routing selector to the custom route editor, with up to 3 alternative routes for 2-point routes, sequential road routing for up to 25 waypoints, and offline-cached saved road routes.\n- Fix Custom Route Preview Close (#75): Closing a custom route preview now clears the temporary destination pin instead of leaving the destination selected on the map.\n- Reopen Custom Route Editor on Stop: Stopping a custom route simulation automatically returns to the custom route editor with your waypoints, routing style, coordinate mode, and speed preserved.\n\n### 安装包与校验（iOS/iPadOS 18.0+，未签名）\n\n- Standard（SideStore 推荐）：`WrapPin-Standard-1.0.29-build108-unsigned.ipa`\n  - SHA-256: `4e50863757114cf4a3bc01fdca99affa11b523ada76c5e62b72fdad896753748`\n- Tunnel（内置隧道，需匹配 Packet Tunnel 签名配置）：`WrapPin-Tunnel-1.0.29-build108-unsigned.ipa`\n  - SHA-256: `2b00230736444015236743df295fbc38e25e0549cca20e8975b2c8042fa5b689`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/suversal/WrapPin/releases/download/v1.0.29/WrapPin-Standard-1.0.29-build108-unsigned.ipa",
+          "size": 7310602,
           "minOSVersion": "18.0"
         }
       ]
@@ -2790,14 +2767,124 @@
   "news": [
     {
       "appID": "com.local.STV",
-      "title": "i短剧 1.0.0-release · 30 Nov 2026",
-      "identifier": "i短剧-release-v1.0.0-release",
-      "caption": "i短剧 1.0.0-release is available.",
-      "date": "2026-11-30T06:52:18Z",
+      "title": "i短剧 1.0.5-release · 01 Dec 2026",
+      "identifier": "i短剧-release-v1.0.5-release",
+      "caption": "i短剧 1.0.5-release is available.",
+      "date": "2026-12-01T02:08:24Z",
       "tintColor": "#F05060",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.0-release"
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.5-release"
+    },
+    {
+      "appID": "org.moviepilot.app",
+      "title": "MoviePilot 2.0.18 · 30 Nov 2026",
+      "identifier": "MoviePilot-release-v2.0.18",
+      "caption": "MoviePilot 2.0.18 is available.",
+      "date": "2026-11-30T23:03:38Z",
+      "tintColor": "#8844F6",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.18"
+    },
+    {
+      "appID": "com.liuliuya.PiliNative",
+      "title": "LiLite 1.0.52 · 30 Nov 2026",
+      "identifier": "LiLite-release-v1.0.52",
+      "caption": "LiLite 1.0.52 is available.",
+      "date": "2026-11-30T22:51:54Z",
+      "tintColor": "#14C8F5",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.52"
+    },
+    {
+      "appID": "app.aidoku.Aidoku",
+      "title": "Aidoku 0.9.1 · 30 Nov 2026",
+      "identifier": "Aidoku-release-v0.9.1",
+      "caption": "Aidoku 0.9.1 is available.",
+      "date": "2026-11-30T19:57:32Z",
+      "tintColor": "#FF375F",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Aidoku/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Aidoku/Aidoku/releases/tag/v0.9.1"
+    },
+    {
+      "appID": "com.rayc.cilicili",
+      "title": "cilicili 2.0.0 · 30 Nov 2026",
+      "identifier": "cilicili-release-v2.0.0",
+      "caption": "cilicili 2.0.0 is available.",
+      "date": "2026-11-30T18:44:55Z",
+      "tintColor": "#F06090",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.0.0"
+    },
+    {
+      "appID": "com.example.HermesEnabler",
+      "title": "HermesEnabler 1.0 · 30 Nov 2026",
+      "identifier": "HermesEnabler-release-1.6.6",
+      "caption": "HermesEnabler 1.0 is available.",
+      "date": "2026-11-30T15:21:19Z",
+      "tintColor": "#70C0F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HermesEnabler/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pookjw/HermesEnabler/releases/tag/1.6.6"
+    },
+    {
+      "appID": "me.rrmm.hongguo",
+      "title": "GuoDuo 1.1.2 · 30 Nov 2026",
+      "identifier": "GuoDuo-release-v1.1.2",
+      "caption": "GuoDuo 1.1.2 is available.",
+      "date": "2026-11-30T14:54:03Z",
+      "tintColor": "#EE3B45",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.2"
+    },
+    {
+      "appID": "com.suversal.wrappin",
+      "title": "WrapPin 1.0.29 · 30 Nov 2026",
+      "identifier": "WrapPin-release-v1.0.29",
+      "caption": "WrapPin 1.0.29 is available.",
+      "date": "2026-11-30T13:16:28Z",
+      "tintColor": "#1060F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WrapPin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/suversal/WrapPin/releases/tag/v1.0.29"
+    },
+    {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.32 · 30 Nov 2026",
+      "identifier": "WQ Files-release-v0.9.32",
+      "caption": "WQ Files 0.9.32 is available.",
+      "date": "2026-11-30T11:23:15Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.32"
+    },
+    {
+      "appID": "com.zephyr.breeze",
+      "title": "Breeze 3.1.1 · 30 Nov 2026",
+      "identifier": "Breeze-release-v3.1.1",
+      "caption": "Breeze 3.1.1 is available.",
+      "date": "2026-11-30T09:52:33Z",
+      "tintColor": "#E03030",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Breeze/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.1"
+    },
+    {
+      "appID": "com.thebcd69.bcd",
+      "title": "BCD 0.1.724 · 30 Nov 2026",
+      "identifier": "BCD-release-v0.1.724",
+      "caption": "BCD 0.1.724 is available.",
+      "date": "2026-11-30T09:42:15Z",
+      "tintColor": "#F070F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.724"
     },
     {
       "appID": "com.coolapk.desktop",
@@ -2866,28 +2953,6 @@
       "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.43-456"
     },
     {
-      "appID": "org.moviepilot.app",
-      "title": "MoviePilot 2.0.16 · 29 Nov 2026",
-      "identifier": "MoviePilot-release-v2.0.16",
-      "caption": "MoviePilot 2.0.16 is available.",
-      "date": "2026-11-29T15:01:52Z",
-      "tintColor": "#8844F6",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.16"
-    },
-    {
-      "appID": "com.suversal.wrappin",
-      "title": "WrapPin 1.0.28 · 29 Nov 2026",
-      "identifier": "WrapPin-release-v1.0.28",
-      "caption": "WrapPin 1.0.28 is available.",
-      "date": "2026-11-29T14:42:45Z",
-      "tintColor": "#1060F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WrapPin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/suversal/WrapPin/releases/tag/v1.0.28"
-    },
-    {
       "appID": "com.ligg.animeflow",
       "title": "AnimeFlow 2.7.1 · 29 Nov 2026",
       "identifier": "AnimeFlow-release-v2.7.1",
@@ -2910,28 +2975,6 @@
       "url": "https://github.com/optimalabsistem/NusaNX/releases/tag/NusaNX-0.3.1"
     },
     {
-      "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.1.1 · 29 Nov 2026",
-      "identifier": "GuoDuo-release-v1.1.1",
-      "caption": "GuoDuo 1.1.1 is available.",
-      "date": "2026-11-29T11:04:30Z",
-      "tintColor": "#EE3B45",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.1"
-    },
-    {
-      "appID": "com.liuliuya.PiliNative",
-      "title": "LiLite 1.0.50 · 29 Nov 2026",
-      "identifier": "LiLite-release-v1.0.50",
-      "caption": "LiLite 1.0.50 is available.",
-      "date": "2026-11-29T10:12:39Z",
-      "tintColor": "#14C8F5",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.50"
-    },
-    {
       "appID": "com.xycz.simple-live",
       "title": "Simple Live 1.13.4 · 29 Nov 2026",
       "identifier": "Simple Live-release-v1.13.4",
@@ -2941,28 +2984,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/SimpleLive/images/news.webp",
       "notify": true,
       "url": "https://github.com/June6699/dart_simple_live/releases/tag/v1.13.4"
-    },
-    {
-      "appID": "dev.reloc.ios",
-      "title": "Reloc 1.0.7 · 29 Nov 2026",
-      "identifier": "Reloc-release-v1.0.7",
-      "caption": "Reloc 1.0.7 is available.",
-      "date": "2026-11-29T08:58:46Z",
-      "tintColor": "#FD7A65",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Reloc/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Reukix/Reloc/releases/tag/v1.0.7"
-    },
-    {
-      "appID": "com.example.HermesEnabler",
-      "title": "HermesEnabler 1.0 · 29 Nov 2026",
-      "identifier": "HermesEnabler-release-1.6.4",
-      "caption": "HermesEnabler 1.0 is available.",
-      "date": "2026-11-29T07:34:30Z",
-      "tintColor": "#70C0F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HermesEnabler/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pookjw/HermesEnabler/releases/tag/1.6.4"
     },
     {
       "appID": "mumu.pduola.WQManager",
@@ -3007,17 +3028,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MeloX/images/news.webp",
       "notify": true,
       "url": "https://github.com/youshen2/MeloX/releases/tag/v1.5.0"
-    },
-    {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.31 · 28 Nov 2026",
-      "identifier": "WQ Files-release-v0.9.31",
-      "caption": "WQ Files 0.9.31 is available.",
-      "date": "2026-11-28T15:25:42Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.31"
     },
     {
       "appID": "io.nekohasekai.swipt",
@@ -3119,17 +3129,6 @@
       "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.2.0"
     },
     {
-      "appID": "com.thebcd69.bcd",
-      "title": "BCD 0.1.721 · 25 Nov 2026",
-      "identifier": "BCD-release-v0.1.721",
-      "caption": "BCD 0.1.721 is available.",
-      "date": "2026-11-25T12:47:58Z",
-      "tintColor": "#F070F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.721"
-    },
-    {
       "appID": "com.wm0104.RepoPocket",
       "title": "RepoPocket 1.2.8 · 25 Nov 2026",
       "identifier": "RepoPocket-release-v1.2.8",
@@ -3218,17 +3217,6 @@
       "url": "https://github.com/mornyeapp/Mornye/releases/tag/v5.4.5"
     },
     {
-      "appID": "com.rayc.cilicili",
-      "title": "cilicili 1.1.8 · 23 Nov 2026",
-      "identifier": "cilicili-release-v1.1.8",
-      "caption": "cilicili 1.1.8 is available.",
-      "date": "2026-11-23T17:50:55Z",
-      "tintColor": "#F06090",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v1.1.8"
-    },
-    {
       "appID": "app.local.iPadn",
       "title": "iPadn 2.3.5 · 23 Nov 2026",
       "identifier": "iPadn-release-v2.3.5",
@@ -3304,17 +3292,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Nuvio/images/news.webp",
       "notify": true,
       "url": "https://github.com/NuvioMedia/NuvioMobile/releases/tag/1.0.1"
-    },
-    {
-      "appID": "com.zephyr.breeze",
-      "title": "Breeze 3.1.0 · 21 Nov 2026",
-      "identifier": "Breeze-release-v3.1.0",
-      "caption": "Breeze 3.1.0 is available.",
-      "date": "2026-11-21T13:52:36Z",
-      "tintColor": "#E03030",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Breeze/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.0"
     },
     {
       "appID": "nl.jknaapen.fladder",
@@ -3777,17 +3754,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Musly/images/news.webp",
       "notify": true,
       "url": "https://github.com/dddevid/Musly/releases/tag/v2.0.3"
-    },
-    {
-      "appID": "app.aidoku.Aidoku",
-      "title": "Aidoku 0.9 · 16 Oct 2026",
-      "identifier": "Aidoku-release-v0.9-4",
-      "caption": "Aidoku 0.9 is available.",
-      "date": "2026-10-16T22:25:27Z",
-      "tintColor": "#FF375F",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Aidoku/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Aidoku/Aidoku/releases/tag/v0.9-4"
     },
     {
       "appID": "org.d2rmobile.app",
