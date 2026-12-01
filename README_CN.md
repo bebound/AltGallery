@@ -348,6 +348,9 @@ iOS 端本地应用签名与安装工具 — Feather 分支，附带插件管理
 ### <img src="apps/StikDebug/icon.webp" alt="StikDebug icon" width="24" align="top"> <a href="https://github.com/StikDebug/StikDebug">StikDebug</a>
 面向 iOS 17.4+ 的在设备端 JIT 启用工具与设备工具箱，基于 idevice 构建。
 
+### <img src="apps/Swift-C001APK/icon.webp" alt="Swift C001APK icon" width="24" align="top"> <a href="https://github.com/AsrielXuwu/swift-c001apk">Swift C001APK</a>
+原生 iOS SwiftUI 酷安客户端 — 支持 Liquid Glass 液态玻璃界面、私信与收藏夹同步。
+
 ### <img src="apps/Swipt/icon.webp" alt="Swipt icon" width="24" align="top"> <a href="https://github.com/swipt-automation/swipt">Swipt</a>
 通用 iOS 自动化平台——JavaScript swiplet、TypeScript SDK 与兼容 MCP 的 API。
 

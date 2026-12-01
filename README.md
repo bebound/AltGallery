@@ -348,6 +348,9 @@ Your Mac's activity, at a glance — a local-first system monitor over an encryp
 ### <img src="apps/StikDebug/icon.webp" alt="StikDebug icon" width="24" align="top"> <a href="https://github.com/StikDebug/StikDebug">StikDebug</a>
 On-device JIT enabler and device toolbox for iOS 17.4+, built on idevice.
 
+### <img src="apps/Swift-C001APK/icon.webp" alt="Swift C001APK icon" width="24" align="top"> <a href="https://github.com/AsrielXuwu/swift-c001apk">Swift C001APK</a>
+原生 iOS SwiftUI 酷安客户端 — 支持 Liquid Glass 液态玻璃界面、私信与收藏夹同步。
+
 ### <img src="apps/Swipt/icon.webp" alt="Swipt icon" width="24" align="top"> <a href="https://github.com/swipt-automation/swipt">Swipt</a>
 The universal iOS automation platform — JavaScript swiplets, a TypeScript SDK and an MCP-compatible API.
 

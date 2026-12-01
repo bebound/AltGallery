@@ -1,0 +1,46 @@
+# altgen config for the Swift C001APK AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "AsrielXuwu/swift-c001apk"
+
+[source]
+name = "Swift C001APK"
+subtitle = "Swift C001APK AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Swift C001APK"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/icon.webp"
+website = "https://github.com/AsrielXuwu/swift-c001apk"
+tint_color = "#0FC060"
+
+[app]
+name = "Swift C001APK"
+bundle_identifier = "app.asxw.s001.ios"
+developer_name = "AsrielXuwu"
+subtitle = "原生 iOS SwiftUI 酷安客户端"
+description = "原生 SwiftUI 开发的第三方酷安客户端，支持 Liquid Glass 液态玻璃界面、实况/HDR 图片、私信、收藏夹同步与关键词过滤。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/home.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/feed.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/feed-detail.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/partition.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/favorites.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/profile.webp",
+]
+tint_color = "#0FC060"
+min_os_version = "26.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): match the versioned unsigned ipa
+asset_pattern = "Swift-C001APK-v\\d+\\.\\d+(?:\\.\\d+)?-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/news.webp"
+
+[output]
+path = "apps.json"
