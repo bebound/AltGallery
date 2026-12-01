@@ -29,7 +29,7 @@ min_os_version = "15.0"
 
 [versions]
 strip_v_prefix = true
-include_prereleases = false
+include_prereleases = true
 # Read the version from the ipa's Info.plist: the release tags (e.g. 0.7.0-alpha)
 # do not match the version the app actually reports.
 version_source = "ipa"
