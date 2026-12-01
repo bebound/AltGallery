@@ -4,6 +4,14 @@
 
 <h1 align="center">AltGallery</h1>
 
+<p align="center">
+  <a href="https://github.com/bebound/AltGallery"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbebound%2FAltGallery%2Fmaster%2Fall-apps.json&query=%24.apps.length&label=apps&color=4c8bf5" alt="Apps"></a>
+  <a href="https://github.com/bebound/AltGallery/actions/workflows/update.yml"><img src="https://img.shields.io/github/actions/workflow/status/bebound/AltGallery/update.yml?branch=master&label=CI" alt="CI"></a>
+  <a href="https://github.com/bebound/AltGallery/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/bebound/AltGallery/pages.yml?branch=master&label=pages" alt="Pages"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/bebound/AltGallery" alt="License"></a>
+  <a href="https://altgallery.fromkk.com/"><img src="https://img.shields.io/badge/website-altgallery.fromkk.com-2ea44f" alt="Website"></a>
+</p>
+
 <p align="center"><a href="README.md">English</a> | <b>简体中文</b></p>
 
 <p>精选 AltStore 软件源：汇聚 GitHub 上的开源 iOS 应用。所有源均由 <a href="https://github.com/bebound/AltGen">AltGen</a> 生成。可用于 <a href="https://github.com/altstoreio/Altstore">AltStore</a>、<a href="https://github.com/SideStore/SideStore">SideStore</a>、<a href="https://github.com/LiveContainer/LiveContainer">LiveContainer</a>、<a href="https://github.com/claration/Feather">Feather</a> 或其他兼容应用。</p>
