@@ -5,10 +5,10 @@
 <h1 align="center">AltGallery</h1>
 
 <p align="center">
-  <a href="https://github.com/bebound/AltGallery"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbebound%2FAltGallery%2Fmaster%2Fall-apps.json&query=%24.apps.length&label=apps&color=4c8bf5" alt="Apps"></a>
+  <a href="https://github.com/bebound/AltGallery"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbebound%2FAltGallery%2Fmaster%2Fall-apps.json&query=%24.apps.length&label=apps&color=4c8bf5&logo=appstore&logoColor=white" alt="Apps"></a>
   <a href="https://github.com/bebound/AltGallery/actions/workflows/update.yml"><img src="https://img.shields.io/github/actions/workflow/status/bebound/AltGallery/update.yml?branch=master&label=CI&logo=githubactions&logoColor=white" alt="CI"></a>
   <a href="https://github.com/bebound/AltGallery/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/bebound/AltGallery/pages.yml?branch=master&label=pages&logo=github&logoColor=white" alt="Pages"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/bebound/AltGallery?color=d97706" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/bebound/AltGallery?color=d97706&logo=opensourceinitiative&logoColor=white" alt="License"></a>
   <a href="https://altgallery.fromkk.com/"><img src="https://img.shields.io/badge/website-altgallery.fromkk.com-4c8bf5?logo=safari&logoColor=white" alt="Website"></a>
 </p>
 
