@@ -720,7 +720,24 @@
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent);
     pointer-events: none;
   }
-  .icon-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .icon-tile:has(img):not(.has-icon)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in srgb, var(--fg) 8%, transparent) 50%,
+      transparent 70%
+    );
+    background-size: 220% 100%;
+    animation: shot-shimmer 1.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .icon-tile.has-icon::before { display: none; }
+  .icon-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; }
+  .icon-tile.has-icon img { animation: shot-in 0.62s var(--ease-out) forwards; }
   .icon-tile.has-icon .icon-letter { display: none; }
   .icon-letter {
     font-size: 20px;
@@ -876,9 +893,27 @@
   .sk-line.w70 { width: 70%; }
   .sk-line.w90 { width: 90%; }
   @keyframes sk-pulse { 50% { opacity: 0.55; } }
-  .recent-card.skeleton { pointer-events: none; animation: sk-pulse 1.8s ease-in-out infinite; }
-  .recent-card.skeleton .recent-media { box-shadow: none; }
+  .recent-card.skeleton { pointer-events: none; }
+  .recent-card.skeleton .recent-media {
+    box-shadow: none;
+    background: var(--surface-2);
+  }
+  .recent-card.skeleton .recent-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in srgb, var(--fg) 7%, transparent) 50%,
+      transparent 70%
+    );
+    background-size: 220% 100%;
+    animation: shot-shimmer 1.5s ease-in-out infinite;
+    pointer-events: none;
+  }
   .recent-card.skeleton .recent-caption { min-height: 18px; }
+  .recent-card.skeleton .sk-line { animation: sk-pulse 1.8s ease-in-out infinite; }
 
   /* Detail sheet */
   .modal {
@@ -1210,6 +1245,8 @@
       transition-duration: 0.001ms !important;
     }
     .hero > *, .recent-card.enter > *, .card.enter { opacity: 1; transform: none; filter: none; }
+    .icon-tile img { opacity: 1; transform: none; filter: none; animation: none; }
+    .icon-tile:has(img):not(.has-icon)::before { display: none; }
     .shots .shot.ready img { opacity: 1; transform: none; filter: none; animation: none; }
     .shots .shot::after { display: none; }
     [data-reveal] { opacity: 1; transform: none; }

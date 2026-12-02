@@ -970,6 +970,28 @@ def main() -> int:
     script = (site_dir / "app.js").read_bytes()
     html = (site_dir / "index.html").read_text(encoding="utf-8")
 
+    # The brand/hero icons are inlined in the HTML so the browser discovers
+    # them during parse instead of waiting for app.js to fetch config.json.
+    # Point them at the staged local logo; fall back to the raw URL only when
+    # the logo was not staged (the JS will correct it after config loads).
+    logo_relative = repo_relative(source.get("iconURL") or "", raw_base)
+    logo_staged = media_files.get(logo_relative) if logo_relative else None
+    logo_src = f"{MEDIA_DIR}/{logo_staged}" if logo_staged else (source.get("iconURL") or "")
+    if logo_src:
+        logo_src_attr = logo_src.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+        html = re.sub(
+            r'(<img\b[^>]*\bid="brand-mark"[^>]*\bsrc=")[^"]*"',
+            lambda m: m.group(1) + logo_src_attr + '"',
+            html,
+            count=1,
+        )
+        html = re.sub(
+            r'(<img\b[^>]*\bid="hero-icon"[^>]*\bsrc=")[^"]*"',
+            lambda m: m.group(1) + logo_src_attr + '"',
+            html,
+            count=1,
+        )
+
     if 'href="style.css"' not in html or 'src="app.js"' not in html:
         raise SystemExit("error: site/index.html must reference style.css and app.js")
 
