@@ -93,6 +93,9 @@ Windows games on iPhone and iPad — a fast, controller-friendly launcher with S
 ### <img src="apps/Beans-Music/icon.webp" alt="Beans Music icon" width="24" align="top"> <a href="https://github.com/XIaodou0416/Beans-Music">Beans Music</a>
 使用 SwiftUI 开发的多平台音乐播放器——内置网易云、QQ 与酷狗音乐源，支持本地歌单、离线下载与逐字歌词。
 
+### <img src="apps/BiliFast/icon.webp" alt="BiliFast icon" width="24" align="top"> <a href="https://github.com/KaiC5504/BiliFast">BiliFast</a>
+还是熟悉的味道，就是快了亿点点 — 从零写的第三方 B 站客户端，内置 BTR 引擎同时从多个 CDN 节点拉取视频。
+
 ### <img src="apps/BiliSponsorBlock/icon.webp" alt="BiliSponsorBlock icon" width="24" align="top"> <a href="https://github.com/lcmovie/BiliSponsorBlock-ios">BiliSponsorBlock</a>
 官方哔哩哔哩 iOS App 的 SponsorBlock 空降助手插件——自动跳过赞助、自我推广、片头片尾等片段，支持分类独立设置与进度条彩色标记。
 
