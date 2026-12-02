@@ -20,11 +20,11 @@
       "tintColor": "#E03030",
       "versions": [
         {
-          "version": "3.1.1",
-          "date": "2026-11-30T09:52:33Z",
-          "localizedDescription": "## 📝 更新日志\n## [v3.1.1]\n\n### 功能更新\n\n- 书架文件夹支持显示封面，默认使用最新加入的漫画封面，也可手动从文件夹内挑选封面\n- 书架筛选新增「不显示文件夹」开关，开启后可直接平铺展示所有漫画\n- 搜索历史支持按当前输入内容实时模糊过滤（支持忽略大小写与简繁匹配）\n- 新增评论区屏蔽词功能，可在设置中添加关键词，自动过滤包含屏蔽词的评论与楼中楼回复\n- 完善云同步功能：\n  - 优化设置同步逻辑\n  - 支持自定义同步密钥，并在密钥不匹配时给出提示与手动覆盖确认\n  - 调整手上上传下载逻辑，调整为与自动同步逻辑一致\n  - 已读章节状态纳入云同步\n\n### 修复\n\n- 修复部分 32 位安卓设备无法正常使用的问题\n- 修复移动端滚动条无法直接拖动的问题\n- 修复进入书架子文件夹后返回上级目录时滚动位置重置的问题\n- 修复书架文件夹未将子文件夹内的漫画计入总数的问题\n- 修复部分情况下自动同步触发异常报错的问题\n\n### 优化\n\n- 优化性能\n- 优化首页与云收藏页切换漫画源的交互体验（窄屏支持右下角浮空胶囊滑动快切与自动隐藏，宽屏顶栏展示漫画源图标）\n- 优化搜索历史、弹出菜单、悬浮操作按钮与插件卡片的交互细节与多端适配\n\n### ui调整\n\n- 修改ui样式\n\n---\n\n### 📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| **Windows** | [windows-installer-v3.1.1.exe](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/windows-installer-v3.1.1.exe) |\n| **macOS** | [Breeze-macOS-v3.1.1.dmg](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/Breeze-macOS-v3.1.1.dmg) |\n| **Android** | [app-arm64-v8a-release-v3.1.1.apk](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/app-arm64-v8a-release-v3.1.1.apk) |\n| **iOS** | [Breeze-iOS-v3.1.1.ipa](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/Breeze-iOS-v3.1.1.ipa) |\n| **Linux** | [breeze-v3.1.1.flatpak](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/breeze-v3.1.1.flatpak) |\n| **Linux (DEB)** | [breeze_3.1.1_amd64-v3.1.1.deb](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/breeze_3.1.1_amd64-v3.1.1.deb) |\n| **HarmonyOS** | [Breeze-ohos-arm64-v3.1.1.hap](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/Breeze-ohos-arm64-v3.1.1.hap) |\n\n> 💡 **不知道该下载哪个文件？**\n> 请查看 [详细安装指南](https://github.com/breeze-project-org/Breeze#-%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85)。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/Breeze-iOS-v3.1.1.ipa",
-          "size": 27816907,
+          "version": "3.1.2",
+          "date": "2026-12-01T15:26:28Z",
+          "localizedDescription": "## 📝 更新日志\n## [v3.1.2]\n\n### 功能更新\n\n- 手机端书架筛选新增「网格列数」设置，支持选择自动或固定每行 2 / 3 / 4 / 5 列\n- 阅读器章节选择弹窗支持点击遮罩关闭，手机端支持下滑关闭\n\n### 修复\n\n- 修复开启插件同步后导致同步失败的问题\n- 修复搜索图源选择与聚合搜索中仍显示已禁用插件的问题\n- 修复阅读器顶栏返回按钮缺失的问题\n- 修复平板端侧边导航栏未避开顶部状态栏安全区的问题\n- 修复底部安全区重复留白及插件商店、评论区底部背景未铺到底的问题\n- 修复漫画详情页元数据标签胶囊与可点击标签高度未对齐的问题\n\n### 优化\n\n- 移动端界面接入按屏幕尺寸自适应的字号、图标与控件尺度，改善观感与触控体验\n\n### ui调整\n\n- 统一首页、云收藏与书架的顶栏及下划线标签栏样式，并对调发现页顶部搜索与排序按钮位置\n\n\n---\n\n### 📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| **Windows** | [windows-installer-v3.1.2.exe](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/windows-installer-v3.1.2.exe) |\n| **macOS** | [Breeze-macOS-v3.1.2.dmg](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/Breeze-macOS-v3.1.2.dmg) |\n| **Android** | [app-arm64-v8a-release-v3.1.2.apk](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/app-arm64-v8a-release-v3.1.2.apk) |\n| **iOS** | [Breeze-iOS-v3.1.2.ipa](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/Breeze-iOS-v3.1.2.ipa) |\n| **Linux** | [breeze-v3.1.2.flatpak](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/breeze-v3.1.2.flatpak) |\n| **Linux (DEB)** | [breeze_3.1.2_amd64-v3.1.2.deb](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/breeze_3.1.2_amd64-v3.1.2.deb) |\n| **HarmonyOS** | [Breeze-ohos-arm64-v3.1.2.hap](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/Breeze-ohos-arm64-v3.1.2.hap) |\n\n> 💡 **不知道该下载哪个文件？**\n> 请查看 [详细安装指南](https://github.com/breeze-project-org/Breeze#-%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85)。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/Breeze-iOS-v3.1.2.ipa",
+          "size": 27840901,
           "minOSVersion": "15.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "com.zephyr.breeze",
-      "title": "Breeze 3.1.1 · 30 Nov 2026",
-      "identifier": "Breeze-release-v3.1.1",
-      "caption": "Breeze 3.1.1 is available.",
-      "date": "2026-11-30T09:52:33Z",
+      "title": "Breeze 3.1.2 · 01 Dec 2026",
+      "identifier": "Breeze-release-v3.1.2",
+      "caption": "Breeze 3.1.2 is available.",
+      "date": "2026-12-01T15:26:28Z",
       "tintColor": "#E03030",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Breeze/images/news.webp",
       "notify": true,
-      "url": "https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.1"
+      "url": "https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.2"
     }
   ]
 }

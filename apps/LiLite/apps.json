@@ -22,11 +22,11 @@
       "tintColor": "#14C8F5",
       "versions": [
         {
-          "version": "1.0.52",
-          "date": "2026-11-30T22:51:54Z",
-          "localizedDescription": "**播放**\n\n- 点开视频更快：详情、上次看到的位置和播放地址同时请求，从列表点进去时提前准备好。\n- 修复「弹幕速度」对横屏视频不生效：拖动后正在滚动的弹幕马上变速。\n- 隔空播放（AirPlay）改为经本机在局域网内转发，修复电视停在「载入中」；手机和电视要在同一个局域网。\n- 播放器「更多」里点「稍后再看」「加入待播」「保存封面」，提示改在上方弹出，不再像没反应。\n- 横屏面板滚动时，内容不再透到标题下面。\n\n**直播间**\n\n- 修复部分直播间声音断续。\n\n**稍后再看与收藏**\n\n- 稍后再看左滑移除直接生效：不再先消失又弹回来，也不再出现第一次删不掉。\n- 收藏夹、观看历史、消息等列表左滑删除时，这一行不再先消失再回来；收藏夹的确认就在那一行旁边。\n- 删除或移动之后停在原处，不再回到第一页。\n- 收藏夹「播放全部」「分享」的图标不再看不见、间距过宽。\n\n**我的与搜索**\n\n- 「我的」下半页精简合并，常用入口排成一行，不常用的收进账号管理和设置。\n- 第一次打开搜索页更快：键盘提前在首页备好。\n\n**iPhone Duo、iPad**\n\n- Duo：半折全屏时，下半屏显示画面的倒影，模糊和明暗随折叠角度变化；在播放设置里可以关掉。\n- Duo、iPad：「我的」左右分栏重做，切到这一页时左栏不再抽动，右栏的搜索框对齐，各二级页的列表样式统一。\n\n**外观与 iOS 18 等旧系统**\n\n- 「深色模式使用纯黑背景」关掉后真的换成深灰底，不再始终纯黑。\n- iOS 18：进视频页时底栏跟着上一页一起移走、返回时跟着回来，不再在画面上闪一下。\n- 「卡片一镜到底」收起时封面不再闪黑。\n- 评论区完全展开后，顶部不再露出一条滑块。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.52/LiLite-1.0.52-unsigned.ipa",
-          "size": 34346227,
+          "version": "1.0.54",
+          "date": "2026-12-01T17:46:10Z",
+          "localizedDescription": "**播放**\n\n- 定时关闭：到点会执行选的动作（暂停、退出等），倒计时中途也能改；离开视频不再误触发，直播间同样有效（#18）。\n- 倍速设置后立即生效，暂停和缓冲中设置也算数（#19）。\n- 三连的圆圈在点赞、投币、收藏上一致。\n- 后台绘制、离开页面、画中画交接时的几处崩溃。\n- 弹幕开关图标重画，视频页、直播间、全屏面板用同一个。\n\n**弹层**\n\n- 更多、定时关闭、长按评论、直播设置等弹层重做，按钮和间距统一。\n- 评论详情的阴影改轻；评论的长按菜单打开时不再和下面的评论叠在一起，按住再滑不再闪细线。\n- 分享到 QQ、微信等改为视频链接。\n- 硬币和经验页恢复成之前的样子。\n\n**直播**\n\n- 折叠屏展开时侧栏铺满，不再有黑边和黑线；弹幕区顶部渐隐。\n\n**iOS 17、iOS 18**\n\n- 底栏下滑收起改成小圆钮的样式，弹键盘时不再跟着上移。\n- 导航栏的「⋯」统一成圆钮，按下时不再被切平；弹层右上角的按钮不再叠两层。\n- 宽屏下设置、离线缓存等页面的边距。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.54/LiLite-1.0.54-unsigned.ipa",
+          "size": 34765259,
           "minOSVersion": "17.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.liuliuya.PiliNative",
-      "title": "LiLite 1.0.52 · 30 Nov 2026",
-      "identifier": "LiLite-release-v1.0.52",
-      "caption": "LiLite 1.0.52 is available.",
-      "date": "2026-11-30T22:51:54Z",
+      "title": "LiLite 1.0.54 · 01 Dec 2026",
+      "identifier": "LiLite-release-v1.0.54",
+      "caption": "LiLite 1.0.54 is available.",
+      "date": "2026-12-01T17:46:10Z",
       "tintColor": "#14C8F5",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
       "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.52"
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.54"
     }
   ]
 }

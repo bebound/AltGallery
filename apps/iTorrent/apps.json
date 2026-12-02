@@ -21,11 +21,11 @@
       "tintColor": "#F19E69",
       "versions": [
         {
-          "version": "2.2.0-1",
-          "date": "2026-07-19T09:59:41Z",
-          "localizedDescription": "## What's new:\r\n* Meet the new built-in VLC player. Play compatible video and audio files directly in iTorrent, even while they are still downloading.\r\n* Enjoy Picture in Picture, playback speeds from 0.5x to 2x, audio and subtitle track selection, precise seeking, and system media controls.\r\n* Take playback to a bigger screen with AirPlay or a compatible player discovered on your local network.\r\n* Choose how pieces are downloaded with Sequential and First & Last priority modes, making it easier to start watching sooner.\r\n* Select and share multiple completed files or entire folders in one go.\r\n\r\n## Improvements:\r\n* Refreshed the interface for iOS 26, with Liquid Glass styling, cleaner dialogs, and more polished navigation.\r\n* Made torrent details smoother and easier to use, with clearer download-priority controls and private-torrent information.\r\n* Improved media previewing so iTorrent can offer the best available player for each file.\r\n* Updated the torrent and media engines for better compatibility, stability, and recovery from unexpected errors.\r\n* Expanded and refined translations across all supported languages.\r\n\r\n## Fixes:\r\n* Fixed cases where magnet links could be saved incorrectly.\r\n* Fixed a startup race condition that could interfere with launching the app or completing initial setup.\r\n* Fixed toolbars and navigation behaving incorrectly in iPad split-screen mode.\r\n* Fixed RSS downloads returning to the wrong screen.\r\n* Fixed torrent details sometimes getting stuck in a continuous update loop.\r\n* Fixed several playback, AirPlay, and local-device connection issues.\r\n\r\n**Full Changelog**: https://github.com/XITRIX/iTorrent/compare/v2.1.1-1...v2.2.0-1",
-          "downloadURL": "https://github.com/XITRIX/iTorrent/releases/download/v2.2.0-1/iTorrent.ipa",
-          "size": 24288935,
+          "version": "2.3.0-1",
+          "date": "2026-12-01T13:25:01Z",
+          "localizedDescription": "## What’s new:\r\n- iPhone Duo support.\r\n- iPhone Duo oriented VLC mode, in tabletop mode, watch on the top half and keep VLC’s playback controls within reach on the bottom half.\r\n- Pinch to fill. Pinch out in VLC to fill the screen, then pinch in to fit the whole picture again.\r\n- Tamil and Turkish are now available in iTorrent.\r\n\r\n## Improvements:\r\n- Polished navigation and toolbars for iOS 27.\r\n- Refreshed download Live Activities on the Lock Screen.\r\n- Updated libtorrent to 2.1.2 \r\n- Improved Picture in Picture and AirPlay playback in VLC.\r\n- Refreshed the Patreon supporters list.\r\n\r\n## Fixes:\r\n- Fixed false download-complete notifications when reopening the app.\r\n- Fixed crashes when browsing torrent files or managing trackers.\r\n- Improved stability when switching background download modes.\r\n\r\nFull Changelog [v2.2.0-1…v2.3.0-1](https://github.com/XITRIX/iTorrent/compare/v2.2.0-1...v2.3.0-1)",
+          "downloadURL": "https://github.com/XITRIX/iTorrent/releases/download/v2.3.0-1/iTorrent.ipa",
+          "size": 25073464,
           "minOSVersion": "16.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.xitrix.iTorrent2",
-      "title": "iTorrent 2.2.0-1 · 19 Jul 2026",
-      "identifier": "iTorrent-release-v2.2.0-1",
-      "caption": "iTorrent 2.2.0-1 is available.",
-      "date": "2026-07-19T09:59:41Z",
+      "title": "iTorrent 2.3.0-1 · 01 Dec 2026",
+      "identifier": "iTorrent-release-v2.3.0-1",
+      "caption": "iTorrent 2.3.0-1 is available.",
+      "date": "2026-12-01T13:25:01Z",
       "tintColor": "#F19E69",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iTorrent/images/news.webp",
       "notify": true,
-      "url": "https://github.com/XITRIX/iTorrent/releases/tag/v2.2.0-1"
+      "url": "https://github.com/XITRIX/iTorrent/releases/tag/v2.3.0-1"
     }
   ]
 }

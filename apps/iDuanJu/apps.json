@@ -24,12 +24,12 @@
       "tintColor": "#F05060",
       "versions": [
         {
-          "version": "1.0.6-release",
-          "buildVersion": "7",
-          "date": "2026-12-01T06:20:32Z",
-          "localizedDescription": "### i短剧 v1.0.6\n\n本版本重点完成了 **iOS / Android 手机端发热与功耗专项优化**，并全面修复了 **全端漫画插件加载、漫画三层预加载与桌面端键盘翻话体验**。\n\n#### 移动端（iOS / Android）发热与功耗深度优化\n- **消除静置与后台 Tab 持续渲染**：\n  - **iOS**：为根 Tab 容器注入 `rootTabActive` 可见状态，停用「我的」与空状态页常驻 60/120Hz `YMAnimatedWave` 波浪动画；音乐页私人 FM 波浪仅在播放且可见时动画；首页 `PosterHero` 6 秒自动轮播仅在当前可见来源与前台活跃时运行，彻底消除后台静置 CPU/GPU 空转（模拟器实测静置 CPU 降至 **0.0%**）。\n  - **Android**：移除 `RootScreen`、`HomeScreen`、`SiteFeedPage`、`DetailScreen`、`MangaDetailScreen`、`PlayerStage` 多处无效或叠加的全屏离屏 `layerBackdrop` 捕获；停用空状态页及音乐暂停时的 `DoodleCrayonWave` 无限动画。\n- **视频播放与弹幕渲染降耗**：\n  - **iOS**：弹幕移除每帧全屏高斯离屏滤镜 `addFilter(.shadow)` 与全屏 `.mask(LinearGradient)`，改用单次 `ResolvedText` 复用描边阴影，且在缓冲/画中画/非活跃时暂停；`MPVPlayerEngine` 仅在真实 HDR 或开启 SDR→HDR 时启用 Metal 16-bit EDR，事件循环改为零轮询 `mpv_wait_event(-1)` 与整型 `reply_userdata` 分发；暂停播放时挂起 4Hz 定时器和 `Prefetcher` 后台下载，长视频默认预缓冲调整为 `128MB`（并发 2）；修复短剧预加载重复全量下载同一集的问题，并限制为仅预载下一集。\n  - **Android**：视频 `TextureView` 开启 `isOpaque = true` 消除全屏视频帧 Alpha 混合；弹幕阴影取消每帧高斯模糊（`blurRadius = 0f`），暂停或无弹幕时完全退出协程循环（0Hz）；仅在手动切换横竖屏等待贴合时启用重力旋转传感器 `OrientationEventListener`。\n- **解密、解码、轮询与 WebView 生命周期优化**：\n  - **iOS / Android**：CENC AES-CTR 解密复用单次密钥调度（`CCCryptorRef` / `Cipher` + `SecretKeySpec`）；暂停/空闲时挂起音乐播放器、视频播放器及有声书进度轮询；回收超时与闲置隐藏 `WKWebView` 并禁用后台自动播放媒体；`PluginLog` 日志写入防抖合并落盘；Android 修复 `PluginStore.mediaPolicy` 拉图时误启 64MB QuickJS 虚拟机的问题，漫画拼图反混淆直接返回 `BitmapDrawable` 并即时回收源图（省去重复 JPEG 编码与二次解码），音乐 EQ 复用 PCM 浮点缓冲区减少 GC 抖动；双端漫画页解码均按屏宽等比限制像素（保护长条漫清晰度同时防止 4K 扫图内存暴涨）。\n\n#### 漫画阅读与插件体验全面修复（桌面端 + 移动端）\n- **15 个漫画插件全量修复**：修复 `plugin.pages` 透传 `id`/`mangaId`、兼容对象/纯 URL 数组两种图集格式、桌面端 Rust HTML 宿主补齐完整文档规范序列化与表格片段（`<tr>`/`<td>`/`<th>`/`<tbody>`）上下文解析，修复 `jm18comic` 拼图还原 RGBA→RGB JPEG 编码及镜像域名，同步更新 `baozimh`、`mangadex`、`jm18comic` 与多款图集插件。\n- **三层漫画预加载**：桌面端 Rust 代理层新增 96MB LRU 图片缓存、并发请求合并（in-flight coalescing）与 `proxy.prefetch_images` 批量预取；Flutter 与 iOS/Android 移动端同步支持后续多页预热与章末静默预加载下一话。\n- **桌面端键盘翻页与自动下一话**：改用 `HardwareKeyboard` 全局监听彻底修复切换工具栏/模式后的键盘失焦问题；双页模式、条漫模式与日漫 RTL 模式下方向键 / 空格 / `PageDown`/`PageUp` 到达章末/章首均支持平滑自动切换下一话/上一话。\n\n---\n- **iOS**：包内版本 1.0.6 build 7（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：4bd83e59f7a9e993529578f3b0f25adc14831ca6\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46586780205",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.6-release/STV-1.0.6b7-unsigned.ipa",
-          "size": 58414585,
+          "version": "1.0.8-release",
+          "buildVersion": "9",
+          "date": "2026-12-01T17:11:26Z",
+          "localizedDescription": "### i短剧 v1.0.8\n\n本版本全面重构了 **三端顶部 Tab（Telegram 风格文件夹分组 + 长按/右键快捷菜单）**、**搜索页秒选片源（拼音首字母瞬时筛选 + `@片源` 语法 + 文件夹范围并发搜）** 与 **多片源测速治理**，将 **「小说」模块提升至底部一级导航栏（与「音乐」平级）**，并修复了小说缓存抽屉深色主题变黑与番茄书源 120 次/分限流残留问题。\n\n#### 顶部 Tab 文件夹分组与长按/右键快捷菜单（iOS / Android / Desktop）\n- **独立 Tab 与文件夹混排**：支持把多个短剧、影视或采集站片源归入自定义文件夹（支持图标、数量角标与 Face ID 隐私锁），点击文件夹自动进入上次浏览的片源并在下方展示轻量组内片源胶囊条。\n- **TG 风格长按（移动端）/ 右键（PC）菜单**：\n  - 文件夹支持：编辑文件夹、增删片源、仅搜此文件夹、整组停用片源（暂停参与搜剧）、开启/关闭隐私锁、置顶、无损解散文件夹（绝不误删插件）。\n  - 单个片源支持：置顶、加入/新建文件夹、修改顶栏短别名、刷新缓存、仅从顶栏收起（保留全局搜剧）、停用或卸载。\n- **跨端配置与 `.idjbackup` 同步**：文件夹、显示别名与搜索星标片源纳入 `HomePrefs` 自动归一化同步。\n\n#### 搜索秒选片源与多片源治理减负\n- **搜索页精简智能条 + 秒筛快选面板**：告别几十上百个片源横滑盲找；支持「全站并发 / 顶栏文件夹范围搜 / `★` 星标常用源 / 指定片源（支持汉字与拼音首字母如 `dd` / `lz` 秒筛）」，并支持搜索框直接输入 `@片源名 剧名` 键盘直达。\n- **「我的 → 片源管理」设置页瘦身**：将 18+ 插件与采集站长列表收拢为单行摘要入口与独立可搜索二级抽屉，不再挤压播放与弹幕设置。\n- **采集站分组折叠与一键测速清死源**：支持按来源折叠抽屉、一键并发测速标出延迟（ms / 失效）、一键停用全部失效源与按速度排序。\n\n#### 小说模块升格底部一级导航 & 真机 Bug 修复\n- **小说移至底部一级导航栏（平板侧栏同步）**：与「音乐」平级，彻底告别首页“搜剧框变搜书框、横滑片源撞进书架”的套娃割裂感；可在「片源管理 / 频道开关」自由开关底部「小说」入口。\n- **修复深色主题下拉满小说「缓存与下载」抽屉文字变黑**：隔离小说阅读器局部纸张配色防止传染至 `.sheet` 抽屉，并锁定抽屉深浅色同步。\n- **修复番茄书源「每分钟最多 120 次请求」报错一直不消**：将 iOS/Android 插件网络层硬抛错升级为 360 次/分平滑令牌桶等待，并补齐下载器限流退避重试、临时报错自动过期及清除入口。\n\n---\n- **iOS**：包内版本 1.0.8 build 9（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：c51d61b5074a2dd9a2f7d6d0284b7713b391e24a\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46695236842",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.8-release/STV-1.0.8b9-unsigned.ipa",
+          "size": 59531288,
           "minOSVersion": "16.0"
         }
       ]
@@ -38,14 +38,14 @@
   "news": [
     {
       "appID": "com.local.STV",
-      "title": "i短剧 1.0.6-release · 01 Dec 2026",
-      "identifier": "i短剧-release-v1.0.6-release",
-      "caption": "i短剧 1.0.6-release is available.",
-      "date": "2026-12-01T06:20:32Z",
+      "title": "i短剧 1.0.8-release · 01 Dec 2026",
+      "identifier": "i短剧-release-v1.0.8-release",
+      "caption": "i短剧 1.0.8-release is available.",
+      "date": "2026-12-01T17:11:26Z",
       "tintColor": "#F05060",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.6-release"
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.8-release"
     }
   ]
 }
