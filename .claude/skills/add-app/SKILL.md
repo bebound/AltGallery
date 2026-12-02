@@ -53,7 +53,7 @@ change between apps.
    b. **Fetch and inspect** it (pick the `.apps[]` entry matching the app):
       ```bash
       curl -sL <source-url> \
-        | jq '.apps[0] | {name, bundleIdentifier, developerName, subtitle, localizedDescription, iconURL, tintColor, minOSVersion: .versions[0].minOSVersion, downloadURL: .versions[0].downloadURL}'
+        | jq '.apps[0] | {name, bundleIdentifier, developerName, category, subtitle, localizedDescription, iconURL, tintColor, minOSVersion: .versions[0].minOSVersion, downloadURL: .versions[0].downloadURL}'
       ```
    c. **Map to `config.toml`** (AltStore JSON key → TOML key):
 
@@ -64,6 +64,7 @@ change between apps.
       | `apps[0].developerName` | `[app] developer_name` |
       | `apps[0].subtitle` | `[app] subtitle` |
       | `apps[0].localizedDescription` | `[app] description` (trim long release-note blobs) |
+      | `apps[0].category` | `[app] category` — use the source's value when present and it is one of `developer`, `entertainment`, `games`, `lifestyle`, `other`, `photo-video`, `social`, `utilities`; otherwise choose it yourself (step 4) |
       | `apps[0].tintColor` | `[app] tint_color` — ⚠️ AltStore stores it **without** `#` (e.g. `ff375f`); write it as `#ff375f` |
       | `apps[0].screenshots` (objects' `imageURL`, or strings) | download to `images/*` (step 3) |
       | `apps[0].versions[0].minOSVersion` | `[app] min_os_version` |
@@ -267,6 +268,16 @@ change between apps.
      → [Comments](#comments))
    - `[app] bundle_identifier` — from the source (2c) or the ipa (2e); never
      a made-up `com.example.*` — and `min_os_version` from the same places
+   - `[app] category` — if the project's AltStore source (step 2c) provides
+     `apps[0].category` and it is one of `developer`, `entertainment`,
+     `games`, `lifestyle`, `other`, `photo-video`, `social`, `utilities`,
+     use that value. Otherwise pick the one that fits the app's primary
+     purpose: readers/streaming/music/video clients are `entertainment`,
+     emulators and games are `games`, chat/forum clients are `social`,
+     sideloaders/file managers/device tools/tweaks are `utilities`,
+     compilers/dev tooling are `developer`, camera/photo editors are
+     `photo-video`, wallpaper/customization are `lifestyle`, and only use
+     `other` when none of those fit.
    - the tint colors — `[app] tint_color` from the source's `tintColor` (2c)
      or, when the source has none, the icon sample (step 5);
      `[source] tint_color` normally mirrors it, and diverges only for a
@@ -459,7 +470,8 @@ change between apps.
 
 ## Checklist
 - [ ] `config.toml` copied from `apps/PiliPlus/config.toml` (read at run time, not from memory) — shared header/section order/wording/URLs left untouched, only app-specific values replaced
-- [ ] fields extracted from the project's own AltStore source (when one exists); `tintColor` normalized to `#RRGGBB`
+- [ ] fields extracted from the project's own AltStore source (when one exists); `category` taken from `apps[0].category` when present and valid, else chosen manually; `tintColor` normalized to `#RRGGBB`
+- [ ] `[app] category` set to one of `developer`, `entertainment`, `games`, `lifestyle`, `other`, `photo-video`, `social`, `utilities`
 - [ ] `bundle_identifier` and `min_os_version` from the source or the ipa (`tools/ipa_bundle_id.py`) — no `com.example.*` placeholder
 - [ ] version confirmed against the ipa (step 2f): `version_source = "ipa"` (with a comment) when the tag/filename differs, left out when it matches
 - [ ] every version regex accepts both `1.2.3` and `1.2` — the patch group is optional, `(\\d+\\.\\d+(?:\\.\\d+)?)`, never a hard `\\d+\\.\\d+\\.\\d+`

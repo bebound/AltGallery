@@ -153,6 +153,7 @@ which app was meant.
    | `[source] tint_color` | new brand color when it changed (source `tintColor`, normalized to `#RRGGBB`) |
    | `[app] name` | new display name |
    | `[app] bundle_identifier` | re-verified value (step 3) |
+   | `[app] category` | use the new repo's AltStore source `apps[0].category` when present and valid (`developer`, `entertainment`, `games`, `lifestyle`, `other`, `photo-video`, `social`, `utilities`); otherwise keep the existing value, or pick one if missing/clearly wrong for the new app identity |
    | `[app] developer_name` | new owner (or the source's `developerName`) |
    | `[app] subtitle`, `description` | refreshed from the new repo |
    | `[app] icon_url`, `screenshots` | `.../apps/<NewName>/...` |
