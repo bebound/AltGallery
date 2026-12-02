@@ -237,9 +237,6 @@ iOS 种子客户端。
 ### <img src="apps/Madeira/icon.webp" alt="Madeira icon" width="24" align="top"> <a href="https://github.com/willfaust/Madeira">Madeira</a>
 iPhone 上的 Windows PC 游戏——未经修改的 x86-64 游戏经 Wine、FEX-Emu 与 Metal 运行，无需越狱。
 
-### <img src="apps/Mangayomi/icon.webp" alt="Mangayomi icon" width="24" align="top"> <a href="https://github.com/kodjodevf/mangayomi">Mangayomi</a>
-阅读漫画、小说，观看番剧。
-
 ### <img src="apps/ManicEMU/icon.webp" alt="ManicEMU icon" width="24" align="top"> <a href="https://github.com/Manic-EMU/ManicEMU">ManicEMU</a>
 面向 iOS 的一体化复古游戏模拟器，界面简洁，平台支持广泛。
 

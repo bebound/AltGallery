@@ -237,9 +237,6 @@ Open-source PS4/PS5 emulator — the current iOS build plays PS4 games and needs
 ### <img src="apps/Madeira/icon.webp" alt="Madeira icon" width="24" align="top"> <a href="https://github.com/willfaust/Madeira">Madeira</a>
 Windows PC games on your iPhone — unmodified x86-64 games run through Wine, FEX-Emu and Metal, no jailbreak.
 
-### <img src="apps/Mangayomi/icon.webp" alt="Mangayomi icon" width="24" align="top"> <a href="https://github.com/kodjodevf/mangayomi">Mangayomi</a>
-Read manga, novels, and watch anime.
-
 ### <img src="apps/ManicEMU/icon.webp" alt="ManicEMU icon" width="24" align="top"> <a href="https://github.com/Manic-EMU/ManicEMU">ManicEMU</a>
 All-in-one retro game emulator for iOS, with a clean interface and broad platform support.
 
