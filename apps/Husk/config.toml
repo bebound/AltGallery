@@ -15,6 +15,7 @@ tint_color = "#5949E5"
 [app]
 name = "Husk"
 bundle_identifier = "com.husk.app"
+category = "utilities"
 developer_name = "Leviidev"
 subtitle = "Android app launcher for iOS"
 description = "Run Android apps on iOS: drop in an APK, tap it, and the Android app opens full-screen on a QEMU guest with hardware-accelerated display and audio. Needs JIT plus a debugger attached at runtime, so it requires a sideloading setup that can provide get-task-allow rather than a plain re-sign."
