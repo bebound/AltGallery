@@ -17,13 +17,14 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/wallet.webp"
       ],
       "tintColor": "#0A84FF",
+      "category": "utilities",
       "versions": [
         {
-          "version": "2.6",
-          "date": "2026-11-29T04:50:31Z",
-          "localizedDescription": "## 更新内容\n\n- 卡片背景：去掉官方背景（删除 b1–b3 三张图片，三端登记清空，编号作废不再复用），只保留「无」和自己上传的图片；网页缓存 atlas-v32；version.json 写好 2.6 更新说明\n- iOS：首页 RootView 的 body 拆成几段（标签页 / 浮层 / 弹窗 / 启动时），修复加入启动画面后 Xcode 26 报「表达式过于复杂、无法在合理时间内完成类型检查」导致 iOS 编译失败\n- 卡片背景：加入 3 张官方背景（b1 人民大会堂、b2 海绵宝宝、b3 蜡笔小新，1200×757 JPEG，去掉 EXIF，每张 ≤150 KB），三端登记同一组编号；网页部署带上 backgrounds/\n- 启动画面「星图点亮」（iOS / 安卓）：图标居中在页面底色上（跟随系统浅色 / 深色），几条细星座线和小星点从图标向外画出并淡入（约 0.8 秒），图标 0.92→1 放大并带柔光，随后整体淡出进入首页；总长 ≤1.2 秒，点一下跳过\n- 网页：新建身份的 5 个选项（邮箱 手机号 微信 QQ Facebook）放不下时换行，不再挤在一行\n- 安卓：桌面小组件「账号星图」——只显示 App 图标（够高时下面加「账号星图」），可横竖自由缩放（最小 40dp，默认 1×1，最大 600dp），图标按比例缩放居中、圆角和启动器图标一致；点一下打开 App。经典 RemoteViews AppWidgetProvider（不用 Glance）；Android 12+ 用 previewLayout，旧版用 previewImage；圆角图标在构建时从 icon-src 生成\n- Facebook 登录身份（网页 / iOS / 安卓）：和微信、QQ 一样作为登录卡（provider \"facebook\"）\n- 卡片背景：合并 iOS 与安卓；网页缓存 atlas-v29\n- 卡片背景（安卓）：钱包卡可换成官方背景或自己的图片；身份表单「卡片背景」（无 / 官方 / 我的图片 / 其他设备上的图片 / 从相册选，实时预览，保存才生效）；自己的图片裁成 1.586:1、1080 宽、JPEG 82，按内容编号存在 filesDir/pics，启动时清掉没人用的；WebDAV 同步时加密上传 / 下载图片（pics/<id>.bin，失败不算同步出错）；Gist / Gitee 不带图片；构建时把仓库 backgrounds/ 打进 assets\n- 卡片背景（iOS）：卡片可换成官方背景或自己的图片；自己的图片按内容编号存在 Application Support/pics，启动时清理没人用的；WebDAV 同步时加密上传 / 下载图片（AccountAtlas/pics/<id>.bin），Gist / Gitee 不带图片；编辑身份在卡面后加「卡片背景」；ios.yml 把 backgrounds/ 打进 App\n- 卡片背景：官方背景统一放在 backgrounds/\n- 卡片背景（网页）：卡片可换成官方背景或自己的图片；官方背景按编号同步，自己的图片只存本浏览器（按内容编号），网页版不同步图片；设计文档 docs/card-backgrounds.md\n- 网页关系图：按 App 的排法重排。卡片按邮箱 / 手机号 / 微信 QQ 分组从上往下排（64 高、间距 12、组间 30），不再按右侧 App 居中后再推开——原来的推开只比累计下限，不比上一张，导致主力手机号压住开发专用、卡片之间空隙忽大忽小；右侧改成 46 高的玻璃小块、30px 图标；卡片头部改成 图标 + 数量 + Apple/尾号 标签靠左，手机号卡片切 SIM 角；连线粗细透明度与 App 一致\n- 安卓：Android 11 上点「+」和「…」闪退（用户反馈 vivo V2046A，2.5）\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v2.5...v2.6",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Ckxkx/account-atlas/releases/download/v2.6/Atlas.ipa",
-          "size": 4720976,
+          "version": "2.7",
+          "date": "2026-12-02T10:43:44Z",
+          "localizedDescription": "## 更新内容\n\n- 可更换 App 图标：新增「星轨」图标（iOS / Android）\n- 密码（iOS / 安卓，仅本机）：网站与 App 的详情页加「密码」——可以存一个密码，只放在这台设备的系统钥匙串里，查看和复制都要先验证面容 / 指纹或锁屏密码，复制 30 秒后自动清除；不同步、不备份、不导出。同时去掉 dev 上还没发布的「密码存在哪」（选择密码管理器 + 一键打开）\n- iOS：卡包 AppGrid 拆出的 grid 加 @ViewBuilder，修复「不透明返回类型没有 return 语句」导致 iOS 编译失败\n- 卡包：选中卡片下面的网站与 App 最多显示两行——超过 8 个时显示 7 个加一个「+N 全部」，8 个以内全部显示、不加「+N」（原来最多三行：11 个加「+N 全部」）\n- 卡包：滑到最后一张虚线「添加邮箱 / 添加手机号 / 添加微信或 QQ」卡片时，下面不再突然换成「全部网站与 App」和全部 App，改成一行灰色小字「添加后，它注册过的网站会出现在这里」，淡入淡出切换；「最近添加」不变\n- 关系图：右边的 App 也能点一下聚焦——第一次点 App 只聚焦它（放大一点、只亮它的连线和它连着的邮箱 / 手机号 / 微信或 QQ 卡片，其他都变暗），再点一次才打开详情，和左边卡片一样；点卡片会把聚焦换到卡片，点空白处取消；网页缓存 atlas-v33\n- 密码存在哪（iOS / 安卓）：网站与 App 可以记下密码存在哪个密码管理器——「密码」App / iCloud 钥匙串、Google 密码管理器、Bitwarden、1Password、KeePass（iOS：KeePassium / Strongbox；安卓：KeePassDX）、浏览器、其他（自定义名称），默认未设置；编辑页加「密码存在哪」选择行，详情页显示它并可一键「打开」\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v2.6...v2.7",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Ckxkx/account-atlas/releases/download/v2.7/Atlas.ipa",
+          "size": 4780507,
           "minOSVersion": "17.0"
         }
       ]
@@ -41,6 +42,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Aidoku/images/reader.webp"
       ],
       "tintColor": "#FF375F",
+      "category": "entertainment",
       "versions": [
         {
           "version": "0.9.1",
@@ -65,6 +67,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirCard/images/wallpapers.webp"
       ],
       "tintColor": "#5020E0",
+      "category": "lifestyle",
       "versions": [
         {
           "version": "1.3.2",
@@ -92,6 +95,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AltStore/images/settings.webp"
       ],
       "tintColor": "#018084",
+      "category": "utilities",
       "versions": [
         {
           "version": "2.3.1",
@@ -116,6 +120,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniBaka/images/player.webp"
       ],
       "tintColor": "#0077B6",
+      "category": "entertainment",
       "versions": [
         {
           "version": "5.2.5",
@@ -141,6 +146,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/play.webp"
       ],
       "tintColor": "#F0E0D0",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.5.28",
@@ -165,6 +171,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AnimeFlow/images/comment.webp"
       ],
       "tintColor": "#124EB3",
+      "category": "entertainment",
       "versions": [
         {
           "version": "2.7.1",
@@ -189,6 +196,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Animeko/images/episode.webp"
       ],
       "tintColor": "#0050A0",
+      "category": "entertainment",
       "versions": [
         {
           "version": "6.4.1",
@@ -215,6 +223,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Apollo-Reborn/images/lg-icons.webp"
       ],
       "tintColor": "#6050F0",
+      "category": "social",
       "versions": [
         {
           "version": "4.1.0",
@@ -238,6 +247,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Applesauce/images/about.webp"
       ],
       "tintColor": "#F01F14",
+      "category": "games",
       "versions": [
         {
           "version": "0.4.2",
@@ -262,13 +272,14 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/settings.webp"
       ],
       "tintColor": "#3CAEFF",
+      "category": "games",
       "versions": [
         {
-          "version": "2.6.1-nightly.20261129.1658",
-          "date": "2026-11-29T17:28:13Z",
-          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- No notable changes since the last nightly.\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261128...c727c2d13c973a8144cf5abfb553b060d0c90d01",
-          "downloadURL": "https://gh-proxy.com/https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261129/ARMSX2-nightly-20261129-c727c2d13c-iOS-arm64.ipa",
-          "size": 41401946,
+          "version": "2.6.1-nightly.20261202.0547",
+          "date": "2026-12-02T06:19:40Z",
+          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- OSD: ARMSX2 3.0 on Android\n- Android: a pause asked for while a game boots is kept\n- Android: notifications wait while the game is paused\n- PS2 Mode: Delete for imported songs and videos\n- About: the licenses test counts FFmpeg's entry\n- About: FFmpeg in the third-party licenses\n- Controller Preview: the readings beside the pad on a wide screen\n- Controller Preview: a screen of its own, from Settings > Controls and the quick menu\n- Controller Preview: PS2 Mode's page fits on one screen\n- PS2 Mode: Icon in the in-game menu, under Transparent\n- PS2 Mode: the saves' icons carry on under a save's Information; an album's stand-in room in its colour\n- Controller Preview: holding B leaves PS2 Mode's page; the hold counts the button mapped to Circle\n- PS2 Mode: an album opens without a flash of black\n- Icons: an icon loaded once is kept a while, so one drawn again shows at once\n- PS2 Mode: Transparent in the in-game menu, under Restart\n- Controls: Settings > Controls opens the Controller Preview too\n- PS2 Mode: Time Notation, Date Notation and Aspect Ratio stand under Use Device Time; one Language\n- PS2 Mode: the Controls tab ends with the Controller Preview too\n- PS2 Mode: a settings tab opens without a flash of its name or of the cubes\n- Controller Preview: drawn with the on-screen controls' own art, and in PS2 Mode\n- PS2 Mode: Leave the Browser? asks first; Browser Settings can turn it off\n- PS2 Mode: a save's Information stands on its card's saves however it is opened, out to the edges in Full Screen\n- Android(controls): add live controller preview panel\n- Remote Play: offers and answers go out after the usual four seconds again\n- PS2 Mode: Format now? takes a tap on Yes or No\n- PS2 Mode: the DVD player's video shaders look up Vulkan 1.1's functions, so the Android 8 build links\n- Remote Play: the router search's comments give how long it takes\n- Remote Play: the first online invite after the app starts carries the router's port too\n- PS2 Mode: Arabic and Persian read right to left, their letters joined\n- PS2 Mode: its on-screen keyboard never mirrors either\n- PS2 Mode: its screens never mirror, whatever language the app or the phone reads in\n- Android: the layout reads the way ARMSX2's language reads, not the phone's\n- Touch controls: a tap on an on-screen stick can click it (L3 / R3)\n- PS2 Mode: a dialog stands on a cleared screen; the page's own items fade out under it\n- PS2 Mode: the memory card import's Replace / Keep both and slot prompts as the console's dialog\n- Memory Cards: an import named as a card already here asks Replace or Keep both, and a new card offers its slots\n- PS2 Mode: Menu Style, System Configuration's lists several settings at a time; Apply & Restart only in a game\n- PS2 Mode: a grid's name in the in-game menu starts after START Resume\n- PS2 Mode: Copy, Delete and Format as the BIOS does them; Version Information beside the orbs\n- PS2 Mode: CD track cubes wear the album cover, the playing track goes on when reopened, Now Playing line\n- Arcade: a light gun game's test menu enters with Cross or Square\n- PS2 Mode: Album Covers switches, Change Cover, resume from any spot; a solid color library background\n- Arcade: Service, and the test menu's Up and Down, reach a light gun game on Android\n- PS2 Mode: song titles and album covers on the CD Player; Screen Mode, Aspect Ratio and resume on the DVD player\n- PS2 Mode: the Browser fades out whole from its Memory Card/Media page; a memory card's sound heard\n- PS2 Mode: AVI, WMV, VOB and films with AC3 or DTS sound on the DVD player; ALAC, AIFF and WMA on the CD Player\n- PS2 Mode: the Browser's memory card page is Memory Card/Media\n- Second screen: a new game's title until its cover arrives\n- Credit LuK1337 in code for PRs #1089, #1090 and #1092\n- Android: match OSD FPS on second screen FPS tile\n- Android: show second screen cover title only as fallback\n- Android: top-align second screen tiles\n- PS2 Mode: RetroArch shaders on the DVD player, its Setup as the console draws it\n- PS2 Mode: the CD Player and a DVD player, the discs beside the memory cards\n- Android: draw the folder icon instead of a font character\n- PS2 Mode: the menu orbs' trails add up and fade as the BIOS's do\n- PS2 Mode: a new game's block hangs still in the startup, as the BIOS draws it\n- PS2 Mode: Full Screen, the startup's towers and Clock Adjustment\n- PS2 Mode: the picture lands on its pixels on Mali and PowerVR\n- PS2 Mode: the way out holds the stick back and leaves the volume keys alone\n- Friends: the pad reaches the friends list\n- Second screen: cold-start retries start over each time and wait longer\n- Credit LuK1337 in code for PR #1088\n- Android: retry second screen panel on cold start\n- Remote Play: online offers and answers wait for the address the internet sees; each attempt logged\n- PS2 Mode: touch after rotating, the in-game menu's settings, safer card changes, less work per frame\n- Gallery leaves the resources folder alone; Remote Play joins by IPv6; shader changes redraw once\n- PS2 Mode: the game's icon and Dynamic colour in its in-game menu; the second screen in the Browser's colour\n- PS2 Mode: taps judged on the rows as they are, stepped values shown as they change, the second screen in PS2 Mode's look\n- PS2 Mode: rows open out under a finger; START Resume on the in-game menu\n- PS2 Mode in-game menu: icon clear of the names, taps on the letters, Back closes where it is, the Browser's colour\n- PS2 Mode: the in-game menu without its Options list, the game's icon on every list\n- In-game menu keeps its place for the pad; shader parameters change the paused frame live\n- PS2 Mode: one System Configuration in the in-game menu\n- PS2 Mode test16: the save's Information as the BIOS lays it out, a way to close the app, Version's way out\n- PS2 Mode: translate the file browser's Other location and all-files prompt\n- PS2 Mode test15: no tunnel under the main menu's orbs at rest\n- PS2 Mode test14: the menu's tunnel, its tint and the veil in the GS's whole steps\n- PS2 Mode test13: the orbs' glow and the softening in the GS's whole steps\n- PS2 Mode test12: the orbs set by the clock as the BIOS sets them, the boot's lights to the fade\n- PS2 Mode test10: the orbs' glow as the GS sees it, the music as the BIOS keeps it, the card's own sound\n- Covers: choose where they download from, and read the covers folder as desktop PCSX2 does (#1086)\n- PS2 Mode test9: orb trails added as the BIOS's are, 3D Memory Cards, music that keeps its place, 4:3\n- PS2 Mode test8: Color Cycle crash, clean hand-overs, battery in the top bar\n- PS2 Mode test7: the Browser's memory cards in 3D, flown into and back out of as the BIOS does\n- PS2 Mode test6: Browser settings page, save Information, softer orbs, System Configuration way out\n- PS2 Mode: a memory card's free space; icon download failures told once\n- PS2 Mode: memory cards flown into, covers, and the test3 round\n- Online Icons: ask again for icons the server turned away\n- PS2 Mode: the scene's images checked against what was uploaded\n- PS2 Mode: the in-game menu fills the screen and keeps its screens\n- PS2 Mode: Copy and Delete a memory card's saves in the Browser\n- PS2 Mode: sharp, full-screen scene; the Browser's way in and out\n- PS2 Mode: the BIOS's own music and sounds, never the app's\n- PS2 Mode: BIOS sounds play at their own pitch\n- PS2 Mode: the drawer shows the menu's ring of orbs\n- PS2 Mode: leave it the way a console is switched between systems\n- PS2 Mode: the boot, the menu and System Configuration's entry as the BIOS draws them\n- PS2 Mode: the menu's orbs as the BIOS moves them\n- Icons: an optional eye distance for perspective; the Browser's cards seen as the BIOS sees them\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261128...b97f4f1e499da20c6a4e979a9340c26929ea7685",
+          "downloadURL": "https://gh-proxy.com/https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261202/ARMSX2-nightly-20261202-b97f4f1e49-iOS-arm64.ipa",
+          "size": 41401936,
           "minOSVersion": "17.0"
         }
       ]
@@ -286,6 +297,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Asspp/images/account.webp"
       ],
       "tintColor": "#3060D0",
+      "category": "utilities",
       "versions": [
         {
           "version": "4.2.0",
@@ -311,6 +323,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/images/controllers.webp"
       ],
       "tintColor": "#F070F0",
+      "category": "games",
       "versions": [
         {
           "version": "0.1.724",
@@ -338,6 +351,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Beans-Music/images/settings.webp"
       ],
       "tintColor": "#F0D050",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.6.6",
@@ -346,6 +360,32 @@
           "downloadURL": "https://gh-proxy.com/https://github.com/XIaodou0416/Beans-Music/releases/download/v1.6.6/Beans-unsigned.ipa",
           "size": 8761833,
           "minOSVersion": "15.0"
+        }
+      ]
+    },
+    {
+      "name": "BiliFast",
+      "bundleIdentifier": "com.kaichuan.bilifast",
+      "developerName": "KaiC",
+      "subtitle": "还是熟悉的味道，就是快了亿点点",
+      "localizedDescription": "从零写的第三方 B 站客户端：界面和官方 App 一样，内置 BTR 下载引擎，视频同时从多个 CDN 节点拉取，播放更快。非官方的个人项目，与哔哩哔哩无关。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/home.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/video.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/landscape.webp"
+      ],
+      "tintColor": "#FB7299",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.5.0",
+          "buildVersion": "3",
+          "date": "2026-12-02T10:42:06Z",
+          "localizedDescription": "## 更新内容\n\n- 新增视频章节和 Hi-Res 无损音质\n- 竖屏视频：评论和简介改为底部面板，相关视频可连续观看\n- 收藏夹支持缓存全部，新增收藏后自动缓存\n- 细节优化\n\n## 安装\n\n未签名的 IPA，用 SideStore、AltStore、Sideloadly 或 Feather 签名后安装。免费 Apple ID 的签名 7 天后过期，到期重签就行，数据不会丢。\n\nSideStore、AltStore Classic 和 Feather 可以添加源 `https://github.com/KaiC5504/BiliFast/releases/latest/download/source.json`，之后新版本直接在里面更新。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/KaiC5504/BiliFast/releases/download/v1.5.0-3/BiliFast-1.5.0-3.ipa",
+          "size": 19380512,
+          "minOSVersion": "26.0"
         }
       ]
     },
@@ -362,6 +402,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSponsorBlock/images/preview-3.webp"
       ],
       "tintColor": "#FB7299",
+      "category": "utilities",
       "versions": [
         {
           "version": "9.10.0",
@@ -386,6 +427,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BitChord/images/library.webp"
       ],
       "tintColor": "#FC546C",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.0.2",
@@ -409,6 +451,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Breeze/images/plugin.webp"
       ],
       "tintColor": "#E03030",
+      "category": "entertainment",
       "versions": [
         {
           "version": "3.1.2",
@@ -436,6 +479,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Camlo/images/saturn_equinox_eclipse.webp"
       ],
       "tintColor": "#6B4EFF",
+      "category": "photo-video",
       "versions": [
         {
           "version": "1.3.4",
@@ -458,6 +502,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Chance/images/main.webp"
       ],
       "tintColor": "#497C4A",
+      "category": "social",
       "versions": [
         {
           "version": "1.2.9",
@@ -481,6 +526,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/play.webp"
       ],
       "tintColor": "#F06090",
+      "category": "entertainment",
       "versions": [
         {
           "version": "2.0.0",
@@ -505,6 +551,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Cloudn/images/my.webp"
       ],
       "tintColor": "#B4532F",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.4.2",
@@ -531,6 +578,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Coda/images/player-7.webp"
       ],
       "tintColor": "#EC4949",
+      "category": "entertainment",
       "versions": [
         {
           "version": "0.1.4",
@@ -555,6 +603,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/home.webp"
       ],
       "tintColor": "#24C8DB",
+      "category": "social",
       "versions": [
         {
           "version": "1.49.0",
@@ -580,6 +629,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/D2RMobile/images/tomb.webp"
       ],
       "tintColor": "#F09020",
+      "category": "games",
       "versions": [
         {
           "version": "1.0",
@@ -604,6 +654,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Dartotsu/images/manga.webp"
       ],
       "tintColor": "#20C0F0",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.2.2",
@@ -628,6 +679,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DLiPA/images/downloads.webp"
       ],
       "tintColor": "#27A0F4",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.4",
@@ -652,6 +704,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Doer/images/me.webp"
       ],
       "tintColor": "#4080E0",
+      "category": "social",
       "versions": [
         {
           "version": "1.8.8.1",
@@ -676,6 +729,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DolphiniOS/images/settings.webp"
       ],
       "tintColor": "#E0B030",
+      "category": "games",
       "versions": [
         {
           "version": "5.0.0b6",
@@ -698,13 +752,14 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/home.webp"
       ],
       "tintColor": "#FE2C55",
+      "category": "social",
       "versions": [
         {
-          "version": "2.0.5",
-          "date": "2026-12-01T13:03:04Z",
-          "localizedDescription": "# DouDuo 2.0.5 · 直播发言更稳 · 图文音乐可暂停 · 横屏右侧栏不再顶出屏幕\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 直播\n- **发言更稳**：消息直接发出去，不再依赖网页输入框。没登录会直接提示；直播间还没连上时先排队，连上后自动发出。\n\n## 图文\n- **背景音乐单击可暂停**；没有单独配乐的图文，用作品原声播放。\n- 照片和背景音乐提前加载，翻到就能看、能听。\n\n## 分享\n- 分享给好友时好友列表出得更快；列表来得晚也会补上，不会混进上一条作品的结果。\n\n## 登录\n- 抖音要求二次验证时，会显示官方的验证页面，按提示完成就能登录。\n\n## 界面\n- 横屏且屏幕较矮时，右侧按钮列收紧，不再顶出屏幕；外屏横屏、摄像头在下方时，右侧栏也跟着下移。\n- 宽屏下视频设置和分享面板居中显示。\n- 默认和简洁模式点赞时有轻微震动。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n\n## 验证\n- 作者在 iPhone Duo 和 iPhone Air 上真机验证过。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v2.0.5/DouDuo-2.0.5-unsigned.ipa",
-          "size": 21986304,
+          "version": "2.0.6",
+          "date": "2026-12-02T07:05:15Z",
+          "localizedDescription": "# DouDuo 2.0.6 · 刷到直播更快出画面 · 评论验证后能正常关闭 · 播放时屏幕常亮\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 推荐\n- **刷到直播更快出画面**：手指开始往直播那一页划就提前连上，松手停住时画面直接接上；没划过去会立刻断开，看视频时不额外花流量。\n- 直播卡不再先闪一张截图，直接显示直播画面。\n\n## 评论\n- 发评论遇到抖音身份验证时，验证页重新显示加载进度，超时会提示。\n- 验证完成后评论区可以正常关闭（iPhone Duo 上之前可能卡住关不掉）。\n\n## 关注\n- 刚从后台切回来时点关注更稳，不再偶尔被拒。\n\n## 播放\n- 看视频和直播时屏幕保持常亮，暂停或切到后台后恢复自动锁屏。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v2.0.6/DouDuo-2.0.6-unsigned.ipa",
+          "size": 22008261,
           "minOSVersion": "26.0"
         }
       ]
@@ -722,6 +777,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DukeX/images/game.webp"
       ],
       "tintColor": "#8FCA39",
+      "category": "games",
       "versions": [
         {
           "version": "1.0.2",
@@ -745,6 +801,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Dusklight/images/screenshot-02.webp"
       ],
       "tintColor": "#C4901E",
+      "category": "games",
       "versions": [
         {
           "version": "2.0.3",
@@ -773,6 +830,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Dylix/images/settings.webp"
       ],
       "tintColor": "#F0D080",
+      "category": "developer",
       "versions": [
         {
           "version": "1.1.4",
@@ -797,6 +855,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EhPanda/images/comment.webp"
       ],
       "tintColor": "#0f766e",
+      "category": "entertainment",
       "versions": [
         {
           "version": "2.8.1",
@@ -821,6 +880,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Erosion-CN/images/files.webp"
       ],
       "tintColor": "#D07030",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.0.8",
@@ -844,6 +904,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EscapeOS/images/settings.webp"
       ],
       "tintColor": "#3AA39D",
+      "category": "utilities",
       "versions": [
         {
           "version": "0.3.2",
@@ -867,6 +928,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Fathom/images/settings.webp"
       ],
       "tintColor": "#68D8D8",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.0.0",
@@ -892,6 +954,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Feather/images/store.webp"
       ],
       "tintColor": "#848ef9",
+      "category": "utilities",
       "versions": [
         {
           "version": "2.9.0",
@@ -917,6 +980,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Fladder/images/Player.webp"
       ],
       "tintColor": "#F04040",
+      "category": "entertainment",
       "versions": [
         {
           "version": "0.12.1",
@@ -939,6 +1003,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GestaltX/images/home.webp"
       ],
       "tintColor": "#007AFF",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.1.1",
@@ -962,6 +1027,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/settings.webp"
       ],
       "tintColor": "#009051",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.6.43",
@@ -988,6 +1054,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GlobalRefresh/images/tutorial-step-2.webp"
       ],
       "tintColor": "#177FFD",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.1.2",
@@ -1012,13 +1079,14 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/search.webp"
       ],
       "tintColor": "#EE3B45",
+      "category": "entertainment",
       "versions": [
         {
-          "version": "1.1.3",
-          "date": "2026-12-01T13:00:47Z",
-          "localizedDescription": "# GuoDuo 1.1.3 · 选集分页对齐\n\n## 播放\n- **选集列表按页对齐**：翻页停稳后只显示当前这一页，选集铺满时不再露出半截下一集。\n\n## 验证\n- 作者在 iPhone Duo 和 iPhone Air 上真机验证过。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/GuoDuo/releases/download/v1.1.3/GuoDuo-1.1.3-unsigned.ipa",
-          "size": 8024292,
+          "version": "1.1.5",
+          "date": "2026-12-02T08:33:40Z",
+          "localizedDescription": "# GuoDuo 1.1.5 · 跟进红果播放接口 + 同步官方账号\n\n## 播放\n- **修复又播不了**：红果再次收紧播放接口，跟进绿果 1.1.8 的新取片路线（video_tab 优先，旧路线兜底），各集恢复 1080p。\n- 备用取源核心同步跟进；以后红果再改接口，修复会在后台自动下发，不用等新版本。\n\n## 官方账号同步（登录红果账号后生效）\n- **收藏**：在 GuoDuo 里收藏 / 取消，会同步到红果官方「追剧」书架。\n- **点赞**：单集点赞 / 取消同步到官方账号。\n- **观看进度**：边看边上报，官方 App 的「继续看 / 观看历史」能接着看。\n- 没登录时照旧只存本机；同步失败不影响本机记录。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/GuoDuo/releases/download/v1.1.5/GuoDuo-1.1.5-unsigned.ipa",
+          "size": 8141152,
           "minOSVersion": "18.4"
         }
       ]
@@ -1034,6 +1102,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HermesEnabler/images/watch.webp"
       ],
       "tintColor": "#70C0F0",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.0",
@@ -1057,6 +1126,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Husk/images/settings.webp"
       ],
       "tintColor": "#5949E5",
+      "category": "utilities",
       "versions": [
         {
           "version": "3.4",
@@ -1081,6 +1151,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/settings.webp"
       ],
       "tintColor": "#EFB15A",
+      "category": "games",
       "versions": [
         {
           "version": "0.1.8",
@@ -1104,6 +1175,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDeck/images/steam-home.webp"
       ],
       "tintColor": "#50D0F0",
+      "category": "games",
       "versions": [
         {
           "version": "0.1.3",
@@ -1130,6 +1202,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iPadn/images/prices.webp"
       ],
       "tintColor": "#111111",
+      "category": "utilities",
       "versions": [
         {
           "version": "2.3.5",
@@ -1154,6 +1227,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iRAM-Plus/images/settings.webp"
       ],
       "tintColor": "#64BE7E",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.3.1",
@@ -1177,6 +1251,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Iridium/images/settings.webp"
       ],
       "tintColor": "#1C1C1E",
+      "category": "games",
       "versions": [
         {
           "version": "0.2.0",
@@ -1201,6 +1276,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iTorrent/images/player.webp"
       ],
       "tintColor": "#F19E69",
+      "category": "utilities",
       "versions": [
         {
           "version": "2.3.0-1",
@@ -1228,14 +1304,15 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/08-plugins.webp"
       ],
       "tintColor": "#F05060",
+      "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.8-release",
-          "buildVersion": "9",
-          "date": "2026-12-01T17:11:26Z",
-          "localizedDescription": "### i短剧 v1.0.8\n\n本版本全面重构了 **三端顶部 Tab（Telegram 风格文件夹分组 + 长按/右键快捷菜单）**、**搜索页秒选片源（拼音首字母瞬时筛选 + `@片源` 语法 + 文件夹范围并发搜）** 与 **多片源测速治理**，将 **「小说」模块提升至底部一级导航栏（与「音乐」平级）**，并修复了小说缓存抽屉深色主题变黑与番茄书源 120 次/分限流残留问题。\n\n#### 顶部 Tab 文件夹分组与长按/右键快捷菜单（iOS / Android / Desktop）\n- **独立 Tab 与文件夹混排**：支持把多个短剧、影视或采集站片源归入自定义文件夹（支持图标、数量角标与 Face ID 隐私锁），点击文件夹自动进入上次浏览的片源并在下方展示轻量组内片源胶囊条。\n- **TG 风格长按（移动端）/ 右键（PC）菜单**：\n  - 文件夹支持：编辑文件夹、增删片源、仅搜此文件夹、整组停用片源（暂停参与搜剧）、开启/关闭隐私锁、置顶、无损解散文件夹（绝不误删插件）。\n  - 单个片源支持：置顶、加入/新建文件夹、修改顶栏短别名、刷新缓存、仅从顶栏收起（保留全局搜剧）、停用或卸载。\n- **跨端配置与 `.idjbackup` 同步**：文件夹、显示别名与搜索星标片源纳入 `HomePrefs` 自动归一化同步。\n\n#### 搜索秒选片源与多片源治理减负\n- **搜索页精简智能条 + 秒筛快选面板**：告别几十上百个片源横滑盲找；支持「全站并发 / 顶栏文件夹范围搜 / `★` 星标常用源 / 指定片源（支持汉字与拼音首字母如 `dd` / `lz` 秒筛）」，并支持搜索框直接输入 `@片源名 剧名` 键盘直达。\n- **「我的 → 片源管理」设置页瘦身**：将 18+ 插件与采集站长列表收拢为单行摘要入口与独立可搜索二级抽屉，不再挤压播放与弹幕设置。\n- **采集站分组折叠与一键测速清死源**：支持按来源折叠抽屉、一键并发测速标出延迟（ms / 失效）、一键停用全部失效源与按速度排序。\n\n#### 小说模块升格底部一级导航 & 真机 Bug 修复\n- **小说移至底部一级导航栏（平板侧栏同步）**：与「音乐」平级，彻底告别首页“搜剧框变搜书框、横滑片源撞进书架”的套娃割裂感；可在「片源管理 / 频道开关」自由开关底部「小说」入口。\n- **修复深色主题下拉满小说「缓存与下载」抽屉文字变黑**：隔离小说阅读器局部纸张配色防止传染至 `.sheet` 抽屉，并锁定抽屉深浅色同步。\n- **修复番茄书源「每分钟最多 120 次请求」报错一直不消**：将 iOS/Android 插件网络层硬抛错升级为 360 次/分平滑令牌桶等待，并补齐下载器限流退避重试、临时报错自动过期及清除入口。\n\n---\n- **iOS**：包内版本 1.0.8 build 9（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：c51d61b5074a2dd9a2f7d6d0284b7713b391e24a\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46695236842",
-          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.8-release/STV-1.0.8b9-unsigned.ipa",
-          "size": 59531288,
+          "version": "1.0.9-release",
+          "buildVersion": "10",
+          "date": "2026-12-02T09:01:09Z",
+          "localizedDescription": "### i短剧 v1.0.9\n\n本版本围绕社区高价值反馈，在 **iOS / Android / Desktop（macOS / Windows）** 三端同步补齐了 **聚合搜索同名分组整理（#54）**、**漫画观看历史管理与防回弹同步（#48）**、**列表页独立返回顶部按钮（#51）**，以及 **idj1 插件富内容混排与二级列表协议扩展（#52）**，并同步吸收了图片防抖重试与多分类横滚等稳定性改进。\n\n#### 聚合搜索同名结果整理（#54）\n- **三端同名自动聚合**：全站并发 / 文件夹并发搜索时，自动对全角、括号画质标签（`HD` / `4K` / `国语` / `更新至XX集`）归一化并保留季号（防误合不同季），将同部剧集收敛为单张带 `N 源` 胶囊角标的卡片。\n- **一键选源与视图切换**：点击多源卡片弹出（移动端）或行内展开（PC 端）所有片源与清晰度备注；顶部支持一键切换「同名聚合 / 平铺显示」，分页加载保持原序不跳动。\n\n#### 漫画观看历史管理与 LWW 同步防回弹（#48）\n- **单删与一键清空**：iOS / Android 漫画首页「继续阅读」新增「管理 / 清空」、单条封面角标 `✕` 与长按删除菜单；iOS 漫画书架新增独立「观看历史」管理区块，不影响收藏与已下载章节。\n- **跨端同步防复活**：为 `stv.manga.progress` 引入 `mangaProgressMeta` LWW 删除墓碑并纳入 `.idjbackup` 与 WebDAV 合并，删掉的漫画记录不会在多设备同步后回弹。\n\n#### 列表页右下角返回顶部按钮（#51）\n- **与刷新职责解耦**：iOS / Android / Desktop 列表页（含首页与漫画长列表）在向下滚动离开首屏后，右下角刷新按钮正上方平滑浮现同材质「返回顶部」圆钮；点击仅平滑回顶，不再误触发整页强制刷新重置。\n\n#### idj1 插件协议扩展：富详情 `blocks`、二级列表与稳定性优化（#52）\n- **有序图文视频混排（`detail().blocks`）**：纯只读声明式扩展，支持 `text`（正文 / `heading`）、`image`（防盗链 / 解密 / 灯箱大图缩放）与 `video`（不自动播放，点击直连现有原生全屏播放器），严格遵循 `permissions.media` 与公网 HTTPS-443/SSRF 安全白名单；不返回 `blocks` 的旧插件 100% 沿用原布局。\n- **可选二级列表（`detail({ mode: \"list\", items })`）与 `isHome` 分类标记**：支持专题/合集单列子列表递归导航，以及插件显式声明首页 Tab 不再重复插入「推荐」，且完整保留所有视频/短剧插件的首页海报墙与继续观看布局。\n- **稳定性增强**：三端插件图片加载新增最多 2 次瞬时抖动 / HTML 校验页重试；>4 组分类自动切换横向可滚动 Tab 条；修复页码型插件分页推算并增加 `Pager` 600 条内存上限保护。\n\n---\n- **iOS**：包内版本 1.0.9 build 10（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：bbf077453f52aa70620f583e8257ab7c528955da\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46842755949",
+          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.9-release/STV-1.0.9b10-unsigned.ipa",
+          "size": 59784028,
           "minOSVersion": "16.0"
         }
       ]
@@ -1256,6 +1333,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi/images/rules_edit.webp"
       ],
       "tintColor": "#4CAF50",
+      "category": "entertainment",
       "versions": [
         {
           "version": "2.4.7",
@@ -1280,13 +1358,14 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi-Swift/images/03-player.webp"
       ],
       "tintColor": "#45A992",
+      "category": "entertainment",
       "versions": [
         {
-          "version": "3.1.3",
-          "date": "2026-11-25T02:28:50Z",
-          "localizedDescription": "### 修复\n\n- 修复点全屏后画面有时缩到左下角并越出边界、必须退出再进一次才恢复的问题\n- 修复在 Bangumi 上标记单集看过失败时只说一句「失败」、看不出原因的问题，现在会说明是令牌失效、单集不存在还是番剧未收藏\n- 修复时间表滑到底后大量过滤或切换排序时整页空白的问题\n- 修复番剧详情页的验证码弹窗在大字号或横屏下撑满整屏的问题，现在限制在半屏高度、内容可滚动\n- 修复截图偶发失败：`screenshot-raw` 取不到帧时先在 GPU 侧按片源分辨率读回，不再为此切换解码器\n\n### 优化\n\n- 横屏播放页的进度条改用独立布局，与时间显示对齐更整齐\n- 弹幕：屏蔽规则预编译复用、轨道判定提速，无弹幕时段降低刷新频率，高密度弹幕下更省电\n- 追番页只按需加载可视区封面，之后 15 张提前预取，滚动更顺\n- 下载重试改为 0.5 秒 → 1.5 秒 → 3 秒的退避；App 被强杀后重开也能按已下载的分片恢复进度\n- 云同步内容没有变化时不再重复上传，上传过程中的提示会分阶段显示进度\n- 更新提醒的封面改为复用同一张图，不再为每条提醒重复准备\n- 图片搜索选图后改为后台压缩再上传，选择大图时不再卡顿\n- 日志缓冲改为固定容量的环形结构，长时间使用后内存占用更稳定\n\n### 已知问题\n\n- 部分番剧的详情页侧滑退出无法打断，按钮悬空慢淡出。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>",
-          "downloadURL": "https://gh-proxy.com/https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.3/Kazumi_ios_v3.1.3_no_sign.ipa",
-          "size": 21572090,
+          "version": "3.1.4",
+          "date": "2026-12-02T11:51:38Z",
+          "localizedDescription": "### 推荐页\n\n- 主视觉改为可循环的 Cover Flow，突出当前封面并展示相邻封面，适配窄屏、横竖屏和 Duo/iPad 布局，支持系统的「减弱动态效果」设置\n- 优化封面尺寸、倒影、简介和播放入口；切换页面或转屏后重新校准轮播位置，避免转场错位\n- 调整货架布局和排序，主轮播扩至最多 10 部，并加入缓存、下拉刷新和收藏标记\n\n### 时间表与追番页\n\n- 时间表改用原生季度菜单，筛选集中到同一入口；快速切季时只应用最后一次选择，避免较早的缓存或网络结果覆盖当前列表，刷新失败时保留已有内容\n- 手动补番仅加入本季；查看往季时保留该季官方条目和手动设置的播出星期。首屏对齐所选日期，转屏后重新校准分页位置\n- 追番页的分类、排序、搜索和同步控件随列表滚动，标题由系统导航栏适配常规与窄窗口\n\n### 其他修正与回归\n\n- 修正播放器的 AniSkip 进度标记；验证页现在会等 WebKit 完成 Cookie 清理后再加载\n- 更新推荐页、时间表和追番页截图；PR 与发版工作流升级至 `actions/cache@v5`，仅改文档或截图的 PR 不再触发构建\n- 新增回归用例，覆盖推荐页轮播、布局和缓存，以及时间表切季、刷新失败和手动补番范围\n\n### 已知问题\n\n- 部分番剧的详情页侧滑退出无法打断，按钮悬空慢淡出。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>",
+          "downloadURL": "https://gh-proxy.com/https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.4/Kazumi_ios_v3.1.4_no_sign.ipa",
+          "size": 21581388,
           "minOSVersion": "26.0"
         }
       ]
@@ -1304,6 +1383,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/KMusic/images/play.webp"
       ],
       "tintColor": "#F03050",
+      "category": "entertainment",
       "versions": [
         {
           "version": "2.3.0",
@@ -1328,6 +1408,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kumone/images/featured.webp"
       ],
       "tintColor": "#EC4949",
+      "category": "entertainment",
       "versions": [
         {
           "version": "0.3.38",
@@ -1351,6 +1432,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LightNovelShelf/images/community.webp"
       ],
       "tintColor": "#4E4592",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.13.3",
@@ -1376,13 +1458,14 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/stream.webp"
       ],
       "tintColor": "#14C8F5",
+      "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.54",
-          "date": "2026-12-01T17:46:10Z",
-          "localizedDescription": "**播放**\n\n- 定时关闭：到点会执行选的动作（暂停、退出等），倒计时中途也能改；离开视频不再误触发，直播间同样有效（#18）。\n- 倍速设置后立即生效，暂停和缓冲中设置也算数（#19）。\n- 三连的圆圈在点赞、投币、收藏上一致。\n- 后台绘制、离开页面、画中画交接时的几处崩溃。\n- 弹幕开关图标重画，视频页、直播间、全屏面板用同一个。\n\n**弹层**\n\n- 更多、定时关闭、长按评论、直播设置等弹层重做，按钮和间距统一。\n- 评论详情的阴影改轻；评论的长按菜单打开时不再和下面的评论叠在一起，按住再滑不再闪细线。\n- 分享到 QQ、微信等改为视频链接。\n- 硬币和经验页恢复成之前的样子。\n\n**直播**\n\n- 折叠屏展开时侧栏铺满，不再有黑边和黑线；弹幕区顶部渐隐。\n\n**iOS 17、iOS 18**\n\n- 底栏下滑收起改成小圆钮的样式，弹键盘时不再跟着上移。\n- 导航栏的「⋯」统一成圆钮，按下时不再被切平；弹层右上角的按钮不再叠两层。\n- 宽屏下设置、离线缓存等页面的边距。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.54/LiLite-1.0.54-unsigned.ipa",
-          "size": 34765259,
+          "version": "1.0.55",
+          "date": "2026-12-02T07:55:58Z",
+          "localizedDescription": "**直播**\n\n- 进直播间更快：点开就先显示房间封面，不再黑屏等画面。\n- 从后台回到直播间不再黑屏：先显示离开时的画面，再自动接到直播最新进度。\n- 直播和视频的画中画重新调过：开了自动画中画时回桌面直接进小窗，点回来无缝退回页面里接着播；直播的小窗里不能快进快退。\n- 底部加了渐变（参照官方），弹幕区顶部渐隐。\n\n**视频**\n\n- 竖屏视频上下滑到下一个时不再卡住不播（快滑、慢拖、滑回去都会接着播）。\n- 热门里的竖屏视频也和推荐一样，直接进上下滑的竖屏模式。\n- 番剧、影视的评论数打开就显示，不用先点评论。\n\n**首页、动态、我的**\n\n- 首页顶部标签间距收紧、居中。\n- 动态页顶部改成透明；切换「全部」和分类时标签不再跳。\n- 写动态：进页面就弹出键盘，底部不再先闪一下选项再切成工具栏。\n- UP 主空间顶栏的渐变改柔和，标签吸顶后变成实底。\n- 「我的」旋转屏幕后头像区不再错位；iPhone 横屏用紧凑布局。\n\n**设置和搜索**\n\n- 关闭搜索时页面不再抽动；键盘弹起时搜索结果不再被挡住；收起键盘时列表下面不再露出白条。\n\n**iOS 17、iOS 18**\n\n- 在二级页面打开液态玻璃再返回，底栏不再变成点不动的旧样式。\n- 导航栏标题不再贴着右上角的按钮。\n- 右滑返回时右上角「保存」这类按钮不再被截掉一半。\n- 弹层右上角的 ✕ 改成正圆；动态页顶部状态栏下不再透出内容；设置页标题和搜索框下不再透字。\n- 从「⋯」菜单打开页面时，等菜单收起再进入。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.55/LiLite-1.0.55-unsigned.ipa",
+          "size": 34876642,
           "minOSVersion": "17.0"
         }
       ]
@@ -1400,6 +1483,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LinuxRunner/images/settings.webp"
       ],
       "tintColor": "#60B0F0",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.0.1",
@@ -1424,6 +1508,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/master/apps/LiveContainer+SideStore/images/settings.webp"
       ],
       "tintColor": "#0784FC",
+      "category": "utilities",
       "versions": [
         {
           "version": "3.8.14",
@@ -1447,6 +1532,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LSX4/images/settings.webp"
       ],
       "tintColor": "#C09050",
+      "category": "games",
       "versions": [
         {
           "version": "128.9934",
@@ -1472,6 +1558,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Madeira/images/settings.webp"
       ],
       "tintColor": "#7B68EE",
+      "category": "games",
       "versions": [
         {
           "version": "0.2.0",
@@ -1480,29 +1567,6 @@
           "downloadURL": "https://gh-proxy.com/https://github.com/willfaust/Madeira/releases/download/v0.2.0/Madeira-0.2.0.ipa",
           "size": 186400561,
           "minOSVersion": "17.0"
-        }
-      ]
-    },
-    {
-      "name": "Mangayomi",
-      "bundleIdentifier": "com.kodjodevf.mangayomi",
-      "developerName": "Moustapha Kodjo Amadou",
-      "subtitle": "Read manga, novels, and watch anime",
-      "localizedDescription": "Mangayomi is an open-source Flutter app for reading manga, novels, and watching anime across multiple platforms.",
-      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mangayomi/icon.webp",
-      "screenshots": [
-        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mangayomi/images/screenshot1.webp",
-        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mangayomi/images/screenshot2.webp",
-        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mangayomi/images/screenshot3.webp"
-      ],
-      "tintColor": "#EF4444",
-      "versions": [
-        {
-          "version": "0.9.97",
-          "date": "2026-11-20T16:46:43Z",
-          "localizedDescription": "## What's Changed\n* fix(sync): one row over a limit no longer stops every sync by @kodjodevf in https://github.com/kodjodevf/mangayomi/pull/1168\n* fix(app): keep open pages when the lock screen comes and goes by @kodjodevf in https://github.com/kodjodevf/mangayomi/pull/1172\n* fix(library): the extension filter offers every extension again by @kodjodevf in https://github.com/kodjodevf/mangayomi/pull/1173\n* fix(linux): a failed Discord connection no longer crashes the app by @kodjodevf in https://github.com/kodjodevf/mangayomi/pull/1175\n* fix(sync-server): `pair` opens pairing again by @kodjodevf in https://github.com/kodjodevf/mangayomi/pull/1177\n* fix(desktop): the window no longer comes back fullscreen by @kodjodevf in https://github.com/kodjodevf/mangayomi/pull/1178\n* fix(reader): the next page is ready before it is turned to by @kodjodevf in https://github.com/kodjodevf/mangayomi/pull/1185\n* fix(linux): the reader no longer freezes the app opening under Wayland by @kodjodevf in https://github.com/kodjodevf/mangayomi/pull/1186\n* perf: no blocking file access on the UI thread, and \"Reduce Motion\" support by @kodjodevf in https://github.com/kodjodevf/mangayomi/pull/1189\n* feat: show which chapters are missing, and warn before skipping them by @kodjodevf in https://github.com/kodjodevf/mangayomi/pull/1190\n* fix: pages no longer run under the system's navigation bar by @kodjodevf in https://github.com/kodjodevf/mangayomi/pull/1191\n* fix: extensions of a removed repository no longer stay listed by @kodjodevf in https://github.com/kodjodevf/mangayomi/pull/1192\n* l10n: translate the strings left untranslated by @kodjodevf in https://github.com/kodjodevf/mangayomi/pull/1194\n\n\n**Full Changelog**: https://github.com/kodjodevf/mangayomi/compare/v0.9.96...v0.9.97",
-          "downloadURL": "https://gh-proxy.com/https://github.com/kodjodevf/mangayomi/releases/download/v0.9.97/Mangayomi-v0.9.97-ios.ipa",
-          "size": 117415847
         }
       ]
     },
@@ -1519,6 +1583,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ManicEMU/images/achievements.webp"
       ],
       "tintColor": "#F02040",
+      "category": "games",
       "versions": [
         {
           "version": "2.0.2",
@@ -1545,6 +1610,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MD3Music-iOS/images/settings.webp"
       ],
       "tintColor": "#4F7BCF",
+      "category": "entertainment",
       "versions": [
         {
           "version": "6.2.0",
@@ -1570,6 +1636,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Melee-PC/images/launcher.webp"
       ],
       "tintColor": "#F08040",
+      "category": "games",
       "versions": [
         {
           "version": "0.4.2",
@@ -1595,6 +1662,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MeloX/images/lyrics.webp"
       ],
       "tintColor": "#E01F2D",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.5.0",
@@ -1620,6 +1688,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MiniWatts/images/history.webp"
       ],
       "tintColor": "#30E0F0",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.7.0",
@@ -1649,6 +1718,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mori/images/8.webp"
       ],
       "tintColor": "#27282A",
+      "category": "utilities",
       "versions": [
         {
           "version": "4.7.0",
@@ -1674,6 +1744,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mornye/images/settings.webp"
       ],
       "tintColor": "#1E4E4F",
+      "category": "entertainment",
       "versions": [
         {
           "version": "5.5.0",
@@ -1698,6 +1769,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/downloads.webp"
       ],
       "tintColor": "#8844F6",
+      "category": "entertainment",
       "versions": [
         {
           "version": "2.0.18",
@@ -1722,6 +1794,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilotLite/images/explorer.webp"
       ],
       "tintColor": "#8050F0",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.3.3",
@@ -1746,6 +1819,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Musly/images/player.webp"
       ],
       "tintColor": "#FA243C",
+      "category": "entertainment",
       "versions": [
         {
           "version": "2.0.3",
@@ -1771,6 +1845,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/timeline5.webp"
       ],
       "tintColor": "#1DA1F2",
+      "category": "social",
       "versions": [
         {
           "version": "12.46.1",
@@ -1793,6 +1868,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NusaNX/images/main.webp"
       ],
       "tintColor": "#00C2FF",
+      "category": "games",
       "versions": [
         {
           "version": "NusaNX-0.3.1",
@@ -1815,6 +1891,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Nuvio/images/main.webp"
       ],
       "tintColor": "#1E88E5",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.0.1",
@@ -1839,6 +1916,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Opaline/images/channel.webp"
       ],
       "tintColor": "#FF0000",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.12.0",
@@ -1861,6 +1939,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/OpenScreenSharing/images/session.webp"
       ],
       "tintColor": "#1060F0",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.0.12",
@@ -1883,6 +1962,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/OpenParsec/images/login.webp"
       ],
       "tintColor": "#BB01F0",
+      "category": "utilities",
       "versions": [
         {
           "version": "2.0.0",
@@ -1907,6 +1987,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Orca/images/notification.webp"
       ],
       "tintColor": "#151619",
+      "category": "developer",
       "versions": [
         {
           "version": "0.1.4",
@@ -1929,6 +2010,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Orchard/images/main.webp"
       ],
       "tintColor": "#F0C060",
+      "category": "utilities",
       "versions": [
         {
           "version": "0.2",
@@ -1952,6 +2034,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PhotosBackup/images/activity.webp"
       ],
       "tintColor": "#2080F0",
+      "category": "photo-video",
       "versions": [
         {
           "version": "0.4.1",
@@ -1976,6 +2059,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PiliPlus/images/dynamic.webp"
       ],
       "tintColor": "#73b480",
+      "category": "entertainment",
       "versions": [
         {
           "version": "2.2.1",
@@ -2001,6 +2085,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pixiv-SwiftUI/images/search.webp"
       ],
       "tintColor": "#13A1FD",
+      "category": "social",
       "versions": [
         {
           "version": "0.16.3",
@@ -2025,6 +2110,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Playport/images/game-page.webp"
       ],
       "tintColor": "#F5B544",
+      "category": "games",
       "versions": [
         {
           "version": "0.5.0",
@@ -2049,6 +2135,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PSX3IOS/images/settings.webp"
       ],
       "tintColor": "#5080D0",
+      "category": "games",
       "versions": [
         {
           "version": "0.2.7-beta",
@@ -2073,6 +2160,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PureLive/images/auth.webp"
       ],
       "tintColor": "#50B0F0",
+      "category": "entertainment",
       "versions": [
         {
           "version": "3.1.19",
@@ -2099,6 +2187,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RepoPocket/images/git-staging.webp"
       ],
       "tintColor": "#1080F0",
+      "category": "developer",
       "versions": [
         {
           "version": "1.2.9",
@@ -2122,6 +2211,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RewindBox/images/settings.webp"
       ],
       "tintColor": "#50DD8B",
+      "category": "games",
       "versions": [
         {
           "version": "0.0.11",
@@ -2151,6 +2241,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Rich4Renew/images/08-party-taunt.webp"
       ],
       "tintColor": "#F0D020",
+      "category": "games",
       "versions": [
         {
           "version": "1.3.0",
@@ -2175,6 +2266,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Roam-Control/images/walking-preview.webp"
       ],
       "tintColor": "#1090F0",
+      "category": "utilities",
       "versions": [
         {
           "version": "0.9.9",
@@ -2200,6 +2292,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RushHours/images/creator.webp"
       ],
       "tintColor": "#E5A019",
+      "category": "games",
       "versions": [
         {
           "version": "2.2.2",
@@ -2222,13 +2315,14 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/main.webp"
       ],
       "tintColor": "#C96FAD",
+      "category": "utilities",
       "versions": [
         {
-          "version": "4.2.0",
-          "date": "2026-11-25T22:41:34Z",
-          "localizedDescription": "## What's new in 4.2.0\r\n\r\n### New\r\n\r\n- Added on-device pairing on iOS 27, no computer needed for a pairing file\r\n- Added certificate reordering with Move to Top, used everywhere you pick a certificate\r\n- Added certificate search\r\n- Added Japanese translation by @kinboy56\r\n\r\n### Improvements\r\n\r\n- Improved installs to show progress while the app is sent to iOS\r\n\r\n### Fixes\r\n\r\n- Fixed installs failing after the SSL certificate renews\r\n- Fixed installs staying stuck halfway when iOS hides install progress\r\n- Fixed untranslated text in the Tweak Manager\r\n\r\n\r\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.1.0...v4.2.0\r\n\r\n<sub>Built 2026-11-25 from [`49ccb30`](https://github.com/faroukbmiled/RyukSign/commit/49ccb3040ad6cf9753a420a8619f33faa186ca31)</sub>",
-          "downloadURL": "https://gh-proxy.com/https://github.com/faroukbmiled/RyukSign/releases/download/v4.2.0/RyukSign.ipa",
-          "size": 22247678,
+          "version": "4.3.0",
+          "date": "2026-12-02T03:07:32Z",
+          "localizedDescription": "## What's new in 4.3.0\r\n\r\n### New\r\n\r\n- Added signing presets that save every signing setting, including bundle ID, icon and tweaks\r\n- Added Undo when deleting apps, sources and tweaks\r\n- Added Library sorting by name, date or size\r\n- Added Settings search that finds any option and jumps right to it\r\n- Added retry for failed downloads and a Recent downloads list\r\n- Added certificate expiry reminders\r\n- Added in-app translation for descriptions and release notes in other languages\r\n- Added Re-sign, Install and Get Info when swiping right on a Library app\r\n- Added a Reset button to the Name, Identifier and Version editors\r\n- Added an Add Certificate shortcut when signing without a certificate\r\n- Added a confirmation before deleting a certificate\r\n- Added a Library Identifiers toggle in Signing Options\r\n\r\n### Improvements\r\n\r\n- Improved the Settings layout with clear sections and a new App Updates screen\r\n- Improved translations across alerts, notifications and Live Activities\r\n- Improved accessibility labels for icon buttons\r\n\r\n### Fixes\r\n\r\n- Fixed the library and certificates being wiped when the device is low on storage\r\n- Fixed changing the app icon on iPad\r\n- Fixed reordering or deleting certificates changing which certificate signs\r\n- Fixed unrelated apps showing up in the identifier picker\r\n- Fixed downloads getting stuck when saving the file fails\r\n\r\n\r\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.2.0...v4.3.0\r\n\r\n<sub>Built 2026-12-02 from [`720868e`](https://github.com/faroukbmiled/RyukSign/commit/720868eef407634ac0e101dcdafd53ec1c34c882)</sub>",
+          "downloadURL": "https://gh-proxy.com/https://github.com/faroukbmiled/RyukSign/releases/download/v4.3.0/RyukSign.ipa",
+          "size": 22479916,
           "minOSVersion": "16.0"
         }
       ]
@@ -2246,6 +2340,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/SceneBox/images/profile.webp"
       ],
       "tintColor": "#E0E000",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.0.4",
@@ -2271,6 +2366,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Shirox/images/player.webp"
       ],
       "tintColor": "#1C1C1E",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.0.6",
@@ -2294,6 +2390,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/SideStore/images/browse.webp"
       ],
       "tintColor": "#A405FA",
+      "category": "utilities",
       "versions": [
         {
           "version": "0.7.0-20261027.1507+cd260851",
@@ -2318,6 +2415,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Silverphase/images/materials.webp"
       ],
       "tintColor": "#FF9F0A",
+      "category": "photo-video",
       "versions": [
         {
           "version": "1.1.1",
@@ -2342,6 +2440,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/SimpleLive/images/settings.webp"
       ],
       "tintColor": "#24A7EB",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.13.4",
@@ -2368,6 +2467,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Spotube/images/phone-5.webp"
       ],
       "tintColor": "#4C7EEB",
+      "category": "entertainment",
       "versions": [
         {
           "version": "6.1.0",
@@ -2390,6 +2490,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Stats/images/link.webp"
       ],
       "tintColor": "#2090F0",
+      "category": "utilities",
       "versions": [
         {
           "version": "0.3.18",
@@ -2414,6 +2515,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/StikDebug/images/settings.webp"
       ],
       "tintColor": "#3B86F7",
+      "category": "developer",
       "versions": [
         {
           "version": "3.2.2",
@@ -2441,6 +2543,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/profile.webp"
       ],
       "tintColor": "#0FC060",
+      "category": "social",
       "versions": [
         {
           "version": "2.1.10",
@@ -2465,6 +2568,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swipt/images/pair.webp"
       ],
       "tintColor": "#455A64",
+      "category": "utilities",
       "versions": [
         {
           "version": "0.1.0",
@@ -2490,6 +2594,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TDrive/images/shared_04_account_drives.webp"
       ],
       "tintColor": "#20A0E0",
+      "category": "utilities",
       "versions": [
         {
           "version": "3.1.9",
@@ -2514,6 +2619,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TiebaPure/images/search.webp"
       ],
       "tintColor": "#708070",
+      "category": "social",
       "versions": [
         {
           "version": "1.4.15",
@@ -2537,6 +2643,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Suwayomi-Tsumiru/images/update.webp"
       ],
       "tintColor": "#7c7bff",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.6.5",
@@ -2563,6 +2670,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TwinDesk/images/screen-6.webp"
       ],
       "tintColor": "#5E5CE6",
+      "category": "utilities",
       "versions": [
         {
           "version": "3.2.1",
@@ -2587,6 +2695,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/UTM/images/display.webp"
       ],
       "tintColor": "#1a2cc2",
+      "category": "utilities",
       "versions": [
         {
           "version": "5.0.9-2",
@@ -2611,6 +2720,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Venera-Next/images/search.webp"
       ],
       "tintColor": "#2090E0",
+      "category": "entertainment",
       "versions": [
         {
           "version": "1.18.6",
@@ -2636,6 +2746,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/VRCM/images/Feature-Meetup-Card.webp"
       ],
       "tintColor": "#6451f1",
+      "category": "social",
       "versions": [
         {
           "version": "1.1.6",
@@ -2658,6 +2769,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/home.webp"
       ],
       "tintColor": "#1E8FC7",
+      "category": "utilities",
       "versions": [
         {
           "version": "0.9.32",
@@ -2682,6 +2794,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQGuard/images/ipa.webp"
       ],
       "tintColor": "#00C7A5",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.3.6",
@@ -2707,6 +2820,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQManager/images/settings.webp"
       ],
       "tintColor": "#242529",
+      "category": "utilities",
       "versions": [
         {
           "version": "0.6.2",
@@ -2731,6 +2845,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQToolkit/images/tweaks.webp"
       ],
       "tintColor": "#6090D0",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.0",
@@ -2756,6 +2871,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WrapPin/images/privacy.webp"
       ],
       "tintColor": "#1060F0",
+      "category": "utilities",
       "versions": [
         {
           "version": "1.0.29",
@@ -2779,6 +2895,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/YouProEXTRA/images/play.webp"
       ],
       "tintColor": "#FF0000",
+      "category": "entertainment",
       "versions": [
         {
           "version": "21.33.6",
@@ -2804,6 +2921,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZhihuMinusMinus/images/hot.webp"
       ],
       "tintColor": "#0084ff",
+      "category": "social",
       "versions": [
         {
           "version": "0.10.1",
@@ -2818,6 +2936,105 @@
   ],
   "news": [
     {
+      "appID": "com.linkpass.kazumi",
+      "title": "Kazumi-Swift 3.1.4 · 02 Dec 2026",
+      "identifier": "Kazumi-Swift-release-v3.1.4",
+      "caption": "Kazumi-Swift 3.1.4 is available.",
+      "date": "2026-12-02T11:51:38Z",
+      "tintColor": "#45A992",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi-Swift/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.1.4"
+    },
+    {
+      "appID": "dev.huichen.atlas",
+      "title": "Account Atlas 2.7 · 02 Dec 2026",
+      "identifier": "Account Atlas-release-v2.7",
+      "caption": "Account Atlas 2.7 is available.",
+      "date": "2026-12-02T10:43:44Z",
+      "tintColor": "#0A84FF",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.7"
+    },
+    {
+      "appID": "com.kaichuan.bilifast",
+      "title": "BiliFast 1.5.0 · 02 Dec 2026",
+      "identifier": "BiliFast-release-v1.5.0-3",
+      "caption": "BiliFast 1.5.0 is available.",
+      "date": "2026-12-02T10:42:06Z",
+      "tintColor": "#FB7299",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.5.0-3"
+    },
+    {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.0.9-release · 02 Dec 2026",
+      "identifier": "i短剧-release-v1.0.9-release",
+      "caption": "i短剧 1.0.9-release is available.",
+      "date": "2026-12-02T09:01:09Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.9-release"
+    },
+    {
+      "appID": "me.rrmm.hongguo",
+      "title": "GuoDuo 1.1.5 · 02 Dec 2026",
+      "identifier": "GuoDuo-release-v1.1.5",
+      "caption": "GuoDuo 1.1.5 is available.",
+      "date": "2026-12-02T08:33:40Z",
+      "tintColor": "#EE3B45",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.5"
+    },
+    {
+      "appID": "com.liuliuya.PiliNative",
+      "title": "LiLite 1.0.55 · 02 Dec 2026",
+      "identifier": "LiLite-release-v1.0.55",
+      "caption": "LiLite 1.0.55 is available.",
+      "date": "2026-12-02T07:55:58Z",
+      "tintColor": "#14C8F5",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.55"
+    },
+    {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 2.0.6 · 02 Dec 2026",
+      "identifier": "DouDuo-release-v2.0.6",
+      "caption": "DouDuo 2.0.6 is available.",
+      "date": "2026-12-02T07:05:15Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.0.6"
+    },
+    {
+      "appID": "com.armsx2.ios",
+      "title": "ARMSX2 2.6.1-nightly.20261202.0547 · 02 Dec 2026",
+      "identifier": "ARMSX2-release-nightly-20261202",
+      "caption": "ARMSX2 2.6.1-nightly.20261202.0547 is available.",
+      "date": "2026-12-02T06:19:40Z",
+      "tintColor": "#3CAEFF",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261202"
+    },
+    {
+      "appID": "ryuk2.anoxclan.com",
+      "title": "RyukSign 4.3.0 · 02 Dec 2026",
+      "identifier": "RyukSign-release-v4.3.0",
+      "caption": "RyukSign 4.3.0 is available.",
+      "date": "2026-12-02T03:07:32Z",
+      "tintColor": "#C96FAD",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.3.0"
+    },
+    {
       "appID": "com.wm0104.RepoPocket",
       "title": "RepoPocket 1.2.9 · 01 Dec 2026",
       "identifier": "RepoPocket-release-v1.2.9",
@@ -2827,28 +3044,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RepoPocket/images/news.webp",
       "notify": true,
       "url": "https://github.com/wm0104/RepoPocket/releases/tag/v1.2.9"
-    },
-    {
-      "appID": "com.liuliuya.PiliNative",
-      "title": "LiLite 1.0.54 · 01 Dec 2026",
-      "identifier": "LiLite-release-v1.0.54",
-      "caption": "LiLite 1.0.54 is available.",
-      "date": "2026-12-01T17:46:10Z",
-      "tintColor": "#14C8F5",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.54"
-    },
-    {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.0.8-release · 01 Dec 2026",
-      "identifier": "i短剧-release-v1.0.8-release",
-      "caption": "i短剧 1.0.8-release is available.",
-      "date": "2026-12-01T17:11:26Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.8-release"
     },
     {
       "appID": "com.zephyr.breeze",
@@ -2904,28 +3099,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iTorrent/images/news.webp",
       "notify": true,
       "url": "https://github.com/XITRIX/iTorrent/releases/tag/v2.3.0-1"
-    },
-    {
-      "appID": "me.rrmm.douduo",
-      "title": "DouDuo 2.0.5 · 01 Dec 2026",
-      "identifier": "DouDuo-release-v2.0.5",
-      "caption": "DouDuo 2.0.5 is available.",
-      "date": "2026-12-01T13:03:04Z",
-      "tintColor": "#FE2C55",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.0.5"
-    },
-    {
-      "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.1.3 · 01 Dec 2026",
-      "identifier": "GuoDuo-release-v1.1.3",
-      "caption": "GuoDuo 1.1.3 is available.",
-      "date": "2026-12-01T13:00:47Z",
-      "tintColor": "#EE3B45",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.3"
     },
     {
       "appID": "com.zarz.mornye",
@@ -3071,17 +3244,6 @@
       "url": "https://github.com/Wow-CaiCai/Coda/releases/tag/v0.1.4"
     },
     {
-      "appID": "com.armsx2.ios",
-      "title": "ARMSX2 2.6.1-nightly.20261129.1658 · 29 Nov 2026",
-      "identifier": "ARMSX2-release-nightly-20261129",
-      "caption": "ARMSX2 2.6.1-nightly.20261129.1658 is available.",
-      "date": "2026-11-29T17:28:13Z",
-      "tintColor": "#3CAEFF",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261129"
-    },
-    {
       "appID": "com.github.cyrilpeng.veneranext",
       "title": "VeneraNext 1.18.6 · 29 Nov 2026",
       "identifier": "VeneraNext-release-v1.18.6",
@@ -3135,17 +3297,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/SimpleLive/images/news.webp",
       "notify": true,
       "url": "https://github.com/June6699/dart_simple_live/releases/tag/v1.13.4"
-    },
-    {
-      "appID": "dev.huichen.atlas",
-      "title": "Account Atlas 2.6 · 29 Nov 2026",
-      "identifier": "Account Atlas-release-v2.6",
-      "caption": "Account Atlas 2.6 is available.",
-      "date": "2026-11-29T04:50:31Z",
-      "tintColor": "#0A84FF",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.6"
     },
     {
       "appID": "com.mori.downloader",
@@ -3236,17 +3387,6 @@
       "url": "https://github.com/Predidit/Kazumi/releases/tag/2.4.7"
     },
     {
-      "appID": "ryuk2.anoxclan.com",
-      "title": "RyukSign 4.2.0 · 25 Nov 2026",
-      "identifier": "RyukSign-release-v4.2.0",
-      "caption": "RyukSign 4.2.0 is available.",
-      "date": "2026-11-25T22:41:34Z",
-      "tintColor": "#C96FAD",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.2.0"
-    },
-    {
       "appID": "com.huamu013.ZhihuMinusMinus",
       "title": "ZhihuMinusMinus 0.10.1 · 25 Nov 2026",
       "identifier": "ZhihuMinusMinus-release-v0.10.1",
@@ -3278,17 +3418,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LightNovelShelf/images/news.webp",
       "notify": true,
       "url": "https://github.com/LightNovelShelf/Flutter/releases/tag/v1.13.3"
-    },
-    {
-      "appID": "com.linkpass.kazumi",
-      "title": "Kazumi-Swift 3.1.3 · 25 Nov 2026",
-      "identifier": "Kazumi-Swift-release-v3.1.3",
-      "caption": "Kazumi-Swift 3.1.3 is available.",
-      "date": "2026-11-25T02:28:50Z",
-      "tintColor": "#45A992",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi-Swift/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.1.3"
     },
     {
       "appID": "ani.aayush262.dartotsu",
@@ -3399,17 +3528,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Fladder/images/news.webp",
       "notify": true,
       "url": "https://github.com/DonutWare/Fladder/releases/tag/v0.12.1"
-    },
-    {
-      "appID": "com.kodjodevf.mangayomi",
-      "title": "Mangayomi 0.9.97 · 20 Nov 2026",
-      "identifier": "Mangayomi-release-v0.9.97",
-      "caption": "Mangayomi 0.9.97 is available.",
-      "date": "2026-11-20T16:46:43Z",
-      "tintColor": "#EF4444",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mangayomi/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kodjodevf/mangayomi/releases/tag/v0.9.97"
     },
     {
       "appID": "com.yoroin.globalrefresh",

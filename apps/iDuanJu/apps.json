@@ -22,14 +22,15 @@
         "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/08-plugins.webp"
       ],
       "tintColor": "#F05060",
+      "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.8-release",
-          "buildVersion": "9",
-          "date": "2026-12-01T17:11:26Z",
-          "localizedDescription": "### i短剧 v1.0.8\n\n本版本全面重构了 **三端顶部 Tab（Telegram 风格文件夹分组 + 长按/右键快捷菜单）**、**搜索页秒选片源（拼音首字母瞬时筛选 + `@片源` 语法 + 文件夹范围并发搜）** 与 **多片源测速治理**，将 **「小说」模块提升至底部一级导航栏（与「音乐」平级）**，并修复了小说缓存抽屉深色主题变黑与番茄书源 120 次/分限流残留问题。\n\n#### 顶部 Tab 文件夹分组与长按/右键快捷菜单（iOS / Android / Desktop）\n- **独立 Tab 与文件夹混排**：支持把多个短剧、影视或采集站片源归入自定义文件夹（支持图标、数量角标与 Face ID 隐私锁），点击文件夹自动进入上次浏览的片源并在下方展示轻量组内片源胶囊条。\n- **TG 风格长按（移动端）/ 右键（PC）菜单**：\n  - 文件夹支持：编辑文件夹、增删片源、仅搜此文件夹、整组停用片源（暂停参与搜剧）、开启/关闭隐私锁、置顶、无损解散文件夹（绝不误删插件）。\n  - 单个片源支持：置顶、加入/新建文件夹、修改顶栏短别名、刷新缓存、仅从顶栏收起（保留全局搜剧）、停用或卸载。\n- **跨端配置与 `.idjbackup` 同步**：文件夹、显示别名与搜索星标片源纳入 `HomePrefs` 自动归一化同步。\n\n#### 搜索秒选片源与多片源治理减负\n- **搜索页精简智能条 + 秒筛快选面板**：告别几十上百个片源横滑盲找；支持「全站并发 / 顶栏文件夹范围搜 / `★` 星标常用源 / 指定片源（支持汉字与拼音首字母如 `dd` / `lz` 秒筛）」，并支持搜索框直接输入 `@片源名 剧名` 键盘直达。\n- **「我的 → 片源管理」设置页瘦身**：将 18+ 插件与采集站长列表收拢为单行摘要入口与独立可搜索二级抽屉，不再挤压播放与弹幕设置。\n- **采集站分组折叠与一键测速清死源**：支持按来源折叠抽屉、一键并发测速标出延迟（ms / 失效）、一键停用全部失效源与按速度排序。\n\n#### 小说模块升格底部一级导航 & 真机 Bug 修复\n- **小说移至底部一级导航栏（平板侧栏同步）**：与「音乐」平级，彻底告别首页“搜剧框变搜书框、横滑片源撞进书架”的套娃割裂感；可在「片源管理 / 频道开关」自由开关底部「小说」入口。\n- **修复深色主题下拉满小说「缓存与下载」抽屉文字变黑**：隔离小说阅读器局部纸张配色防止传染至 `.sheet` 抽屉，并锁定抽屉深浅色同步。\n- **修复番茄书源「每分钟最多 120 次请求」报错一直不消**：将 iOS/Android 插件网络层硬抛错升级为 360 次/分平滑令牌桶等待，并补齐下载器限流退避重试、临时报错自动过期及清除入口。\n\n---\n- **iOS**：包内版本 1.0.8 build 9（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：c51d61b5074a2dd9a2f7d6d0284b7713b391e24a\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46695236842",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.8-release/STV-1.0.8b9-unsigned.ipa",
-          "size": 59531288,
+          "version": "1.0.9-release",
+          "buildVersion": "10",
+          "date": "2026-12-02T09:01:09Z",
+          "localizedDescription": "### i短剧 v1.0.9\n\n本版本围绕社区高价值反馈，在 **iOS / Android / Desktop（macOS / Windows）** 三端同步补齐了 **聚合搜索同名分组整理（#54）**、**漫画观看历史管理与防回弹同步（#48）**、**列表页独立返回顶部按钮（#51）**，以及 **idj1 插件富内容混排与二级列表协议扩展（#52）**，并同步吸收了图片防抖重试与多分类横滚等稳定性改进。\n\n#### 聚合搜索同名结果整理（#54）\n- **三端同名自动聚合**：全站并发 / 文件夹并发搜索时，自动对全角、括号画质标签（`HD` / `4K` / `国语` / `更新至XX集`）归一化并保留季号（防误合不同季），将同部剧集收敛为单张带 `N 源` 胶囊角标的卡片。\n- **一键选源与视图切换**：点击多源卡片弹出（移动端）或行内展开（PC 端）所有片源与清晰度备注；顶部支持一键切换「同名聚合 / 平铺显示」，分页加载保持原序不跳动。\n\n#### 漫画观看历史管理与 LWW 同步防回弹（#48）\n- **单删与一键清空**：iOS / Android 漫画首页「继续阅读」新增「管理 / 清空」、单条封面角标 `✕` 与长按删除菜单；iOS 漫画书架新增独立「观看历史」管理区块，不影响收藏与已下载章节。\n- **跨端同步防复活**：为 `stv.manga.progress` 引入 `mangaProgressMeta` LWW 删除墓碑并纳入 `.idjbackup` 与 WebDAV 合并，删掉的漫画记录不会在多设备同步后回弹。\n\n#### 列表页右下角返回顶部按钮（#51）\n- **与刷新职责解耦**：iOS / Android / Desktop 列表页（含首页与漫画长列表）在向下滚动离开首屏后，右下角刷新按钮正上方平滑浮现同材质「返回顶部」圆钮；点击仅平滑回顶，不再误触发整页强制刷新重置。\n\n#### idj1 插件协议扩展：富详情 `blocks`、二级列表与稳定性优化（#52）\n- **有序图文视频混排（`detail().blocks`）**：纯只读声明式扩展，支持 `text`（正文 / `heading`）、`image`（防盗链 / 解密 / 灯箱大图缩放）与 `video`（不自动播放，点击直连现有原生全屏播放器），严格遵循 `permissions.media` 与公网 HTTPS-443/SSRF 安全白名单；不返回 `blocks` 的旧插件 100% 沿用原布局。\n- **可选二级列表（`detail({ mode: \"list\", items })`）与 `isHome` 分类标记**：支持专题/合集单列子列表递归导航，以及插件显式声明首页 Tab 不再重复插入「推荐」，且完整保留所有视频/短剧插件的首页海报墙与继续观看布局。\n- **稳定性增强**：三端插件图片加载新增最多 2 次瞬时抖动 / HTML 校验页重试；>4 组分类自动切换横向可滚动 Tab 条；修复页码型插件分页推算并增加 `Pager` 600 条内存上限保护。\n\n---\n- **iOS**：包内版本 1.0.9 build 10（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：bbf077453f52aa70620f583e8257ab7c528955da\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46842755949",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.9-release/STV-1.0.9b10-unsigned.ipa",
+          "size": 59784028,
           "minOSVersion": "16.0"
         }
       ]
@@ -38,14 +39,14 @@
   "news": [
     {
       "appID": "com.local.STV",
-      "title": "i短剧 1.0.8-release · 01 Dec 2026",
-      "identifier": "i短剧-release-v1.0.8-release",
-      "caption": "i短剧 1.0.8-release is available.",
-      "date": "2026-12-01T17:11:26Z",
+      "title": "i短剧 1.0.9-release · 02 Dec 2026",
+      "identifier": "i短剧-release-v1.0.9-release",
+      "caption": "i短剧 1.0.9-release is available.",
+      "date": "2026-12-02T09:01:09Z",
       "tintColor": "#F05060",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.8-release"
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.9-release"
     }
   ]
 }

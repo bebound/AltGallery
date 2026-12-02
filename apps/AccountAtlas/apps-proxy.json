@@ -17,13 +17,14 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/wallet.webp"
       ],
       "tintColor": "#0A84FF",
+      "category": "utilities",
       "versions": [
         {
-          "version": "2.6",
-          "date": "2026-11-29T04:50:31Z",
-          "localizedDescription": "## 更新内容\n\n- 卡片背景：去掉官方背景（删除 b1–b3 三张图片，三端登记清空，编号作废不再复用），只保留「无」和自己上传的图片；网页缓存 atlas-v32；version.json 写好 2.6 更新说明\n- iOS：首页 RootView 的 body 拆成几段（标签页 / 浮层 / 弹窗 / 启动时），修复加入启动画面后 Xcode 26 报「表达式过于复杂、无法在合理时间内完成类型检查」导致 iOS 编译失败\n- 卡片背景：加入 3 张官方背景（b1 人民大会堂、b2 海绵宝宝、b3 蜡笔小新，1200×757 JPEG，去掉 EXIF，每张 ≤150 KB），三端登记同一组编号；网页部署带上 backgrounds/\n- 启动画面「星图点亮」（iOS / 安卓）：图标居中在页面底色上（跟随系统浅色 / 深色），几条细星座线和小星点从图标向外画出并淡入（约 0.8 秒），图标 0.92→1 放大并带柔光，随后整体淡出进入首页；总长 ≤1.2 秒，点一下跳过\n- 网页：新建身份的 5 个选项（邮箱 手机号 微信 QQ Facebook）放不下时换行，不再挤在一行\n- 安卓：桌面小组件「账号星图」——只显示 App 图标（够高时下面加「账号星图」），可横竖自由缩放（最小 40dp，默认 1×1，最大 600dp），图标按比例缩放居中、圆角和启动器图标一致；点一下打开 App。经典 RemoteViews AppWidgetProvider（不用 Glance）；Android 12+ 用 previewLayout，旧版用 previewImage；圆角图标在构建时从 icon-src 生成\n- Facebook 登录身份（网页 / iOS / 安卓）：和微信、QQ 一样作为登录卡（provider \"facebook\"）\n- 卡片背景：合并 iOS 与安卓；网页缓存 atlas-v29\n- 卡片背景（安卓）：钱包卡可换成官方背景或自己的图片；身份表单「卡片背景」（无 / 官方 / 我的图片 / 其他设备上的图片 / 从相册选，实时预览，保存才生效）；自己的图片裁成 1.586:1、1080 宽、JPEG 82，按内容编号存在 filesDir/pics，启动时清掉没人用的；WebDAV 同步时加密上传 / 下载图片（pics/<id>.bin，失败不算同步出错）；Gist / Gitee 不带图片；构建时把仓库 backgrounds/ 打进 assets\n- 卡片背景（iOS）：卡片可换成官方背景或自己的图片；自己的图片按内容编号存在 Application Support/pics，启动时清理没人用的；WebDAV 同步时加密上传 / 下载图片（AccountAtlas/pics/<id>.bin），Gist / Gitee 不带图片；编辑身份在卡面后加「卡片背景」；ios.yml 把 backgrounds/ 打进 App\n- 卡片背景：官方背景统一放在 backgrounds/\n- 卡片背景（网页）：卡片可换成官方背景或自己的图片；官方背景按编号同步，自己的图片只存本浏览器（按内容编号），网页版不同步图片；设计文档 docs/card-backgrounds.md\n- 网页关系图：按 App 的排法重排。卡片按邮箱 / 手机号 / 微信 QQ 分组从上往下排（64 高、间距 12、组间 30），不再按右侧 App 居中后再推开——原来的推开只比累计下限，不比上一张，导致主力手机号压住开发专用、卡片之间空隙忽大忽小；右侧改成 46 高的玻璃小块、30px 图标；卡片头部改成 图标 + 数量 + Apple/尾号 标签靠左，手机号卡片切 SIM 角；连线粗细透明度与 App 一致\n- 安卓：Android 11 上点「+」和「…」闪退（用户反馈 vivo V2046A，2.5）\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v2.5...v2.6",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Ckxkx/account-atlas/releases/download/v2.6/Atlas.ipa",
-          "size": 4720976,
+          "version": "2.7",
+          "date": "2026-12-02T10:43:44Z",
+          "localizedDescription": "## 更新内容\n\n- 可更换 App 图标：新增「星轨」图标（iOS / Android）\n- 密码（iOS / 安卓，仅本机）：网站与 App 的详情页加「密码」——可以存一个密码，只放在这台设备的系统钥匙串里，查看和复制都要先验证面容 / 指纹或锁屏密码，复制 30 秒后自动清除；不同步、不备份、不导出。同时去掉 dev 上还没发布的「密码存在哪」（选择密码管理器 + 一键打开）\n- iOS：卡包 AppGrid 拆出的 grid 加 @ViewBuilder，修复「不透明返回类型没有 return 语句」导致 iOS 编译失败\n- 卡包：选中卡片下面的网站与 App 最多显示两行——超过 8 个时显示 7 个加一个「+N 全部」，8 个以内全部显示、不加「+N」（原来最多三行：11 个加「+N 全部」）\n- 卡包：滑到最后一张虚线「添加邮箱 / 添加手机号 / 添加微信或 QQ」卡片时，下面不再突然换成「全部网站与 App」和全部 App，改成一行灰色小字「添加后，它注册过的网站会出现在这里」，淡入淡出切换；「最近添加」不变\n- 关系图：右边的 App 也能点一下聚焦——第一次点 App 只聚焦它（放大一点、只亮它的连线和它连着的邮箱 / 手机号 / 微信或 QQ 卡片，其他都变暗），再点一次才打开详情，和左边卡片一样；点卡片会把聚焦换到卡片，点空白处取消；网页缓存 atlas-v33\n- 密码存在哪（iOS / 安卓）：网站与 App 可以记下密码存在哪个密码管理器——「密码」App / iCloud 钥匙串、Google 密码管理器、Bitwarden、1Password、KeePass（iOS：KeePassium / Strongbox；安卓：KeePassDX）、浏览器、其他（自定义名称），默认未设置；编辑页加「密码存在哪」选择行，详情页显示它并可一键「打开」\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v2.6...v2.7",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Ckxkx/account-atlas/releases/download/v2.7/Atlas.ipa",
+          "size": 4780507,
           "minOSVersion": "17.0"
         }
       ]
@@ -32,14 +33,14 @@
   "news": [
     {
       "appID": "dev.huichen.atlas",
-      "title": "Account Atlas 2.6 · 29 Nov 2026",
-      "identifier": "Account Atlas-release-v2.6",
-      "caption": "Account Atlas 2.6 is available.",
-      "date": "2026-11-29T04:50:31Z",
+      "title": "Account Atlas 2.7 · 02 Dec 2026",
+      "identifier": "Account Atlas-release-v2.7",
+      "caption": "Account Atlas 2.7 is available.",
+      "date": "2026-12-02T10:43:44Z",
       "tintColor": "#0A84FF",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.6"
+      "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.7"
     }
   ]
 }

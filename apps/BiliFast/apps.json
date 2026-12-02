@@ -1,0 +1,49 @@
+{
+  "name": "BiliFast",
+  "subtitle": "BiliFast AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for BiliFast",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/icon.webp",
+  "website": "https://github.com/KaiC5504/BiliFast",
+  "tintColor": "#FB7299",
+  "apps": [
+    {
+      "name": "BiliFast",
+      "bundleIdentifier": "com.kaichuan.bilifast",
+      "developerName": "KaiC",
+      "subtitle": "还是熟悉的味道，就是快了亿点点",
+      "localizedDescription": "从零写的第三方 B 站客户端：界面和官方 App 一样，内置 BTR 下载引擎，视频同时从多个 CDN 节点拉取，播放更快。非官方的个人项目，与哔哩哔哩无关。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/home.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/video.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/landscape.webp"
+      ],
+      "tintColor": "#FB7299",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.5.0",
+          "buildVersion": "3",
+          "date": "2026-12-02T10:42:06Z",
+          "localizedDescription": "## 更新内容\n\n- 新增视频章节和 Hi-Res 无损音质\n- 竖屏视频：评论和简介改为底部面板，相关视频可连续观看\n- 收藏夹支持缓存全部，新增收藏后自动缓存\n- 细节优化\n\n## 安装\n\n未签名的 IPA，用 SideStore、AltStore、Sideloadly 或 Feather 签名后安装。免费 Apple ID 的签名 7 天后过期，到期重签就行，数据不会丢。\n\nSideStore、AltStore Classic 和 Feather 可以添加源 `https://github.com/KaiC5504/BiliFast/releases/latest/download/source.json`，之后新版本直接在里面更新。",
+          "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.5.0-3/BiliFast-1.5.0-3.ipa",
+          "size": 19380512,
+          "minOSVersion": "26.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.kaichuan.bilifast",
+      "title": "BiliFast 1.5.0 · 02 Dec 2026",
+      "identifier": "BiliFast-release-v1.5.0-3",
+      "caption": "BiliFast 1.5.0 is available.",
+      "date": "2026-12-02T10:42:06Z",
+      "tintColor": "#FB7299",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.5.0-3"
+    }
+  ]
+}
