@@ -800,6 +800,7 @@ def write_noscript_catalog(source: dict, out_dir: Path) -> None:
         name = html.escape(app.get("name") or "")
         subtitle = html.escape(app.get("subtitle") or "")
         developer = html.escape(app.get("developerName") or "")
+        category = html.escape(app.get("category") or "")
         # The reader without JavaScript gets a link where the app actually
         # lives — its GitHub release page — not a JSON file.
         release = ((app.get("versions") or [{}])[0].get("downloadURL") or "")
@@ -807,7 +808,8 @@ def write_noscript_catalog(source: dict, out_dir: Path) -> None:
         href = repo_match.group(1) if repo_match else SITE_URL
         byline = f" — {subtitle}" if subtitle else ""
         who = f" by {developer}" if developer else ""
-        parts.append(f'<li><a href="{href}">{name}</a>{who}{byline}</li>')
+        cat = f" [{category}]" if category else ""
+        parts.append(f'<li><a href="{href}">{name}</a>{who}{cat}{byline}</li>')
     parts.append("</ul>")
     block = "\n".join(parts)
 

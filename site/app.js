@@ -25,6 +25,7 @@
     lang: "en",
     mirror: false,
     query: "",
+    category: "all",
     sort: "updated",
     modalId: null,
     lastFocus: null,
@@ -64,8 +65,17 @@
       "apps.sortLabel": "Sort",
       "sort.updated": "Recently updated",
       "sort.name": "Name A–Z",
+      "category.label": "Category",
+      "category.all": "All",
+      "category.developer": "Developer",
+      "category.entertainment": "Entertainment",
+      "category.games": "Games",
+      "category.lifestyle": "Lifestyle",
+      "category.photo-video": "Photo & Video",
+      "category.social": "Social",
+      "category.utilities": "Utilities",
       "apps.count": "{n} apps",
-      "apps.empty": "No apps match your search.",
+      "apps.empty": "No apps match your filters.",
       "load.loading": "Loading the catalog…",
       "load.error": "Could not load the catalog. Check your connection and reload, or open",
       "card.add": "Add source",
@@ -115,6 +125,15 @@
       "apps.sortLabel": "排序",
       "sort.updated": "最近更新",
       "sort.name": "名称 A–Z",
+      "category.label": "分类",
+      "category.all": "全部",
+      "category.developer": "开发者",
+      "category.entertainment": "娱乐",
+      "category.games": "游戏",
+      "category.lifestyle": "生活",
+      "category.photo-video": "照片与视频",
+      "category.social": "社交",
+      "category.utilities": "工具",
       "apps.count": "{n} 个 App",
       "apps.empty": "没有匹配的 App。",
       "load.loading": "正在加载目录…",
@@ -339,10 +358,28 @@
     return localizedField(app, "description") || appSubtitle(app);
   }
 
+  const CATEGORY_ORDER = ["developer", "entertainment", "games", "lifestyle", "photo-video", "social", "utilities"];
+
+  function categoryLabel(category) {
+    if (!category) return "";
+    const key = "category." + category;
+    const value = t(key);
+    return value === key ? category : value;
+  }
+
+  function categories() {
+    const seen = new Set();
+    for (const app of data.apps) {
+      if (app.category) seen.add(app.category);
+    }
+    return CATEGORY_ORDER.filter((category) => seen.has(category));
+  }
+
   function matches(app) {
+    if (state.category !== "all" && app.category !== state.category) return false;
     const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     if (!terms.length) return true;
-    const texts = [app.name, app.developer, app.subtitle, app.description, app.bundleID];
+    const texts = [app.name, app.developer, app.subtitle, app.description, app.bundleID, categoryLabel(app.category)];
     // Every language is searchable, so a Chinese query finds an English app.
     for (const table of Object.values(app.i18n || {})) {
       texts.push(table.subtitle, table.description);
@@ -384,6 +421,7 @@
   const modalBody = $("#modal-body");
   const updatesTrack = $("#updates-track");
   const railFade = $("#rail-fade");
+  const categoryFilters = $("#category-filters");
   let closeTimer = 0;
   let scrollFrame = 0;
   // The recent rail: one card per newest app in a track that Embla keeps in a
@@ -1070,6 +1108,7 @@
         "data-subscribe": app.bundleID,
         "data-umami-event": "Add single source",
         "data-umami-event-app": app.name,
+        "data-umami-event-category": app.category || "",
         "data-umami-event-mode": state.mirror ? "mirror" : "direct",
         "aria-label": t("card.add") + " — " + app.name
       },
@@ -1078,6 +1117,7 @@
     );
 
     const meta = [];
+    if (app.category) meta.push(h("span", { class: "card-category", text: categoryLabel(app.category) }));
     if (app.minOS) meta.push(h("span", { text: t("card.minOS", { v: app.minOS }) }));
     const size = fmtSize(app.size);
     if (size) meta.push(h("span", { text: size }));
@@ -1120,6 +1160,34 @@
     );
   }
 
+  function renderCategoryFilters() {
+    if (!data || !categoryFilters) return;
+    const counts = { all: data.apps.length };
+    for (const app of data.apps) {
+      if (app.category) counts[app.category] = (counts[app.category] || 0) + 1;
+    }
+    const items = ["all", ...categories()];
+    if (state.category !== "all" && !items.includes(state.category)) state.category = "all";
+    categoryFilters.replaceChildren(
+      ...items.map((category) => {
+        const active = state.category === category;
+        const key = category === "all" ? "category.all" : "category." + category;
+        const label = category === "all" ? t(key) : categoryLabel(category);
+        const count = counts[category] || 0;
+        return h(
+          "button",
+          {
+            type: "button",
+            class: "filter-chip" + (active ? " active" : ""),
+            "data-category": category,
+            "aria-pressed": String(active),
+            text: label + " (" + count + ")"
+          }
+        );
+      })
+    );
+  }
+
   function renderApps() {
     if (!data) return;
     const list = visibleApps();
@@ -1154,6 +1222,7 @@
           "data-subscribe": app.bundleID,
           "data-umami-event": "Add single source",
           "data-umami-event-app": app.name,
+          "data-umami-event-category": app.category || "",
           "data-umami-event-mode": state.mirror ? "mirror" : "direct"
         },
         svgIcon(PLUS_ICON, 14),
@@ -1161,7 +1230,7 @@
       )
     );
     if (app.repo) {
-      actions.append(h("a", { class: "btn btn-ghost", href: app.repo, target: "_blank", rel: "noopener", "data-umami-event": "View on GitHub", "data-umami-event-app": app.name, text: t("card.github") }));
+      actions.append(h("a", { class: "btn btn-ghost", href: app.repo, target: "_blank", rel: "noopener", "data-umami-event": "View on GitHub", "data-umami-event-app": app.name, "data-umami-event-category": app.category || "", text: t("card.github") }));
     }
     if (app.download) {
       actions.append(h("a", { class: "btn btn-ghost", href: proxyURL(app.download), target: "_blank", rel: "noopener", text: t("card.download") }));
@@ -1178,6 +1247,7 @@
     }
 
     const pills = [];
+    if (app.category) pills.push(h("span", { class: "pill-category", text: categoryLabel(app.category) }));
     if (app.version) pills.push(h("span", { text: t("card.version", { v: app.version }) }));
     if (app.minOS) pills.push(h("span", { text: t("card.minOS", { v: app.minOS }) }));
     const size = fmtSize(app.size);
@@ -1391,6 +1461,7 @@
         developer: app.developerName || "",
         subtitle: app.subtitle || "",
         description: app.localizedDescription || "",
+        category: app.category || "",
         tint: app.tintColor || "",
         icon,
         screenshots: Array.isArray(app.screenshots) ? app.screenshots.slice() : [],
@@ -1515,6 +1586,7 @@
     applyLabels();
     if (!data) return;
     applyData();
+    renderCategoryFilters();
     renderRecent();
     renderApps();
     if (state.modalId) renderModalBody();
@@ -1654,6 +1726,16 @@
 
   $("#search").addEventListener("input", (event) => {
     state.query = event.target.value;
+    renderApps();
+  });
+
+  categoryFilters.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-category]");
+    if (!button || !data) return;
+    const category = button.dataset.category;
+    if (state.category === category) return;
+    state.category = category;
+    renderCategoryFilters();
     renderApps();
   });
 

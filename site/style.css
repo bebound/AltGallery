@@ -624,7 +624,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    margin-bottom: 22px;
+    margin-bottom: 12px;
   }
   .search { position: relative; flex: 1 1 240px; min-width: 0; }
   .search input {
@@ -655,6 +655,43 @@
   .sort-seg { padding: 3px; }
   .sort-seg button { padding: 7px 14px; font-size: 12.5px; }
   input:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .filter-chip {
+    appearance: none;
+    padding: 7px 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 72%, transparent);
+    color: var(--muted);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 550;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .filter-chip:hover {
+    color: var(--fg);
+    border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+    background: var(--surface);
+  }
+  .filter-chip:active { transform: scale(0.97); }
+  .filter-chip.active {
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  .filter-chip:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 
   .grid {
     display: grid;
@@ -809,6 +846,10 @@
     position: absolute;
     left: -7px;
     color: var(--line);
+  }
+  .card-category {
+    color: var(--accent-ink);
+    font-weight: 560;
   }
   .btn-mini {
     margin-left: auto;
@@ -1014,6 +1055,11 @@
     font-size: 12px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
+  }
+  .m-pills .pill-category {
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    font-weight: 600;
   }
   .m-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .m-actions .btn { min-height: 38px; padding: 8px 17px; font-size: 13.5px; }
