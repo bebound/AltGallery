@@ -417,8 +417,12 @@
     overflow: hidden;
     /* A sideways drag belongs to the strip and a vertical one to the page: this
        is what tells iOS, before the first move, not to claim the gesture for the
-       page and leave Embla's preventDefault too late to do anything. */
+       page and leave Embla's preventDefault too late to do anything. On macOS
+       Chrome a two-finger horizontal swipe fires wheel events but the strip is
+       not a scroll container (Embla moves it with a transform), so without this
+       the browser treats it as overscroll and triggers back/forward navigation. */
     touch-action: pan-y;
+    overscroll-behavior-x: none;
     mask-image: linear-gradient(
       to right,
       transparent 0,
