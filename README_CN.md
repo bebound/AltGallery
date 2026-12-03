@@ -183,6 +183,9 @@ iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱——基于 worse_que
 ### <img src="apps/HermesEnabler/icon.webp" alt="HermesEnabler icon" width="24" align="top"> <a href="https://github.com/pookjw/HermesEnabler">HermesEnabler</a>
 在任意 Apple Watch 上启用 Hermès 表盘——另含 Ultra 表盘以及手表端显示、传感器与 Siri 调整。需要 watchOS 27.0–27.3 beta 1。
 
+### <img src="apps/Hongguo/icon.webp" alt="红果独立版 icon" width="24" align="top"> <a href="https://github.com/OOIUa/hongguo-ios">红果独立版</a>
+在 iPhone 上发现好剧，随时接着看 — 基于 SwiftUI 与 AVFoundation 构建的原生 iOS 短剧客户端，请求签名、媒体解密与播放均在本机完成。
+
 ### <img src="apps/Husk/icon.webp" alt="Husk icon" width="24" align="top"> <a href="https://github.com/Leviidev/Husk">Husk</a>
 iOS 上的 Android 应用启动器——放入 APK 轻点即全屏打开，需要 JIT 与附加调试器。
 

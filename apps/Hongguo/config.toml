@@ -1,0 +1,44 @@
+# altgen config for the 红果独立版 AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "OOIUa/hongguo-ios"
+
+[source]
+name = "红果独立版"
+subtitle = "红果独立版 AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for 红果独立版"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/icon.webp"
+website = "https://github.com/OOIUa/hongguo-ios"
+tint_color = "#E8463F"
+
+[app]
+name = "红果独立版"
+bundle_identifier = "com.ooiua.hongguo.ios"
+category = "entertainment"
+developer_name = "OOIUa"
+subtitle = "在 iPhone 上发现好剧，随时接着看"
+description = "基于 SwiftUI 与 AVFoundation 构建的原生 iOS 短剧客户端。请求签名、媒体解密、缓存与播放均在本机完成，无需部署服务器或配置 API key。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/home.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/theater.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/my.webp",
+]
+tint_color = "#E8463F"
+min_os_version = "17.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+asset_pattern = "Hongguo-iOS-.*-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/news.webp"
+
+[output]
+path = "apps.json"

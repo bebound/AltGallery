@@ -183,6 +183,9 @@ Open terminals on your other iGhostVT devices — pair with a six-digit code ove
 ### <img src="apps/HermesEnabler/icon.webp" alt="HermesEnabler icon" width="24" align="top"> <a href="https://github.com/pookjw/HermesEnabler">HermesEnabler</a>
 Enable Hermès Watch Faces on any Apple Watch — plus Ultra faces and on-watch display, sensor and Siri tweaks. Needs watchOS 27.0–27.3 beta 1.
 
+### <img src="apps/Hongguo/icon.webp" alt="红果独立版 icon" width="24" align="top"> <a href="https://github.com/OOIUa/hongguo-ios">红果独立版</a>
+在 iPhone 上发现好剧，随时接着看 — 基于 SwiftUI 与 AVFoundation 构建的原生 iOS 短剧客户端，请求签名、媒体解密与播放均在本机完成。
+
 ### <img src="apps/Husk/icon.webp" alt="Husk icon" width="24" align="top"> <a href="https://github.com/Leviidev/Husk">Husk</a>
 Android app launcher for iOS — drop in an APK, tap it, and the app opens full-screen. JIT and an attached debugger are required.
 
