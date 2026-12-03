@@ -149,11 +149,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.5.28",
-          "date": "2026-11-27T01:01:29Z",
-          "localizedDescription": "- 播放信息中新增软硬解码状态显示功能\r\n- 画廊来源地址支持点击复制\r\n- 修复画廊每次打开详情评论都会重新加载的问题\r\n- 修复部分线路花屏或缺少前几秒画面的问题\r\n- 修复处于画中画模式时弹幕开关被隐藏的问题\r\n- 修复打开线路面板导致界面卡死的问题\r\n- 修复线路面板部分视频无法正确探测大小的问题\r\n- 修复线路面板无法正确显示错误码的问题\r\n- 修复触控板无法双指滑动滚动的问题 (#107)\r\n- 升级battery_plus的版本 (#106)",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Sle2p/AniCh/releases/download/1.5.28/anich-ios-no_sign-1.5.28.ipa",
-          "size": 41232889,
+          "version": "1.5.29",
+          "date": "2026-12-03T00:07:41Z",
+          "localizedDescription": "- 新增消息中心\r\n- 新增显示未识别剧集的功能\r\n- 新增番剧纠错功能\r\n- 新增网络图片缓存功能\r\n- 新增缓存清理功能\r\n- 观看记录页面新增搜索功能\r\n- 观看记录页面新增云端/本地/画廊(本地)\r\n- 安卓平台新增帧率设置功能\r\n- 优化性能\r\n- 优化错误页UI\r\n- 修复退出播放页面时系统媒体控制器不消失的问题\r\n- 修复安卓平台应用内更新没有存储权限的问题\r\n- 尝试修复平板会变成TV模式的问题",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Sle2p/AniCh/releases/download/1.5.29/anich-ios-no_sign-1.5.29.ipa",
+          "size": 41583725,
           "minOSVersion": "12.0"
         }
       ]
@@ -755,11 +755,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "2.0.6",
-          "date": "2026-12-02T07:05:15Z",
-          "localizedDescription": "# DouDuo 2.0.6 · 刷到直播更快出画面 · 评论验证后能正常关闭 · 播放时屏幕常亮\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 推荐\n- **刷到直播更快出画面**：手指开始往直播那一页划就提前连上，松手停住时画面直接接上；没划过去会立刻断开，看视频时不额外花流量。\n- 直播卡不再先闪一张截图，直接显示直播画面。\n\n## 评论\n- 发评论遇到抖音身份验证时，验证页重新显示加载进度，超时会提示。\n- 验证完成后评论区可以正常关闭（iPhone Duo 上之前可能卡住关不掉）。\n\n## 关注\n- 刚从后台切回来时点关注更稳，不再偶尔被拒。\n\n## 播放\n- 看视频和直播时屏幕保持常亮，暂停或切到后台后恢复自动锁屏。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v2.0.6/DouDuo-2.0.6-unsigned.ipa",
-          "size": 22008261,
+          "version": "2.0.7",
+          "date": "2026-12-02T17:30:40Z",
+          "localizedDescription": "# DouDuo 2.0.7 · 作者页跟着视频换人 · 下播的直播自动跳过 · 更省电\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 推荐\n- 划到的直播卡如果已经下播，会提示一下并自动跳过，不再停在黑屏上。\n\n## 作者页\n- 侧栏的作者主页会跟着你划到的视频换成对应作者，不再停在上一个人。\n\n## 播放\n- 静音保活只在连着蓝牙耳机时启用，用扬声器或有线耳机时不再多耗电。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v2.0.7/DouDuo-2.0.7-unsigned.ipa",
+          "size": 22015999,
           "minOSVersion": "26.0"
         }
       ]
@@ -1082,11 +1082,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.1.5",
-          "date": "2026-12-02T08:33:40Z",
-          "localizedDescription": "# GuoDuo 1.1.5 · 跟进红果播放接口 + 同步官方账号\n\n## 播放\n- **修复又播不了**：红果再次收紧播放接口，跟进绿果 1.1.8 的新取片路线（video_tab 优先，旧路线兜底），各集恢复 1080p。\n- 备用取源核心同步跟进；以后红果再改接口，修复会在后台自动下发，不用等新版本。\n\n## 官方账号同步（登录红果账号后生效）\n- **收藏**：在 GuoDuo 里收藏 / 取消，会同步到红果官方「追剧」书架。\n- **点赞**：单集点赞 / 取消同步到官方账号。\n- **观看进度**：边看边上报，官方 App 的「继续看 / 观看历史」能接着看。\n- 没登录时照旧只存本机；同步失败不影响本机记录。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/GuoDuo/releases/download/v1.1.5/GuoDuo-1.1.5-unsigned.ipa",
-          "size": 8141152,
+          "version": "1.1.6",
+          "date": "2026-12-02T17:16:31Z",
+          "localizedDescription": "# GuoDuo 1.1.6 · 半折叠触控板 + 双指手势\n\n## 半折叠（iPhone Duo / 折叠屏桌面模式）\n- **下半屏改成触控板**：双指上下滑切集，双指左滑进剧集详情，双指右滑返回；单指左右滑快进快退，左半边上下调亮度、右半边调音量。\n- 常用按钮常驻在触控板上，不用再点「更多」。播放时按钮几秒后自动淡出，暂停时回来。\n\n## 手势\n- **双指右滑 = 返回上一层**：推荐页回首页，从别处进的播放页回原处，详情页里回视频。\n- **沉浸式默认打开**，只留一个开关按钮；沉浸式下也显示弹幕。\n- 每次打开 App 第一次看视频时，会弹一张手势提示卡，几秒后自动消失。\n\n## 修复\n- 白天模式下「更多」面板不再是浅字浅底，看得清了。\n- 静音保活只在连着蓝牙耳机时启用，用扬声器 / 有线耳机时不再多耗电。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/GuoDuo/releases/download/v1.1.6/GuoDuo-1.1.6-unsigned.ipa",
+          "size": 8225246,
           "minOSVersion": "18.4"
         }
       ]
@@ -1307,12 +1307,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.9-release",
-          "buildVersion": "10",
-          "date": "2026-12-02T09:01:09Z",
-          "localizedDescription": "### i短剧 v1.0.9\n\n本版本围绕社区高价值反馈，在 **iOS / Android / Desktop（macOS / Windows）** 三端同步补齐了 **聚合搜索同名分组整理（#54）**、**漫画观看历史管理与防回弹同步（#48）**、**列表页独立返回顶部按钮（#51）**，以及 **idj1 插件富内容混排与二级列表协议扩展（#52）**，并同步吸收了图片防抖重试与多分类横滚等稳定性改进。\n\n#### 聚合搜索同名结果整理（#54）\n- **三端同名自动聚合**：全站并发 / 文件夹并发搜索时，自动对全角、括号画质标签（`HD` / `4K` / `国语` / `更新至XX集`）归一化并保留季号（防误合不同季），将同部剧集收敛为单张带 `N 源` 胶囊角标的卡片。\n- **一键选源与视图切换**：点击多源卡片弹出（移动端）或行内展开（PC 端）所有片源与清晰度备注；顶部支持一键切换「同名聚合 / 平铺显示」，分页加载保持原序不跳动。\n\n#### 漫画观看历史管理与 LWW 同步防回弹（#48）\n- **单删与一键清空**：iOS / Android 漫画首页「继续阅读」新增「管理 / 清空」、单条封面角标 `✕` 与长按删除菜单；iOS 漫画书架新增独立「观看历史」管理区块，不影响收藏与已下载章节。\n- **跨端同步防复活**：为 `stv.manga.progress` 引入 `mangaProgressMeta` LWW 删除墓碑并纳入 `.idjbackup` 与 WebDAV 合并，删掉的漫画记录不会在多设备同步后回弹。\n\n#### 列表页右下角返回顶部按钮（#51）\n- **与刷新职责解耦**：iOS / Android / Desktop 列表页（含首页与漫画长列表）在向下滚动离开首屏后，右下角刷新按钮正上方平滑浮现同材质「返回顶部」圆钮；点击仅平滑回顶，不再误触发整页强制刷新重置。\n\n#### idj1 插件协议扩展：富详情 `blocks`、二级列表与稳定性优化（#52）\n- **有序图文视频混排（`detail().blocks`）**：纯只读声明式扩展，支持 `text`（正文 / `heading`）、`image`（防盗链 / 解密 / 灯箱大图缩放）与 `video`（不自动播放，点击直连现有原生全屏播放器），严格遵循 `permissions.media` 与公网 HTTPS-443/SSRF 安全白名单；不返回 `blocks` 的旧插件 100% 沿用原布局。\n- **可选二级列表（`detail({ mode: \"list\", items })`）与 `isHome` 分类标记**：支持专题/合集单列子列表递归导航，以及插件显式声明首页 Tab 不再重复插入「推荐」，且完整保留所有视频/短剧插件的首页海报墙与继续观看布局。\n- **稳定性增强**：三端插件图片加载新增最多 2 次瞬时抖动 / HTML 校验页重试；>4 组分类自动切换横向可滚动 Tab 条；修复页码型插件分页推算并增加 `Pager` 600 条内存上限保护。\n\n---\n- **iOS**：包内版本 1.0.9 build 10（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：bbf077453f52aa70620f583e8257ab7c528955da\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46842755949",
-          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.9-release/STV-1.0.9b10-unsigned.ipa",
-          "size": 59784028,
+          "version": "1.0.11-release",
+          "buildVersion": "12",
+          "date": "2026-12-02T16:01:39Z",
+          "localizedDescription": "### i短剧 v1.0.11\n\n本版本合入社区重磅视觉与交互动效更新（#60），带来 **Android 自研 Compose AGSL 液态玻璃引擎** 与 **iOS / Android / Desktop 三端统一连续性动画体系及无障碍适配**。\n\n#### Android 自研 AGSL 液态玻璃引擎（#60）\n- **原生 AGSL 光学渲染**：新增自研 `LiquidGlassEngine`（API 33+ `RenderNode` + `RenderEffect` + AGSL `RuntimeShader`），移除外部 `io.github.kyant0:backdrop` 依赖；支持局部裁切录制、1/4 降采样模糊、1/8 环境光晕、小控件与大面板自适应光学、外缘折射与镜面高光。\n- **全版本平滑降级与可读性优化**：API 31–32 及毛玻璃（`FROSTED`）模式自动走硬件 `FrostedBlurRenderer` 真实模糊，低版本与未就绪帧平滑降级为高对比基底；抬升浅色模式液态玻璃雾面基底与模糊散射，确保深色海报滚动透底时底栏图标与文字保持高可读性。\n- **稳定性与性能保护**：内置 `isRecording` 重入保护防止 `RenderNode` 循环绘制崩溃；平板侧边 Rail 布局跳过无用背景采样以节省显存；修复小说根 Tab 顶栏状态栏避让与播放器面板切换布局崩溃。\n\n#### 三端连续性动画体系与无障碍适配（#60）\n- **全局「减弱动态效果」支持**：Android 监听系统 `ANIMATOR_DURATION_SCALE`、iOS 适配 `accessibilityReduceMotion`、Desktop 适配 `MediaQuery.disableAnimationsOf`，开启后自动降级为温和淡入淡出过渡。\n- **卡片、搜索框与音乐播放器连续展开**：Android 接入 `SharedTransitionLayout` 与 `PredictiveBackHandler`（采用稳定卡片键支持返回退场共享动画，音乐封面/歌词手势互斥）；iOS 接入 iOS 18+ `.navigationTransition(.zoom)` / `.matchedTransitionSource` 与共享 `@Namespace` 全屏音乐页（修复浅色模式 Sheet 对比度与 iPad 横屏歌词手势）；Desktop 实现源矩形展开、2/3 节奏时长与关闭过程数据保留。\n- **细节动效统一**：三端统一胶囊标签平滑伸展指示器、详情/榜单页滚动收拢顶栏标题、触发边角展开菜单及稳定键列表重排动画。\n\n---\n- **iOS**：包内版本 1.0.11 build 12（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：b379a775b97609256ed72b847a7357b05d3e6bef\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46916880672",
+          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.11-release/STV-1.0.11b12-unsigned.ipa",
+          "size": 59902825,
           "minOSVersion": "16.0"
         }
       ]
@@ -1461,11 +1461,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.55",
-          "date": "2026-12-02T07:55:58Z",
-          "localizedDescription": "**直播**\n\n- 进直播间更快：点开就先显示房间封面，不再黑屏等画面。\n- 从后台回到直播间不再黑屏：先显示离开时的画面，再自动接到直播最新进度。\n- 直播和视频的画中画重新调过：开了自动画中画时回桌面直接进小窗，点回来无缝退回页面里接着播；直播的小窗里不能快进快退。\n- 底部加了渐变（参照官方），弹幕区顶部渐隐。\n\n**视频**\n\n- 竖屏视频上下滑到下一个时不再卡住不播（快滑、慢拖、滑回去都会接着播）。\n- 热门里的竖屏视频也和推荐一样，直接进上下滑的竖屏模式。\n- 番剧、影视的评论数打开就显示，不用先点评论。\n\n**首页、动态、我的**\n\n- 首页顶部标签间距收紧、居中。\n- 动态页顶部改成透明；切换「全部」和分类时标签不再跳。\n- 写动态：进页面就弹出键盘，底部不再先闪一下选项再切成工具栏。\n- UP 主空间顶栏的渐变改柔和，标签吸顶后变成实底。\n- 「我的」旋转屏幕后头像区不再错位；iPhone 横屏用紧凑布局。\n\n**设置和搜索**\n\n- 关闭搜索时页面不再抽动；键盘弹起时搜索结果不再被挡住；收起键盘时列表下面不再露出白条。\n\n**iOS 17、iOS 18**\n\n- 在二级页面打开液态玻璃再返回，底栏不再变成点不动的旧样式。\n- 导航栏标题不再贴着右上角的按钮。\n- 右滑返回时右上角「保存」这类按钮不再被截掉一半。\n- 弹层右上角的 ✕ 改成正圆；动态页顶部状态栏下不再透出内容；设置页标题和搜索框下不再透字。\n- 从「⋯」菜单打开页面时，等菜单收起再进入。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.55/LiLite-1.0.55-unsigned.ipa",
-          "size": 34876642,
+          "version": "1.0.58",
+          "date": "2026-12-03T05:41:06Z",
+          "localizedDescription": "### 评论\n\n- 发表评论时显示平台返回的审核提示。平台要求验证且尚未签发评论编号时，编辑器会保留草稿。\n- 检查主评论时先在游客最新评论首页核对评论编号，再查直达入口。现在能区分游客在列表找到、仅能直达、作者能读到和查询受限。楼中楼按页核对回复编号。\n- 部分评论仍可能出现作者可见、游客未找到。本版改进了状态判断和提示，该现象的原因仍在排查。\n\n### 推荐、动态和播放\n\n- 首页刷新后，第二批新推荐加载完成才会在旧推荐前显示「换一批」。可在「推荐设置」关闭「显示换一批按钮」。\n- 动态页顶栏在滑动中收起或展开时，卡片保持跟手，减少反向跳动。\n- 横屏播放时切到其他应用，再回到轻哩会等一秒后读取当前设备方向，减少意外退出全屏。\n\n快速从桌面返回横屏播放时，真机复测中偶尔出现短暂的横屏占位画面，随后视频恢复。另有锁屏约一分钟后持续黑屏的反馈，仍在排查。\n\n附件为未签名 IPA，需自行签名安装。AltStore Classic 和 SideStore 可使用同一 Release 的 LiLite-source.json 订阅更新。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.58/LiLite-1.0.58-unsigned.ipa",
+          "size": 35253874,
           "minOSVersion": "17.0"
         }
       ]
@@ -1772,11 +1772,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.0.18",
-          "date": "2026-11-30T23:03:38Z",
-          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.18`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **完善三端原生通行密钥**：保持默认启用，密码登录后可在“设置 → 通行密钥”添加 App 密钥；新实例管理员可直接确认并启用当前地址，无需手工填写域名环境变量（需同步更新后端）。原生认证调用系统窗口。\n- **修复跨端认证兼容性**：HarmonyOS 将系统返回的 `clientDataJson` 转换为标准 WebAuthn 字段；统一中文路径、IDNA 域名、IPv6、百分号转义与反代子路径的实例摘要，防止入口规范化不一致导致认证失败。\n- **加强发行校验与故障提示**：检查实际鸿蒙字节码和商店域名声明，提供 iOS 最终重签身份/权限校验，并补充系统版本、密码管理器与域名关联失败提示。\n- **修复 AgentPets 自主移动失效（#120）**：移除联邦插件壳 `plugin-shell` 对 AgentPets `/settings` 接口的 `surfaces -> { roam: \"free\", movement: \"fixed\" }` 强行改写，三端完整保留用户的「自主活动」与漫游范围配置；同时修正 iOS 舞台状态中 `reducedMotion` 字段使其仅反映系统「减少动态效果」设置。\n- **「继续观看」支持自动连播下一集与选集切集（#121 / #122）**：iOS、Android、HarmonyOS NEXT 三端从发现页「继续观看」卡片进入剧集播放时，自动并发解析同季分集队列与当前集索引，播完自动连播下一集并支持播放器内选集与上下集切换（电影与单集季静默跳过，拉取失败不影响正常起播）。\n- **订阅卡片支持触发订阅搜索**：对齐 Web 端 `POST /api/v1/subscribe/search/{id}` 实现，三端订阅卡片长按菜单与「更多」菜单新增「立即搜索」，提交期间防连点并区分「已安排搜索」与「已在搜索中」状态提示。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.18` | `MoviePilot-2.0.18-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.18` | `MoviePilot-2.0.18-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.18` | `MoviePilot-2.0.18-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.18` | `MoviePilot-2.0.18-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次同版本重建的内部构建号为 `45`（Android / HarmonyOS 版本代码 `2001845`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[a16b2752966ee691b758c041779d4d8cf0a71566](https://github.com/jxxghp/MoviePilot-App/commit/a16b2752966ee691b758c041779d4d8cf0a71566)。\n\n另附 `MoviePilot-2.0.18-harmony-appgallery.zip`，包含正式签名的 `com.moviepilot.client` 应用市场 APP、来源清单和内层校验文件；ZIP 外层校验见 `SHA256SUMS-HARMONY-APPGALLERY-ZIP`。解压后的 APP 用于应用市场分发。本次仅更新 GitHub 附件，未改动原华为提审构建 44。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.18/MoviePilot-2.0.18-ios-unsigned.ipa",
-          "size": 52383706,
+          "version": "2.1.0",
+          "date": "2026-12-02T23:36:18Z",
+          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.1.0`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **播放体验全面升级**：章节列表支持 16:9 缩略图，Android 采用右侧章节抽屉，iOS 修复部分设备起播卡住与音频会话激活问题，三端补齐海报缩放与发现页视觉转场。\n- **多实例文件与整理流程**：文件浏览、媒体识别与整理支持实例级身份隔离，避免跨服务器误操作；管理员可在设置中查看服务器更新状态。\n- **插件与通知能力增强**：插件市场增加多维筛选，Android 支持通知驱动的按需刷新，iOS 通知扩展可展示海报、站点和插件图标。\n- **订阅工作台优化**：订阅编辑固定顶栏并独立滚动，搜索与筛选栏按需展开，取消操作移至表单底部独立展示；订阅文件详情支持跳转影片详情页。\n- **跨端认证与系统兼容性修复**：继续保留三端原生通行密钥、中文路径/IPv6/反代子路径规范化，以及 HarmonyOS 深浅色模式和应用图标兼容修复。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.1.0` | `MoviePilot-2.1.0-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.1.0` | `MoviePilot-2.1.0-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.0` | `MoviePilot-2.1.0-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.0` | `MoviePilot-2.1.0-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `46`（Android 版本代码 `2010046`，HarmonyOS 版本代码 `2010046`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[dbf0798c1128401e0d8c7daf2a2609826a22f1f2](https://github.com/jxxghp/MoviePilot-App/commit/dbf0798c1128401e0d8c7daf2a2609826a22f1f2)。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.0/MoviePilot-2.1.0-ios-unsigned.ipa",
+          "size": 53444096,
           "minOSVersion": "17.0"
         }
       ]
@@ -2546,11 +2546,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "2.1.10",
-          "date": "2026-11-30T02:43:17Z",
-          "localizedDescription": "## Swift C001APK（S001）v2.1.10\n\n> **iOS 端最好的酷安第三方客户端，没有之一**\n\n### 🏷️ 版本与提交信息\n- **Tag 版本**：`v2.1.10`\n- **Commit**：`bf14579` — 重构App\n\n\n### 📦 安装包下载与加速镜像\n- **直接下载（指定版本）**：[`Swift-C001APK-v2.1.10-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.1.10/Swift-C001APK-v2.1.10-unsigned.ipa)\n- **直接下载（固定文件名）**：[`Swift-C001APK-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.1.10/Swift-C001APK-unsigned.ipa)\n- **🚀 GitHub 代理加速下载（ghproxy）**：[`Swift-C001APK-unsigned.ipa`](https://gh-proxy.org/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.1.10/Swift-C001APK-unsigned.ipa)\n\n### 🔧 安装方式\n- **TrollStore（巨魔商店）**：下载 `.ipa` 后直接分享至 TrollStore 永久安装。\n- **AltStore / SideStore / Sideloadly / 轻松签（ESign）**：导入 `.ipa` 并使用个人 Apple ID 或企业证书签名安装。\n\n\n**Full Changelog**: https://github.com/AsrielXuwu/swift-c001apk/compare/v2.0.0...v2.1.10",
-          "downloadURL": "https://gh-proxy.com/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.1.10/Swift-C001APK-v2.1.10-unsigned.ipa",
-          "size": 9475246,
+          "version": "2.2.5",
+          "date": "2026-12-02T20:54:48Z",
+          "localizedDescription": "## Swift C001APK（S001）v2.2.5\n\n> **iOS 端最好的酷安第三方客户端，没有之一**\n\n### 🏷️ 版本与提交信息\n- **Tag 版本**：`v2.2.5`\n- **Commit**：`76e35b2` — 重写图片加载方式，缓存清理机制，修复部分话题/板块进入后无限加载的问题\n\n\n### 📦 安装包下载与加速镜像\n- **直接下载（指定版本）**：[`Swift-C001APK-v2.2.5-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.2.5/Swift-C001APK-v2.2.5-unsigned.ipa)\n- **直接下载（固定文件名）**：[`Swift-C001APK-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.2.5/Swift-C001APK-unsigned.ipa)\n- **🚀 GitHub 代理加速下载（ghproxy）**：[`Swift-C001APK-unsigned.ipa`](https://gh-proxy.org/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.2.5/Swift-C001APK-unsigned.ipa)\n\n### 🔧 安装方式\n- **TrollStore（巨魔商店）**：下载 `.ipa` 后直接分享至 TrollStore 永久安装。\n- **AltStore / SideStore / Sideloadly / 轻松签（ESign）**：导入 `.ipa` 并使用个人 Apple ID 或企业证书签名安装。\n\n\n**Full Changelog**: https://github.com/AsrielXuwu/swift-c001apk/compare/v2.2.3...v2.2.5",
+          "downloadURL": "https://gh-proxy.com/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.2.5/Swift-C001APK-v2.2.5-unsigned.ipa",
+          "size": 14720338,
           "minOSVersion": "26.0"
         }
       ]
@@ -2646,11 +2646,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.6.5",
-          "date": "2026-11-07T23:44:29Z",
-          "localizedDescription": "A manga and webtoon reader for your [Suwayomi](https://suwayomi.org/) server.\n\n### ✨ New Features\n\n- Added **Per-category settings for sort and filters** to the Library, including changes made offline (@aaronbamblett)\n- Added notifications when a new Tsumiru or server version is out, with **Remind later** and **Ignore** (@aaronbamblett)\n- Added **Offset double spreads** to the paged reader for spreads that start on an odd page (@PainTownblue)\n\n### ⚙️ Changes\n\n- Made long strip taps and keys scroll by **Scroll distance** instead of a whole page (@aaronbamblett)\n- Changed **Keep screen on** to off by default (@aaronbamblett)\n- Added Up and Down page turns in horizontal paged mode and N and P to change chapter (@aaronbamblett)\n\n### 🚀 Improvements\n\n- Hid empty category tabs while searching or filtering the library, with **Show empty categories during search/filtering** to keep them (@aaronbamblett)\n- Moved **Create registration code** to **Manage users** and added an **Edit** button to user rows (@aaronbamblett)\n\n### 🧩 Fixes\n\n- Fixed the offline library not opening when Tsumiru starts without a connection (@aaronbamblett)\n- Fixed **Something went wrong** showing on every page while reading offline (@aaronbamblett)\n- Fixed library covers going blank in Safari after scrolling them off screen and back (@aaronbamblett)\n- Fixed the paged reader restoring an old zoom when you return to a page (@aaronbamblett)\n- Fixed saved searches from older WebUI versions not loading (@aaronbamblett)\n\n*Thanks to our Weblate translators: Damien O'Neil for French, Kisnov for Catalan, Andrei Stepanov for Russian and PainTownblue for Chinese.*\n\n## Install\n\nYou'll need a running Suwayomi server. See [Getting started](https://tsumiru.app/docs/guides/getting-started).\n\n### Mobile\n\n**Android:** download the universal APK below and open it to install. Smaller APKs for specific chip types are also attached.\n\n**iOS:** the `…-ios.ipa` below is unsigned and has to be sideloaded. Add `https://tsumiru.app/apps.json` as a source in [SideStore](https://sidestore.io/) or [AltStore](https://altstore.io/) to install it and get later releases as updates.\n\n<details>\n<summary>Which sideloading tool should I use?</summary>\n\n- **[SideStore](https://sidestore.io/)** signs and refreshes the app on the device itself, with no computer needed after setup. Best for most people.\n- **[AltStore](https://altstore.io/)** expires every 7 days and only refreshes while a computer running AltServer is switched on and on the same Wi-Fi as your phone.\n- **[TrollStore](https://ios.cfw.guide/installing-trollstore/)** installs permanently with no expiry, but only works on older iPhones and iOS versions with the required vulnerability.\n\nWith SideStore or AltStore the app is re-signed periodically, which those tools automate. There is no App Store build.\n</details>\n\n### Desktop\n\n**Windows:** download `…-windows-x64.zip`, extract it anywhere, and run `tsumiru.exe`.\n\n**macOS:** download `…-macos-universal.zip`, extract it, and move the app to Applications. If macOS blocks the first launch, approve it under System Settings → Privacy & Security.\n\n**Linux:** the Flatpak is recommended and auto-updates.\n\n```sh\nflatpak remote-add --if-not-exists tsumiru https://flatpak.tsumiru.app/index.flatpakrepo\nflatpak install tsumiru app.tsumiru.Tsumiru\n```\n\nExisting Flatpak installs keep receiving updates under `io.github.aaronbamblett.tsumiru`; no data, settings or logins move. AppImage/deb also keep that ID.\n\nFor a portable option, download `…-linux-x86_64.AppImage`, mark it executable with `chmod +x`, and run it.\n\n### Web\n\nDownload `…-web.zip` and serve its contents with any static web server.\n\n[Full documentation](https://tsumiru.app/)",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/download/v1.6.5/tsumiru-v1.6.5-ios.ipa",
-          "size": 17346615,
+          "version": "1.6.6",
+          "date": "2026-12-02T17:52:32Z",
+          "localizedDescription": "A manga and webtoon reader for your [Suwayomi](https://suwayomi.org/) server.\n\n### ✨ New Features\n\n- Added a **Page gap** slider to **Long strip with gaps**, saved per series and shared with WebUI (@aaronbamblett)\n- Added support for both iPhone Duo displays (@saralilyb)\n\n### ⚙️ Changes\n\n- Made **Open in browser** on Browse covers open the source page (@aaronbamblett)\n- Made finishing a chapter also mark its copies from other groups as read (@aaronbamblett)\n\n### 🚀 Improvements\n\n- Made the library appear sooner after launch (@yohanim)\n- Made the app settle on a server address within 2 seconds at launch, even on mobile data (@yohanim, @aaronbamblett)\n- Made long strip remember your position inside tall pages across devices (@yohanim)\n- Made **Split tall images** use less memory (@yohanim)\n- Made covers stay on the device after switching between the local and external server addresses (@yohanim)\n- Made the series header backdrop clearer and faster to draw (@aaronbamblett)\n\n### 🧩 Fixes\n\n- Fixed the library stuttering right after it loads (@yohanim)\n- Fixed the app picking a local address where your Suwayomi server isn't running (@yohanim)\n- Fixed every screen reloading when the app switches between the local and external server addresses (@yohanim)\n- Fixed the app retrying endlessly when the network drops (@yohanim)\n- Fixed the app getting stuck on **Tsumiru couldn't start** when no account is signed in (@saralilyb)\n- Fixed the failed updates count next to **Update** not refreshing after a library update (@aaronbamblett)\n- Fixed empty lists showing a blank screen instead of their message (@aaronbamblett)\n- Fixed **Server was updated** showing on every launch (@yohanim)\n- Fixed new-chapter notifications missing chapters after restarting the app or switching server addresses (@yohanim)\n- Fixed new-chapter notifications ignoring a series' custom cover (@yohanim)\n- Fixed wide and square covers not filling their tiles in Browse on desktop and tablet (@Kythros)\n- Fixed blurry covers in Library and Browse grids (@Kythros)\n- Fixed tall long-strip pages making the reader jump as they load (@aaronbamblett)\n- Fixed **WebView** on the series page failing when the web UI is turned off (@aaronbamblett)\n- Fixed lists jumping to the top when you select items on tablets and narrow desktop windows (@aaronbamblett)\n- Fixed going back to an earlier page not updating your reading progress (@yohanim)\n- Fixed the reader ignoring **Preferred groups** (@aaronbamblett)\n- Fixed the reader opening two copies of the same chapter in a row (@aaronbamblett)\n- Fixed the mouse wheel needing Shift to scroll the legacy continuous horizontal modes (@aaronbamblett)\n- Fixed the app taking several seconds to close on Windows (@KatoSred, @aaronbamblett)\n- Fixed the window flashing at the wrong size at launch on Windows (@KatoSred, @aaronbamblett)\n\n*Thanks to our Weblate translators: Constantin Piber for German, Damien O'Neil for French, Kisnov for Catalan and js850604 for Traditional Chinese.*\n\n## Install\n\nYou'll need a running Suwayomi server. See [Getting started](https://tsumiru.app/docs/guides/getting-started).\n\n### Mobile\n\n**Android:** download the universal APK below and open it to install. Smaller APKs for specific chip types are also attached.\n\n**iOS:** the `…-ios.ipa` below is unsigned and has to be sideloaded. Add `https://tsumiru.app/apps.json` as a source in [SideStore](https://sidestore.io/) or [AltStore](https://altstore.io/) to install it and get later releases as updates.\n\n<details>\n<summary>Which sideloading tool should I use?</summary>\n\n- **[SideStore](https://sidestore.io/)** signs and refreshes the app on the device itself, with no computer needed after setup. Best for most people.\n- **[AltStore](https://altstore.io/)** expires every 7 days and only refreshes while a computer running AltServer is switched on and on the same Wi-Fi as your phone.\n- **[TrollStore](https://ios.cfw.guide/installing-trollstore/)** installs permanently with no expiry, but only works on older iPhones and iOS versions with the required vulnerability.\n\nWith SideStore or AltStore the app is re-signed periodically, which those tools automate. There is no App Store build.\n</details>\n\n### Desktop\n\n**Windows:** download `…-windows-x64.zip`, extract it anywhere, and run `tsumiru.exe`.\n\n**macOS:** download `…-macos-universal.zip`, extract it, and move the app to Applications. If macOS blocks the first launch, approve it under System Settings → Privacy & Security.\n\n**Linux:** the Flatpak is recommended and auto-updates.\n\n```sh\nflatpak remote-add --if-not-exists tsumiru https://flatpak.tsumiru.app/index.flatpakrepo\nflatpak install tsumiru app.tsumiru.Tsumiru\n```\n\nExisting Flatpak installs keep receiving updates under `io.github.aaronbamblett.tsumiru`; no data, settings or logins move. AppImage/deb also keep that ID.\n\nFor a portable option, download `…-linux-x86_64.AppImage`, mark it executable with `chmod +x`, and run it.\n\n### Web\n\nDownload `…-web.zip` and serve its contents with any static web server.\n\n[Full documentation](https://tsumiru.app/)",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/download/v1.6.6/tsumiru-v1.6.6-ios.ipa",
+          "size": 17582268,
           "minOSVersion": "14.0"
         }
       ]
@@ -2673,11 +2673,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.2.1",
-          "date": "2026-11-15T04:43:39Z",
-          "localizedDescription": "## TwinDesk 3.2.1: TwinDesk pop-ups, a richer Messages, and Photos albums\r\n\r\n3.2.1 adds what's under **New in 3.2.1** below; everything after it is what 3.2 brought.\r\n\r\nhttps://twin-desk.vercel.app\r\n\r\n![TwinDesk 3.2](https://raw.githubusercontent.com/InukaAsith/TwinDesk/main/.github/assets/v32-banner.jpg)\r\n\r\nThe first release since 3.0. Your phone becomes a **Deck** of buttons for the computer, with a window space that arranges your windows. **TwinDesk Drive** keeps one folder the same on all your computers, with no cloud. **Multi-device is out of beta**, with every device's monitors on **one map**. There's also **search everywhere**, an **air mouse with a laser pointer**, **encrypted history**, **updates that install in place**, and a **tour** for someone new, in Multi-device too.\r\n\r\n### ⬇️ Download\r\n\r\n| Device | File |\r\n|---|---|\r\n| **Windows** (Intel / AMD) | [`TwinDesk-Setup-3.2.1.exe`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-Setup-3.2.1.exe) |\r\n| **Windows** (ARM) | [`TwinDesk-Setup-3.2.1-arm64.exe`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-Setup-3.2.1-arm64.exe) |\r\n| **Windows Portable** (Intel / AMD, no install) | [`TwinDesk-Portable-3.2.1.exe`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-Portable-3.2.1.exe) |\r\n| **Windows Portable** (ARM, no install) | [`TwinDesk-Portable-3.2.1-arm64.exe`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-Portable-3.2.1-arm64.exe) |\r\n| **Mac** (Apple silicon, M1 and later) | [`TwinDesk-3.2.1-arm64.dmg`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-3.2.1-arm64.dmg) |\r\n| **Mac** (Intel) | [`TwinDesk-3.2.1-x64_Intel.dmg`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-3.2.1-x64_Intel.dmg) |\r\n| **Mac** (Homebrew) | `brew install --cask inukaasith/twindesk/twindesk` |\r\n| **Linux** (any distro) | [`TwinDesk-3.2.1-x86_64.AppImage`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-3.2.1-x86_64.AppImage) |\r\n| **Linux** (Debian / Ubuntu) | [`TwinDesk-3.2.1-amd64.deb`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-3.2.1-amd64.deb), or our [APT repository](https://inukaasith.github.io/twindesk-apt) |\r\n| **Linux** (Arch) | [`twindesk-bin-3.2.1-1-x86_64.pkg.tar.zst`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/twindesk-bin-3.2.1-1-x86_64.pkg.tar.zst) |\r\n| **Android** | [`TwinDesk-3.2.1.apk`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-3.2.1.apk) |\r\n| **Android** (full: notification access, SMS, Accessibility) | [`TwinDesk-3.2.1-full.apk`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-3.2.1-full.apk) |\r\n| **iPhone and iPad** (sideload) | [`TwinDesk.ipa`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk.ipa) |\r\n| **Any browser** | Turn on **TwinDesk Web** on a computer, then type `twindesk.local` |\r\n\r\n#### Full KVM edition\r\n\r\nThe mouse and keyboard also reach UAC prompts, the lock screen, Ctrl+Alt+Del and, with System-wide, the login screen, through a system service. It installs over the normal TwinDesk (the same app with the service added), so a computer has one or the other.\r\n\r\n| Device | File |\r\n|---|---|\r\n| **Windows** (Intel / AMD) | [`TwinDesk-FullKVM-Setup-3.2.1.exe`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-FullKVM-Setup-3.2.1.exe) |\r\n| **Windows** (ARM) | [`TwinDesk-FullKVM-Setup-3.2.1-arm64.exe`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-FullKVM-Setup-3.2.1-arm64.exe) |\r\n| **Linux** (any distro) | [`TwinDesk-FullKVM-3.2.1-x86_64.AppImage`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-FullKVM-3.2.1-x86_64.AppImage) |\r\n| **Linux** (Debian / Ubuntu) | [`TwinDesk-FullKVM-3.2.1-amd64.deb`](https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk-FullKVM-3.2.1-amd64.deb) |\r\n\r\n**TwinDesk Portable** runs without installing: run normally it does everything that needs no administrator, run as administrator it also does the firewall, folder sharing and Wake on LAN.\r\n\r\nAlready have TwinDesk? The in-app updater picks the right file for your computer, and from 3.2 on, **Install now** updates in place, and each edition updates to its own (Full KVM to Full KVM, Portable to Portable). Update every device you pair: 3.2 still talks to 3.0, but the new features switch on only when both sides have 3.2.\r\n\r\n> **Windows:** the installers aren't code-signed yet (signing is on its way). If SmartScreen stops it, choose **More info › Run anyway**.\r\n> **iPhone and iPad:** the IPA is unsigned. Install it with SideStore, AltStore or any signing tool, or let the computer sign it with your own Apple ID (General › TwinDesk iPhone, opt in).\r\n\r\n---\r\n\r\n### 🆕 New in 3.2.1\r\n\r\nIdeas from [@rahulpatel902](https://github.com/rahulpatel902)'s list of suggestions (#231), in TwinDesk's own look.\r\n\r\n- **TwinDesk pop-ups** (Notifications › Showing here › Pop-ups): pick TwinDesk's own small window for your phone's notifications. Type a **Reply** right in it, use the app's own buttons (Mark as read, Mute…), see the notification's **picture**, **Copy** a one-time code, and watch a download or a timer fill its **progress bar** in place. The system's notifications stay the default, the lightest choice: with them the phone sends no pictures or progress.\r\n- **Buttons on Linux's own notifications:** the phone app's buttons and a code's Copy, as on a Mac.\r\n- **Each app its own way:** Show, No pop-ups (only in Recent) or Hide for each phone app.\r\n- **Pause pop-ups on a schedule**, overnight too. Notifications still go in Recent and Messages.\r\n- **Copy codes by themselves:** a one-time code goes on the clipboard when it arrives, never to your other devices or the clipboard history, and comes off it after 2 minutes.\r\n- **Messages:** contact and chat pictures with the app's badge, a search box, **Delete** for a chat or a thread, and **Apps…** to choose which chat apps show. \"Sending video…\" and other progress notifications no longer turn into chats.\r\n- **Photos:** your phone's **albums** in a sidebar, with covers and counts. **Open**, and on Windows **Open with…**, from the viewer.\r\n- **The media card** stays compact: its chevron slides open back and forward 10 s, the phone's volume and where the sound plays, tinted by the artwork if you like (General).\r\n- **Calls pause the music** (Calls › Sound): a call pauses what plays on the computer, and it plays again when the call ends.\r\n- **Camera:** Mirror, quality from 720p to 4K, the light, zoom and a snapshot for the phone's camera.\r\n- **Keep on top:** a pin in the toolbar of the phone's screen and a computer's shared screen keeps that window over the others.\r\n- **Skip adbd** (Mirroring, off unless you switch it on): over Wi-Fi the phone's screen, sound and input go straight to the computer, encrypted, instead of through wireless debugging's adbd. Its biggest gain is while adb is busy: with a big file going to the phone, a tap showed up in about 90 ms instead of 210 ms. If the phone can't be reached directly, it goes through wireless debugging as before.\r\n- **Low latency** (Mirroring, off): asks the phone's video encoder to send each frame as soon as it's ready. Some phones ignore it.\r\n- **Fixed:** in Multi-device on a Mac, the Camera page's picture showed a broken image.\r\n\r\nAndroid needs 3.2.1 too for pictures, progress bars, contact pictures and albums; with an older phone app the rest works as before.\r\n\r\n---\r\n\r\n### 🎛️ The Deck\r\n\r\nA Stream Deck style grid of buttons on the phone (Android, iPhone and Web) for the computer: spaces and pages, tiles of any size, live sliders for sound and brightness, Bluetooth devices, the sound output and microphone, and files and saved scripts opened like a double-click (never through a shell). Full screen, it shows widgets: a clock, the computer's media player, CPU, RAM and temperature.\r\n\r\n- **The window space**: the computer's windows on the phone. Tap an app, pick a layout and they're arranged. Save a few apps as a set on the shelf and arrange them again with one tap. Snap, minimize, maximize and close from the phone.\r\n\r\n### 🗂️ TwinDesk Drive\r\n\r\nOne folder kept the same on your computers, with no cloud. Each keeps its own copy and works offline, and they swap what changed when they connect. A file changed on two at once keeps both, and deleted files go to the Trash or Recycle Bin. Off until you turn it on in File Sharing. Mac, Windows and Linux, one-to-one and Multi-device.\r\n\r\n### 🖥️ Multi-device, out of beta\r\n\r\n- **The monitor map** (#225): every device's monitors in one picture, arranged by dragging. The pointer crosses only where monitors touch, keeps its place along the edge, and goes through an offline device to the next one.\r\n- **Everything one-to-one has**: fast files (fx and fx2), Camera, Remote, Deck, ReZume with any one device, TwinDesk iPhone, Modules, every device's notifications with Reply and one-time codes, clipboard pictures, Now Playing both ways, and pairing a phone with a QR code.\r\n- **Mouse and keyboard over Bluetooth** between Macs and Windows PCs.\r\n- **The tour and What's new** now open in Multi-device too.\r\n\r\n### ✨ Everywhere\r\n\r\n- **Air mouse and Presentation** in Remote: point the phone to move the pointer, run your slides with a laser pointer. A three-finger tap is a middle click.\r\n- **Hold a key to cross** (#230): pick a key on the Mouse page and the pointer leaves the computer at its edge only while you hold it. In Multi-device it's for that computer's own mouse or trackpad.\r\n- **Emergency return** (#178): a shortcut (Control+Alt+Command+Esc, Win or Super on a PC, or your own) that brings the mouse and keyboard home and turns sharing off, whatever the other side is doing. One-to-one and Multi-device.\r\n- **Search everywhere** (⌘K, Ctrl+K on Windows and Linux): settings, shortcuts and features found by what they do.\r\n- **Arrange** the sidebar and the phone's bottom bar, and switch off pages you don't use in **General › Modules** (they aren't loaded).\r\n- **Clipboard and notification history kept across restarts**, encrypted, for a day up to a year. Off until you turn it on.\r\n- **Updates install in place** on Mac, Windows, Android, and iPhone (re-signed by the computer).\r\n- **TwinDesk iPhone** (opt in): the computer signs TwinDesk for iPhone with your own free Apple ID and keeps it refreshed.\r\n- **A tour for someone new**, and **What's new** after an update, now with the changes and fixes too. Both in General › Tutorial.\r\n- **Linux touchpad** (#222): tap to click, two-finger scrolling and pinch on the other device, read from your desktop's own settings.\r\n- **Pick which Mac display an Android phone mirrors** (#221), and **a custom size for Extend** on Windows (#226).\r\n- **Phone-to-phone sound** between two Android phones (#205), and **Photos** has Copy and Share.\r\n\r\n![What's new in 3.2](https://raw.githubusercontent.com/InukaAsith/TwinDesk/main/.github/assets/v32-whats-new.jpg)\r\n\r\n### 📦 Installing\r\n\r\n- **APT repository** for Debian, Ubuntu, Mint and Pop!_OS, updated by `apt upgrade`.\r\n- **F-Droid** build (the full app without Google's code scanner and without the updater).\r\n\r\n### 🩹 Fixes\r\n\r\n- **Coming back to a PC with two monitors**: the pointer comes back on the edge that touches the device it left, also after a fast move.\r\n- **Clipboard**: copying the same text again after the other side copied something sends it again (#223, #227).\r\n- **Pinch on Android** from a Mac trackpad or a Linux touchpad (#228).\r\n- **Phone keyboard layouts in Multi-device**: Type as a hardware keyboard on Windows and Linux, so AZERTY and other layouts reach Android as they are (#188).\r\n- **Overview cards** side by side end level (#224). **Arrange** has Search's dim and solid panel instead of a blur.\r\n- Android reconnects after a long Wi-Fi interruption (#192, #217), and its settings refresh at once (#190, #191, #214).\r\n- Mac: the screen capture names its display (#198, #199), General asks for a missing screen permission (#200, #201), the viewer fits the Android window (#215), and Universal Clipboard no longer delays pasting (#211).\r\n- Windows: right Shift from some keyboards is no longer lost (#212), clicking TwinDesk's own window buttons from the other computer no longer freezes the session (#203, #208, #209), and Multi-device starts when Windows blocks the helper (#216).\r\n- Multi-device: sound stays on its device when the selection moves (#194, #196), and per-pair switches stay in step (#193, #195).\r\n- Linux: Open at login works under systemd's autostart generator (#189, #202). Nix starts with its window and tray again (#213).\r\n\r\n### 🙏 Thanks\r\n\r\nSuggestions from [@rahulpatel902](https://github.com/rahulpatel902) (#231). Code from [@alexfoxtm](https://github.com/alexfoxtm) (#190, #199, #201, #214, #215, #217, #221, #227, #228), [@youyouhdhd](https://github.com/youyouhdhd) (#226), [@pengusto](https://github.com/pengusto) (#178, #230), [@hughesyadaddy](https://github.com/hughesyadaddy) (#195, #196), [@ShivanshuKantPrasad](https://github.com/ShivanshuKantPrasad) (#205, #213), [@Yashkush06](https://github.com/Yashkush06) (#197) and [@YashvanthSankar](https://github.com/YashvanthSankar) (#202). Reported by [@ElMahaster](https://github.com/ElMahaster) (#188).\r\n\r\nThe full list is in the [changelog](https://github.com/InukaAsith/TwinDesk/blob/main/CHANGELOG.md).\r\n\r\n---\r\n\r\nEarlier release: [3.0.0 notes](https://github.com/InukaAsith/TwinDesk/releases/tag/v3.0.0) (iPhone and iPad app, TwinDesk Web, phone to phone).",
-          "downloadURL": "https://gh-proxy.com/https://github.com/InukaAsith/TwinDesk/releases/download/v3.2.1/TwinDesk.ipa",
-          "size": 3706522,
+          "version": "3.3.1",
+          "date": "2026-12-03T01:37:06Z",
+          "localizedDescription": "## TwinDesk 3.3.1: Mesh mode reimagined, a reworked File Shelf, TwinDesk TV and more\r\n\r\n### 🩹 What 3.3.1 fixes\r\n\r\n- **Android 17 phones couldn't connect over Wi-Fi** (#403, #405). Phones weren't found, sessions stayed on Bluetooth, QR and address pairing timed out, and screens failed. Update the phone app (and TwinDesk TV).\r\n- **Deck: OBS Connect did nothing in Multi-device** (#394), on the Mac, Windows and Linux.\r\n- **Deck: a new Go to page tile turned into a Label** (#394). It now waits with *Choose a page*.\r\n- **Deck brightness on Windows laptops** (#395): the built-in display is also found through Windows' own brightness control.\r\n- **The Cursor portals card shows on the Mouse page** (#398, #399 by @pengusto), in Multi-device on the Mac and on every Windows and Linux Mouse page. The Jump to a device card is translated (#400 by @pengusto).\r\n- **Shortcuts from Logi Options+, Stream Deck and similar tools keep their modifiers** when they go to another computer from a Mac (#396, #397 by @hughesyadaddy).\r\n- **Windows: the pointer keeps up with fast moves** on the fast input lane (#392, #393 by @hughesyadaddy).\r\n\r\nEverything else is 3.3.0, below.\r\n\r\nhttps://twin-desk.vercel.app\r\n\r\n![TwinDesk 3.3](https://raw.githubusercontent.com/InukaAsith/TwinDesk/main/.github/assets/v33-hero.jpg)\r\n\r\n3.3 rebuilds **Multi-device** around what each device can do. Every screen goes where you drag it, a shortcut jumps the pointer to any monitor, a manager computer looks after the others, and your phone unlocks them. The **File Shelf** holds files on their way somewhere, the **Deck** becomes a desk dashboard, and **controllers**, **photos** and the **phone's internet** can now be shared too.\r\n\r\n### ⬇️ Download\r\n\r\n#### TwinDesk Standard Edition\r\n\r\n| Device | Download |\r\n|---|---|\r\n| **Windows** | [x64](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-Setup-3.3.1.exe) \\| [ARM](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-Setup-3.3.1-arm64.exe) |\r\n| **Mac** | [Apple silicon](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-3.3.1-arm64.dmg) \\| [Intel](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-3.3.1-x64_Intel.dmg) \\| Homebrew: `brew install --cask inukaasith/twindesk/twindesk` |\r\n| **Android** | [Full](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-3.3.1-full.apk) (notification access, SMS, Accessibility) \\| [Limited](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-3.3.1.apk) \\| [Android TV](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-TV-3.3.1.apk) |\r\n| **iPhone and iPad** | [TwinDesk.ipa](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk.ipa) (sideload) |\r\n| **Linux** | .deb: [amd64](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-3.3.1-amd64.deb) \\| [ARM](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-3.3.1-arm64.deb) \\| AppImage: [x86_64](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-3.3.1-x86_64.AppImage) \\| [ARM](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-3.3.1-arm64.AppImage), or our [APT repository](https://inukaasith.github.io/twindesk-apt) |\r\n| **Any browser** | Turn on **TwinDesk Web** on a computer, then open `twindesk.local` |\r\n\r\n#### TwinDesk Pro\r\n\r\nEverything in Standard, and the mouse and keyboard also reach UAC prompts, the lock screen, Ctrl+Alt+Del and, with System-wide, the login screen, through a system service. It adds biometric unlock from your phone and can be a mesh manager. It installs over Standard, so a computer has one or the other. Free.\r\n\r\n| Device | Download |\r\n|---|---|\r\n| **Windows** | [x64](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-FullKVM-Setup-3.3.1.exe) \\| [ARM](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-FullKVM-Setup-3.3.1-arm64.exe) |\r\n| **Linux** | .deb: [amd64](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-FullKVM-3.3.1-amd64.deb) \\| [ARM](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-FullKVM-3.3.1-arm64.deb) \\| AppImage: [x86_64](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-FullKVM-3.3.1-x86_64.AppImage) \\| [ARM](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-FullKVM-3.3.1-arm64.AppImage) |\r\n\r\n#### TwinDesk Portable\r\n\r\nRuns without installing. Run normally it does everything that needs no administrator; run as administrator it also does the firewall, folder sharing and Wake on LAN.\r\n\r\n| Device | Download |\r\n|---|---|\r\n| **Windows** | [x64](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-Portable-3.3.1.exe) \\| [ARM](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-Portable-3.3.1-arm64.exe) |\r\n| **Linux** (AppImage) | [x86_64](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-3.3.1-x86_64.AppImage) \\| [ARM](https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk-3.3.1-arm64.AppImage) |\r\n\r\nUpdate every device you pair. A newer TwinDesk still talks to an older one, and a new feature switches on only when both sides have it.\r\n\r\n## ✨ Highlights\r\n\r\n### 🕸️ Multi-device, reimagined\r\n- **Share screen map**: this computer's screens on the left, every device on the right with its own monitors as they're arranged. Drag a screen onto the monitor it should fill. One screen can go to several devices, two screens can share one monitor, and **Sharing now** lists every share with Stop all.\r\n- **Several virtual displays**: add up to ten virtual screens (720p to 4K) and drag each to a different computer.\r\n- **Every feature per device**: sound both ways, microphone, camera, clipboard, notifications and files with each device at once, by each pair's own choices. **Who shares what** shows the whole mesh in one grid, and **Notifications › Across devices** sets who shows whose notifications.\r\n- **Pages follow the device**: pick a TV or a browser and the pages it can't use stay one click away, under **With** the computer that can.\r\n- **Activity** on every device, a laptop's **battery** on every Overview, and **ReZume** asks which device.\r\n\r\n![Share screen: this Mac's screen shared to a Linux computer, with an Android tablet on the same map](https://raw.githubusercontent.com/InukaAsith/TwinDesk/main/.github/assets/v33-share.jpg)\r\n\r\n### ⌨️ Jump to a monitor with a shortcut\r\nClick a device on the map and record a shortcut of 2 to 4 keys. Pressing it puts the pointer straight on that device's screen, even while you're driving another computer. This computer can have one too, to bring everything home.\r\n\r\n### 🛡️ Mesh managers\r\nA TwinDesk Pro computer or any Mac can manage the others: each computer joins only once it accepts on its own screen, then the manager can lock, sleep, restart or shut it down. Revoke on the managed computer drops everything. From the phone, Overview › Multi-device wakes, locks or restarts any computer, approves new devices and moves them in the layout, with your fingerprint first.\r\n\r\n![Mesh manager: a Linux computer that accepted this Mac, with Lock, Sleep, Restart and Shut down](https://raw.githubusercontent.com/InukaAsith/TwinDesk/main/.github/assets/v33-mgr.jpg)\r\n\r\n### 🔓 Unlock with your phone\r\nYour phone's fingerprint, Face ID or Touch ID unlocks a TwinDesk Pro computer's lock screen, and its login screen too. Waking the lock screen asks the phone by itself. A Mac with Touch ID or a PC with Windows Hello can unlock other computers as well. Each unlock is a fresh signature the computer checks itself. **Lock when the phone disconnects** does the opposite.\r\n\r\n### 🗂️ File Shelf\r\nA place for files on their way somewhere: drop or paste files in, drag them out one at a time or all at once, or Copy to and Move to. With **Shake to open**, shake a file while dragging it and a shelf opens under the pointer. Received files land there too, ready to drag into another app.\r\n\r\n<img src=\"https://raw.githubusercontent.com/InukaAsith/TwinDesk/main/.github/assets/v33-shelf.jpg\" width=\"300\" alt=\"The File Shelf holding five files\">\r\n\r\n### 🎛️ A better Deck\r\nReady-made Media, Development, Gaming and Streaming pages, and a look you set yourself: tile style, opacity, text size, spacing, corners, wallpaper dimming and blur, previewed live. The Deck becomes a desk dashboard with **coding agents** (Claude Code and Codex sessions, working or waiting for you), **agent usage** with reset times, **build status** from GitHub Actions and a **volume mixer**. Share a page or the whole Deck as a file, and pin a page to the phone's Overview.\r\n\r\n### 📤 More ways to share\r\n- **Send with TwinDesk** from Finder's Quick Actions, Explorer's first right-click menu, or any file manager, to one device or several.\r\n- **Phone's internet**: this computer's browsers and apps go through the phone's mobile data, Wi-Fi or VPN, with no hotspot setup or root.\r\n- **iPhone over USB**: an iPhone on a computer's cable shows its screen and takes real touches, from any computer of the mesh.\r\n- **TwinDesk TV**: your phone and computers on an Android TV.\r\n\r\n### 🎮 Controller sharing\r\nShare this computer's controllers with other computers, several at once in Multi-device. Games on the receiving Windows or Linux computer see an Xbox 360 or DualShock 4 controller, at about 7 KB/s while playing.\r\n\r\n### 🖼️ Photo backup\r\nPick the phone's albums and they're copied into a folder on the computer, each album in a folder of its own, new photos following whenever the phone connects over USB or Wi-Fi. Videos and mirroring deletions are your choice. While it's off, nothing of it runs.\r\n\r\n## 📝 Everything in 3.3.0\r\n\r\nhttps://github.com/InukaAsith/TwinDesk/blob/main/CHANGELOG.md",
+          "downloadURL": "https://gh-proxy.com/https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.1/TwinDesk.ipa",
+          "size": 4283611,
           "minOSVersion": "16.0"
         }
       ]
@@ -2723,12 +2723,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.18.6",
-          "buildVersion": "255",
-          "date": "2026-11-29T15:55:36Z",
-          "localizedDescription": "- 章节升序和降序统一在漫画详情页切换，应用记住最近一次选择，适用于所有漫画。升级沿用已保存的顺序。\n- 探索页面、分类页面、网络收藏页面和搜索源改从各自的功能页面管理。设置列表末尾的「赞助项目」横幅取代「关于」里的赞助者入口。\n- 公开鸣谢直接使用爱发电账号昵称，订单备注可留空。同名赞助者可以同时显示，达到金额门槛的一次性赞助在本人同意后列入历史鸣谢。\n- 首页默认在同一行显示「赞助项目」和「首页布局」。关闭布局入口后，赞助按钮紧接最后一个可见模块，随首页内容滚动。设置列表末尾提供「赞助项目」横幅，和赞助页一同说明项目免费开源、靠自愿赞助维持更新。赞助页主推 ¥30/月档，爱发电按钮可在赞助名单加载中或加载失败时使用。\n- 「当前赞助者」和「历史赞助者」之间新增「¥10/月爱心赞助」入口，打开后按需渲染名单，停止赞助后仍保留昵称。公开数据兼容旧版应用，GitHub 赞助名单也提供独立的爱心档区块。\n- 四种语言的 README 移除版本沿革，按当前功能和安装要求编写，简化鸿蒙下载说明。\n- 网络漫画详情、追更检查和历史信息刷新只记录待校验的封面地址，等新图解码并缓存后再更新收藏和历史；新版首次遇到乱码、错误页或下载失败时，重开仍可使用旧版已有的封面缓存。\n- 网络漫画封面按独立的 24 小时校验期限更新，仅对当前可见作品发起有并发限制的后台请求；复用源的请求配置和 HTTP 条件校验，封面地址同步到已有收藏与历史，同一地址的内容变化也能更新。详情页新增「刷新封面」，保留旧图直到新图可解码并写入缓存，使用不可变的封面缓存版本排除旧下载覆盖新图。隐藏页面与应用退出时取消并等待已接收任务收尾，删除收藏或换源后拒绝过期写入；本地与离线漫画继续使用本地封面。\n- 修复 Android 在进程仍存活、Flutter 引擎已退出时遗留 SQLite 所有权锁的问题。回归测试验证持锁 isolate 终止后可以重新打开数据库，并能读到原有历史记录。已有一台 Android 14 手机确认覆盖安装后恢复启动，原先的鸿蒙 2.0 平板待复测（#209）。\n- 阅读器在 Windows、Linux 和 Android 支持本机默认图片保存目录，底栏与右键保存共用原图命名，长按底栏或右键「图片另存为」可临时选择位置；长标题保留完整 Unicode 字符及章节／页码后缀，同名文件自动加序号，目录或 Android 持久授权失效时可重新选择并保存已选原图，目录配置不进入便携备份或 WebDAV，补齐四语提示与原生 Provider 的新文档写入、错误清理及收尾回归（#192）。\n- 图片保存目录归入阅读设置末尾的文件选项，保留常用选项的位置。Android 文档存储回归检查保存接口返回的错误，并保留完整的模拟器诊断报告。\n- 收藏（含源站收藏）、历史、本地漫画、稍后阅读和追更默认保留命中关键词的漫画。可在关键词屏蔽设置中打开「同时过滤个人漫画列表」。搜索、探索和推荐仍执行屏蔽规则（#173）。\n- 归档导入的单文件与批量入口支持本应用导出的 `comics_export.zip`，识别根目录或一个外层目录中的独立 CBZ，保留各漫画元数据与章节，准确报告成功数量、损坏子包和重名冲突；原始归档保留，取消等待当前子包收尾，合集与内层 CBZ 共用路径、CRC 及累计解压资源限制（#203）。\n- CBZ 与多本导出 ZIP 改用后台流式编码，修复 Windows 原生压缩器读取中文文件名时写入错误内容的问题，保留 Unicode 文件名并限制压缩时的内存占用；使用真实 JPEG 页面覆盖多本导出再导入的完整往返。\n- 阅读器右键保存与底栏保存统一使用「标题_EP章节_P原图页码」命名，打开右键菜单时捕获原图、章节身份和来源页码，同屏多图、重复图片及跨章节可见页均按实际点击的原图命名；保存窗口打开后的导航不改变原文件名或内容，保留连续阅读的缩放、空白区域选图及关闭时的任务收尾行为（#194）。\n- 返回上一页时，阅读器在后台保存最后的章节、原图页码和阅读时长。较慢时在右下角显示保存状态，失败可以查看原因、重试或关闭提示。保存未完成时可立刻按最新进度重开，正常关闭应用会等待保存完成。删除历史或恢复备份后，旧会话不会写回已移除的数据（#174）。\n- 在 Linux 和 Windows 上验证后台保存、快速重开、窗口关闭与失败提示。\n- 归档导入结果展示的回归代理同步批量取消检查参数，保持实际目录入口与鸿蒙多文件入口的结果统计验证。\n- 关键词屏蔽原因弹窗支持默认关闭的封面显示开关，按需查看被隐藏漫画封面并点击打开对应详情，返回后保留原因列表与滚动位置；封面与规则编辑分别操作，补齐简繁中、德语、日语提示以及多语种大字号回归（#175，社区 PR #183）。\n- 关键词规则编辑器支持确认后直接删除当前规则，保存失败可重试，目标规则已改变或移除时阻止误删，新增规则不显示删除入口；操作按钮适配当前弹窗的自动换行布局，补齐四语删除提示并验证窄屏大字号及显示封面后编辑／删除的组合行为；回归在点击前等待滚动布局完成，覆盖真实字体和默认测试字体下的长文本定位（#176，社区 PR #182）。\n- Issue 表单检查在版本号或提交号与中文等非 ASCII 文字直接相连时也能识别应用版本，例如「版本1.18.2」「1.18.2手机版」「commit 4337ed6自编译」，不再误加 `needs: information` 标签并要求补充版本。\n- 首页新增「首页布局」，可以选择显示哪些模块、拖动或用上移和下移按钮排序，也可以恢复默认布局；搜索和同步状态保留在顶部。隐藏历史模块后仍会记录阅读历史和进度（#205）。\n\n鸿蒙安装指南 / HarmonyOS installation: [简体中文](https://github.com/CyrilPeng/Venera-Next/blob/v1.18.6/doc/distribution/harmonyos-reader.zh.md) · [English](https://github.com/CyrilPeng/Venera-Next/blob/v1.18.6/doc/distribution/harmonyos-reader.en.md)",
-          "downloadURL": "https://gh-proxy.com/https://github.com/CyrilPeng/Venera-Next/releases/download/v1.18.6/VeneraNext-ios-1.18.6%2B255.ipa",
-          "size": 21983825,
+          "version": "1.19.0",
+          "buildVersion": "256",
+          "date": "2026-12-03T05:31:37Z",
+          "localizedDescription": "### 新增\n\n- 支持在应用内下载新版本安装包，按平台、架构和手机／TV 版本选择。安装包下载遇到连接问题时自动使用公益 CDN，并用官方摘要验证文件。Android 可进入系统覆盖安装流程，Windows 安装版会先保存数据并退出，再启动安装程序。\n- 每次启动检查新版本，自动提醒默认开启，每个本地日历日最多提醒一次。可在「设置 → 关于」关闭自动提醒，手动检查随时可用。\n- 更新弹窗显示目标版本的更新内容，默认折叠；展开后可滚动查看，安装和取消按钮保持可见。\n- 连续与瀑布流阅读支持按本书手动裁剪左右白边，也可隔页交换两侧裁剪量，适配白边严格交替的扫描件。升级后停用旧自动裁剪设置（#139）。\n- 官网提供《春日车票》大窗试读，展示瀑布流、连续、画廊和跨页拆分，支持五种语言及示例漫画下载。\n\n### 改进\n\n- 应用和官网的赞助名单统一为「单独鸣谢」「集体鸣谢」，只显示昵称，去掉金额和皇冠。保留加粗与当前置顶权益，按首次赞助时间排序；集体鸣谢支持昵称搜索，改名、续费和小额赞助继续沿用同一账号的鸣谢记录。\n- 完善赞助者改名和爱心档同步，赞助名单通过 GitHub Pages 更新；应用、官网及项目说明统一采用自愿赞助口径。\n- 官网完善手机排版、安装说明和滚动转场，支持系统的「减少动态效果」偏好。\n\n### 修复\n\n- 修复详情页封面被首张正文图片或源站默认图标替换的问题，从列表打开时沿用列表封面（#221）。\n- 修复空章节黑屏和异常页码，显示暂无图片提示并允许重试（#223）。\n- 修复源站短暂返回空内容后封面持续加载失败的问题。已有的空缓存会在再次加载时清除（#233）。\n- 修复从首页「历史」打开本地漫画并返回后封面悬浮残留的问题（#216）。\n- 修复 Android 外链或文本分享拉起重复引擎，导致 SQLite 数据库锁冲突的问题（#209）。\n- 修复官网 Linux 安装说明错位、长文本挤占布局，以及封面越界遮挡内容的问题。\n- 鸿蒙更新提醒统一使用正式版本称呼，并明确覆盖升级需要沿用原签名密钥。\n\n鸿蒙安装指南 / HarmonyOS installation: [简体中文](https://github.com/CyrilPeng/Venera-Next/blob/v1.19.0/doc/distribution/harmonyos-reader.zh.md) · [English](https://github.com/CyrilPeng/Venera-Next/blob/v1.19.0/doc/distribution/harmonyos-reader.en.md)",
+          "downloadURL": "https://gh-proxy.com/https://github.com/CyrilPeng/Venera-Next/releases/download/v1.19.0/VeneraNext-ios-1.19.0%2B256.ipa",
+          "size": 22073920,
           "minOSVersion": "14.0"
         }
       ]
@@ -2936,6 +2936,116 @@
   ],
   "news": [
     {
+      "appID": "com.liuliuya.PiliNative",
+      "title": "LiLite 1.0.58 · 03 Dec 2026",
+      "identifier": "LiLite-release-v1.0.58",
+      "caption": "LiLite 1.0.58 is available.",
+      "date": "2026-12-03T05:41:06Z",
+      "tintColor": "#14C8F5",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.58"
+    },
+    {
+      "appID": "com.github.cyrilpeng.veneranext",
+      "title": "VeneraNext 1.19.0 · 03 Dec 2026",
+      "identifier": "VeneraNext-release-v1.19.0",
+      "caption": "VeneraNext 1.19.0 is available.",
+      "date": "2026-12-03T05:31:37Z",
+      "tintColor": "#2090E0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Venera-Next/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.19.0"
+    },
+    {
+      "appID": "com.twindesk.ios",
+      "title": "TwinDesk 3.3.1 · 03 Dec 2026",
+      "identifier": "TwinDesk-release-v3.3.1",
+      "caption": "TwinDesk 3.3.1 is available.",
+      "date": "2026-12-03T01:37:06Z",
+      "tintColor": "#5E5CE6",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TwinDesk/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/InukaAsith/TwinDesk/releases/tag/v3.3.1"
+    },
+    {
+      "appID": "app.anich",
+      "title": "AniCh 1.5.29 · 03 Dec 2026",
+      "identifier": "AniCh-release-1.5.29",
+      "caption": "AniCh 1.5.29 is available.",
+      "date": "2026-12-03T00:07:41Z",
+      "tintColor": "#F0E0D0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.29"
+    },
+    {
+      "appID": "org.moviepilot.app",
+      "title": "MoviePilot 2.1.0 · 02 Dec 2026",
+      "identifier": "MoviePilot-release-v2.1.0",
+      "caption": "MoviePilot 2.1.0 is available.",
+      "date": "2026-12-02T23:36:18Z",
+      "tintColor": "#8844F6",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.0"
+    },
+    {
+      "appID": "app.asxw.s001.ios",
+      "title": "Swift C001APK 2.2.5 · 02 Dec 2026",
+      "identifier": "Swift C001APK-release-v2.2.5",
+      "caption": "Swift C001APK 2.2.5 is available.",
+      "date": "2026-12-02T20:54:48Z",
+      "tintColor": "#0FC060",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v2.2.5"
+    },
+    {
+      "appID": "com.suwayomi.tachideskSorayomi",
+      "title": "Tsumiru 1.6.6 · 02 Dec 2026",
+      "identifier": "Tsumiru-release-v1.6.6",
+      "caption": "Tsumiru 1.6.6 is available.",
+      "date": "2026-12-02T17:52:32Z",
+      "tintColor": "#7c7bff",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Suwayomi-Tsumiru/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v1.6.6"
+    },
+    {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 2.0.7 · 02 Dec 2026",
+      "identifier": "DouDuo-release-v2.0.7",
+      "caption": "DouDuo 2.0.7 is available.",
+      "date": "2026-12-02T17:30:40Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.0.7"
+    },
+    {
+      "appID": "me.rrmm.hongguo",
+      "title": "GuoDuo 1.1.6 · 02 Dec 2026",
+      "identifier": "GuoDuo-release-v1.1.6",
+      "caption": "GuoDuo 1.1.6 is available.",
+      "date": "2026-12-02T17:16:31Z",
+      "tintColor": "#EE3B45",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.6"
+    },
+    {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.0.11-release · 02 Dec 2026",
+      "identifier": "i短剧-release-v1.0.11-release",
+      "caption": "i短剧 1.0.11-release is available.",
+      "date": "2026-12-02T16:01:39Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.11-release"
+    },
+    {
       "appID": "com.linkpass.kazumi",
       "title": "Kazumi-Swift 3.1.4 · 02 Dec 2026",
       "identifier": "Kazumi-Swift-release-v3.1.4",
@@ -2967,50 +3077,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/news.webp",
       "notify": true,
       "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.5.0-3"
-    },
-    {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.0.9-release · 02 Dec 2026",
-      "identifier": "i短剧-release-v1.0.9-release",
-      "caption": "i短剧 1.0.9-release is available.",
-      "date": "2026-12-02T09:01:09Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.9-release"
-    },
-    {
-      "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.1.5 · 02 Dec 2026",
-      "identifier": "GuoDuo-release-v1.1.5",
-      "caption": "GuoDuo 1.1.5 is available.",
-      "date": "2026-12-02T08:33:40Z",
-      "tintColor": "#EE3B45",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.1.5"
-    },
-    {
-      "appID": "com.liuliuya.PiliNative",
-      "title": "LiLite 1.0.55 · 02 Dec 2026",
-      "identifier": "LiLite-release-v1.0.55",
-      "caption": "LiLite 1.0.55 is available.",
-      "date": "2026-12-02T07:55:58Z",
-      "tintColor": "#14C8F5",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.55"
-    },
-    {
-      "appID": "me.rrmm.douduo",
-      "title": "DouDuo 2.0.6 · 02 Dec 2026",
-      "identifier": "DouDuo-release-v2.0.6",
-      "caption": "DouDuo 2.0.6 is available.",
-      "date": "2026-12-02T07:05:15Z",
-      "tintColor": "#FE2C55",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.0.6"
     },
     {
       "appID": "com.armsx2.ios",
@@ -3123,17 +3189,6 @@
       "url": "https://github.com/team-spotube/spotube/releases/tag/v6.1.0"
     },
     {
-      "appID": "org.moviepilot.app",
-      "title": "MoviePilot 2.0.18 · 30 Nov 2026",
-      "identifier": "MoviePilot-release-v2.0.18",
-      "caption": "MoviePilot 2.0.18 is available.",
-      "date": "2026-11-30T23:03:38Z",
-      "tintColor": "#8844F6",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.18"
-    },
-    {
       "appID": "app.aidoku.Aidoku",
       "title": "Aidoku 0.9.1 · 30 Nov 2026",
       "identifier": "Aidoku-release-v0.9.1",
@@ -3222,17 +3277,6 @@
       "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.49.0"
     },
     {
-      "appID": "app.asxw.s001.ios",
-      "title": "Swift C001APK 2.1.10 · 30 Nov 2026",
-      "identifier": "Swift C001APK-release-v2.1.10",
-      "caption": "Swift C001APK 2.1.10 is available.",
-      "date": "2026-11-30T02:43:17Z",
-      "tintColor": "#0FC060",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v2.1.10"
-    },
-    {
       "appID": "wow.caicai.coda",
       "title": "Coda 0.1.4 · 29 Nov 2026",
       "identifier": "Coda-release-v0.1.4",
@@ -3242,17 +3286,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Coda/images/news.webp",
       "notify": true,
       "url": "https://github.com/Wow-CaiCai/Coda/releases/tag/v0.1.4"
-    },
-    {
-      "appID": "com.github.cyrilpeng.veneranext",
-      "title": "VeneraNext 1.18.6 · 29 Nov 2026",
-      "identifier": "VeneraNext-release-v1.18.6",
-      "caption": "VeneraNext 1.18.6 is available.",
-      "date": "2026-11-29T15:55:36Z",
-      "tintColor": "#2090E0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Venera-Next/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.18.6"
     },
     {
       "appID": "wiki.qaq.GhostRemote",
@@ -3363,17 +3396,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilotLite/images/news.webp",
       "notify": true,
       "url": "https://github.com/singleton-altman/MoviePilotLite/releases/tag/release-v1.3.3-2026-11-27"
-    },
-    {
-      "appID": "app.anich",
-      "title": "AniCh 1.5.28 · 27 Nov 2026",
-      "identifier": "AniCh-release-1.5.28",
-      "caption": "AniCh 1.5.28 is available.",
-      "date": "2026-11-27T01:01:29Z",
-      "tintColor": "#F0E0D0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.28"
     },
     {
       "appID": "com.example.kazumi",
@@ -3629,17 +3651,6 @@
       "url": "https://github.com/vrcm-team/VRCM/releases/tag/1.1.6"
     },
     {
-      "appID": "com.twindesk.ios",
-      "title": "TwinDesk 3.2.1 · 15 Nov 2026",
-      "identifier": "TwinDesk-release-v3.2.1",
-      "caption": "TwinDesk 3.2.1 is available.",
-      "date": "2026-11-15T04:43:39Z",
-      "tintColor": "#5E5CE6",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TwinDesk/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/InukaAsith/TwinDesk/releases/tag/v3.2.1"
-    },
-    {
       "appID": "com.example.piliplus",
       "title": "PiliPlus 2.2.1 · 14 Nov 2026",
       "identifier": "PiliPlus-release-2.2.1",
@@ -3781,17 +3792,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LSX4/images/news.webp",
       "notify": true,
       "url": "https://github.com/lpfoj/lsx4/releases/tag/ios-jit-128.9934"
-    },
-    {
-      "appID": "com.suwayomi.tachideskSorayomi",
-      "title": "Tsumiru 1.6.5 · 07 Nov 2026",
-      "identifier": "Tsumiru-release-v1.6.5",
-      "caption": "Tsumiru 1.6.5 is available.",
-      "date": "2026-11-07T23:44:29Z",
-      "tintColor": "#7c7bff",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Suwayomi-Tsumiru/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v1.6.5"
     },
     {
       "appID": "org.zhaohe.MiniWatts",
