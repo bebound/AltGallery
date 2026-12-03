@@ -2932,6 +2932,31 @@
           "minOSVersion": "15.1"
         }
       ]
+    },
+    {
+      "name": "红果独立版",
+      "bundleIdentifier": "com.ooiua.hongguo.ios",
+      "developerName": "OOIUa",
+      "subtitle": "在 iPhone 上发现好剧，随时接着看",
+      "localizedDescription": "基于 SwiftUI 与 AVFoundation 构建的原生 iOS 短剧客户端。请求签名、媒体解密、缓存与播放均在本机完成，无需部署服务器或配置 API key。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/home.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/theater.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/my.webp"
+      ],
+      "tintColor": "#E8463F",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "0.1.36",
+          "date": "2026-12-02T14:58:12Z",
+          "localizedDescription": "### 优化\n- 优化分集播放，优先使用单集接口，并校验返回的片源是否属于所选分集。\n- 统一播放和推荐请求中的设备信息，减少不同接口之间的参数差异。\n\n### 修复\n- 修复部分短剧在首集或切换到后续分集时提示未返回片源、无法播放的问题。\n- 修复片源为空时重复注册设备、掩盖原始错误的问题。遇到限流时按服务端要求等待。",
+          "downloadURL": "https://github.com/OOIUa/hongguo-ios/releases/download/v0.1.36/Hongguo-iOS-0.1.36-unsigned.ipa",
+          "size": 2604323,
+          "minOSVersion": "17.0"
+        }
+      ]
     }
   ],
   "news": [
@@ -3044,6 +3069,17 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
       "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.11-release"
+    },
+    {
+      "appID": "com.ooiua.hongguo.ios",
+      "title": "红果独立版 0.1.36 · 02 Dec 2026",
+      "identifier": "红果独立版-release-v0.1.36",
+      "caption": "红果独立版 0.1.36 is available.",
+      "date": "2026-12-02T14:58:12Z",
+      "tintColor": "#E8463F",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/OOIUa/hongguo-ios/releases/tag/v0.1.36"
     },
     {
       "appID": "com.linkpass.kazumi",
