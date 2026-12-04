@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.1.36",
-          "date": "2026-12-02T14:58:12Z",
-          "localizedDescription": "### 优化\n- 优化分集播放，优先使用单集接口，并校验返回的片源是否属于所选分集。\n- 统一播放和推荐请求中的设备信息，减少不同接口之间的参数差异。\n\n### 修复\n- 修复部分短剧在首集或切换到后续分集时提示未返回片源、无法播放的问题。\n- 修复片源为空时重复注册设备、掩盖原始错误的问题。遇到限流时按服务端要求等待。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/OOIUa/hongguo-ios/releases/download/v0.1.36/Hongguo-iOS-0.1.36-unsigned.ipa",
-          "size": 2604323,
+          "version": "0.1.37",
+          "date": "2026-12-03T11:37:47Z",
+          "localizedDescription": "### 新增\n- 横屏播放时，默认在左侧上下滑动调亮度、右侧调音量，左右滑动调进度。可在播放设置中将任一侧改为上下滑动切集，或关闭对应手势。\n- 横屏播放时轻点画面，顶部可查看系统时间和电量。\n- 弹幕支持官方表情包，文字和表情可在同一条弹幕中显示。\n\n### 优化\n- 统一本机和云端收藏入口，登录后可在同一处查看和管理收藏。\n- 调整沉浸暗场首页布局、底栏名称和预览进度显示。\n- 减少切换标签和滚动片单时的重复计算，复用已绘制的弹幕文字，降低播放时的绘制开销。\n\n### 修复\n- 修复剧集详情加载失败、选集列表为空导致无法开始播放的问题。\n- 修复搜索翻页失败时已获取的结果丢失的问题。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/OOIUa/hongguo-ios/releases/download/v0.1.37/Hongguo-iOS-0.1.37-unsigned.ipa",
+          "size": 2704780,
           "minOSVersion": "17.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.ooiua.hongguo.ios",
-      "title": "红果独立版 0.1.36 · 02 Dec 2026",
-      "identifier": "红果独立版-release-v0.1.36",
-      "caption": "红果独立版 0.1.36 is available.",
-      "date": "2026-12-02T14:58:12Z",
+      "title": "红果独立版 0.1.37 · 03 Dec 2026",
+      "identifier": "红果独立版-release-v0.1.37",
+      "caption": "红果独立版 0.1.37 is available.",
+      "date": "2026-12-03T11:37:47Z",
       "tintColor": "#E8463F",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/OOIUa/hongguo-ios/releases/tag/v0.1.36"
+      "url": "https://github.com/OOIUa/hongguo-ios/releases/tag/v0.1.37"
     }
   ]
 }

@@ -25,12 +25,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.11-release",
-          "buildVersion": "12",
-          "date": "2026-12-02T16:01:39Z",
-          "localizedDescription": "### i短剧 v1.0.11\n\n本版本合入社区重磅视觉与交互动效更新（#60），带来 **Android 自研 Compose AGSL 液态玻璃引擎** 与 **iOS / Android / Desktop 三端统一连续性动画体系及无障碍适配**。\n\n#### Android 自研 AGSL 液态玻璃引擎（#60）\n- **原生 AGSL 光学渲染**：新增自研 `LiquidGlassEngine`（API 33+ `RenderNode` + `RenderEffect` + AGSL `RuntimeShader`），移除外部 `io.github.kyant0:backdrop` 依赖；支持局部裁切录制、1/4 降采样模糊、1/8 环境光晕、小控件与大面板自适应光学、外缘折射与镜面高光。\n- **全版本平滑降级与可读性优化**：API 31–32 及毛玻璃（`FROSTED`）模式自动走硬件 `FrostedBlurRenderer` 真实模糊，低版本与未就绪帧平滑降级为高对比基底；抬升浅色模式液态玻璃雾面基底与模糊散射，确保深色海报滚动透底时底栏图标与文字保持高可读性。\n- **稳定性与性能保护**：内置 `isRecording` 重入保护防止 `RenderNode` 循环绘制崩溃；平板侧边 Rail 布局跳过无用背景采样以节省显存；修复小说根 Tab 顶栏状态栏避让与播放器面板切换布局崩溃。\n\n#### 三端连续性动画体系与无障碍适配（#60）\n- **全局「减弱动态效果」支持**：Android 监听系统 `ANIMATOR_DURATION_SCALE`、iOS 适配 `accessibilityReduceMotion`、Desktop 适配 `MediaQuery.disableAnimationsOf`，开启后自动降级为温和淡入淡出过渡。\n- **卡片、搜索框与音乐播放器连续展开**：Android 接入 `SharedTransitionLayout` 与 `PredictiveBackHandler`（采用稳定卡片键支持返回退场共享动画，音乐封面/歌词手势互斥）；iOS 接入 iOS 18+ `.navigationTransition(.zoom)` / `.matchedTransitionSource` 与共享 `@Namespace` 全屏音乐页（修复浅色模式 Sheet 对比度与 iPad 横屏歌词手势）；Desktop 实现源矩形展开、2/3 节奏时长与关闭过程数据保留。\n- **细节动效统一**：三端统一胶囊标签平滑伸展指示器、详情/榜单页滚动收拢顶栏标题、触发边角展开菜单及稳定键列表重排动画。\n\n---\n- **iOS**：包内版本 1.0.11 build 12（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：b379a775b97609256ed72b847a7357b05d3e6bef\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/46916880672",
-          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.11-release/STV-1.0.11b12-unsigned.ipa",
-          "size": 59902825,
+          "version": "1.0.12-release",
+          "buildVersion": "13",
+          "date": "2026-12-03T13:24:50Z",
+          "localizedDescription": "### i短剧 v1.0.12\n\n本版本合入 **Android TV 正式端（含 Android 5.0 兼容）**、**全端 WebDAV 配置三方合并引擎**，并集中修复多个影响播放、同步与桌面端交互的核心问题。\n\n#### Android TV 正式端与低版本兼容（#64 / #58）\n- 新增独立 Android TV 遥控器端界面（首页、片源、搜索、播放器与 WebDAV 同步），支持焦点导航与 TV 端交互。\n- Android 最低系统支持下探至 Android 5.0（API 21），补齐画中画与宽色域等高版本 API 降级保护。\n\n#### WebDAV 配置三方合并（三端 + 电视端，#69）\n- 引入跨端统一规格与共享测试集，基于本地哈希基线 `sync-base.json`（不含密码）对设置项、采集站、订阅、插件、TG 频道、首页文件夹、TVBox 与书源执行三方合并，彻底解决旧云端覆盖本机最新配置及已删除条目复活问题。\n- 接入 HTTP `ETag` / `If-Match` / `If-None-Match: *` 乐观并发与 412 自动重试机制，并在三端统一补齐恢复后过渡基线（`interimBase`）、混合大小写 TG 频道删除与排序、插件清空设置/域名同步、Android `music.preferLXSource` 合并及桌面端移动端前缀保留。\n\n#### 关键修复与体验增强\n- **红果同步与历史播放（#66）**：修复桌面端红果账号同步携带封面 URL 时的 Rust `RwLock` 自锁死锁；三端观看进度合并保护本机已解析剧名与封面不被空值/纯数字 ID 覆盖；修复红果插件更新后播放历史仍命中旧内置源或旧缓存导致空包报错的问题。\n- **桌面端 CMS 与搜索修复（#65）**：苹果 CMS 资源站自动处理一级父分类空列表（新增「全部/最新」及子分类回退）、透出站点关闭搜索的明确提示，并修复 Windows 搜索弹窗无法输入字符的问题。\n- **插件日志清理（#67）**：iOS、Android、Desktop 三端均支持查看并一键清空 JS 插件运行日志。\n- **竖屏视频方向锁定（#68）**：iOS 与 Android 手机端播放竖屏视频时锁定竖屏，防止重力感应误转横屏（手动全屏与平板设备不受影响）。\n- **音乐登录与 macOS 托盘**：iOS / Android 音乐插件恢复手机号、扫码、桌面端网页与手动 Cookie 登录入口；修复 macOS 桌面端开启「关闭按钮最小化到托盘」后点击红叉直接退出的问题，并支持点击 Dock 图标还原窗口。\n\n---\n- **iOS**：包内版本 1.0.12 build 13（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：109b649c604803199314072a5216dc16ae64b155\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/47110498921",
+          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.12-release/STV-1.0.12b13-unsigned.ipa",
+          "size": 60250677,
           "minOSVersion": "16.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.local.STV",
-      "title": "i短剧 1.0.11-release · 02 Dec 2026",
-      "identifier": "i短剧-release-v1.0.11-release",
-      "caption": "i短剧 1.0.11-release is available.",
-      "date": "2026-12-02T16:01:39Z",
+      "title": "i短剧 1.0.12-release · 03 Dec 2026",
+      "identifier": "i短剧-release-v1.0.12-release",
+      "caption": "i短剧 1.0.12-release is available.",
+      "date": "2026-12-03T13:24:50Z",
       "tintColor": "#F05060",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.11-release"
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.12-release"
     }
   ]
 }

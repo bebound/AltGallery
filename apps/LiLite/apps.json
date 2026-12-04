@@ -23,11 +23,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.58",
-          "date": "2026-12-03T05:41:06Z",
-          "localizedDescription": "### 评论\n\n- 发表评论时显示平台返回的审核提示。平台要求验证且尚未签发评论编号时，编辑器会保留草稿。\n- 检查主评论时先在游客最新评论首页核对评论编号，再查直达入口。现在能区分游客在列表找到、仅能直达、作者能读到和查询受限。楼中楼按页核对回复编号。\n- 部分评论仍可能出现作者可见、游客未找到。本版改进了状态判断和提示，该现象的原因仍在排查。\n\n### 推荐、动态和播放\n\n- 首页刷新后，第二批新推荐加载完成才会在旧推荐前显示「换一批」。可在「推荐设置」关闭「显示换一批按钮」。\n- 动态页顶栏在滑动中收起或展开时，卡片保持跟手，减少反向跳动。\n- 横屏播放时切到其他应用，再回到轻哩会等一秒后读取当前设备方向，减少意外退出全屏。\n\n快速从桌面返回横屏播放时，真机复测中偶尔出现短暂的横屏占位画面，随后视频恢复。另有锁屏约一分钟后持续黑屏的反馈，仍在排查。\n\n附件为未签名 IPA，需自行签名安装。AltStore Classic 和 SideStore 可使用同一 Release 的 LiLite-source.json 订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.58/LiLite-1.0.58-unsigned.ipa",
-          "size": 35253874,
+          "version": "1.0.60",
+          "date": "2026-12-04T01:13:54Z",
+          "localizedDescription": "### 竖屏视频\n\n- 修复评论区刚收起就再点评论后，评论再也打不开的问题。\n- 评论区刚弹出就收起时，不再从屏幕顶部滑下来。\n- 展开和收起评论区时，作者、标题和右侧按钮跟着评论区渐隐和恢复，不再先缩小再弹回；弹幕随评论区逐步上移，不再一下跳一行。\n- 收起评论区时把手不再多停留一瞬，展开后评论内容更早出现。\n\n### iPhone Duo\n\n- 合上再展开后不再留下空白侧栏，外屏上不再多出一张空白表单。\n- 内屏点评论时，视频随右侧评论栏一起让位。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.60/LiLite-1.0.60-unsigned.ipa",
+          "size": 35311561,
           "minOSVersion": "17.0"
         }
       ]
@@ -36,14 +36,14 @@
   "news": [
     {
       "appID": "com.liuliuya.PiliNative",
-      "title": "LiLite 1.0.58 · 03 Dec 2026",
-      "identifier": "LiLite-release-v1.0.58",
-      "caption": "LiLite 1.0.58 is available.",
-      "date": "2026-12-03T05:41:06Z",
+      "title": "LiLite 1.0.60 · 04 Dec 2026",
+      "identifier": "LiLite-release-v1.0.60",
+      "caption": "LiLite 1.0.60 is available.",
+      "date": "2026-12-04T01:13:54Z",
       "tintColor": "#14C8F5",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
       "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.58"
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.60"
     }
   ]
 }

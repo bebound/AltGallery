@@ -21,11 +21,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.0.0",
-          "date": "2026-11-30T18:44:55Z",
-          "localizedDescription": "## v2.0.0 更新说明\n\n### 界面与 Apple HIG 体验升级\n- **首页重构**：卡片字号、圆角、间距与原生顶栏动效对齐 Apple HIG，支持自适应多列网格，优化卡片排版与封面角标精简展示。\n- **动态页优化**：默认采用「等高网格」布局，统一经典列表、等高网格与瀑布流在各尺寸屏幕下的标准左右边距（iPhone 16pt / 20pt，平板 24 / 28 / 32pt），规范空白/错误态与卡片视觉层次。\n- **「我的」页与设置分组重构**：新增显式「账号管理与分流」入口、独立页尾退出区与柔和低饱和度图标徽章；将设置按功能域重组为「外观与显示」「首页、动态与搜索」「详情与评论」「播放设置」「内容过滤」「隐私」「缓存空间与清理」「开发者与诊断」，并移除应用内版本号后的构建号显示。\n- **视频详情与评论区**：优化竖屏进度条交互热区与视频简介排版，新增无评论空状态友好提示，修复评论输入框时间点按钮图标。\n\n### 性能优化\n- **首页推荐流**：提升上传时间（`pubdate`）流式分批补全并发与优先级，首屏卡片更快显示发布时间。\n- **动态页**：合并 `ScrollView` 双重几何监听，隔离列表/网格状态订阅，改为尾部第 4 条哨兵预分页，新增瀑布流布局 $O(1)$ 缓存并缩短翻页图片预取延迟。\n- **「我的」页**：隔离全局状态订阅避免播放期无效重绘，历史/收藏/稍后再看改为按需懒加载。\n\n### 产物校验\n- 未签名 Release IPA：`bili-release-unsigned.ipa`（Bundle ID: `com.rayc.cilicili`）\n- SHA-256：`4b79143ab0b0028c5cc51b1c610b7b1d717258cf710d0dfe15b50cb7df266761`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Rone89/cilicili/releases/download/v2.0.0/bili-release-unsigned.ipa",
-          "size": 27322877,
+          "version": "2.0.1",
+          "date": "2026-12-03T09:38:46Z",
+          "localizedDescription": "## v2.0.1 更新说明（Build 334）\n\n本版本在 `v2.0.0` 基础上累计推进 80 个提交，重点补齐 **iOS 原生搜索联想词与最近历史体验**，全面重塑 **直播广场与直播间播放/聊天交互**，采用 **Apple HIG 与 Liquid Glass 规范升级播放器控件与设置面板**，并统一全端自适应页面边距与弹幕渲染架构。\n\n---\n\n### 一、搜索体验升级\n\n- **iOS 原生搜索联想词**：\n  - 修复 B 站联想词接口地址为 `https://s.search.bilibili.com/main/suggest`，将输入防抖缩短至 `200ms`，并在输入与请求在途期间保持联想态，避免每次键入时闪回“大家都在搜”。\n  - 采用 iOS `InsetGrouped` 圆角分组卡片与 `44pt` 内缩分割线设计；自动置顶最多 2 条命中的本地搜索历史（前缀匹配优先，展示时钟图标）并与远端联想词（放大镜图标）合并去重，最多展示 8 条。\n  - 支持关键词高亮：优先解析接口 `<em class=\"suggest_high_light\">` 标记并兜底不区分大小写子串匹配，以强调色半粗体突出匹配词。\n  - 实现双热区交互：点击整行直接收起键盘并搜索，点击右侧 `44×46pt` 的 `↖` 按钮将词条填入搜索框、保持聚焦并拉取下一级联想；卡片底部附带「搜索「当前关键词」」兜底入口。\n- **最近搜索历史**：支持本地保存最近 10 条搜索记录，在发现页展示并支持一键点击搜索、单条删除与一键清空；同步修复搜索状态快照未包含搜索历史的问题。\n- **直播间搜索**：搜索页新增支持直播间检索与结果展示。\n\n---\n\n### 二、直播广场与直播间全面升级\n\n- **直播广场改版**：\n  - 新增已关注主播头像条与「关注直播间」列表展示，重构分页加载链路提升稳定性。\n  - 将直播分区分类筛选整合进原生导航工具栏，保持列表视觉清爽。\n- **聊天优先的直播间布局**：\n  - 采用以聊天弹幕为主导的竖屏直播间布局，精简设置项与界面层级。\n  - 接入原生工具栏与全屏主播信息胶囊菜单；直播间播放设置弹窗与竖屏交互全面向视频详情页 1:1 对齐，竖屏全屏下采用适配竖屏弹窗、精简线路胶囊文案并优化底部工具栏样式。\n- **直播后台播放、画中画与「听直播」**：\n  - 直播间支持后台持续播放、系统画中画（PiP）以及应用内迷你播放器接管切换，菜单提供后台播放开关、竖屏 PiP 与迷你播放器快捷入口。\n  - 新增直播「听视频 / 听直播」纯音频播放模式，兼顾后台收听场景。\n- **直播播放与弹幕稳定性修复**：\n  - 修复直播 PiP 视频表面重复附着风暴、切出即刻被迷你播放器劫持及恢复卡顿问题，完善直播启播回退与卡顿恢复策略。\n  - 将直播弹幕全面统一到同步层渲染器（`DanmakuSynchronizedLayerView`），移除旧 Metal 弹幕后端与相关诊断残留，提升跨端时间轴同步稳定性。\n\n---\n\n### 三、播放器与视频详情页（Apple HIG & Liquid Glass）\n\n- **Liquid Glass 播放控件重设计**：\n  - 依照 iOS 26/27 Liquid Glass 与 Apple HIG 重设计全屏/竖屏自适应播放控件与全屏顶部状态栏胶囊。\n  - 全屏控制层布局与视频实际宽高比解耦；依据文本内容动态撑开清晰度与线路胶囊宽度，并针对顶部文字可读性、横屏位置偏移与进度条粗细进行细节打磨。\n- **播放与弹幕设置面板重构**：\n  - 统一全站设置齿轮图标，按 Apple HIG 重构视频详情与直播间的播放设置菜单及弹幕设置表单（Form），完善听视频模式回退逻辑。\n- **视频详情页功能与修复**：\n  - 相关推荐列表自动过滤已观看视频，加固详情页路由复用；新增「隐藏相关推荐统计数据」与「自定义详情默认内容标签页」设置项。\n  - 优化分集与详情弹窗交互，采用分层滚动优先（scroll-first）停靠高度与自适应高度策略；修复 iPhone Duo 分栏模式下内联清晰度/字幕弹窗导致播放页意外弹出的问题；修复「稍后再看」状态同步及首页推荐卡片发布时间展示。\n\n---\n\n### 四、动态、首页、我的页与全端布局规范\n\n- **自适应边距与排版统一**：\n  - 抽取统一自适应居中容器 `adaptiveCenteredFeedContainer`，将 iPhone 常规页面左右边距统一为 `16pt`，对齐首页、动态、直播、搜索（含骨架屏与空状态）、UP 主空间及 iPhone Duo 封面页间距。\n  - 动态流卡片字号排版与 UP 主徽章样式对齐首页卡片，动态详情页恢复顶部柔和滚动边缘效果。\n- **细节与基础体验修复**：\n  - **评论区**：修复新增评论追加后 gRPC 评论分页允许复用会话游标的问题。\n  - **看图器**：修复分页全屏图片缩放时底部安全区裁剪显示异常。\n  - **「我的」与动态页**：动态页头精简为纯头像展示；历史记录页面新增本地搜索能力；关于页面支持展示版本号与构建号。\n\n---\n\n### 五、发布产物与校验信息\n\n- **Git 提交**：`c82c7768`（`main` 分支）\n- **应用版本**：`2.0.1`（Build `334`）\n- **未签名 IPA**：`bili-release-unsigned.ipa`（Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- **SHA-256 校验值**：\n  ```text\n  583b3275eaf9754ba0421cdef6ebc36eb93608c4d781c340ff1399a1e780d1ae  bili-release-unsigned.ipa\n  ```",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Rone89/cilicili/releases/download/v2.0.1/bili-release-unsigned.ipa",
+          "size": 27768231,
           "minOSVersion": "26.1"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.rayc.cilicili",
-      "title": "cilicili 2.0.0 · 30 Nov 2026",
-      "identifier": "cilicili-release-v2.0.0",
-      "caption": "cilicili 2.0.0 is available.",
-      "date": "2026-11-30T18:44:55Z",
+      "title": "cilicili 2.0.1 · 03 Dec 2026",
+      "identifier": "cilicili-release-v2.0.1",
+      "caption": "cilicili 2.0.1 is available.",
+      "date": "2026-12-03T09:38:46Z",
       "tintColor": "#F06090",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.0.0"
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.0.1"
     }
   ]
 }

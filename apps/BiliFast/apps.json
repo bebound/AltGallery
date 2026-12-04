@@ -23,11 +23,11 @@
       "versions": [
         {
           "version": "1.5.0",
-          "buildVersion": "3",
-          "date": "2026-12-02T10:42:06Z",
-          "localizedDescription": "## 更新内容\n\n- 新增视频章节和 Hi-Res 无损音质\n- 竖屏视频：评论和简介改为底部面板，相关视频可连续观看\n- 收藏夹支持缓存全部，新增收藏后自动缓存\n- 细节优化\n\n## 安装\n\n未签名的 IPA，用 SideStore、AltStore、Sideloadly 或 Feather 签名后安装。免费 Apple ID 的签名 7 天后过期，到期重签就行，数据不会丢。\n\nSideStore、AltStore Classic 和 Feather 可以添加源 `https://github.com/KaiC5504/BiliFast/releases/latest/download/source.json`，之后新版本直接在里面更新。",
-          "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.5.0-3/BiliFast-1.5.0-3.ipa",
-          "size": 19380512,
+          "buildVersion": "4",
+          "date": "2026-12-03T07:11:18Z",
+          "localizedDescription": "## 更新内容\n\n- 新增更多播放设置（小屏 ⋮ 里）：可关闭全屏时的同时在看人数，可选是否优先播放 HDR\n- 弹幕开关改为默认不记忆，和官方一致；想记住可在 播放设置 → 弹幕/字幕设置 打开“记忆弹幕开关状态”\n- 修复直接搜索默认词时带上“几小时前更新”的问题\n- 细节优化\n\n## 安装\n\n未签名的 IPA，用 SideStore、AltStore、Sideloadly 或 Feather 签名后安装。免费 Apple ID 的签名 7 天后过期，到期重签就行，数据不会丢。\n\nSideStore、AltStore Classic 和 Feather 可以添加源 `https://github.com/KaiC5504/BiliFast/releases/latest/download/source.json`，之后新版本直接在里面更新。",
+          "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.5.0-4/BiliFast-1.5.0-4.ipa",
+          "size": 19391555,
           "minOSVersion": "26.0"
         }
       ]
@@ -36,14 +36,14 @@
   "news": [
     {
       "appID": "com.kaichuan.bilifast",
-      "title": "BiliFast 1.5.0 · 02 Dec 2026",
-      "identifier": "BiliFast-release-v1.5.0-3",
+      "title": "BiliFast 1.5.0 · 03 Dec 2026",
+      "identifier": "BiliFast-release-v1.5.0-4",
       "caption": "BiliFast 1.5.0 is available.",
-      "date": "2026-12-02T10:42:06Z",
+      "date": "2026-12-03T07:11:18Z",
       "tintColor": "#FB7299",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/news.webp",
       "notify": true,
-      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.5.0-3"
+      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.5.0-4"
     }
   ]
 }

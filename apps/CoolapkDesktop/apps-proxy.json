@@ -22,11 +22,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "1.49.0",
-          "date": "2026-11-30T04:33:25Z",
-          "localizedDescription": "# v1.49.0 更新日志\r\n\r\n比较范围：`v1.48.0 → v1.49.0`\r\n\r\n## 新增\r\n- 支持 HDR 图片显示，默认开启，可在内容偏好中关闭。\r\n- 支持用 `Ctrl+Shift+T` 恢复最近关闭的标签页。\r\n\r\n## 优化\r\n- 调整桌面图片查看器顶栏，看图时可以直接拖动和控制窗口。\r\n\r\n## 修复\r\n- 修复选中动态用户名时误跳转的问题，个人主页支持右键复制用户名。\r\n- 修复装备页保存或移除装备时提示「请求不合法」，以及 Android 装备缩略图破图的问题。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.49.0/coolapk-v1.49.0-ios-arm64-unsigned.ipa",
-          "size": 8953801,
+          "version": "1.50.0",
+          "date": "2026-12-03T08:08:29Z",
+          "localizedDescription": "## v1.50.0 更新日志\r\n\r\n范围：`v1.49.0 → v1.50.0`\r\n\r\n### 新增\r\n\r\n#### 发帖与创作\r\n- 支持发布提问，并在输入时实时查找相似问题。\r\n- 支持发起投票及查看投票选项详情。\r\n- 支持发布二手商品并管理在售交易（改价、状态管理及按配置查看回收参考价）。\r\n- 支持创建并提交正式话题。\r\n\r\n#### 动态与评论\r\n- 动态详情新增「相关阅读」，并缓存已获取的推荐内容。\r\n- 支持查看动态修改历史版本详情。\r\n- 支持管理单条动态的可见范围与评论权限。\r\n- 支持回复转发、单独查看评论会话页及举报单条评论。\r\n\r\n#### 私信与通知\r\n- 私信支持云端置顶会话、批量管理会话及删除单条消息。\r\n- 私信收件箱支持按联系人、未读和草稿筛选。\r\n- 私信支持会话内及跨会话搜索定位消息，并汇总会话内的图片与链接。\r\n- 私信支持分享动态、回复和应用卡片。\r\n- 通知支持查看收到的回复并直达楼中楼，支持单条通知管理。\r\n- Android 端支持在系统通知栏直接快捷回复私信和评论。\r\n\r\n#### 社区探索与个人内容\r\n- 新增点评广场，并支持搜索点评对象。\r\n- 支持查看话题、应用、问题和数码产品的关注者列表。\r\n- 支持邀请酷友推荐好物榜单及调整好物清单商品顺序。\r\n- 应用详情支持加入应用集、调整应用集顺序及对比两个历史版本。\r\n- 新增我的动态筛选、我的评论筛选（含我的应用评论）及编辑我的商品店铺。\r\n- 收藏单支持置顶条目及跨收藏单批量复制、移动动态。\r\n- 支持云端浏览历史与最近访问记录管理。\r\n\r\n#### 账号、个性化与部署\r\n- 支持在客户端内查询资格并修改用户名。\r\n- 支持从酷安背景图库选择个人主页背景。\r\n- 支持管理手机与邮箱绑定，并同步酷安账号隐私设置。\r\n- 支持配置首页节点屏蔽与云端屏蔽关键词。\r\n- 支持按时间段定时切换夜间模式。\r\n- 表情面板支持浏览官方在线表情包。\r\n- Docker 镜像新增 ARM64 架构支持。\r\n\r\n### 优化\r\n\r\n- 桌面端侧边栏与顶栏统一采用线性矢量图标。\r\n- 桌面端侧边栏保持纯白极简风格，并将折叠开关移入底部，不再遮挡右侧栏目。\r\n- 顶栏搜索框改为轻量无边框胶囊样式，并优化窄窗下的占位显示。\r\n- 评论操作收拢至桌面端右键与移动端长按菜单，并补齐楼中楼回复入口。\r\n- 桌面端评论发布时间移至用户名同行显示。\r\n- 优化话题广场「创建话题」按钮在桌面端与移动端的布局表现。\r\n- 发布器话题标签支持整体增删与输入 `#` 就地联想，图片入口兼容视频。\r\n- 多图宫格改为仅在超过 9 张折叠时显示总数角标。\r\n- 优化大图关闭缩回时的边缘裁切与落位动画。\r\n- 过滤仅限官方原生广告 SDK 的神券栏目，并补充不支持页面提示。\r\n- 清理多处搜索框重复显示的清除按钮。\r\n\r\n### 修复\r\n\r\n- 修复正文内联表情加载失败与表情面板内置表情缩略图破图的问题。\r\n- 修复 Android 查看 HDR 图片时叠加独立原生弹窗的问题。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.50.0/coolapk-v1.50.0-ios-arm64-unsigned.ipa",
+          "size": 9337118,
           "minOSVersion": "14.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.coolapk.desktop",
-      "title": "CoolapkDesktop 1.49.0 · 30 Nov 2026",
-      "identifier": "CoolapkDesktop-release-v1.49.0",
-      "caption": "CoolapkDesktop 1.49.0 is available.",
-      "date": "2026-11-30T04:33:25Z",
+      "title": "CoolapkDesktop 1.50.0 · 03 Dec 2026",
+      "identifier": "CoolapkDesktop-release-v1.50.0",
+      "caption": "CoolapkDesktop 1.50.0 is available.",
+      "date": "2026-12-03T08:08:29Z",
       "tintColor": "#24C8DB",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/news.webp",
       "notify": true,
-      "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.49.0"
+      "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.50.0"
     }
   ]
 }
