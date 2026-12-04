@@ -20,11 +20,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.7",
-          "date": "2026-12-02T10:43:44Z",
-          "localizedDescription": "## 更新内容\n\n- 可更换 App 图标：新增「星轨」图标（iOS / Android）\n- 密码（iOS / 安卓，仅本机）：网站与 App 的详情页加「密码」——可以存一个密码，只放在这台设备的系统钥匙串里，查看和复制都要先验证面容 / 指纹或锁屏密码，复制 30 秒后自动清除；不同步、不备份、不导出。同时去掉 dev 上还没发布的「密码存在哪」（选择密码管理器 + 一键打开）\n- iOS：卡包 AppGrid 拆出的 grid 加 @ViewBuilder，修复「不透明返回类型没有 return 语句」导致 iOS 编译失败\n- 卡包：选中卡片下面的网站与 App 最多显示两行——超过 8 个时显示 7 个加一个「+N 全部」，8 个以内全部显示、不加「+N」（原来最多三行：11 个加「+N 全部」）\n- 卡包：滑到最后一张虚线「添加邮箱 / 添加手机号 / 添加微信或 QQ」卡片时，下面不再突然换成「全部网站与 App」和全部 App，改成一行灰色小字「添加后，它注册过的网站会出现在这里」，淡入淡出切换；「最近添加」不变\n- 关系图：右边的 App 也能点一下聚焦——第一次点 App 只聚焦它（放大一点、只亮它的连线和它连着的邮箱 / 手机号 / 微信或 QQ 卡片，其他都变暗），再点一次才打开详情，和左边卡片一样；点卡片会把聚焦换到卡片，点空白处取消；网页缓存 atlas-v33\n- 密码存在哪（iOS / 安卓）：网站与 App 可以记下密码存在哪个密码管理器——「密码」App / iCloud 钥匙串、Google 密码管理器、Bitwarden、1Password、KeePass（iOS：KeePassium / Strongbox；安卓：KeePassDX）、浏览器、其他（自定义名称），默认未设置；编辑页加「密码存在哪」选择行，详情页显示它并可一键「打开」\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v2.6...v2.7",
-          "downloadURL": "https://github.com/Ckxkx/account-atlas/releases/download/v2.7/Atlas.ipa",
-          "size": 4780507,
+          "version": "2.8",
+          "date": "2026-12-04T08:38:26Z",
+          "localizedDescription": "## 更新内容\n\n- 新 Logo「星轨」全面替换（三端），旧图标改为可选「经典」；卡包 ⇄ 全部 App 切换加滑动 + 淡入淡出动画；sw atlas-v41\n- iOS: content panels and 邮箱/手机号 bar drop live Liquid Glass (iOS 27 beta flashed black/white on tab switch and took down the render server); toast keeps it\n- iOS: split pictureTint hue-bin pick so swiftc type-checks it\n- 封面取色：灰黑为主的图取中性色，彩色图取主色相；iOS 邮箱/手机号切换去掉嵌套玻璃滑块（iOS 27 Beta 闪烁黑屏）；sw atlas-v40\n- 运营商: 国际号码不再查大陆号段，手机号可手动选运营商；邮箱/社交账号卡可存本机密码\n- 启动画面按 App 图标分两套：默认「星图点亮」，星轨「星轨划过」（iOS / 安卓）\n- Android: fix Check icon import and prefs ambiguity in flushPw\n- UX polish: password survives 撤销, multi-add 存密码 list, iOS show/hide, + 添加身份 follows filter, row actions in 全部 App, shorter footer, anchored + popover, identity-first empty states\n- + 先选添加身份或网站/App；新加单个网站/App 后问要不要存密码（iOS/Android）；sw atlas-v37\n- sw atlas-v36：main 已用 v35，dev 的封面取色上线时要换新缓存\n- 网页版同步：base64 编码改为分块（和备份一样），修复数据较大时编码失败\n- 网页版同步：base64 编码改为分块（和备份一样），修复数据较大时编码失败\n- 卡片背景：卡片外跟着卡色的光晕、阴影、标签、勾选、小卡、关系图连线和表单底色改为跟随封面取色（三端）\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v2.7...v2.8",
+          "downloadURL": "https://github.com/Ckxkx/account-atlas/releases/download/v2.8/Atlas.ipa",
+          "size": 4875427,
           "minOSVersion": "17.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "dev.huichen.atlas",
-      "title": "Account Atlas 2.7 · 02 Dec 2026",
-      "identifier": "Account Atlas-release-v2.7",
-      "caption": "Account Atlas 2.7 is available.",
-      "date": "2026-12-02T10:43:44Z",
+      "title": "Account Atlas 2.8 · 04 Dec 2026",
+      "identifier": "Account Atlas-release-v2.8",
+      "caption": "Account Atlas 2.8 is available.",
+      "date": "2026-12-04T08:38:26Z",
       "tintColor": "#0A84FF",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.7"
+      "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.8"
     }
   ]
 }

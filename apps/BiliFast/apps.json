@@ -22,12 +22,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.5.0",
-          "buildVersion": "4",
-          "date": "2026-12-03T07:11:18Z",
-          "localizedDescription": "## 更新内容\n\n- 新增更多播放设置（小屏 ⋮ 里）：可关闭全屏时的同时在看人数，可选是否优先播放 HDR\n- 弹幕开关改为默认不记忆，和官方一致；想记住可在 播放设置 → 弹幕/字幕设置 打开“记忆弹幕开关状态”\n- 修复直接搜索默认词时带上“几小时前更新”的问题\n- 细节优化\n\n## 安装\n\n未签名的 IPA，用 SideStore、AltStore、Sideloadly 或 Feather 签名后安装。免费 Apple ID 的签名 7 天后过期，到期重签就行，数据不会丢。\n\nSideStore、AltStore Classic 和 Feather 可以添加源 `https://github.com/KaiC5504/BiliFast/releases/latest/download/source.json`，之后新版本直接在里面更新。",
-          "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.5.0-4/BiliFast-1.5.0-4.ipa",
-          "size": 19391555,
+          "version": "1.6.0",
+          "buildVersion": "1",
+          "date": "2026-12-04T20:04:16Z",
+          "localizedDescription": "## 更新内容\n\n- 收藏夹、稍后再看可以连续播放：正序、倒序、随机\n- 3.0X 倍速修复：画面流畅，声音正常，切换约 1 秒生效\n- 弹幕大小对齐官方，小窗、全屏、竖屏可以分开调\n- 新增 设置 → 界面设置：底栏可换成液态玻璃样式，默认关闭\n- 新版本、签名到期的提醒改为首页顶部的小横幅，不再弹窗\n- 细节优化：点进度条跳转、滑动误触、面板下拉关闭\n\n感谢 @GuanghereGuo 的反馈（#5 #6 #7 #8 #9 #10 #11）和 @eric1932 的贡献（#15）\n\n安装方法见 [README](https://github.com/KaiC5504/BiliFast#-%E5%AE%89%E8%A3%85)",
+          "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.6.0-1/BiliFast-1.6.0-1.ipa",
+          "size": 19686151,
           "minOSVersion": "26.0"
         }
       ]
@@ -36,14 +36,14 @@
   "news": [
     {
       "appID": "com.kaichuan.bilifast",
-      "title": "BiliFast 1.5.0 · 03 Dec 2026",
-      "identifier": "BiliFast-release-v1.5.0-4",
-      "caption": "BiliFast 1.5.0 is available.",
-      "date": "2026-12-03T07:11:18Z",
+      "title": "BiliFast 1.6.0 · 04 Dec 2026",
+      "identifier": "BiliFast-release-v1.6.0-1",
+      "caption": "BiliFast 1.6.0 is available.",
+      "date": "2026-12-04T20:04:16Z",
       "tintColor": "#FB7299",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/news.webp",
       "notify": true,
-      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.5.0-4"
+      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.0-1"
     }
   ]
 }

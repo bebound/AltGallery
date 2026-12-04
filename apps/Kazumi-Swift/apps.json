@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.1.4",
-          "date": "2026-12-02T11:51:38Z",
-          "localizedDescription": "### 推荐页\n\n- 主视觉改为可循环的 Cover Flow，突出当前封面并展示相邻封面，适配窄屏、横竖屏和 Duo/iPad 布局，支持系统的「减弱动态效果」设置\n- 优化封面尺寸、倒影、简介和播放入口；切换页面或转屏后重新校准轮播位置，避免转场错位\n- 调整货架布局和排序，主轮播扩至最多 10 部，并加入缓存、下拉刷新和收藏标记\n\n### 时间表与追番页\n\n- 时间表改用原生季度菜单，筛选集中到同一入口；快速切季时只应用最后一次选择，避免较早的缓存或网络结果覆盖当前列表，刷新失败时保留已有内容\n- 手动补番仅加入本季；查看往季时保留该季官方条目和手动设置的播出星期。首屏对齐所选日期，转屏后重新校准分页位置\n- 追番页的分类、排序、搜索和同步控件随列表滚动，标题由系统导航栏适配常规与窄窗口\n\n### 其他修正与回归\n\n- 修正播放器的 AniSkip 进度标记；验证页现在会等 WebKit 完成 Cookie 清理后再加载\n- 更新推荐页、时间表和追番页截图；PR 与发版工作流升级至 `actions/cache@v5`，仅改文档或截图的 PR 不再触发构建\n- 新增回归用例，覆盖推荐页轮播、布局和缓存，以及时间表切季、刷新失败和手动补番范围\n\n### 已知问题\n\n- 部分番剧的详情页侧滑退出无法打断，按钮悬空慢淡出。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>",
-          "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.4/Kazumi_ios_v3.1.4_no_sign.ipa",
-          "size": 21581388,
+          "version": "3.1.5",
+          "date": "2026-12-04T08:50:01Z",
+          "localizedDescription": "### 新增\n\n- Mac Catalyst 新增 Intel 版（`x86_64`）安装包，与 Apple Silicon 版分别打包，发版时两个 dmg 都提供\n\n### 优化\n\n- 搜索页改用系统导航栏搜索，区分草稿和已提交查询；清空搜索、结果保留和搜索控制行为一并调整\n- 以图搜番按链接实际响应内容校验，区分无法读取、图片过大和请求受限等失败原因，并补齐繁体中文文案\n- 下载列表把行尾操作收进同一处：下载中显示圆形进度环，点一下暂停，暂停后变回继续，已下载时这里改为播放按钮；同一集不会再重复入队\n- 设置备份编码和临时文件写入移至后台，文件面板默认从「下载」打开；修复导出卡住问题\n- 为播放器时间标签、详情页放送时刻、规则仓库预览和下载行预留空间，减少内容加载后的跳动；推荐页键盘弹出时轮播不再被压缩\n- 收藏页分类与排序选择器改为内嵌显示\n\n### 已知问题\n\n- 部分番剧的详情页侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>",
+          "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.5/Kazumi_ios_v3.1.5_no_sign.ipa",
+          "size": 21607361,
           "minOSVersion": "26.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.linkpass.kazumi",
-      "title": "Kazumi-Swift 3.1.4 · 02 Dec 2026",
-      "identifier": "Kazumi-Swift-release-v3.1.4",
-      "caption": "Kazumi-Swift 3.1.4 is available.",
-      "date": "2026-12-02T11:51:38Z",
+      "title": "Kazumi-Swift 3.1.5 · 04 Dec 2026",
+      "identifier": "Kazumi-Swift-release-v3.1.5",
+      "caption": "Kazumi-Swift 3.1.5 is available.",
+      "date": "2026-12-04T08:50:01Z",
       "tintColor": "#45A992",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi-Swift/images/news.webp",
       "notify": true,
-      "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.1.4"
+      "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.1.5"
     }
   ]
 }
