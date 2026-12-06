@@ -1,0 +1,49 @@
+{
+  "name": "Andarium",
+  "subtitle": "Andarium AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for Andarium",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/icon.webp",
+  "website": "https://github.com/imxieyi/Kernarium",
+  "tintColor": "#2EA6A4",
+  "apps": [
+    {
+      "name": "Andarium",
+      "bundleIdentifier": "com.imxieyi.andarium",
+      "developerName": "imxieyi",
+      "subtitle": "Android on iPhone and iPad",
+      "localizedDescription": "Andarium runs the Android system on iPhone and iPad. It is built on the Kernarium runtime, which runs a real Linux kernel natively and emulates only the code of the apps, with graphics drawn through Metal. It needs iOS 26 or later. With a free Apple ID, Android gets less memory. JIT is optional and experimental.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/1.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/2.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/3.webp"
+      ],
+      "tintColor": "#2EA6A4",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.2",
+          "buildVersion": "19",
+          "date": "2026-12-01T15:01:20Z",
+          "localizedDescription": "### What's new\r\n- **Screen area**: Android now fills the whole screen by default. Choose Safe area, Extend to bottom or Whole screen under Screen area on Home.\r\n- **JIT**: JIT now turns on by itself when StikDebug attaches: on iPhone and iPad, tap Turn on JIT in Performance on Home. JIT improves CPU performance by more than 100% while reducing host load by about 5%. 32-bit apps run much slower with JIT, so leave JIT off if you use them. JIT is optional and experimental.\r\n- **Keep media playing**: music and podcasts now keep playing after you leave Andarium, with controls on the Lock Screen and in the Dynamic Island. It is the default choice under Background on Home. Other apps and games still pause.\r\n- **Picture in Picture**: on iPhone and iPad, Android can now keep running in a small window while you use other apps. Choose Picture in Picture under Background on Home.\r\n- **Send feedback**: email the developer from the Info menu on Home, or from Settings while the virtual machine runs, with screenshots and a bug report if you like.\r\n- Fixes and improvements:\r\n  - Android starts and reopens apps about 10% faster than in 1.1 (without JIT)\r\n  - The side keys now fade when idle, and Settings sets how much\r\n  - When Android asks for the location while Location is off, a notice offers to turn it on\r\n  - Home now warns when Andarium was installed without the Increased Memory Limit capability\r\n  - With root on, Home can start Android in safe mode and reinstall the Magisk app\r\n  - A terminal app on the device can now connect to ADB over network\r\n  - Fixed Android failing to start on some devices with iOS 26\r\n  - Fixed some 32-bit apps closing as soon as they open\r\n  - Fixed Android losing the location while the device stays still\r\n\r\nThanks to the contributors of #30 (whole screen on a folding iPhone), #31 (side keys that fade) and #72 (starting on iOS 26).\r\n\r\n### Sideloading\r\nYou can sideload the app with [AltStore](https://altstore.io) or [SideStore](https://sidestore.io). Add this source there to get updates:\r\n\r\n```\r\nhttps://raw.githubusercontent.com/imxieyi/Kernarium/main/sideload/source.json\r\n```\r\n\r\nSee the [Sideloading](https://github.com/imxieyi/Kernarium/wiki/Sideloading) page for the steps, the requirements and the memory capabilities.\r\n\r\n### Prebuilt artifacts\r\n- **android-6.18-…-order3-fix-d1.tar.gz**: the accepted Android kernel bundle. Extract it into `.build/kernel/artifacts/`.\r\n- **lineage24-…-r33.tar.gz**: the accepted Android system release.\r\n- **lineage24-…-r33-aot.tar.gz**: the AOT artifact of that release. Extract both anywhere, then run `android/lineage-24/tools/install-release.py --source <dir>/lineage24-mainline6.18-4k-20261201-los24-r33 --aot-artifact <dir>/lineage24-mainline6.18-4k-20261201-los24-r33-aot`.",
+          "downloadURL": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.2/Andarium-1.2-19.ipa",
+          "size": 1269242800,
+          "minOSVersion": "26.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.imxieyi.andarium",
+      "title": "Andarium 1.2 · 01 Dec 2026",
+      "identifier": "Andarium-release-andarium-1.2",
+      "caption": "Andarium 1.2 is available.",
+      "date": "2026-12-01T15:01:20Z",
+      "tintColor": "#2EA6A4",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.2"
+    }
+  ]
+}

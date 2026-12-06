@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.1.37",
-          "date": "2026-12-03T11:37:47Z",
-          "localizedDescription": "### 新增\n- 横屏播放时，默认在左侧上下滑动调亮度、右侧调音量，左右滑动调进度。可在播放设置中将任一侧改为上下滑动切集，或关闭对应手势。\n- 横屏播放时轻点画面，顶部可查看系统时间和电量。\n- 弹幕支持官方表情包，文字和表情可在同一条弹幕中显示。\n\n### 优化\n- 统一本机和云端收藏入口，登录后可在同一处查看和管理收藏。\n- 调整沉浸暗场首页布局、底栏名称和预览进度显示。\n- 减少切换标签和滚动片单时的重复计算，复用已绘制的弹幕文字，降低播放时的绘制开销。\n\n### 修复\n- 修复剧集详情加载失败、选集列表为空导致无法开始播放的问题。\n- 修复搜索翻页失败时已获取的结果丢失的问题。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/OOIUa/hongguo-ios/releases/download/v0.1.37/Hongguo-iOS-0.1.37-unsigned.ipa",
-          "size": 2704780,
+          "version": "0.2.0",
+          "date": "2026-12-06T07:13:33Z",
+          "localizedDescription": "### 新增\n- 适配 iOS 16.0，保留沉浸首页与上下滑动切集体验。\n- 新增分集评论面板，支持查看当前分集评论、分页加载与登录后发表评论。\n- 新增定时关闭功能，支持播完本集关闭、常用预设、自定义时长或关闭时刻及计时结束播完当前集。\n- 新增后台播放（息屏听剧）功能，退后台自动解绑视频层保持音频续播并支持锁屏控制。\n- 新增竖屏沉浸模式与「竖屏默认隐藏状态栏」开关，支持双指放大进入、双指捏合退出且切集保持。\n- 新增弹幕屏蔽词功能，支持最多 200 条关键词、批量添加与实时过滤。\n- 新增国际及港澳台手机号区号登录，内置常用区号并支持自定义区号。\n- 新增「新剧上新」日历模块，支持查看官方近 7/14 天上新及账号预约待上线排期倒计时。\n- 新增本地搜索历史记录（保留最近 15 条），支持一键快搜、单条删除与清空。\n\n### 优化\n- 优化竖屏播放页与「更多」面板布局，采用官方风格界面与控制中心式面板。\n- 优化倍速播放人声清晰度，所有播放项启用频谱级时间拉伸算法。\n- 优化预约列表分页同步与预计上线时间补全，按上线时间先后排序。\n\n### 修复\n- 修复画中画（PiP）手动开启超时及与后台播放共存时的冲突问题。\n- 修复收藏列表批量拉取元数据失败导致显示占位剧名与无封面的问题，并增加自动补拉与下拉/手动刷新。\n- 修复收藏写入核对慢、遇风控或拒绝码长期卡在待核对状态及缺少提示的问题。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/OOIUa/hongguo-ios/releases/download/v0.2.0/Hongguo-iOS-0.2.0-unsigned.ipa",
+          "size": 3299604,
           "minOSVersion": "17.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.ooiua.hongguo.ios",
-      "title": "红果独立版 0.1.37 · 03 Dec 2026",
-      "identifier": "红果独立版-release-v0.1.37",
-      "caption": "红果独立版 0.1.37 is available.",
-      "date": "2026-12-03T11:37:47Z",
+      "title": "红果独立版 0.2.0 · 06 Dec 2026",
+      "identifier": "红果独立版-release-v0.2.0",
+      "caption": "红果独立版 0.2.0 is available.",
+      "date": "2026-12-06T07:13:33Z",
       "tintColor": "#E8463F",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/OOIUa/hongguo-ios/releases/tag/v0.1.37"
+      "url": "https://github.com/OOIUa/hongguo-ios/releases/tag/v0.2.0"
     }
   ]
 }
