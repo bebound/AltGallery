@@ -63,6 +63,9 @@ Apple 钱包卡面、锁屏密码键盘主题与 PosterBoard 壁纸——在设�
 ### <img src="apps/AltStore/icon.webp" alt="AltStore icon" width="24" align="top"> <a href="https://github.com/altstoreio/AltStore">AltStore</a>
 通过 AltServer 侧载未公证的应用——面向未越狱 iOS 设备的原创第三方应用商店。
 
+### <img src="apps/Andarium/icon.webp" alt="Andarium icon" width="24" align="top"> <a href="https://github.com/imxieyi/Kernarium">Andarium</a>
+在 iPhone 和 iPad 上运行 Android——基于 Kernarium 运行时在 iOS 上原生运行完整的 Android 系统。
+
 ### <img src="apps/AniBaka/icon.webp" alt="AniBaka icon" width="24" align="top"> <a href="https://github.com/AniBakaBaka/AniBaka">AniBaka</a>
 跨平台番剧聚合、媒体播放与弹幕客户端——多番剧源、多弹幕、高清无广告，支持动漫实时超分辨率。
 

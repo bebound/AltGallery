@@ -20,6 +20,10 @@
     "subtitle": "用 AltServer 侧载未公证的应用",
     "description": "AltStore Classic 可借助 Mac 或 PC 上的 AltServer 侧载未经公证的 .ipa 文件。"
   },
+  "com.imxieyi.andarium": {
+    "subtitle": "在 iPhone 和 iPad 上运行 Android",
+    "description": "Andarium 在 iPhone 和 iPad 上运行 Android 系统。它基于 Kernarium 运行时构建：原生运行真实的 Linux 内核，仅模拟应用代码，并通过 Metal 绘制图形。需要 iOS 26 或更高版本。使用免费 Apple ID 时，Android 可用内存较少。JIT 为可选且处于实验阶段。"
+  },
   "com.christianselig.Apollo": {
     "subtitle": "带液态玻璃补丁的 Apollo-Reborn 版本",
     "description": "Apollo-Reborn 是由社区维护的 Apollo 侧载版本，由 Apollo-Reborn 插件驱动。\n\n它恢复了自定义 API 支持、媒体修复、上传、内联媒体、翻译、已保存分类、主屏幕与锁屏小组件、iOS 26+ 的液态玻璃支持，以及该项目持续进行的其他修复与增强。\n\n这些源面向 AltStore Classic、SideStore 与 Feather。Apollo-Reborn 不兼容 AltStore PAL。\n\n请按你的侧载方式选择对应的源版本：\n\n• Standard：完整应用包，含 Apollo 可用的扩展与 Apollo-Reborn 小组件\n• No Extensions：去除应用扩展（含小组件），以减少免费 Apple ID 的 App ID 占用\n• GLASS：加入 iOS 26 液态玻璃补丁与随附的液态玻璃图标集\n• No Extensions + GLASS：同时包含以上两项\n\n含扩展的版本（Standard 与 GLASS）会注册约 7 个 App ID，每个内置应用扩展占用一个。免费 Apple ID 每 7 天可注册 10 个 App ID，因此单次干净安装尚可容纳，但若以多个 Bundle ID 安装、在同一周内重装，或侧载其他含扩展的应用，很容易超限。若安装因 App ID 报错失败，请改用 No Extensions 版本（1 个 App ID），或等待较早的 App ID 过期。付费 Apple Developer 账号的额度要高得多。\n\n本项目与 Apollo 及 Christian Selig 无关联。"

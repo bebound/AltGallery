@@ -1,0 +1,46 @@
+# altgen config for the Andarium AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "imxieyi/Kernarium"
+
+[source]
+name = "Andarium"
+subtitle = "Andarium AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Andarium"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/icon.webp"
+website = "https://github.com/imxieyi/Kernarium"
+tint_color = "#2EA6A4"
+
+[app]
+name = "Andarium"
+bundle_identifier = "com.imxieyi.andarium"
+category = "utilities"
+developer_name = "imxieyi"
+subtitle = "Android on iPhone and iPad"
+description = "Andarium runs the Android system on iPhone and iPad. It is built on the Kernarium runtime, which runs a real Linux kernel natively and emulates only the code of the apps, with graphics drawn through Metal. It needs iOS 26 or later. With a free Apple ID, Android gets less memory. JIT is optional and experimental."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/1.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/2.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/3.webp",
+]
+tint_color = "#2EA6A4"
+min_os_version = "26.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# Tags are name-prefixed (andarium-1.2); extract the semver from the tag.
+version_pattern = "(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): match the Andarium iOS ipa.
+asset_pattern = "^Andarium-.*\\.ipa$"
+build_version_pattern = "-(\\d+)\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/news.webp"
+
+[output]
+path = "apps.json"

@@ -63,6 +63,9 @@ Apple Wallet card skins, passcode themes and wallpapers — lock screen dialers 
 ### <img src="apps/AltStore/icon.webp" alt="AltStore icon" width="24" align="top"> <a href="https://github.com/altstoreio/AltStore">AltStore</a>
 Sideload non-notarized apps with AltServer — the original alternative app store for non-jailbroken iOS devices.
 
+### <img src="apps/Andarium/icon.webp" alt="Andarium icon" width="24" align="top"> <a href="https://github.com/imxieyi/Kernarium">Andarium</a>
+Android on iPhone and iPad — runs a full Android system natively on iOS, powered by the Kernarium runtime.
+
 ### <img src="apps/AniBaka/icon.webp" alt="AniBaka icon" width="24" align="top"> <a href="https://github.com/AniBakaBaka/AniBaka">AniBaka</a>
 跨平台番剧聚合、媒体播放与弹幕客户端——多番剧源、多弹幕、高清无广告，支持动漫实时超分辨率。
 
