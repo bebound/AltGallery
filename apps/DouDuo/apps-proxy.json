@@ -20,11 +20,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "2.0.9",
-          "date": "2026-12-05T16:44:16Z",
-          "localizedDescription": "# DouDuo 2.0.9 · 沉浸按钮 · 弹幕调节 · 震动反馈\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 播放\n- 长按视频面板即可进入设置，入口位置固定，不用再到处找。\n- 默认模式的右侧栏新增沉浸按钮，一键进入沉浸播放。\n- 自动连播开关现在打开或关闭后立即生效。\n- 滑回已经播完的上一条视频时，会先回到开头再播放，不再卡住。\n- 从视频页切到消息页更流畅，不再卡顿掉帧。\n\n## 评论\n- 楼中楼回复会清楚显示回复的是谁。\n\n## 私信与消息\n- 聊天列表里可以删除聊天好友，删除后不会再被同步加回来。\n- 修复消息里的图文内容背景音乐不播放的问题。（#96，感谢 @TastSong）\n\n## 直播\n- 未拉伸模式下，直播间画面右侧不再出现黑条。\n\n## 下载与分享\n- 下载和分享完成时会有震动提示。\n- 分享时要等联系人列表加载完成后才能点击发送，避免误发给别人。\n\n## 设置\n- 弹幕设置新增字体大小和透明度滑块，可按喜好调节。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v2.0.9/DouDuo-2.0.9-unsigned.ipa",
-          "size": 22084386,
+          "version": "2.1.0",
+          "date": "2026-12-05T20:20:01Z",
+          "localizedDescription": "# 抖多 2.1.0 · DouDuo 正式更名抖多 · 删除聊天更稳 · 右侧栏恢复整齐\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 更名\n- DouDuo 现在叫「抖多」：桌面名称、设置、关于页和各类提示里的名字都已更新。\n- 包名、软件源和更新地址不变，直接覆盖安装即可，登录状态、缓存和设置都保留。\n\n## 播放\n- 撤掉默认模式右侧栏的沉浸按钮（2.0.9 加的），它会让右侧栏按钮错位。沉浸模式仍可从「更多」里进入。\n\n## 私信\n- 删除聊天好友改走抖音官方的会话删除接口，之前在消息列表里经常弹「操作未完成」，现在能直接删掉；官方接口没成功时仍会退回原来的方式。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v2.1.0/DouDuo-2.1.0-unsigned.ipa",
+          "size": 22087393,
           "minOSVersion": "26.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "me.rrmm.douduo",
-      "title": "DouDuo 2.0.9 · 05 Dec 2026",
-      "identifier": "DouDuo-release-v2.0.9",
-      "caption": "DouDuo 2.0.9 is available.",
-      "date": "2026-12-05T16:44:16Z",
+      "title": "DouDuo 2.1.0 · 05 Dec 2026",
+      "identifier": "DouDuo-release-v2.1.0",
+      "caption": "DouDuo 2.1.0 is available.",
+      "date": "2026-12-05T20:20:01Z",
       "tintColor": "#FE2C55",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.0.9"
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.1.0"
     }
   ]
 }
