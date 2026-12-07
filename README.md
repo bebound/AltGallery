@@ -306,6 +306,9 @@ Apple Silicon macOS Ventura running inside an iPhone app — a real arm64 guest 
 ### <img src="apps/PhotosBackup/icon.webp" alt="Photos Backup icon" width="24" align="top"> <a href="https://github.com/g8row/PhotosBackup">Photos Backup</a>
 On-device Google Photos backup — back up selected photos, videos, and albums from your iPhone without a desktop companion.
 
+### <img src="apps/PixAP/icon.webp" alt="PixAP icon" width="24" align="top"> <a href="https://github.com/Duke486/PixAP">PixAP</a>
+专为 iPhone 和 iPad 打造的原生 Pixiv 客户端 — 支持插画、漫画、动图与小说浏览。
+
 ### <img src="apps/Pixiv-SwiftUI/icon.webp" alt="Pixiv-SwiftUI icon" width="24" align="top"> <a href="https://github.com/Eslzzyl/Pixiv-SwiftUI">Pixiv-SwiftUI</a>
 基于 SwiftUI 的 Pixiv 第三方客户端，支持 iOS/iPadOS/macOS。
 

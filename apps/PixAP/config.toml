@@ -1,0 +1,48 @@
+# altgen config for the PixAP AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "Duke486/PixAP"
+
+[source]
+name = "PixAP"
+subtitle = "PixAP AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for PixAP"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/icon.webp"
+website = "https://github.com/Duke486/PixAP"
+tint_color = "#42A5F5"
+
+[app]
+name = "PixAP"
+bundle_identifier = "com.duke486.pixez.ipad"
+category = "entertainment"
+developer_name = "Duke486"
+subtitle = "专为 iPhone 和 iPad 打造的原生 Pixiv 客户端"
+description = "专为 Apple 设备打造的原生 Pixiv 客户端，支持插画、漫画、动图与小说浏览，提供离线与 AI 翻译、隐私过滤与本地统计。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/iphone-01-home.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/iphone-02-detail.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/iphone-03-search.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/iphone-04-ranking.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/iphone-05-profile.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/iphone-06-novel-bilingual.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/iphone-07-stats.webp",
+]
+tint_color = "#42A5F5"
+min_os_version = "26.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): match the single iOS ipa asset
+asset_pattern = "PixAP-iOS\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp"
+
+[output]
+path = "apps.json"
