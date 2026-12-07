@@ -1,0 +1,44 @@
+# altgen config for the HGhubX AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "zxsos/HGhubX"
+
+[source]
+name = "HGhubX"
+subtitle = "HGhubX AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for HGhubX"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/icon.webp"
+website = "https://github.com/zxsos/HGhubX"
+tint_color = "#60CDFF"
+
+[app]
+name = "HGhubX"
+bundle_identifier = "com.hghubx.app"
+category = "entertainment"
+developer_name = "zxsos"
+subtitle = "按需接入第三方插件与站点订阅的纯壳视频客户端"
+description = "HGhubX 是一个基于 Tauri 2 的跨平台纯壳视频客户端，不内置任何视频源，支持按需接入 HGhubX v1 插件与 MacCMS/TVBox 站点订阅，覆盖 iOS、Android、macOS、Windows、Linux 等平台。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/home.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/category.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/import.webp",
+]
+tint_color = "#60CDFF"
+min_os_version = "15.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)$"
+# asset_pattern is a regex (not glob): .*_ios\.ipa$ matches the iOS ipa asset
+asset_pattern = "HGhubX_.*_ios\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp"
+
+[output]
+path = "apps.json"
