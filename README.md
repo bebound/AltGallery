@@ -237,6 +237,9 @@ Run ARM64 Linux apps and desktops on iOS — no jailbreak, no virtual machine, n
 ### <img src="apps/LiveContainer+SideStore/icon.webp" alt="LiveContainer+SideStore icon" width="24" align="top"> <a href="https://github.com/LiveContainer/LiveContainer">LiveContainer+SideStore</a>
 Run iOS apps without actually installing them! This build bundles SideStore for refreshing your apps.
 
+### <img src="apps/Locus/icon.webp" alt="Locus icon" width="24" align="top"> <a href="https://github.com/ChrisMack32/Locus">Locus</a>
+Free and open-source iPhone location teleport — tap the map, search a place, or drive a route to spoof GPS for other apps.
+
 ### <img src="apps/LSX4/icon.webp" alt="LSX4 icon" width="24" align="top"> <a href="https://github.com/lpfoj/lsx4">LSX4</a>
 Open-source PS4/PS5 emulator — the current iOS build plays PS4 games and needs iOS 26+ with JIT.
 

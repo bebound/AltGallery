@@ -237,6 +237,9 @@ iOS 种子客户端。
 ### <img src="apps/LiveContainer+SideStore/icon.webp" alt="LiveContainer+SideStore icon" width="24" align="top"> <a href="https://github.com/LiveContainer/LiveContainer">LiveContainer+SideStore</a>
 无需真正安装即可运行 iOS 应用！此版本内置 SideStore，用于续签你的应用。
 
+### <img src="apps/Locus/icon.webp" alt="Locus icon" width="24" align="top"> <a href="https://github.com/ChrisMack32/Locus">Locus</a>
+免费开源的 iPhone 虚拟定位工具——点按地图、搜索地点或沿路线行驶，为其他应用伪造 GPS 位置。
+
 ### <img src="apps/LSX4/icon.webp" alt="LSX4 icon" width="24" align="top"> <a href="https://github.com/lpfoj/lsx4">LSX4</a>
 开源 PS4/PS5 模拟器——当前 iOS 版本可游玩 PS4 游戏，需要 iOS 26+ 与 JIT。
 

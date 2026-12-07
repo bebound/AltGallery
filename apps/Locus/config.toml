@@ -1,0 +1,45 @@
+# altgen config for the Locus AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "ChrisMack32/Locus"
+
+[source]
+name = "Locus"
+subtitle = "Locus AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Locus"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Locus/icon.webp"
+website = "https://github.com/ChrisMack32/Locus"
+tint_color = "#59C7B8"
+
+[app]
+name = "Locus"
+bundle_identifier = "com.chrismack.locus"
+category = "utilities"
+developer_name = "ChrisMack32"
+subtitle = "Free and open-source iPhone location teleport"
+description = "Free and open-source iPhone location teleport. Tap the map, search a place, or drive a route — Locus injects coordinates through Apple's developer location service, so Maps and other apps see the spoofed GPS. Requires iOS 18+ and a one-time pairing setup."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Locus/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Locus/images/map.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Locus/images/spoofing.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Locus/images/joystick.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Locus/images/route.webp",
+]
+tint_color = "#59C7B8"
+min_os_version = "18.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+asset_pattern = "Locus-.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Locus/images/news.webp"
+
+[output]
+path = "apps.json"
