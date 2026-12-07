@@ -1,0 +1,48 @@
+# altgen config for the Unbound AltStore source.
+# Run: uvx altgen -c config.toml
+# Unbound: a cross-platform Discord mobile client modification.
+
+[github]
+repo = "marioparaschiv/unbound"
+
+[source]
+name = "Unbound"
+subtitle = "Unbound AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Unbound"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Unbound/icon.webp"
+website = "https://github.com/marioparaschiv/unbound"
+tint_color = "#AA454D"
+
+[app]
+name = "Unbound"
+bundle_identifier = "com.hammerandchisel.discord"
+category = "social"
+developer_name = "Unbound Team"
+subtitle = "A client modification for Discord on mobile."
+description = "A client modification for the official Discord mobile app. Install plugins, themes, fonts, and icon packs on Discord without patching the app manually."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Unbound/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Unbound/images/icons.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Unbound/images/plugins.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Unbound/images/themes.webp",
+]
+tint_color = "#AA454D"
+min_os_version = "16.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# Read the version from the ipa's Info.plist: stable releases use rolling tags
+# like loader-latest and versioned tags like discord-355.0-ios whose names do
+# not match the ipa's version (355.0_1.13.1).
+version_source = "ipa"
+# Each stable release ships a single Unbound.ipa (alongside .deb/.zip assets).
+asset_pattern = "^Unbound\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Unbound/images/news.webp"
+
+[output]
+path = "apps.json"

@@ -1,0 +1,16 @@
+# News promo image (images/news.webp) — rendered by tools/render_news.py.
+# All keys are optional; unset values are auto-derived from the icon / tints.
+name = "Unbound"
+tagline = "A Discord client mod\nfor mobile"
+
+[colors]
+# tint        = "#RRGGBB"          # accent (default: config.toml [app] tint_color)
+# tint_alt    = "#RRGGBB"          # soft pill tint (default: lightened tint)
+# badge_bg    = "#RRGGBB"          # "NEW UPDATE" pill background (default: tint)
+# tagline_color = "#RRGGBB"        # tagline / logo text (default: tint_alt)
+# date        = "#RRGGBB"          # date (default: white at 45% opacity)
+# # Background: a three-stop diagonal gradient (top-left -> centre -> bottom-right).
+# # Omit to derive all three from the icon's dominant color.
+# background  = "#RRGGBB"          # top-left
+# bg_mid      = "#RRGGBB"          # centre (default: midpoint of background & bg_dark)
+# bg_dark     = "#RRGGBB"          # bottom-right

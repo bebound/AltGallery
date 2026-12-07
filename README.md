@@ -375,6 +375,9 @@ Native manga & manhwa reader for Suwayomi-Server — offline downloads with an o
 ### <img src="apps/TwinDesk/icon.webp" alt="TwinDesk icon" width="24" align="top"> <a href="https://github.com/InukaAsith/TwinDesk">TwinDesk</a>
 Your iPhone and your computers as one desk — screens, files, clipboard, notifications, camera and one mouse and keyboard, over Wi-Fi, USB or Bluetooth.
 
+### <img src="apps/Unbound/icon.webp" alt="Unbound icon" width="24" align="top"> <a href="https://github.com/marioparaschiv/unbound">Unbound</a>
+A client modification for Discord on mobile — install plugins, themes, fonts, and icon packs on the official Discord app.
+
 ### <img src="apps/UTM/icon.webp" alt="UTM icon" width="24" align="top"> <a href="https://github.com/utmapp/UTM">UTM</a>
 Virtual machines for iOS — run Windows, Android and more on your iPhone or iPad, with 30+ processors and JIT-backed emulation.
 

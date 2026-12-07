@@ -375,6 +375,9 @@ iOS 端本地应用签名与安装工具 — Feather 分支，附带插件管理
 ### <img src="apps/TwinDesk/icon.webp" alt="TwinDesk icon" width="24" align="top"> <a href="https://github.com/InukaAsith/TwinDesk">TwinDesk</a>
 把 iPhone 与你的电脑合为一台工作台——共享屏幕、文件、剪贴板、通知与摄像头，一套鼠标键盘通用，支持 Wi-Fi、USB 与蓝牙连接。
 
+### <img src="apps/Unbound/icon.webp" alt="Unbound icon" width="24" align="top"> <a href="https://github.com/marioparaschiv/unbound">Unbound</a>
+Discord 手机上的客户端修改版 — 可在官方 Discord 应用中安装插件、主题、字体与图标包。
+
 ### <img src="apps/UTM/icon.webp" alt="UTM icon" width="24" align="top"> <a href="https://github.com/utmapp/UTM">UTM</a>
 iOS 上的虚拟机——在 iPhone 与 iPad 上运行 Windows、Android 等，支持 30 多种处理器与 JIT 加速。
 
