@@ -1,0 +1,48 @@
+{
+  "name": "HGhubX",
+  "subtitle": "HGhubX AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for HGhubX",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/icon.webp",
+  "website": "https://github.com/zxsos/HGhubX",
+  "tintColor": "#60CDFF",
+  "apps": [
+    {
+      "name": "HGhubX",
+      "bundleIdentifier": "com.hghubx.app",
+      "developerName": "zxsos",
+      "subtitle": "按需接入第三方插件与站点订阅的纯壳视频客户端",
+      "localizedDescription": "HGhubX 是一个基于 Tauri 2 的跨平台纯壳视频客户端，不内置任何视频源，支持按需接入 HGhubX v1 插件与 MacCMS/TVBox 站点订阅，覆盖 iOS、Android、macOS、Windows、Linux 等平台。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/home.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/category.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/import.webp"
+      ],
+      "tintColor": "#60CDFF",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "3.6.1",
+          "date": "2026-12-07T07:06:38Z",
+          "localizedDescription": "# HGhubX v3.6.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），为 Android 标准版新增「界面风格」（Material 3 / 经典）实时切换，允许在原生 Material Design 3 与原版 iOS 视觉风格之间免重启自由切换（Android TV 维持 `tv-v3.6.0`，本次未发版）。\n\n## 新增与优化\n1. **Android 端新增「界面风格」（Material 3 / 经典）实时切换（#561）**：在「设置 → 通用 → 界面风格」中提供「Material 3」（默认）与「经典」两档即时切换，无需重启应用；切至「经典」后立即退回纯原版 iOS 视觉、配色、玻璃底栏、返回箭头、开关与加载动画，并自动收起 Material You 动态取色相关选项（原有动态取色、色彩风格与色彩标准偏好保留不删，切回「Material 3」时自动恢复）；选择「经典」后冷启动跳过 MD3 样式表、水波纹与壁纸取色加载，其他平台与 Android TV 不受影响。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3006001`），可从 `v3.6.0`/`v3.5.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录；默认延续 Material 3 风格，可在「设置 → 通用 → 界面风格」随时切回「经典」。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 维持 `tv-v3.6.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #561 标准版 CI #47766242272](https://github.com/zxsos/HGhubX/actions/runs/47766242272)（`Frontend build`、`Rust check and test`、`Browser smoke (1/4)`–`(4/4)`、`Playback (core)`、`Playback (extended)`）、[TV CI #47766242392](https://github.com/zxsos/HGhubX/actions/runs/47766242392) 与 [i18n Packs Check #47766242340](https://github.com/zxsos/HGhubX/actions/runs/47766242340) 全量通过；本地构建产物 Chromium 5 场景模拟验证（默认 Material 3、热切经典、经典冷启零 MD3 样式与 JNI 拉取、热切回 Material 3 按需恢复、iOS 隔离）通过。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.1/HGhubX_3.6.1_ios.ipa",
+          "size": 6761737,
+          "minOSVersion": "15.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.hghubx.app",
+      "title": "HGhubX 3.6.1 · 07 Dec 2026",
+      "identifier": "HGhubX-release-v3.6.1",
+      "caption": "HGhubX 3.6.1 is available.",
+      "date": "2026-12-07T07:06:38Z",
+      "tintColor": "#60CDFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.1"
+    }
+  ]
+}
