@@ -23,11 +23,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.66",
-          "date": "2026-12-06T15:00:56Z",
-          "localizedDescription": "### 新功能\n\n- 竖屏视频和视频详情页之间连贯播放：从详情页点「竖屏」、在竖屏里点「详情」或返回，播放器都不停、不重新加载、不黑屏。在竖屏里滑到别的视频再返回，详情页会接着放那一条。\n- 导航布局：主栏目可以加「消息」和「搜索」。加了「消息」后未读数标在消息上，「搜索」固定在底栏最后。主题包也可以给消息栏目配图标。\n- iPad 和 Duo：设置 › 内容与推荐 › 推荐过滤 里可以选「首页列数」（自动或 2–6 列，窗口变窄时自动减少）。\n\n### 改进\n\n- iPad 默认首页 4 列、动态瀑布流 2 列，原来是 5 列和 3 列。\n- 设置 › 外观与布局 里加回「顶栏渐变模糊」开关。打开后，首页和动态顶栏上的各个按钮各自悬浮，后面的列表渐变模糊。没手动设置过时，iPad 和 Duo 内屏默认打开，手机默认关闭（保持整条磨砂）。\n\n### 修复\n\n- iPad 上顶栏和系统标签栏在同一排时，频道条等横排标签的字不再发糊。\n- 视频页开「播放画面延伸到屏幕边缘」时，顶部阴影从画面最上沿开始画，状态栏下沿不再留一条硬线；返回键和右上角按钮回到同一行。\n- iPad 开「改用侧边栏」后，横屏显示左下角竖栏时，系统顶部标签栏不再一起出现；在视频页上转屏，顶栏也不会盖到视频页上。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.66/LiLite-1.0.66-unsigned.ipa",
-          "size": 35999434,
+          "version": "1.0.67",
+          "date": "2026-12-07T09:32:50Z",
+          "localizedDescription": "### 新功能\n\n- 接力（Handoff）：在 iPhone 上看的视频、番剧、竖屏视频或直播间，可以在 iPad 等另一台设备上从程序坞接着打开，视频从同一进度继续。另一台设备没装轻哩时会打开 bilibili.com 的同一页面。两台设备上的轻哩需要用同一个签名团队签名，接力才能互通。\n- 竖屏视频：点标题会打开简介，有完整标题、播放数、弹幕数、发布日期、BV 号和简介，下面接着是评论，视频照常播放。iPad 上仍是原地展开标题。\n- 设置 › 详情与播放控制 里加了两个开关：\n  - 「离开视频页时恢复亮度」：默认打开，和以前一样。关掉后，在画面上滑动调的亮度离开视频页后保持不变。\n  - 「界面保持竖屏」：默认关闭，只在手机上有。打开后侧躺时首页等页面不跟着转，全屏播放照常横过来。\n\n### 改进\n\n- 合集面板：正在播放的多 P 视频会把分 P 铺成网格，当前这一 P 高亮并滚到中间。标题里本来就带 P 号的，不再显示成「P1 【P1】…」。\n- 听视频：从视频切到听视频几乎立刻出声，从视频当前的位置接着播。\n- 顶栏渐变模糊：参照系统导航栏的柔和边缘重做。浅色下不再像盖了一层灰，深色下不再发黑。\n\n### 修复\n\n- 投币不再弹「非法访问」。投币需要账号完成过「我的 › 移动端授权」，没授权时会提示先去授权。\n- 非全屏播放时，选了字幕却不显示。\n- 扫一扫：扫电视、平板或第三方客户端的登录二维码后卡住，不跳确认页。\n- 换过应用图标后，再选「默认」换不回来。\n- UP 主空间：标签条固定在顶栏下时，顶栏和「主页 / 动态 / 投稿」之间不再夹着一道模糊横条。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.67/LiLite-1.0.67-unsigned.ipa",
+          "size": 37003036,
           "minOSVersion": "17.0"
         }
       ]
@@ -36,14 +36,14 @@
   "news": [
     {
       "appID": "com.liuliuya.PiliNative",
-      "title": "LiLite 1.0.66 · 06 Dec 2026",
-      "identifier": "LiLite-release-v1.0.66",
-      "caption": "LiLite 1.0.66 is available.",
-      "date": "2026-12-06T15:00:56Z",
+      "title": "LiLite 1.0.67 · 07 Dec 2026",
+      "identifier": "LiLite-release-v1.0.67",
+      "caption": "LiLite 1.0.67 is available.",
+      "date": "2026-12-07T09:32:50Z",
       "tintColor": "#14C8F5",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
       "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.66"
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.67"
     }
   ]
 }
