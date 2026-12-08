@@ -1,0 +1,42 @@
+# altgen config for the WCLab AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "huami1314/WCLab"
+
+[source]
+name = "WCLab"
+subtitle = "WCLab AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for WCLab"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/icon.webp"
+website = "https://github.com/huami1314/WCLab"
+tint_color = "#00C060"
+
+[app]
+name = "WCLab"
+bundle_identifier = "com.huami.wclab"
+category = "utilities"
+developer_name = "huami1314"
+subtitle = "在 iPhone 上开关微信灰度实验"
+description = "在 iPhone 上直接开关微信灰度实验，修改微信本地实验缓存，无需注入、重签微信或越狱。使用前请先退出微信并备份数据；修改实验缓存可能导致微信功能异常。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/1.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/2.webp",
+]
+tint_color = "#00C060"
+min_os_version = "16.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): match WCLab release IPAs, not TrollStore .tipa files
+asset_pattern = "WCLab_.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/news.webp"
+
+[output]
+path = "apps.json"

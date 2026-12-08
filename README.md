@@ -396,6 +396,9 @@ Virtual machines for iOS — run Windows, Android and more on your iPhone or iPa
 ### <img src="apps/VRCM/icon.webp" alt="VRCM icon" width="24" align="top"> <a href="https://github.com/vrcm-team/VRCM">VRCM</a>
 Bring your VRChat social life to your phone — friend network, shared history, two-way VRChat+ Gallery and meetup name cards.
 
+### <img src="apps/WCLab/icon.webp" alt="WCLab icon" width="24" align="top"> <a href="https://github.com/huami1314/WCLab">WCLab</a>
+在 iPhone 上开关微信灰度实验 — 修改微信本地实验缓存，无需注入、重签微信或越狱。
+
 ### <img src="apps/WQFiles/icon.webp" alt="WQ Files icon" width="24" align="top"> <a href="https://github.com/kolbicz/WQFiles">WQ Files</a>
 File manager for iOS 26 and 27 (worse_query) — browse other apps' containers, edit plists, hex and SQLite, and back up or clear app data, no jailbreak.
 
