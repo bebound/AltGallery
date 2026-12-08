@@ -24,6 +24,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    outputs:
+      failed_app: ${{ steps.update.outputs.failed_app }}
+      failed_repo: ${{ steps.update.outputs.failed_repo }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -34,6 +37,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
 
       - name: Run update.sh
+        id: update
         run: ./update.sh
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -83,3 +87,34 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: update app sources and proxy mirrors"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  notify:
+    needs: update
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Create issue for failed update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FAILED_APP: ${{ needs.update.outputs.failed_app }}
+          FAILED_REPO: ${{ needs.update.outputs.failed_repo }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title="[CI] Update workflow failed"
+          open_issue="$(gh issue list --repo "$GH_REPO" --state open --limit 1000 --json number,title --jq '[.[] | select(.title == "[CI] Update workflow failed") | .number] | first // empty')"
+          if [[ -n "$open_issue" ]]; then
+            echo "Issue #$open_issue is already open; not creating a duplicate."
+            exit 0
+          fi
+
+          app="${FAILED_APP:-unknown; see workflow log}"
+          repo="unknown; see workflow log"
+          if [[ -n "${FAILED_REPO:-}" ]]; then
+            repo="https://github.com/$FAILED_REPO"
+          fi
+          body="$(printf 'The update workflow failed.\n\nFailed app (when identifiable): %s\nGitHub repo: %s\n\nWorkflow run: %s' "$app" "$repo" "$RUN_URL")"
+          gh issue create --repo "$GH_REPO" --title "$title" --body "$body"

@@ -66,6 +66,22 @@ for app_dir in apps/*/; do
     echo "==> Updating $name"
     if ! (cd "$app_dir" && uvx altgen -c config.toml); then
       if [[ -z "$skip_failures" ]]; then
+        if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+          failed_repo="$(awk '
+            /^\[github\][[:space:]]*$/ { in_github=1; next }
+            /^\[/ { if (in_github) exit; in_github=0 }
+            in_github && /^[[:space:]]*repo[[:space:]]*=/ {
+              sub(/^[[:space:]]*repo[[:space:]]*=[[:space:]]*"/, "")
+              sub(/".*/, "")
+              print
+              exit
+            }
+          ' "$app_dir/config.toml")"
+          {
+            echo "failed_app=${name#apps/}"
+            echo "failed_repo=$failed_repo"
+          } >> "$GITHUB_OUTPUT"
+        fi
         echo "Error: altgen failed for $name — aborting." >&2
         echo "Re-run with --skip-failures (or SKIP_FAILURES=1) to update the other apps anyway." >&2
         exit 1
