@@ -25,11 +25,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.4.8",
-          "date": "2026-12-06T14:02:10Z",
-          "localizedDescription": "- 新增 windows/Linux 平台计算着色器支持以加速超分辨率计算\r\n- 修复 windows 平台 msix 打包格式特定情况下的存储初始化问题\r\n- 修复 Linux 平台多屏输出下的缩放问题",
-          "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.8/Kazumi_ios_2.4.8_no_sign.ipa",
-          "size": 30473508,
+          "version": "2.4.9",
+          "date": "2026-12-07T13:44:44Z",
+          "localizedDescription": "- 新增 android 平台计算着色器支持以加速超分辨率计算\r\n- 优化视频解析器",
+          "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.9/Kazumi_ios_2.4.9_no_sign.ipa",
+          "size": 30514267,
           "minOSVersion": "13.0"
         }
       ]
@@ -38,14 +38,14 @@
   "news": [
     {
       "appID": "com.example.kazumi",
-      "title": "Kazumi 2.4.8 · 06 Dec 2026",
-      "identifier": "Kazumi-release-2.4.8",
-      "caption": "Kazumi 2.4.8 is available.",
-      "date": "2026-12-06T14:02:10Z",
+      "title": "Kazumi 2.4.9 · 07 Dec 2026",
+      "identifier": "Kazumi-release-2.4.9",
+      "caption": "Kazumi 2.4.9 is available.",
+      "date": "2026-12-07T13:44:44Z",
       "tintColor": "#4CAF50",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Predidit/Kazumi/releases/tag/2.4.8"
+      "url": "https://github.com/Predidit/Kazumi/releases/tag/2.4.9"
     }
   ]
 }
