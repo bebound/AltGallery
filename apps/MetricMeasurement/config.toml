@@ -1,0 +1,41 @@
+# altgen config for the MetricMeasurement AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "abooodix0/SysMetricMeasurement"
+
+[source]
+name = "MetricMeasurement"
+subtitle = "MetricMeasurement AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for MetricMeasurement"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MetricMeasurement/icon.webp"
+website = "https://github.com/abooodix0/SysMetricMeasurement"
+tint_color = "#90F0D0"
+
+[app]
+name = "MetricMeasurement"
+bundle_identifier = "com.research.metricmeasurement-poc"
+category = "utilities"
+developer_name = "abooodix0"
+subtitle = "CocoaTop-inspired iOS process monitor"
+description = "A CocoaTop-inspired process monitor for iPhone, showing live device-wide CPU and RAM usage alongside process snapshots from performance traces. Inspect memory, CPU time, thread states, and I/O counters, and share the latest trace; requires iOS 26.0 or later."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MetricMeasurement/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MetricMeasurement/images/main.webp",
+]
+tint_color = "#90F0D0"
+min_os_version = "26.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+asset_pattern = "^MetricMeasurement-v.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MetricMeasurement/images/news.webp"
+
+[output]
+path = "apps.json"

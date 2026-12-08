@@ -258,6 +258,9 @@ iPhone 上的 Windows PC 游戏——未经修改的 x86-64 游戏经 Wine、FEX
 ### <img src="apps/MeloX/icon.webp" alt="MeloX icon" width="24" align="top"> <a href="https://github.com/youshen2/MeloX">MeloX</a>
 使用 SwiftUI 开发的网易云音乐第三方客户端——面向 iPhone、iPad、Mac 与 Apple Watch 的原生播放器。
 
+### <img src="apps/MetricMeasurement/icon.webp" alt="MetricMeasurement icon" width="24" align="top"> <a href="https://github.com/abooodix0/SysMetricMeasurement">MetricMeasurement</a>
+受 CocoaTop 启发的 iOS 进程监视器 — 实时查看 CPU 与内存用量，并检查性能追踪中的进程快照。
+
 ### <img src="apps/MoviePilot-App/icon.webp" alt="MoviePilot icon" width="24" align="top"> <a href="https://github.com/jxxghp/MoviePilot-App">MoviePilot</a>
 MoviePilot 的 iOS 原生客户端——系统原生导航、搜索与快捷面板，业务页面复用 MoviePilot-Frontend，需要 iOS 16+ 和自有 MoviePilot 实例。
 
