@@ -1,6 +1,6 @@
 ---
 name: add-app
-description: Add a new app to the AltGallery repo. When the project already ships its own AltStore source (apps.json), extracts the fields it needs from that source to pre-fill config.toml; otherwise reads the bundle identifier and version metadata out of a release .ipa with tools/ipa_bundle_id.py, verifies the version altgen would derive from the release tag or filename against the ipa and switches to version_source = ipa when they differ, and extracts the icon from that ipa with tools/ipa_icon.py when the repo has no icon (a repo `*.appiconset` wins with its default light `AppIcon.png`, never the dark/tinted variant). Creates apps/<AppName>/, writes config.toml and news.toml, downloads icon + screenshots and converts both to WebP with tools/to_webp.py before rendering the news image, samples a tint color from the icon, renders images/news.webp, generates apps.json with altgen (local verification only), and adds the README "Available Apps" entry. Both apps.json and all-apps.json are generated and committed by the CI workflow — never update or commit them locally. Use whenever the user wants to add a new app / a new IPA source to the gallery.
+description: Add a new app to the AltGallery repo. When the project already ships its own AltStore source (apps.json), extracts the fields it needs from that source to pre-fill config.toml; otherwise reads the bundle identifier and version metadata out of a release .ipa with tools/ipa_bundle_id.py, verifies the version altgen would derive from the release tag or filename against the ipa and switches to version_source = ipa when they differ, and selects an icon in this order: render a complete repo Icon Composer `.icon` bundle with tools/render_icon.py, use a suitable repo raster (default light `AppIcon.png` for `*.appiconset`), or extract from the release ipa with tools/ipa_icon.py. Creates apps/<AppName>/, writes config.toml and news.toml, downloads icon + screenshots and converts both to WebP with tools/to_webp.py before rendering the news image, samples a tint color from the icon, renders images/news.webp, generates apps.json with altgen (local verification only), and adds the README "Available Apps" entry. Both apps.json and all-apps.json are generated and committed by the CI workflow — never update or commit them locally. Use whenever the user wants to add a new app / a new IPA source to the gallery.
 ---
 
 # Adding a New App to AltGallery
@@ -190,16 +190,30 @@ change between apps.
    download the icon and finish the rest of the flow — just remember that the
    screenshots are missing, and output the warning at the end (step 10).
 
-   ⚠️ **When the repo ships an iOS asset catalog, take its default light
-   `AppIcon.png`.** A `*.appiconset` folder (`iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/`
-   or similar) usually holds three 1024x1024 renditions:
-   `AppIcon.png` (default / light), `AppIcon-Dark.png` and
-   `AppIcon-Tinted.png`. Use the plain `AppIcon.png` — that is the icon iOS
-   shows in light mode, and the gallery's cards, README and `news.webp` are all
-   drawn on light backgrounds; the dark or tinted renditions read as a
-   different, washed-out icon there. Download it from the repo (bytes as-is,
-   no re-encoding) instead of extracting from the ipa, which is the *second*
-   choice:
+   ⚠️ **If the repo includes a complete Icon Composer `.icon` bundle, use it
+   first.** Render the bundle with Apple's `ictool` wrapper:
+
+   ```bash
+   uv run tools/render_icon.py /tmp/<AppName>.icon \
+     --appearance light --out apps/<AppName>/icon.png
+   ```
+
+   Use the complete `.icon` directory (`icon.json` plus its `Assets/` tree), not
+   an individual extracted layer. This path requires macOS and Xcode 26 or
+   later; `--design-generation 26` or `27` can select a rendering generation.
+   Convert the rendered PNG in step 3b.
+
+   ⚠️ **If no usable `.icon` bundle is available, use a suitable direct raster
+   from the repo.** When the repo ships an iOS asset catalog, choose its default
+   light `AppIcon.png`. A `*.appiconset` folder
+   (`iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/` or similar) usually
+   holds three 1024x1024 renditions: `AppIcon.png` (default / light),
+   `AppIcon-Dark.png` and `AppIcon-Tinted.png`. Use the plain `AppIcon.png` —
+   that is the icon iOS shows in light mode, and the gallery's cards, README and
+   `news.webp` are all drawn on light backgrounds; the dark or tinted renditions
+   read as a different, washed-out icon there. Download the default raster
+   directly from the repo (bytes as-is, no re-encoding); it is the second
+   choice in the source priority below:
 
    ```bash
    curl -sL -o apps/<AppName>/icon.png \
@@ -208,23 +222,28 @@ change between apps.
 
    A logo is not an icon: a repo `Logo.png` / `icon.svg` is often white-on-
    transparent or a single flat mark, so it disappears on a light card — check
-   it before using it, and prefer the appiconset (or the ipa) when it is.
+   it before using it. If there is no usable `.icon` bundle, prefer the
+   appiconset's default `AppIcon.png` over a logo.
 
-   ⚠️ **If no icon exists in the repo either**, take it from the release ipa
-   (step 2e) — never leave `icon.png` missing, never grab a random web image:
+   ⚠️ **If neither a usable repo `.icon` bundle nor a suitable direct raster
+   exists**, take the icon from the release ipa (step 2e) — never leave
+   `icon.png` missing, never grab a random web image:
+
    ```bash
-   uv run tools/ipa_icon.py /tmp/<AppName>.ipa --out apps/<AppName>/icon.png
+   uv run tools/ipa_icon.py /tmp/<AppName>.ipa \
+     --appearance light --out apps/<AppName>/icon.png
    uv run tools/to_webp.py apps/<AppName>/icon.png      # -> icon.webp (step 3b)
    ```
-   It reads the bundle's loose icons **and** the app's `Assets.car`, so it
-   normally lands on the 1024x1024 artwork even though the bundle itself only
-   ships 120x120/152x152 files. A catalog that carries appearance variants can
-   hand it `AppIcon-Dark.png` instead of the default — open the result and
-   check, and switch to the repo's light `AppIcon.png` when one exists. It
-   prints the size on stderr — if that is below 512px, say so in the final
-   summary, since it looks soft at promo size. Don't
-   run it over a repo icon (`--force` is required, on purpose). AGENTS.md →
-   [Extracting the App Icon from an
+
+   This is the last fallback: `ipa_icon.py` reads the bundle's loose icons and
+   `Assets.car`, usually finding a 1024x1024 raster. Use `--appearance dark` or
+   `--appearance tinted` only when that style is specifically desired. A
+   layered `IconImageStack` is reduced to its packaged static raster here;
+   prefer `render_icon.py` for the full composition whenever the complete repo
+   `.icon` source is available and renderable. It prints the size on stderr —
+   if that is below 512px, say so in the final summary, since it looks soft at
+   promo size. Don't run it over a repo icon (`--force` is required, on
+   purpose). AGENTS.md → [Extracting the App Icon from an
    IPA](../AGENTS.md#extracting-the-app-icon-from-an-ipa).
 
 3b. **Convert the artwork to WebP**
@@ -478,7 +497,7 @@ change between apps.
 - [ ] ipa deleted afterwards
 - [ ] `apps/<AppName>/{config.toml, news.toml, icon.<ext>, images/*}` all present
 - [ ] icon and screenshots converted to WebP (step 3b) **before** rendering news; every `icon_url`, README `src` and `[app] screenshots` entry names the `.webp` file
-- [ ] `icon.webp` from the repo — the default light `AppIcon.png` from a `*.appiconset` when the repo has one — or from the ipa via `tools/ipa_icon.py` when the repo has none (re-check it did not land on `AppIcon-Dark.png`) — size checked, small size reported to the user
+- [ ] `icon.webp` follows the source priority: render a complete repo `.icon` bundle with `tools/render_icon.py`; otherwise use a suitable repo raster (default light `AppIcon.png` from a `*.appiconset`); otherwise extract from the ipa with `tools/ipa_icon.py` — re-check it did not land on `AppIcon-Dark.png`, check size, and report a small icon to the user
 - [ ] icon/screenshots hosted locally and referenced via `bebound/AltGallery` raw URLs (never the source's remote URLs)
 - [ ] only iPhone-sized screenshots downloaded (portrait, ratio ~1.7–2.2) — filtered by pixel dimensions, never by viewing the images
 - [ ] screenshots neither analyzed nor cropped nor culled; every candidate kept under its original stem (now `.webp`) and listed for the user to pick and rename

@@ -425,6 +425,7 @@ AltGallery/
 ├── tools/                # helper scripts (uv scripts; run with `uv run tools/<name>.py`)
 │   ├── render_news.py    # shared news-image renderer
 │   ├── ipa_icon.py       # extract the app icon from a release .ipa
+│   ├── render_icon.py    # render an Icon Composer .icon source with ictool
 │   └── ipa_bundle_id.py  # read bundle id / version from a release .ipa
 ├── apps/                 # one folder per app
 │   └── <AppName>/

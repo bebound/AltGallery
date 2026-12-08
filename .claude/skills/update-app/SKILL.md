@@ -108,16 +108,27 @@ which app was meant.
      agreement → the default, with no `version_source`. Never fake a match by
      rewriting the tag, `strip_v_prefix`, or `version_pattern`. Keep the ipa
      until the icon decision below is settled, then delete it.
-   - **Icon:** prefer the new repo's artwork (repo, README, `assets/`, or its
-     AltStore source). When the new repo has a `*.appiconset`
-     (`iosApp/.../Assets.xcassets/AppIcon.appiconset/`), take its **default
-     light `AppIcon.png`**, not the `AppIcon-Dark.png` / `AppIcon-Tinted.png`
-     appearance variants — see `/add-app` step 3, which spells the rule and the
-     download out; the same applies to a repo `Logo.png` that is white-on-
-     transparent. If the new repo has none, keep the existing `icon.webp` — it
-     is still the app's artwork — rather than falling back to the small loose
-     ipa icon; only use `uv run tools/ipa_icon.py` when the existing icon is
-     missing or obviously stale (then convert it too).
+   - **Icon:** follow the same three-source order as `/add-app`:
+     1. If the new repo includes a complete Icon Composer `.icon` bundle, render
+        it with `uv run tools/render_icon.py /path/to/Name.icon --appearance light --out apps/<NewName>/icon.png`.
+        Keep the full bundle, including `icon.json` and `Assets/`; this requires
+        macOS and Xcode 26 or later.
+     2. If no usable `.icon` bundle exists, use a suitable raster from the new
+        repo, README, `assets/`, or its AltStore source. For a `*.appiconset`,
+        choose the default light `AppIcon.png`, not the Dark/Tinted variants;
+        treat a white-on-transparent logo as a logo, not an app icon.
+     3. If neither repo source exists, use the already-downloaded release ipa:
+        ```bash
+        uv run tools/ipa_icon.py /tmp/<NewName>.ipa \
+          --appearance light --out apps/<NewName>/icon.png
+        ```
+
+        This selects a packaged static raster, not the full Icon Composer layer
+        rendering. Convert it to WebP as in `/add-app` step 3b.
+
+     If all three sources fail and the existing `icon.webp` is still valid,
+     keep it rather than leaving the migration without an icon; otherwise
+     report the extraction failure.
    - **Screenshots:** download the new repo's screenshots when it has them;
      otherwise keep the existing local screenshots (still valid, already
      hosted here). If there are none at all, warn at the end exactly as

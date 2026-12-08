@@ -425,6 +425,7 @@ AltGallery/
 ├── tools/                # 辅助脚本（uv script，用 `uv run tools/<name>.py` 运行）
 │   ├── render_news.py    # 共享资讯图片渲染器
 │   ├── ipa_icon.py       # 从 Release .ipa 中提取应用图标
+│   ├── render_icon.py    # 使用 ictool 渲染 Icon Composer .icon 源文件
 │   └── ipa_bundle_id.py  # 从 Release .ipa 中读取 bundle id / 版本
 ├── apps/                 # 每个应用一个文件夹
 │   └── <AppName>/

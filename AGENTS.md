@@ -484,19 +484,60 @@ binary really needs, and it may contradict `config.toml`.
 
 ## Extracting the App Icon from an IPA
 
-Only when the project has **no** icon to download (nothing in the repo, README,
-`assets/`, or its AltStore source):
+Use image sources in this order:
+
+1. **Icon Composer source:** when the repo includes a complete `.icon` bundle
+   (`icon.json` plus its `Assets/` directory), render it with Apple's `ictool`
+   wrapper:
+
+   ```bash
+   uv run tools/render_icon.py /tmp/<AppName>.icon --appearance light \
+     --out apps/<AppName>/icon.png
+   ```
+
+   This needs macOS and Xcode 26 or later. `--design-generation 26` or `27`
+   selects a renderer generation; otherwise `ictool` uses its current default.
+2. **Direct repo raster:** if no usable `.icon` bundle is available, use a
+   suitable icon image from the upstream repo, README, `assets/`, or its
+   AltStore source. For an app asset catalog, prefer the default light
+   `AppIcon.png` over Dark/Tinted variants.
+3. **IPA fallback:** use `ipa_icon.py`. When the IPA contains an
+   `IconImageStack` and the upstream repo has a matching `.icon` bundle, the
+   tool renders that source with `render_icon.py`; if rendering or source
+   matching fails, it searches for a raster icon in the upstream repo instead
+   of using the IPA's static IconImageStack rendition. If neither repo source
+   is usable, it exits without writing an icon. Without a stack, it extracts
+   the packaged raster. If that raster is below 1024×1024, it also searches
+   the upstream repo for a larger square icon. Pass `--repo owner/repo`, or save
+   under an app folder whose `config.toml` has `[github].repo`:
+
+   ```bash
+   uv run tools/ipa_icon.py App.ipa --list --appearance light
+   uv run tools/ipa_icon.py App.ipa --appearance light --repo owner/repo \
+     --out apps/<AppName>/icon.png
+   uv run tools/ipa_icon.py App.ipa --appearance dark --repo owner/repo \
+     --out /tmp/icon-dark.png
+   ```
+
+   Repository lookup uses the GitHub API and honors `GITHUB_TOKEN` when set.
+
+Convert the selected icon to WebP after choosing its source:
 
 ```bash
-uv run tools/ipa_icon.py App.ipa --list                     # candidates: size + file name
-uv run tools/ipa_icon.py App.ipa --out apps/<AppName>/icon.png
 uv run tools/to_webp.py apps/<AppName>/icon.png             # store it as icon.webp
 ```
 
-Takes the largest icon the bundle lists (`CFBundleIcons`/`CFBundleIconFiles`,
+The IPA fallback filters and ranks icon candidates from the bundle (`CFBundleIcons`/`CFBundleIconFiles`,
 matched against `<Entry>@2x.png` / `@3x` / `~ipad` files, plus any
 `*icon*.png`); nested `PlugIns/`/`Watch/` bundles are ignored, so a Watch
-app's bigger icon never wins. It also reads the app's **`Assets.car`**, the
+app's bigger icon never wins. By default, the extractor selects the light
+(`UIAppearanceAny`) rendition. Use `--appearance dark` or `--appearance tinted`
+to request those variants; missing variants fall back to light/Any and then a
+neutral legacy icon. When Apple appearance metadata is absent, common `light`,
+`dark`, and `tinted` filename suffixes are also honored. `--list` labels candidates and marks the one selected for
+the requested mode.
+
+The IPA fallback also reads the app's **`Assets.car`**, the
 compiled asset catalog — that is where the 1024x1024 ("marketing") artwork
 usually lives, as LZFSE-compressed raw pixels rather than an image, while the
 bundle only carries 120/152 loose files. The catalog is a BOMStore whose block
@@ -505,6 +546,22 @@ decompresses the LZFSE streams and re-encodes them as a standard PNG. It
 prefers square renditions named like an icon, because a catalog also holds
 launch images and other artwork. Writes the raw square artwork — `render_news.py`
 rounds it at draw time — and refuses to overwrite an icon without `--force`.
+
+When an IPA's `Assets.car` contains a rendition ending in `.iconstack`,
+`ipa_icon.py` marks it as an `IconImageStack`. With a matching upstream `.icon`
+bundle, it renders the appropriate appearance with Apple's `ictool`; if the
+source is absent or rendering fails, it searches the repo for a raster icon and
+refuses to use the IPA's static stack rendition. This signal identifies layered
+Icon Composer icons, but does not by itself guarantee that the upstream source
+bundle or a suitable repo raster is present.
+
+For any selected icon smaller than 1024×1024, `ipa_icon.py` searches likely
+`AppIcon`/`icon` image paths in the upstream repository and adopts the largest
+square raster it can validate when that image is larger than the IPA rendition.
+The search is best-effort and name-based; review the result before replacing a
+catalog icon. The device can still apply appearance- and system-dependent
+behavior dynamically. AltGallery's `tint_color` is unrelated to the user's Home
+Screen tint.
 
 Apple's **CgBI** PNGs (BGRA, premultiplied, raw-deflate) break Pillow, so the
 tool decodes them to a standard PNG that `render_news.py` can read; plain

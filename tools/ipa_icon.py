@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["lzfse"]
+# dependencies = ["lzfse", "pillow>=12.3.0"]
 # ///
 """Extract the app icon from an .ipa (iOS app archive).
 
@@ -26,13 +26,30 @@ Candidates come from two places:
 
   Decoding LZFSE uses the [`lzfse`](https://pypi.org/project/lzfse/) package,
   which wraps Apple's reference implementation and builds everywhere, so the
-  catalog is readable on any platform. It is the script's only dependency and
-  is declared in the inline metadata below, so `uv run` installs it — which is
-  how the tools in this repo are always run.
+  catalog is readable on any platform. `lzfse` decodes the catalog and Pillow
+  validates repository images; both dependencies are declared below and
+  installed by `uv run`.
 
-**The largest candidate wins** (by pixels, then file size). The winner is
-written as a flat square PNG — store icons are flat square artwork;
-tools/render_news.py applies the rounded mask when it draws.
+**Automatic source selection:** `--repo owner/repo` (or the `[github].repo`
+in a config beside `--out`) lets the tool inspect the upstream repository. If
+the IPA contains a layered `IconImageStack`, it finds the matching complete
+`.icon` source bundle and renders it with `tools/render_icon.py` and Apple's
+`ictool`. If there is no stack, the selected raster is extracted directly from
+the IPA. Whenever that raster is smaller than 1024x1024, the tool also looks
+for a larger square icon image in the repository and uses it when found. If a
+stacked icon cannot be rendered, the tool searches the repo's raster assets
+instead of using the IPA's static stack raster; if neither repo source is
+usable, it exits without writing an icon. Missing repo sources, API failures,
+or unavailable Xcode are reported.
+
+A layered `IconImageStack` is rendered by iOS with appearance-specific and
+system-dependent materials (including Liquid Glass highlights). A packaged
+static raster cannot reproduce all of that live system rendering; an original
+`.icon` bundle is required for the closest static composition. AltGallery's
+`tint_color` is unrelated to the user's Home Screen tint.
+
+The selected raster is written as a flat square PNG — store icons are square
+artwork; tools/render_news.py applies the rounded mask when it draws.
 
 Apple ships many icons as **CgBI** PNGs (iPhone-optimized: BGRA channel order,
 premultiplied alpha, raw-deflate IDAT). Pillow cannot read them ("broken data
@@ -41,10 +58,11 @@ the result is directly usable by Pillow (render_news.py) — no `sips` needed.
 Standard PNGs and JPEGs are copied byte-for-byte.
 
 Usage (uv reads the inline PEP 723 metadata):
-  uv run tools/ipa_icon.py App.ipa                          # -> ./icon.png
-  uv run tools/ipa_icon.py App.ipa --out apps/Foo/icon.png   # where the gallery keeps it
-  uv run tools/ipa_icon.py App.ipa --list                    # just list the candidates
-  uv run tools/ipa_icon.py App.ipa --out icon.png --force    # overwrite an existing file
+  uv run tools/ipa_icon.py App.ipa --out apps/Foo/icon.png       # infer repo from apps/Foo/config.toml
+  uv run tools/ipa_icon.py App.ipa --repo owner/repo --out icon.png
+  uv run tools/ipa_icon.py App.ipa --appearance dark --repo owner/repo
+  uv run tools/ipa_icon.py App.ipa --list --appearance dark
+  uv run tools/ipa_icon.py App.ipa --out icon.png --force       # overwrite an existing file
 
 Stdout is the written path alone, so it stays scriptable; everything else goes
 to stderr. Exit code: 0 on success, 1 when the ipa has no usable icon, the
@@ -54,16 +72,27 @@ output exists and `--force` was not given, or the file cannot be read.
 from __future__ import annotations
 
 import argparse
+import base64
+import io
+import json
+import os
 import re
 import struct
 import sys
+import tempfile
+import tomllib
+import urllib.error
+import urllib.parse
+import urllib.request
 import zlib
 import zipfile
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import lzfse
+from PIL import Image
 
+from render_icon import IconRenderError, render_icon
 from ipa_bundle_id import IpaError, find_main_app
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
@@ -79,6 +108,27 @@ CAR_RENDITION_MAGIC = b"ISTC"
 CAR_STREAM_MAGIC = b"bvx2"
 CAR_FRAME_MAGIC = b"KCBC"
 CAR_CHANNELS = {b"BGRA": 4, b"RGBA": 4, b"ARGB": 4, b"ABGR": 4}
+ICON_APPEARANCES = (
+    ("UIAppearanceAny", "any"),
+    ("UIAppearanceDark", "dark"),
+    ("ISAppearanceTintable", "tinted"),
+)
+APPEARANCE_PREFERENCES = {
+    "light": ("any", "neutral"),
+    "dark": ("dark", "any", "neutral"),
+    "tinted": ("tinted", "any", "neutral"),
+}
+APPEARANCE_LABELS = {
+    "any": "light/Any",
+    "dark": "dark",
+    "tinted": "tinted",
+    "neutral": "neutral",
+}
+GITHUB_API = "https://api.github.com"
+REPO_FILE_LIMIT = 20 * 1024 * 1024
+REPO_ICON_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
+REPO_ICON_SKIP_PARTS = {"dark", "tinted", "alternate", "screenshots", "previews", "marketing", "banner", "backup", "old"}
+MAX_REPO_ICON_CANDIDATES = 12
 
 
 class IconError(IpaError):
@@ -95,6 +145,7 @@ class Candidate:
     size: int  # bytes it occupies in the ipa
     source: str  # "file" or "car"
     offset: int = 0  # block offset of the rendition inside Assets.car
+    appearance: str = "neutral"  # "any", "dark", "tinted", or unqualified/neutral
 
     @property
     def label(self) -> str:
@@ -391,8 +442,24 @@ def _encode_png(width: int, height: int, pixels: bytes, image_format: bytes) -> 
     )
 
 
-def _car_candidates(car: bytes) -> list[Candidate]:
-    """The catalog's square, data-bearing image renditions, as icon candidates.
+def _car_appearance(name: str) -> str:
+    """The compiled appearance encoded in metadata or an icon filename."""
+    folded = name.casefold()
+    for marker, appearance in ICON_APPEARANCES:
+        if marker.casefold() in folded:
+            return appearance
+    stem = folded.rsplit(".", 1)[0]
+    if re.search(r"light(?=$|[-_.@0-9])", stem):
+        return "any"
+    if re.search(r"dark(?=$|[-_.@0-9])", stem):
+        return "dark"
+    if re.search(r"tinted(?=$|[-_.@0-9])", stem):
+        return "tinted"
+    return "neutral"
+
+
+def _car_candidates(car: bytes) -> tuple[list[Candidate], bool]:
+    """Return data-bearing image renditions and whether a layered icon exists.
 
     Only square renditions are considered (a catalog also holds launch images
     and other artwork that would win on pixel count alone), and only those that
@@ -400,20 +467,50 @@ def _car_candidates(car: bytes) -> list[Candidate]:
     icon size that the bundle ships as a loose file instead.
     """
     candidates: list[Candidate] = []
-    for name, width, height, image_format, offset, length in _car_renditions(car):
+    renditions = list(_car_renditions(car))
+    has_icon_stack = any(name.casefold().endswith(".iconstack") for name, *_ in renditions)
+    if has_icon_stack:
+        print(
+            "note: Assets.car contains a layered IconImageStack; its packaged raster "
+            "may not include all appearance-dependent effects",
+            file=sys.stderr,
+        )
+    for name, width, height, image_format, offset, length in renditions:
         if not width or width != height or image_format not in CAR_CHANNELS:
             continue
         block = car[offset : offset + length]
         if CAR_STREAM_MAGIC not in block and CAR_FRAME_MAGIC not in block:
             continue
         candidates.append(
-            Candidate(name or "unnamed rendition", width, height, length, "car", offset)
+            Candidate(
+                name or "unnamed rendition",
+                width,
+                height,
+                length,
+                "car",
+                offset,
+                _car_appearance(name),
+            )
         )
-    return candidates
+    return candidates, has_icon_stack
 
 
-def find_icons(path: Path) -> tuple[str, list[Candidate]]:
-    """Candidate icons in the ipa's main bundle, largest first."""
+def select_icon(candidates: list[Candidate], appearance: str) -> Candidate:
+    """Choose the best candidate for a requested iOS icon appearance.
+
+    Appearance choice is a separate tier from the existing size/name ranking:
+    exact variants win, followed by light/Any and then appearance-neutral icons.
+    If the catalog only has an unrecognized appearance, retain the old ranking.
+    """
+    for preferred in APPEARANCE_PREFERENCES[appearance]:
+        matches = [candidate for candidate in candidates if candidate.appearance == preferred]
+        if matches:
+            return max(matches, key=lambda candidate: candidate.rank)
+    return max(candidates, key=lambda candidate: candidate.rank)
+
+
+def find_icons_with_metadata(path: Path) -> tuple[str, list[Candidate], bool]:
+    """Candidate icons and layered-icon status from the ipa's main bundle."""
     if not path.is_file():
         raise IconError("no such file")
 
@@ -422,6 +519,7 @@ def find_icons(path: Path) -> tuple[str, list[Candidate]]:
     entries = {ICON_SUFFIX.sub("", name).casefold() for name in _icon_entries(info)}
 
     candidates: list[Candidate] = []
+    has_icon_stack = False
     with zipfile.ZipFile(path) as archive:
         for name in archive.namelist():
             # Only the bundle root: nested PlugIns/*.appex and Watch/*.app carry
@@ -446,7 +544,8 @@ def find_icons(path: Path) -> tuple[str, list[Candidate]]:
         car_name = f"{prefix}Assets.car"
         if car_name in archive.namelist():
             try:
-                candidates += _car_candidates(archive.read(car_name))
+                car_candidates, has_icon_stack = _car_candidates(archive.read(car_name))
+                candidates += car_candidates
             except IconError as exc:
                 print(f"note: Assets.car skipped — {exc}", file=sys.stderr)
 
@@ -456,6 +555,12 @@ def find_icons(path: Path) -> tuple[str, list[Candidate]]:
             "rendition in Assets.car; look in the project's repo"
         )
     candidates.sort(key=lambda item: item.rank, reverse=True)
+    return app_name, candidates, has_icon_stack
+
+
+def find_icons(path: Path) -> tuple[str, list[Candidate]]:
+    """Candidate icons in the ipa's main bundle, largest first."""
+    app_name, candidates, _ = find_icons_with_metadata(path)
     return app_name, candidates
 
 
@@ -473,59 +578,469 @@ def read_icon(path: Path, app_name: str, candidate: Candidate) -> bytes:
     return decode_cgbi(data) if _is_cgbi(data) else data
 
 
-def _report_candidates(candidates: list[Candidate]) -> None:
+class RepositoryError(Exception):
+    """An upstream repository has no usable icon source or could not be read."""
+
+
+def _github_json(url: str, token: str | None) -> dict:
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "AltGallery-ipa-icon/1.0",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            raw = response.read(64 * 1024 * 1024 + 1)
+    except (OSError, urllib.error.URLError) as exc:
+        raise RepositoryError(f"GitHub request failed: {exc}") from exc
+    if len(raw) > 64 * 1024 * 1024:
+        raise RepositoryError("GitHub response exceeded the 64 MiB safety limit")
+    try:
+        value = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise RepositoryError(f"GitHub returned invalid JSON: {exc}") from exc
+    if not isinstance(value, dict):
+        raise RepositoryError("GitHub returned an unexpected response")
+    if "message" in value and "tree" not in value and "content" not in value:
+        raise RepositoryError(str(value["message"]))
+    return value
+
+
+def _repo_snapshot(repo: str, token: str | None) -> dict:
+    """Fetch one default-branch tree and pin later blob reads to its commit."""
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
+        raise RepositoryError("repository must be written as owner/repo")
+    owner, name = repo.split("/", 1)
+    base = f"{GITHUB_API}/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}"
+    repository = _github_json(base, token)
+    branch = repository.get("default_branch")
+    if not isinstance(branch, str) or not branch:
+        raise RepositoryError("repository has no default branch")
+    commit = _github_json(f"{base}/commits/{urllib.parse.quote(branch, safe='')}", token)
+    revision = commit.get("sha")
+    if not isinstance(revision, str):
+        raise RepositoryError("could not resolve the repository's default-branch commit")
+    tree = _github_json(f"{base}/git/trees/{revision}?recursive=1", token)
+    if tree.get("truncated"):
+        raise RepositoryError("GitHub truncated the repository tree; source search is incomplete")
+    raw_entries = tree.get("tree")
+    if not isinstance(raw_entries, list):
+        raise RepositoryError("GitHub did not return a repository file tree")
+    entries = [entry for entry in raw_entries if isinstance(entry, dict) and entry.get("type") == "blob"]
+    return {"repo": repo, "revision": revision, "files": {entry["path"]: entry for entry in entries if isinstance(entry.get("path"), str)}}
+
+
+def _github_blob(snapshot: dict, entry: dict, token: str | None, limit: int = REPO_FILE_LIMIT) -> bytes:
+    size = entry.get("size")
+    if not isinstance(size, int) or size < 0 or size > limit:
+        raise RepositoryError(f"repository file exceeds the {limit // (1024 * 1024)} MiB limit")
+    repo = snapshot["repo"]
+    owner, name = repo.split("/", 1)
+    blob_sha = entry.get("sha")
+    if not isinstance(blob_sha, str):
+        raise RepositoryError("repository tree entry has no blob ID")
+    path = entry.get("path")
+    revision = snapshot.get("revision")
+    if not isinstance(path, str) or not isinstance(revision, str):
+        raise RepositoryError("repository tree entry is missing its path or revision")
+    raw_url = (
+        f"https://raw.githubusercontent.com/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}"
+        f"/{revision}/{urllib.parse.quote(path, safe='/')}"
+    )
+    try:
+        request = urllib.request.Request(raw_url, headers={"User-Agent": "AltGallery-ipa-icon/1.0"})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            data = response.read(limit + 1)
+        if len(data) > limit:
+            raise RepositoryError(f"repository file exceeds the {limit // (1024 * 1024)} MiB limit")
+        return data
+    except RepositoryError:
+        raise
+    except (OSError, urllib.error.URLError):
+        pass
+
+    url = f"{GITHUB_API}/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(name)}/git/blobs/{blob_sha}"
+    headers = {
+        "Accept": "application/vnd.github.raw",
+        "User-Agent": "AltGallery-ipa-icon/1.0",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            data = response.read(limit * 2 + 1)
+            content_type = response.headers.get_content_type()
+    except (OSError, urllib.error.URLError) as exc:
+        raise RepositoryError(f"could not download repository file {path}: {exc}") from exc
+    if content_type == "application/json":
+        try:
+            value = json.loads(data)
+        except json.JSONDecodeError:
+            value = None
+        if isinstance(value, dict) and value.get("encoding") == "base64" and isinstance(value.get("content"), str):
+            try:
+                data = base64.b64decode(value["content"])
+            except (ValueError, base64.binascii.Error) as exc:
+                raise RepositoryError(f"could not decode repository file {entry.get('path', 'unknown')}") from exc
+    if len(data) > limit:
+        raise RepositoryError(f"repository file exceeds the {limit // (1024 * 1024)} MiB limit")
+    return data
+
+
+def _normalize_icon_name(value: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", value.casefold())
+
+
+def _primary_icon_name(info: dict) -> str | None:
+    for key in ("CFBundleIcons", "CFBundleIcons~ipad"):
+        icons = info.get(key)
+        if isinstance(icons, dict):
+            primary = icons.get("CFBundlePrimaryIcon")
+            if isinstance(primary, dict) and isinstance(primary.get("CFBundleIconName"), str):
+                return primary["CFBundleIconName"]
+    value = info.get("CFBundleIconName")
+    return value if isinstance(value, str) else None
+
+
+def _icon_source_root(snapshot: dict, info: dict, app_name: str) -> str | None:
+    icon_json_paths = [
+        path for path in snapshot["files"]
+        if path.endswith(".icon/icon.json")
+    ]
+    roots = [path[: -len("/icon.json")] for path in icon_json_paths]
+    if not roots:
+        return None
+    icon_name = _primary_icon_name(info)
+    wanted = _normalize_icon_name(icon_name) if icon_name else ""
+    app = _normalize_icon_name(app_name)
+    scored: list[tuple[int, str]] = []
+    for root in roots:
+        base = PurePosixPath(root).name.removesuffix(".icon")
+        folded = _normalize_icon_name(base)
+        score = 0
+        if wanted and folded == wanted:
+            score = 100
+        elif app and folded == app:
+            score = 80
+        elif wanted and (folded in wanted or wanted in folded):
+            score = 60
+        if "beta" in _normalize_icon_name(str(info.get("CFBundleIdentifier", ""))) and "beta" in folded:
+            score += 20
+        scored.append((score, root))
+    scored.sort(reverse=True)
+    if scored and scored[0][0] > 0 and (len(scored) == 1 or scored[0][0] > scored[1][0]):
+        return scored[0][1]
+    if len(scored) == 1:
+        return scored[0][1]
+    return None
+
+
+def _render_repo_icon(
+    snapshot: dict,
+    root: str,
+    token: str | None,
+    appearance: str,
+    design_generation: int | None,
+) -> bytes:
+    """Download a complete .icon source into an isolated temp dir and render it."""
+    with tempfile.TemporaryDirectory(prefix="altgallery-icon-source-") as temp:
+        temp_dir = Path(temp)
+        bundle = temp_dir / "source.icon"
+        bundle.mkdir()
+        prefix = root + "/"
+        entries = [
+            entry for path, entry in snapshot["files"].items()
+            if path.startswith(prefix)
+        ]
+        if not entries:
+            raise RepositoryError(f"no files found under {root}")
+        total = 0
+        for entry in entries:
+            path = PurePosixPath(entry["path"])
+            relative = path.relative_to(PurePosixPath(root))
+            if path.is_absolute() or any(part in ("", ".", "..") for part in relative.parts):
+                raise RepositoryError("repository icon source contains an unsafe path")
+            data = _github_blob(snapshot, entry, token)
+            total += len(data)
+            if total > 100 * 1024 * 1024:
+                raise RepositoryError("Icon Composer source exceeds the 100 MiB safety limit")
+            output = bundle.joinpath(*relative.parts)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_bytes(data)
+        if not (bundle / "icon.json").is_file():
+            raise RepositoryError("downloaded Icon Composer source is missing icon.json")
+        rendered = temp_dir / "rendered.png"
+        try:
+            render_icon(
+                bundle,
+                rendered,
+                appearance=appearance,
+                design_generation=design_generation,
+            )
+        except IconRenderError as exc:
+            raise RepositoryError(f"Icon Composer rendering failed: {exc}") from exc
+        return rendered.read_bytes()
+
+
+def _repo_raster_rank(path: str, icon_name: str | None) -> int | None:
+    image_path = PurePosixPath(path)
+    if image_path.suffix.casefold() not in REPO_ICON_EXTENSIONS:
+        return None
+    parts = {part.casefold() for part in image_path.parts}
+    if parts & REPO_ICON_SKIP_PARTS:
+        return None
+    stem = image_path.stem.casefold()
+    if re.search(r"(?:^|[-_ .])(dark|tinted|alternate|preview)(?:$|[-_ .])", stem):
+        return None
+    if "icon" not in stem:
+        return None
+    wanted = _normalize_icon_name(icon_name) if icon_name else ""
+    normalized = _normalize_icon_name(image_path.stem)
+    score = 50
+    if wanted and normalized == wanted:
+        score = 100
+    elif "appicon" in normalized:
+        score = 80
+    if any(part.endswith(".appiconset") for part in parts):
+        score += 10
+    return score
+
+
+def _repository_raster(
+    snapshot: dict,
+    icon_name: str | None,
+    current_size: tuple[int, int],
+    token: str | None,
+) -> tuple[bytes, tuple[int, int], str] | None:
+    """Find a larger square raster icon in likely AppIcon paths."""
+    ranked = []
+    for path, entry in snapshot["files"].items():
+        score = _repo_raster_rank(path, icon_name)
+        size = entry.get("size", 0)
+        if score is not None and isinstance(size, int) and size <= REPO_FILE_LIMIT:
+            ranked.append((score, size, path, entry))
+    ranked.sort(key=lambda item: (item[0], item[1]), reverse=True)
+
+    larger: list[tuple[int, int, bytes, str]] = []
+    for score, _size, path, entry in ranked[:MAX_REPO_ICON_CANDIDATES]:
+        try:
+            data = _github_blob(snapshot, entry, token)
+            if _is_cgbi(data):
+                data = decode_cgbi(data)
+            with Image.open(io.BytesIO(data)) as source:
+                source.load()
+                width, height = source.size
+                if width != height or width <= current_size[0] or width > 8192:
+                    continue
+                profile = source.info.get("icc_profile")
+                image = source.convert("RGBA" if source.mode in ("RGBA", "LA", "PA") or "transparency" in source.info else "RGB")
+                output = io.BytesIO()
+                options = {"icc_profile": profile} if profile else {}
+                image.save(output, format="PNG", **options)
+            larger.append((width * height, score, output.getvalue(), path))
+        except (RepositoryError, OSError, ValueError, Image.DecompressionBombError) as exc:
+            print(f"note: skipping repo icon candidate {path}: {exc}", file=sys.stderr)
+    if not larger:
+        return None
+    _pixels, _score, data, path = max(larger, key=lambda item: (item[0], item[1]))
+    with Image.open(io.BytesIO(data)) as image:
+        return data, image.size, path
+
+
+def _configured_repo(output: Path) -> str | None:
+    config_path = output.parent / "config.toml"
+    if not config_path.is_file():
+        return None
+    try:
+        with config_path.open("rb") as stream:
+            config = tomllib.load(stream)
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        print(f"warning: cannot read {config_path}: {exc}", file=sys.stderr)
+        return None
+    github = config.get("github")
+    value = github.get("repo") if isinstance(github, dict) else None
+    return value if isinstance(value, str) else None
+
+
+def _report_candidates(
+    candidates: list[Candidate], selected: Candidate, requested_appearance: str
+) -> None:
     for candidate in candidates:
+        marker = "*" if candidate is selected else " "
         print(
-            f"{candidate.width}x{candidate.height}\t{candidate.size:>9} bytes\t{candidate.label}",
+            f"{marker} {candidate.width}x{candidate.height}\t{candidate.appearance:<7}"
+            f"\t{candidate.size:>9} bytes\t{candidate.label}",
             file=sys.stderr,
         )
+    selected_label = APPEARANCE_LABELS.get(selected.appearance, selected.appearance)
+    if selected.appearance != APPEARANCE_PREFERENCES[requested_appearance][0]:
+        print(
+            f"note: no {requested_appearance} rendition selected; using "
+            f"{selected_label} instead",
+            file=sys.stderr,
+        )
+    print("note: * marks the candidate selected for --appearance", file=sys.stderr)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Extract the app icon from an .ipa (largest icon, bundle file or Assets.car).",
-        epilog="Stdout is the written path alone; candidate details go to stderr.",
+        description="Extract an IPA icon, rendering Icon Composer sources or upgrading small icons when possible.",
+        epilog=(
+            "Pass --repo owner/repo, or save under an app folder with config.toml. "
+            "GitHub API authentication uses GITHUB_TOKEN when set."
+        ),
     )
     parser.add_argument("ipa", type=Path, help="path to an .ipa file")
-    parser.add_argument("--out", type=Path, default=Path("icon.png"), help="output file (default: ./icon.png)")
-    parser.add_argument("--list", action="store_true", help="list the candidate icons and exit")
+    parser.add_argument("--out", type=Path, default=Path("icon.png"), help="output PNG (default: ./icon.png)")
+    parser.add_argument("--repo", help="upstream GitHub repository (owner/repo); otherwise inferred from adjacent config.toml")
+    parser.add_argument("--list", action="store_true", help="list IPA icon candidates and detect IconImageStack")
+    parser.add_argument(
+        "--appearance",
+        choices=tuple(APPEARANCE_PREFERENCES),
+        default="light",
+        help="appearance to render or select (default: light)",
+    )
+    parser.add_argument(
+        "--design-generation",
+        type=int,
+        choices=(26, 27),
+        help="Icon Composer generation for rendering (default: ictool's current default)",
+    )
     parser.add_argument("--force", action="store_true", help="overwrite the output file if it exists")
     args = parser.parse_args(argv)
 
+    if args.repo and not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", args.repo):
+        parser.error("--repo must be written as owner/repo")
+
     try:
-        app_name, candidates = find_icons(args.ipa)
-        _report_candidates(candidates)
+        app_name, candidates, has_icon_stack = find_icons_with_metadata(args.ipa)
+        best = select_icon(candidates, args.appearance)
+        _report_candidates(candidates, best, args.appearance)
+        if has_icon_stack:
+            print("note: will try the matching repo .icon source when repo details are available", file=sys.stderr)
         if args.list:
             return 0
 
         out: Path = args.out
         if out.exists() and not args.force:
-            print(
-                f"error: {out} already exists — pass --force to replace it (the repo "
-                "icon may be better than the ipa's, check both)",
-                file=sys.stderr,
-            )
+            print(f"error: {out} already exists — pass --force to replace it", file=sys.stderr)
             return 1
 
-        best = candidates[0]
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_bytes(read_icon(args.ipa, app_name, best))
+        _, info = find_main_app(args.ipa)
+        repo = args.repo or _configured_repo(out)
+        token = os.environ.get("GITHUB_TOKEN")
+        needs_repo = has_icon_stack or best.width < 1024 or best.height < 1024
+        snapshot = None
+        if needs_repo and repo:
+            try:
+                snapshot = _repo_snapshot(repo, token)
+            except RepositoryError as exc:
+                if has_icon_stack:
+                    print(f"error: cannot inspect {repo}: {exc}; refusing to use the IPA's static stack raster", file=sys.stderr)
+                    return 1
+                print(f"warning: cannot inspect {repo}: {exc}; using the IPA icon", file=sys.stderr)
+        elif needs_repo:
+            message = (
+                "IconImageStack requires a source repo; pass --repo owner/repo or use an output "
+                "folder with config.toml"
+                if has_icon_stack
+                else "no upstream repo supplied or inferred; pass --repo owner/repo to search for a larger icon"
+            )
+            if has_icon_stack:
+                print(f"error: {message}", file=sys.stderr)
+                return 1
+            print(f"note: {message}", file=sys.stderr)
+
+        icon_data: bytes | None = None
+        dimensions = (best.width, best.height)
         origin = (
             f"{app_name}.app/Assets.car: {best.name}"
             if best.source == "car"
             else f"{app_name}.app/{best.name}"
         )
-        print(f"wrote {out} ({best.width}x{best.height}, from {origin})", file=sys.stderr)
-        if best.source == "file" and not best.name.lower().endswith(".png"):
+
+        if has_icon_stack:
+            if snapshot is None:
+                print("error: IconImageStack has no readable source repo; refusing to use its IPA raster", file=sys.stderr)
+                return 1
+            root = _icon_source_root(snapshot, info, app_name)
+            if root is None:
+                print("note: no unambiguous matching .icon source; searching repo raster assets instead", file=sys.stderr)
+            else:
+                try:
+                    rendered = _render_repo_icon(
+                        snapshot,
+                        root,
+                        token,
+                        args.appearance,
+                        args.design_generation,
+                    )
+                    with Image.open(io.BytesIO(rendered)) as image:
+                        image.load()
+                        dimensions = image.size
+                    icon_data = rendered
+                    origin = f"{repo}:{root} (Icon Composer)"
+                except (RepositoryError, OSError, ValueError) as exc:
+                    print(f"note: {exc}; searching repo raster assets instead", file=sys.stderr)
+
+            if icon_data is None:
+                try:
+                    repo_icon = _repository_raster(snapshot, _primary_icon_name(info), (0, 0), token)
+                except RepositoryError as exc:
+                    print(f"error: repository icon search failed: {exc}", file=sys.stderr)
+                    return 1
+                if repo_icon is None:
+                    print(
+                        "error: IconImageStack could not be rendered and no suitable raster icon was found in the repo; "
+                        "the IPA's static raster was not used",
+                        file=sys.stderr,
+                    )
+                    return 1
+                icon_data, dimensions, repo_path = repo_icon
+                origin = f"{repo}:{repo_path} (repo raster; IconImageStack render unavailable)"
+        else:
+            icon_data = read_icon(args.ipa, app_name, best)
+            if dimensions[0] < 1024 or dimensions[1] < 1024:
+                if snapshot is not None:
+                    try:
+                        upgraded = _repository_raster(snapshot, _primary_icon_name(info), dimensions, token)
+                    except RepositoryError as exc:
+                        print(f"note: repository raster search failed: {exc}", file=sys.stderr)
+                        upgraded = None
+                    if upgraded is not None:
+                        icon_data, dimensions, repo_path = upgraded
+                        origin = f"{repo}:{repo_path} (larger repo raster)"
+                    else:
+                        print("note: no larger square icon found in the repository", file=sys.stderr)
+                else:
+                    print("warning: extracted icon is below 1024x1024 and no repo lookup was available", file=sys.stderr)
+
+        if dimensions[0] < 1024 or dimensions[1] < 1024:
+            print(
+                f"warning: best available icon is only {dimensions[0]}x{dimensions[1]} after source selection",
+                file=sys.stderr,
+            )
+        if icon_data is None:
+            print("error: no icon source produced image data", file=sys.stderr)
+            return 1
+
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(icon_data)
+        appearance_label = APPEARANCE_LABELS.get(best.appearance, best.appearance)
+        print(
+            f"wrote {out} ({dimensions[0]}x{dimensions[1]}, appearance={appearance_label}, "
+            f"from {origin})",
+            file=sys.stderr,
+        )
+        if best.source == "file" and not best.name.lower().endswith(".png") and origin.startswith(f"{app_name}.app/"):
             print(
                 f"note: {best.name} is not a PNG — the bytes were copied as-is, so "
                 f"{out} keeps that format despite its name",
-                file=sys.stderr,
-            )
-        if best.width < 512:
-            print(
-                f"warning: only {best.width}x{best.height} — no larger artwork in the "
-                "bundle or Assets.car; prefer the project's own icon if it has one",
                 file=sys.stderr,
             )
         print(out)
