@@ -20,11 +20,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "2.1.1",
-          "date": "2026-12-06T18:53:29Z",
-          "localizedDescription": "# 抖多 2.1.1 · 直播间双击点赞 · 4K/2K 清晰度 · 沉浸弹幕\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 直播\n- **直播间双击屏幕点赞**：进房后双击画面，在触点冒爱心并发出点赞，可以连点；没登录时会提示先登录。\n- 在直播间点礼物、打开网页后返回，不再把直播间重置。\n- 竖屏放不下时，在线人数换到第二行显示。\n\n## 播放\n- **沉浸模式的弹幕照常显示**，只跟随弹幕设置里的开关，不额外加入口。\n- 直板机的右侧操作栏贴近屏幕右边缘。\n- 弹幕的顶部起点避开标题栏，不再被遮挡。\n- 边下边播时，跳读窗口尾段不足一批的部分也会照常下载。\n\n## 设置\n- 清晰度新增 4K、2K 选项，且不再把 2K、4K 档当成弱网档过滤掉。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v2.1.1/DouDuo-2.1.1-unsigned.ipa",
-          "size": 22110375,
+          "version": "2.2.0",
+          "date": "2026-12-08T08:26:06Z",
+          "localizedDescription": "# 抖多 2.2.0 · 直播横屏 · 自动续火花 · 双指手势 · 音多上线\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新 App：音多 YinDuo · 音乐本无门户\n我们做了一个多平台音乐聚合播放器「音多」，歌词逐字落进鱼池，半折叠时上半屏封面歌词、下半屏鱼池。目前支持汽水 · 网易云 · QQ · 酷狗 · 波点，还会继续增加。已在 GitHub 开源：[81199000/YinDuo](https://github.com/81199000/YinDuo)。\n- [▶ 看演示视频：【無為的作品】音多 YinDuo 音乐本无门户](https://v.douyin.com/f5C47rVQCFo/)\n\n## 直播\n- 直播间右侧加横屏按钮，横屏看直播；退出直播自动回竖屏。\n- 弹幕可切「纯文字」，白字黑描边更清楚，长弹幕完整显示。\n- 横屏挂机一会儿，控件自动收起。\n\n## 私信与续火花\n- 新增「自动续火花」（设置里打开，默认关）：每天给选中的好友发一句续火花。\n- 只有对方真能看到才算成功，审核中或对方看不到的会写「对方还看不到」，不再假报成功。\n- 进私信页、会话刷新时不再卡主线程。\n\n## 刷视频更顺\n- 预加载后面 5 条视频，划过去秒开；长视频多缓一点，后半段不再等数据。\n- 弱网下自动调整缓冲；关注页首屏和起播更快，点「关注」页签可再刷新。\n- 登录态失效会自己恢复；设置里可一键导出诊断日志，反馈问题更方便。\n\n## 手势\n- **双指滑动**：双指左滑打开作者主页，双指上下滑进出沉浸，左右切分类；第一次进首页会弹一次说明。\n\n## 播放\n- 环境光的黑边样式可以在设置里选「延展」或「倒影」，切换当场生效。\n- 直板机竖屏看完整画面的视频，摆放位置偏上，不再压着底部操作区。\n- 默认模式去掉右侧栏的沉浸按钮，恢复「更多」菜单入口。\n\n## 互动\n- 点评论里的头像和昵称直接进作者主页。\n- 复制抖音主页链接回到抖多，自动打开这个人的主页，可以直接关注。\n- 私信：进过的会话清掉未读；分享后点「去看看」进会话会主动加载聊天记录。\n- 直播间进房后，顶部按钮避开灵动岛。\n- 离线推荐页的「重试」不再没反应。\n\n## 关于\n- 新增「关注我们」：点「去关注」在抖多里打开無為的抖音主页。\n- 新增「我们的其他 App」：音多、果多、果多 TV。\n- 关于页图标换成抖多自己的图标。\n\n## 感谢贡献者\n- 直播横屏、纯文字弹幕、自动续火花、视频预加载与弱网优化、续火花「对方可见才算成功」和私信卡顿优化，来自 [@linmuxuan](https://github.com/linmuxuan) 的提交（[#102](https://github.com/81199000/DouDuo/pull/102)、[#103](https://github.com/81199000/DouDuo/pull/103)），谢谢！\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v2.2.0/DouDuo-2.2.0-unsigned.ipa",
+          "size": 22620807,
           "minOSVersion": "26.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "me.rrmm.douduo",
-      "title": "DouDuo 2.1.1 · 06 Dec 2026",
-      "identifier": "DouDuo-release-v2.1.1",
-      "caption": "DouDuo 2.1.1 is available.",
-      "date": "2026-12-06T18:53:29Z",
+      "title": "DouDuo 2.2.0 · 08 Dec 2026",
+      "identifier": "DouDuo-release-v2.2.0",
+      "caption": "DouDuo 2.2.0 is available.",
+      "date": "2026-12-08T08:26:06Z",
       "tintColor": "#FE2C55",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.1.1"
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.2.0"
     }
   ]
 }

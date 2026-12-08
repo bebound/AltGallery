@@ -1,0 +1,47 @@
+{
+  "name": "WCLab",
+  "subtitle": "WCLab AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for WCLab",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/icon.webp",
+  "website": "https://github.com/huami1314/WCLab",
+  "tintColor": "#00C060",
+  "apps": [
+    {
+      "name": "WCLab",
+      "bundleIdentifier": "com.huami.wclab",
+      "developerName": "huami1314",
+      "subtitle": "在 iPhone 上开关微信灰度实验",
+      "localizedDescription": "在 iPhone 上直接开关微信灰度实验，修改微信本地实验缓存，无需注入、重签微信或越狱。使用前请先退出微信并备份数据；修改实验缓存可能导致微信功能异常。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/1.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/2.webp"
+      ],
+      "tintColor": "#00C060",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.0.4",
+          "date": "2026-12-07T12:02:59Z",
+          "localizedDescription": "- 新增：聊天彩蛋，修改已有彩蛋和新建彩蛋的关键词、有效期、掉落图片（支持动图）、数量和动画样式，可一键还原官方配置\n- 优化：换启动图时可以从相册或「文件」选图\n- 修复：iOS 26 上导出格式等选择框指向页面顶部，没有指向点的按钮",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v1.0.4/WCLab_1.0.4.ipa",
+          "size": 993354,
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.huami.wclab",
+      "title": "WCLab 1.0.4 · 07 Dec 2026",
+      "identifier": "WCLab-release-v1.0.4",
+      "caption": "WCLab 1.0.4 is available.",
+      "date": "2026-12-07T12:02:59Z",
+      "tintColor": "#00C060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/huami1314/WCLab/releases/tag/v1.0.4"
+    }
+  ]
+}

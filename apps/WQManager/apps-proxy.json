@@ -23,11 +23,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.6.2",
-          "date": "2026-12-01T15:15:00Z",
-          "localizedDescription": "**恢复工作台、Wi‑Fi 分享与换机迁移**\n\n- 恢复工作台：应用 → 某个 App → 恢复工作台，按时间倒序列出它的备份。先校验备份，再逐目录列出恢复后会新增、替换、清空的内容。备份页也能进入，那份看不到与当前数据的差异。\n- Wi‑Fi 分享：找回文件 → 选一个文件版本 → Wi‑Fi 分享，同网段设备用浏览器下载。15 分钟到期，离开页面就停。\n- Wi‑Fi 迁移：备份 → Wi‑Fi 迁移，整份备份打包成迁移包并给出迁移码。新机扫码、从照片识别或粘贴，核对 SHA‑256 后进恢复预检。\n- 接收页新增「从照片识别迁移码」：选截图或照片就能读，只认二维码，只接受通过校验的迁移码。\n- 修复检查更新把 0.6.1 判成有新版（WQMReleaseVersion 停在 0.5.0）。\n\n**安装**\n\nldid 签名，需重签并保留 App Group `group.mumu.wqmanager`（App 与分享扩展都要）。构建号 8，高于 0.6.1 的 7，覆盖安装是升级。\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.6.2.ipa` | 0.6.2 (build 8)，ldid 签名，`mumu.pduola.WQManager` |\n| `WQManager-0.6.2.ipa.sha256` | SHA-256 |\n| `WQManager-0.6.2-dSYM.zip` | 调试符号 |\n\n```\n170a804d86cb8d79328a4c8bc131f4e70725365b60ad3adef27bafff328bf5c6  WQManager-0.6.2.ipa\n```",
-          "downloadURL": "https://gh-proxy.com/https://github.com/hseons/WQManager/releases/download/v0.6.2/WQManager-0.6.2.ipa",
-          "size": 1137838,
+          "version": "0.7.0",
+          "date": "2026-12-08T09:50:08Z",
+          "localizedDescription": "**全新 UI，备份与记录体验升级**\n\n- 界面焕新：重做应用、备份、清理、记录和设置等页面，优化深浅色显示与操作体验。\n- 流程完善：接通备份与恢复，记录支持查看详情、左滑拷贝和删除。\n- 问题修复：提升备份可靠性，优化系统兼容性，修复多处交互问题。\n\n感谢伙伴 @JoiHouse（钟意小屋）对本次界面重做、问题修复与日常维护的贡献！\n\n**安装**\n\n0.7.0（构建 9），ldid 签名。重签安装时，请为主 App 和分享扩展保留 App Group `group.mumu.wqmanager`。\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.7.0.ipa` | 0.7.0 (build 9)，ldid 签名，`mumu.pduola.WQManager` |\n| `WQManager-0.7.0.ipa.sha256` | SHA-256 |\n| `WQManager-0.7.0-dSYM.zip` | 调试符号 |\n\n```\n909287999577f72d6e778e62c7435db394396141bfb446a17b7d22a17a5401a1  WQManager-0.7.0.ipa\n```",
+          "downloadURL": "https://gh-proxy.com/https://github.com/hseons/WQManager/releases/download/v0.7.0/WQManager-0.7.0.ipa",
+          "size": 1343436,
           "minOSVersion": "26.0"
         }
       ]
@@ -36,14 +36,14 @@
   "news": [
     {
       "appID": "mumu.pduola.WQManager",
-      "title": "WQManager 0.6.2 · 01 Dec 2026",
-      "identifier": "WQManager-release-v0.6.2",
-      "caption": "WQManager 0.6.2 is available.",
-      "date": "2026-12-01T15:15:00Z",
+      "title": "WQManager 0.7.0 · 08 Dec 2026",
+      "identifier": "WQManager-release-v0.7.0",
+      "caption": "WQManager 0.7.0 is available.",
+      "date": "2026-12-08T09:50:08Z",
       "tintColor": "#242529",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQManager/images/news.webp",
       "notify": true,
-      "url": "https://github.com/hseons/WQManager/releases/tag/v0.6.2"
+      "url": "https://github.com/hseons/WQManager/releases/tag/v0.7.0"
     }
   ]
 }

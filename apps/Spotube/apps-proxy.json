@@ -24,11 +24,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "6.1.0",
-          "date": "2026-12-01T08:58:44Z",
-          "localizedDescription": "# 🎉 Spotube 6.1.0 is here!\r\n\r\n### Features\r\n\r\n- **homebrew**: Add Homebrew support for Spotube with Apple silicon DMG\r\n- **publishing**: Enhance packaging version handling for releases and improve tag management\r\n- **macos**: Add Intel mac DMG build\r\n- **player**: Add copy button for the matched track URL in track details\r\n- **shortcuts**: Add in-app keyboard shortcuts\r\n- **theming**: Installable JSON theme packages with fonts, icons and full brush control\r\n- **theming**: Add the built-in Modern theme and warn about unknown theme properties\r\n- **theming**: Flat Modern hover/dock/dropdown/dialog, Lucide icons, global interaction style\r\n- **settings**: Themes are their own page on compact screens\r\n- **theming**: Theme parameters, user-adjustable settings a theme offers\r\n- **themes**: Millennium is one theme with an accent choice\r\n- **theming**: Themes can paint an app-wide background\r\n- **theming**: Icon packs restyle every icon\r\n- **theming**: Semver theme schema, JSON Schema and a GitHub topic link\r\n- **themes**: Icon packs from PNGs (schema 1.1.0), so any icon library works\r\n- **themes**: Discover themes on GitHub, update checks; Appearance page on compact screens\r\n- **themes**: Cleaner Appearance page\r\n- **themes**: Check the selected theme for updates automatically; bigger install button\r\n- **themes**: Theme the app's own components (schema 1.3.0)\r\n- **theme-discovery**: Implement GitHub rate limiting handling and add tests\r\n- **library**: Local playlists, albums and artists for on-device tracks\r\n- **plugin**: Expose NewPipe host API\r\n- **library**: Add local music file explorer\r\n- **theme**: Themable panel and bevel fills (schema 1.4.0)\r\n- **network**: Shared GitHubClient with persistent cache and rate limiting\r\n\r\n### Bug Fixes\r\n\r\n- **flatpak**: Enhance tray icon and media key support, add Discord Rich Presence integration\r\n- **remote**: Pick a reachable IPv4 address for discovered devices\r\n- **settings**: Theme rows react to hover, press and selection\r\n- **nav**: Register every route for state saving\r\n- **i18n**: Stop showing backslashes before quotes\r\n- **library**: Align local collections with shared collection layout\r\n- **library**: Align source filter with toolbar search field\r\n- **library**: Harden local file browser actions and indexing\r\n- **ios**: Compile local music browser on Kotlin/Native\r\n- Update website URL from spotube.cc to spotube.org across various files\r\n- **plugin**: Treat only major plugin API bumps as breaking\r\n\r\n**Full Changelog**: https://github.com/team-spotube/spotube/compare/v6.0.0...v6.1.0",
-          "downloadURL": "https://gh-proxy.com/https://github.com/team-spotube/spotube/releases/download/v6.1.0/Spotube-ios.ipa",
-          "size": 46848748,
+          "version": "6.2.0",
+          "date": "2026-12-08T03:28:41Z",
+          "localizedDescription": "# **Spotube 6.2.0 is out** 🎧\r\n\r\n## Highlights\r\n\r\n🎚 **Crossfade**: blend tracks into each other (2–12 s). Off by default, under Settings › Playback.\r\n⚡ **Smart transitions**: skips silence between tracks, follows a track's own fade-out and plays albums without gaps. On by default.\r\n🔊 **Loudness normalization**: Quiet, Normal or Loud, so tracks play at a similar volume. Off by default.\r\n🎛 **10-band equalizer** with presets, the same on every platform\r\n🔈 **Audio output picker**: choose where the sound goes, with a separate EQ curve per output\r\n📤 **Playlist import/export**: M3U8, JSPF and CSV\r\n🔌 **Plugins**: a guided first-run tutorial, plus a WebSocket API for plugin developers\r\n\r\n### Features\r\n\r\n- Context menus, queue actions, alternative track search, scroll/sheet/download fixes\r\n- **playlist**: Single & bulk playlist import/export (M3U8, JSPF, CSV) ([#3288](https://github.com/team-spotube/spotube/issues/3288))\r\n- **player**: 10-band equalizer on all platforms ([#3289](https://github.com/team-spotube/spotube/issues/3289))\r\n- **player**: Crossfade between tracks on all platforms ([#3291](https://github.com/team-spotube/spotube/issues/3291))\r\n- **player**: Smart transitions, loudness normalization and audio output switching ([#3295](https://github.com/team-spotube/spotube/issues/3295))\r\n- **github**: Add support for fetching custom social preview images from GitHub repositories\r\n- **audio**: Add support for accessing current audio route in iOS\r\n- **welcome**: Add Appearance tab to onboarding\r\n- **plugin**: Add first-run guided plugin tutorial and unify install dialog\r\n- **plugin**: Add WebSocketAPI and Spotr WebSocket client ([#3300](https://github.com/team-spotube/spotube/issues/3300))\r\n- **normalization**: Enhance loudness normalization with smooth gain ramping and improved fallback logic\r\n- **flatpak**: Update release asset fetching to use GitHub API with new tag pattern\r\n\r\n### Bug Fixes\r\n\r\n- Resolve pending v6 Compose Multiplatform bugs\r\n- Resolve Jam button visibility and WebView JS bridge bugs\r\n- **local-tracks**: Fix search filtering inside folders and at root\r\n- **player**: Use Iconsax icons and open audio output menu above player bar\r\n\r\n**Release Notes**: https://spotube.org/blog/release-note-v6.2.0\r\n**Full Changelog**: https://github.com/team-spotube/spotube/compare/v6.1.0...v6.2.0",
+          "downloadURL": "https://gh-proxy.com/https://github.com/team-spotube/spotube/releases/download/v6.2.0/Spotube-ios.ipa",
+          "size": 47659467,
           "minOSVersion": "18.2"
         }
       ]
@@ -37,14 +37,14 @@
   "news": [
     {
       "appID": "org.spotube.spotube.Spotube",
-      "title": "Spotube 6.1.0 · 01 Dec 2026",
-      "identifier": "Spotube-release-v6.1.0",
-      "caption": "Spotube 6.1.0 is available.",
-      "date": "2026-12-01T08:58:44Z",
+      "title": "Spotube 6.2.0 · 08 Dec 2026",
+      "identifier": "Spotube-release-v6.2.0",
+      "caption": "Spotube 6.2.0 is available.",
+      "date": "2026-12-08T03:28:41Z",
       "tintColor": "#4C7EEB",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Spotube/images/news.webp",
       "notify": true,
-      "url": "https://github.com/team-spotube/spotube/releases/tag/v6.1.0"
+      "url": "https://github.com/team-spotube/spotube/releases/tag/v6.2.0"
     }
   ]
 }

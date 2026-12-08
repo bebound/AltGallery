@@ -1,0 +1,46 @@
+{
+  "name": "MetricMeasurement",
+  "subtitle": "MetricMeasurement AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for MetricMeasurement",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MetricMeasurement/icon.webp",
+  "website": "https://github.com/abooodix0/SysMetricMeasurement",
+  "tintColor": "#90F0D0",
+  "apps": [
+    {
+      "name": "MetricMeasurement",
+      "bundleIdentifier": "com.research.metricmeasurement-poc",
+      "developerName": "abooodix0",
+      "subtitle": "CocoaTop-inspired iOS process monitor",
+      "localizedDescription": "A CocoaTop-inspired process monitor for iPhone, showing live device-wide CPU and RAM usage alongside process snapshots from performance traces. Inspect memory, CPU time, thread states, and I/O counters, and share the latest trace; requires iOS 26.0 or later.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MetricMeasurement/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MetricMeasurement/images/main.webp"
+      ],
+      "tintColor": "#90F0D0",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-06T01:48:29Z",
+          "localizedDescription": "## Changes\n\n- Show live device-wide used RAM and CPU usage in the process list.\n- Add an app icon and refine the process monitor interface.\n\nThe IPA targets iOS 26.0 or later and requires signing before installation.",
+          "downloadURL": "https://github.com/abooodix0/SysMetricMeasurement/releases/download/v0.1.0/MetricMeasurement-v0.1.0.ipa",
+          "size": 1333733,
+          "minOSVersion": "26.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.research.metricmeasurement-poc",
+      "title": "MetricMeasurement 0.1.0 · 06 Dec 2026",
+      "identifier": "MetricMeasurement-release-v0.1.0",
+      "caption": "MetricMeasurement 0.1.0 is available.",
+      "date": "2026-12-06T01:48:29Z",
+      "tintColor": "#90F0D0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MetricMeasurement/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/abooodix0/SysMetricMeasurement/releases/tag/v0.1.0"
+    }
+  ]
+}
