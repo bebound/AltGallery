@@ -22,11 +22,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.2.0",
-          "date": "2026-12-08T21:41:15Z",
-          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n> [!IMPORTANT]\n> **iBuilderNX 0.2.0 replaces iBuilder 0.1.x.** Same bundle id `dev.ibuilder.app`, so SideStore offers it as an update and Documents (saves, `prod.keys`) is kept. **Games built by 0.1.x come from another engine and must be rebuilt once**: the app shows a banner on each of them.\n\n**New**\n- **New app and compiler architecture**: a native SwiftUI app driving the Rust core, the engine host at NX2Apple v1.5.4.\n- **Shaders precompiled to AIR (`.metallib`) at build time**, including tessellation and mesh/task shaders, so less compiling while playing.\n- **Multi-title collections** and **per-game settings**, including the game's language.\n- **The app in four languages** (English, French, Spanish, Chinese), chosen in the settings.\n- **Game exported as its own app (IPA)**: can leave `RomFS.img` and the shader pack out of the IPA to stay under 4 GB; they are written to `Exports/<game>/`, and the exported app asks only for those files (no game container, no `prod.keys`, DLC included whole). A « Before you play » card explains what to import. Deleting an exported IPA also deletes the `RomFS.img` and shader pack its export wrote (a pack shared on its own is kept).\n\n**Known limits**\n- Nothing in this release has been played on an iPhone from this exact build before publishing.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
-          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.0/iBuilder-0.2.0.ipa",
-          "size": 72644378,
+          "version": "0.2.1",
+          "date": "2026-12-09T18:20:18Z",
+          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n> [!NOTE]\n> **Same engine as 0.2.0** (framework id unchanged): games already built with 0.2.0 **do not need a rebuild**.\n\n**New**\n- **Fast build from solid `.nsz` + update**: merging a solid-compressed `.nsz` base game with its update no longer decompresses the stream again on each backward read. The decoded part is kept in a temporary file (only when there is enough free space). Mortal Kombat 11 + update: `RomFS.img` (27.8 GB) in about 80 s instead of several hours, byte-for-byte identical to the image built from `.nsp`.\n- **« Controls » screen in the game sheet**, applied at the next launch:\n  - controller: Standard, A/B swapped, A/B + X/Y swapped, or button by button;\n  - touch controls: size (small, medium, large) and left stick position (corner, higher, inward).\n\n**Known limits**\n- Swapping A/B on the **touch buttons** is not possible yet: the remap applies to physical controllers.\n- Nothing in this release has been played on an iPhone from this exact build before publishing.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
+          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.1/iBuilder-0.2.1.ipa",
+          "size": 70949163,
           "minOSVersion": "26.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "dev.ibuilder.app",
-      "title": "iBuilder 0.2.0 · 08 Dec 2026",
-      "identifier": "iBuilder-release-v0.2.0",
-      "caption": "iBuilder 0.2.0 is available.",
-      "date": "2026-12-08T21:41:15Z",
+      "title": "iBuilder 0.2.1 · 09 Dec 2026",
+      "identifier": "iBuilder-release-v0.2.1",
+      "caption": "iBuilder 0.2.1 is available.",
+      "date": "2026-12-09T18:20:18Z",
       "tintColor": "#EFB15A",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.0"
+      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.1"
     }
   ]
 }
