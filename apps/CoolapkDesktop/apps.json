@@ -22,11 +22,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "1.51.0",
-          "date": "2026-12-07T07:23:34Z",
-          "localizedDescription": "## v1.51.0 更新日志\r\n\r\n**比较范围**：`v1.50.0 → v1.51.0`\r\n\r\n### 新增\r\n\r\n- **应用评分明细与打星评分**：在应用详情页点击评分卡片可查看评分用户明细列表（支持分页加载与跳转用户主页），登录后可直接为应用进行 1–5 星打分、修改或撤回评分，并同步更新评分概览。\r\n- **游戏礼包中心与「我的礼包」**：新增全站「游戏礼包中心」与「我的礼包」页面，并在「我的」「更多」（支持检索）及「应用详情 › 礼包」提供入口；支持查看礼包剩余数量与使用说明、在客户端直接领取并复制兑换码，以及在「我的礼包」中查看、复制或移除已领取记录。\r\n- **自定义主题配色**：在外观设置「主题强调色」中新增「自定义」配色，支持分别自定义主色（按钮底色）与强调色（导航高亮、标签与链接），同时适配浅色与深色模式，提供实时预览与一键重置。\r\n- **二手搜索排序与同城筛选**：二手搜索页新增排序方式（综合排序、按发布时间、价格从低到高、价格从高到低、只看面议）以及「只看同城」筛选，支持自动识别当前城市并一键开关。\r\n- **酷友主页「应用评论」栏**：用户主页新增「应用评论」标签页，支持分页查看该用户的公开应用评论并跳转至对应应用详情页。\r\n- **图文发布前转换确认**：发布图文前自动预检内容，当内容较少会被转为普通动态时弹出确认提示，可选择返回修改或直接以普通动态发布。\r\n- **点赞通知提醒「永久忽略」**：通知页和通知设置的「忽略点赞提醒」新增「永久忽略」选项，桌面端与 Android 后台通知同步生效，并支持随时恢复正常提醒。\r\n\r\n### 优化\r\n\r\n- **精简文本与评论操作菜单文案**：将选区及私信右键/长按菜单精简为「复制」「酷安内搜索」「浏览器搜索」，评论菜单精简为「点赞」「评论」「复制」，减少移动端单行操作条的宽度占用。\r\n- **调整评论时间展示位置**：将主评论与楼中楼回复的时间标签统一移至元信息行末尾，提升阅读连贯性。\r\n\r\n### 修复\r\n\r\n- **修复动态卡片底部操作栏按钮对齐问题**：修复动态卡片、点评卡片、回答卡片及发现页卡片中底部操作栏按钮在垂直方向偏下、以及无数字文案时图标水平偏移的问题。\r\n- **修复忽略点赞提醒未覆盖评论点赞的问题**：补全对评论点赞类通知（`reply_like` / `replylike`）的识别，并在设置初始化时及时同步点赞免打扰状态。\r\n- **修复头像加载失败时未回退显示默认头像的问题**：当用户头像图片加载失败时自动回退至默认头像占位。",
-          "downloadURL": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.51.0/coolapk-v1.51.0-ios-arm64-unsigned.ipa",
-          "size": 9368319,
+          "version": "1.51.1",
+          "date": "2026-12-09T01:28:30Z",
+          "localizedDescription": "## v1.51.1 更新日志\r\n\r\n比较范围 `v1.51.0 → v1.51.1`\r\n\r\n### 新增\r\n\r\n- 移动端新增震动反馈，覆盖点赞、收藏、关注、投票等互动，以及下拉达到刷新阈值时。可在外观设置中开启「按钮震动反馈」，默认关闭。\r\n\r\n### 修复\r\n\r\n- 修复 Android 从动态详情返回首页时闪白的问题。\r\n- 修复评论菜单的复制行为。选中文字时只复制当前评论的选中内容，未选中时复制整条评论的纯文本并保留换行。",
+          "downloadURL": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.51.1/coolapk-v1.51.1-ios-arm64-unsigned.ipa",
+          "size": 9374442,
           "minOSVersion": "14.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.coolapk.desktop",
-      "title": "CoolapkDesktop 1.51.0 · 07 Dec 2026",
-      "identifier": "CoolapkDesktop-release-v1.51.0",
-      "caption": "CoolapkDesktop 1.51.0 is available.",
-      "date": "2026-12-07T07:23:34Z",
+      "title": "CoolapkDesktop 1.51.1 · 09 Dec 2026",
+      "identifier": "CoolapkDesktop-release-v1.51.1",
+      "caption": "CoolapkDesktop 1.51.1 is available.",
+      "date": "2026-12-09T01:28:30Z",
       "tintColor": "#24C8DB",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/news.webp",
       "notify": true,
-      "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.51.0"
+      "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.51.1"
     }
   ]
 }

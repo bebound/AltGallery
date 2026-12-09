@@ -605,11 +605,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "1.51.0",
-          "date": "2026-12-07T07:23:34Z",
-          "localizedDescription": "## v1.51.0 更新日志\r\n\r\n**比较范围**：`v1.50.0 → v1.51.0`\r\n\r\n### 新增\r\n\r\n- **应用评分明细与打星评分**：在应用详情页点击评分卡片可查看评分用户明细列表（支持分页加载与跳转用户主页），登录后可直接为应用进行 1–5 星打分、修改或撤回评分，并同步更新评分概览。\r\n- **游戏礼包中心与「我的礼包」**：新增全站「游戏礼包中心」与「我的礼包」页面，并在「我的」「更多」（支持检索）及「应用详情 › 礼包」提供入口；支持查看礼包剩余数量与使用说明、在客户端直接领取并复制兑换码，以及在「我的礼包」中查看、复制或移除已领取记录。\r\n- **自定义主题配色**：在外观设置「主题强调色」中新增「自定义」配色，支持分别自定义主色（按钮底色）与强调色（导航高亮、标签与链接），同时适配浅色与深色模式，提供实时预览与一键重置。\r\n- **二手搜索排序与同城筛选**：二手搜索页新增排序方式（综合排序、按发布时间、价格从低到高、价格从高到低、只看面议）以及「只看同城」筛选，支持自动识别当前城市并一键开关。\r\n- **酷友主页「应用评论」栏**：用户主页新增「应用评论」标签页，支持分页查看该用户的公开应用评论并跳转至对应应用详情页。\r\n- **图文发布前转换确认**：发布图文前自动预检内容，当内容较少会被转为普通动态时弹出确认提示，可选择返回修改或直接以普通动态发布。\r\n- **点赞通知提醒「永久忽略」**：通知页和通知设置的「忽略点赞提醒」新增「永久忽略」选项，桌面端与 Android 后台通知同步生效，并支持随时恢复正常提醒。\r\n\r\n### 优化\r\n\r\n- **精简文本与评论操作菜单文案**：将选区及私信右键/长按菜单精简为「复制」「酷安内搜索」「浏览器搜索」，评论菜单精简为「点赞」「评论」「复制」，减少移动端单行操作条的宽度占用。\r\n- **调整评论时间展示位置**：将主评论与楼中楼回复的时间标签统一移至元信息行末尾，提升阅读连贯性。\r\n\r\n### 修复\r\n\r\n- **修复动态卡片底部操作栏按钮对齐问题**：修复动态卡片、点评卡片、回答卡片及发现页卡片中底部操作栏按钮在垂直方向偏下、以及无数字文案时图标水平偏移的问题。\r\n- **修复忽略点赞提醒未覆盖评论点赞的问题**：补全对评论点赞类通知（`reply_like` / `replylike`）的识别，并在设置初始化时及时同步点赞免打扰状态。\r\n- **修复头像加载失败时未回退显示默认头像的问题**：当用户头像图片加载失败时自动回退至默认头像占位。",
-          "downloadURL": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.51.0/coolapk-v1.51.0-ios-arm64-unsigned.ipa",
-          "size": 9368319,
+          "version": "1.51.1",
+          "date": "2026-12-09T01:28:30Z",
+          "localizedDescription": "## v1.51.1 更新日志\r\n\r\n比较范围 `v1.51.0 → v1.51.1`\r\n\r\n### 新增\r\n\r\n- 移动端新增震动反馈，覆盖点赞、收藏、关注、投票等互动，以及下拉达到刷新阈值时。可在外观设置中开启「按钮震动反馈」，默认关闭。\r\n\r\n### 修复\r\n\r\n- 修复 Android 从动态详情返回首页时闪白的问题。\r\n- 修复评论菜单的复制行为。选中文字时只复制当前评论的选中内容，未选中时复制整条评论的纯文本并保留换行。",
+          "downloadURL": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.51.1/coolapk-v1.51.1-ios-arm64-unsigned.ipa",
+          "size": 9374442,
           "minOSVersion": "14.0"
         }
       ]
@@ -1129,11 +1129,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.6.5",
-          "date": "2026-12-08T10:25:59Z",
-          "localizedDescription": "# HGhubX v3.6.5\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），重点修复起播二次转圈与预热脱靶、iOS `v3.6.0`–`v3.6.4` 非静音起播自中断暂停及切后台/换源卡死、非 RFC1918 局域网段识别问题，大幅优化长列表渲染与首屏样式加载，并全面扩充视频源插件加密、并发请求与媒体解包通用能力（Android TV 同步发布 `tv-v3.6.4`）。\n\n## 新增与优化\n1. **视频源插件 `host.crypto` 扩充与并发 `host.fetchAsync`（#592）**：零新增依赖扩充 AES-128/192/256（CBC/ECB/CTR/GCM 及二进制 `aadB64`）、MD5/SHA-1/SHA-384/SHA-512 与对应 HMAC、PBKDF2/HKDF、带 8 MiB 防压缩炸弹上限的 gzip/zlib/raw deflate 及二进制安全编解码；新增单调用最多 8 路并发的 `host.fetchAsync`，完整复用 `host.fetch` 安全边界与取消机制。\n2. **媒体层封面解密、伪装分片解包与内联 HLS 通用性（#593）**：封面 `imageDecrypt` 扩展支持 AES-128/256 CBC/ECB、`xor`、固定去头与魔数扫描，并支持受控 `/img` 防盗链 `Referer`/`User-Agent`；`hlsUnwrap` 新增固定去头与 MPEG-TS `0x47` 同步扫描（兼容伪装图片分片）；`PlayInfo` 支持安全 `Origin` 头及纯内存作用域内联 `playlist`/`hlsKey`（跨全平台一致），同时保持旧版 Ed25519 签名载荷字节级兼容。\n3. **标准版长列表窗口虚拟化与首屏冷路径 CSS 拆分（#591）**：分类、搜索、帖子与「我的」长列表超 48 项自动启用窗口虚拟化（600 项列表 DOM 节点压减 95%–97%），保留滚动恢复与触底加载；开启标准版冷路径样式按需分包，首屏阻塞 CSS 体积下降 43.5%（gzip 下降 42.1%），保持主题与 MD3 层叠顺序不变。\n4. **底层网络依赖统一至 `reqwest 0.13`（#590）**：移除冗余 `reqwest 0.12` 并缩减 12 个依赖包，通过预配置 `rustls(ring)` + `webpki-roots` 保持全平台证书校验一致。\n\n## 修复\n1. **播放起播二次转圈、续播中断首片与多码率预热脱靶（#594）**：此前 `onPlay` 在首帧未就绪时提前隐藏转圈并并发触发下集/下条 API 预拉，1ms 后重回 `waiting` 再次转圈；断点续播/跳过片头二次调用 `hls.startLoad` 中断在途首片；不带 `CODECS=` 的主清单与新建播放器实例绕过预热档位 -> 拆分 `onPlay` 与真实 `onPlaying` 语义、保护在途与已缓冲分片不被重复中止、修复视口分辨率首帧封顶与会话带宽延续，并补齐 Rust 命中 `PL_CACHE` 与单子表主清单预热，预热切集/划切起播耗时压减约 86%–87%。\n2. **iOS `v3.6.0`–`v3.6.4` 非静音「一播放就暂停」与切后台/换源卡死（#587）**：此前音频会话释放后非静音起播未预激活独占会话引发 `mediaserverd` 自中断暂停，退后台与中断通知在主线程同步阻塞 CoreAudio，iOS `ManagedMediaSource` 复用 `Hls` 易引发卡死，且 Tokio 阻塞线程池偏紧 -> 统一 iOS 非静音起播/续播/取消静音的预激活与防误暂停守卫，取消前台暂停退回 `Ambient` 并将后台/中断操作迁至异步队列，iOS 恢复换源重建 `Hls`，并将 Tokio 阻塞池上限放宽至 128。\n3. **非 RFC1918 自定义路由器内网段被「局域网互联」丢弃（#588）**：此前网卡枚举与对端校验仅放行 RFC1918 三段导致 `192.0.0.0/24` 等自定义内网段提示「未检测到局域网 IP」 -> 改按操作系统物理网卡类型、网关与具体子网掩码动态识别并按本机活跃局域网精确直连子网校验对端，继续拦截无关公网 IP。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3006005`），可从 `v3.6.x`/`v3.5.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.6.4`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- `main` 合入后全量推送检查：[标准版 CI #48035365692](https://github.com/zxsos/HGhubX/actions/runs/48035365692)、[TV CI #48035365665](https://github.com/zxsos/HGhubX/actions/runs/48035365665) 与 [Publish i18n Packs #48035365752](https://github.com/zxsos/HGhubX/actions/runs/48035365752) 全部通过。\n- 各单目标 PR 11/11 CI 全绿记录：[PR #594 CI #48034774239](https://github.com/zxsos/HGhubX/actions/runs/48034774239)、[PR #593 CI #48033835213](https://github.com/zxsos/HGhubX/actions/runs/48033835213)、[PR #592 CI #48033060953](https://github.com/zxsos/HGhubX/actions/runs/48033060953)、[PR #587 CI #48032990391](https://github.com/zxsos/HGhubX/actions/runs/48032990391)、[PR #591 CI #48027560463](https://github.com/zxsos/HGhubX/actions/runs/48027560463)、[PR #590 CI #48025607550](https://github.com/zxsos/HGhubX/actions/runs/48025607550)、[PR #588 CI #48021073034](https://github.com/zxsos/HGhubX/actions/runs/48021073034)。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.5/HGhubX_3.6.5_ios.ipa",
-          "size": 7031722,
+          "version": "3.7.0",
+          "date": "2026-12-08T18:58:15Z",
+          "localizedDescription": "# HGhubX v3.7.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增 `hghubx://import` 深链导入预览卡片、统一流级媒体解密管线 `PlayInfo.decrypt`、HTTP 源按需人机验证与分源 Cookie 导入、跨平台深链导入与标签页/作者目录服务端排序，并完成覆盖前端合成、播放管线、本地媒体代理、QuickJS 运行时与多端原生壳的全栈降温降耗与性能优化，同时集中修复 Linux 桌面深链丢参数与 Wayland 窗口切前、Android 12 进设置闪退、Android 9/10 应用内更新签名校验、HarmonyOS 与桌面端浏览器模式验证窗及鸿蒙发布编译问题（Android TV 独立版同步发布 `tv-v3.7.0`）。\n\n## 新增与优化\n1. **`hghubx://import` 深链导入预览卡片与单次拉取暂存（#613）**：通过深链导入视频源时，桌面端居中弹窗、移动端底部抽屉先静默拉取并完成静态清单校验与 Ed25519 验签（不执行插件初始化脚本），清晰呈现源名、版本、已装/可升级状态、作者、签名指纹、能力标签、访问域名与原始链接；多源分享包支持勾选筛选与「仅选新增与更新」，确认导入直接复用内存暂存包，避免重复请求远端地址。\n2. **统一流级声明式媒体解密管线 `PlayInfo.decrypt`（#615）**：统一支持 `hls-key`（单条或多条目/通配 `#EXT-X-KEY` 内存作用域注入与覆写）、`mp4-cenc`（覆盖 `cenc`/`cens`/`cbc1`/`cbcs` 四种方案、多轨道多 KID、任意位置拖动对齐与 HLS-fMP4 跨段共享）以及 `bytes`（`strip-prefix`/`magic-scan`/`png-chunk`/解压/`xor`/`rc4`/`aes` 多步组合，全流 `xor`/`aes-ctr` 支持原生 HTTP `Range` 随机访问）；无解密流走零锁快路径，不影响既有直链与流式转发性能。\n3. **HTTP 源按需人机验证与分源「站点验证与 Cookie」管理（#617）**：普通 `network.mode: \"http\"` 源发起授权同源请求并命中 Cloudflare 等验证拦截时，自动调起六端隔离验证窗完成过检，并将同源 Cookie 与真实 `User-Agent` 回写复用于后续原生请求（严格 TLS 指纹下自动切用浏览器快路径租约）；「设置 → 视频源」单源菜单新增「站点验证与 Cookie」入口，支持主动验证与导入/清空本源 Cookie（仅本地隔离持久化，不随分享短链或局域网互传导出）。\n4. **标签页与作者目录支持视频源服务端排序（#598）**：当视频源声明顶层 `catalog.sorts` 或 `catalog.authorSorts` 时，标签页与作者目录右上角排序菜单直接展示源声明选项并按所选排序键请求服务端列表，保留服务端原始排序顺序；未声明时完全沿用既有行为。\n5. **全栈降温降耗与后台静默节能（#600、#601、#602、#608）**：\n   - 前端与播放：全平台移除视频上方与悬浮控件的 `backdrop-filter` 帧缓冲回读，恢复 Windows WebView2 硬件覆盖层直出，将 MD3 圆形加载与高频动效改为纯 GPU 合成器动画，在页面被遮盖、隐藏或休眠时暂停全部无限动画与无关订阅；标准版启用 `hls.js` 独立 Web Worker 离主线程解封装，代理分片与 `206` 范围响应统一 `no-store` 不再重复写盘，收紧播放期轮询频率、暂停即中止在途预读、续播跳过前两片盲拉，并降低「画面增强」着色器与「平衡音量」闲置开销。\n   - 原生壳与后台：iOS 与 macOS 主 `WKWebView` 首帧后恢复不透明合成，macOS 启用自动显卡切换，Linux 核显提权 VA-API 并在 Optimus 双显卡拓扑隔离空闲独显唤醒，Windows 最小化时降低 WebView2 渲染与内存开销且不中断后台音频；Android 与 HarmonyOS 退后台无后台播放时暂停 JS 定时器，移动端与桌面端隐藏浏览器取页 WebView 补齐 LRU 上限与空闲/退后台自动休眠。\n   - Rust 后台核心：修复局域网 UDP 发现套接字异常时的单核空转并缓存网卡枚举，恢复 QuickJS `host.storage.set()` 防抖落盘与按需 GC，收敛调试与播放日志写盘并优化 APK 流式落盘缓冲。\n6. **全链路渲染、媒体代理与 Rust 运行时性能升级（#603、#604、#605、#606、#607）**：\n   - CSS 与 React 主线程：保持单一主样式表并引入现代/旧版双轨分层打包（现代浏览器主样式体积缩减 27.1% 且消除旧版权重垫片），合并视口与动态取色变量写回；优化虚拟网格、收藏页空闲分批水合、设置分组按需挂载、主标签页 DOM 同步切换与手势节流，消除滚动与切换重排卡顿。\n   - 媒体与 Rust 热点：图片代理升级 16 并发 LIFO 调度优先加载当前可视区封面，大体积解壳/解密与拷贝卸载至阻塞线程池并加速 AES/XOR 批处理；QuickJS 热池扩容至 6 路并采用「先回复后回收」策略，统一单飞 SWR 代理快照缓存，优化 release 热点依赖编译级别。\n   - 原生桥接：异步化 Android 触感反馈、缓存清理、媒体会话更新与鸿蒙封面解码，消除 `mediaSession` 播放期同步视频帧回读，批量合并前端常规诊断日志 IPC。\n7. **精简 CI 预览工作流（#610）**：移除不再维护的 `Test Preview` 与 `Sync Test Branch` 工作流，后续测试打包统一经 `Release` / `TV Release` 手动构建输出 Actions 产物。\n\n## 修复\n1. **Linux 桌面点击 `hghubx://` 一键导入无弹窗且窗口不切回前台（#616）**：此前 `.deb`/`.rpm` 打包的 `/usr/share/applications/HGhubX.desktop` 缺少 `%U`，导致 Chrome / Snap / Flatpak 经 `xdg-desktop-portal` `OpenURI`（或文件管理器「打开方式」）启动时丢弃 `hghubx://` 深链与 `.json`/`.hgsrc` 参数，且单实例 D-Bus 转发丢失 Wayland `XDG_ACTIVATION_TOKEN` -> 为 `.deb`/`.rpm` 接入带 `Exec={{exec}} %U` 与 `StartupNotify=true` 的自托管桌面模板，并在 Linux 单实例转发时透传激活令牌，点选外部深链或文件后窗口自动切回前台并弹出导入界面。\n2. **iOS 与 HarmonyOS 点击 `hghubx://import` 深链无法唤起导入，以及 Android 深链偶发漏单（#599）**：此前 iOS 与 HarmonyOS 未完整接通 `hghubx://` 冷/热启动投递，Android 慢冷启动易丢单 -> 打通 iOS、HarmonyOS 与桌面共享深链投递通道，补齐鸿蒙 `hghubx://import` 协议注册，并将 Android 标准版/TV 改为原子 `takeDeepLink()` 主动拉取消费，忽略历史任务复放。\n3. **Android 12 打开「设置」闪退与 `wry` 多线程拦截竞争（#597）**：此前 `v3.6.5` 开启 CSS 分包导致打开设置页同步插入多份样式表触发部分 Android 12 机型闪退，且 `wry` 生成的 `RustWebViewClient.kt` 在多线程并发拦截时无锁写入 `LinkedHashMap` -> 恢复单一主样式表打包，并在 Android 构建期加固 `RustWebViewClient.kt` 为线程安全 `ConcurrentHashMap` 与 `@Volatile` 字段。\n4. **Android 9 / 10 应用内更新校验失败报「未能打开系统安装界面」（#611）**：此前 API 28–29 读取未安装 APK 仅传 `GET_SIGNING_CERTIFICATES` 导致签名读空 -> 组合传参并回退 `GET_SIGNATURES` 收集证书，保持同包名、同签名、禁降级校验；同时加固系统安装器筛选与多候选顺延，并补充脱敏安装诊断记录。\n5. **HarmonyOS 浏览器模式人机验证关闭后全屏卡死（#609）**：此前隐藏常驻 `CustomDialog` 在 `updateCustomDialog` 切回隐藏时遗漏 `isModal` 导致残留全屏透明模态蒙层拦截触控与返回 -> 改为离屏 `BuilderNode` 托管 `ArkWeb`，仅交互验证时按需挂载单层遮罩模态弹窗并在离开或关闭时彻底释放，补齐 0ms 防裸 HTML 闪现遮罩。\n6. **浏览器模式验证窗闪烁误关、桌面端沉入主窗后方与并发排队提前超时（#612）**：此前挑战过渡空白帧易触发验证窗误关、桌面端验证窗易沉入主窗后方或误点遮罩取消，且高并发排队易提前报 `SRC_TIMEOUT` -> 收紧关闭门控并识别挑战重试导航，桌面端将验证窗挂接主窗并禁用误点遮罩取消，活跃人机验证期自动顺延 QuickJS 排队等待。\n7. **HarmonyOS 发布构建因上游传递依赖漂移编译失败（#595）**：此前 crates.io 上游更新导致引入双份 `ohos-udmf-sys` 触发 `v3.6.5` 漏出鸿蒙 `.hap` -> 在构建补丁中精确锁定全套传递 `ohos-*-sys` 与 `ohos-*-binding` 版本，恢复鸿蒙产物稳定产出。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3007000`），可从 `v3.6.x`/`v3.5.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.7.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp。\n\n## 验证\n- `main` 合入全部 PR（含 #615、#616、#617）后全量推送检查：[标准版 CI #48127255749](https://github.com/zxsos/HGhubX/actions/runs/48127255749)、[TV CI #48127255655](https://github.com/zxsos/HGhubX/actions/runs/48127255655) 与 [Publish i18n Packs #48127255506](https://github.com/zxsos/HGhubX/actions/runs/48127255506) 全部通过（含 Rust check/clippy/test、前端构建、4 组 Browser smoke、核心与扩展 Playback 与 TV 验收）。\n- Linux `.deb`/`.rpm` 实编抽包核验：[Release (linux) #48121020968](https://github.com/zxsos/HGhubX/actions/runs/48121020968) 通过，已校验双包内 `HGhubX.desktop` 含 `Exec=hghubx %U` 与 `StartupNotify=true`。\n- 阶段主线全量校验记录：[标准版 CI #48110095548](https://github.com/zxsos/HGhubX/actions/runs/48110095548)、[TV CI #48110095451](https://github.com/zxsos/HGhubX/actions/runs/48110095451)、[主线 CI #48104471598](https://github.com/zxsos/HGhubX/actions/runs/48104471598) 与 [TV CI #48104471441](https://github.com/zxsos/HGhubX/actions/runs/48104471441) 全部通过。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.0/HGhubX_3.7.0_ios.ipa",
+          "size": 6956906,
           "minOSVersion": "15.0"
         }
       ]
@@ -1178,11 +1178,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.1.8",
-          "date": "2026-11-23T14:31:19Z",
-          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n> [!IMPORTANT]\n> **Every game rebuilds its shaders once** after this update: the shader chain moves to `6c53446391cc` (nxnative 033793f0), and a library is named by its chain. iOS's Metal shader cache also starts empty once, so the first play of each game stutters more.\n\n**New**\n- **Shader chain 6c53446391cc**, nxnative's current one: 37 upstream translator and host changes, including the Switch 2 mesh/task fixes. The Rust build gives the same library bytes as upstream (5,348 Ocarina shaders compared).\n- **More games found compatible**: shader readers for EA (FIFA 18: 0 → 330 shaders), CRI CPK, Diablo III, Unreal IoStore and encrypted paks, Smash Bros. Ultimate, Trinity (stored files), Frostbite (stored data), TT Games DAT, Larian LSPK, Blizzard CASC, Camelot CRA, PDAT, Rockstar RPF6, REDengine, RAGE WAD, NXCX, Telltale, GIANTS SHARC, Virtuos VBF, UbiArt IPK v5, MT Framework ARC v9. OpenGL and Vulkan games get their shaders too (glslang is now in the app; the engine compiles them on the phone).\n- **Build screen: Mode Cool / Fast** in place of Close. Cool (default) keeps the app smooth and the phone cooler; Fast builds at full speed, hotter. A running build follows a change.\n- **Faster builds**: a per-shader stream instead of batches; a rebuild after an update or a DLC reuses the shaders that did not change; a build resumed after iOS ended the app keeps half its threads instead of one. The build log now shows where the time went (translator, SPIRV-Cross, cores busy, translator GC).\n- **Settings**: *Check the shader cache* (on: a game iOS's cache forgot after a reboot or an iOS update is prepared again), *Faster shader preparation* (off: the device's full compiler concurrency when cool or charging), *Optimized translator (experimental)* (off: smaller shaders, may show graphics errors).\n- Shader libraries compiled for size (`optimizationLevel = Size`, the engine and the preparation alike).\n\n**Known limits**\n- Still refused: Oodle-compressed shaders (Octopath Traveler 0, FINAL FANTASY RESONANCE, Yoshi and the Mysterious Book, Mario & Luigi: Brothership, EA SPORTS FC 27, LEGO Star Wars base game, Pokémon Legends: Z-A), XNB LZX, Next Level Games archives; Camelot games need a capture of their file-table NRO.\n- The new readers are checked against nxnative on synthetic games, not on every real game; FIFA 18 is split and translated, not yet played. Nothing in this release has been played on an iPhone before publishing.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, iPhone 12 or later. Assets: the `.ipa`, its `.sha256`, and `.ipa.verify.tar.gz` (the verifier that checked it: 261 checks passed).",
-          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.1.8/GameApp-rust-20261123-142811-rustcf3c2f55.ipa",
-          "size": 42455597,
+          "version": "0.2.0",
+          "date": "2026-12-08T21:41:15Z",
+          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n> [!IMPORTANT]\n> **iBuilderNX 0.2.0 replaces iBuilder 0.1.x.** Same bundle id `dev.ibuilder.app`, so SideStore offers it as an update and Documents (saves, `prod.keys`) is kept. **Games built by 0.1.x come from another engine and must be rebuilt once**: the app shows a banner on each of them.\n\n**New**\n- **New app and compiler architecture**: a native SwiftUI app driving the Rust core, the engine host at NX2Apple v1.5.4.\n- **Shaders precompiled to AIR (`.metallib`) at build time**, including tessellation and mesh/task shaders, so less compiling while playing.\n- **Multi-title collections** and **per-game settings**, including the game's language.\n- **The app in four languages** (English, French, Spanish, Chinese), chosen in the settings.\n- **Game exported as its own app (IPA)**: can leave `RomFS.img` and the shader pack out of the IPA to stay under 4 GB; they are written to `Exports/<game>/`, and the exported app asks only for those files (no game container, no `prod.keys`, DLC included whole). A « Before you play » card explains what to import. Deleting an exported IPA also deletes the `RomFS.img` and shader pack its export wrote (a pack shared on its own is kept).\n\n**Known limits**\n- Nothing in this release has been played on an iPhone from this exact build before publishing.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
+          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.0/iBuilder-0.2.0.ipa",
+          "size": 72644378,
           "minOSVersion": "26.0"
         }
       ]
@@ -3112,6 +3112,39 @@
   ],
   "news": [
     {
+      "appID": "com.coolapk.desktop",
+      "title": "CoolapkDesktop 1.51.1 · 09 Dec 2026",
+      "identifier": "CoolapkDesktop-release-v1.51.1",
+      "caption": "CoolapkDesktop 1.51.1 is available.",
+      "date": "2026-12-09T01:28:30Z",
+      "tintColor": "#24C8DB",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.51.1"
+    },
+    {
+      "appID": "dev.ibuilder.app",
+      "title": "iBuilder 0.2.0 · 08 Dec 2026",
+      "identifier": "iBuilder-release-v0.2.0",
+      "caption": "iBuilder 0.2.0 is available.",
+      "date": "2026-12-08T21:41:15Z",
+      "tintColor": "#EFB15A",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.0"
+    },
+    {
+      "appID": "com.hghubx.app",
+      "title": "HGhubX 3.7.0 · 08 Dec 2026",
+      "identifier": "HGhubX-release-v3.7.0",
+      "caption": "HGhubX 3.7.0 is available.",
+      "date": "2026-12-08T18:58:15Z",
+      "tintColor": "#60CDFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.0"
+    },
+    {
       "appID": "com.thm.orcaios",
       "title": "Orca 0.1.10 · 08 Dec 2026",
       "identifier": "Orca-release-v0.1.10",
@@ -3143,17 +3176,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Rich4Renew/images/news.webp",
       "notify": true,
       "url": "https://github.com/iam567/rich4-renew-app/releases/tag/v1.4.2"
-    },
-    {
-      "appID": "com.hghubx.app",
-      "title": "HGhubX 3.6.5 · 08 Dec 2026",
-      "identifier": "HGhubX-release-v3.6.5",
-      "caption": "HGhubX 3.6.5 is available.",
-      "date": "2026-12-08T10:25:59Z",
-      "tintColor": "#60CDFF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.5"
     },
     {
       "appID": "mumu.pduola.WQManager",
@@ -3374,17 +3396,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
       "notify": true,
       "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.9"
-    },
-    {
-      "appID": "com.coolapk.desktop",
-      "title": "CoolapkDesktop 1.51.0 · 07 Dec 2026",
-      "identifier": "CoolapkDesktop-release-v1.51.0",
-      "caption": "CoolapkDesktop 1.51.0 is available.",
-      "date": "2026-12-07T07:23:34Z",
-      "tintColor": "#24C8DB",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.51.0"
     },
     {
       "appID": "app.asxw.s001.ios",
@@ -3770,17 +3781,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iPadn/images/news.webp",
       "notify": true,
       "url": "https://github.com/mengangs/ipadn/releases/tag/v2.3.5"
-    },
-    {
-      "appID": "dev.ibuilder.app",
-      "title": "iBuilder 0.1.8 · 23 Nov 2026",
-      "identifier": "iBuilder-release-v0.1.8",
-      "caption": "iBuilder 0.1.8 is available.",
-      "date": "2026-11-23T14:31:19Z",
-      "tintColor": "#EFB15A",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.1.8"
     },
     {
       "appID": "com.moffatman.chan",
