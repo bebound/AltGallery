@@ -1,0 +1,46 @@
+# altgen config for the APP AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "pxx917144686/APP"
+
+[source]
+name = "APP"
+subtitle = "APP AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for APP"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/icon.webp"
+website = "https://github.com/pxx917144686/APP"
+tint_color = "#50B080"
+
+[app]
+name = "APP"
+bundle_identifier = "com.pxx917144686.App"
+category = "utilities"
+developer_name = "pxx917144686"
+subtitle = "iOS 应用下载与签名工具"
+description = "面向 iOS 的应用下载与签名管理工具，可浏览和下载 App Store 与 TestFlight 应用、管理 IPA 文件，并使用证书签名和安装应用。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/1.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/2.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/3.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/4.webp",
+]
+tint_color = "#50B080"
+min_os_version = "16.4"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): APP_.*\.ipa$ matches release ipas
+# Release assets use the APP_<version>.ipa naming pattern
+asset_pattern = "APP_.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp"
+
+[output]
+path = "apps.json"

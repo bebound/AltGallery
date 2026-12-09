@@ -81,6 +81,9 @@ Android on iPhone and iPad — runs a full Android system natively on iOS, power
 ### <img src="apps/Apollo-Reborn/icon.webp" alt="Apollo Reborn icon" width="24" align="top"> <a href="https://github.com/Apollo-Reborn/Apollo-Reborn">Apollo Reborn</a>
 Apollo-Reborn build with Liquid Glass patch — keeps Apollo for Reddit working with your own API keys after its June 2023 shutdown.
 
+### <img src="apps/APP/icon.webp" alt="APP icon" width="24" align="top"> <a href="https://github.com/pxx917144686/APP">APP</a>
+iOS 应用下载与签名工具 — 支持 App Store 与 TestFlight 应用管理。
+
 ### <img src="apps/Applesauce/icon.webp" alt="Applesauce icon" width="24" align="top"> <a href="https://github.com/0xjohnnydev/Applesauce">Applesauce</a>
 A playful emulator for iOS — runs supported 32-bit iPhone games on iOS 15+ with no jailbreak, though JIT is required.
 
