@@ -1,0 +1,45 @@
+# altgen config for the BiliSail AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "CKopoer/BiliSail"
+
+[source]
+name = "BiliSail"
+subtitle = "BiliSail AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for BiliSail"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/icon.webp"
+website = "https://github.com/CKopoer/BiliSail"
+tint_color = "#F06080"
+
+[app]
+name = "BiliSail"
+bundle_identifier = "dev.bilisail.bilisail"
+category = "entertainment"
+developer_name = "CKopoer"
+subtitle = "专注观看体验的跨平台 Bilibili 第三方客户端"
+description = "支持视频、影视、直播和课程播放，提供多标签浏览、弹幕、云端观看历史、本地续播，以及下载队列和离线播放。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/1.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/2.webp",
+]
+tint_color = "#F06080"
+min_os_version = "15.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+version_pattern = "(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex rather than a glob; this selects the unsigned iOS IPA.
+# Match the unsigned iOS IPA, not the other platform release packages.
+asset_pattern = "^BiliSail-.*-ios-arm64-unsigned\\.ipa$"
+build_version_pattern = "\\+(\\d+)-ios-arm64-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp"
+
+[output]
+path = "apps.json"

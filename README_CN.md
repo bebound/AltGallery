@@ -102,6 +102,9 @@ iPhone 与 iPad 上的 Windows 游戏——由 Wine、FEX 与 Metal 驱动、内
 ### <img src="apps/BiliFast/icon.webp" alt="BiliFast icon" width="24" align="top"> <a href="https://github.com/KaiC5504/BiliFast">BiliFast</a>
 还是熟悉的味道，就是快了亿点点 — 从零写的第三方 B 站客户端，内置 BTR 引擎同时从多个 CDN 节点拉取视频。
 
+### <img src="apps/BiliSail/icon.webp" alt="BiliSail icon" width="24" align="top"> <a href="https://github.com/CKopoer/BiliSail">BiliSail</a>
+专注观看体验的跨平台 Bilibili 第三方客户端 — 支持视频、影视、直播和课程播放。
+
 ### <img src="apps/BiliSponsorBlock/icon.webp" alt="BiliSponsorBlock icon" width="24" align="top"> <a href="https://github.com/lcmovie/BiliSponsorBlock-ios">BiliSponsorBlock</a>
 官方哔哩哔哩 iOS App 的 SponsorBlock 空降助手插件——自动跳过赞助、自我推广、片头片尾等片段，支持分类独立设置与进度条彩色标记。
 
