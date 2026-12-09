@@ -104,8 +104,8 @@ staged files — and which source wins a .webp name — do not depend on timing.
 Local preview (pick either, from the repo root; uv reads the inline PEP 723
 metadata and installs Pillow and tqdm):
 
-  uv run tools/build_site.py && open _site/preview.html   # no server needed
-  uv run tools/build_site.py && python3 -m http.server -d _site
+  uv run tools/build_site.py --skip-image-optimization && open _site/preview.html
+  uv run tools/build_site.py --skip-image-optimization && python3 -m http.server -d _site
 """
 
 from __future__ import annotations
@@ -565,16 +565,23 @@ def write_manifest(source: dict, out_dir: Path) -> None:
     )
 
 
-def stage_media(source: dict, raw_base: str, out_dir: Path, jobs: int = 1) -> dict[str, str]:
+def stage_media(
+    source: dict,
+    raw_base: str,
+    out_dir: Path,
+    jobs: int = 1,
+    optimize_images: bool = True,
+) -> dict[str, str]:
     """Stage every displayed image into <out_dir>/media/.
 
-    Icons and screenshots are downscaled and re-encoded to WebP when that
-    makes them smaller; anything else is copied verbatim. Returns the served
-    path for each repository path, which config.json hands to the page — the
-    two differ when an image became a .webp.
+    By default, the logo, icons and screenshots are downscaled and re-encoded
+    to WebP when that makes them smaller; anything else is copied verbatim. Set
+    `optimize_images` to false to copy every image unchanged for a faster local
+    preview. Returns the served path for each repository path, which config.json
+    hands to the page — the two differ when an image became a .webp.
 
-    The re-encoding runs across `jobs` worker processes; the decision about
-    what to serve and the writes themselves stay here, in the parent.
+    Re-encoding runs across `jobs` worker processes; the decision about what to
+    serve and the writes themselves stay here, in the parent.
     """
     media_root = out_dir / MEDIA_DIR
     icon_urls = {app.get("iconURL") for app in source.get("apps", [])}
@@ -601,15 +608,20 @@ def stage_media(source: dict, raw_base: str, out_dir: Path, jobs: int = 1) -> di
             continue
         tasks.append((relative, image_kind(url, icon_urls, logo_url)))
 
-    # Re-encoding every icon and screenshot is the slow half of a build, so it
-    # gets a bar and the worker pool. `disable=None` is tqdm's "only when
-    # stderr is a terminal": piped output and CI logs keep the single report
-    # line below. It sits on stderr for the same reason, leaving stdout as the
-    # build's report.
+    # Re-encoding is the slow half of a build, so it gets a bar and the worker
+    # pool. Copy mode reuses the bar without starting image workers.
+    # `disable=None` is tqdm's "only when stderr is a terminal": piped output
+    # and CI logs keep the single report line below. It sits on stderr, leaving
+    # stdout for the build report.
+    results = (
+        optimize_many(tasks, jobs)
+        if optimize_images
+        else ((relative, None, None) for relative, _kind in tasks)
+    )
     progress = tqdm(
-        optimize_many(tasks, jobs),
+        results,
         total=len(tasks),
-        desc="Optimizing images",
+        desc="Optimizing images" if optimize_images else "Copying images",
         unit="img",
         disable=None,
         leave=False,
@@ -618,14 +630,17 @@ def stage_media(source: dict, raw_base: str, out_dir: Path, jobs: int = 1) -> di
     )
     for relative, webp, error in progress:
         local = REPO_ROOT / relative
-        # The bar is the only sign of life during a slow encode; naming the
-        # file whose result just arrived says which one was slow.
-        progress.set_description_str(f"Optimizing {relative.rsplit('/', 1)[-1][:34]}", refresh=False)
+        # During optimization the bar names the file whose encode is slow.
+        if optimize_images:
+            label = relative.rsplit("/", 1)[-1][:34]
+            progress.set_description_str(f"Optimizing {label}", refresh=False)
 
         size = local.stat().st_size
         data = None
         target = relative
-        if error is not None:
+        if not optimize_images:
+            data = local.read_bytes()
+        elif error is not None:
             problems.append(f"{relative}: cannot re-encode ({error}); serving it unchanged")
         else:
             webp_path = str(Path(relative).with_suffix(".webp"))
@@ -920,6 +935,11 @@ def main() -> int:
         default=os.cpu_count() or 1,
         help="worker processes for image re-encoding (default: one per CPU, 1 disables the pool)",
     )
+    parser.add_argument(
+        "--skip-image-optimization",
+        action="store_true",
+        help="copy displayed images unchanged instead of resizing/re-encoding them",
+    )
     args = parser.parse_args()
 
     def resolve(path: Path) -> Path:
@@ -951,7 +971,13 @@ def main() -> int:
         vendor[name] = path.read_bytes()
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    media_files = stage_media(source, raw_base, out_dir, max(1, args.jobs))
+    media_files = stage_media(
+        source,
+        raw_base,
+        out_dir,
+        max(1, args.jobs),
+        optimize_images=not args.skip_image_optimization,
+    )
 
     logo_relative = repo_relative(source.get("iconURL") or "", raw_base)
     logo_path = REPO_ROOT / logo_relative if logo_relative else None
