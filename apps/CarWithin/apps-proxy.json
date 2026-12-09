@@ -1,0 +1,47 @@
+{
+  "name": "CarWithin",
+  "subtitle": "CarWithin AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for CarWithin",
+  "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/icon.webp",
+  "website": "https://github.com/xmz28/CarWithin",
+  "tintColor": "#03E4BD",
+  "apps": [
+    {
+      "name": "CarWithin",
+      "bundleIdentifier": "com.hanlinzhou.SameDeviceCarPlayPoC",
+      "developerName": "xmz28",
+      "subtitle": "在 iPhone 上运行并操作 CarPlay",
+      "localizedDescription": "CarWithin 可在 iPhone 本机运行和操作 CarPlay，也可将画面投送到局域网内的车机、平板、电脑或其他手机。浏览器接收端支持触控回传。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/main.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/settings.webp"
+      ],
+      "tintColor": "#03E4BD",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-08T03:29:35Z",
+          "localizedDescription": "# CarWithin iOS 1.1.0（构建 24）\n\n- **快捷指令**可直接选「启动本机 CarPlay」和「停止 CarPlay」。也可在「自动化」中选定车辆 Wi-Fi，连上后用当前仪表档位启动。\n- **画中画**修复关闭后，本机预览仍残留灰色图标和提示的问题。\n- **仪表适配**新增春风 800MT-X 和无极 250RR 实验档。春风 700MT-ADV 等 EasyConn 档可开启实验性自动启动，收到仪表应答后开始投屏。\n- **CarLink（实验）**新增 iPhone 直连输出。车机配对、出画和触控仍待实车验证。\n- **旧版 iOS**调整 CarPlay 握手和首帧等待，并改善由 iPhone 输出声音时的兼容性。iOS 16 与巨魔安装仍待对应设备实测。\n- **ANT BMS**改善 App 回到前台后的重连。裁剪仪表依赖以缩小安装包，并更新应用内贡献者名单。\n\n## 安装与测试范围\n\n最低安装目标为 iOS／iPadOS 16.0。IPA 需自行签名安装。覆盖安装时沿用之前安装所用的最终 Bundle ID 和兼容签名配置。\n\n已在 iPhone 上验证浏览器出画、触控、Wi-Fi 回连、画中画关闭及快捷指令启停。新增仪表档和 ANT 重连仍需对应设备复测。此次为 iOS 更新。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/xmz28/CarWithin/releases/download/v1.1.0/CarWithin-1.1.0-unsigned.ipa",
+          "size": 6363202,
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
+      "title": "CarWithin 1.1.0 · 08 Dec 2026",
+      "identifier": "CarWithin-release-v1.1.0",
+      "caption": "CarWithin 1.1.0 is available.",
+      "date": "2026-12-08T03:29:35Z",
+      "tintColor": "#03E4BD",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.1.0"
+    }
+  ]
+}

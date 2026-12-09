@@ -1,0 +1,48 @@
+{
+  "name": "BiliSail",
+  "subtitle": "BiliSail AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for BiliSail",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/icon.webp",
+  "website": "https://github.com/CKopoer/BiliSail",
+  "tintColor": "#F06080",
+  "apps": [
+    {
+      "name": "BiliSail",
+      "bundleIdentifier": "dev.bilisail.bilisail",
+      "developerName": "CKopoer",
+      "subtitle": "专注观看体验的跨平台 Bilibili 第三方客户端",
+      "localizedDescription": "支持视频、影视、直播和课程播放，提供多标签浏览、弹幕、云端观看历史、本地续播，以及下载队列和离线播放。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/1.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/2.webp"
+      ],
+      "tintColor": "#F06080",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.3.2",
+          "buildVersion": "8",
+          "date": "2026-12-08T17:42:34Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.2+8 · 投屏遥控与连续播放 ⛵**\n\n本次汇总自 1.3.2+7 以来的更新。投屏后可直接在播放页遥控电视、选集和切换画质，稍后再看、收藏等队列可以在电视上接着播。空降助手新增自定义服务器，App 推荐和 Android 音频输出也更新了默认值。\n\n**📺 投屏遥控与连播**\n\n- **播放页遥控**连接电视后，普通播放和全屏共用遥控界面，可查看电视上的节目和进度、暂停、继续或结束投屏。点播可拖动进度并选择分 P、合集条目、影视剧集或队列中的视频。支持弹幕控制的接收端还可直接开关电视弹幕。\n- **投屏连续播放**点播投屏沿用当前的播放模式、队列顺序和连播设置。云视听小电视临近片尾时会预取下一条，等当前节目播完再切换，保留完整片尾。\n- **云视听进度与画质**兼容的云视听小电视可通过原生控制通道暂停、继续和跳转。改进首次投屏的进度衔接，以及选集后拖动和片尾误跳到结束的问题。点播画质菜单显示当前分集实际可用的档位，切换时保留电视上的位置和暂停状态。\n- **设备发现**投屏选择器会同时主动搜索并监听局域网设备公告。自动搜索找不到电视时，可在「指定 IP 地址」输入接收端的 IPv4 或 IPv6 地址。Android 在自动搜索时会接收 Wi-Fi 组播公告。\n\n**⚙️ 播放与推荐设置**\n\n- **空降助手服务器**可在「设置 → 空降助手」或播放器的空降助手设置中填写自定义服务器 URL，留空时使用默认服务器。\n- **App 推荐请求列数**默认由 2 列改为 4 列，仍可在「设置 → 推荐流」选 1 至 4 列，已保存的有效选择继续生效。\n- **Android 音频输出**mpv 的「自动」模式改为依次尝试 AudioTrack、AAudio、OpenSL ES。手动选择的音频驱动和已保存的性能模式继续生效。\n\n完整更新范围：[v1.3.2+7 → v1.3.2+8](https://github.com/CKopoer/BiliSail/compare/v1.3.2%2B7...694dc6cae315b45181c15f24a3a3d4de304e27ac)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：694dc6cae315b45181c15f24a3a3d4de304e27ac\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/48119444735) 中所列的来源构建产物。\n- 仅包含本次选中的平台；包旁附 SHA-256 校验文件。\n- BiliSail-1.3.2+8-release-bundle.zip 汇总本次所选平台的完整产物，包含安装包、构建信息、mux 源码归档、校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage 与 Flatpak。AppImage 基线为 Ubuntu 24.04，Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.2%2B8/BiliSail-1.3.2%2B8-ios-arm64-unsigned.ipa",
+          "size": 48747300,
+          "minOSVersion": "15.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "dev.bilisail.bilisail",
+      "title": "BiliSail 1.3.2 · 08 Dec 2026",
+      "identifier": "BiliSail-release-v1.3.2+8",
+      "caption": "BiliSail 1.3.2 is available.",
+      "date": "2026-12-08T17:42:34Z",
+      "tintColor": "#F06080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.2+8"
+    }
+  ]
+}

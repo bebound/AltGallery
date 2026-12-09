@@ -261,6 +261,32 @@
       ]
     },
     {
+      "name": "APP",
+      "bundleIdentifier": "com.pxx917144686.App",
+      "developerName": "pxx917144686",
+      "subtitle": "iOS 应用下载与签名工具",
+      "localizedDescription": "面向 iOS 的应用下载与签名管理工具，可浏览和下载 App Store 与 TestFlight 应用、管理 IPA 文件，并使用证书签名和安装应用。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/1.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/2.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/3.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/4.webp"
+      ],
+      "tintColor": "#50B080",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "3.1.0",
+          "date": "2026-12-08T18:20:22Z",
+          "localizedDescription": "```js\r\n\r\n1.改进：进入和弹出灵动岛UI效果\r\n2.改进：签名页-签名历史，多选\r\n\r\n```",
+          "downloadURL": "https://gh-proxy.com/https://github.com/pxx917144686/APP/releases/download/3.1.0/APP_3.1.0.ipa",
+          "size": 68041200,
+          "minOSVersion": "16.4"
+        }
+      ]
+    },
+    {
       "name": "Applesauce",
       "bundleIdentifier": "io.github.johnny901901901.applesauce",
       "developerName": "Unofficial iOS port contributors",
@@ -416,6 +442,31 @@
       ]
     },
     {
+      "name": "BiliSail",
+      "bundleIdentifier": "dev.bilisail.bilisail",
+      "developerName": "CKopoer",
+      "subtitle": "专注观看体验的跨平台 Bilibili 第三方客户端",
+      "localizedDescription": "支持视频、影视、直播和课程播放，提供多标签浏览、弹幕、云端观看历史、本地续播，以及下载队列和离线播放。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/1.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/2.webp"
+      ],
+      "tintColor": "#F06080",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.3.2",
+          "buildVersion": "8",
+          "date": "2026-12-08T17:42:34Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.2+8 · 投屏遥控与连续播放 ⛵**\n\n本次汇总自 1.3.2+7 以来的更新。投屏后可直接在播放页遥控电视、选集和切换画质，稍后再看、收藏等队列可以在电视上接着播。空降助手新增自定义服务器，App 推荐和 Android 音频输出也更新了默认值。\n\n**📺 投屏遥控与连播**\n\n- **播放页遥控**连接电视后，普通播放和全屏共用遥控界面，可查看电视上的节目和进度、暂停、继续或结束投屏。点播可拖动进度并选择分 P、合集条目、影视剧集或队列中的视频。支持弹幕控制的接收端还可直接开关电视弹幕。\n- **投屏连续播放**点播投屏沿用当前的播放模式、队列顺序和连播设置。云视听小电视临近片尾时会预取下一条，等当前节目播完再切换，保留完整片尾。\n- **云视听进度与画质**兼容的云视听小电视可通过原生控制通道暂停、继续和跳转。改进首次投屏的进度衔接，以及选集后拖动和片尾误跳到结束的问题。点播画质菜单显示当前分集实际可用的档位，切换时保留电视上的位置和暂停状态。\n- **设备发现**投屏选择器会同时主动搜索并监听局域网设备公告。自动搜索找不到电视时，可在「指定 IP 地址」输入接收端的 IPv4 或 IPv6 地址。Android 在自动搜索时会接收 Wi-Fi 组播公告。\n\n**⚙️ 播放与推荐设置**\n\n- **空降助手服务器**可在「设置 → 空降助手」或播放器的空降助手设置中填写自定义服务器 URL，留空时使用默认服务器。\n- **App 推荐请求列数**默认由 2 列改为 4 列，仍可在「设置 → 推荐流」选 1 至 4 列，已保存的有效选择继续生效。\n- **Android 音频输出**mpv 的「自动」模式改为依次尝试 AudioTrack、AAudio、OpenSL ES。手动选择的音频驱动和已保存的性能模式继续生效。\n\n完整更新范围：[v1.3.2+7 → v1.3.2+8](https://github.com/CKopoer/BiliSail/compare/v1.3.2%2B7...694dc6cae315b45181c15f24a3a3d4de304e27ac)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：694dc6cae315b45181c15f24a3a3d4de304e27ac\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/48119444735) 中所列的来源构建产物。\n- 仅包含本次选中的平台；包旁附 SHA-256 校验文件。\n- BiliSail-1.3.2+8-release-bundle.zip 汇总本次所选平台的完整产物，包含安装包、构建信息、mux 源码归档、校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage 与 Flatpak。AppImage 基线为 Ubuntu 24.04，Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/CKopoer/BiliSail/releases/download/v1.3.2%2B8/BiliSail-1.3.2%2B8-ios-arm64-unsigned.ipa",
+          "size": 48747300,
+          "minOSVersion": "15.0"
+        }
+      ]
+    },
+    {
       "name": "BiliSponsorBlock",
       "bundleIdentifier": "tv.danmaku.bilianime",
       "developerName": "lcmovie",
@@ -514,6 +565,30 @@
           "downloadURL": "https://gh-proxy.com/https://github.com/Kianuni/Camlo/releases/download/v1.3.4/Camlo_v1.3.4_Bilingual.ipa",
           "size": 9563095,
           "minOSVersion": "26.0"
+        }
+      ]
+    },
+    {
+      "name": "CarWithin",
+      "bundleIdentifier": "com.hanlinzhou.SameDeviceCarPlayPoC",
+      "developerName": "xmz28",
+      "subtitle": "在 iPhone 上运行并操作 CarPlay",
+      "localizedDescription": "CarWithin 可在 iPhone 本机运行和操作 CarPlay，也可将画面投送到局域网内的车机、平板、电脑或其他手机。浏览器接收端支持触控回传。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/main.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/settings.webp"
+      ],
+      "tintColor": "#03E4BD",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-08T03:29:35Z",
+          "localizedDescription": "# CarWithin iOS 1.1.0（构建 24）\n\n- **快捷指令**可直接选「启动本机 CarPlay」和「停止 CarPlay」。也可在「自动化」中选定车辆 Wi-Fi，连上后用当前仪表档位启动。\n- **画中画**修复关闭后，本机预览仍残留灰色图标和提示的问题。\n- **仪表适配**新增春风 800MT-X 和无极 250RR 实验档。春风 700MT-ADV 等 EasyConn 档可开启实验性自动启动，收到仪表应答后开始投屏。\n- **CarLink（实验）**新增 iPhone 直连输出。车机配对、出画和触控仍待实车验证。\n- **旧版 iOS**调整 CarPlay 握手和首帧等待，并改善由 iPhone 输出声音时的兼容性。iOS 16 与巨魔安装仍待对应设备实测。\n- **ANT BMS**改善 App 回到前台后的重连。裁剪仪表依赖以缩小安装包，并更新应用内贡献者名单。\n\n## 安装与测试范围\n\n最低安装目标为 iOS／iPadOS 16.0。IPA 需自行签名安装。覆盖安装时沿用之前安装所用的最终 Bundle ID 和兼容签名配置。\n\n已在 iPhone 上验证浏览器出画、触控、Wi-Fi 回连、画中画关闭及快捷指令启停。新增仪表档和 ANT 重连仍需对应设备复测。此次为 iOS 更新。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/xmz28/CarWithin/releases/download/v1.1.0/CarWithin-1.1.0-unsigned.ipa",
+          "size": 6363202,
+          "minOSVersion": "16.0"
         }
       ]
     },
@@ -956,11 +1031,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.9.0",
-          "date": "2026-07-05T02:11:53Z",
-          "localizedDescription": "Thank you for all your feedback and contributions!\r\n\r\n> [!TIP]\r\n> For `idevice` configuration, you can use [Impactor](https://github.com/claration/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\r\n\r\n## What's Changed\r\n* Added tweak options in default signing options.\r\n* Added ability to search for identifier's in Library @ismailcarlik in https://github.com/claration/Feather/pull/652\r\n* Fixed issue in the file enumeration logic, by using the path property instead of method.\r\n* Fixed credit links.\r\n* Fixed duplicate repository in recommended repositories.\r\n\r\n## New Contributors\r\n* @xiangfeidexiaohuo made their first contribution in https://github.com/claration/Feather/pull/634\r\n* @osageling made their first contribution in https://github.com/claration/Feather/pull/642\r\n\r\n**Full Changelog**: https://github.com/claration/Feather/compare/v2.8.2...v2.9.0",
-          "downloadURL": "https://gh-proxy.com/https://github.com/claration/feather/releases/download/v2.9.0/Feather.ipa",
-          "size": 14241853,
+          "version": "2.10.1",
+          "date": "2026-12-09T05:49:34Z",
+          "localizedDescription": "Thank you for all your feedback and contributions!\r\n\r\n> [!TIP]\r\n> For `idevice` configuration, you can use [Impactor](https://github.com/claration/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\r\n\r\n## What's Changed\r\n* Added app update checker inside of library.\r\n* Added option to merge entitlements inside of signing options.\r\n* Added option to force disable Liquid Glass in signing options by @ssalggnikool  in #678\r\n* Added Korean localization by @seomin0610 in #674\r\n* Added an alert before initiating a download via URL scheme.\r\n* Added minimum iOS information within app details by @Am1nCmd in #721\r\n* Added MikeBuildsApps as a default source.\r\n* Fixed Mac Catalyst importing issues by @Nyasami in #763\r\n* Fixed crash when checking certificate revocation.\r\n* Removed unused settings bundle.\r\n\r\n## New Contributors\r\n* @seomin0610 made their first contribution in https://github.com/claration/Feather/pull/674\r\n\r\n**Full Changelog**: https://github.com/claration/Feather/compare/v2.9.0...v2.10.1",
+          "downloadURL": "https://gh-proxy.com/https://github.com/claration/feather/releases/download/v2.10.1/Feather.ipa",
+          "size": 14207944,
           "minOSVersion": "16.0"
         }
       ]
@@ -1331,12 +1406,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.18-release",
-          "buildVersion": "19",
-          "date": "2026-12-07T08:37:50Z",
-          "localizedDescription": "### i短剧 v1.0.18\n\n本版本为 iOS 界面细节修复版本。\n\n#### iOS 体验修复\n- **移除首页底部 36pt 渐变遮罩层**：去掉 `HomeView` 底部跟随翻页容器宽度的 36pt `LinearGradient` 叠层，消除底部悬浮胶囊导航栏左右两侧露出底色残余的视觉问题，同时保留 `.padding(.bottom, indicator)` 与安全区约束不变。\n\n---\n- **iOS**：包内版本 1.0.18 build 19（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：e2097ad77d8461e6736b6ce77dbe406c5ba1d8da\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/47779139088",
-          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.18-release/STV-1.0.18b19-unsigned.ipa",
-          "size": 60656020,
+          "version": "1.0.19-release",
+          "buildVersion": "20",
+          "date": "2026-12-09T04:03:51Z",
+          "localizedDescription": "### i短剧 v1.0.19\n\n本版本新增全端应用更新检测与自动检测开关，重点修复 PC 桌面端播放流代理偶发打开失败问题，并加固跨端同步与 Windows 便携包分发完整性。\n\n#### 全端新增：应用更新检测与自动检测开关\n- **iOS / iPadOS**：在「我的 → 版本与更新」新增应用更新检测、**自动检测更新**开关及可选 GitHub 更新加速镜像；支持发现新版本弹窗查看更新说明、下载 `.ipa` 安装包、前往发布页或忽略当前版本。\n- **Android（手机 / 平板 / 电视）**：在「我的」与电视端「片源与更新」新增**自动检测更新**开关（关闭后启动零请求，仍可随时手动检查），并补齐 Android TV 启动自动检测与更新弹窗。\n- **PC 桌面端（macOS / Windows）**：在「设置与同步 → 软件更新」新增更新检测、**启动时自动检测更新**开关与更新加速镜像配置，自动匹配 macOS `.dmg` / Windows `.zip` 安装包并支持一键打开下载。\n\n#### PC 桌面端播放与分发修复\n- **本地流代理稳定性修复**：将流令牌表与图片令牌表彻底隔离并改用有序 LRU，消除浏览封面/预载分集时随机淘汰当前播放流令牌导致的 `Failed to open http://127.0.0.1:<port>/stream/....mp4` 报错；新增 CENC MP4 并发下载去重、异步线程解密、上游瞬断/502-504 自动重试、失败原因回传与自动刷新线路重试。\n- **回环代理兜底**：Windows 与 macOS 启动期自动为 `no_proxy` / `NO_PROXY` 补齐 `127.0.0.1,localhost,::1`，防止系统代理劫持本地流媒体服务。\n- **跨端同步与便携包加固**：对齐桌面端 MacCMS 站点 Key 与跨端音乐收藏去重；跟踪 `Cargo.lock` 启用 `--locked` 可复现构建，并在 Windows 便携 ZIP 打包时内置 MSVC 运行时并校验关键 DLL 完整性。\n\n---\n- **iOS**：包内版本 1.0.19 build 20（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：4676e728cabc231981da8603572152fed8634b86\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/48222347726",
+          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.19-release/STV-1.0.19b20-unsigned.ipa",
+          "size": 60729074,
           "minOSVersion": "16.0"
         }
       ]
@@ -1485,11 +1560,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.68",
-          "date": "2026-12-08T01:49:12Z",
-          "localizedDescription": "### 新功能\n\n- 动态页标签布局重做：\n  - 手机上顶部只留「全部 / 投稿 / 番剧 / 专栏」一行和发动态按钮。\n  - UP 主头像栏是列表的第一行，随列表滚走；正在直播的排前面，有更新的带小点。\n  - 点 UP 主进入「某某的动态」页，页内头像栏可以直接换别的 UP 主。\n  - iPad 和展开的 Duo 默认用左侧栏。\n- 「N 人正在看」回来了：显示在视频页数据行末尾、全屏标题后面和竖屏视频返回键旁边，每 15 秒更新一次。竖屏视频标题下多一行播放量，点它和点标题一样打开简介。\n- 多 P 视频的选集右边加了「共 N P ›」：点开用两列列出全部分 P，停在正在播的那一 P，点哪个切哪个。\n- UP 主投稿列表：在这位 UP 的「播放全部」里看过时，「播放全部」旁边会出现「定位至上次观看」，滚到上次看的视频并短暂标亮。\n- 评论的长按菜单和 ⋮ 菜单里直接加了「在本机屏蔽此用户」，不用再进「举报评论」翻到底。\n\n### 改进\n\n- 动态详情的点赞列表照官方重做：头像、等级、签名，右边按关系显示「关注 / 回关 / 已关注 / 已互粉」。\n- 直播间全屏时，侧边的聊天等面板点旁边画面就能收起，✕ 也更好点了。\n\n### 修复\n\n- 默认画面尺寸设成 16:9、4:3 或拉伸时，竖屏视频不再被压成横条，按原比例显示。\n- 关掉「听视频」面板后声音会停下，视频从听到的位置接着播。\n- 竖屏刷视频时开着「后台继续播放」，离开 App 不再停播。\n- 后台继续播放回到 App 时，画面不再停在旧的一帧一秒多才跳。\n- 竖屏视频横过手机不再自动进全屏。\n- 从搜索结果打开视频后侧划返回，有时整个搜索被滑走、再点搜索框又跳回视频。\n- 动态页 UP 主头像栏只能加载第一页。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.68/LiLite-1.0.68-unsigned.ipa",
-          "size": 37140992,
+          "version": "1.0.69",
+          "date": "2026-12-09T05:42:10Z",
+          "localizedDescription": "### 新功能\n\n- 画中画小窗显示字幕：选了人工 / AI 字幕（含双语和导入的字幕）后，mpv 和系统播放器两个内核的小窗里都会跟着显示，切字幕、拖动、倍速都同步。\n- 杜比全景声：mpv 内核自己解 E-AC-3 / AC-3 音轨，不再悄悄换成系统播放器。连着蓝牙耳机时按 5.1 多声道输出，AirPods 等耳机可以打开空间音频（还没在 AirPods 上实测，欢迎反馈）；用扬声器时照旧混成立体声，并做了归一化，不再爆音。系统播放器只给多声道音轨开空间音频，普通立体声不再被空间化。\n- 竖屏刷视频：\n  - 新增「竖屏播完自动翻页」开关。\n  - 新增「单双击」设置：默认单击暂停、双击点赞；也可以改成双击暂停、单击进入沉浸（清屏）。在竖屏右上角 ⋯ 菜单和播放设置里都能改。\n  - 评论区会记住看到的楼层，关掉再打开还在原处。\n- 竖屏视频点标题打开的面板照官方客户端重做：\n  - 「简介 / 评论」两个标签，可点也可横滑。\n  - 简介里有标题、播放 / 弹幕 / 日期 / BV 号和合集入口，下面是两列相关视频，点一个就在竖屏里接着播。\n  - 面板默认占屏幕约三分之二，右上角按钮展开或收起，下滑关闭。\n  - iPad 和折叠屏内屏上放在右侧栏。\n\n### 改进\n\n- 动态页：\n  - 手机头像栏里的直播收进一格，点一下展开或收起。\n  - 有更新的 UP 主排在前面。\n  - 点 UP 主在原地筛选，不再推出新页面。\n- 首页顶栏：搜索放进底栏后，频道上移到头像旁那一行；消息放进底栏后不再显示铃铛。\n- 视频页：从评论打开的楼中楼往上滑时，暂停的播放器会跟着折起来。\n- 评论里楼中楼预览的名字和「共 N 条回复」不再用主题色：名字灰色，年度大会员粉色，和楼主名字一致。\n- 弹幕设置等滑块拖动时跟手不掉帧。\n- 听视频时 App 不再每 8 秒整体重算一次，旧的收听进度会自动迁移。\n\n### 修复\n\n- 画中画：\n  - 竖屏视频进小窗不再灰屏。\n  - mpv 内核横屏视频进小窗时画面不再卡一下。\n  - mpv 内核从小窗回到 App 时不再卡死、被系统关掉。\n  - mpv 内核在小窗里播完、自动连播下一个时，小窗接着放新视频；不再变黑、显示成直播，回到 App 后小窗也不再一直浮着。\n- mpv 内核播 4K 等高负载视频、开高倍速时，从画中画或后台回到 App 不再只有声音、画面一直黑着。\n- 后台连播下一个视频时不再报 audio output initialization failed、没有声音。定时关闭恰好在换视频时到点，也会停下来。\n- iPad、折叠屏内屏上，应用内小窗点还原后不再自己缩回去。\n- 「外观」选浅色时，竖屏、视频页播放器、直播间等黑底页面的状态栏改为白字，不再看不清。\n- 顶栏渐变模糊停在顶部时，不再糊住第一排卡片的上沿。\n- iPad 切回首页时，首页标签不再先跑到顶栏旁边、又掉到下一行。\n- 展开的 Duo 横过来时，视频页下方不再留出一大块空白。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.69/LiLite-1.0.69-unsigned.ipa",
+          "size": 37302136,
           "minOSVersion": "17.0"
         }
       ]
@@ -2674,7 +2749,7 @@
       "versions": [
         {
           "version": "0.1.0",
-          "date": "2026-12-07T10:51:27Z",
+          "date": "2026-12-09T03:49:12Z",
           "localizedDescription": "* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement disconnects\n* Fix tapping table cells on iOS\n* Fix iOS build tags in computer package\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command handling\n* Split Swiplet builder into @swipt/builder\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app and build tooling\n* Add Android core, device layer, graphics backend, and local app RPCs\n* Support multi-platform swiplet builds and availability checks in CLI\n* Split automation runtime and host by target OS with API level 4\n* Unify internal/graphics with event-driven Darwin cancellation\n* Extract api.Publish and api.Device\n* Extract tailscale.Controller and rename login Wait to Complete\n* Extract internal/fault, internal/screen, and internal/selector\n* Avoid redundant SpringBoard reads when dismissing setup alerts\n* Fix sideload setup stalling on permission alerts and reopening Settings\n* Discover vphone virtual machines without Launchpad\n* Request unicast mDNS responses in the CLI\n* Replace polling loops with event-driven notifications\n* Fix sideload setup opening Settings after the Always location alert\n* Stream discovered devices into the CLI device picker\n* Request Always location access for the background service\n* Fix pairing, language updates and container SQLite in the driver\n* Fix cellular data being detected on Wi-Fi\n* Fix wrong and unsourced claims in comments\n* Fix the inner display of iPhone Duo being ignored\n* Translate the CLI with i18next\n* Enable strict type checking for the CLI and the dev tools\n* Add contexts to the CLI translations\n* Rework the swipt-driver interface and add API tokens to swipt driver\n* Fix the driver build tool ignoring unpack options for ZIP archives\n* Replace the hand-written ZIP code of the CLI with fflate\n* Simplify screen streaming and recording\n* Share one atomic file write\n* Fix mDNS browsing and name conflict handling\n* Simplify the JavaScriptCore adapter\n* Add swipt driver to serve a device from the computer\n* Build the Linux and Windows driver with the WebKit of a Bun release\n* Port the driver and the CLI to Linux and Windows\n* Follow Apple's terms and style guides in the CLI translations\n* Improve automatic unlocking\n* Remove unsourced and misattributed claims from comments\n* Require iOS 26 for the accessibility API\n* Fix network lockdown connections closing without a heartbeat\n* Extend Swiplet icon colors\n* Add the chart and data grid components\n* Remove the guards against bad values from Swiplets\n* Add stream actions and the process API\n* Fix lifecycle and concurrency bugs\n* Simplify loopback VPN setup\n* Fix cancellation and validation bugs\n* Follow the Apple Style Guide in the CLI strings\n* Allow sideload install to downgrade Swipt\n* Fix fetch crashing in Swiplet interfaces\n* Clean up legacy designs\n* Pause services and the API while the device is unavailable\n* Replace the background audio with the developer service\n* Fix slow detection of unsupported networks\n* Resolve DNS with the system configuration on iOS\n* Detect the foreground app right after connecting\n* Connect touch input before the first tap\n* Send input without checking the lock state\n* Split the CLI commands into one file each\n* Fix the detection of the foreground app\n* Download swiplet updates on demand and show progress\n* Number enumerations with iota\n* Skip unchanged builds in dev install\n* Reformat code\n* Fix the position of the repository loading indicator\n* Fix choosing VPN addresses that do not loop back\n* Generate the CLI's Protobuf code as TypeScript\n* Move the CLI to TypeScript\n* Generate Protobuf code with buf\n* Version releases automatically and publish packages on release\n* Use the stable official swiplets feed in stable builds\n* Replace outdated Developer Disk Images\n* Fix tunnel uploads stalling on large TLS records\n* Fix loopback setup not advancing after the tunnel is found\n* Merge the release workflow into the build workflow\n* Fix publishing when the new draft is not listed yet\n* Reject outdated swiplets\n* Add available() and minimum iOS versions for swiplets\n* Support iOS 17.4\n* Fix calls hanging when their results can't be converted\n* Fix accessibility snapshots failing on infinite frames\n* Refactor the screen API\n* Cancel Vision requests when the call is aborted\n* Accept only file handles as files\n* Track the foreground app without accessibility and close idle accessibility connections\n* Fix setup failing to open Swipt\n* Fix slow device list\n* Fix screen-viewing notification dismissal\n* Add CONTRIBUTING.md\n* Fix leaked accessibility connections\n* Check the API level against the last stable release\n* Improve accessibility reads and taps\n* Add HTTP APIs\n* Restore missing localizations\n* Detect loopback VPNs with IPv6 addresses\n* Add swiplet API levels and an updates sheet\n* Add Tailscale support\n* Improve Cloudflare tunnel setup\n* Preserve error causes\n* Show that cellular data is unsupported in setup\n* Recover automation from dropped device connections\n* Update outdated Developer Disk Images\n* Add basic vphone support\n* Separate the app intents API and match the system dialogs\n* Move graphics to Objective-C in cgo\n* Fix setup failing while Swipt relaunches\n* Share the install flow between sideload and dev\n* Fix missing Developer Disk Image in IPA\n* Share the bundle identifier between sideload and dev builds\n* Preserve the swiplet order in swiplets.json\n* Add sideload setup command\n* Persist the simulated location\n* Add the official swiplet repository\n* Move preferredLocalizations to @swipt/api/localization\n* Remove the expo-localization shim from extensions\n* Add place search to swiplets\n* Add expo-maps to swiplets\n* Fix database change events firing before commit\n* Close the screen feed sooner when idle\n* Fix the swiplet runtime without the dev menu\n* Fix element taps and their timeline events\n* Fix updating Swipt on a locked device\n* Print API URLs after sideloading\n* Cache sideload downloads\n* Re-provision when the signing certificate is revoked\n* Add skills update workflow\n* Build only what changed\n* Localize the CLI\n* Add CLI translations\n* Move documentation to swipt.io\n* Fix sideload masking device errors\n* Clean up documentation content\n* Imprve the pairing guide\n* Fix pairing expiring in the background\n* Fix swipt-server published to GitHub releases\n* Localize the documentation\n* Add initial documentation\n* Add documentation site\n* Open Settings when the developer is not trusted\n* Reuse the ExpoModulesJSI build in the app\n* Improve CI caching and reliability\n* Only list sideloaded devices for update and uninstall\n* Add sideload command\n* Add app icon\n* Update DeveloperDiskImage\n* Add CLI REPL server\n* Format with bun fmt\n* Move simple development commands back to the Makefile\n* Add golangci-lint and fix lint issues\n* Fix the Swipt package versions in new projects\n* Fix the missing installed build check\n* Fix the REPL output format\n* Fix expo-sqlite missing APIs\n* Fix per-iteration let bindings in Swiplet interfaces\n* Fix bad values from Swiplets crashing Swipt\n* Build ExpoModulesCore from source\n* Give Swiplet interfaces the web APIs of extensions\n* Isolate Swiplet interfaces from each other\n* Support import in the REPL\n* Fix crypto.subtle missing algorithms\n* Fix TextDecoder missing legacy encodings\n* Load parts of the runtime on demand\n* Fix web APIs that didn't follow their standards\n* Remove the network APIs\n* Remove expo-file-system\n* Give each Swiplet and the REPL a cache directory\n* Fix native bindings leaking to Swiplets\n* Reduce the memory used by ASCII scripts\n* Choose the install device by name or UDID\n* Rework networking for Swiplets\n* Update frontend dependencies\n* Add SQLite support for Swiplets\n* Fix the CI build\n* Build and install the app with one command\n* Organize the CLI by what each command operates on\n* Make the SDK usable without helper scripts\n* Refactor onboarding UI\n* Add swiplet info, reordering and database tables\n* Hold taps for a millisecond and drop the hold option and the rest after drags\n* Add accessibility.tap, which taps an element once a tap would reach it\n* Retry a launch when the previous process is still exiting\n* Reopen the swiplet behind an error notification and give interfaces reportError\n* Localize the App Shortcuts phrases with strings files\n* Skip screen probes while the region keeps changing and trace recording.find\n* Recognize text at the density its minimum height needs\n* Fix touch moves dropped by the device\n* Share one downscaled frame between screen comparisons\n* Keep the input connection when unlocking an unlocked device\n* Keep the screen geometry while its orientation holds\n* Tell the foreground app from the device's process states\n* Trace screen matching, input and the screen feed\n* Give the REPL a data directory\n* Find matches in screen recordings\n* Localize the app and swiplets\n* Add screen.find\n* Align recording frames with the event clock\n* Recognize text in the device languages by default\n* Use the Remote Desktop mode for the screen feed\n* Cache the lock state for input\n* Replace accessibility locators with find and element actions\n* Add README\n* Report swiplet interface errors and logs\n* Fix the swiplet archive layout\n* Use a standard alert to confirm swiplet deletion\n* Support worklets in swiplet interfaces\n* Rebuild the runtime bundle when shared sources change\n* Apply Metro transforms in swiplet builds\n* Improve CI caching\n* Show swiplet interfaces full screen and snapshot the front app by default\n* Fix the publish check ignoring the CLI\n* Refactor the CLI\n* Import swiplets only as .swiplet files and simplify the swiplet list\n* Merge the Go CLI into the npm CLI\n* Describe sources in package.json\n* Publish packages only when they change\n* Localize repository names\n* Align repository rows with the add row\n* Fix URL fields\n* Add repository icons\n* Put Add Repository first\n* Copy the license when publishing\n* List swiplets relative to the source by default\n* Add swiplet repositories\n* Fix nightly package publishing\n* Add .swiplet files and the npm API packages\n* Restructure swiplet SDK and add shared file system API\n* Fix loopback VPN prompt\n* Move protobuf to internal/proto\n* Add swiplet\n* Separate local and Cloudflare MCP servers\n* Fix setText not registering as an edit in text views\n* Add Cloudflare tunnel for MCP server\n* Replace slog with sing logger\n* Fix workflow file list paths\n* Move workflow editor bar to keyboard accessory\n* Advertise MCP server via Bonjour and show local host name\n* Move automatic unlock to its own page and apply changes live\n* Simplify server start and stop with MCP\n* Init commit",
           "downloadURL": "https://gh-proxy.com/https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
           "size": 65661138,
@@ -2748,11 +2823,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.6.6",
-          "date": "2026-12-02T17:52:32Z",
-          "localizedDescription": "A manga and webtoon reader for your [Suwayomi](https://suwayomi.org/) server.\n\n### ✨ New Features\n\n- Added a **Page gap** slider to **Long strip with gaps**, saved per series and shared with WebUI (@aaronbamblett)\n- Added support for both iPhone Duo displays (@saralilyb)\n\n### ⚙️ Changes\n\n- Made **Open in browser** on Browse covers open the source page (@aaronbamblett)\n- Made finishing a chapter also mark its copies from other groups as read (@aaronbamblett)\n\n### 🚀 Improvements\n\n- Made the library appear sooner after launch (@yohanim)\n- Made the app settle on a server address within 2 seconds at launch, even on mobile data (@yohanim, @aaronbamblett)\n- Made long strip remember your position inside tall pages across devices (@yohanim)\n- Made **Split tall images** use less memory (@yohanim)\n- Made covers stay on the device after switching between the local and external server addresses (@yohanim)\n- Made the series header backdrop clearer and faster to draw (@aaronbamblett)\n\n### 🧩 Fixes\n\n- Fixed the library stuttering right after it loads (@yohanim)\n- Fixed the app picking a local address where your Suwayomi server isn't running (@yohanim)\n- Fixed every screen reloading when the app switches between the local and external server addresses (@yohanim)\n- Fixed the app retrying endlessly when the network drops (@yohanim)\n- Fixed the app getting stuck on **Tsumiru couldn't start** when no account is signed in (@saralilyb)\n- Fixed the failed updates count next to **Update** not refreshing after a library update (@aaronbamblett)\n- Fixed empty lists showing a blank screen instead of their message (@aaronbamblett)\n- Fixed **Server was updated** showing on every launch (@yohanim)\n- Fixed new-chapter notifications missing chapters after restarting the app or switching server addresses (@yohanim)\n- Fixed new-chapter notifications ignoring a series' custom cover (@yohanim)\n- Fixed wide and square covers not filling their tiles in Browse on desktop and tablet (@Kythros)\n- Fixed blurry covers in Library and Browse grids (@Kythros)\n- Fixed tall long-strip pages making the reader jump as they load (@aaronbamblett)\n- Fixed **WebView** on the series page failing when the web UI is turned off (@aaronbamblett)\n- Fixed lists jumping to the top when you select items on tablets and narrow desktop windows (@aaronbamblett)\n- Fixed going back to an earlier page not updating your reading progress (@yohanim)\n- Fixed the reader ignoring **Preferred groups** (@aaronbamblett)\n- Fixed the reader opening two copies of the same chapter in a row (@aaronbamblett)\n- Fixed the mouse wheel needing Shift to scroll the legacy continuous horizontal modes (@aaronbamblett)\n- Fixed the app taking several seconds to close on Windows (@KatoSred, @aaronbamblett)\n- Fixed the window flashing at the wrong size at launch on Windows (@KatoSred, @aaronbamblett)\n\n*Thanks to our Weblate translators: Constantin Piber for German, Damien O'Neil for French, Kisnov for Catalan and js850604 for Traditional Chinese.*\n\n## Install\n\nYou'll need a running Suwayomi server. See [Getting started](https://tsumiru.app/docs/guides/getting-started).\n\n### Mobile\n\n**Android:** download the universal APK below and open it to install. Smaller APKs for specific chip types are also attached.\n\n**iOS:** the `…-ios.ipa` below is unsigned and has to be sideloaded. Add `https://tsumiru.app/apps.json` as a source in [SideStore](https://sidestore.io/) or [AltStore](https://altstore.io/) to install it and get later releases as updates.\n\n<details>\n<summary>Which sideloading tool should I use?</summary>\n\n- **[SideStore](https://sidestore.io/)** signs and refreshes the app on the device itself, with no computer needed after setup. Best for most people.\n- **[AltStore](https://altstore.io/)** expires every 7 days and only refreshes while a computer running AltServer is switched on and on the same Wi-Fi as your phone.\n- **[TrollStore](https://ios.cfw.guide/installing-trollstore/)** installs permanently with no expiry, but only works on older iPhones and iOS versions with the required vulnerability.\n\nWith SideStore or AltStore the app is re-signed periodically, which those tools automate. There is no App Store build.\n</details>\n\n### Desktop\n\n**Windows:** download `…-windows-x64.zip`, extract it anywhere, and run `tsumiru.exe`.\n\n**macOS:** download `…-macos-universal.zip`, extract it, and move the app to Applications. If macOS blocks the first launch, approve it under System Settings → Privacy & Security.\n\n**Linux:** the Flatpak is recommended and auto-updates.\n\n```sh\nflatpak remote-add --if-not-exists tsumiru https://flatpak.tsumiru.app/index.flatpakrepo\nflatpak install tsumiru app.tsumiru.Tsumiru\n```\n\nExisting Flatpak installs keep receiving updates under `io.github.aaronbamblett.tsumiru`; no data, settings or logins move. AppImage/deb also keep that ID.\n\nFor a portable option, download `…-linux-x86_64.AppImage`, mark it executable with `chmod +x`, and run it.\n\n### Web\n\nDownload `…-web.zip` and serve its contents with any static web server.\n\n[Full documentation](https://tsumiru.app/)",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/download/v1.6.6/tsumiru-v1.6.6-ios.ipa",
-          "size": 17582268,
+          "version": "1.7.0",
+          "date": "2026-12-09T05:08:14Z",
+          "localizedDescription": "A manga and webtoon reader for your [Suwayomi](https://suwayomi.org/) server.\n\n### ✨ New Features\n\n- Added in-app updates to Android APKs from GitHub releases (@aaronbamblett)\n- Added in-app updates to Windows builds from GitHub releases (@aaronbamblett)\n- Added in-app updates to Linux AppImages from GitHub releases (@aaronbamblett)\n- Added **E-ink mode** under **Appearance** with a flat black and white theme, no animations, periodic screen refreshes and automatic e-ink display detection (@aaronbamblett)\n- Added paged lists and a **Go to page** dialog for Library, Browse and Updates in **E-ink mode** (@aaronbamblett)\n- Added password manager autofill across sign-in, account, tracker and server forms (@aaronbamblett)\n- Added a **Trackers not logged into** warning before restoring a backup (@aaronbamblett)\n- Added **Delete downloads of current entry after migration** to clean up the old series' downloads automatically (@aaronbamblett)\n- Added **Advanced search mode** to migration for searching by title keywords (@aaronbamblett)\n- Added hosted web mode with a dedicated login page when Suwayomi-Server serves Tsumiru as its web interface (@aaronbamblett)\n- Added a cover size slider to the desktop library tab strip (@aaronbamblett)\n- Added a **Show rating** toggle under **Appearance** for the star rating on series pages (@aaronbamblett)\n- Added **Show Updates in navigation bar** and **Show Downloads in navigation bar** under **Appearance** on phones, moving hidden tabs into **More** (@aaronbamblett)\n- Added **Always show navigation labels** under **Appearance** on phones to hide labels on inactive tabs when turned off (@aaronbamblett)\n- Added **Show History in navigation bar** under **Appearance** on phones, keeping the bar capped at five tabs (@aaronbamblett)\n- Added a **Start screen** setting under **General** to pick which screen opens at launch (@aaronbamblett)\n- Added an **All** tab to Library combining every visible category when you have multiple categories, with **Show All tab** under Library **Group** settings to toggle it (@aaronbamblett)\n- Added **Verbose logging** under **Advanced** to include extra timings and traces in the debug log (@yohanim)\n- Added **Load ahead only on Wi-Fi** under **Reader** on Android and iOS to limit page preloading on mobile data (@aaronbamblett)\n- Added a per-source **Default category** option, synced to your account and applied to both single and bulk adds (@aaronbamblett)\n- Added fullscreen mode on Windows and Linux with F11, an **Enter fullscreen** button in the reader and **Toggle fullscreen** under **Keyboard shortcuts** (@aaronbamblett)\n- Added zoom down to 20% in the continuous reader on desktop and web via Ctrl/⌘ plus scroll or trackpad pinch, listed as **Zoom in/out** under **Keyboard shortcuts** (@DattatreyaReddy)\n- Added **Hide status bar in portrait** under **General** on tablets and unfolded phones (@saralilyb)\n- Added **Navigation side** under **Appearance** on Android and iOS to place the navigation rail or sidebar on the left or right (@saralilyb, @aaronbamblett)\n- Added a **Categories** filter to **Updates** (@aaronbamblett)\n- Added a synced new-chapters badge on the **Updates** tab that clears across devices when opened, with **Show unread count on Updates icon** under **Library** to toggle it (@aaronbamblett)\n\n### ⚙️ Changes\n\n- Updated the app icon across every platform (@aaronbamblett)\n- Updated to Flutter 3.50.2, which includes an upstream fix for random crashes on Windows PCs with NVIDIA graphics (@aaronbamblett)\n- Raised the default cover size on desktop and tablet layouts to 160 px for new installs while keeping 128 px on phones (@aaronbamblett)\n- Excluded chapters in **Updates** from groups hidden in a series' chapter list (@aaronbamblett)\n- Excluded chapters in **Updates** that a series already had when added to your library (@aaronbamblett)\n\n### 🚀 Improvements\n\n- Started queued downloads sooner after a batch finishes (@yohanim)\n- Focused the existing window when launching Tsumiru a second time on Windows (@aaronbamblett)\n- Enabled source settings on every source, including Local source (@aaronbamblett)\n- Carried **Notes** over when migrating or copying a series (@aaronbamblett)\n- Laid out the **Data to migrate** options in an even two-column grid (@aaronbamblett)\n- Made collapsing the sidebar on web instant, with no covers flashing back to placeholders (@aaronbamblett)\n- Increased debug log retention to 4 MB while keeping **Copy debug log** capped at the newest 256 KB (@yohanim)\n- Allowed offline library reads to run alongside background writes (@yohanim)\n- Kept running downloads active during routine offline checks when nothing needs updating (@yohanim)\n- Sped up returning to the app on large offline libraries (@yohanim)\n- Sped up startup on large libraries by skipping cache checks for already-cached covers (@yohanim)\n- Sped up library loading by sending the server request first and skipping unchanged offline writes (@yohanim)\n- Sped up launch by batching repeated download queue updates into one (@yohanim)\n- Sped up offline startup checks on large libraries by loading chapters in batches (@yohanim)\n- Sped up launching on mobile data when your sign-in expired while the app was closed (@yohanim, @aaronbamblett)\n- Allowed double-tap in the reader to reset zoom after zooming out as well as in (@DattatreyaReddy)\n- Moved the reader's side seek bar into iPhone Duo's cover-screen status column when **Ignore safe area** is on (@saralilyb)\n- Moved compact navigation tabs into iPhone Duo's cover-screen side column (@saralilyb)\n\n### 🧩 Fixes\n\n- Fixed switching between your server's local and external address pausing downloads and new-chapter checks (@yohanim)\n- Fixed sign-in failing when switching between your server's local and external address mid-request (@yohanim)\n- Fixed the web app losing its sign-in after a page reload over plain HTTP (@aaronbamblett)\n- Fixed first-time visitors who skip onboarding seeing a session-expired error instead of **This server needs a login** (@aaronbamblett)\n- Fixed reversing a swipe from the edge of a zoomed page turning the page instead of panning (@aaronbamblett)\n- Fixed new-chapter notifications firing for groups hidden in a series' chapter list (@aaronbamblett)\n- Fixed missing extensions with no name appearing as blank rows before a backup restore (@aaronbamblett)\n- Fixed enabling server sign-in when authentication was set to **None** (@aaronbamblett)\n- Fixed a newly selected web interface not installing immediately after saving (@aaronbamblett)\n- Fixed server update checks offering versions that are not newer than the current one (@aaronbamblett)\n- Fixed the live-update server connection dropping roughly every minute (@yohanim)\n- Fixed the app retrying endlessly when the server cannot be reached (@yohanim)\n- Fixed opening the app pausing active downloads or downloading chapters twice (@yohanim)\n- Fixed background notification checks repeatedly saving the same sign-in tokens (@yohanim)\n- Fixed warnings and errors not being written to the debug log in release builds (@aaronbamblett)\n- Fixed library unread counts and reading progress going stale after returning to the app or leaving a series (@aaronbamblett)\n- Fixed the built-in uncategorised option in **Default category** showing a long description instead of **Default** (@aaronbamblett)\n- Fixed swiping back from the left edge in iPhone Safari playing the back animation twice (@aaronbamblett)\n- Fixed filtering by the **Default** category in Library and **Updates** matching no series (@aaronbamblett)\n\n*Thanks to our Weblate translators: Constantin Piber for German, Damien O'Neil for French and Kisnov for Catalan.*\n\n## Install\n\nYou'll need a running Suwayomi server. See [Getting started](https://tsumiru.app/docs/guides/getting-started).\n\n### Mobile\n\n**Android:** download the universal APK below and open it to install. Smaller APKs for specific chip types are also attached.\n\n**iOS:** the `…-ios.ipa` below is unsigned and has to be sideloaded. Add `https://tsumiru.app/apps.json` as a source in [SideStore](https://sidestore.io/) or [AltStore](https://altstore.io/) to install it and get later releases as updates.\n\n<details>\n<summary>Which sideloading tool should I use?</summary>\n\n- **[SideStore](https://sidestore.io/)** signs and refreshes the app on the device itself, with no computer needed after setup. Best for most people.\n- **[AltStore](https://altstore.io/)** expires every 7 days and only refreshes while a computer running AltServer is switched on and on the same Wi-Fi as your phone.\n- **[TrollStore](https://ios.cfw.guide/installing-trollstore/)** installs permanently with no expiry, but only works on older iPhones and iOS versions with the required vulnerability.\n\nWith SideStore or AltStore the app is re-signed periodically, which those tools automate. There is no App Store build.\n</details>\n\n### Desktop\n\n**Windows:** download `…-windows-x64.zip`, extract it anywhere, and run `tsumiru.exe`.\n\n**macOS:** download `…-macos-universal.zip`, extract it, and move the app to Applications. If macOS blocks the first launch, approve it under System Settings → Privacy & Security.\n\n**Linux:** the Flatpak is recommended and auto-updates.\n\n```sh\nflatpak remote-add --if-not-exists tsumiru https://flatpak.tsumiru.app/index.flatpakrepo\nflatpak install tsumiru app.tsumiru.Tsumiru\n```\n\nExisting Flatpak installs keep receiving updates under `io.github.aaronbamblett.tsumiru`; no data, settings or logins move. AppImage/deb also keep that ID.\n\nFor a portable option, download `…-linux-x86_64.AppImage`, mark it executable with `chmod +x`, and run it.\n\n### Web\n\nDownload `…-web.zip` and serve its contents with any static web server.\n\n[Full documentation](https://tsumiru.app/)",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/download/v1.7.0/tsumiru-v1.7.0-ios.ipa",
+          "size": 17464944,
           "minOSVersion": "14.0"
         }
       ]
@@ -2800,11 +2875,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "355.0_1.13.1",
+          "version": "355.0_1.13.2",
           "date": "2026-11-26T19:39:30Z",
           "localizedDescription": "The most recent stable loader, currently discord-355.0-ios and discord-355.10-android-loader-1.13.0.",
           "downloadURL": "https://gh-proxy.com/https://github.com/marioparaschiv/unbound/releases/download/loader-latest/Unbound.ipa",
-          "size": 85569830,
+          "size": 85561973,
           "minOSVersion": "16.0"
         }
       ]
@@ -3112,6 +3187,61 @@
   ],
   "news": [
     {
+      "appID": "thewonderofyou.Feather",
+      "title": "Feather 2.10.1 · 09 Dec 2026",
+      "identifier": "Feather-release-v2.10.1",
+      "caption": "Feather 2.10.1 is available.",
+      "date": "2026-12-09T05:49:34Z",
+      "tintColor": "#848ef9",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Feather/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/claration/feather/releases/tag/v2.10.1"
+    },
+    {
+      "appID": "com.liuliuya.PiliNative",
+      "title": "LiLite 1.0.69 · 09 Dec 2026",
+      "identifier": "LiLite-release-v1.0.69",
+      "caption": "LiLite 1.0.69 is available.",
+      "date": "2026-12-09T05:42:10Z",
+      "tintColor": "#14C8F5",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.69"
+    },
+    {
+      "appID": "com.suwayomi.tachideskSorayomi",
+      "title": "Tsumiru 1.7.0 · 09 Dec 2026",
+      "identifier": "Tsumiru-release-v1.7.0",
+      "caption": "Tsumiru 1.7.0 is available.",
+      "date": "2026-12-09T05:08:14Z",
+      "tintColor": "#7c7bff",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Suwayomi-Tsumiru/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v1.7.0"
+    },
+    {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.0.19-release · 09 Dec 2026",
+      "identifier": "i短剧-release-v1.0.19-release",
+      "caption": "i短剧 1.0.19-release is available.",
+      "date": "2026-12-09T04:03:51Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.19-release"
+    },
+    {
+      "appID": "io.nekohasekai.swipt",
+      "title": "Swipt 0.1.0 · 09 Dec 2026",
+      "identifier": "Swipt-release-nightly",
+      "caption": "Swipt 0.1.0 is available.",
+      "date": "2026-12-09T03:49:12Z",
+      "tintColor": "#455A64",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swipt/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
+    },
+    {
       "appID": "com.coolapk.desktop",
       "title": "CoolapkDesktop 1.51.1 · 09 Dec 2026",
       "identifier": "CoolapkDesktop-release-v1.51.1",
@@ -3143,6 +3273,28 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
       "notify": true,
       "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.0"
+    },
+    {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.1.0 · 08 Dec 2026",
+      "identifier": "APP-release-3.1.0",
+      "caption": "APP 3.1.0 is available.",
+      "date": "2026-12-08T18:20:22Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.1.0"
+    },
+    {
+      "appID": "dev.bilisail.bilisail",
+      "title": "BiliSail 1.3.2 · 08 Dec 2026",
+      "identifier": "BiliSail-release-v1.3.2+8",
+      "caption": "BiliSail 1.3.2 is available.",
+      "date": "2026-12-08T17:42:34Z",
+      "tintColor": "#F06080",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.2+8"
     },
     {
       "appID": "com.thm.orcaios",
@@ -3255,6 +3407,17 @@
       "url": "https://github.com/InukaAsith/TwinDesk/releases/tag/v3.3.4"
     },
     {
+      "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
+      "title": "CarWithin 1.1.0 · 08 Dec 2026",
+      "identifier": "CarWithin-release-v1.1.0",
+      "caption": "CarWithin 1.1.0 is available.",
+      "date": "2026-12-08T03:29:35Z",
+      "tintColor": "#03E4BD",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.1.0"
+    },
+    {
       "appID": "org.spotube.spotube.Spotube",
       "title": "Spotube 6.2.0 · 08 Dec 2026",
       "identifier": "Spotube-release-v6.2.0",
@@ -3264,17 +3427,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Spotube/images/news.webp",
       "notify": true,
       "url": "https://github.com/team-spotube/spotube/releases/tag/v6.2.0"
-    },
-    {
-      "appID": "com.liuliuya.PiliNative",
-      "title": "LiLite 1.0.68 · 08 Dec 2026",
-      "identifier": "LiLite-release-v1.0.68",
-      "caption": "LiLite 1.0.68 is available.",
-      "date": "2026-12-08T01:49:12Z",
-      "tintColor": "#14C8F5",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.68"
     },
     {
       "appID": "org.moviepilot.app",
@@ -3343,17 +3495,6 @@
       "url": "https://github.com/huami1314/WCLab/releases/tag/v1.0.4"
     },
     {
-      "appID": "io.nekohasekai.swipt",
-      "title": "Swipt 0.1.0 · 07 Dec 2026",
-      "identifier": "Swipt-release-nightly",
-      "caption": "Swipt 0.1.0 is available.",
-      "date": "2026-12-07T10:51:27Z",
-      "tintColor": "#455A64",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swipt/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
-    },
-    {
       "appID": "com.google.ios.youtube",
       "title": "YouProEXTRA 21.49.5 · 07 Dec 2026",
       "identifier": "YouProEXTRA-release-youproextra-ipa4",
@@ -3374,17 +3515,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/news.webp",
       "notify": true,
       "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.1-1"
-    },
-    {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.0.18-release · 07 Dec 2026",
-      "identifier": "i短剧-release-v1.0.18-release",
-      "caption": "i短剧 1.0.18-release is available.",
-      "date": "2026-12-07T08:37:50Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.18-release"
     },
     {
       "appID": "dev.huichen.atlas",
@@ -3550,17 +3680,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/news.webp",
       "notify": true,
       "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.29"
-    },
-    {
-      "appID": "com.suwayomi.tachideskSorayomi",
-      "title": "Tsumiru 1.6.6 · 02 Dec 2026",
-      "identifier": "Tsumiru-release-v1.6.6",
-      "caption": "Tsumiru 1.6.6 is available.",
-      "date": "2026-12-02T17:52:32Z",
-      "tintColor": "#7c7bff",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Suwayomi-Tsumiru/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v1.6.6"
     },
     {
       "appID": "ryuk2.anoxclan.com",
@@ -3729,9 +3848,9 @@
     },
     {
       "appID": "com.hammerandchisel.discord",
-      "title": "Unbound 355.0_1.13.1 · 26 Nov 2026",
+      "title": "Unbound 355.0_1.13.2 · 26 Nov 2026",
       "identifier": "Unbound-release-loader-latest",
-      "caption": "Unbound 355.0_1.13.1 is available.",
+      "caption": "Unbound 355.0_1.13.2 is available.",
       "date": "2026-11-26T19:39:30Z",
       "tintColor": "#AA454D",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Unbound/images/news.webp",
@@ -4419,17 +4538,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EhPanda/images/news.webp",
       "notify": true,
       "url": "https://github.com/EhPanda-Team/EhPanda/releases/tag/v2.8.1"
-    },
-    {
-      "appID": "thewonderofyou.Feather",
-      "title": "Feather 2.9.0 · 05 Jul 2026",
-      "identifier": "Feather-release-v2.9.0",
-      "caption": "Feather 2.9.0 is available.",
-      "date": "2026-07-05T02:11:53Z",
-      "tintColor": "#848ef9",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Feather/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/claration/feather/releases/tag/v2.9.0"
     },
     {
       "appID": "com.mafty.dukex",

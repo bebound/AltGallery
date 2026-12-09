@@ -1,0 +1,49 @@
+{
+  "name": "APP",
+  "subtitle": "APP AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for APP",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/icon.webp",
+  "website": "https://github.com/pxx917144686/APP",
+  "tintColor": "#50B080",
+  "apps": [
+    {
+      "name": "APP",
+      "bundleIdentifier": "com.pxx917144686.App",
+      "developerName": "pxx917144686",
+      "subtitle": "iOS 应用下载与签名工具",
+      "localizedDescription": "面向 iOS 的应用下载与签名管理工具，可浏览和下载 App Store 与 TestFlight 应用、管理 IPA 文件，并使用证书签名和安装应用。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/1.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/2.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/3.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/4.webp"
+      ],
+      "tintColor": "#50B080",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "3.1.0",
+          "date": "2026-12-08T18:20:22Z",
+          "localizedDescription": "```js\r\n\r\n1.改进：进入和弹出灵动岛UI效果\r\n2.改进：签名页-签名历史，多选\r\n\r\n```",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.0/APP_3.1.0.ipa",
+          "size": 68041200,
+          "minOSVersion": "16.4"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.1.0 · 08 Dec 2026",
+      "identifier": "APP-release-3.1.0",
+      "caption": "APP 3.1.0 is available.",
+      "date": "2026-12-08T18:20:22Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.1.0"
+    }
+  ]
+}
