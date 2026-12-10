@@ -19,13 +19,11 @@ Configuration comes from <out>/news.toml (see the template below); any CLI flag
 overrides its news.toml counterpart. The app icon is read from <out>/icon.<ext>
 — `icon.png` for most apps, but `icon.webp` (or .jpg/.jpeg) works the same
 when the artwork is kept in that format; --icon overrides the file name.
-Colors left unset are derived into a harmonious scheme:
-  - tint / tint_alt   -> [app] / [source] tint_color
-  - background        -> light shade of the icon's dominant color, so the
-                         promo blends with the app's artwork; falls back to
-                         a dark tint-derived base when the icon is unreadable
-  - text_color        -> white (or black for light backgrounds)
-  - tagline_color     -> derived from the background hue
+Colors left unset are derived into a harmonious scheme from config.toml and
+the app icon. After a successful render, the derived defaults are refreshed as
+commented values in news.toml; they remain inactive unless uncommented to pin
+a per-app override. This gives the next editor the current palette without
+preventing future tint or icon changes from flowing through automatically.
 
 The name's cap top lines up with the icon's top edge, and the description
 wraps onto several lines (explicit newlines are honored) and is sized as
@@ -46,13 +44,8 @@ Usage (uv reads the inline PEP 723 metadata and installs Pillow):
 news.toml:
   name = "PiliPlus"
   tagline = "BiliBili 第三方客户端"            # "\n" in the value wraps too
-  # Optional — unset colors are derived from config.toml:
-  # [colors]
-  # tint = "#73b480"             badge/glow accent (default: [app] tint_color)
-  # tint_alt = "#00AEEF"         secondary accent (default: [source] tint_color)
-  # background = "#0C111D"       dark gradient base (default: derived from tint)
-  # text_color = "#FFFFFF"       app name color (default: auto white/black)
-  # tagline_color = "#AABDD6"    subtitle color (default: derived from background)
+  # A successful render refreshes the commented defaults under [colors].
+  # Uncomment a color key to pin a per-app override.
 """
 
 import argparse
@@ -108,6 +101,17 @@ NEWS_WEBP_QUALITY = 90
 NEWS_WEBP_METHOD = 6
 
 _HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+_COLOR_DEFAULT_START = "# BEGIN GENERATED DEFAULT COLORS (render_news.py)"
+_COLOR_DEFAULT_END = "# END GENERATED DEFAULT COLORS"
+_COLOR_DEFAULT_TEMPLATES = {
+    "tint": '# tint = "{value}"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)',
+    "tint_alt": '# tint_alt = "{value}"  # bottom-right glow (default: [source] tint_color)',
+    "background": '# background = "{value}"  # gradient base (derived from the icon\'s dominant color)',
+    "bg_mid": '# bg_mid = "{value}"  # gradient mid stop (derived from background)',
+    "bg_dark": '# bg_dark = "{value}"  # gradient end stop (derived from background)',
+    "text_color": '# text_color = "{value}"  # app name (auto white/black)',
+    "tagline_color": '# tagline_color = "{value}"  # tagline text (derived from background)',
+}
 
 # The app icon sits in the app folder as `icon.<ext>`; most apps keep it as
 # `icon.png`, but a higher-resolution WebP is just as valid artwork (and the
@@ -436,6 +440,29 @@ def saturation(r: int, g: int, b: int) -> float:
     return (mx - mn) / (2 - mx / 255 - mn / 255) if l > 0.5 else (mx - mn) / (mx + mn)
 
 
+def derive_default_colors(
+    app_tint: str | None, source_tint: str | None, icon_color: str | None
+) -> dict[str, str]:
+    """Resolve the palette defaults from config.toml and the app icon."""
+    tint = check_hex(app_tint or "#73B480", "[app] tint_color")
+    tint_alt = check_hex(source_tint or tint, "[source] tint_color")
+    background = (
+        derive_light_background(icon_color)
+        if icon_color
+        else derive_background(tint)
+    )
+    bg_mid, bg_dark = derive_bg_stops(background)
+    return {
+        "tint": tint,
+        "tint_alt": tint_alt,
+        "background": check_hex(background, "background"),
+        "bg_mid": check_hex(bg_mid, "bg_mid"),
+        "bg_dark": check_hex(bg_dark, "bg_dark"),
+        "text_color": auto_text_color(background),
+        "tagline_color": derive_tagline_color(background),
+    }
+
+
 # ---------------------------------------------------------------------------
 # Drawing
 # ---------------------------------------------------------------------------
@@ -581,6 +608,81 @@ def load_configs(out: Path) -> tuple[dict, dict]:
     return news, cfg
 
 
+def _default_color_block(defaults: dict[str, str]) -> list[str]:
+    return [
+        _COLOR_DEFAULT_START,
+        *[
+            _COLOR_DEFAULT_TEMPLATES[key].format(value=defaults[key])
+            for key in _COLOR_DEFAULT_TEMPLATES
+        ],
+        _COLOR_DEFAULT_END,
+    ]
+
+
+def write_default_color_comments(path: Path, defaults: dict[str, str]) -> None:
+    """Refresh the commented default palette while preserving explicit pins."""
+    if not path.is_file():
+        return
+
+    text = path.read_text(encoding="utf-8").replace(
+        "Shown values are the current result.",
+        "The generated comments below are auto-derived defaults; uncomment a key to pin an override.",
+    )
+    lines = text.splitlines()
+    color_start = next(
+        (i for i, line in enumerate(lines) if line.strip() == "[colors]"), None
+    )
+    block = _default_color_block(defaults)
+
+    def is_table_header(line: str) -> bool:
+        stripped = line.strip()
+        return stripped.startswith("[") and stripped.endswith("]") and not stripped.startswith("#")
+
+    def table_end(start: int) -> int:
+        return next(
+            (i for i in range(start + 1, len(lines)) if is_table_header(lines[i])),
+            len(lines),
+        )
+
+    if color_start is None:
+        if lines and lines[-1].strip():
+            lines.append("")
+        lines.extend(["[colors]", *block])
+    else:
+        color_end = table_end(color_start)
+        block_start = next(
+            (i for i in range(color_start + 1, color_end) if lines[i] == _COLOR_DEFAULT_START),
+            None,
+        )
+        block_end = next(
+            (i for i in range(color_start + 1, color_end) if lines[i] == _COLOR_DEFAULT_END),
+            None,
+        )
+        if block_start is not None and block_end is not None and block_start < block_end:
+            lines[block_start : block_end + 1] = block
+        else:
+            default_keys = set(_COLOR_DEFAULT_TEMPLATES)
+            for i in range(color_end - 1, color_start, -1):
+                if lines[i] in (_COLOR_DEFAULT_START, _COLOR_DEFAULT_END):
+                    del lines[i]
+                    continue
+                stripped = lines[i].lstrip()
+                if stripped.startswith("#"):
+                    key = stripped[1:].partition("=")[0].strip()
+                    if key in default_keys:
+                        del lines[i]
+            color_end = table_end(color_start)
+            insert_at = color_end
+            while insert_at > color_start + 1 and not lines[insert_at - 1].strip():
+                insert_at -= 1
+            lines[insert_at:insert_at] = block
+
+    updated = chr(10).join(lines).rstrip(chr(10)) + chr(10)
+    if updated != text:
+        path.write_text(updated, encoding="utf-8")
+        print(f"updated color defaults in {path}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Render AltStore news promo image")
     ap.add_argument("--name", help="app display name (default: news.toml)")
@@ -605,17 +707,19 @@ def main() -> None:
 
     app_tint = (cfg.get("app", {}) or {}).get("tint_color")
     src_tint = (cfg.get("source", {}) or {}).get("tint_color")
-    tint = args.tint or colors.get("tint") or app_tint or "#73B480"
-    tint_alt = args.tint_alt or colors.get("tint_alt") or src_tint or tint
+    icon_color = extract_icon_color(icon_path)
+    defaults = derive_default_colors(app_tint, src_tint, icon_color)
+    tint = check_hex(args.tint or colors.get("tint") or defaults["tint"], "tint")
+    tint_alt = check_hex(
+        args.tint_alt or colors.get("tint_alt") or src_tint or tint, "tint_alt"
+    )
 
-    # Background: explicit news.toml value, else a light shade derived from
-    # the app icon's dominant color, else a dark tint-derived base. The
-    # gradient stops, name color and tagline color derive from it (each
-    # stop can be pinned individually in news.toml).
+    # Explicit news.toml values override the derived defaults. The same
+    # defaults are written as comments after a successful render, so they can
+    # be reviewed or pinned without changing automatic behavior.
     bg = colors.get("background")
     if bg is None:
-        icon_color = extract_icon_color(icon_path)
-        bg = derive_light_background(icon_color) if icon_color else derive_background(tint)
+        bg = defaults["background"] if icon_color else derive_background(tint)
     bg = check_hex(bg, "background")
     derived_mid, derived_dark = derive_bg_stops(bg)
     bg_mid = check_hex(colors.get("bg_mid") or derived_mid, "bg_mid")
@@ -666,6 +770,7 @@ def main() -> None:
     img.convert("RGB").save(
         news_path, format="WEBP", quality=NEWS_WEBP_QUALITY, method=NEWS_WEBP_METHOD
     )
+    write_default_color_comments(out / "news.toml", defaults)
 
     size = news_path.stat().st_size
     print(f"wrote {news_path} ({size/1024:.0f} KiB)")

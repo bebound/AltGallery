@@ -296,9 +296,14 @@ To re-render every app, loop over `apps/*/news.toml` and run the same command
 for each.
 Unset colors are auto-derived from `config.toml` tints and the icon's dominant
 color (Pillow comes from the script's inline metadata, so there is nothing to
-install first — no external rasterizer either). The icon is found by stem, so
-`icon.png` and `icon.webp` both work with no flag (see [Icon
-format](#icon-format)). The rendered
+install first — no external rasterizer either). After each successful render,
+`render_news.py` refreshes those derived defaults as comments under `[colors]`
+in `news.toml`; they remain comments, so they do not pin a palette. Uncomment a
+key to adjust the palette for this app. If an app's generated colors lack
+contrast, set an app-specific override in its `news.toml`; change the
+derivation in `tools/render_news.py` only when the shared defaults should
+change across apps. The icon is found by stem, so `icon.png` and `icon.webp` both work
+with no flag (see [Icon format](#icon-format)). The rendered
 `apps/<AppName>/images/news.webp` stays in the working
 tree — the URL in `config.toml` `[news] image_url` already points at it. Do
 not auto-commit it.

@@ -198,86 +198,28 @@ which app was meant.
 
 5. **Reset `news.toml` when the icon changed, otherwise update it in place**
 
-   The icon decides the palette: `render_news.py` derives the background from
-   the icon's dominant color and the tints from `config.toml`. Pinned
-   `[colors]` overrides were chosen for the **old** icon, so once the artwork
-   is new they cannot be trusted.
+   After a successful render, `render_news.py` refreshes the commented default
+   palette in `news.toml` from the current `config.toml` tints and app icon.
+   These comments are informational; only active `[colors]` values override
+   the defaults.
 
    - **Icon updated** (step 3 replaced `icon.png` from the new repo or via
-     `uv run tools/ipa_icon.py`, then converted to `icon.webp`): delete
-     `news.toml` and write it fresh, exactly like `/add-app` step 6 — copy `apps/PiliPlus/news.toml` (it
-     documents every optional `[colors]` key as a comment), keep every
-     `[colors]` key commented out so all colors auto-derive from the new icon,
-     and change only `name`, `tagline`, and the header `--out apps/<NewName>`
-     path:
+     `uv run tools/ipa_icon.py`, then converted to `icon.webp`): delete the old
+     `news.toml` and write a fresh one with `name` and `tagline`. Do not carry
+     over old active color pins or manually write the generated comments; step
+     6's render refreshes them from the new icon and config.
+   - **Icon unchanged:** update the header `--out` path, `name` and `tagline`.
+     Keep only intentional active color overrides; update or remove any whose
+     reason is stale. Do not edit the generated comment block. If this app's
+     rendered colors need more contrast, add or adjust only the necessary
+     active `[colors]` entries in `news.toml`, then render again.
 
-     ```bash
-     rm apps/<NewName>/news.toml
-     ```
+   For icon tint selection, follow the AGENTS.md guidance: greys-only icons
+   have no brand tint to recover, so use a neutral palette; when the histogram
+   has several plausible hues, ask the user rather than searching for another
+   accent color (AGENTS.md → [Deciding the tint](../../../AGENTS.md#deciding-the-tint--one-histogram-then-stop)).
 
-     Never copy old pins into the fresh file — a pin sampled from the old icon
-     is exactly the stale value this reset removes. Then re-render
-     `images/news.webp` (step 6); the old promo image is invalid too.
-   - **Icon unchanged:** edit the existing file in place — header `--out`
-     path, `name` → new display name, `tagline` → an abbreviation of the new
-     `subtitle` that fits two full-size lines on the image and does not repeat
-     the name (AGENTS.md → [The
-     tagline](../AGENTS.md#the-tagline)). Re-check a pinned color only when the
-     brand/tint changed: keep it if it still fits, update it (and its inline
-     comment) when it was derived from something stale, delete it when its
-     reason no longer exists.
-
-   Either way, refresh the commented "current result" values in the
-   `[colors]` block so whoever edits the file next sees the palette actually
-   in effect — a fresh copy of the template still carries PiliPlus's values.
-
-   ⚠️ `render_news.py` is a uv script, so importing it as a module means
-   recreating its inline metadata: `--python 3.11 --with pillow` plus
-   `PYTHONPATH=tools`, never the bare `python3`. Remember the AGENTS.md caveat
-   about sampling a dark/monochrome icon — and that it is one decision, not a
-   search: when the histogram shows greys only, the mark is monochrome, so pin
-   a neutral grey scale instead of hunting the new project's site, CSS tokens
-   or theme source for a colour it does not have (AGENTS.md → [Deciding the
-   tint](../../../AGENTS.md#deciding-the-tint--one-histogram-then-stop)).
-   When it shows several hues — two saturated colours, or a pastel/illustration
-   icon — ask the user with the colours already printed rather than writing
-   more sampling code; the two snippets in AGENTS.md are the whole toolkit.
-
-   Print the effective palette for the (new or unchanged) icon — run this
-   block as-is; it stays at column 0 so the heredoc delimiter works:
-
-```bash
-PYTHONPATH=tools uv run --python 3.11 --with pillow python3 - <<'PY'
-from pathlib import Path
-from render_news import (load_configs, extract_icon_color,
-                         derive_light_background, derive_background,
-                         derive_bg_stops, auto_text_color,
-                         derive_tagline_color, resolve_icon)
-
-out = Path("apps/<NewName>")
-news, cfg = load_configs(out)
-colors = news.get("colors", {}) or {}
-app_tint = (cfg.get("app") or {}).get("tint_color")
-src_tint = (cfg.get("source") or {}).get("tint_color")
-
-tint = colors.get("tint") or app_tint or "#73B480"
-tint_alt = colors.get("tint_alt") or src_tint or tint
-bg = colors.get("background")
-if bg is None:
-    icon_color = extract_icon_color(resolve_icon(out))
-    bg = derive_light_background(icon_color) if icon_color else derive_background(tint)
-mid, dark = derive_bg_stops(bg)
-print("tint          =", tint.upper())
-print("tint_alt      =", tint_alt.upper())
-print("background    =", bg.upper())
-print("bg_mid        =", (colors.get("bg_mid") or mid).upper())
-print("bg_dark       =", (colors.get("bg_dark") or dark).upper())
-print("text_color    =", (colors.get("text_color") or auto_text_color(bg)).upper())
-print("tagline_color =", (colors.get("tagline_color") or derive_tagline_color(bg)).upper())
-PY
-```
-
-6. **Render the new promo image** (AGENTS.md → [Generating News
+   6. **Render the new promo image** (AGENTS.md → [Generating News
    Images](../AGENTS.md#generating-news-images)):
 
    ```bash
@@ -364,7 +306,7 @@ PY
 - [ ] icon/screenshots converted to WebP before the news render; `icon_url`, README `src` and `[app] screenshots` name the `.webp` files
 - [ ] only iPhone-sized screenshots downloaded (portrait, ratio ~1.7–2.2), filtered by pixel dimensions — never viewed, analyzed or cropped; candidates listed for the user to pick and rename
 - [ ] `config.toml`: repo, source/app names, developer, URLs, tint, min OS and `[versions]` patterns all updated; every `apps/<OldName>/` URL gone
-- [ ] `news.toml`: deleted and rewritten from the template when the icon changed (no old pins carried over); updated in place otherwise; name, tagline, header path and commented "current result" palette current
+- [ ] `news.toml`: reset when the icon changed; name, tagline and header path current; only intentional active color overrides retained; generated commented defaults refreshed by rendering
 - [ ] `images/news.webp` re-rendered after the news.toml reset, with the new icon and name
 - [ ] `apps.json` regenerated via `./update.sh <NewName>`, never hand-edited, not committed
 - [ ] `all-apps.json` left modified in the working tree, not committed

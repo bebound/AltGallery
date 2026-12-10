@@ -362,10 +362,12 @@ change between apps.
 
    Worked examples: `apps/Iridium/`, `apps/iPadn/`, `apps/Orca/`.
 
-6. **Write `news.toml`** — copy `apps/PiliPlus/news.toml` the same way (it
-   documents every optional `[colors]` key as a comment), then change only
-   `name` and `tagline`. All keys are optional; leave the commented defaults
-   in place.
+6. **Write `news.toml`** with `name` and `tagline`; colors can be omitted.
+   After a successful render, `render_news.py` writes the current derived
+   palette as comments under `[colors]`. Those comments are informational and
+   do not pin any colors. If the rendered palette needs app-specific contrast,
+   add only the required active `[colors]` overrides to `news.toml`; all other
+   colors remain auto-derived. Do not copy another app's active color pins.
 
    ⚠️ The `tagline` is the **abbreviated form of `subtitle`** drawn under the
    app name on the image — do not reuse the subtitle verbatim, and do not
