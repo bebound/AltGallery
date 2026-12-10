@@ -1746,7 +1746,9 @@
   });
 
   grid.addEventListener("click", (event) => {
-    const button = event.target.closest(".card-open");
+    const card = event.target.closest(".card");
+    if (!card || event.target.closest("a, button:not(.card-open)")) return;
+    const button = card.querySelector(".card-open");
     if (button) openModal(button.dataset.id, button);
   });
 

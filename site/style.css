@@ -843,6 +843,9 @@
     color: var(--muted);
     font-size: 11.5px;
     font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
   }
   .card-meta span + span { position: relative; }
   .card-meta span + span::before {
