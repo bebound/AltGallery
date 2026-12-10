@@ -21,11 +21,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.1.1",
-          "date": "2026-12-09T07:53:49Z",
-          "localizedDescription": "# CarWithin iOS 1.1.1（构建 25）\n\n- **车型预设导入与更新**：可在「设置 → 车型预设」从本地 `.cwprofile` 文件、GitHub 链接或二维码添加车型。导入档位优先显示在「当前输出」顶部，支持单档与分组子菜单、左滑删除及 GitHub Release 自动检查更新（地址、端口或协议规则变更需手动确认）。\n- **声明式协议引擎**：扩展可导入协议能力，支持声明 TCP／UDP 控制报文模板、心跳、长度前缀与偏移应答匹配、UDP 视频分片（H.264／JPEG）及独立的 CarPlay 源画布尺寸。第三方预设开发规范与公开示例见 [`docs/vehicle-presets.md`](https://github.com/xmz28/CarWithin/blob/v1.1.1/docs/vehicle-presets.md) 与 [`Examples/VehiclePresets`](https://github.com/xmz28/CarWithin/tree/v1.1.1/Examples/VehiclePresets)。\n\n## 安装与测试范围\n\n最低安装目标为 iOS／iPadOS 16.0。IPA 需自行签名安装。覆盖安装时沿用之前安装所用的最终 Bundle ID 和兼容签名配置。\n\n已在九号 5 寸仪表上验证声明式协议预设实车出画，并验证预设导入、分组管理、SHA-256 更新校验及回环协议收发。长时间运行、断线回连及其他车型与尺寸仪表仍需对应设备测试。声明式引擎仅支持规范列出的报文模板与 H.264／JPEG 分片，不承载任意脚本或自定义加密协议。此次为 iOS 更新。",
-          "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.1.1/CarWithin-1.1.1-unsigned.ipa",
-          "size": 6526550,
+          "version": "1.1.2",
+          "date": "2026-12-10T14:13:43Z",
+          "localizedDescription": "# CarWithin iOS 1.1.2\n\n## 仪表投屏\n\n- 新增 **五羊本田 NWT150 Pro（2025 款）7 寸仪表实验档**，支持仪表控制确认、时间应答和重连后请求关键帧。 [#288](https://github.com/xmz28/CarWithin/pull/288)\n- 修复 **五羊本田 NWG150** 因缺少通道确认而循环重连的问题。 [#299](https://github.com/xmz28/CarWithin/pull/299)\n- 改善 **无极 250RR** 的拉帧积压和重复送帧，减少由此引起的花屏。 [#302](https://github.com/xmz28/CarWithin/pull/302)\n- 调整 **春风 800MT-X** 的竖屏源画布和图标布局，针对旧版 iOS 上的裁切与底栏重叠。 [#294](https://github.com/xmz28/CarWithin/pull/294)\n\n## 诊断与 BMS\n\n- 在「设置 → 日志 → 调试模式」可查看、分享和清理诊断日志。开启后最多保留 4 天的记录，每天上限 4 MB。关闭后仍可导出简短的诊断日志。 [#296](https://github.com/xmz28/CarWithin/pull/296)\n- **艳阳 BMS** 辅助读取超时后恢复主数据轮询，避免总压等读数停更。 [#260](https://github.com/xmz28/CarWithin/pull/260)\n\n## 安装\n\n- **构建 26**，最低支持 iOS／iPadOS 16.0。下载 `CarWithin-1.1.2-unsigned.ipa` 后用侧载工具签名安装。覆盖升级时沿用之前安装的 Bundle ID 和兼容的签名配置。\n- NWT150 Pro 与 800MT-X 联合测试版已通过维护者兼容性复测。800MT-X 在 iOS 16–18 上的布局效果，以及 250RR 调整后的持续出画表现，仍待对应设备复测。\n\n## English\n\n- Added an experimental preset for the 2025 Wuyang Honda NWT150 Pro 7-inch dashboard.\n- Fixed reconnect loops on the NWG150, improved frame pacing on the Voge 250RR, and adjusted the CFMOTO 800MT-X portrait layout.\n- Added Debug Mode for viewing, sharing, and clearing diagnostic logs. Fixed YanYang BMS polling when an auxiliary read times out.\n- Build 26 requires iOS or iPadOS 16.0 or later. Sign the unsigned IPA before installing. Reuse your existing bundle identifier and a compatible signing setup when updating.",
+          "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.1.2/CarWithin-1.1.2-unsigned.ipa",
+          "size": 6571136,
           "minOSVersion": "16.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
-      "title": "CarWithin 1.1.1 · 09 Dec 2026",
-      "identifier": "CarWithin-release-v1.1.1",
-      "caption": "CarWithin 1.1.1 is available.",
-      "date": "2026-12-09T07:53:49Z",
+      "title": "CarWithin 1.1.2 · 10 Dec 2026",
+      "identifier": "CarWithin-release-v1.1.2",
+      "caption": "CarWithin 1.1.2 is available.",
+      "date": "2026-12-10T14:13:43Z",
       "tintColor": "#03E4BD",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
       "notify": true,
-      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.1.1"
+      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.1.2"
     }
   ]
 }

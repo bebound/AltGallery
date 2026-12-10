@@ -1,0 +1,48 @@
+{
+  "name": "ZFeed",
+  "subtitle": "ZFeed AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for ZFeed",
+  "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/icon.webp",
+  "website": "https://github.com/mcxen/ZFeed",
+  "tintColor": "#F97316",
+  "apps": [
+    {
+      "name": "ZFeed",
+      "bundleIdentifier": "com.mcxen.ZFeed",
+      "developerName": "mcxen",
+      "subtitle": "轻量、纯净的多源 RSS 阅读器",
+      "localizedDescription": "支持本地 RSS、Feedly 与 Inoreader 的多源 RSS 阅读器：原生富文本排版、离线公式、无图模式、e-ink 阅读、宽屏双栏，支持 OPML 导入导出与 PDF / Markdown 导出。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/images/01-recommend.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/images/02-subscriptions.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/images/03-datasources.webp"
+      ],
+      "tintColor": "#F97316",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "0.0.4",
+          "date": "2026-12-02T13:37:32Z",
+          "localizedDescription": "知新 (ZFeed) · Android：大多数设备请下载 arm64-v8a 主包；其余 compat APK 仅供对应架构。iOS 为未签名 IPA，SideStore / AltStore 订阅源：https://github.com/mcxen/ZFeed/releases/latest/download/altstore-source.json 。校验见 SHA256SUMS.txt。\n\n<!-- Release notes generated using configuration in .github/release.yml at 0ef57326d263d5bfa67963fd9e77e9c6379b57c7 -->\n\n\n\n**Full Changelog**: https://github.com/mcxen/ZFeed/compare/v0.0.3...v0.0.4",
+          "downloadURL": "https://gh-proxy.com/https://github.com/mcxen/ZFeed/releases/download/v0.0.4/zfeed-v0.0.4-unsigned.ipa",
+          "size": 16381006,
+          "minOSVersion": "16.4"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.mcxen.ZFeed",
+      "title": "ZFeed 0.0.4 · 02 Dec 2026",
+      "identifier": "ZFeed-release-v0.0.4",
+      "caption": "ZFeed 0.0.4 is available.",
+      "date": "2026-12-02T13:37:32Z",
+      "tintColor": "#F97316",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/mcxen/ZFeed/releases/tag/v0.0.4"
+    }
+  ]
+}
