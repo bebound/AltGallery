@@ -1,6 +1,6 @@
 ---
 name: add-app
-description: Add a new app to the AltGallery repo. When the project already ships its own AltStore source (apps.json), extracts the fields it needs from that source to pre-fill config.toml; otherwise reads the bundle identifier and version metadata out of a release .ipa with tools/ipa_bundle_id.py, verifies the version altgen would derive from the release tag or filename against the ipa and switches to version_source = ipa when they differ, and selects an icon in this order: render a complete repo Icon Composer `.icon` bundle with tools/render_icon.py, use a suitable repo raster (default light `AppIcon.png` for `*.appiconset`), or extract from the release ipa with tools/ipa_icon.py. Creates apps/<AppName>/, writes config.toml and news.toml, downloads icon + screenshots and converts both to WebP with tools/to_webp.py before rendering the news image, samples a tint color from the icon, renders images/news.webp, generates apps.json with altgen (local verification only), and adds the README "Available Apps" entry. Both apps.json and all-apps.json are generated and committed by the CI workflow — never update or commit them locally. Use whenever the user wants to add a new app / a new IPA source to the gallery.
+description: Add a new app to the AltGallery repo. When the project already ships its own AltStore source (apps.json), extracts the fields it needs from that source to pre-fill config.toml; otherwise reads the bundle identifier and version metadata out of a release .ipa with tools/ipa_bundle_id.py, verifies the version altgen would derive from the release tag or filename against the ipa and switches to version_source = ipa when they differ, and selects an icon in this order: render a complete repo Icon Composer `.icon` bundle with tools/render_icon.py, use a suitable repo raster (default light `AppIcon.png` for `*.appiconset`), or extract from the release ipa with tools/ipa_icon.py (pausing for the user to choose if the default is ambiguous). Creates apps/<AppName>/, writes config.toml and news.toml, downloads icon + screenshots and converts both to WebP with tools/to_webp.py before rendering the news image, samples a tint color from the icon, renders images/news.webp, generates apps.json with altgen (local verification only), and adds the README "Available Apps" entry. Both apps.json and all-apps.json are generated and committed by the CI workflow — never update or commit them locally. Use whenever the user wants to add a new app / a new IPA source to the gallery.
 ---
 
 # Adding a New App to AltGallery
@@ -230,31 +230,53 @@ change between apps.
    `icon.png` missing, never grab a random web image:
 
    ```bash
-   uv run tools/ipa_icon.py /tmp/<AppName>.ipa \
-     --appearance light --out apps/<AppName>/icon.png
-   uv run tools/to_webp.py apps/<AppName>/icon.png      # -> icon.webp (step 3b)
+   set +e
+   icon_result=$(uv run tools/ipa_icon.py /tmp/<AppName>.ipa \
+     --appearance light --out apps/<AppName>/icon.png)
+   icon_status=$?
+   set -e
    ```
 
    This is the last fallback: `ipa_icon.py` reads the bundle's loose icons and
    `Assets.car`, usually finding a 1024x1024 raster. Use `--appearance dark` or
-   `--appearance tinted` only when that style is specifically desired. A
-   layered `IconImageStack` is reduced to its packaged static raster here;
+   `--appearance tinted` only when that style is specifically desired. Handle
+   its exit status before proceeding:
+
+   - **0:** `icon_result` is the selected output path; continue to step 3b.
+   - **2:** the default is ambiguous. `icon_result` is the directory containing
+     every extracted candidate (the path may have a numeric suffix if an older
+     review directory exists). The `?` markers in stderr identify the tied
+     top-ranked candidates; the stderr listing gives each candidate's
+     dimensions and appearance. Show a visual preview of each tied candidate
+     with its filename and details, then ask which file to use (if previews
+     cannot be shown in the current interface, give the full paths instead).
+     **Do not choose for the user. Stop here and wait for their
+     choice** — do not run `to_webp.py`, render news, or otherwise continue the
+     add until they choose. Copy only the chosen candidate to
+     `apps/<AppName>/icon.png` (or `icon.jpg` if it is a JPEG), keeping the stem
+     `icon` and leaving the review folder intact; then resume at step 3b.
+   - **Any other non-zero status:** stop and report the extraction error; do not
+     continue with a missing icon.
+
+   A layered `IconImageStack` is reduced to its packaged static raster here;
    prefer `render_icon.py` for the full composition whenever the complete repo
-   `.icon` source is available and renderable. It prints the size on stderr —
-   if that is below 512px, say so in the final summary, since it looks soft at
-   promo size. Don't run it over a repo icon (`--force` is required, on
-   purpose). AGENTS.md → [Extracting the App Icon from an
-   IPA](../AGENTS.md#extracting-the-app-icon-from-an-ipa).
+   `.icon` source is available and renderable. The script prints the size on
+   stderr — if that is below 512px, say so in the final summary, since it looks
+   soft at promo size. Don't run it over a repo icon (`--force` is required, on
+   purpose). AGENTS.md → [Extracting an App Icon from an
+   IPA](../AGENTS.md#extracting-an-app-icon-from-an-ipa).
 
 3b. **Convert the artwork to WebP**
 
    ```bash
-   uv run tools/to_webp.py apps/<AppName>/icon.png apps/<AppName>/images/*
+   uv run tools/to_webp.py apps/<AppName>/icon.* apps/<AppName>/images/*
    ```
 
-   Every image in the folder becomes `<stem>.webp` beside the original, which
-   is deleted once the WebP is written — there is no exception for where it
-   came from. `icon` is encoded lossless-or-q92 (whichever is smaller),
+   The `icon.*` glob selects the single icon input regardless of whether its
+   chosen/source extension is `.png` or `.jpg`. Every image in the folder
+   becomes `<stem>.webp` beside the original, which is deleted once the WebP
+   is written — there is no exception for where it came from. `icon` is encoded
+   lossless-or-q92 (whichever is smaller),
    everything else q82; an embedded ICC profile is carried over, so Display P3
    screenshots keep their colours, and resolution is untouched. An already
    WebP file is skipped, so a rerun is harmless.
@@ -500,6 +522,7 @@ change between apps.
 - [ ] `apps/<AppName>/{config.toml, news.toml, icon.<ext>, images/*}` all present
 - [ ] icon and screenshots converted to WebP (step 3b) **before** rendering news; every `icon_url`, README `src` and `[app] screenshots` entry names the `.webp` file
 - [ ] `icon.webp` follows the source priority: render a complete repo `.icon` bundle with `tools/render_icon.py`; otherwise use a suitable repo raster (default light `AppIcon.png` from a `*.appiconset`); otherwise extract from the ipa with `tools/ipa_icon.py` — re-check it did not land on `AppIcon-Dark.png`, check size, and report a small icon to the user
+- [ ] if `ipa_icon.py` exits 2, showed all candidates and paused for the user's choice; copied only the chosen candidate under the `icon` stem before WebP conversion
 - [ ] icon/screenshots hosted locally and referenced via `bebound/AltGallery` raw URLs (never the source's remote URLs)
 - [ ] only iPhone-sized screenshots downloaded (portrait, ratio ~1.7–2.2) — filtered by pixel dimensions, never by viewing the images
 - [ ] screenshots neither analyzed nor cropped nor culled; every candidate kept under its original stem (now `.webp`) and listed for the user to pick and rename

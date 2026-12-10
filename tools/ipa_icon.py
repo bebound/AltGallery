@@ -19,7 +19,11 @@ Candidates come from two places:
 * the app's **`Assets.car`**, the compiled asset catalog. Modern ipas keep only
   120x120 / 152x152 loose icons while the 1024x1024 ("marketing") artwork sits
   in here as LZFSE (`bvx2`)-compressed raw pixels, so this is usually where the
-  sharp icon comes from. The catalogue is a BOMStore: a block table points at
+  sharp icon comes from. When present as a 1024x1024 rendition, the conventional
+  `App-Icon-1024x1024_1x.png` name is preferred, but the name alone is not proof
+  that it is the primary icon. Unresolved top-ranked ties are exported together
+  for manual review instead of choosing by archive order or compressed size.
+  The catalogue is a BOMStore: a block table points at
   each rendition, whose header names it (`Icon-App-1024x1024@1x.png`), gives
   its pixel size and format (`BGRA`), and is followed by `KCBC` chunks — each a
   little-endian frame header around one LZFSE stream.
@@ -64,9 +68,12 @@ Usage (uv reads the inline PEP 723 metadata):
   uv run tools/ipa_icon.py App.ipa --list --appearance dark
   uv run tools/ipa_icon.py App.ipa --out icon.png --force       # overwrite an existing file
 
-Stdout is the written path alone, so it stays scriptable; everything else goes
-to stderr. Exit code: 0 on success, 1 when the ipa has no usable icon, the
-output exists and `--force` was not given, or the file cannot be read.
+Stdout is the written icon path on success, or the candidate folder when a
+manual choice is needed; everything else goes to stderr. Exit code: 0 on
+success, 1 when the ipa has no usable icon, the
+output exists and `--force` was not given, or the file cannot be read; 2 when
+candidates were exported for a manual choice because the default icon was
+ambiguous.
 """
 
 from __future__ import annotations
@@ -146,16 +153,22 @@ class Candidate:
     source: str  # "file" or "car"
     offset: int = 0  # block offset of the rendition inside Assets.car
     appearance: str = "neutral"  # "any", "dark", "tinted", or unqualified/neutral
+    is_primary: bool = False  # identified by the app's primary-icon metadata
 
     @property
     def label(self) -> str:
         return f"{self.name} [Assets.car]" if self.source == "car" else self.name
 
     @property
-    def rank(self) -> tuple[bool, int, int]:
-        """Largest first; a rendition named like an icon outranks other artwork."""
+    def rank(self) -> tuple[bool, bool, bool, int]:
+        """Rank explicit primary/default signals before generic size heuristics."""
         hinted = bool(ICON_NAME_HINT.search(self.name))
-        return (hinted, self.width * self.height, self.size)
+        canonical = (
+            self.width == 1024
+            and self.height == 1024
+            and PurePosixPath(self.name).name.casefold() == "app-icon-1024x1024_1x.png"
+        )
+        return (self.is_primary, canonical, hinted, self.width * self.height)
 
 
 def _icon_entries(info: dict) -> list[str]:
@@ -177,6 +190,30 @@ def _icon_entries(info: dict) -> list[str]:
         elif isinstance(value, list):
             entries += [str(name) for name in value]
     return entries
+
+
+def _primary_icon_entries(info: dict) -> list[str]:
+    """The main iPhone primary-icon files, falling back to legacy/iPad keys."""
+    icons = info.get("CFBundleIcons")
+    primary = icons.get("CFBundlePrimaryIcon") if isinstance(icons, dict) else None
+    files = primary.get("CFBundleIconFiles") if isinstance(primary, dict) else None
+    if isinstance(files, list) and files:
+        return [str(name) for name in files]
+
+    legacy: list[str] = []
+    for key in ("CFBundleIconFiles", "CFBundleIconFile"):
+        value = info.get(key)
+        if isinstance(value, str):
+            legacy.append(value)
+        elif isinstance(value, list):
+            legacy += [str(name) for name in value]
+    if legacy:
+        return legacy
+
+    ipad = info.get("CFBundleIcons~ipad")
+    primary = ipad.get("CFBundlePrimaryIcon") if isinstance(ipad, dict) else None
+    files = primary.get("CFBundleIconFiles") if isinstance(primary, dict) else None
+    return [str(name) for name in files] if isinstance(files, list) else []
 
 
 def _png_size(data: bytes) -> tuple[int, int]:
@@ -458,7 +495,9 @@ def _car_appearance(name: str) -> str:
     return "neutral"
 
 
-def _car_candidates(car: bytes) -> tuple[list[Candidate], bool]:
+def _car_candidates(
+    car: bytes, primary_icon_name: str | None = None
+) -> tuple[list[Candidate], bool]:
     """Return data-bearing image renditions and whether a layered icon exists.
 
     Only square renditions are considered (a catalog also holds launch images
@@ -490,23 +529,35 @@ def _car_candidates(car: bytes) -> tuple[list[Candidate], bool]:
                 "car",
                 offset,
                 _car_appearance(name),
+                _matches_primary_icon_name(name, primary_icon_name),
             )
         )
     return candidates, has_icon_stack
 
 
-def select_icon(candidates: list[Candidate], appearance: str) -> Candidate:
-    """Choose the best candidate for a requested iOS icon appearance.
+def top_icon_candidates(candidates: list[Candidate], appearance: str) -> list[Candidate]:
+    """Return all equally well-supported candidates for the requested appearance.
 
     Appearance choice is a separate tier from the existing size/name ranking:
     exact variants win, followed by light/Any and then appearance-neutral icons.
     If the catalog only has an unrecognized appearance, retain the old ranking.
+    Byte size is deliberately not a tie-breaker: compression size says nothing
+    about which of two same-sized images is the app's default icon.
     """
     for preferred in APPEARANCE_PREFERENCES[appearance]:
         matches = [candidate for candidate in candidates if candidate.appearance == preferred]
         if matches:
-            return max(matches, key=lambda candidate: candidate.rank)
-    return max(candidates, key=lambda candidate: candidate.rank)
+            pool = matches
+            break
+    else:
+        pool = candidates
+    best_rank = max(candidate.rank for candidate in pool)
+    return [candidate for candidate in pool if candidate.rank == best_rank]
+
+
+def select_icon(candidates: list[Candidate], appearance: str) -> Candidate:
+    """Choose the highest-ranked icon (use top_icon_candidates to detect ties)."""
+    return top_icon_candidates(candidates, appearance)[0]
 
 
 def find_icons_with_metadata(path: Path) -> tuple[str, list[Candidate], bool]:
@@ -517,6 +568,10 @@ def find_icons_with_metadata(path: Path) -> tuple[str, list[Candidate], bool]:
     app_name, info = find_main_app(path)
     prefix = f"Payload/{app_name}.app/"
     entries = {ICON_SUFFIX.sub("", name).casefold() for name in _icon_entries(info)}
+    primary_entries = {
+        ICON_SUFFIX.sub("", name).casefold() for name in _primary_icon_entries(info)
+    }
+    primary_icon_name = _primary_icon_name(info)
 
     candidates: list[Candidate] = []
     has_icon_stack = False
@@ -539,12 +594,26 @@ def find_icons_with_metadata(path: Path) -> tuple[str, list[Candidate], bool]:
                 width, height = _jpeg_size(data)
             else:
                 continue
-            candidates.append(Candidate(file_name, width, height, len(data), "file"))
+            candidates.append(
+                Candidate(
+                    file_name,
+                    width,
+                    height,
+                    len(data),
+                    "file",
+                    is_primary=(
+                        ICON_SUFFIX.sub("", file_name.rsplit(".", 1)[0]).casefold() in primary_entries
+                        or _matches_primary_icon_name(file_name, primary_icon_name)
+                    ),
+                )
+            )
 
         car_name = f"{prefix}Assets.car"
         if car_name in archive.namelist():
             try:
-                car_candidates, has_icon_stack = _car_candidates(archive.read(car_name))
+                car_candidates, has_icon_stack = _car_candidates(
+                    archive.read(car_name), primary_icon_name
+                )
                 candidates += car_candidates
             except IconError as exc:
                 print(f"note: Assets.car skipped — {exc}", file=sys.stderr)
@@ -694,6 +763,19 @@ def _github_blob(snapshot: dict, entry: dict, token: str | None, limit: int = RE
 
 def _normalize_icon_name(value: str) -> str:
     return re.sub(r"[^a-z0-9]", "", value.casefold())
+
+
+def _matches_primary_icon_name(name: str, primary_icon_name: str | None) -> bool:
+    """Whether a loose image or catalog rendition belongs to the primary set."""
+    if not primary_icon_name:
+        return False
+    stem = PurePosixPath(name).name.rsplit(".", 1)[0]
+    primary = _normalize_icon_name(primary_icon_name)
+    normalized_stem = _normalize_icon_name(stem)
+    if not primary or not normalized_stem.startswith(primary):
+        return False
+    suffix = normalized_stem[len(primary) :]
+    return not suffix or suffix[0].isdigit() or suffix.startswith(("any", "light", "dark", "tinted"))
 
 
 def _primary_icon_name(info: dict) -> str | None:
@@ -868,15 +950,25 @@ def _configured_repo(output: Path) -> str | None:
 
 
 def _report_candidates(
-    candidates: list[Candidate], selected: Candidate, requested_appearance: str
+    candidates: list[Candidate],
+    selected: Candidate | None,
+    requested_appearance: str,
+    ambiguous: list[Candidate] = [],
 ) -> None:
     for candidate in candidates:
-        marker = "*" if candidate is selected else " "
+        marker = "*" if candidate is selected else "?" if candidate in ambiguous else " "
         print(
             f"{marker} {candidate.width}x{candidate.height}\t{candidate.appearance:<7}"
             f"\t{candidate.size:>9} bytes\t{candidate.label}",
             file=sys.stderr,
         )
+    if selected is None:
+        print(
+            f"note: {len(ambiguous)} equally ranked candidates; the default icon is unclear",
+            file=sys.stderr,
+        )
+        print("note: ? marks the equally ranked top candidates", file=sys.stderr)
+        return
     selected_label = APPEARANCE_LABELS.get(selected.appearance, selected.appearance)
     if selected.appearance != APPEARANCE_PREFERENCES[requested_appearance][0]:
         print(
@@ -885,6 +977,48 @@ def _report_candidates(
             file=sys.stderr,
         )
     print("note: * marks the candidate selected for --appearance", file=sys.stderr)
+
+
+def _candidate_review_dir(out: Path) -> Path:
+    base = out.parent / f"{out.stem}-candidates"
+    directory = base
+    suffix = 2
+    while directory.exists():
+        directory = base.with_name(f"{base.name}-{suffix}")
+        suffix += 1
+    return directory
+
+
+def _export_candidates(
+    ipa: Path, app_name: str, candidates: list[Candidate], out: Path
+) -> Path:
+    """Extract every candidate into a new sibling directory for manual review."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".ipa-icon-review-", dir=out.parent) as temp:
+        staging = Path(temp) / "candidates"
+        staging.mkdir()
+        for index, candidate in enumerate(candidates, start=1):
+            data = read_icon(ipa, app_name, candidate)
+            name = PurePosixPath(candidate.name).name
+            stem = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(name).stem).strip("._-")
+            stem = (stem or "icon")[:100]
+            if data.startswith(PNG_SIGNATURE):
+                extension = ".png"
+            elif data.startswith(b"\xff\xd8"):
+                extension = ".jpg"
+            else:
+                extension = Path(name).suffix.lower() or ".img"
+            source = "-assets-car" if candidate.source == "car" else ""
+            target = staging / f"{index:02d}-{stem}{source}{extension}"
+            target.write_bytes(data)
+            print(
+                f"  {target.name}\t{candidate.width}x{candidate.height}"
+                f"\t{candidate.appearance}\t{candidate.label}",
+                file=sys.stderr,
+            )
+        review_dir = _candidate_review_dir(out)
+        staging.rename(review_dir)
+    return review_dir
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -919,14 +1053,26 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         app_name, candidates, has_icon_stack = find_icons_with_metadata(args.ipa)
-        best = select_icon(candidates, args.appearance)
-        _report_candidates(candidates, best, args.appearance)
+        top_candidates = top_icon_candidates(candidates, args.appearance)
+        best = top_candidates[0] if len(top_candidates) == 1 else None
+        ambiguous = top_candidates if best is None else []
+        _report_candidates(candidates, best, args.appearance, ambiguous)
         if has_icon_stack:
             print("note: will try the matching repo .icon source when repo details are available", file=sys.stderr)
         if args.list:
             return 0
 
         out: Path = args.out
+        if best is None:
+            review_dir = _export_candidates(args.ipa, app_name, candidates, out)
+            print(
+                f"note: extracted all {len(candidates)} candidates to {review_dir}; "
+                "choose the default icon manually",
+                file=sys.stderr,
+            )
+            print(review_dir)
+            return 2
+
         if out.exists() and not args.force:
             print(f"error: {out} already exists — pass --force to replace it", file=sys.stderr)
             return 1
