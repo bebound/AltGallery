@@ -104,7 +104,7 @@ staged files — and which source wins a .webp name — do not depend on timing.
 Local preview (pick either, from the repo root; uv reads the inline PEP 723
 metadata and installs Pillow and tqdm):
 
-  uv run tools/build_site.py --skip-image-optimization && open _site/preview.html
+  uv run tools/build_site.py --skip-image-optimization --open-preview
   uv run tools/build_site.py --skip-image-optimization && python3 -m http.server -d _site
 """
 
@@ -119,6 +119,7 @@ import os
 import re
 import shutil
 import sys
+import webbrowser
 from collections.abc import Iterator
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -940,6 +941,11 @@ def main() -> int:
         action="store_true",
         help="copy displayed images unchanged instead of resizing/re-encoding them",
     )
+    parser.add_argument(
+        "--open-preview",
+        action="store_true",
+        help="open preview.html in the default browser after the build",
+    )
     args = parser.parse_args()
 
     def resolve(path: Path) -> Path:
@@ -1114,6 +1120,8 @@ def main() -> int:
             print(f"  {display(path)}  {path.stat().st_size / 1024:.0f} KB")
     for lang, table in i18n.items():
         print(f"  i18n/{lang}.json: {len(table)} translated apps")
+    if args.open_preview:
+        webbrowser.open((out_dir / "preview.html").resolve().as_uri())
     return 0
 
 
