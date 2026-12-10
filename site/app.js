@@ -1323,10 +1323,9 @@
   // Pinning the body with `position: fixed` is the old iOS trick, and it is what
   // made the catalog flash: the scroll offset is destroyed on open and restored
   // on close, so the frame that un-pins asks the compositor for a brand new tile
-  // set of the whole viewport, and the sheet's backdrop-filter has to be
-  // re-sampled from that. `overflow: hidden` alone holds wheel and keyboard
+  // set of the whole viewport. `overflow: hidden` alone holds wheel and keyboard
   // scrolling everywhere, and iOS, which scrolls the document under a finger
-  // regardless, is held by the touchmove guard on the sheet itself.
+  // regardless, is held by a touchmove guard on the sheet's backdrop.
   function lockPage() {
     state.locked = true;
     document.documentElement.classList.add("is-locked");
@@ -1341,6 +1340,7 @@
     const app = appById.get(id);
     if (!app) return;
     window.clearTimeout(closeTimer);
+    closeTimer = 0;
     state.modalId = id;
     state.lastFocus = opener || document.activeElement;
     // One entry per opening; closing pops it again (see closeModal).
@@ -1352,6 +1352,8 @@
     syncRailAuto();
     renderModalBody();
     modal.hidden = false;
+    modal.removeAttribute("inert");
+    modal.classList.remove("closing");
     modalBody.scrollTop = 0;
     setBackgroundInert(true);
     if (!state.locked) lockPage();
@@ -1367,6 +1369,17 @@
     if (!state.modalId) return;
     state.modalId = null;
     modal.classList.remove("open");
+    modal.classList.add("closing");
+    modal.setAttribute("inert", "");
+    // Release the catalog as soon as dismissal starts. The sheet can keep
+    // fading visually, but it no longer intercepts scrolling or keyboard input.
+    setBackgroundInert(false);
+    unlockPage();
+    const opener = state.lastFocus;
+    state.lastFocus = null;
+    if (opener && opener.isConnected && typeof opener.focus === "function") {
+      opener.focus({ preventScroll: true });
+    }
     // Closing by hand pops the entry the sheet pushed; the popstate handler
     // then finds nothing left to close. A sheet opened from an #app= link has
     // no entry of its own, so its hash is cleared instead.
@@ -1379,20 +1392,13 @@
     const finish = () => {
       closeTimer = 0;
       modal.hidden = true;
+      modal.classList.remove("closing");
       modalBody.replaceChildren();
-      setBackgroundInert(false);
-      unlockPage();
-      const opener = state.lastFocus;
-      state.lastFocus = null;
-      if (opener && opener.isConnected && typeof opener.focus === "function") {
-        opener.focus({ preventScroll: true });
-      }
       // Back where it was: the rail picks up again once the sheet is gone.
       syncRailAuto();
     };
-    // The longest of the sheet's own transitions (panel 0.5s) has to be over
-    // before the node leaves the tree: removing a live `backdrop-filter` layer
-    // mid-fade forces the page behind it to be re-sampled from scratch.
+    // Wait for the panel's longest transition before removing the sheet, so the
+    // dismissal animation reaches its final frame.
     if (reduceMotion()) finish();    else closeTimer = window.setTimeout(finish, 520);
   }
 
@@ -1850,20 +1856,15 @@
     if (!event.target.classList.contains("modal-backdrop")) return;
     closeModal();
   });
-  // iOS scrolls the document under a finger even with `overflow: hidden` on the
-  // root, which is why the body used to be pinned — and un-pinning it is what
-  // re-rastered the catalog on close. The gesture is refused here instead, in the
-  // one place it can only be the page's: everything in the sheet that is not the
-  // scrolling body. That body's `overscroll-behavior: contain` already stops it
-  // from chaining out at its ends.
-  modal.addEventListener(
-    "touchmove",
-    (event) => {
-      if (event.target.closest(".modal-scroll")) return;
-      if (event.cancelable) event.preventDefault();
-    },
-    { passive: false }
-  );
+  // Keep the non-passive guard off the scrolling body so touch scrolling can
+  // stay on the browser's native path. Only gestures over the backdrop or close
+  // button can expose the page underneath the sheet.
+  const preventPageTouchScroll = (event) => {
+    if (event.cancelable) event.preventDefault();
+  };
+  for (const target of [modal.querySelector(".modal-backdrop"), $("#modal-close")]) {
+    target.addEventListener("touchmove", preventPageTouchScroll, { passive: false });
+  }
   document.addEventListener("keydown", (event) => {
     if (!state.modalId) return;
     if (event.key === "Escape") {
