@@ -21,12 +21,12 @@
       "category": "games",
       "versions": [
         {
-          "version": "128.9954",
-          "buildVersion": "128.9954",
-          "date": "2026-12-04T00:23:02Z",
-          "localizedDescription": "[Download IPA](https://github.com/lpfoj/lsx4/releases/download/ios-jit-128.9954/LSX4-JIT-128.9954.ipa) | [IPA + English instructions](https://github.com/lpfoj/lsx4/releases/download/ios-jit-128.9954/LSX4-iOS-JIT-128.9954-English.zip)\n\n- Fixed games failing to start on iOS 27.2.1 and later with fex_mapped_entry_failed (status -5), including **The Last of Us Remastered**.\n- Other regional editions now use the same per-game settings as the tested ones: **God of War III Remastered** US (CUSA01623), **The Last of Us Remastered** US and EU digital (CUSA00552, CUSA00557) and **Bloodborne** (CUSA00900, CUSA00207, CUSA01363, CUSA03023, CUSA00208, CUSA00299). Without them God of War III could stop on a black screen at start.\n- Lower memory use, so heavy games have more room on iPhones with less RAM.\n- If iOS closes a game because it ran out of memory, LSX4 now says so on the next launch and shows the memory limit of your iPhone.\n- Larger on-screen face buttons with a little more space between them.\n\n[Installation guide](https://github.com/lpfoj/lsx4/releases/download/ios-jit-128.9954/INSTALLATION.txt)\n\niOS 26+, JIT. Update using the same signing account and bundle ID. Keep app extensions enabled when signing.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/lpfoj/lsx4/releases/download/ios-jit-128.9954/LSX4-JIT-128.9954.ipa",
-          "size": 77020574,
+          "version": "128.9955",
+          "buildVersion": "128.9955",
+          "date": "2026-12-10T00:24:34Z",
+          "localizedDescription": "[Download IPA](https://github.com/lpfoj/lsx4/releases/download/ios-jit-128.9955/LSX4-JIT-128.9955.ipa) | [IPA with English installation instructions](https://github.com/lpfoj/lsx4/releases/download/ios-jit-128.9955/LSX4-iOS-JIT-128.9955-English.zip)\n\n- The original PS4 Hollow Knight now uses the same CPU and launch settings for CUSA13285, CUSA13632 and CUSA17681. Other games keep their existing profiles.\n- Added optional iOS crash reports under Settings > Send data to server. Reports are off by default. If you enable them, Firebase Crashlytics can receive native crash reports, import errors and memory warnings. A game launch can include its title ID. This is separate from public compatibility reports. Google Analytics is not included.\n\niOS 26+, JIT. Update with the same signing account and bundle ID. Keep app extensions enabled. [Installation guide](https://github.com/lpfoj/lsx4/releases/download/ios-jit-128.9955/INSTALLATION.txt)",
+          "downloadURL": "https://gh-proxy.com/https://github.com/lpfoj/lsx4/releases/download/ios-jit-128.9955/LSX4-JIT-128.9955.ipa",
+          "size": 77587720,
           "minOSVersion": "26.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.llayerlinux.LSX4RuntimeProbe",
-      "title": "LSX4 128.9954 · 04 Dec 2026",
-      "identifier": "LSX4-release-ios-jit-128.9954",
-      "caption": "LSX4 128.9954 is available.",
-      "date": "2026-12-04T00:23:02Z",
+      "title": "LSX4 128.9955 · 10 Dec 2026",
+      "identifier": "LSX4-release-ios-jit-128.9955",
+      "caption": "LSX4 128.9955 is available.",
+      "date": "2026-12-10T00:24:34Z",
       "tintColor": "#C09050",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LSX4/images/news.webp",
       "notify": true,
-      "url": "https://github.com/lpfoj/lsx4/releases/tag/ios-jit-128.9954"
+      "url": "https://github.com/lpfoj/lsx4/releases/tag/ios-jit-128.9955"
     }
   ]
 }
