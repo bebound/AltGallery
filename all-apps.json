@@ -328,7 +328,7 @@
       "versions": [
         {
           "version": "2.6.1-nightly.20261210.0410",
-          "date": "2026-12-10T04:46:08Z",
+          "date": "2026-12-10T11:00:28Z",
           "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Android: overlays from the quick menu, set per game\n- Android: a held L2/R2 stays held while a stick moves\n- GS: the burst memo's filter is keyed by a quick key, not the signature\n- GS: one packet compare per burst memo lookup, block hashes read once\n- GS: the copy road's box holds the last row and column of a line\n- GS: the burst memo files a burst under a hash of its whole first draw\n- GS/Vulkan: draws that read the target as input attachments join the driver's run\n- Android: regenerate the PGO profile on master after the placement merge\n- Placement: a kept IOP thread off goes back on only where the IOP's work puts the EE over the frame\n- Android: regenerate the PGO profile on the thread placement tip\n- Placement: a kept IOP thread off goes back on when the EE's serial path is over the frame\n- Placement: the window record carries the EE's waits on the other threads\n- microVU: Shutdown closes the VU thread that Reserve opened\n- MTVU: Wait for path-1 room on what the GS thread has read, not on its lock\n- Android: regenerate the PGO profile on the thread placement tip\n- Placement: the IOP thread off is left on after two sessions without a verdict\n- Placement: at full speed, try the IOP thread the game database started off\n- Placement: sessions with only void looks do not freeze a switch\n- Placement: a first win the scene moved under keeps a switch only beside a second win\n- Placement: a structural look that beats both its baselines counts, even when they disagree\n- Android tests: a game's settings screen saves its thread choices as its own\n- Placement: Auto does not run the GS split where its frame threads outnumber the fast processors\n- Android: regenerate the PGO profile on the thread placement tip\n- Placement: a structural look that plainly loses ends early and is its own verdict\n- Placement: the window record says how many controller windows were late\n- Placement: a sleep is ruled off for late frames only when spinning would have had fewer\n- Placement: blame a sleep for a late frame only for oversleep past its own usual\n- Settings: one description of Auto that holds on every platform\n- Placement: a database entry that turns a thread on is where Auto starts\n- Spin time: the thread clock only for a spin that yields or is held off\n- Placement: resetting a running game's record cannot race its writes\n- Placement: the record's writes leave the CPU thread\n- Settings: a memory settings section can be set whole before it exists\n- Placement: a loss remembered with a prime is removed from the record too\n- Tests: the caught-spin tests hold under load\n- Android: the gsrunner and eerunner link the LTO core with emulated TLS below API 29\n- Placement: a database entry that turns a thread on yields to the global choice\n- Settings: delete thread pinning, Affinity Control Mode and gsrunner's -affinity\n- Placement: the record of each game is a file of its own\n- GameDB: the IOP thread entries come back, and iopThread: 1 turns the thread on\n- Settings: a game's own on/off thread switches become its On or Off\n- Settings pages: the GS split sits with the live settings; no gaps in Qt's grid\n- Translations: the VU1, IOP and GS split thread choices' strings\n- Android: a thread choice outside Auto, On and Off is Auto, as in the core\n- GameDB: the VU1 and IOP thread entries are not offered as switchable fixes\n- Placement: a game database entry beats the global thread choice\n- Placement: remove unused code and correct two comments\n- IOP thread: a PS1 mode switch no longer resets the EE recompiler\n- Spin time is the waiting thread's own processor time where the wait yields\n- Placement: the CPU thread's reads and the limits take no lock the sampler holds\n- Placement: setting and forcing a wait policy cannot lose each other's write\n- VMManager: the limiter's timer slack goes back when the VM shuts down\n- GS: the ring-full wait for the back thread follows the GS back group\n- Placement: a thread that registers between VMs gets the whole cpuset\n- Placement: a follower of the prime's owner runs on the rest of its class\n- Placement: a switch's undecided line is read without the locale\n- Placement: a plan kept while a thread is forced does not store the forced thread\n- Placement: a second look is not run at full speed\n- Placement: the prime arbiter leaves a disturbance's window and a pair's looks alone\n- Tests: the lockstep tests' settings guard restores the SIF deferral setting\n- iOS: the VU1 thread and GS multi-threading are Auto, On or Off\n- VMManager: the VU1 thread's Auto default counts every core on Apple too\n- Android: regenerate the PGO profile on the thread placement tip\n- Placement: count each wait group's spins that caught their work, and its sleeps\n- Threading: a kernel semaphore wait that a signal interrupts waits again\n- Placement: delete the planner's ranking of whole plans by demand\n- Placement tests: a semaphore wait's lateness is checked against its release\n- Placement: judge a late frame with the oversleep and longest frame of its own window\n- Placement: rule a sleep off on its recent late frames, not its lifetime rate\n- Placement: a look that measured no processor time is cancelled, not a miss\n- Placement: a group whose look missed is not looked at again that boot\n- Placement: state the sleep verdict's reasons in measured figures\n- Placement: a limiter sleep entered past its deadline overslept nothing\n- Placement: no sleeping wait is decided on one 3-second look\n- Placement: judge a sleeping wait by how late its own wake-ups were\n- Placement: keep a structural switch on one winning look and one that did not lose\n- Android: regenerate the PGO profile on the thread placement source\n- Placement: a late frame counts against a sleep only within what the wait really slept\n- Placement: replay the Android device chains of the sleep verdicts; store the counts every 10 s\n- Placement: the boot line names the sleep verdicts the record holds\n- Placement: a sleep verdict needs counts from both sides that can bear being final\n- Placement: only a late frame an oversleep could make counts for or against a sleep\n- Placement: a sleep whose late frames were the game's stays for the game\n- Placement: a sleep the late-frame count rules off stays off for the game\n- Placement: a dropped sleep's late-frame counts carry over to the next boot\n- Auto-tune: test that Spider-Man 3's night scene is not offered No Readbacks\n- Auto-tune: the download mode is offered only where the GS thread waits on readbacks\n- GS: count the GS thread's waits on the GPU on OpenGL and Metal\n- Auto-tune: the GPU-wait line is 0.2 waits per vsync\n- Placement: after each pair of looks, auto-tune gets one lever trial\n- Auto-tune: a slow game whose GS thread waits for the GPU every frame is GPU-bound\n- Auto-tune: a placement switch is settled as long as placement settles it\n- Placement: the shortfall door counts slow windows over a span\n- Placement: a pooled verdict needs two counted looks\n- Placement: a free change's longest-frame allowance follows the baseline's spread\n- Turning the EE cycle-rate governor on or off keeps the recompiled code\n- Turning the IOP thread on or off keeps the recompiled code\n- Placement: hold auto-tune back only while a look runs or is due\n- Placement: a switch with no verdict is remembered and decided from its pooled looks\n- Placement: a sleep dropped before there is a spinning rate is judged once there is one\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261208...0a9a34bac53742fb165e7ac195b405614cdca51a",
           "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261210/ARMSX2-nightly-20261210-0a9a34bac5-iOS-arm64.ipa",
           "size": 41576863,
@@ -630,11 +630,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.0.3",
-          "date": "2026-12-07T17:12:34Z",
-          "localizedDescription": "## v2.0.3 更新说明（Build 569）\n\n本版本在 `v2.0.2`（Build `503`）基础上累计推进 31 个提交，带来了 **iPad 与 iPhone Duo 横屏三区双栏视频播放页重构与局部原生液态玻璃弹窗体系、视频详情页可选「显示操作按钮数量」等宽胶囊样式、全形态统一 Apple HIG 评论与回复输入舱、应用内 GitHub Releases 自动/手动更新检测、动态页可选布局样式显隐管理、播放器底部防误触与旋转隐藏控件原生动画** 等核心新特性与稳定性修复。\n\n---\n\n### 一、iPad 与 iPhone Duo 横屏三区双栏播放页与局部液态玻璃弹窗\n\n- **三区同屏响应式双栏布局**：\n  - 横屏双栏下左栏（占 `63%–69%` 宽度）采用 **顶部固定吸顶播放器 + 下方独立滚动简介与推荐** 布局（播放器舞台受 `min(60% 屏高, 可用高 - 240pt)` 约束，9:16 竖屏视频按原始比例居中且不将简介挤出首屏；左栏宽度 `≥ 660pt` 时相关推荐自动切换 2 列网格，窄分屏与系统无障碍大字号自动回退 1 列）。\n  - 右栏（`320–420pt`）全高独立承载评论区，常驻固定「评论 + 实时条数 + 排序切换」顶栏与 UIKit 评论列表，两栏以 `1px` 系统语义分割线分隔。\n  - 移除双栏模式下冗余的「简介 | 评论」切换器，横屏底栏/右侧竖栏精简为单组 Regular Liquid Glass「返回（支持长按导航历史）+ 加入评论大军悬浮胶囊 + 发弹幕」控件。\n- **右栏专属「评论回复 / 查看对话」原生液态玻璃弹窗**：\n  - 采用原生 SwiftUI `.sheet` + iOS 27 `.presentationPlacement(.trailing)` 实现模态导航栈隔离，左侧视频与简介保持不压暗且可直接交互，彻底修复唤起评论弹窗导致详情页退栈及再次点击视频 `comparisonTypeMismatch` 闪退的问题。\n  - 自动抵消 Duo 右侧 `76pt` 竖栏安全区使评论正文满宽排版；新增分栏中心水平对齐策略（`splitColumnSheetCenterX`），修复 iPadOS 26/27 系统默认 `25pt` 外边距导致评论弹窗整体向左偏移压住视频画面及右侧漏出底层评论文字的问题。\n- **左栏视频下方自适应双档「分P / 合集 / 分集」弹窗**：\n  - 在双栏左栏使用 `.presentationPlacement(.leading)` 弹出自适应双档液态玻璃 Sheet（少量分P紧凑贴底零留白，多集默认停靠于视频正下方 0% 遮挡画面，支持上拉展开第二档至 `82%` 屏高），内置双列 `16:9` 封面紧凑卡片网格、播放中动态波形标识及打开/切换正倒序自动滚动居中定位当前播放集，并锁定左栏水平中心不越过分栏分割线。\n- **评论加载骨架屏窄分栏自适应**：\n  - 重构主评论区 `CommentsSkeletonContent` 与分栏回复弹窗 `CommentLoadingSkeletonRow` 为按可用列宽比例收敛的自适应骨架布局，修复 Duo 横屏窄评论栏下骨架圆形头像与右上角点赞占位色块被左右裁切遮挡的问题。\n\n---\n\n### 二、视频详情页操作按钮计数胶囊、相关推荐与竖屏/外屏限高弹窗\n\n- **新增「显示操作按钮数量」可选开关**：\n  - 在「我的 → 界面与外观 → 视频详情页」的「操作按钮样式」下方新增 **「显示操作按钮数量」** 开关（默认关闭，支持设置脱敏 JSON 备份与恢复）。\n  - 开启后点赞、投币、收藏切换为 **`78×44pt` 固定等宽胶囊**（与首尾 `44×44pt` UP 主头像及「更多」圆钮严格等高，全行五项四段间距严格相等排布；零值或加载中保持等宽胶囊轮廓仅居中显示图标，消除数值变化引发的位移）。\n  - 支持等宽数字翻滚过渡动画、已赞/已收藏实心图标回弹动效，以及点赞/投币/收藏即时乐观 `+1/-1` 更新与 CDN 延迟防回跳对账。\n  - 深度适配双材质语义配色：将 `.biliGlassEffect` 直接挂载于前景胶囊容器避免毛玻璃反压模糊；未选中态在「普通」样式下采用系统 `.secondary` 柔和次级灰（与评论区「热度」按钮一致）、在「液态玻璃」样式下采用系统 `.primary` 清晰主色，免疫浅色播放页白色状态栏 `.dark` 窗口覆盖引发的反白问题。\n- **相关推荐数量扩展为 6 个**：\n  - 视频播放页相关推荐条数由 `5` 条调整为 `6` 条，在单列与宽屏双列网格中均保持整齐双数排布。\n- **竖屏与折叠外屏弹窗严格限制在顶部 16:9 视频下方**：\n  - 为 Duo 折叠外屏、Duo 内屏竖屏与 iPad 竖屏（`.compactStacked`）非竖屏视频下方的分P、评论、评论回复及「查看对话」二级 push 页面统一注入跨 `NavigationStack` 继承的双档贴底限高（`applyManagedStackedBelowVideoDetents`），并在竖向 Duo 折叠外屏覆盖弹窗宿主 `verticalSizeClass = .regular` 及顶栏紧凑关闭/返回按钮，解决外屏评论/对话弹窗可被展开至覆盖全屏以及右侧 `76pt` 竖栏挤压正文宽度的问题。\n\n---\n\n### 三、全形态统一 Apple HIG 液态玻璃评论与回复输入弹窗\n\n- **跨入口、跨屏幕形态统一输入舱尺寸**：\n  - 统一「发主评论 / 主页点评论回复 / 查看回复或对话 Sheet 内点回复 / 动态与专栏评论」全部入口共用同一套键盘正上方居中可读宽度输入舱（普通 iPhone 竖屏 `12pt` 对称边距、Duo 折叠外屏抵消竖栏安全区后全宽对称居中、Duo 展开横屏与 iPad 竖屏 `560pt`、iPad 横屏 `600pt`，6 枚工具按钮完整平铺免横滑），解决原先 Duo 右栏输入框仅 `227pt` 过小及写评论与回复评论弹窗尺寸不一致的问题。\n- **固定上下文顶栏、3 行编辑槽与 `AutoFill` 遮挡抑制**：\n  - 新增固定 `28pt` 上下文顶栏（展示 `发表评论` 或 `回复 @用户名` + 单行原评论引用摘要 + 一键收起按钮）；编辑区升级为 `72pt`（约 3 行）起步至 `144pt` 自动增高凹陷编辑槽（支持中文拼音输入首键即隐动态占位提示）；过滤空焦点时自动弹出的系统 `AutoFill` 气泡遮挡，同时完整保留剪贴板「粘贴」等正常菜单操作。\n\n---\n\n### 四、应用内 GitHub Releases 自动与手动更新检测\n\n- **GitHub Releases 版本检测服务**：\n  - 新增针对 `Rone89/cilicili` 官方仓库的语义化版本比对与更新检测服务，内置 6 小时自动检测冷却与 `If-None-Match`（`ETag` `304`）缓存复用，自动过滤草稿/预发布版本并提取 `.ipa` 附件直链与体积，支持忽略指定版本并在本地升级后自动清理旧标记。\n- **原生更新说明弹窗与「关于」常驻入口**：\n  - 首页首屏稳定后自动静默检查更新；在「我的 → 关于」新增新版胶囊徽标、「检查更新」手动检测行与「启动时自动检查更新」开关。发现新版本时弹出原生液态玻璃更新说明 Sheet，支持浏览更新内容、跳转 GitHub Release、直接下载 `.ipa`、复制链接与忽略当前版本。\n\n---\n\n### 五、播放器手势防误触、旋转隐藏控件动画与动态/全局界面优化\n\n- **底部上滑返回桌面防误触亮度/音量与自动回滚**：\n  - 捕获真实落指起手点 `touchBegan` 消除识别前上漂误差，加宽播放器底部系统手势保护区并在底部 Home 条居中区域阶梯加高（横屏约 `81pt`、竖屏约 `94pt`，同步覆盖非全屏贴底、双栏与直播画面）；当手势被系统接管取消或应用切入后台时，自动将亮度/音量回滚至起手前初值。\n- **横竖屏旋转默认隐藏播放控件与 iOS 原生显隐动画**：\n  - 物理旋转、点击全屏/退出全屏按钮及 180° 翻转过程中与转场完成后均保持播放控件隐藏，不再自动唤醒遮挡画面；修复 SwiftUI 动画事务覆盖问题，为顶部/底部液态玻璃播放控件接入平滑淡入淡出与边缘轻柔位移过渡动画（遵循系统「减弱动态效果」）。\n- **动态页布局样式支持按需隐藏**：\n  - 支持在动态页右上角布局菜单内直接显示/隐藏不需要的样式，或在「我的 → 首页、动态与搜索 → 动态页可选样式」中集中管理（纳入设置备份，至少保留 1 种可见样式）；当仅保留 1 种样式（如仅保留「经典列表」）时自动隐藏动态页右上角样式切换按钮。\n- **全站顶部 Toolbar 按钮统一中性主色**：\n  - 将全站各页面顶部导航栏按钮（历史、稍后再看、收藏夹、消息、私信、动态、直播、UP 主空间、设置编辑、诊断及评论菜单等）统一为 `.primary` 中性主色，消除被全局主题色过度染色的问题（保留语义化红色破坏性按钮）。\n\n---\n\n### 六、导航与稳定性关键修复\n\n- **修复进入直播间立即自动返回 & Duo 折展切换进入视频详情自动退回/右侧栏消失**：\n  - 移除视频详情与直播间 `.appAdaptiveVideoSheet` 在 `NavigationStack` 推入页面上引入 `UISplitViewController` 列宿主的原生 `.inspector(isPresented:)`，统一替换为无 `UISplitViewController` 的右侧抽屉 overlay，并彻底清零详情推入/退出期间的 `Publishing changes from within view updates` 与 `NavigationRequestObserver` 警告；加固根 `TabBar` 多 Tab 隔离与折展自愈恢复。\n- **修复隐藏底部「搜索」Tab 后搜索页大标题与搜索框重叠**：\n  - 当搜索页顶部挂载独立搜索栏抽屉时，自动将浮层「搜索」标题抬升至导航栏首行与右上角按钮平齐，并在激活输入态时自动隐藏浮层标题。\n\n---\n\n### 七、发布产物与校验信息\n\n- **Git 提交**：`16b153d0`（`main` 分支）\n- **应用版本**：`2.0.3`（Build `569`）\n- **最低系统要求**：iOS 26.1+\n- **未签名 IPA**：`bili-release-unsigned.ipa`（Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- **SHA-256 校验值**：\n  ```text\n  302ab98b7c2f1582d0778e6517b24b1f2dd2cde39c4ff7585aae189a18e67481  bili-release-unsigned.ipa\n  ```",
-          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.0.3/bili-release-unsigned.ipa",
-          "size": 27994435,
+          "version": "2.1",
+          "date": "2026-12-10T10:05:42Z",
+          "localizedDescription": "## v2.1 更新说明（Build 797）\n\n本版本在 `v2.0.3`（Build `569`）基础上累计推进 85 个提交，带来 **全应用 17 阶段深度性能与功耗优化**、**Apple HIG 全页面视觉与原生液态玻璃精修（Part 1–21）**、**竖屏视频默认 16:9 窗口与评论体验升级**，以及 **iPhone Duo 内外屏状态栏与多形态适配修复**。\n\n---\n\n### 一、全应用性能与功耗深度优化（Phase 1–17）\n\n- **图片加载与内存缓存管线升级**：\n  - 统一内存解码缓存与跨尺寸图片复用、引入并发降采样解码池与 `mmap` 快速磁盘缓存（含 `fileKey` 有界记忆化）、单主机收敛与 `AVIF` 优先回退，实现卡片滑动出图零主线程 `Task` 延迟。\n  - 全链路移除图片 URL、缓存键与 CDN 容灾候选的正则及 `URLComponents` 解析开销，`sourcePixelSizes` 去除 `NSValue` 装箱。\n- **冷启动与网络请求加速**：\n  - Keychain 凭据合并读取、零 `MainActor` 请求快照、内存解码对象缓存与磁盘 SWR、冷启动封面预取及 HTTP/3 预连接。\n  - API 请求拼接、Cookie 提取、PlayURL 过期检测与 WBI 缓存键全面切换零 `URLComponents` 快路径，GET 请求合并键改为流式增量 `SHA-256`，全仓共享 `JSONDecoder` / `JSONEncoder`。\n- **视频起播、弹幕渲染与智能防挡降耗**：\n  - 新增热内存 Range 缓存与跨 CDN HLS 片段复用，零拷贝解析 `SIDX` / `fMP4` / `M3U8` 代理流；字幕查找切换 `O(1)` 游标，隔离播放器与直播间状态广播，显著降低持续播放时的 CPU 占用与发热。\n  - 弹幕智能防挡：SVG 路径升级为流式零分配字节扫描器；移动端位图遮罩（`.mobMaskBitmap`）升级为 8-bit A8 256 项查表解包，**遮罩内存与显存纹理占用直降 4 倍**。\n  - 弹幕 XML 解析升级为流式 UTF-8 字节扫描（异常格式自动回退 Foundation `XMLParser`），本地 SponsorBlock 重构为单遍扫描，直播 WebSocket 升级为零数组拆包与 `Substring` 命令切片。\n- **评论、动态与文本渲染加速**：\n  - 评论 gRPC 解码全面切换零拷贝指针 `BiliProtoReader.withPinnedData`，配合 UIKit 评论表预估行高缓存与预加载大幅提升热门评论区滑动流畅度。\n  - 全应用 167 处 `String.trimmedNil` 切换零 Foundation 桥接快路径；评论时间戳、链接、富文本与 `BiliContentFilter`（商品/抽奖/动态广告过滤）改为零分配 UTF-8 扫描与单遍 64 槽桶查表；`DynamicJSONValue` 改为频率优先预分配解码。\n\n---\n\n### 二、视频详情页、竖屏播放与评论区体验升级\n\n- **新增「竖屏视频默认 16:9 窗口」开关（默认开启）**：\n  - 进入竖屏视频默认停靠顶部 16:9 播放窗口，下拉可平滑放大至完整竖屏画面，上拉最小收缩回顶部 16:9 区域（可在「我的 → 详情与评论」按需关闭）。\n- **评论弹窗与树状回复体验优化**：\n  - 评论弹窗默认启用限高（转为内置默认能力并清理旧配置项）；修复竖屏视频缩至最小画面时评论、分P、播放设置弹窗顶部与视频下缘存在缝隙的问题，并在紧凑 iPhone 上统一单档贴合视频下缘。\n  - 收敛评论回复弹窗头栏控件，支持树状视图点击回复直跳定位；评论总数并入顶部输入胶囊，移除二级评论弹窗冗余底部回复栏。\n  - 修复评论区在激活、回复补拉与快速滚动时偶发的行高裁切与内容错位问题。\n- **视频简介与操作栏精修**：\n  - 移除展开简介区中的 BV 号胶囊、UP 主粉丝数胶囊与底部圆角卡片容器，让简介正文直接自然呈现（「更多 `...`」菜单仍保留「复制 BV 号」功能）。\n  - 液态玻璃操作按钮数量角标置顶显示且未选中图标还原中性配色；默认开启竖屏弹幕显示（`hidesInPortrait` 默认关闭）。\n\n---\n\n### 三、Apple HIG 全页面精修与稳定性修复\n\n- **导航栏、首页与标题排版**：\n  - 首页右上角升级为同心液态玻璃头像与原生 `UIBarButtonItem.badge` 未读红点（点击直达消息中心），统一 44pt 左上标题滚动切换器与 `.automatic` 原生顶部边缘。\n  - 修复首页连续多次下拉刷新时无法拉取新内容的问题。\n  - 将 `StableVideoTitleText` 迁移至 TextKit 1 并结合字节级 CJK 检测，彻底修复中文视频标题提前换行与整词挤出问题；开启视频封面时长显示时隐藏动态视频封面重叠播放图标。\n- **视觉主题与全模块 HIG 一致性**：\n  - 浅色主题采用 WCAG AA 达标的强调色（`#E54B78`），统一明暗模式对比度、浅色弹窗外观同步与全屏看图器安全区避让；系统性打磨搜索、动态、直播、UP 主空间、私信消息、个人片库与设置子页的排版层次、触控热区、无障碍播报与破坏性操作二次确认。\n- **播放器崩溃修复（#76 / #77）**：\n  - 确保全屏舞台挂载始终在同一 `UIWindow` 内完成，避免跨窗口容器迁移触发 `UIViewControllerHierarchyInconsistency` 闪退。\n\n---\n\n### 四、iPhone Duo 内外屏与 iPad 适配完善\n\n- **Duo 外屏默认隐藏状态栏**：修复 iPhone Duo 外屏未默认隐藏顶部时间与信号信息的问题，内屏与外屏浏览页、视频详情页及动态详情页均统一默认隐藏状态栏（普通非 Duo 机型保持显示）。\n- **外屏与横屏分栏细节优化**：统一 Duo 导航栏方向设置并支持隐藏右侧竖栏发弹幕按钮；优化外屏评论区右侧 78pt 避让与仅点赞按钮偏移、外屏设置页居中边距与宽屏评论多图宽度上限；修复退出全屏后外屏播放设置弹窗遮挡视频或控制器异常游离的问题。\n\n---\n\n### 五、产物校验信息\n\n- 对应提交：`110e687c`（`main` 分支）\n- 应用版本：`2.1`（Build `797`）\n- 最低系统要求：`iOS 26.1+`\n- 未签名 IPA：`bili-release-unsigned.ipa`（Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- SHA-256 校验值：\n  ```\n  0975e70e5a57a6d30d0a5896ec4cf99cb02346b0575eebd7fa119dc351f20e18  bili-release-unsigned.ipa\n  ```",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.1/bili-release-unsigned.ipa",
+          "size": 29586153,
           "minOSVersion": "26.1"
         }
       ]
@@ -1204,11 +1204,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.7.2",
-          "date": "2026-12-09T17:21:06Z",
-          "localizedDescription": "# HGhubX v3.7.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增分类总览的运行时插件分类支持，大幅回落正式版安装包体积，并修复鸿蒙端直链 MP4 播几秒自动跳集以及标准版首页播放地址放久失效、点「重试」无效与随机深页死链问题（Android TV 独立版同步发布 `tv-v3.7.2`）。\n\n## 新增与优化\n1. **分类总览支持运行时插件分类（#628）**：视频源插件现可实现可选方法 `categories()` 返回运行时分类列表；启用 `capabilities.catalog.categories` 时，标准版「分类」页会在频道区块前展示「全部分类」胶囊，点选后直接进入对应频道列表，未实现该方法的既有视频源行为完全不变。\n2. **正式版安装包体积显著回落（#631）**：恢复 `src-tauri/Cargo.toml` 发布配置 `[profile.release]` 为 `opt-level = \"z\"`，撤回 `tokio`、`reqwest`、`hyper`、`h2`、`rustls`、`serde` 等 15 个非纯计算依赖的 `opt-level = 3` 覆写，仅保留 8 个纯 CPU 计算热点 crate（`rquickjs-sys`、`dom_query`、`html5ever`、`serde_json`、`flate2`、`miniz_oxide`、`aes`、`ring`）维持 `opt-level = 3`，消除 `v3.7.0` 以来全端安装包 30%–39% 的体积膨胀。\n\n## 修复\n1. **HarmonyOS 播放直链 MP4 源几秒后无报错直接跳下一集（#630）**：此前鸿蒙 ArkWeb（Chromium）通过 `hg://localhost/seg` 自定义协议请求直链 MP4 时会忽略 `206` 与 `Content-Range`，将媒体总长锁死为首个 512 KiB 分块并在播完几秒后正常触发 `ended` 切集 -> 为鸿蒙原生 `<video>` 启用与 iOS 相同的进程内随机端口 + 256-bit capability 令牌回环 HTTP 通道（支持直链流式透传与 CENC 边拉边解），并在鸿蒙构建期对齐 `media-src` CSP（不放宽其他平台）。\n2. **标准版首页播放地址放久失效、点「重试」无效及频繁抽到深页失效条目（#629）**：此前常驻首页的播放直链缓存无有效期，且「重试」仅原地重载旧 URL，同时随机抽页池过大（120 页）高频落入深页下架区 -> 为标准版 Feed 播放链接增加 3 分钟有效期，切回首页/回前台或过期报错时暂存播放进度并自动刷新 `api.play()`，点「重试」强制清空旧缓存重取签名直链与解密绑定，并将首页默认随机页池收敛至 20 页（置顶标签 15 页）优先在前 8 页分层洗牌。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3007002`），可从 `v3.7.x`/`v3.6.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.7.2`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp。\n\n## 验证\n- PR #631（11/11 CI 全绿）：[标准版 CI #48344957442](https://github.com/zxsos/HGhubX/actions/runs/48344957442)、[TV CI #48344957435](https://github.com/zxsos/HGhubX/actions/runs/48344957435)、[i18n Packs Check #48344957390](https://github.com/zxsos/HGhubX/actions/runs/48344957390)。\n- PR #628 / #629 / #630 合入主线后 CI 全绿：[标准版 CI #48342354479](https://github.com/zxsos/HGhubX/actions/runs/48342354479)、[TV CI #48342354457](https://github.com/zxsos/HGhubX/actions/runs/48342354457)、[Publish i18n Packs #48342355053](https://github.com/zxsos/HGhubX/actions/runs/48342355053)。\n- 发布前本地版本与门禁核验：`node scripts/check-version-sync.mjs --target all`、`node scripts/check-doc-links.mjs`、`node scripts/check-shell-purity.mjs`、`node scripts/check-i18n.mjs`、`node scripts/check-size-budgets.mjs` 全部退出 `0`。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.2/HGhubX_3.7.2_ios.ipa",
-          "size": 7395577,
+          "version": "3.7.3",
+          "date": "2026-12-10T10:48:56Z",
+          "localizedDescription": "# HGhubX v3.7.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增通用动态多档画质与多轨内联 HLS 子清单、横屏快捷切线路与亮度/音量手势调节、本地视频源备注名、8 分组精简设置页与按视频源独立记忆线路，并支持 `host.fetch` 二进制请求体 `bodyB64`；同时修复 Android 旧版 System WebView 点击切页闪退与渲染进程自愈、iOS/回环直链切倍速卡顿回跳以及受限 CDN 流式代理 `403` 问题（Android TV 独立版同步发布 `tv-v3.7.3`）。\n\n## 新增与优化\n1. **通用动态多档画质与多轨内联 HLS 子清单（#644）**：视频源现可声明任意档位 `PlayInfo.qualities[]`，并与多码率 HLS Master 统一平滑切换（开启「优先高清」自动取消视口限高并锁定最高可解档，关闭时沿用自动自适应码率，不可播档位自动按代次安全回退）；同时支持流作用域多轨内联 HLS 子清单，100% 向后兼容旧源。\n2. **横屏快捷切线路、左右上下滑调节亮度/音量与分级触觉震动（#644）**：横屏全屏与桌面端在多线路源下提供快捷切线路浮层，无需退出全屏即可切线；横屏视觉左侧上下滑动调亮度、右侧上下滑动调音量（完整兼容移动端旋转全屏），配备防误触边界保护、悬浮指示条与分级触觉反馈。\n3. **本地视频源备注名且升级与局域网同步自动保留（#646）**：在「设置 → 视频源 → 编辑备注名与分组」中支持为视频源自定义最多 40 字的本地备注名与一键恢复原名，全端展示与搜索统一生效，且不修改源清单与 Ed25519 签名，同 ID 更新/覆盖升级与回滚均自动保留，并兼容局域网互联同步与旧版客户端互通。\n4. **设置页重组为 8 组并按视频源独立记忆线路（#642）**：标准版桌面与手机设置页统一精简为 8 个分组，将「播放线路」与「自动选线」迁入「视频源」并在已启用多线路源卡片内嵌切线入口，「网络与安全」收口为代理与严格安全模式；底层 `line.json` 升级至 v3 按视频源分别保存所选线路与自定义镜像，切源再切回互不覆盖。\n5. **`host.fetch` 支持二进制请求体 `bodyB64`（#634）**：视频源插件 `host.fetch` / `host.fetchAsync` 新增可选标准 Base64 请求体字段 `bodyB64`，支持加密二进制 POST 协议站点（与 `body` 同受 256 KiB 上限约束，非法 Base64 明确抛错不静默丢弃）。\n\n## 修复\n1. **Android 旧版 System WebView 点击切页原生闪退与渲染进程崩溃/OOM 恢复（#614、#647）**：此前 Android 11–13 搭载旧版 System WebView（Chromium 85–110，如 92/96）的荣耀、小米等设备点击「设置」等切页按钮时，Blink 在点击收尾阶段因隐藏页面层含 `content-visibility: hidden` 触发 `DisplayLock` `SIGTRAP` 崩溃且宿主未处理渲染进程退出 -> 仅在旧引擎 CSS 轨（`< Chrome 111 / Safari 16.2`）移除 `content-visibility: hidden/auto` 与 `contain-intrinsic-*`（现代 WebView 原样保留性能优化），并在 Android 端覆写 `onRenderProcessGone()` 配合 `WryActivity` 保留 Rust 窗口状态自动安全重建 `RustWebView`（附防死循环熔断）。\n2. **iOS 与回环直链切倍速明显卡顿回退，以及桌面倍速菜单焦点异常（#645）**：此前回环直链 `/seg` 切倍速重锚关键帧时每次重连上游并重跑解密，叠加 `<video>.playbackRate` 重复写入与 `MediaSession` 当帧冲击导致 `1× ↔ 2×` 切换后约 200–300ms 停顿并回退关键帧 -> 在 `media_range` 新增有界滑动窗口缓存（默认 4 MiB）复用近期明文块并优化 CBC 未对齐快退，前端按容差去重 `playbackRate` 写入并防抖 `MediaSession` 同步，同时修复桌面倍速菜单重渲染抢焦点问题。\n3. **Linux / iOS 流式媒体代理在禁 `HEAD` 或限制单次 `Range` 的 CDN 下报 `403`（#644）**：`HEAD` 遇 `400/403/405/501` 自动改为 1 字节 `Range: bytes=0-0` 探测总长与类型，开放区间或无 `Range` `GET` 遇 `403` 时自动回退为 2 MiB 有界分块流式拉取，不再回退整文件下载。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3007003`），可从 `v3.7.x`/`v3.6.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.7.3`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp。\n- 感谢问题反馈者 `blmulang`（#614）。\n\n## 验证\n- 主线合入全部 PR（#634、#642、#644、#645、#646、#647）后 CI 全绿：[标准版 CI #48526037437](https://github.com/zxsos/HGhubX/actions/runs/48526037437)、[TV CI #48526037420](https://github.com/zxsos/HGhubX/actions/runs/48526037420)、[Publish i18n Packs #48525875518](https://github.com/zxsos/HGhubX/actions/runs/48525875518)。\n- Android 12 模拟器（`WebView 96.0.4664.104`）实机复现并完成 `CSSContentVisibility` A/B 红→绿验证，及 `patchWryRenderProcessGone` 对 `wry-0.57.1` 模板的干跑校验。\n- 发布前本地版本与门禁核验：`node scripts/check-version-sync.mjs --target all`、`node scripts/check-doc-links.mjs`、`node scripts/check-shell-purity.mjs`、`node scripts/check-i18n.mjs`、`node scripts/check-size-budgets.mjs` 全部退出 `0`。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.3/HGhubX_3.7.3_ios.ipa",
+          "size": 7434351,
           "minOSVersion": "15.0"
         }
       ]
@@ -1406,12 +1406,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.19-release",
-          "buildVersion": "20",
-          "date": "2026-12-09T04:03:51Z",
-          "localizedDescription": "### i短剧 v1.0.19\n\n本版本新增全端应用更新检测与自动检测开关，重点修复 PC 桌面端播放流代理偶发打开失败问题，并加固跨端同步与 Windows 便携包分发完整性。\n\n#### 全端新增：应用更新检测与自动检测开关\n- **iOS / iPadOS**：在「我的 → 版本与更新」新增应用更新检测、**自动检测更新**开关及可选 GitHub 更新加速镜像；支持发现新版本弹窗查看更新说明、下载 `.ipa` 安装包、前往发布页或忽略当前版本。\n- **Android（手机 / 平板 / 电视）**：在「我的」与电视端「片源与更新」新增**自动检测更新**开关（关闭后启动零请求，仍可随时手动检查），并补齐 Android TV 启动自动检测与更新弹窗。\n- **PC 桌面端（macOS / Windows）**：在「设置与同步 → 软件更新」新增更新检测、**启动时自动检测更新**开关与更新加速镜像配置，自动匹配 macOS `.dmg` / Windows `.zip` 安装包并支持一键打开下载。\n\n#### PC 桌面端播放与分发修复\n- **本地流代理稳定性修复**：将流令牌表与图片令牌表彻底隔离并改用有序 LRU，消除浏览封面/预载分集时随机淘汰当前播放流令牌导致的 `Failed to open http://127.0.0.1:<port>/stream/....mp4` 报错；新增 CENC MP4 并发下载去重、异步线程解密、上游瞬断/502-504 自动重试、失败原因回传与自动刷新线路重试。\n- **回环代理兜底**：Windows 与 macOS 启动期自动为 `no_proxy` / `NO_PROXY` 补齐 `127.0.0.1,localhost,::1`，防止系统代理劫持本地流媒体服务。\n- **跨端同步与便携包加固**：对齐桌面端 MacCMS 站点 Key 与跨端音乐收藏去重；跟踪 `Cargo.lock` 启用 `--locked` 可复现构建，并在 Windows 便携 ZIP 打包时内置 MSVC 运行时并校验关键 DLL 完整性。\n\n---\n- **iOS**：包内版本 1.0.19 build 20（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：4676e728cabc231981da8603572152fed8634b86\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/48222347726",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.19-release/STV-1.0.19b20-unsigned.ipa",
-          "size": 60729074,
+          "version": "1.0.21-release",
+          "buildVersion": "22",
+          "date": "2026-12-10T11:03:27Z",
+          "localizedDescription": "### 更新内容\n\n- **全平台统一发版**：iOS、Android、macOS（Apple Silicon / Intel）、Windows（安装版 EXE / 便携版 ZIP）合并至同一 GitHub Release，Android 应用内更新器已同步兼容统一 Release。\n- **Windows 安装版 EXE & 自动更新**：新增 Inno Setup 安装版（`*-windows-x64-setup.exe`），支持应用内一键下载、SHA-256 校验、自动覆盖升级与历史版本一键回退。\n- **自动更新策略与版本列表**：自动更新仅限 Windows 安装版与 Android（iOS 与 macOS 移除自动更新弹窗与开关）；四端均新增对应平台的「版本列表」，方便查看历史版本并按需手动升级或回退。\n- **首页源分组文件夹修复（iOS / Android）**：修复顶栏排序中文件夹无法拖动调整位置、置顶失效以及隐私锁不生效的问题；新建/开启隐私锁立即锁定，进入或关闭隐私锁强制验证系统生物识别/锁屏密码，退后台自动重新上锁。\n- **iOS 播放器底部小白条自动隐藏**：改为由顶层 `StatusBarHostVC` 与根视图双保险接管，退出播放器自动恢复。\n- **iOS 有声书/听书入架与进度续播（#116）**：修复插件听书与内置有声书不加入书架、不记录播放进度的问题，支持章节与秒级断点续播。\n- **PC 桌面端体验修复（#112 / #118）**：修复 Windows 关闭退出时任务栏托盘图标残留需悬停才消失的问题；修复小窗点击右下角「还原主窗」后 16:9 影院模式被重置为 9:16 竖屏的问题。\n\n---\n- **iOS**：包内版本 1.0.21 build 22（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.21-android（versionCode 121）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：a1fbf1ca6c10e8f85e43c213720a11a538f25a33\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/48527072932",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.21-release/STV-1.0.21b22-unsigned.ipa",
+          "size": 60809009,
           "minOSVersion": "16.0"
         }
       ]
@@ -2240,11 +2240,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.3.5",
-          "date": "2026-12-07T15:57:58Z",
-          "localizedDescription": "> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n## 更新内容\n\n- 优化小说翻页稳定性与已译章节缓存，改善特辑正文翻译体验。\n- 修复大图手势关闭、评论区键盘适配、iPad 布局间距与统计页切后台锁定问题。\n- 补全登录、历史、下载与设置页多语言文案，统一液态玻璃外观切换与外链图标。\n- 用户可以选择参与完全匿名地将用户总数+1\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。",
-          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.3.5/PixAP-iOS.ipa",
-          "size": 14114656,
+          "version": "2.3.6",
+          "date": "2026-12-10T10:54:14Z",
+          "localizedDescription": "> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n## 更新内容\n\n- **图片翻译（实验性）**：配置支持识图的自定义 AI 后，可在大图右上角菜单翻译漫画与图片文字，点击译文可查看原图。\n- **启动页与搜索体验**：「启动时打开」支持直接指定首页或速览的具体分栏（#2）；在搜索页再点底部「搜索」可直接呼出键盘（#4）。\n- **下载进度修复**：修复小说字体与离线翻译语言包一直加载的问题，显示下载进度并支持后台继续下载（#3）。\n- **显示与交互修复**：修复桌面小组件文字颜色异常、作品卡片文字区过宽，以及小说字体选项大小不一和长按菜单动画问题。\n- **更多控制**：新增桌面小组件敏感内容过滤、小说关键词屏蔽与自定义图片缓存上限。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.3.6/PixAP-iOS.ipa",
+          "size": 15585762,
           "minOSVersion": "26.0"
         }
       ]
@@ -2495,11 +2495,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "4.3.0",
-          "date": "2026-12-02T03:07:32Z",
-          "localizedDescription": "## What's new in 4.3.0\r\n\r\n### New\r\n\r\n- Added signing presets that save every signing setting, including bundle ID, icon and tweaks\r\n- Added Undo when deleting apps, sources and tweaks\r\n- Added Library sorting by name, date or size\r\n- Added Settings search that finds any option and jumps right to it\r\n- Added retry for failed downloads and a Recent downloads list\r\n- Added certificate expiry reminders\r\n- Added in-app translation for descriptions and release notes in other languages\r\n- Added Re-sign, Install and Get Info when swiping right on a Library app\r\n- Added a Reset button to the Name, Identifier and Version editors\r\n- Added an Add Certificate shortcut when signing without a certificate\r\n- Added a confirmation before deleting a certificate\r\n- Added a Library Identifiers toggle in Signing Options\r\n\r\n### Improvements\r\n\r\n- Improved the Settings layout with clear sections and a new App Updates screen\r\n- Improved translations across alerts, notifications and Live Activities\r\n- Improved accessibility labels for icon buttons\r\n\r\n### Fixes\r\n\r\n- Fixed the library and certificates being wiped when the device is low on storage\r\n- Fixed changing the app icon on iPad\r\n- Fixed reordering or deleting certificates changing which certificate signs\r\n- Fixed unrelated apps showing up in the identifier picker\r\n- Fixed downloads getting stuck when saving the file fails\r\n\r\n\r\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.2.0...v4.3.0\r\n\r\n<sub>Built 2026-12-02 from [`720868e`](https://github.com/faroukbmiled/RyukSign/commit/720868eef407634ac0e101dcdafd53ec1c34c882)</sub>",
-          "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.3.0/RyukSign.ipa",
-          "size": 22479916,
+          "version": "4.4.0",
+          "date": "2026-12-10T08:58:18Z",
+          "localizedDescription": "## What's new in 4.4.0\r\n\r\n### New\r\n- Added auto-connect for LocalDevVPN, so idevice installs turn it on and wait for it instead of failing\r\n- Added a custom User-Agent in Settings › Sources, plus per-source overrides, based on the idea from @miuirussia in [#40](https://github.com/faroukbmiled/RyukSign/pull/40)\r\n- Added Merge Entitlements in Signing Options\r\n- Added Notifications settings to pick which toasts show, their style, position and duration, plus a toast History\r\n- Added RyukSign Source to the recommended sources\r\n- Added a split Settings layout on iPad and the unfolded iPhone Duo\r\n- Added Premium RyukSign Sources to Settings with your premium end date and a reminder before it ends\r\n\r\n### Improvements\r\n- Improved signing on wide screens with app details and options side by side\r\n- Improved toasts to follow your accent color and swipe away more smoothly\r\n- Improved Settings by grouping source and app update options in one place\r\n- Improved premium keys: buy, find and manage them on the new RyukSign website\r\n\r\n### Fixes\r\n\r\n- Fixed downloads remembering the wrong source when the same app is in several sources\r\n- Fixed adding a source by URL sometimes not saving\r\n- Fixed item counts reading \"1 items\"\r\n- Fixed the \"Learn more\" link and some settings descriptions getting cut off\r\n\r\n\r\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.3.0...v4.4.0\r\n\r\n<sub>Built 2026-12-10 from [`fcf25e3`](https://github.com/faroukbmiled/RyukSign/commit/fcf25e37b2166bcc5e0d0d64071c9ad83d5c0871)</sub>",
+          "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.4.0/RyukSign.ipa",
+          "size": 22580668,
           "minOSVersion": "16.0"
         }
       ]
@@ -3049,11 +3049,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.7.0",
-          "date": "2026-12-08T09:50:08Z",
-          "localizedDescription": "**全新 UI，备份与记录体验升级**\n\n- 界面焕新：重做应用、备份、清理、记录和设置等页面，优化深浅色显示与操作体验。\n- 流程完善：接通备份与恢复，记录支持查看详情、左滑拷贝和删除。\n- 问题修复：提升备份可靠性，优化系统兼容性，修复多处交互问题。\n\n感谢伙伴 @JoiHouse（钟意小屋）对本次界面重做、问题修复与日常维护的贡献！\n\n**安装**\n\n0.7.0（构建 9），ldid 签名。重签安装时，请为主 App 和分享扩展保留 App Group `group.mumu.wqmanager`。\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.7.0.ipa` | 0.7.0 (build 9)，ldid 签名，`mumu.pduola.WQManager` |\n| `WQManager-0.7.0.ipa.sha256` | SHA-256 |\n| `WQManager-0.7.0-dSYM.zip` | 调试符号 |\n\n```\n909287999577f72d6e778e62c7435db394396141bfb446a17b7d22a17a5401a1  WQManager-0.7.0.ipa\n```",
-          "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.7.0/WQManager-0.7.0.ipa",
-          "size": 1343436,
+          "version": "0.7.1",
+          "date": "2026-12-10T10:02:06Z",
+          "localizedDescription": "**备份加密，扫描提速，界面体验升级**\n\n- 备份默认加密，支持恢复密码、带密码导出和加密 Wi-Fi 迁移。\n- 优化应用扫描、大文件浏览与文件搜索速度。\n- 设置页重新分组，更新备份时间线、详情页及备份恢复进度界面，修复多处问题。\n\n感谢伙伴 @JoiHouse（钟意小屋）对本次功能开发、界面优化与问题修复的贡献！\n\n**升级提示**\n\n升级后请勿降回 0.7.0；Wi-Fi 迁移需要两台设备均为 0.7.1 或更高版本。请妥善保存恢复密码和导出密码，删除 App 会同时删除本机备份。\n\n**安装**\n\n0.7.1（构建 10），ldid 签名。重签安装时，请为主 App 和分享扩展保留 App Group `group.mumu.wqmanager`。\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.7.1.ipa` | 0.7.1 (build 10)，ldid 签名，`mumu.pduola.WQManager` |\n| `WQManager-0.7.1.ipa.sha256` | SHA-256 |\n| `WQManager-0.7.1-dSYM.zip` | 调试符号 |\n\n```\n30d7df06d6ed6f0270fd9fda59fc52395df2d73ecaa62aa88926066d9b374e63  WQManager-0.7.1.ipa\n```",
+          "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.7.1/WQManager-0.7.1.ipa",
+          "size": 1725248,
           "minOSVersion": "26.0"
         }
       ]
@@ -3187,6 +3187,83 @@
   ],
   "news": [
     {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.0.21-release · 10 Dec 2026",
+      "identifier": "i短剧-release-v1.0.21-release",
+      "caption": "i短剧 1.0.21-release is available.",
+      "date": "2026-12-10T11:03:27Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.21-release"
+    },
+    {
+      "appID": "com.armsx2.ios",
+      "title": "ARMSX2 2.6.1-nightly.20261210.0410 · 10 Dec 2026",
+      "identifier": "ARMSX2-release-nightly-20261210",
+      "caption": "ARMSX2 2.6.1-nightly.20261210.0410 is available.",
+      "date": "2026-12-10T11:00:28Z",
+      "tintColor": "#20B0E0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261210"
+    },
+    {
+      "appID": "com.duke486.pixez.ipad",
+      "title": "PixAP 2.3.6 · 10 Dec 2026",
+      "identifier": "PixAP-release-v2.3.6",
+      "caption": "PixAP 2.3.6 is available.",
+      "date": "2026-12-10T10:54:14Z",
+      "tintColor": "#42A5F5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.3.6"
+    },
+    {
+      "appID": "com.hghubx.app",
+      "title": "HGhubX 3.7.3 · 10 Dec 2026",
+      "identifier": "HGhubX-release-v3.7.3",
+      "caption": "HGhubX 3.7.3 is available.",
+      "date": "2026-12-10T10:48:56Z",
+      "tintColor": "#60CDFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.3"
+    },
+    {
+      "appID": "com.rayc.cilicili",
+      "title": "cilicili 2.1 · 10 Dec 2026",
+      "identifier": "cilicili-release-v2.1",
+      "caption": "cilicili 2.1 is available.",
+      "date": "2026-12-10T10:05:42Z",
+      "tintColor": "#F06090",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.1"
+    },
+    {
+      "appID": "mumu.pduola.WQManager",
+      "title": "WQManager 0.7.1 · 10 Dec 2026",
+      "identifier": "WQManager-release-v0.7.1",
+      "caption": "WQManager 0.7.1 is available.",
+      "date": "2026-12-10T10:02:06Z",
+      "tintColor": "#242529",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQManager/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/hseons/WQManager/releases/tag/v0.7.1"
+    },
+    {
+      "appID": "ryuk2.anoxclan.com",
+      "title": "RyukSign 4.4.0 · 10 Dec 2026",
+      "identifier": "RyukSign-release-v4.4.0",
+      "caption": "RyukSign 4.4.0 is available.",
+      "date": "2026-12-10T08:58:18Z",
+      "tintColor": "#7080F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.4.0"
+    },
+    {
       "appID": "com.ooiua.hongguo.ios",
       "title": "红果独立版 0.2.1 · 10 Dec 2026",
       "identifier": "红果独立版-release-v0.2.1",
@@ -3196,17 +3273,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/news.webp",
       "notify": true,
       "url": "https://github.com/OOIUa/hongguo-ios/releases/tag/v0.2.1"
-    },
-    {
-      "appID": "com.armsx2.ios",
-      "title": "ARMSX2 2.6.1-nightly.20261210.0410 · 10 Dec 2026",
-      "identifier": "ARMSX2-release-nightly-20261210",
-      "caption": "ARMSX2 2.6.1-nightly.20261210.0410 is available.",
-      "date": "2026-12-10T04:46:08Z",
-      "tintColor": "#20B0E0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261210"
     },
     {
       "appID": "com.atebits.Tweetie2",
@@ -3297,17 +3363,6 @@
       "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.44-460"
     },
     {
-      "appID": "com.hghubx.app",
-      "title": "HGhubX 3.7.2 · 09 Dec 2026",
-      "identifier": "HGhubX-release-v3.7.2",
-      "caption": "HGhubX 3.7.2 is available.",
-      "date": "2026-12-09T17:21:06Z",
-      "tintColor": "#60CDFF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.2"
-    },
-    {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
       "title": "CarWithin 1.1.1 · 09 Dec 2026",
       "identifier": "CarWithin-release-v1.1.1",
@@ -3339,17 +3394,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Suwayomi-Tsumiru/images/news.webp",
       "notify": true,
       "url": "https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v1.7.0"
-    },
-    {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.0.19-release · 09 Dec 2026",
-      "identifier": "i短剧-release-v1.0.19-release",
-      "caption": "i短剧 1.0.19-release is available.",
-      "date": "2026-12-09T04:03:51Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.19-release"
     },
     {
       "appID": "com.coolapk.desktop",
@@ -3405,17 +3449,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Rich4Renew/images/news.webp",
       "notify": true,
       "url": "https://github.com/iam567/rich4-renew-app/releases/tag/v1.4.2"
-    },
-    {
-      "appID": "mumu.pduola.WQManager",
-      "title": "WQManager 0.7.0 · 08 Dec 2026",
-      "identifier": "WQManager-release-v0.7.0",
-      "caption": "WQManager 0.7.0 is available.",
-      "date": "2026-12-08T09:50:08Z",
-      "tintColor": "#242529",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQManager/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/hseons/WQManager/releases/tag/v0.7.0"
     },
     {
       "appID": "com.linkpass.kazumi",
@@ -3504,28 +3537,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
       "notify": true,
       "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.50"
-    },
-    {
-      "appID": "com.rayc.cilicili",
-      "title": "cilicili 2.0.3 · 07 Dec 2026",
-      "identifier": "cilicili-release-v2.0.3",
-      "caption": "cilicili 2.0.3 is available.",
-      "date": "2026-12-07T17:12:34Z",
-      "tintColor": "#F06090",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.0.3"
-    },
-    {
-      "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 2.3.5 · 07 Dec 2026",
-      "identifier": "PixAP-release-v2.3.5",
-      "caption": "PixAP 2.3.5 is available.",
-      "date": "2026-12-07T15:57:58Z",
-      "tintColor": "#42A5F5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.3.5"
     },
     {
       "appID": "com.example.kazumi",
@@ -3713,17 +3724,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/news.webp",
       "notify": true,
       "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.29"
-    },
-    {
-      "appID": "ryuk2.anoxclan.com",
-      "title": "RyukSign 4.3.0 · 02 Dec 2026",
-      "identifier": "RyukSign-release-v4.3.0",
-      "caption": "RyukSign 4.3.0 is available.",
-      "date": "2026-12-02T03:07:32Z",
-      "tintColor": "#7080F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.3.0"
     },
     {
       "appID": "com.wm0104.RepoPocket",

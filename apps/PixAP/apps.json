@@ -26,11 +26,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.3.5",
-          "date": "2026-12-07T15:57:58Z",
-          "localizedDescription": "> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n## 更新内容\n\n- 优化小说翻页稳定性与已译章节缓存，改善特辑正文翻译体验。\n- 修复大图手势关闭、评论区键盘适配、iPad 布局间距与统计页切后台锁定问题。\n- 补全登录、历史、下载与设置页多语言文案，统一液态玻璃外观切换与外链图标。\n- 用户可以选择参与完全匿名地将用户总数+1\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。",
-          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.3.5/PixAP-iOS.ipa",
-          "size": 14114656,
+          "version": "2.3.6",
+          "date": "2026-12-10T10:54:14Z",
+          "localizedDescription": "> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n## 更新内容\n\n- **图片翻译（实验性）**：配置支持识图的自定义 AI 后，可在大图右上角菜单翻译漫画与图片文字，点击译文可查看原图。\n- **启动页与搜索体验**：「启动时打开」支持直接指定首页或速览的具体分栏（#2）；在搜索页再点底部「搜索」可直接呼出键盘（#4）。\n- **下载进度修复**：修复小说字体与离线翻译语言包一直加载的问题，显示下载进度并支持后台继续下载（#3）。\n- **显示与交互修复**：修复桌面小组件文字颜色异常、作品卡片文字区过宽，以及小说字体选项大小不一和长按菜单动画问题。\n- **更多控制**：新增桌面小组件敏感内容过滤、小说关键词屏蔽与自定义图片缓存上限。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.3.6/PixAP-iOS.ipa",
+          "size": 15585762,
           "minOSVersion": "26.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 2.3.5 · 07 Dec 2026",
-      "identifier": "PixAP-release-v2.3.5",
-      "caption": "PixAP 2.3.5 is available.",
-      "date": "2026-12-07T15:57:58Z",
+      "title": "PixAP 2.3.6 · 10 Dec 2026",
+      "identifier": "PixAP-release-v2.3.6",
+      "caption": "PixAP 2.3.6 is available.",
+      "date": "2026-12-10T10:54:14Z",
       "tintColor": "#42A5F5",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.3.5"
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.3.6"
     }
   ]
 }

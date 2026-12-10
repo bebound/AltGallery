@@ -20,11 +20,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "4.3.0",
-          "date": "2026-12-02T03:07:32Z",
-          "localizedDescription": "## What's new in 4.3.0\r\n\r\n### New\r\n\r\n- Added signing presets that save every signing setting, including bundle ID, icon and tweaks\r\n- Added Undo when deleting apps, sources and tweaks\r\n- Added Library sorting by name, date or size\r\n- Added Settings search that finds any option and jumps right to it\r\n- Added retry for failed downloads and a Recent downloads list\r\n- Added certificate expiry reminders\r\n- Added in-app translation for descriptions and release notes in other languages\r\n- Added Re-sign, Install and Get Info when swiping right on a Library app\r\n- Added a Reset button to the Name, Identifier and Version editors\r\n- Added an Add Certificate shortcut when signing without a certificate\r\n- Added a confirmation before deleting a certificate\r\n- Added a Library Identifiers toggle in Signing Options\r\n\r\n### Improvements\r\n\r\n- Improved the Settings layout with clear sections and a new App Updates screen\r\n- Improved translations across alerts, notifications and Live Activities\r\n- Improved accessibility labels for icon buttons\r\n\r\n### Fixes\r\n\r\n- Fixed the library and certificates being wiped when the device is low on storage\r\n- Fixed changing the app icon on iPad\r\n- Fixed reordering or deleting certificates changing which certificate signs\r\n- Fixed unrelated apps showing up in the identifier picker\r\n- Fixed downloads getting stuck when saving the file fails\r\n\r\n\r\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.2.0...v4.3.0\r\n\r\n<sub>Built 2026-12-02 from [`720868e`](https://github.com/faroukbmiled/RyukSign/commit/720868eef407634ac0e101dcdafd53ec1c34c882)</sub>",
-          "downloadURL": "https://gh-proxy.com/https://github.com/faroukbmiled/RyukSign/releases/download/v4.3.0/RyukSign.ipa",
-          "size": 22479916,
+          "version": "4.4.0",
+          "date": "2026-12-10T08:58:18Z",
+          "localizedDescription": "## What's new in 4.4.0\r\n\r\n### New\r\n- Added auto-connect for LocalDevVPN, so idevice installs turn it on and wait for it instead of failing\r\n- Added a custom User-Agent in Settings › Sources, plus per-source overrides, based on the idea from @miuirussia in [#40](https://github.com/faroukbmiled/RyukSign/pull/40)\r\n- Added Merge Entitlements in Signing Options\r\n- Added Notifications settings to pick which toasts show, their style, position and duration, plus a toast History\r\n- Added RyukSign Source to the recommended sources\r\n- Added a split Settings layout on iPad and the unfolded iPhone Duo\r\n- Added Premium RyukSign Sources to Settings with your premium end date and a reminder before it ends\r\n\r\n### Improvements\r\n- Improved signing on wide screens with app details and options side by side\r\n- Improved toasts to follow your accent color and swipe away more smoothly\r\n- Improved Settings by grouping source and app update options in one place\r\n- Improved premium keys: buy, find and manage them on the new RyukSign website\r\n\r\n### Fixes\r\n\r\n- Fixed downloads remembering the wrong source when the same app is in several sources\r\n- Fixed adding a source by URL sometimes not saving\r\n- Fixed item counts reading \"1 items\"\r\n- Fixed the \"Learn more\" link and some settings descriptions getting cut off\r\n\r\n\r\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.3.0...v4.4.0\r\n\r\n<sub>Built 2026-12-10 from [`fcf25e3`](https://github.com/faroukbmiled/RyukSign/commit/fcf25e37b2166bcc5e0d0d64071c9ad83d5c0871)</sub>",
+          "downloadURL": "https://gh-proxy.com/https://github.com/faroukbmiled/RyukSign/releases/download/v4.4.0/RyukSign.ipa",
+          "size": 22580668,
           "minOSVersion": "16.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "ryuk2.anoxclan.com",
-      "title": "RyukSign 4.3.0 · 02 Dec 2026",
-      "identifier": "RyukSign-release-v4.3.0",
-      "caption": "RyukSign 4.3.0 is available.",
-      "date": "2026-12-02T03:07:32Z",
+      "title": "RyukSign 4.4.0 · 10 Dec 2026",
+      "identifier": "RyukSign-release-v4.4.0",
+      "caption": "RyukSign 4.4.0 is available.",
+      "date": "2026-12-10T08:58:18Z",
       "tintColor": "#7080F0",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
       "notify": true,
-      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.3.0"
+      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.4.0"
     }
   ]
 }

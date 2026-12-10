@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.7.2",
-          "date": "2026-12-09T17:21:06Z",
-          "localizedDescription": "# HGhubX v3.7.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增分类总览的运行时插件分类支持，大幅回落正式版安装包体积，并修复鸿蒙端直链 MP4 播几秒自动跳集以及标准版首页播放地址放久失效、点「重试」无效与随机深页死链问题（Android TV 独立版同步发布 `tv-v3.7.2`）。\n\n## 新增与优化\n1. **分类总览支持运行时插件分类（#628）**：视频源插件现可实现可选方法 `categories()` 返回运行时分类列表；启用 `capabilities.catalog.categories` 时，标准版「分类」页会在频道区块前展示「全部分类」胶囊，点选后直接进入对应频道列表，未实现该方法的既有视频源行为完全不变。\n2. **正式版安装包体积显著回落（#631）**：恢复 `src-tauri/Cargo.toml` 发布配置 `[profile.release]` 为 `opt-level = \"z\"`，撤回 `tokio`、`reqwest`、`hyper`、`h2`、`rustls`、`serde` 等 15 个非纯计算依赖的 `opt-level = 3` 覆写，仅保留 8 个纯 CPU 计算热点 crate（`rquickjs-sys`、`dom_query`、`html5ever`、`serde_json`、`flate2`、`miniz_oxide`、`aes`、`ring`）维持 `opt-level = 3`，消除 `v3.7.0` 以来全端安装包 30%–39% 的体积膨胀。\n\n## 修复\n1. **HarmonyOS 播放直链 MP4 源几秒后无报错直接跳下一集（#630）**：此前鸿蒙 ArkWeb（Chromium）通过 `hg://localhost/seg` 自定义协议请求直链 MP4 时会忽略 `206` 与 `Content-Range`，将媒体总长锁死为首个 512 KiB 分块并在播完几秒后正常触发 `ended` 切集 -> 为鸿蒙原生 `<video>` 启用与 iOS 相同的进程内随机端口 + 256-bit capability 令牌回环 HTTP 通道（支持直链流式透传与 CENC 边拉边解），并在鸿蒙构建期对齐 `media-src` CSP（不放宽其他平台）。\n2. **标准版首页播放地址放久失效、点「重试」无效及频繁抽到深页失效条目（#629）**：此前常驻首页的播放直链缓存无有效期，且「重试」仅原地重载旧 URL，同时随机抽页池过大（120 页）高频落入深页下架区 -> 为标准版 Feed 播放链接增加 3 分钟有效期，切回首页/回前台或过期报错时暂存播放进度并自动刷新 `api.play()`，点「重试」强制清空旧缓存重取签名直链与解密绑定，并将首页默认随机页池收敛至 20 页（置顶标签 15 页）优先在前 8 页分层洗牌。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3007002`），可从 `v3.7.x`/`v3.6.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.7.2`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp。\n\n## 验证\n- PR #631（11/11 CI 全绿）：[标准版 CI #48344957442](https://github.com/zxsos/HGhubX/actions/runs/48344957442)、[TV CI #48344957435](https://github.com/zxsos/HGhubX/actions/runs/48344957435)、[i18n Packs Check #48344957390](https://github.com/zxsos/HGhubX/actions/runs/48344957390)。\n- PR #628 / #629 / #630 合入主线后 CI 全绿：[标准版 CI #48342354479](https://github.com/zxsos/HGhubX/actions/runs/48342354479)、[TV CI #48342354457](https://github.com/zxsos/HGhubX/actions/runs/48342354457)、[Publish i18n Packs #48342355053](https://github.com/zxsos/HGhubX/actions/runs/48342355053)。\n- 发布前本地版本与门禁核验：`node scripts/check-version-sync.mjs --target all`、`node scripts/check-doc-links.mjs`、`node scripts/check-shell-purity.mjs`、`node scripts/check-i18n.mjs`、`node scripts/check-size-budgets.mjs` 全部退出 `0`。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.2/HGhubX_3.7.2_ios.ipa",
-          "size": 7395577,
+          "version": "3.7.3",
+          "date": "2026-12-10T10:48:56Z",
+          "localizedDescription": "# HGhubX v3.7.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增通用动态多档画质与多轨内联 HLS 子清单、横屏快捷切线路与亮度/音量手势调节、本地视频源备注名、8 分组精简设置页与按视频源独立记忆线路，并支持 `host.fetch` 二进制请求体 `bodyB64`；同时修复 Android 旧版 System WebView 点击切页闪退与渲染进程自愈、iOS/回环直链切倍速卡顿回跳以及受限 CDN 流式代理 `403` 问题（Android TV 独立版同步发布 `tv-v3.7.3`）。\n\n## 新增与优化\n1. **通用动态多档画质与多轨内联 HLS 子清单（#644）**：视频源现可声明任意档位 `PlayInfo.qualities[]`，并与多码率 HLS Master 统一平滑切换（开启「优先高清」自动取消视口限高并锁定最高可解档，关闭时沿用自动自适应码率，不可播档位自动按代次安全回退）；同时支持流作用域多轨内联 HLS 子清单，100% 向后兼容旧源。\n2. **横屏快捷切线路、左右上下滑调节亮度/音量与分级触觉震动（#644）**：横屏全屏与桌面端在多线路源下提供快捷切线路浮层，无需退出全屏即可切线；横屏视觉左侧上下滑动调亮度、右侧上下滑动调音量（完整兼容移动端旋转全屏），配备防误触边界保护、悬浮指示条与分级触觉反馈。\n3. **本地视频源备注名且升级与局域网同步自动保留（#646）**：在「设置 → 视频源 → 编辑备注名与分组」中支持为视频源自定义最多 40 字的本地备注名与一键恢复原名，全端展示与搜索统一生效，且不修改源清单与 Ed25519 签名，同 ID 更新/覆盖升级与回滚均自动保留，并兼容局域网互联同步与旧版客户端互通。\n4. **设置页重组为 8 组并按视频源独立记忆线路（#642）**：标准版桌面与手机设置页统一精简为 8 个分组，将「播放线路」与「自动选线」迁入「视频源」并在已启用多线路源卡片内嵌切线入口，「网络与安全」收口为代理与严格安全模式；底层 `line.json` 升级至 v3 按视频源分别保存所选线路与自定义镜像，切源再切回互不覆盖。\n5. **`host.fetch` 支持二进制请求体 `bodyB64`（#634）**：视频源插件 `host.fetch` / `host.fetchAsync` 新增可选标准 Base64 请求体字段 `bodyB64`，支持加密二进制 POST 协议站点（与 `body` 同受 256 KiB 上限约束，非法 Base64 明确抛错不静默丢弃）。\n\n## 修复\n1. **Android 旧版 System WebView 点击切页原生闪退与渲染进程崩溃/OOM 恢复（#614、#647）**：此前 Android 11–13 搭载旧版 System WebView（Chromium 85–110，如 92/96）的荣耀、小米等设备点击「设置」等切页按钮时，Blink 在点击收尾阶段因隐藏页面层含 `content-visibility: hidden` 触发 `DisplayLock` `SIGTRAP` 崩溃且宿主未处理渲染进程退出 -> 仅在旧引擎 CSS 轨（`< Chrome 111 / Safari 16.2`）移除 `content-visibility: hidden/auto` 与 `contain-intrinsic-*`（现代 WebView 原样保留性能优化），并在 Android 端覆写 `onRenderProcessGone()` 配合 `WryActivity` 保留 Rust 窗口状态自动安全重建 `RustWebView`（附防死循环熔断）。\n2. **iOS 与回环直链切倍速明显卡顿回退，以及桌面倍速菜单焦点异常（#645）**：此前回环直链 `/seg` 切倍速重锚关键帧时每次重连上游并重跑解密，叠加 `<video>.playbackRate` 重复写入与 `MediaSession` 当帧冲击导致 `1× ↔ 2×` 切换后约 200–300ms 停顿并回退关键帧 -> 在 `media_range` 新增有界滑动窗口缓存（默认 4 MiB）复用近期明文块并优化 CBC 未对齐快退，前端按容差去重 `playbackRate` 写入并防抖 `MediaSession` 同步，同时修复桌面倍速菜单重渲染抢焦点问题。\n3. **Linux / iOS 流式媒体代理在禁 `HEAD` 或限制单次 `Range` 的 CDN 下报 `403`（#644）**：`HEAD` 遇 `400/403/405/501` 自动改为 1 字节 `Range: bytes=0-0` 探测总长与类型，开放区间或无 `Range` `GET` 遇 `403` 时自动回退为 2 MiB 有界分块流式拉取，不再回退整文件下载。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3007003`），可从 `v3.7.x`/`v3.6.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.7.3`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp。\n- 感谢问题反馈者 `blmulang`（#614）。\n\n## 验证\n- 主线合入全部 PR（#634、#642、#644、#645、#646、#647）后 CI 全绿：[标准版 CI #48526037437](https://github.com/zxsos/HGhubX/actions/runs/48526037437)、[TV CI #48526037420](https://github.com/zxsos/HGhubX/actions/runs/48526037420)、[Publish i18n Packs #48525875518](https://github.com/zxsos/HGhubX/actions/runs/48525875518)。\n- Android 12 模拟器（`WebView 96.0.4664.104`）实机复现并完成 `CSSContentVisibility` A/B 红→绿验证，及 `patchWryRenderProcessGone` 对 `wry-0.57.1` 模板的干跑校验。\n- 发布前本地版本与门禁核验：`node scripts/check-version-sync.mjs --target all`、`node scripts/check-doc-links.mjs`、`node scripts/check-shell-purity.mjs`、`node scripts/check-i18n.mjs`、`node scripts/check-size-budgets.mjs` 全部退出 `0`。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.3/HGhubX_3.7.3_ios.ipa",
+          "size": 7434351,
           "minOSVersion": "15.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.hghubx.app",
-      "title": "HGhubX 3.7.2 · 09 Dec 2026",
-      "identifier": "HGhubX-release-v3.7.2",
-      "caption": "HGhubX 3.7.2 is available.",
-      "date": "2026-12-09T17:21:06Z",
+      "title": "HGhubX 3.7.3 · 10 Dec 2026",
+      "identifier": "HGhubX-release-v3.7.3",
+      "caption": "HGhubX 3.7.3 is available.",
+      "date": "2026-12-10T10:48:56Z",
       "tintColor": "#60CDFF",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
       "notify": true,
-      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.2"
+      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.3"
     }
   ]
 }
