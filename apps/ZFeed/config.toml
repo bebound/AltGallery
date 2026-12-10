@@ -1,0 +1,43 @@
+# altgen config for the ZFeed AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "mcxen/ZFeed"
+
+[source]
+name = "ZFeed"
+subtitle = "ZFeed AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for ZFeed"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/icon.webp"
+website = "https://github.com/mcxen/ZFeed"
+tint_color = "#F97316"
+
+[app]
+name = "ZFeed"
+bundle_identifier = "com.mcxen.ZFeed"
+category = "entertainment"
+developer_name = "mcxen"
+subtitle = "轻量、纯净的多源 RSS 阅读器"
+description = "支持本地 RSS、Feedly 与 Inoreader 的多源 RSS 阅读器：原生富文本排版、离线公式、无图模式、e-ink 阅读、宽屏双栏，支持 OPML 导入导出与 PDF / Markdown 导出。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/images/01-recommend.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/images/02-subscriptions.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/images/03-datasources.webp",
+]
+tint_color = "#F97316"
+min_os_version = "16.4"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): each release ships exactly one unsigned ipa.
+asset_pattern = ".*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/images/news.webp"
+
+[output]
+path = "apps.json"

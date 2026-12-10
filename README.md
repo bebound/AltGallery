@@ -426,6 +426,9 @@ File browser and maintenance panel for your own app containers — browse, clean
 ### <img src="apps/YouProEXTRA/icon.webp" alt="YouProEXTRA icon" width="24" align="top"> <a href="https://github.com/mrdrvt99/YouProEXTRA">YouProEXTRA</a>
 YouTube mod with customizable tweaks — YouPro, YTLite and other modules bundled into one IPA builder.
 
+### <img src="apps/ZFeed/icon.webp" alt="ZFeed icon" width="24" align="top"> <a href="https://github.com/mcxen/ZFeed">ZFeed</a>
+轻量、纯净的多源 RSS 阅读器 — 本地 RSS 开箱即用，可接入 Feedly 与 Inoreader，支持 OPML 导入导出、e-ink 阅读与宽屏双栏。
+
 ### <img src="apps/ZhihuMinusMinus/icon.webp" alt="ZhihuMinusMinus icon" width="24" align="top"> <a href="https://github.com/huamurui/zhihu-minus-minus">ZhihuMinusMinus</a>
 轻量、纯净的第三方知乎客户端，基于 React Native (Expo) 构建，无广告，支持多账号切换、游客模式与深色模式。
 
