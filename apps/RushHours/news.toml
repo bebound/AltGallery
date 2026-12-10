@@ -8,10 +8,21 @@ tagline = "Slide the cars, free the red one"
 # Color notes — each key below controls one element of the image. All are
 # optional: unset keys are auto-derived. Shown values are the current result.
 [colors]
-# tint = "#E5A019"          # NEW UPDATE badge + top-left glow (default: [app] tint_color)
-# tint_alt = "#E5A019"      # bottom-right glow (default: [source] tint_color)
-# background = "#EBD7D6"    # gradient base (derived from the icon's dominant color)
-# bg_mid = "#F3E8E7"        # gradient mid stop (derived from background)
-# bg_dark = "#DEBCBB"       # gradient end stop (derived from background)
-# text_color = "#111111"    # app name (auto white/black)
-# tagline_color = "#BD5651" # tagline text (derived from background)
+
+# tint = "#F0D010"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#F0D010"  # bottom-right glow (default: [source] tint_color)
+# background = "#EBE8D6"  # gradient base (derived from icon dominant color)
+# bg_mid = "#F3F2E7"  # gradient mid stop (derived from background)
+# bg_dark = "#DED9BB"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#BDAE51"  # tagline text (derived from background)
+# The traffic illustration has several hues; use sampled yellow on a navy
+# field and echo its red-orange lettering in the secondary glow.
+
+tint = "#F0D010"
+tint_alt = "#E04030"
+background = "#08142F"
+bg_mid = "#12264A"
+bg_dark = "#040A1D"
+text_color = "#FFFFFF"
+tagline_color = "#C5D1E8"

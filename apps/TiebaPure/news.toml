@@ -8,10 +8,21 @@ tagline = "基于 SwiftUI 的第三方百度贴吧客户端"
 # Color notes — each key below controls one element of the image. All are
 # optional: unset keys are auto-derived. Shown values are the current result.
 [colors]
-# tint = "#708070"          # NEW UPDATE badge + top-left glow (default: [app] tint_color)
-# tint_alt = "#708070"      # bottom-right glow (default: [source] tint_color)
-# background = "#EBD6D6"    # gradient base (derived from the icon's dominant color)
-# bg_mid = "#F3E7E7"        # gradient mid stop (derived from background)
-# bg_dark = "#DEBBBB"       # gradient end stop (derived from background)
-# text_color = "#111111"    # app name (auto white/black)
-# tagline_color = "#BD5151" # tagline text (derived from background)
+
+# tint = "#34383C"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#34383C"  # bottom-right glow (default: [source] tint_color)
+# background = "#EBE0D6"  # gradient base (derived from icon dominant color)
+# bg_mid = "#F3EDE7"  # gradient mid stop (derived from background)
+# bg_dark = "#DECBBB"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#BD8551"  # tagline text (derived from background)
+# The icon is mostly a dark mark on a warm neutral ground, with only a small
+# red detail; use a neutral slate palette for consistent contrast.
+
+tint = "#34383C"
+tint_alt = "#34383C"
+background = "#ECEDEF"
+bg_mid = "#F6F7F8"
+bg_dark = "#DBDDE0"
+text_color = "#111111"
+tagline_color = "#565A61"

@@ -9,7 +9,13 @@ tagline = "Manga reader\nfor Suwayomi-Server"
 # Color notes — each key below controls one element of the image. All are
 # optional: unset keys are auto-derived. Shown values are the current result.
 [colors]
-# tint = "#7c7bff"          # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint = "#5050B0"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#5050B0"  # bottom-right glow (default: [source] tint_color)
+# background = "#D6D6EB"  # gradient base (derived from icon dominant color)
+# bg_mid = "#E7E7F3"  # gradient mid stop (derived from background)
+# bg_dark = "#BBBBDE"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#5151BD"  # tagline text (derived from background)
 tint_alt = "#33d6ff"        # bottom-right glow (default: [source] tint_color)
 background = "#02061d"      # gradient base (navy, from the brand theme)
 text_color = "#FFFFFF"

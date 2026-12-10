@@ -8,10 +8,10 @@ tagline = "Chat with agents\non your Mac"
 
 # Color notes — each key below controls one element of the image.
 [colors]
-tint = "#151619"          # NEW UPDATE badge + top-left glow
-tint_alt = "#151619"      # bottom-right glow
-background = "#ECEDEF"    # gradient base
-bg_mid = "#F6F7F8"        # gradient mid stop
-bg_dark = "#DBDDE0"       # gradient end stop
-text_color = "#111111"    # app name
-tagline_color = "#565A61" # tagline text
+# tint = "#151619"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#151619"  # bottom-right glow (default: [source] tint_color)
+# background = "#DDE4E4"  # gradient base (derived from icon dominant color)
+# bg_mid = "#EBEFEF"  # gradient mid stop (derived from background)
+# bg_dark = "#C6D2D2"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#68A7A7"  # tagline text (derived from background)

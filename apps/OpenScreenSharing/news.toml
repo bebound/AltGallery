@@ -8,10 +8,21 @@ tagline = "Remote desktop client\nfor Mac, VNC & RDP"
 # Color notes — each key below controls one element of the image. All are
 # optional: unset keys are auto-derived. Shown values are the current result.
 [colors]
-# tint = "#1060F0"          # NEW UPDATE badge + top-left glow (default: [app] tint_color)
-# tint_alt = "#1060F0"      # bottom-right glow (default: [source] tint_color)
-# background = "#D8E4FB"    # gradient base (derived from the icon's dominant color)
-# bg_mid = "#E8EEFD"        # gradient mid stop (derived from background)
-# bg_dark = "#BED2F6"       # gradient end stop (derived from background)
-# text_color = "#111111"    # app name (auto white/black)
-# tagline_color = "#4682F2" # tagline text (derived from background)
+
+# tint = "#39464D"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#39464D"  # bottom-right glow (default: [source] tint_color)
+# background = "#DDE4E4"  # gradient base (derived from icon dominant color)
+# bg_mid = "#EBEFEF"  # gradient mid stop (derived from background)
+# bg_dark = "#C6D2D2"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#68A7A7"  # tagline text (derived from background)
+# The updated icon is a slate monitor on a pale neutral ground; pin a readable
+# neutral palette instead of letting the pale icon tint the badge.
+
+tint = "#39464D"
+tint_alt = "#39464D"
+background = "#ECEDEF"
+bg_mid = "#F6F7F8"
+bg_dark = "#DBDDE0"
+text_color = "#111111"
+tagline_color = "#565A61"

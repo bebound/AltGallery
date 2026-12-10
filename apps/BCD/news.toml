@@ -8,10 +8,21 @@ tagline = "Windows games on iPhone and iPad"
 # Color notes — each key below controls one element of the image. All are
 # optional: unset keys are auto-derived. Shown values are the current result.
 [colors]
-# tint = "#F070F0"          # NEW UPDATE badge + top-left glow (default: [app] tint_color)
-# tint_alt = "#F070F0"      # bottom-right glow (default: [source] tint_color)
-# background = "#EBD6EB"    # gradient base (derived from the icon's dominant color)
-# bg_mid = "#F3E7F3"        # gradient mid stop (derived from background)
-# bg_dark = "#DEBBDE"       # gradient end stop (derived from background)
-# text_color = "#111111"    # app name (auto white/black)
-# tagline_color = "#BD51BD" # tagline text (derived from background)
+
+# tint = "#90D0F0"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#90D0F0"  # bottom-right glow (default: [source] tint_color)
+# background = "#D6E4EB"  # gradient base (derived from icon dominant color)
+# bg_mid = "#E7EFF3"  # gradient mid stop (derived from background)
+# bg_dark = "#BBD2DE"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#5199BD"  # tagline text (derived from background)
+# The icon blends violet, blue and cyan; use a dark cool field so its sampled
+# cyan tint remains legible and echo the violet end of the gradient.
+
+tint = "#90D0F0"
+tint_alt = "#8A55D8"
+background = "#17172D"
+bg_mid = "#29234F"
+bg_dark = "#101528"
+text_color = "#FFFFFF"
+tagline_color = "#C6C9F5"

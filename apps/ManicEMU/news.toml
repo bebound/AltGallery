@@ -8,7 +8,21 @@ tagline = "All-in-one retro game emulation"
 # Color notes — each key below controls one element of the image. All are
 # optional: unset keys are auto-derived. Shown values are the current result.
 [colors]
-# tint = "#F02040"          # NEW UPDATE badge + top-left glow (default: [app] tint_color)
-# background = "#FBDAE0"    # gradient base (derived from the icon's dominant color)
-# bg_mid = "#FCE9EC"        # gradient mid stop (derived from background)
-# bg_dark = "#F7C6CF"       # gradient end stop (derived from background)
+
+# tint = "#F0F0A0"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#F0F0A0"  # bottom-right glow (default: [source] tint_color)
+# background = "#EBEBD6"  # gradient base (derived from icon dominant color)
+# bg_mid = "#F3F3E7"  # gradient mid stop (derived from background)
+# bg_dark = "#DEDEBB"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#BDBD51"  # tagline text (derived from background)
+# The neon logo is multicolored; use its sampled gold accent against a dark
+# field and echo the violet glow.
+
+tint = "#F0F0A0"
+tint_alt = "#B040D0"
+background = "#100D12"
+bg_mid = "#1B1422"
+bg_dark = "#08090D"
+text_color = "#FFFFFF"
+tagline_color = "#D2B9E8"
