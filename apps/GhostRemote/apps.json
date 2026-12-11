@@ -22,11 +22,11 @@
       "versions": [
         {
           "version": "1.6.44",
-          "buildVersion": "460",
-          "date": "2026-12-09T18:18:46Z",
-          "localizedDescription": "iGhostVT 1.6.44-460 rolls the latest 1.6.43 fixes into 1.6.44 — independent per-window sidebar state, refined Mac Settings sheets, and balanced Live Activity row widths; it connects to devices on any 1.6 release.\n\n- Sidebar visibility, width, and collapsed device groups are kept per window instead of shared across every open window, while newly opened windows inherit your last-used layout.\n- In Settings on the Mac, the MCP Server sheet aligns its Address label with the first address and places Forget All on the bottom-left footer opposite Done; Accessible Devices drops the duplicate aggregate progress bar and shows Check for Updates only when an updatable device is selected and can be checked.\n- Live Activity session rows balance the title and directory widths so both stay legible alongside each other.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.6.44-460-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.6.44-460.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.6.44-460/GhostRemote-1.6.44-460.ipa",
-          "size": 7364651,
+          "buildVersion": "461",
+          "date": "2026-12-11T05:53:10Z",
+          "localizedDescription": "iGhostVT 1.6.44-461 is a maintenance release that trims internal code and documentation, hardens monotonic timing and replay-bound invariants, and expands automated repository checks; it connects to devices on any 1.6 release.\n\n- Monotonic elapsed-time checks across the daemon, supervisors, and ZMODEM progress throttling now use saturating subtraction instead of wrapping arithmetic, preventing negative-delta underflow.\n- Consolidated duplicated UI, daemon, CLI, and relay code paths while preserving all existing behavior and adding automated invariant and regression checks across builds and tests.\n- Fixed stale relay rate-limit documentation and aligned remote version compatibility wording in the READMEs.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.6.44-461-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.6.44-461.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.6.44-461/GhostRemote-1.6.44-461.ipa",
+          "size": 7341174,
           "minOSVersion": "15.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.6.44 · 09 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.6.44-460",
+      "title": "Ghost Remote 1.6.44 · 11 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.6.44-461",
       "caption": "Ghost Remote 1.6.44 is available.",
-      "date": "2026-12-09T18:18:46Z",
+      "date": "2026-12-11T05:53:10Z",
       "tintColor": "#009051",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
       "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.44-460"
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.44-461"
     }
   ]
 }

@@ -26,11 +26,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.3.6",
-          "date": "2026-12-10T10:54:14Z",
-          "localizedDescription": "> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n## 更新内容\n\n- **图片翻译（实验性）**：配置支持识图的自定义 AI 后，可在大图右上角菜单翻译漫画与图片文字，点击译文可查看原图。\n- **启动页与搜索体验**：「启动时打开」支持直接指定首页或速览的具体分栏（#2）；在搜索页再点底部「搜索」可直接呼出键盘（#4）。\n- **下载进度修复**：修复小说字体与离线翻译语言包一直加载的问题，显示下载进度并支持后台继续下载（#3）。\n- **显示与交互修复**：修复桌面小组件文字颜色异常、作品卡片文字区过宽，以及小说字体选项大小不一和长按菜单动画问题。\n- **更多控制**：新增桌面小组件敏感内容过滤、小说关键词屏蔽与自定义图片缓存上限。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。",
-          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.3.6/PixAP-iOS.ipa",
-          "size": 15585762,
+          "version": "2.3.7",
+          "date": "2026-12-11T02:49:16Z",
+          "localizedDescription": "## 简体中文\n\n> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n### 更新内容\n\n- **图片翻译正式版**：从实验性全面升级为正式版本——大幅提升文字识别定位与画面重绘还原度，支持倾斜文字与局部彩色字样，点击译文即可随时对照原图；新增**滑图自动翻译**与 **1–5 页后台预翻译**（可在 AI 翻译设置中自由开关与调节页数），连续看漫画流畅不等待；敏感内容自动切换本机离线翻译，兼顾隐私与可用性。\n- **多语言更新日志与近期历史**：更新内容支持按当前应用语言自动呈现（简体中文、繁體中文、English、日本語、한국어），切换语言即刻生效；「关于」页新增「更新日志」入口，更新弹窗下方也同步展示最近 5 个版本记录。\n- **轻小说单段落菜单**：长按单个段落即可呼出原生操作菜单，顺滑跟手，不再误触翻页或切换顶栏。\n- **小组件与界面打磨**：修复桌面小组件在透明 / 色调主屏幕模式下的遮罩显示与图片内存占用；稳定画师主页在 iPhone / iPad 上的布局宽度，优化评论翻译展开动效，并精简多处设置文案。\n\n### 近期回顾（含 v2.3.6）\n\n如您跳过了 v2.3.6，本次更新同样包含以下改进：\n\n- **启动页与搜索提效**：「启动时打开」支持直接指定首页或速览的具体分栏；在搜索页再点底部「搜索」可直接呼出键盘。\n- **资源下载体验修复**：修复小说字体与离线翻译语言包持续加载的问题，支持实时下载进度与后台续传。\n- **更多控制选项**：新增桌面小组件敏感内容过滤、小说关键词屏蔽与自定义图片磁盘缓存上限。\n\n### 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n\n---\n\n## English\n\n> **SideStore / AltStore / Feather / appdb Source**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n### What's New\n\n- **Image Translation (Full Release)**: Graduating from experimental to full release with sharper text grounding and cleaner typesetting, rotated text and inline accent colors, and tap-to-peek original comparison. Added **Auto-Translate on Swipe** and configurable **1–5 Page Prefetch** in AI Translation settings for effortless multi-page manga reading, plus automatic on-device offline fallback for sensitive (R-18) artworks.\n- **Localized Release Notes & History**: Release notes now automatically adapt to your in-app language (English, Simplified/Traditional Chinese, Japanese, Korean) with instant switching. Added a **Release Notes** entry in *About* and a recent 5-version history section inside the update details sheet.\n- **Single-Paragraph Menu in Novel Reader**: Long-press any paragraph to open a native context menu without accidentally triggering page turns or toggling reader controls.\n- **Widgets & UI Polish**: Fixed Home Screen widget scrim legibility in Clear/Tinted modes and capped archival image memory across sizes; stabilized artist profile header sizing on iPhone/iPad, smoothed comment translation animations, and tightened settings copy.\n\n### Also Included from v2.3.6\n\nIn case you missed v2.3.6, this release also includes:\n\n- **Faster Launch & Search**: Choose the exact Home feed or QuickView tab for *Open on Launch*, and tap the Search tab again while on Search to summon the keyboard.\n- **Reliable Downloads**: Fixed stuck downloads for novel fonts and offline translation packs with live progress and background continuation.\n- **More Controls**: Added widget sensitive-content filtering, novel keyword muting, and configurable image disk cache limits.\n\n### Installation\n\n`PixAP-iOS.ipa` works on iPhone and iPad (requires iOS / iPadOS 26.0+). Sign and sideload with your preferred tool, and verify with `PixAP-iOS.sha256`.",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.3.7/PixAP-iOS.ipa",
+          "size": 15831948,
           "minOSVersion": "26.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 2.3.6 · 10 Dec 2026",
-      "identifier": "PixAP-release-v2.3.6",
-      "caption": "PixAP 2.3.6 is available.",
-      "date": "2026-12-10T10:54:14Z",
+      "title": "PixAP 2.3.7 · 11 Dec 2026",
+      "identifier": "PixAP-release-v2.3.7",
+      "caption": "PixAP 2.3.7 is available.",
+      "date": "2026-12-11T02:49:16Z",
       "tintColor": "#42A5F5",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.3.6"
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.3.7"
     }
   ]
 }

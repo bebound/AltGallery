@@ -20,11 +20,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "2.2.0",
-          "date": "2026-12-08T08:26:06Z",
-          "localizedDescription": "# 抖多 2.2.0 · 直播横屏 · 自动续火花 · 双指手势 · 音多上线\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新 App：音多 YinDuo · 音乐本无门户\n我们做了一个多平台音乐聚合播放器「音多」，歌词逐字落进鱼池，半折叠时上半屏封面歌词、下半屏鱼池。目前支持汽水 · 网易云 · QQ · 酷狗 · 波点，还会继续增加。已在 GitHub 开源：[81199000/YinDuo](https://github.com/81199000/YinDuo)。\n- [▶ 看演示视频：【無為的作品】音多 YinDuo 音乐本无门户](https://v.douyin.com/f5C47rVQCFo/)\n\n## 直播\n- 直播间右侧加横屏按钮，横屏看直播；退出直播自动回竖屏。\n- 弹幕可切「纯文字」，白字黑描边更清楚，长弹幕完整显示。\n- 横屏挂机一会儿，控件自动收起。\n\n## 私信与续火花\n- 新增「自动续火花」（设置里打开，默认关）：每天给选中的好友发一句续火花。\n- 只有对方真能看到才算成功，审核中或对方看不到的会写「对方还看不到」，不再假报成功。\n- 进私信页、会话刷新时不再卡主线程。\n\n## 刷视频更顺\n- 预加载后面 5 条视频，划过去秒开；长视频多缓一点，后半段不再等数据。\n- 弱网下自动调整缓冲；关注页首屏和起播更快，点「关注」页签可再刷新。\n- 登录态失效会自己恢复；设置里可一键导出诊断日志，反馈问题更方便。\n\n## 手势\n- **双指滑动**：双指左滑打开作者主页，双指上下滑进出沉浸，左右切分类；第一次进首页会弹一次说明。\n\n## 播放\n- 环境光的黑边样式可以在设置里选「延展」或「倒影」，切换当场生效。\n- 直板机竖屏看完整画面的视频，摆放位置偏上，不再压着底部操作区。\n- 默认模式去掉右侧栏的沉浸按钮，恢复「更多」菜单入口。\n\n## 互动\n- 点评论里的头像和昵称直接进作者主页。\n- 复制抖音主页链接回到抖多，自动打开这个人的主页，可以直接关注。\n- 私信：进过的会话清掉未读；分享后点「去看看」进会话会主动加载聊天记录。\n- 直播间进房后，顶部按钮避开灵动岛。\n- 离线推荐页的「重试」不再没反应。\n\n## 关于\n- 新增「关注我们」：点「去关注」在抖多里打开無為的抖音主页。\n- 新增「我们的其他 App」：音多、果多、果多 TV。\n- 关于页图标换成抖多自己的图标。\n\n## 感谢贡献者\n- 直播横屏、纯文字弹幕、自动续火花、视频预加载与弱网优化、续火花「对方可见才算成功」和私信卡顿优化，来自 [@linmuxuan](https://github.com/linmuxuan) 的提交（[#102](https://github.com/81199000/DouDuo/pull/102)、[#103](https://github.com/81199000/DouDuo/pull/103)），谢谢！\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v2.2.0/DouDuo-2.2.0-unsigned.ipa",
-          "size": 22620807,
+          "version": "2.3.0",
+          "date": "2026-12-10T19:13:36Z",
+          "localizedDescription": "# 抖多 2.3.0 · 画中画连播 · 群聊续火花 · 双指手势自定义\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 感谢贡献者\n- 群聊续火花、多选会话、「对方真能看到才算成功」的送达校验、网页登录账号也能续火花，以及当前视频优先下载、预加载不抢带宽，来自 [@linmuxuan](https://github.com/linmuxuan) 的提交（[#105](https://github.com/81199000/DouDuo/pull/105)、[#108](https://github.com/81199000/DouDuo/pull/108)），谢谢！\n\n## 画中画\n- 小窗里播完自动切下一条，画面和声音一起换；跟「自动连播」设置走，关了就循环当前这条。\n- 小窗连播自动跳过直播间和图文；切换时不再停在暂停状态。\n\n## 私信与续火花\n- 续火花可以多选会话，群聊也能续。\n- 发出后确认对方能看到才算成功，没确认会过一会儿重试，不会当天锁死。\n- 网页登录的账号不再被误判「需要先登录」。\n\n## 手势\n- 双指上、下、左、右四个方向的动作可以在设置里自己选。\n\n## 播放\n- 当前在看的视频优先下载，后面的预加载排队，弱网下起播更快。\n- 沉浸模式横滑快进时显示预览和进度条。\n- 竖屏手机打开评论时，横屏视频移到面板上方，不被挡住。\n- 图集里的实况照片会循环播放它的短视频。\n\n## 直播\n- 清晰度菜单补上「原画」。\n- 弹幕黑描边改成单独绘制，白字更清楚。\n- 简洁模式预览状态下，横屏按钮让开右侧功能栏。\n\n## 通知\n- 新增「通知」：新功能、使用教程会推送到 App 里，打开时弹一次；设置 →「反馈与通知」→「通知」可以随时看历史。\n\n## 其他\n- 评论区里作者本人的评论和回复带「作者」标记。\n- 私信分享的视频被隐藏时，点头像仍能进作者主页。\n- 未登录搜索时直接提示先登录。\n- 冷启动丢了登录会自动恢复。\n- 储存空间新增缓存上限，超出自动清理（不含离线视频）。\n- 关于页「关注我们」「我们的其他 App」改从官网拉取，内容以后随时更新。\n\n## 验证\n作者在 iPhone Duo 上真机验证过：画中画自动连播与跳过直播间、续火花多选（含群聊）、双指手势自定义。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v2.3.0/DouDuo-2.3.0-unsigned.ipa",
+          "size": 22719774,
           "minOSVersion": "26.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "me.rrmm.douduo",
-      "title": "DouDuo 2.2.0 · 08 Dec 2026",
-      "identifier": "DouDuo-release-v2.2.0",
-      "caption": "DouDuo 2.2.0 is available.",
-      "date": "2026-12-08T08:26:06Z",
+      "title": "DouDuo 2.3.0 · 10 Dec 2026",
+      "identifier": "DouDuo-release-v2.3.0",
+      "caption": "DouDuo 2.3.0 is available.",
+      "date": "2026-12-10T19:13:36Z",
       "tintColor": "#FE2C55",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.2.0"
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.3.0"
     }
   ]
 }

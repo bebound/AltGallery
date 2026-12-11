@@ -277,11 +277,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.1.1",
-          "date": "2026-12-09T19:58:44Z",
-          "localizedDescription": "## 大白话：Unlicense 许可证——你用、改、卖，换命名，你开心就好！\r\n```js\r\n\r\n1.下载：重写分段下载的功能。（速度自动均衡。选项为 8/16/32 ，避免选错了。）\r\n\r\n2.灵动岛的动画：下载页面，删除操作“吸入灵动岛”效果\r\n\r\n3.TF页面：进入页面避免闪现登录界面+登录过期，自动重新认证；\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2726\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0b0aa5bd-7ed9-4b76-bdd6-f226086b2f3b\" />",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.1/APP_3.1.1.ipa",
-          "size": 68125948,
+          "version": "3.1.2",
+          "date": "2026-12-11T04:35:49Z",
+          "localizedDescription": "```js\r\n\r\n1.整体：改进底层设计，参考TG iOS源代码\r\n\r\n2.下载页：改进UI\r\n\r\n3.签名页：改进UI\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ddadba7f-8ad1-4802-a183-20004ca80ef8\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7d42dd29-9332-44c9-97e8-21deafc59af9\" />",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.2/APP_3.1.2.ipa",
+          "size": 68500358,
           "minOSVersion": "16.4"
         }
       ]
@@ -378,11 +378,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.1.1005",
-          "date": "2026-12-08T05:15:35Z",
-          "localizedDescription": "# BCD 0.1.1005 (Beta)\n\nBCD 0.1.1005 brings opt-in single-pass **Native Metal Post-FX + `.cube` 3D LUT** color grading across Direct3D, OpenGL/Zink and Vulkan, real **Steam achievement icons**, **1 GiB / 4 GiB streaming local mod imports** for texture mods, a clearer **Performance HUD battery percentage (`Batt XX%`)**, fast permanent folder deletion inside `drive_c`, customizable Windows Desktop entries, smoother Steam downloads, iOS 27 external display support, and engine, Auto-Tune and recommended-settings fixes based on 0.1.1000 beta reports.\n\n## Visual effects, Achievements, Mods & HUD\n\n- **Native Metal Post-FX + `.cube` 3D LUT (opt-in, zero GPU cost when Off).**\n  - Single-pass Metal shader (**Settings › Graphics › Visual effects (Post-FX)**, game page **Display**, and live **in-game menu › Display**): **FXAA**, **CAS sharpening** (5-tap), soft **Bloom**, **Brightness / Contrast / Gamma**, **Vibrance**, hardware trilinear Adobe **`.cube` 3D LUT** (`2³`–`65³`), **CRT** scanlines/curvature, and **Vignette**, with built-in **Off / Crisp / Vivid / Cinema / CRT Retro / Noir / Custom** presets.\n  - Works across **Direct3D 9/10/11/12** (DXMT), **OpenGL (Zink / GLES)**, and all **Vulkan** backends (**MoltenVK**, **MoltenVK-patched**, and **KosmicKrisp** on Metal 4). Runs *after* upscalers (**MetalFX Spatial**, **Lossless Scaling**) and frame generators (**MetalFX FrameGen**, **VideoToolbox Frame Interpolation**, **Lossless Scaling FrameGen**) and stays completely off with zero extra Metal passes whenever presets/effects are disabled.\n- **Steam achievement icons.** Achievement lists now load each achievement's actual Steam icon (upgraded to HTTPS with CDN fallback and bounded disk thumbnail caching) instead of falling back to the generic medal placeholder.\n- **Streaming local mod imports (up to 1 GiB/file & 4 GiB/mod).** Removed the 32 MiB in-memory cap on local mod imports via streaming disk staging and ZIP64 support (`1 GiB` per file, `4 GiB` per mod / ZIP, `16,384` entries) so large texture and asset mods import cleanly without spiking memory.\n- **Performance HUD battery percentage (`Batt XX%`).** Layout **4 (Report)** and **Custom HUD › Heat and battery › Battery (%)** now label remaining device battery as `Batt XX%` (amber under 20%, red at or below 10%) and guard `UIDevice` battery monitoring so the reading stays visible alongside other telemetry.\n\n## New features & interface fixes\n\n- **Fast permanent folder deletion inside `drive_c`.** Games copied directly into `wine/drive_c` from a computer can now be permanently deleted from the game's page or **Settings › Storage**, without going through the iOS Files app. System folders, saves, external drives and store roots remain protected.\n- **Windows Desktop customization.** Rename the Windows Desktop entry, pick a custom cover image, and add `.exe` or `.bat` shortcuts from Desktop options (**Add to Windows Desktop**).\n- **Arcade theme sync.** On first launch, Arcade automatically follows iOS Dark/Light appearance until you pick a different theme.\n- **External display / TV mode on iOS 27.** Registers `UISceneAccessory.externalNonInteractive` so external displays work properly on iOS 27.\n- **Touch controls.** Fixed an issue where \"tap to hold\" could cancel early, and synced touch preset changes cleanly with Settings.\n- **External storage.** Fixed relative path traversal in `GameMover` when moving games across symlinked storage roots.\n- **Smoother Steam downloads.** Moved `DepotDownloader`'s chunk loop off the main actor, switched progress ticks to incremental updates, and cached Auto-Tune and compatibility lookups so the interface stays responsive while downloading large games.\n- **Live logs & privacy scrubbing.** Strict `/api/log` path matching with optional Keychain key persistence and reset in Settings, plus expanded log scrubbing for GitHub tokens, `Bearer` headers and credential key-value pairs.\n- **Library scan & Dock crash reporting.** Add-a-game and library folder scans now ignore crash-handler executables (`crashhandler`, `crashreport`, `crashpad`). BCD Dock now surfaces a crashed child game process even when its wrapper exits with code `0`.\n\n## Engine & game fixes\n\n- **Atomfall.** Added opt-in `env.MADEIRA_ANON_STORE_FLUSH = 1` to handle self-modifying anonymous executable stubs.\n- **Kingdom Come: Deliverance II.** Added a D3D12 view format-compatibility fallback in `madeira_d3d12.dll` for incompatible resource/view format pairs.\n- **Marvel's Spider-Man & launchers.** Guarded Wine's `fill_battery_state` on iOS to prevent native crashes when a game or launcher queries battery state.\n- **Resident Evil 4 (2023).** Added an opt-in `windows.gaming.ui.gamebar` DLL (`env.MADEIRA_OPTIN_DLLS = windows.gaming.ui.gamebar`).\n- **OpenSmash.** Added `api-ms-win-core-memory-l1-1-7.dll` to `apisetschema-fresh.dll` and fixed loader override (`LO_DISABLED` / `LO_NATIVE`) handling.\n- **FEX & memory guards.** Scoped the FEX exit runaway check above the guest ceiling (`0x7c00000000`) and hardened executable image-offset and oversize-spread memory checks on iOS.\n\n## Recommended settings & Auto-Tune\n\n- **Updated game profiles:**\n  - **Fallout: New Vegas** — added Steam App ID `22490` (RU/PL/CZ edition).\n  - **Stardew Valley** — enabled `env.MADEIRA_ALIAS_HONOR_PROT = 1`.\n  - **Garry's Mod** — added 64-bit branch (`gmod_win64.exe`) with `env.MADEIRA_D3D9_X64 = dxmt`.\n  - **Resident Evil 4 (2023)** — added `env.MADEIRA_OPTIN_DLLS = windows.gaming.ui.gamebar`.\n- **New game profiles:** **Atomfall**, **RimWorld**, **Pentiment**, **ASTLIBRA Revision**, **The Elder Scrolls III: Morrowind**, **SMITE 2**, **Car Parking Multiplayer 2**, **Wolfenstein: The New Order**, and **Vintage Story** (`.NET 8/10` + Zink).\n- **Auto-Tune:** Added rules for `.NET 10` W^X asserts, ANSI `CP1251` no-memory locale errors, Atomfall self-modifying stubs, D3D12 view format mismatches, Wine iOS battery-state crashes, Resident Evil 4 Game Bar opt-in, Sonic Adventure 2 Mod Loader loading crashes, missing `.NET` Desktop Runtime, and OpenSmash's fixed 64 GB alias on iOS, along with tighter matching on existing AVX2, Vulkan, D3D12 spin, Steam session-wait, and FEX rules.\n\n## The November 2026 Steam client in BCD Dock (experimental)\n\n### How BCD Dock starts Steam games\n\nBCD Dock runs Valve's own Steam client library, `steamclient64.dll`, inside BCD. It uses your Steam sign-in and Valve's ownership and licence checks, provides the Steam interfaces games call, prepares per-account programs where required, and handles offline sign-in. You can enable Friends during games in **Settings › Accounts › Steam**.\n\n### Choosing a Steam client\n\n**Settings › BCD Dock › Steam client** offers three builds.\n\n- **Jan 2026** is the default. It supports Friends.\n- **Sep 2026** provides newer interfaces for games such as Grim Dawn, Hades II and Enshrouded. Choose January or November when you need Friends.\n- **Nov 2026** is the client Valve published on November 13. It supports Friends and includes `SteamUser024`, `SteamInput007`, `SteamNetworkingSockets013`, `SteamGameServer016` and `SteamMatchMakingServers003`. Auto-Tune can suggest it when a game requests a Steam interface the selected client lacks. September also supplies `SteamUtils011`.\n\nSwitching carries over installed games, saves and settings, and keeps the earlier client's folder so you can switch back. BCD Dock checks the exact client build before signing in and gives report code 30 when the file is unrecognized.\n\n### Why BCD Dock can launch games on its own\n\nThe game's Steam calls already go through Valve's client library. Launching from BCD Dock gives each game its own configuration and leaves the memory, address space and JIT capacity used by the full Steam window available to the game. BCD's library handles downloads and updates for its game library, owned DLC, beta branches, Workshop items, Steam Cloud and launch options.\n\nSteam for Windows is an optional tool for the Steam store, account and community pages, achievements, the friends list and chat outside games, and updating games installed in Steam's own library folder. It is off by default under **Settings › BCD Dock › Steam for Windows**. The Steam phone app or website also covers many of those tasks.\n\nInstall help, game reports and ideas: [BCD-Games Discord](https://discord.gg/43TmupTVug).\n\n**BCD.ipa** — installable package for AltStore Classic and SideStore.\n\n**BCD-source.tar.xz** — corresponding source and build files.",
-          "downloadURL": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.1005/BCD.ipa",
-          "size": 239422382,
+          "version": "0.1.1009",
+          "date": "2026-12-10T19:28:06Z",
+          "localizedDescription": "# BCD 0.1.1009 (Beta)\n\nBCD 0.1.1009 restores full **Rockstar Games Launcher (`2.4.0.319`)** support and smooth JIT code-buffer performance across Rockstar titles (Red Dead Redemption 2, GTA V Enhanced/Legacy, Max Payne 3, GTA IV, and Red Dead Redemption), ships a **bundled, auto-refreshing Community Compatibility Catalog (rev 3)**, adds **Dynamic Thumbstick**, **Mouse-Look Cursor** modes, **Movable Desktop Icons**, lower-latency touch controls with haptics, and delivers broad D3D12, D3D9, Wine, runtime, Auto-Tune, and recommended-settings (`v101`) improvements based on beta reports and Discord `#ideas`.\n\n## Rockstar Games Launcher & Performance\n\n- **Rockstar Social Club `2.4.0.319` support.** Added the renderer bridge for Rockstar's December 2026 `SocialClubHelper.exe` update (`2.4.0.319`) so GTA V (Enhanced & Legacy), Red Dead Redemption 2, GTA IV, Max Payne 3, and Red Dead Redemption sign in and launch cleanly again.\n- **Smoother Rockstar gameplay & loading (Recommended List `v101`).** Enabled `env.MADEIRA_POOL_CODE_FOREGROUND = 1` and `env.MADEIRA_FEX_ARENA_REAP = 1` across all 10 Rockstar Launcher game profiles so background launcher helpers (`Launcher.exe`, `SocialClubHelper.exe`, `RockstarService.exe`) stay capped at 16 MB code buffers instead of starving the game's JIT cache, and exited updater/helper processes return their emulator memory cleanly.\n\n## Community Compatibility Catalog\n\n- **30 newly reviewed community reports (Catalog rev 3).** The signed catalog now includes **44 reviewed device reports** alongside **90 documented games** across Steam, Epic Games, and GOG.\n- **Bundled offline fallback & automatic 24-hour refresh.** `compatibility.json` and its Ed25519 signature are now bundled directly inside BCD so fresh installs display verified compatibility data offline immediately. Store and Compatibility views now silently check for updates once every 24 hours in the background (with non-downgrade protection and instant manual **Refresh community list**).\n\n## Touch Controls, Mouse, Desktop & Interface\n\n- **Dynamic Thumbstick.** Added an optional floating/dynamic thumbstick mode in Touch Controls with a configurable activation zone, follow-finger tracking, hide-while-idle option, and WASD / Arrow key bindings without altering existing layouts.\n- **Mouse-Look Cursor & extra mouse buttons.** Added `Off` / `Auto` / `Always` Mouse-Look cursor modes (default `Off`), desktop cursor sync, touch buttons for Middle Click and Scroll Wheel Up/Down, an iPad cursorless focus fallback, and an opt-in scroll-lock toggle while looking.\n- **Lower touch latency & controller haptics.** Eliminated gesture-recognizer conflicts on touch overlays, reduced unnecessary `120 Hz` digital-button move churn, added opt-in edge-gesture deferral (`MADEIRA_DEFER_EDGES`), and added haptic feedback for touch gamepad inputs.\n- **Movable Windows Desktop icons (opt-in).** Enable **Settings › Developer › Windows › Movable desktop icons** (`env.MADEIRA_DESKTOP_MOVABLE_ICONS = 1`, default off) to drag and snap Windows Desktop shortcuts on a grid with persisted positions.\n- **Device names, iPhone Duo / iPad layout & Steam Cloud.** Expanded official Apple device model names in Compatibility views, refined tab-bar and full-background styling for iPhone Duo and iPad layouts, and fixed a Steam Cloud deleted-marker restoration bug.\n\n## Engine, Graphics & Runtime Fixes\n\n- **Direct3D 12 stability & opt-in tunings.**\n  - Deferred `MTLBuffer` release until GPU completion in `madeira_d3d12.dll`, fixing early resource-release crashes (including *SILENT HILL f*).\n  - Added D3D12 slow command buffer metadata tracking, reset-latency telemetry, and opt-in `async-snap = 1` and `typed-view-exact = 1` keys (default off).\n- **Direct3D 9 & Shader fixes.**\n  - Added multi-thread batch safety in DXMT D3D9 (with opt-in `env.MADEIRA_D3D9_FORCE_MT = 1`, default off) and replaced unhandled DXBC `airconv` assertion crashes with clean error returns.\n  - Added a Shader Model 1.1–1.3 `texld` → `ps_2_0` fallback in Wine's HLSL compiler for *S.T.A.L.K.E.R.: Clear Sky*.\n- **Memory, Audio & Runtime fixes.**\n  - Fixed `NtProtectVirtualMemory` writes to FEX SMC-armed read-only image pages (`BASS.dll` titles such as *Plants vs. Zombies*, *GTA: San Andreas*, and *Zuma Deluxe*).\n  - Fixed Mafia II CEG RPC association context rebinding and Service Control Manager restart handling in BCD Dock.\n  - Added native 64-bit `whoami.exe`, improved ARM64 VC++ runtime registry publishing, and locked the internal `MADEIRA_SWAP_FILE` path against accidental game-config overrides.\n  - Added ARM64EC fastpath syscall frame fixup, safe reuse of exited child process socket slots, wineserver signal send-port caching, monotonic audio clock guard against read-ahead glitches, JIT-pool top-image census diagnostics, and opt-in `env.MADEIRA_POINTER_LOCK_ON_START = 1` (default off).\n\n## Recommended Settings (`v101`) & Auto-Tune\n\n- **16 new game profiles:** *Battlefield 3*, *Beholder*, *Blood Omen: Legacy of Kain*, *Danganronpa V3: Killing Harmony*, *Guns of Eschaton Demo*, *Hitman: Absolution*, *Kingdom Come: Deliverance (Epic)*, *Kunitsu-Gami: Path of the Goddess*, *Operation Lovecraft: Fallen Doll Demo*, *Persona 5 Strikers*, *Queen's Domain Demo*, *Resident Evil 7 Teaser: Beginning Hour*, *Sheepy: A Short Adventure*, *SILENT HILL f*, *Sunset Overdrive*, and *WARRIORS: Abyss*.\n- **27 updated game profiles:**\n  - All 10 Rockstar Launcher profiles (*Red Dead Redemption 2* Steam & non-Steam, *GTA V Enhanced* Steam & non-Steam, *GTA V Legacy* Steam & non-Steam, *Max Payne 3*, *GTA IV: The Complete Edition*, *Red Dead Redemption*, and *GTA San Andreas – The Definitive Edition*).\n  - *Dead as Disco*, *Dead Island / Riptide Definitive Edition*, *DmC: Devil May Cry*, *Far Cry 3* (non-Steam), *Far Cry 4* (non-Steam), *FINAL FANTASY XV Demo*, *Garry's Mod*, *Hollow Knight*, *OutRun 2006: Coast 2 Coast*, *Pentiment* (compatibility fix so build `0.1.724` accepts online list `v101`), *Risk of Rain 2*, *Sleeping Dogs: Definitive Edition*, *SMITE 2*, *Stellar Blade Demo*, *The Witcher 2*, *Unreal Tournament: GOTY*, and *Watch Dogs*.\n- **Auto-Tune:** Added `26+` new diagnostic and recovery rules (including Rockstar Social Club `2.4.0.319` build detection, D3D12 deferred buffer release, `BASS.dll` armed-page `NtProtectVirtualMemory`, Clear Sky SM1.x `texld`, and CEG service pool rules) with `minBuild` gating and expanded fixtures.\n\n## The November 2026 Steam client in BCD Dock (experimental)\n\n### How BCD Dock starts Steam games\n\nBCD Dock runs Valve's own Steam client library, `steamclient64.dll`, inside BCD. It uses your Steam sign-in and Valve's ownership and licence checks, provides the Steam interfaces games call, prepares per-account programs where required, and handles offline sign-in. You can enable Friends during games in **Settings › Accounts › Steam**.\n\n### Choosing a Steam client\n\n**Settings › BCD Dock › Steam client** offers three builds.\n\n- **Jan 2026** is the default. It supports Friends.\n- **Sep 2026** provides newer interfaces for games such as Grim Dawn, Hades II and Enshrouded. Choose January or November when you need Friends.\n- **Nov 2026** is the client Valve published on November 13. It supports Friends and includes `SteamUser024`, `SteamInput007`, `SteamNetworkingSockets013`, `SteamGameServer016` and `SteamMatchMakingServers003`. Auto-Tune can suggest it when a game requests a Steam interface the selected client lacks. September also supplies `SteamUtils011`.\n\nSwitching carries over installed games, saves and settings, and keeps the earlier client's folder so you can switch back. BCD Dock checks the exact client build before signing in and gives report code 30 when the file is unrecognized.\n\n### Why BCD Dock can launch games on its own\n\nThe game's Steam calls already go through Valve's client library. Launching from BCD Dock gives each game its own configuration and leaves the memory, address space and JIT capacity used by the full Steam window available to the game. BCD's library handles downloads and updates for its game library, owned DLC, beta branches, Workshop items, Steam Cloud and launch options.\n\nSteam for Windows is an optional tool for the Steam store, account and community pages, achievements, the friends list and chat outside games, and updating games installed in Steam's own library folder. It is off by default under **Settings › BCD Dock › Steam for Windows**. The Steam phone app or website also covers many of those tasks.\n\nInstall help, game reports and ideas: [BCD-Games Discord](https://discord.gg/43TmupTVug).\n\n**BCD.ipa** — installable package for AltStore Classic and SideStore.\n\n**BCD-source.tar.xz** — corresponding source and build files.",
+          "downloadURL": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.1009/BCD.ipa",
+          "size": 239668237,
           "minOSVersion": "18.0"
         }
       ]
@@ -457,11 +457,11 @@
       "versions": [
         {
           "version": "1.3.2",
-          "buildVersion": "8",
-          "date": "2026-12-08T17:42:34Z",
-          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.2+8 · 投屏遥控与连续播放 ⛵**\n\n本次汇总自 1.3.2+7 以来的更新。投屏后可直接在播放页遥控电视、选集和切换画质，稍后再看、收藏等队列可以在电视上接着播。空降助手新增自定义服务器，App 推荐和 Android 音频输出也更新了默认值。\n\n**📺 投屏遥控与连播**\n\n- **播放页遥控**连接电视后，普通播放和全屏共用遥控界面，可查看电视上的节目和进度、暂停、继续或结束投屏。点播可拖动进度并选择分 P、合集条目、影视剧集或队列中的视频。支持弹幕控制的接收端还可直接开关电视弹幕。\n- **投屏连续播放**点播投屏沿用当前的播放模式、队列顺序和连播设置。云视听小电视临近片尾时会预取下一条，等当前节目播完再切换，保留完整片尾。\n- **云视听进度与画质**兼容的云视听小电视可通过原生控制通道暂停、继续和跳转。改进首次投屏的进度衔接，以及选集后拖动和片尾误跳到结束的问题。点播画质菜单显示当前分集实际可用的档位，切换时保留电视上的位置和暂停状态。\n- **设备发现**投屏选择器会同时主动搜索并监听局域网设备公告。自动搜索找不到电视时，可在「指定 IP 地址」输入接收端的 IPv4 或 IPv6 地址。Android 在自动搜索时会接收 Wi-Fi 组播公告。\n\n**⚙️ 播放与推荐设置**\n\n- **空降助手服务器**可在「设置 → 空降助手」或播放器的空降助手设置中填写自定义服务器 URL，留空时使用默认服务器。\n- **App 推荐请求列数**默认由 2 列改为 4 列，仍可在「设置 → 推荐流」选 1 至 4 列，已保存的有效选择继续生效。\n- **Android 音频输出**mpv 的「自动」模式改为依次尝试 AudioTrack、AAudio、OpenSL ES。手动选择的音频驱动和已保存的性能模式继续生效。\n\n完整更新范围：[v1.3.2+7 → v1.3.2+8](https://github.com/CKopoer/BiliSail/compare/v1.3.2%2B7...694dc6cae315b45181c15f24a3a3d4de304e27ac)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：694dc6cae315b45181c15f24a3a3d4de304e27ac\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/48119444735) 中所列的来源构建产物。\n- 仅包含本次选中的平台；包旁附 SHA-256 校验文件。\n- BiliSail-1.3.2+8-release-bundle.zip 汇总本次所选平台的完整产物，包含安装包、构建信息、mux 源码归档、校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage 与 Flatpak。AppImage 基线为 Ubuntu 24.04，Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
-          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.2%2B8/BiliSail-1.3.2%2B8-ios-arm64-unsigned.ipa",
-          "size": 48747300,
+          "buildVersion": "9",
+          "date": "2026-12-10T17:38:04Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.2+9 · 首页分区、稍后再看与专栏历史 ⛵**\n\n本次汇总自 1.3.2+8 以来的更新。首页分区随 B 站官网更新，稍后再看可以批量清理或按顺序观看。登录后打开专栏正文也会记录到云端历史。\n\n**🧭 分区与推荐**\n\n- **首页分区**按 B 站官网目录动态加载分区和顺序，使用新版分区推荐流，修复动物等分区曾出现的空列表，支持继续下滑加载。稿件缺少分区名时，分区关键词过滤会使用当前分区的名称。\n- **精选与上下滑推荐**桌面精选切换至官方桌面端使用的推荐接口。移动端分别按首页推荐卡片、精选页和普通视频菜单的入口传递推荐信息，并更新首批和续批请求。桌面首页与精选均省略微信安装状态字段。\n\n**📚 稍后再看与阅读历史**\n\n- **稍后再看**新增「一键清空」「清理已观看」和「观看全部」，标签栏与历史记录页统一。清理操作经确认后作用于整个账号列表。「观看全部」从当前标签的第一个可播放普通视频开始，按列表顺序加入队列，沿用已有自动播放和连播设置。\n- **专栏阅读历史**登录后，旧版专栏与符合条件的新版专栏在正文首次显示时写入云端历史。文集按实际打开的篇目记录。\n\n**🛠️ 搜索与播放修复**\n\n- **搜索框**在顶部搜索框使用复制、粘贴等编辑菜单时保留输入焦点。使用独立搜索页时，顶部只读入口直接打开搜索页。\n- **弹幕输入**弹窗使用播放器控件主题，修复浅色主题下通过快捷键打开弹窗时输入文字难以辨认的问题。\n- **空降助手**默认服务器更新为 `https://bsb.prts.cc`，已填写的自定义服务器地址继续生效。\n\n完整更新范围：[v1.3.2+8 → v1.3.2+9](https://github.com/CKopoer/BiliSail/compare/v1.3.2%2B8...00e2e82f01951817b275e46f5351dd10ba6008ad)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：00e2e82f01951817b275e46f5351dd10ba6008ad\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/48604458616) 中所列的来源构建产物。\n- 仅包含本次选中的平台；包旁附 SHA-256 校验文件。\n- BiliSail-1.3.2+9-release-bundle.zip 汇总本次所选平台的完整产物，包含安装包、构建信息、mux 源码归档、校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage 与 Flatpak。AppImage 基线为 Ubuntu 24.04，Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.2%2B9/BiliSail-1.3.2%2B9-ios-arm64-unsigned.ipa",
+          "size": 48763168,
           "minOSVersion": "15.0"
         }
       ]
@@ -829,11 +829,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "2.2.0",
-          "date": "2026-12-08T08:26:06Z",
-          "localizedDescription": "# 抖多 2.2.0 · 直播横屏 · 自动续火花 · 双指手势 · 音多上线\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新 App：音多 YinDuo · 音乐本无门户\n我们做了一个多平台音乐聚合播放器「音多」，歌词逐字落进鱼池，半折叠时上半屏封面歌词、下半屏鱼池。目前支持汽水 · 网易云 · QQ · 酷狗 · 波点，还会继续增加。已在 GitHub 开源：[81199000/YinDuo](https://github.com/81199000/YinDuo)。\n- [▶ 看演示视频：【無為的作品】音多 YinDuo 音乐本无门户](https://v.douyin.com/f5C47rVQCFo/)\n\n## 直播\n- 直播间右侧加横屏按钮，横屏看直播；退出直播自动回竖屏。\n- 弹幕可切「纯文字」，白字黑描边更清楚，长弹幕完整显示。\n- 横屏挂机一会儿，控件自动收起。\n\n## 私信与续火花\n- 新增「自动续火花」（设置里打开，默认关）：每天给选中的好友发一句续火花。\n- 只有对方真能看到才算成功，审核中或对方看不到的会写「对方还看不到」，不再假报成功。\n- 进私信页、会话刷新时不再卡主线程。\n\n## 刷视频更顺\n- 预加载后面 5 条视频，划过去秒开；长视频多缓一点，后半段不再等数据。\n- 弱网下自动调整缓冲；关注页首屏和起播更快，点「关注」页签可再刷新。\n- 登录态失效会自己恢复；设置里可一键导出诊断日志，反馈问题更方便。\n\n## 手势\n- **双指滑动**：双指左滑打开作者主页，双指上下滑进出沉浸，左右切分类；第一次进首页会弹一次说明。\n\n## 播放\n- 环境光的黑边样式可以在设置里选「延展」或「倒影」，切换当场生效。\n- 直板机竖屏看完整画面的视频，摆放位置偏上，不再压着底部操作区。\n- 默认模式去掉右侧栏的沉浸按钮，恢复「更多」菜单入口。\n\n## 互动\n- 点评论里的头像和昵称直接进作者主页。\n- 复制抖音主页链接回到抖多，自动打开这个人的主页，可以直接关注。\n- 私信：进过的会话清掉未读；分享后点「去看看」进会话会主动加载聊天记录。\n- 直播间进房后，顶部按钮避开灵动岛。\n- 离线推荐页的「重试」不再没反应。\n\n## 关于\n- 新增「关注我们」：点「去关注」在抖多里打开無為的抖音主页。\n- 新增「我们的其他 App」：音多、果多、果多 TV。\n- 关于页图标换成抖多自己的图标。\n\n## 感谢贡献者\n- 直播横屏、纯文字弹幕、自动续火花、视频预加载与弱网优化、续火花「对方可见才算成功」和私信卡顿优化，来自 [@linmuxuan](https://github.com/linmuxuan) 的提交（[#102](https://github.com/81199000/DouDuo/pull/102)、[#103](https://github.com/81199000/DouDuo/pull/103)），谢谢！\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v2.2.0/DouDuo-2.2.0-unsigned.ipa",
-          "size": 22620807,
+          "version": "2.3.0",
+          "date": "2026-12-10T19:13:36Z",
+          "localizedDescription": "# 抖多 2.3.0 · 画中画连播 · 群聊续火花 · 双指手势自定义\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 感谢贡献者\n- 群聊续火花、多选会话、「对方真能看到才算成功」的送达校验、网页登录账号也能续火花，以及当前视频优先下载、预加载不抢带宽，来自 [@linmuxuan](https://github.com/linmuxuan) 的提交（[#105](https://github.com/81199000/DouDuo/pull/105)、[#108](https://github.com/81199000/DouDuo/pull/108)），谢谢！\n\n## 画中画\n- 小窗里播完自动切下一条，画面和声音一起换；跟「自动连播」设置走，关了就循环当前这条。\n- 小窗连播自动跳过直播间和图文；切换时不再停在暂停状态。\n\n## 私信与续火花\n- 续火花可以多选会话，群聊也能续。\n- 发出后确认对方能看到才算成功，没确认会过一会儿重试，不会当天锁死。\n- 网页登录的账号不再被误判「需要先登录」。\n\n## 手势\n- 双指上、下、左、右四个方向的动作可以在设置里自己选。\n\n## 播放\n- 当前在看的视频优先下载，后面的预加载排队，弱网下起播更快。\n- 沉浸模式横滑快进时显示预览和进度条。\n- 竖屏手机打开评论时，横屏视频移到面板上方，不被挡住。\n- 图集里的实况照片会循环播放它的短视频。\n\n## 直播\n- 清晰度菜单补上「原画」。\n- 弹幕黑描边改成单独绘制，白字更清楚。\n- 简洁模式预览状态下，横屏按钮让开右侧功能栏。\n\n## 通知\n- 新增「通知」：新功能、使用教程会推送到 App 里，打开时弹一次；设置 →「反馈与通知」→「通知」可以随时看历史。\n\n## 其他\n- 评论区里作者本人的评论和回复带「作者」标记。\n- 私信分享的视频被隐藏时，点头像仍能进作者主页。\n- 未登录搜索时直接提示先登录。\n- 冷启动丢了登录会自动恢复。\n- 储存空间新增缓存上限，超出自动清理（不含离线视频）。\n- 关于页「关注我们」「我们的其他 App」改从官网拉取，内容以后随时更新。\n\n## 验证\n作者在 iPhone Duo 上真机验证过：画中画自动连播与跳过直播间、续火花多选（含群聊）、双指手势自定义。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v2.3.0/DouDuo-2.3.0-unsigned.ipa",
+          "size": 22719774,
           "minOSVersion": "26.0"
         }
       ]
@@ -1105,11 +1105,11 @@
       "versions": [
         {
           "version": "1.6.44",
-          "buildVersion": "460",
-          "date": "2026-12-09T18:18:46Z",
-          "localizedDescription": "iGhostVT 1.6.44-460 rolls the latest 1.6.43 fixes into 1.6.44 — independent per-window sidebar state, refined Mac Settings sheets, and balanced Live Activity row widths; it connects to devices on any 1.6 release.\n\n- Sidebar visibility, width, and collapsed device groups are kept per window instead of shared across every open window, while newly opened windows inherit your last-used layout.\n- In Settings on the Mac, the MCP Server sheet aligns its Address label with the first address and places Forget All on the bottom-left footer opposite Done; Accessible Devices drops the duplicate aggregate progress bar and shows Check for Updates only when an updatable device is selected and can be checked.\n- Live Activity session rows balance the title and directory widths so both stay legible alongside each other.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.6.44-460-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.6.44-460.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.6.44-460/GhostRemote-1.6.44-460.ipa",
-          "size": 7364651,
+          "buildVersion": "461",
+          "date": "2026-12-11T05:53:10Z",
+          "localizedDescription": "iGhostVT 1.6.44-461 is a maintenance release that trims internal code and documentation, hardens monotonic timing and replay-bound invariants, and expands automated repository checks; it connects to devices on any 1.6 release.\n\n- Monotonic elapsed-time checks across the daemon, supervisors, and ZMODEM progress throttling now use saturating subtraction instead of wrapping arithmetic, preventing negative-delta underflow.\n- Consolidated duplicated UI, daemon, CLI, and relay code paths while preserving all existing behavior and adding automated invariant and regression checks across builds and tests.\n- Fixed stale relay rate-limit documentation and aligned remote version compatibility wording in the READMEs.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.6.44-461-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.6.44-461.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.6.44-461/GhostRemote-1.6.44-461.ipa",
+          "size": 7341174,
           "minOSVersion": "15.0"
         }
       ]
@@ -1156,11 +1156,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.2.0",
-          "date": "2026-12-08T07:42:45Z",
-          "localizedDescription": "# 果多 1.2.0 · 弹幕行数与位置 · 关于页关注我们 · 音多上线\n\n## 新 App：音多 YinDuo · 音乐本无门户\n我们做了一个多平台音乐聚合播放器「音多」，歌词逐字落进鱼池，半折叠时上半屏封面歌词、下半屏鱼池。目前支持汽水 · 网易云 · QQ · 酷狗 · 波点，还会继续增加。已在 GitHub 开源：[81199000/YinDuo](https://github.com/81199000/YinDuo)。\n- [▶ 看演示视频：【無為的作品】音多 YinDuo 音乐本无门户](https://v.douyin.com/f5C47rVQCFo/)\n\n## 播放\n- 弹幕设置新增显示行数限制和显示位置（顶部 / 中部 / 底部）。\n- 触控板锁定后界面方向固定，不再随握持姿态旋转。\n- 播放核心升级到绿果 1.2.0。\n\n## 账号\n- 短信二次验证不再重复发请求，验证失效后会停下并提示。\n\n## 关于\n- 新增「关注我们」抖音卡和「我们的其他 App」：音多、抖多、果多 TV。\n- 关于页图标换成果多自己的图标。",
-          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.2.0/GuoDuo-1.2.0-unsigned.ipa",
-          "size": 10929187,
+          "version": "1.3.0",
+          "date": "2026-12-10T19:03:26Z",
+          "localizedDescription": "# 果多 1.3.0 · 画中画连播 · 横屏按钮 · 缓存上限\n\n## 播放\n- 画中画小窗里切集不再弹出播放键，整季放完自己停。\n- 播放页「更多」里新增横屏 / 竖屏切换按钮，iPhone Duo 上点横屏会锁定，点竖屏恢复。\n- 边下边播缓冲见底后自动接着放，并提示「缓冲中」。\n- 从后台切回来不再整屏黑。\n- 只剩 ByteVC2 清晰度的剧，自动换官网片源，能正常播放。\n- 播放核心升级到绿果 1.2.4。\n\n## 追剧与设置\n- 首页「我的追剧」海报显示已看到第几集。\n- 缓存管理新增播放缓存上限，可以限制大小或关闭。\n- 我的页打开更快，缓存扫描不再卡。\n\n## 通知\n- 新增「通知」：新功能、使用教程会推送到 App 里，打开时弹一次；设置 →「反馈与通知」→「通知」可以随时看历史。\n\n## 关于\n- 「关注我们」「我们的其他 App」改从官网拉取，内容以后随时更新。\n\n## 验证\n作者在 iPhone Duo 上真机验证过：画中画连播切集、横屏锁定与恢复、绿果核心 1.2.4 起播。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.3.0/GuoDuo-1.3.0-unsigned.ipa",
+          "size": 11056223,
           "minOSVersion": "18.4"
         }
       ]
@@ -1204,11 +1204,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.7.3",
-          "date": "2026-12-10T10:48:56Z",
-          "localizedDescription": "# HGhubX v3.7.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增通用动态多档画质与多轨内联 HLS 子清单、横屏快捷切线路与亮度/音量手势调节、本地视频源备注名、8 分组精简设置页与按视频源独立记忆线路，并支持 `host.fetch` 二进制请求体 `bodyB64`；同时修复 Android 旧版 System WebView 点击切页闪退与渲染进程自愈、iOS/回环直链切倍速卡顿回跳以及受限 CDN 流式代理 `403` 问题（Android TV 独立版同步发布 `tv-v3.7.3`）。\n\n## 新增与优化\n1. **通用动态多档画质与多轨内联 HLS 子清单（#644）**：视频源现可声明任意档位 `PlayInfo.qualities[]`，并与多码率 HLS Master 统一平滑切换（开启「优先高清」自动取消视口限高并锁定最高可解档，关闭时沿用自动自适应码率，不可播档位自动按代次安全回退）；同时支持流作用域多轨内联 HLS 子清单，100% 向后兼容旧源。\n2. **横屏快捷切线路、左右上下滑调节亮度/音量与分级触觉震动（#644）**：横屏全屏与桌面端在多线路源下提供快捷切线路浮层，无需退出全屏即可切线；横屏视觉左侧上下滑动调亮度、右侧上下滑动调音量（完整兼容移动端旋转全屏），配备防误触边界保护、悬浮指示条与分级触觉反馈。\n3. **本地视频源备注名且升级与局域网同步自动保留（#646）**：在「设置 → 视频源 → 编辑备注名与分组」中支持为视频源自定义最多 40 字的本地备注名与一键恢复原名，全端展示与搜索统一生效，且不修改源清单与 Ed25519 签名，同 ID 更新/覆盖升级与回滚均自动保留，并兼容局域网互联同步与旧版客户端互通。\n4. **设置页重组为 8 组并按视频源独立记忆线路（#642）**：标准版桌面与手机设置页统一精简为 8 个分组，将「播放线路」与「自动选线」迁入「视频源」并在已启用多线路源卡片内嵌切线入口，「网络与安全」收口为代理与严格安全模式；底层 `line.json` 升级至 v3 按视频源分别保存所选线路与自定义镜像，切源再切回互不覆盖。\n5. **`host.fetch` 支持二进制请求体 `bodyB64`（#634）**：视频源插件 `host.fetch` / `host.fetchAsync` 新增可选标准 Base64 请求体字段 `bodyB64`，支持加密二进制 POST 协议站点（与 `body` 同受 256 KiB 上限约束，非法 Base64 明确抛错不静默丢弃）。\n\n## 修复\n1. **Android 旧版 System WebView 点击切页原生闪退与渲染进程崩溃/OOM 恢复（#614、#647）**：此前 Android 11–13 搭载旧版 System WebView（Chromium 85–110，如 92/96）的荣耀、小米等设备点击「设置」等切页按钮时，Blink 在点击收尾阶段因隐藏页面层含 `content-visibility: hidden` 触发 `DisplayLock` `SIGTRAP` 崩溃且宿主未处理渲染进程退出 -> 仅在旧引擎 CSS 轨（`< Chrome 111 / Safari 16.2`）移除 `content-visibility: hidden/auto` 与 `contain-intrinsic-*`（现代 WebView 原样保留性能优化），并在 Android 端覆写 `onRenderProcessGone()` 配合 `WryActivity` 保留 Rust 窗口状态自动安全重建 `RustWebView`（附防死循环熔断）。\n2. **iOS 与回环直链切倍速明显卡顿回退，以及桌面倍速菜单焦点异常（#645）**：此前回环直链 `/seg` 切倍速重锚关键帧时每次重连上游并重跑解密，叠加 `<video>.playbackRate` 重复写入与 `MediaSession` 当帧冲击导致 `1× ↔ 2×` 切换后约 200–300ms 停顿并回退关键帧 -> 在 `media_range` 新增有界滑动窗口缓存（默认 4 MiB）复用近期明文块并优化 CBC 未对齐快退，前端按容差去重 `playbackRate` 写入并防抖 `MediaSession` 同步，同时修复桌面倍速菜单重渲染抢焦点问题。\n3. **Linux / iOS 流式媒体代理在禁 `HEAD` 或限制单次 `Range` 的 CDN 下报 `403`（#644）**：`HEAD` 遇 `400/403/405/501` 自动改为 1 字节 `Range: bytes=0-0` 探测总长与类型，开放区间或无 `Range` `GET` 遇 `403` 时自动回退为 2 MiB 有界分块流式拉取，不再回退整文件下载。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3007003`），可从 `v3.7.x`/`v3.6.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.7.3`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp。\n- 感谢问题反馈者 `blmulang`（#614）。\n\n## 验证\n- 主线合入全部 PR（#634、#642、#644、#645、#646、#647）后 CI 全绿：[标准版 CI #48526037437](https://github.com/zxsos/HGhubX/actions/runs/48526037437)、[TV CI #48526037420](https://github.com/zxsos/HGhubX/actions/runs/48526037420)、[Publish i18n Packs #48525875518](https://github.com/zxsos/HGhubX/actions/runs/48525875518)。\n- Android 12 模拟器（`WebView 96.0.4664.104`）实机复现并完成 `CSSContentVisibility` A/B 红→绿验证，及 `patchWryRenderProcessGone` 对 `wry-0.57.1` 模板的干跑校验。\n- 发布前本地版本与门禁核验：`node scripts/check-version-sync.mjs --target all`、`node scripts/check-doc-links.mjs`、`node scripts/check-shell-purity.mjs`、`node scripts/check-i18n.mjs`、`node scripts/check-size-budgets.mjs` 全部退出 `0`。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.3/HGhubX_3.7.3_ios.ipa",
-          "size": 7434351,
+          "version": "3.8.0",
+          "date": "2026-12-10T15:26:41Z",
+          "localizedDescription": "# HGhubX v3.8.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面重构站点验证与 Cookie 管理（就地快捷浮层、软件内嵌式浏览器捕获、统一持久化、Netscape `cookies.txt` 导入与局域网加密同步），新增桌面端竖屏播放高度最大化贴边模式；同时修复 `hls.js` 播放独立音轨 HLS 流无声问题、补齐 `8K` 自适应清晰度识别并隔离不支持历史接口的账号同步失败（Android TV 独立版同步发布 `tv-v3.8.0`）。\n\n## 新增与优化\n1. **全新站点验证与 Cookie 全链路管理（#650）**：\n   - 播放或列表遇到需要 Cookie/人机验证的报错时，错误条高亮「站点验证与 Cookie」主按钮（支持源插件标准信号 `SRC_COOKIE_REQUIRED` / `SRC_SITE_VERIFY` 并兼容旧源 403 与关键词），点开在当前页面就地弹出浮层，完成验证或导入后自动关闭并重试当前播放。\n   - 移除冗余的「打开原站浏览器」，「浏览器登录 / 验证」升级为软件内嵌式隔离弹窗（Windows/macOS 使用主窗内嵌子 WebView，Linux/iOS/Android/HarmonyOS 统一软件卡片风格）；打开后停留至用户主动点「保存 Cookie 并完成」，允许跳转公网 HTTPS 第三方登录/验证页，保存时严格仅提取该源授权域名下的 Cookie。\n   - 后台自动过盾、内置浏览器捕获、手动导入（新增兼容 Netscape `cookies.txt` 格式）与局域网接收的 Cookie 全部统一落盘持久化，同源按域名全量替换；重启、切源与清缓存均保留，切换代理节点仅自动剔除 `cf_clearance`，退出账号仅清当前源会话态。\n   - 新增「站点 Cookie 管理」统一汇总页（位于「视频源管理」顶部与「设置 → 存储」）、源卡片脱敏角标、切源弹窗快捷入口以及按域名展示的脱敏键名视图（绝不回显明文值）。\n   - 支持通过已配对局域网加密通道手动推送单源 Cookie，或在推送视频源时按需勾选「附带站点 Cookie（默认关闭）」，方便电脑/手机向手机或 Android TV 同步站点 Cookie（绝不进入分享链接或后台静默片库同步）。\n2. **桌面端竖屏播放高度最大化贴边模式（#620、#651）**：Windows、macOS 与 Linux 自动识别竖屏视频（`videoHeight > videoWidth`），在播放器控制条与桌面顶栏提供独立「竖屏高度最大化」切换入口与快捷键 `Shift+F`（不劫持原有 `F` 全屏、标题栏最大化及窗口置顶）；进入后高度撑满显示器工作区、宽度按视频比例自动收窄并默认贴右侧停靠（支持拖动与微调并记忆停靠位置，自动收起左侧导航栏与窄窗底部抽屉面板）；刷到横屏视频保持窄窗不跳变，切离播放页或触发全屏/最大化时自动还原原窗口尺寸。\n3. **自适应画质新增 `8K` 档位识别（#648）**：未显式声明 `qualities[]` 的多码率 HLS 主清单现可正确识别 `4320p` / `8K` 变体标签，配合源声明动态画质放开 4K 以上档位展示。\n\n## 修复\n1. **独立音轨 HLS 视频播放无声（#648）**：此前打包将 `hls.js` 别名指向精简版 `hls.light`，裁掉了 `AudioTrackController` / `AudioStreamController`，导致含 `#EXT-X-MEDIA:TYPE=AUDIO` 分离音轨的 HLS 播放完全无声 -> 切换为完整版 `hls.js` 按需懒加载构建，分离音轨流恢复正常出声。\n2. **账号同步遇不支持观看历史接口时中断失败与同源升级残留熔断（#649、#652）**：此前部分支持登录但未实现观看历史写入接口的视频源在播放后因 `accountHistoryRecord` 抛出 `SRC_UNSUPPORTED` 连带熔断整个账号的点赞与收藏同步，且用户原地覆盖升级同 ID 新版源后旧熔断标记不会自动清除 -> 隔离历史读写与整套账号同步的熔断边界，并在同 ID 视频源原地升级版本时自动重置熔断状态、触发补同步与脏历史重传（源验收脚本同步补齐 `manifest.account.features` 与导出方法的 1:1 静态校验）。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3008000`），可从 `v3.7.x`/`v3.6.x` 直接覆盖升级，保留全部本地数据、视频源、站点 Cookie、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.8.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n- 感谢功能建议者 `snowhoo`（#620）。\n\n## 验证\n- 主线合入全部 PR（#648、#649、#650、#651、#652）后 CI 全绿：[标准版 CI #48572826148](https://github.com/zxsos/HGhubX/actions/runs/48572826148)、[TV CI #48572826302](https://github.com/zxsos/HGhubX/actions/runs/48572826302)、[Publish i18n Packs #48572826194](https://github.com/zxsos/HGhubX/actions/runs/48572826194)。\n- 发布前本地版本与门禁核验：`node scripts/check-version-sync.mjs --target all`、`node scripts/check-doc-links.mjs`、`node scripts/check-shell-purity.mjs`、`node scripts/check-i18n.mjs`、`node scripts/check-size-budgets.mjs`、`node scripts/check-apple-workflows.mjs` 全部退出 `0`。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.8.0/HGhubX_3.8.0_ios.ipa",
+          "size": 7563422,
           "minOSVersion": "15.0"
         }
       ]
@@ -1510,11 +1510,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.3.38",
-          "date": "2026-11-22T15:28:06Z",
-          "localizedDescription": "### Added\n\n- **macOS**: an Add to Playlist button next to the heart in the player bar saves the playing song to one of your playlists in one click (#232, thanks @WillowBranch127).\n- **iOS**: a Swipe Left from Lyrics for Comments switch in Settings turns the swipe off for anyone who triggers it by accident; View Comments stays in the now-playing menu (#225).\n\n### Fixed\n\n- **iOS**: skipping to another song now stops the previous one straight away, instead of letting it play on for a few seconds under the new song's title and lyrics (#221).\n- **Now playing**: after a relaunch, the restored song's lyrics load right away instead of spinning until you press play (#219).\n- **macOS 26**: with Liquid Glass, the page no longer covers part of the floating sidebar; a gap now runs between them, also with the window inactive (#229).\n- **macOS**: opening Roam with a song loaded no longer pushes the sidebar up under the window buttons (#227).\n- **macOS**: dragging the desktop lyrics no longer brings a minimized or hidden main window back to the front (#187).\n- **Comments**: shared comment pictures no longer have a thin white line along the bottom.\n\n---\n\n### 新增\n\n- **macOS**：播放条爱心旁新增「收藏到歌单」按钮，一键把正在播放的歌收藏到歌单（#232，感谢 @WillowBranch127）。\n- **iOS**：设置中新增「左滑歌词查看评论」开关，容易误触的话可以关掉；关掉后播放页菜单中的「查看评论」仍然可用（#225）。\n\n### 修复\n\n- **iOS**：切歌时会立刻停掉上一首，不会再在新歌的歌名和歌词下继续播放上一首几秒（#221）。\n- **播放页**：重新打开应用后，恢复的歌曲会直接加载歌词，不用等按下播放才出来（#219）。\n- **macOS 26**：开启液态玻璃时，主界面不会再盖住悬浮侧边栏的一部分，两者之间留出间距，窗口失去焦点时也一样（#229）。\n- **macOS**：有歌曲时打开「漫游」，侧边栏不会再被顶到窗口按钮下面（#227）。\n- **macOS**：拖动桌面歌词时，不会再把已最小化或隐藏的主窗口带回前台（#187）。\n- **评论**：分享的评论图片底部不会再有一条细白线。",
-          "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.3.38/Kumone-iOS-0.3.38.ipa",
-          "size": 4420454,
+          "version": "0.4.0",
+          "date": "2026-12-10T16:18:47Z",
+          "localizedDescription": "### Added\n\n- **App**: the whole interface is rebuilt in native AppKit on macOS and UIKit on iOS/iPadOS, with Liquid Glass on macOS 26 / iOS 26 and the previous look on earlier systems; scrolling, page transitions and Now Playing are smoother (#248).\n- **Podcasts**: a Podcasts page with your subscribed shows plus featured and popular ones, podcast pages with subscribe, play all, oldest/newest order and paged episodes, and a Podcasts tab in search (#133).\n- **Custom sources**: import LX Music–style custom source scripts from a file, link or pasted text; they join the built-in sources in one ordered list and are only asked when NetEase refuses a song or offers a trial (#82).\n- **Siri and Shortcuts**: play daily recommendations, liked songs, Personal FM, a playlist by name or a song, and pause, resume, skip or like, by voice or from the Shortcuts app (#194).\n- **iOS**: AutoMix smart transitions, with gapless and beat-matched crossfades and loudness matching, using the same engine as macOS (#222).\n- **macOS**: an opt-in Spatial Audio switch plays through the system player so AirPods Spatial Audio works while AutoMix is off (#179, thanks @Ouyang-Yu).\n- **macOS**: the Song Cache switch is back; with it off, played songs are not kept and temporary files are cleaned up (#158).\n- **Search**: suggestions while you type, and pasting a NetEase share link or share text opens the playlist, album, artist or song directly (#238, #160).\n- **Sharing**: share or copy links for playlists, albums and songs, and kumone:// links open Kumone (#160).\n- **Artist**: an All Songs page next to Popular Songs, sorted by popular or latest (#208).\n- **Settings**: Show Hot Searches (#101), a lyrics font size slider (#187), and on iOS which tabs to show and whether Search is its own tab (#110).\n- **Cloud drive**: songs you uploaded show the lyrics embedded in the file when NetEase has none (#209).\n- **Comments**: open sorted by Hot; in Now Playing a single sort button replaces the segment bar.\n\n### Fixed\n\n- **Playback**: songs no longer fail with “Your network environment is at risk” (-460) (#221, #224, #220, #245, thanks @hoshino-rn).\n- **iOS**: Now Playing can be pulled down from anywhere, including over the lyrics and the large artwork, and a swipe in from the left edge closes it (#215).\n- **macOS**: a stalled audio device no longer freezes the app when playback starts or changes track (#246).\n\n---\n\n### 新增\n\n- **应用**：界面整体用原生 AppKit（macOS）和 UIKit（iOS/iPadOS）重写，macOS 26 / iOS 26 上使用液态玻璃，旧系统保持原来的样式；滚动、页面切换和播放页更流畅（#248）。\n- **播客**：新增「播客」页面，包含订阅的播客、精选和热门播客；播客详情页支持订阅、播放全部、正序/倒序和分页加载节目，搜索也新增「播客」分类（#133）。\n- **自定义音源**：可以从文件、链接或粘贴文本导入洛雪音乐格式的自定义音源脚本，和内置音源在同一个列表里排序；只在网易云拒绝播放或只给试听时才会使用（#82）。\n- **Siri 和快捷指令**：可以用语音或「快捷指令」播放每日推荐、我喜欢的音乐、私人漫游、指定歌单或歌曲，以及暂停、继续、切歌和收藏（#194）。\n- **iOS**：支持 AutoMix 智能过渡，和 macOS 使用同一套引擎，提供无缝衔接、卡拍交叉淡化和响度均衡（#222）。\n- **macOS**：新增「空间音频」开关（默认关闭），AutoMix 关闭时改用系统播放器，AirPods 空间音频可以生效（#179，感谢 @Ouyang-Yu）。\n- **macOS**：恢复「歌曲缓存」开关；关闭后不再保留播放过的歌曲，临时文件会自动清理（#158）。\n- **搜索**：输入时显示联想；粘贴网易云分享链接或分享文字会直接打开对应的歌单、专辑、歌手或歌曲（#238、#160）。\n- **分享**：歌单、专辑和歌曲可以分享或复制链接，kumone:// 链接可以直接打开 Kumone（#160）。\n- **歌手**：「热门单曲」旁新增「全部歌曲」，可按热门或最新排序（#208）。\n- **设置**：新增「显示热搜」（#101）、歌词字号调节（#187），iOS 可以设置显示哪些标签、搜索是否单独占一个标签（#110）。\n- **云盘**：自己上传的歌如果网易云没有歌词，会显示文件里内嵌的歌词（#209）。\n- **评论**：默认按「最热」排序；播放页里改为一个排序按钮，代替原来的切换条。\n\n### 修复\n\n- **播放**：不会再因为「检测到您的网络环境存在风险」(-460) 而无法播放（#221、#224、#220、#245，感谢 @hoshino-rn）。\n- **iOS**：播放页可以从任意位置下拉关闭，包括歌词和大封面区域，也可以从左边缘右滑关闭（#215）。\n- **macOS**：音频设备卡住时，开始播放或切歌不会再让应用卡死（#246）。",
+          "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.4.0/Kumone-iOS-0.4.0.ipa",
+          "size": 4738627,
           "minOSVersion": "16.0"
         }
       ]
@@ -1560,11 +1560,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.70",
-          "date": "2026-12-09T18:18:50Z",
-          "localizedDescription": "### 新功能\n\n- 主题商店（GitHub 版）：\n  - 在「我的 › 主题装扮」里浏览、搜索主题，下载就能用。\n  - 可以用 B 站账号署名发布自己做的主题（显示头像、昵称和等级），校验通过就自动上架，也可以举报。\n  - 主题存放在公开仓库 [LiLite-Themes](https://github.com/liuliuya2333/LiLite-Themes)，那里有制作文档，还有让 AI 帮你做主题的技能。\n- 「我的」页的入口改名「主题装扮」。主题页改成带预览的卡片网格，导入前的确认页也重做了。\n- 主题能改的东西更多了：\n  - 排布：底栏只显示图标、「我的」页头图从屏幕顶端铺满、磨砂卡片、圆体或衬线字。\n  - 视频详情里简介和评论区的底色，列表页的壁纸。\n  - 点赞特效：视频页和竖屏右栏点赞、双击画面点赞、长按三连成功、动态和评论点赞，都能换成主题自己的动画；已赞图标也能换。\n  - 下拉刷新动画：可以分四段（下拉中、拉够可以松手、刷新中、刷新完成），也可以像官方装扮那样用一段动画从下拉一直播到收起。\n  - 动画帧率不再固定每秒 8 帧，每段动画都能自己定帧率或每帧时长；帧数和尺寸也放宽了，官方装扮的 20 帧原图可以原样放进来。\n  - 首页右上角竖屏和扫一扫按钮的图标。\n  - 可以导入只有配色的 theme.json，也能从剪贴板导入。\n- 竖屏刷视频：从右往左滑，进入这个 UP 主的投稿连刷，上下翻看前后的投稿；向右滑或点返回，回到原来的视频。照官方客户端做的。\n- 首页顶栏右上角的按钮可以选：自动、消息中心、竖屏刷视频、扫一扫、搜索或不显示，带实时预览（设置 › 导航布局 › 首页顶栏）。「收起首页搜索框」也能关掉，让搜索框一直显示。\n- GitHub 版能打开 bilibili:// 链接，比如网页里的「打开 App」、别的 App 分享过来的链接。同时装了官方客户端时，由系统决定用哪个打开。\n\n### 改进\n\n- 推荐过滤：「发布时间」现在也筛已关注 UP 主的视频。豁免已关注 UP 主时，只免掉时长、播放量、点赞率和关键词这几项。\n- 首页点「不感兴趣」后，提示改成顶部的提示条，带「撤销」，卡片列表不再被挤下去。\n- 竖屏半屏评论的发评论改成和视频页一样的右下角圆钮：往下读时收起，往上滑时回来。\n- 主题给的卡片颜色和页面底色几乎一样时，卡片会自动调亮一档，分组不会再看不出边缘。\n\n### 修复\n\n- 用主题时：\n  - 动态和消息列表没用上主题颜色。\n  - 「我的」页头像时隐时现、顶部被裁掉。\n  - 点发评论后，视频页和竖屏页被盖成一片灰。\n  - 二级页面的导航栏画成一条实色带，往上滚时顶边没有渐变模糊（iOS 26 起已恢复，iOS 17/18 照旧）。\n- 底栏没有「消息」时，「我的」上有红点却找不到消息入口。现在「我的」列表的第一项是消息中心。\n- 从「回复我的」打开竖屏视频的评论详情时，播放器能跟着缩小了。评论详情的 ✕ 移到了右边。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.70/LiLite-1.0.70-unsigned.ipa",
-          "size": 37697627,
+          "version": "1.0.71",
+          "date": "2026-12-11T01:26:00Z",
+          "localizedDescription": "### 新功能\n\n- 主题商店的预览改成展示主题的「我的」页：\n  - 卡片上能看到这个主题的「我的」页头图。\n  - 详情页把「我的」页和首页并排摆出来。\n  - 没有「我的」页头图的主题照旧显示首页。\n- 主题可以给「我的」页头部放一段循环视频：\n  - 视频没有声音，叠在同一位置的头图上播放。\n  - 开了「减弱动态效果」或低电量模式、离开「我的」页、App 退到后台时，显示静态图。\n  - 和头图一样只在 iPhone 上显示。\n- 字幕样式可以调文字颜色、字重、背景颜色、背景不透明度和描边（#33）：\n  - 在设置 › 播放器 › 字幕样式里调。\n  - 竖屏的字幕面板和全屏 ⋯ › 字幕里也能边看边调。\n- 「我的」加了大会员入口：\n  - 显示到期日、会员卡片、开通或续费、自动续费管理、我的钱包（B 币余额）、领取大会员经验。\n  - 开通、续费、充值都打开官方网页，付款不经过轻哩。\n\n### 改进\n\n- 主题商店更快了：\n  - 主题列表压缩后再传，没有变化时不再整份重新下载。\n  - 预览图会缓存，翻回来不用重新加载。\n  - 卡片不再画看不见的阴影和图标。\n  - 主题装扮页的已安装列表、搜索和预览也更流畅。\n- iPhone Duo 展开竖着拿时，首页和动态的顶栏升到状态栏那一行，卡片往上多出约 107 pt。\n- iPad 和 iPhone Duo 上，主题不再画首页顶区图和「我的」页头图（这两张图是照手机画的）。主题的颜色、图标、底栏和壁纸照常生效。\n- 观看历史、我的订阅等列表左滑删除时，确认框从被滑的那一行弹出，不再出现在页面顶上（#36）。\n\n### 修复\n\n- 打开「首页推荐不显示竖屏视频」后，有的账号整页推荐都被当成竖屏滤掉，只剩「这一页没有可显示的视频」：\n  - 现在只按画面宽高判断是不是竖屏。\n  - 第一页被滤空时会继续往下加载。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.71/LiLite-1.0.71-unsigned.ipa",
+          "size": 37794235,
           "minOSVersion": "17.0"
         }
       ]
@@ -1997,10 +1997,10 @@
       "versions": [
         {
           "version": "12.51",
-          "date": "2026-12-10T04:11:02Z",
-          "localizedDescription": "# Version 6.11.1\r\n\r\n## New Features\r\n- Updated X to 12.51\r\n- Turning on “Hide Blocked Retweets” now hides blocked users in lists\r\n- Adds custom refresh sounds (same restrictions as custom send sounds)\r\n- Enabled the Undo and Redo Refresh buttons\r\n- Enabled the native articles composer  (X is rolling out Articles to non-Premium users, this is out of my control)\r\n- Updated the media downloader to use the refreshed menus\r\n\r\n## Fixes\r\n- Fixed poll bars being missing on the Dim theme\r\n- Fixed the “Lock Twitter” option permanently locking users out of the app\r\n- Fixed the web reply option not working\r\n- Fixed the video timestamp option not working\r\n- Fixed the spaces bar leaving a blank spot when the option to hide it was on\r\n- Fixed sideloading through SideStore/AltStore\r\n- Fixed sensitive profiles and tweets being hidden\r\n- Fixed the default reply sorting always loading replies by relevancy by @asgeirtj in https://github.com/NeoFreeBird/app/pull/356\r\n- Fixed forced LTR breaking Arabic text\r\n- Fixed Liquid Glass breaking some accent colors in versions 12.50+\r\n- Fixed the reply sort order being broken when sorting by most liked\r\n- Fixed the custom tab bar not being locked in correctly\r\n- Fixed Fast Blocking not working\r\n\r\n## Localizations\r\n* QoL and new strings ES Localization update by @polygonMicrosystems in https://github.com/NeoFreeBird/app/pull/326\r\n* Update Brazilian Portuguese localization for vertical tab bar by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/324\r\n* Add vertical tab rail localization strings by @so-5699 in https://github.com/NeoFreeBird/app/pull/329\r\n* zh-Hant to 7.4.0 by @mumuisdog in https://github.com/NeoFreeBird/app/pull/332\r\n* Update Brazilian Portuguese translation for timeline refresh confirmation by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/340\r\n* Add European Portuguese (pt-PT) localization for NeoFreeBird v7 by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/342\r\n* Add confirmation for timeline refresh by @so-5699 in https://github.com/NeoFreeBird/app/pull/344\r\n* Add optional timeline margins for wide phone windows by @nelwang in https://github.com/NeoFreeBird/app/pull/343\r\n* Add new localization strings for Japanese by @so-5699 in https://github.com/NeoFreeBird/app/pull/346\r\n* Update French translations [2026-12-04] by @jleroy in https://github.com/NeoFreeBird/app/pull/348\r\n* Arabic Localization Update by @ipapplus in https://github.com/NeoFreeBird/app/pull/351\r\n* Update Brazilian Portuguese localization for iPhone Duo margins and web login by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/352\r\n* Update European Portuguese localization for iPhone Duo margins and web login by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/353\r\n* L10n/ja 189c9f7 by @so-5699 in https://github.com/NeoFreeBird/app/pull/361\r\n* Updated localization languages for Simplified Chinese by @shy1248 in https://github.com/NeoFreeBird/app/pull/362\r\n* Update Brazilian Portuguese localization for custom refresh sounds by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/364\r\n* Update European Portuguese localization for custom refresh sounds by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/365\r\n\r\n## New Contributors\r\n* @chloebubble made their first contribution in https://github.com/NeoFreeBird/app/pull/333\r\n* @nugraizy made their first contribution in https://github.com/NeoFreeBird/app/pull/345\r\n* @nelwang made their first contribution in https://github.com/NeoFreeBird/app/pull/343\r\n* @asgeirtj made their first contribution in https://github.com/NeoFreeBird/app/pull/356\r\n\r\n**Full Changelog**: https://github.com/NeoFreeBird/app/compare/v6.11.0...v6.11.1",
-          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v6.11.1/NeoFreeBird-sideloaded-Twitter_6.11.1_12.51.ipa",
-          "size": 295310976,
+          "date": "2026-12-10T22:04:15Z",
+          "localizedDescription": "# Version 7.4.2\r\n\r\n## Fixes\r\n- Fixed tweets and replies being unable to be sent\r\n- Fixed extremely slow loading times by @tristanpinto in https://github.com/NeoFreeBird/app/pull/369\r\n\r\n## New Contributors\r\n* @tristanpinto made their first contribution in https://github.com/NeoFreeBird/app/pull/369\r\n\r\n**Full Changelog**: https://github.com/NeoFreeBird/app/compare/v7.4.1...v7.4.2",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.4.2/NeoFreeBird-sideloaded-Twitter_7.4.2_12.51.ipa",
+          "size": 295337284,
           "minOSVersion": "15.0"
         }
       ]
@@ -2240,11 +2240,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.3.6",
-          "date": "2026-12-10T10:54:14Z",
-          "localizedDescription": "> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n## 更新内容\n\n- **图片翻译（实验性）**：配置支持识图的自定义 AI 后，可在大图右上角菜单翻译漫画与图片文字，点击译文可查看原图。\n- **启动页与搜索体验**：「启动时打开」支持直接指定首页或速览的具体分栏（#2）；在搜索页再点底部「搜索」可直接呼出键盘（#4）。\n- **下载进度修复**：修复小说字体与离线翻译语言包一直加载的问题，显示下载进度并支持后台继续下载（#3）。\n- **显示与交互修复**：修复桌面小组件文字颜色异常、作品卡片文字区过宽，以及小说字体选项大小不一和长按菜单动画问题。\n- **更多控制**：新增桌面小组件敏感内容过滤、小说关键词屏蔽与自定义图片缓存上限。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。",
-          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.3.6/PixAP-iOS.ipa",
-          "size": 15585762,
+          "version": "2.3.7",
+          "date": "2026-12-11T02:49:16Z",
+          "localizedDescription": "## 简体中文\n\n> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n### 更新内容\n\n- **图片翻译正式版**：从实验性全面升级为正式版本——大幅提升文字识别定位与画面重绘还原度，支持倾斜文字与局部彩色字样，点击译文即可随时对照原图；新增**滑图自动翻译**与 **1–5 页后台预翻译**（可在 AI 翻译设置中自由开关与调节页数），连续看漫画流畅不等待；敏感内容自动切换本机离线翻译，兼顾隐私与可用性。\n- **多语言更新日志与近期历史**：更新内容支持按当前应用语言自动呈现（简体中文、繁體中文、English、日本語、한국어），切换语言即刻生效；「关于」页新增「更新日志」入口，更新弹窗下方也同步展示最近 5 个版本记录。\n- **轻小说单段落菜单**：长按单个段落即可呼出原生操作菜单，顺滑跟手，不再误触翻页或切换顶栏。\n- **小组件与界面打磨**：修复桌面小组件在透明 / 色调主屏幕模式下的遮罩显示与图片内存占用；稳定画师主页在 iPhone / iPad 上的布局宽度，优化评论翻译展开动效，并精简多处设置文案。\n\n### 近期回顾（含 v2.3.6）\n\n如您跳过了 v2.3.6，本次更新同样包含以下改进：\n\n- **启动页与搜索提效**：「启动时打开」支持直接指定首页或速览的具体分栏；在搜索页再点底部「搜索」可直接呼出键盘。\n- **资源下载体验修复**：修复小说字体与离线翻译语言包持续加载的问题，支持实时下载进度与后台续传。\n- **更多控制选项**：新增桌面小组件敏感内容过滤、小说关键词屏蔽与自定义图片磁盘缓存上限。\n\n### 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n\n---\n\n## English\n\n> **SideStore / AltStore / Feather / appdb Source**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n### What's New\n\n- **Image Translation (Full Release)**: Graduating from experimental to full release with sharper text grounding and cleaner typesetting, rotated text and inline accent colors, and tap-to-peek original comparison. Added **Auto-Translate on Swipe** and configurable **1–5 Page Prefetch** in AI Translation settings for effortless multi-page manga reading, plus automatic on-device offline fallback for sensitive (R-18) artworks.\n- **Localized Release Notes & History**: Release notes now automatically adapt to your in-app language (English, Simplified/Traditional Chinese, Japanese, Korean) with instant switching. Added a **Release Notes** entry in *About* and a recent 5-version history section inside the update details sheet.\n- **Single-Paragraph Menu in Novel Reader**: Long-press any paragraph to open a native context menu without accidentally triggering page turns or toggling reader controls.\n- **Widgets & UI Polish**: Fixed Home Screen widget scrim legibility in Clear/Tinted modes and capped archival image memory across sizes; stabilized artist profile header sizing on iPhone/iPad, smoothed comment translation animations, and tightened settings copy.\n\n### Also Included from v2.3.6\n\nIn case you missed v2.3.6, this release also includes:\n\n- **Faster Launch & Search**: Choose the exact Home feed or QuickView tab for *Open on Launch*, and tap the Search tab again while on Search to summon the keyboard.\n- **Reliable Downloads**: Fixed stuck downloads for novel fonts and offline translation packs with live progress and background continuation.\n- **More Controls**: Added widget sensitive-content filtering, novel keyword muting, and configurable image disk cache limits.\n\n### Installation\n\n`PixAP-iOS.ipa` works on iPhone and iPad (requires iOS / iPadOS 26.0+). Sign and sideload with your preferred tool, and verify with `PixAP-iOS.sha256`.",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.3.7/PixAP-iOS.ipa",
+          "size": 15831948,
           "minOSVersion": "26.0"
         }
       ]
@@ -2697,7 +2697,7 @@
         {
           "version": "3.3.0",
           "date": "2026-12-10T01:26:49Z",
-          "localizedDescription": "- Migrate off LocalDevVPN\r\n- Location simulation and route screen overhaul.\r\n- LiVe AcTiViTiEs! Try a new route simulation then leave the app! (Doesn't work in LC) This was really fun to make lol.\r\n\r\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.2.2...3.3.0",
+          "localizedDescription": "- Migrate off LocalDevVPN. Note: our alternative app has delisted itself and is removing loopback functionality, sorry for the interruption while we find another course of action.\r\n- Location simulation and route screen overhaul.\r\n- LiVe AcTiViTiEs! Try a new route simulation then leave the app! (Doesn't work in LC) This was really fun to make lol.\r\n\r\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.2.2...3.3.0",
           "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.3.0/StikDebug-3.3.0.ipa",
           "size": 17353262,
           "minOSVersion": "17.4"
@@ -2998,11 +2998,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.9.50",
-          "date": "2026-12-07T19:05:23Z",
-          "localizedDescription": "> **Requires:** iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. **Not supported:** iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see [Tested devices](https://github.com/kolbicz/WQFiles#tested-devices).\n> **Needs:** a sideloading tool that keeps the App Group entitlement; see [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) in the README.\n\n# Worse Query Files 0.9.50\n\nFolder sizes are back where 0.9.40 showed \"size unavailable\", 30 new languages, a separate switch for Shortcuts that read files, and restores that go through when you chose Restore Anyway.\n\n> [!IMPORTANT]\n> **Shortcuts that read files stop working until you turn on a new switch.** List Folder, Get File and List App Backups now need **Allow Shortcuts to Read Files** in Settings, which is off. Copy and Move need it too, together with **Allow Shortcuts to Change Files**. Shortcuts that only clean caches, back up or restore are not affected.\n\n## New\n\n- **30 new languages:** Bengali, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Estonian, Filipino, Finnish, French, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Latvian, Lithuanian, Malay, Norwegian, Persian, Romanian, Serbian, Slovak, Slovenian, Swedish, Tamil, Ukrainian and Urdu, by Mr3242-Scripter ([#84](https://github.com/kolbicz/WQFiles/pull/84)). WQ Files now comes in 44 languages; pick one in **Settings → Language**.\n- **Shortcuts actions in your language:** the names, descriptions and summaries of WQ Files' actions in the Shortcuts app are translated now. Before, they were always in English.\n- **Allow Shortcuts to Read Files:** a new switch in Settings, off by default ([#85](https://github.com/kolbicz/WQFiles/issues/85)). Up to 0.9.40, any shortcut could list folders and get files from any app's data without asking. A shortcut that can read files can also send them anywhere, so turn it on only if you run shortcuts you trust.\n- **Guide: clean caches with Shortcuts:** a [step-by-step guide](https://github.com/kolbicz/WQFiles/blob/main/docs/clean-caches-with-shortcuts.md) to a shortcut that cleans the caches of the apps you choose, with one tap or every night.\n\n## Fixed\n\n- **\"Size unavailable\" for some apps:** since 0.9.40, some apps (reported for Alipay) and folders showed no size. The faster way of measuring from 0.9.40 fails on some folders; WQ Files now measures those the old way instead of giving up.\n- **Folder sizes after a change:** after deleting, moving or saving in a folder, a measurement that was still running could put the old size back.\n- **Restore Anyway could still fail:** if the app kept writing to a folder during the restore, the restore stopped even after you chose **Restore Anyway**. It now goes through, and so does putting your data back if the restore fails. The folder list is read again for each attempt, so a folder the app creates in the meantime no longer fails them all.\n- **Compare with Current Data** missed folders that the backup doesn't have and the restore empties. They are listed as new now.\n- **Shortcuts could change WQ Files' own files:** changing actions now work only in WQ Files' Documents, not in its other folders. A file moved into its `tmp` was removed at the next start, even with **Allow Deleting** off.\n- **Unsaved changes:** tapping the selected tab while an editor had unsaved changes left without asking. It asks now.\n- **Media playback** could close an unrelated file after a video or audio file failed to open.\n- **Wi-Fi Sharing** pages use the language picked in WQ Files and are laid out right to left in Arabic, Hebrew, Persian and Urdu.\n- **Delete backups:** the message when deleting several backups reads correctly for any number, in every language.\n\n## Changed\n\n- **README:** the Tools section has an overview table and a part for each tool.\n\n## Credit\n\nNew design: GpGp700. Sandbox technique: [worse_query](https://github.com/forcequitOS/worse_query) by Taj C (forcequit). Container enumeration: [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Shortcuts read switch: Earth10514TW. Translations: Mr3242-Scripter (30 languages), iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to everyone who reported the missing sizes. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: `76ac1bd659c9f110207a5be352b7e670d579fd4b721c80a40dc9d182782e7b69`",
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.50/WQFiles.ipa",
-          "size": 3618141,
+          "version": "0.9.51",
+          "date": "2026-12-10T17:56:22Z",
+          "localizedDescription": "> **Requires:** iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. **Not supported:** iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see [Tested devices](https://github.com/kolbicz/WQFiles#tested-devices).\n> **Needs:** a sideloading tool that keeps the App Group entitlement; see [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) in the README.\n\n# Worse Query Files 0.9.51\n\nPick the right icon for sideloaded apps, replace files from Wi-Fi Sharing, App Store icons from your language's store, and a round of fixes for SQLite databases, Wi-Fi Sharing and unsaved edits.\n\n## New\n\n- **Choose Icon:** long-press an app in **Apps** → **Choose Icon…**, search the App Store and pick the app whose icon it should show. Made for sideloaded apps re-signed under another bundle ID. **Reset Icon** goes back. Works with **App Store Icons** off too; nothing is sent until you tap **Search**, and then only the search text.\n- **Wi-Fi Sharing: Replace Existing Files.** With **Allow Uploads** on, a second switch lets an upload replace the file with the same name instead of saving it as \"name 2\". The old file is kept in **File Backups**. It's off by default and remembered once you turn it on; it only acts while **Allow Uploads** is on, which still starts off each time. Folders are never replaced. ([#90](https://github.com/kolbicz/WQFiles/issues/90))\n\n## Fixed\n\n- **App Store Icons:** apps sold only in another country's store (for example China-only apps on a US device) kept the placeholder; WQ Files now also asks the store of your device language. A Wi-Fi login page or other bad answer no longer marks apps as \"not in the App Store\" for a week.\n- **SQLite databases:**\n  - Restoring a database with its `-wal` over one with an empty `-wal` left out the changes in the `-wal`.\n  - Moving or renaming a database away from a `-wal` that still holds changes is refused now. Select the database and its `-wal` together to move them.\n  - After an edit or delete in a table with triggers, the list showed old values for other rows.\n- **Unsaved edits and New Design:** switching **New Design** threw away unsaved changes in another tab. It asks first now.\n- **Large text files opened as hex** when the 4 MB preview cut fell inside a character (common in Chinese, Japanese or emoji text).\n- **ZIP extraction** kept no permissions: scripts lost their executable bit and private files became readable to all.\n- **Import** could overwrite a file that changed after you confirmed replacing it.\n- **Hex viewer:** a search started before saving could jump to a match in the old bytes.\n- **Wi-Fi Sharing:** **Stop** now ends downloads already running; a folder ZIP that had to skip unreadable files says so in its name; and what it sends is checked to still be inside the shared folder.\n- **Cache Cleaner** empties only the folder it scanned, never one put in its place since.\n- **Custom inspectors:** a value that throws could crash WQ Files; a name starting with \" .\" installed hidden; names differing only by `/` or `:` replaced each other.\n- **Simplified Chinese:** the messages after an interrupted restore said it had completed; they now say the data was put back.\n\n## Changed\n\n- **Faster and lighter:** the folder count before a delete, the SQLite table list, Wi-Fi uploads, opening files and App Store downloads all use less memory, disk or main-thread time.\n- **App Store Icons** footer in Settings says what goes to Apple and points to **Choose Icon**.\n- **Translations:** new messages in all 44 languages; clearer German wording. The README lists all 44 languages.\n\n## Credit\n\nNew design: GpGp700. Sandbox technique: [worse_query](https://github.com/forcequitOS/worse_query) by Taj C (forcequit). Container enumeration: [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Shortcuts read switch: Earth10514TW. Replace Existing Files idea: nftcworks. Translations: Mr3242-Scripter (30 languages), iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to the user who reported the missing App Store icons. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: `59de5f197f64d1722a728ae3a9de118f4d3f5822a3d872f33889e28f5e2b9d59`",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.51/WQFiles.ipa",
+          "size": 3678660,
           "minOSVersion": "26.0"
         }
       ]
@@ -3212,6 +3212,138 @@
   ],
   "news": [
     {
+      "appID": "wiki.qaq.GhostRemote",
+      "title": "Ghost Remote 1.6.44 · 11 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.6.44-461",
+      "caption": "Ghost Remote 1.6.44 is available.",
+      "date": "2026-12-11T05:53:10Z",
+      "tintColor": "#009051",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.44-461"
+    },
+    {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.1.2 · 11 Dec 2026",
+      "identifier": "APP-release-3.1.2",
+      "caption": "APP 3.1.2 is available.",
+      "date": "2026-12-11T04:35:49Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.1.2"
+    },
+    {
+      "appID": "com.duke486.pixez.ipad",
+      "title": "PixAP 2.3.7 · 11 Dec 2026",
+      "identifier": "PixAP-release-v2.3.7",
+      "caption": "PixAP 2.3.7 is available.",
+      "date": "2026-12-11T02:49:16Z",
+      "tintColor": "#42A5F5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.3.7"
+    },
+    {
+      "appID": "com.liuliuya.PiliNative",
+      "title": "LiLite 1.0.71 · 11 Dec 2026",
+      "identifier": "LiLite-release-v1.0.71",
+      "caption": "LiLite 1.0.71 is available.",
+      "date": "2026-12-11T01:26:00Z",
+      "tintColor": "#14C8F5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.71"
+    },
+    {
+      "appID": "com.atebits.Tweetie2",
+      "title": "NeoFreeBird 12.51 · 10 Dec 2026",
+      "identifier": "NeoFreeBird-release-v7.4.2",
+      "caption": "NeoFreeBird 12.51 is available.",
+      "date": "2026-12-10T22:04:15Z",
+      "tintColor": "#1DA1F2",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/NeoFreeBird/app/releases/tag/v7.4.2"
+    },
+    {
+      "appID": "com.thebcd69.bcd",
+      "title": "BCD 0.1.1009 · 10 Dec 2026",
+      "identifier": "BCD-release-v0.1.1009",
+      "caption": "BCD 0.1.1009 is available.",
+      "date": "2026-12-10T19:28:06Z",
+      "tintColor": "#90D0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1009"
+    },
+    {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 2.3.0 · 10 Dec 2026",
+      "identifier": "DouDuo-release-v2.3.0",
+      "caption": "DouDuo 2.3.0 is available.",
+      "date": "2026-12-10T19:13:36Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.3.0"
+    },
+    {
+      "appID": "me.rrmm.hongguo",
+      "title": "GuoDuo 1.3.0 · 10 Dec 2026",
+      "identifier": "GuoDuo-release-v1.3.0",
+      "caption": "GuoDuo 1.3.0 is available.",
+      "date": "2026-12-10T19:03:26Z",
+      "tintColor": "#EE3B45",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.3.0"
+    },
+    {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.51 · 10 Dec 2026",
+      "identifier": "WQ Files-release-v0.9.51",
+      "caption": "WQ Files 0.9.51 is available.",
+      "date": "2026-12-10T17:56:22Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.51"
+    },
+    {
+      "appID": "dev.bilisail.bilisail",
+      "title": "BiliSail 1.3.2 · 10 Dec 2026",
+      "identifier": "BiliSail-release-v1.3.2+9",
+      "caption": "BiliSail 1.3.2 is available.",
+      "date": "2026-12-10T17:38:04Z",
+      "tintColor": "#F06080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.2+9"
+    },
+    {
+      "appID": "sb.moe.kumone-ios",
+      "title": "Kumone 0.4.0 · 10 Dec 2026",
+      "identifier": "Kumone-release-v0.4.0",
+      "caption": "Kumone 0.4.0 is available.",
+      "date": "2026-12-10T16:18:47Z",
+      "tintColor": "#E05040",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kumone/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/missuo/kumone/releases/tag/v0.4.0"
+    },
+    {
+      "appID": "com.hghubx.app",
+      "title": "HGhubX 3.8.0 · 10 Dec 2026",
+      "identifier": "HGhubX-release-v3.8.0",
+      "caption": "HGhubX 3.8.0 is available.",
+      "date": "2026-12-10T15:26:41Z",
+      "tintColor": "#60CDFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.8.0"
+    },
+    {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
       "title": "CarWithin 1.1.2 · 10 Dec 2026",
       "identifier": "CarWithin-release-v1.1.2",
@@ -3243,28 +3375,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
       "notify": true,
       "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261210"
-    },
-    {
-      "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 2.3.6 · 10 Dec 2026",
-      "identifier": "PixAP-release-v2.3.6",
-      "caption": "PixAP 2.3.6 is available.",
-      "date": "2026-12-10T10:54:14Z",
-      "tintColor": "#42A5F5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.3.6"
-    },
-    {
-      "appID": "com.hghubx.app",
-      "title": "HGhubX 3.7.3 · 10 Dec 2026",
-      "identifier": "HGhubX-release-v3.7.3",
-      "caption": "HGhubX 3.7.3 is available.",
-      "date": "2026-12-10T10:48:56Z",
-      "tintColor": "#60CDFF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.3"
     },
     {
       "appID": "com.rayc.cilicili",
@@ -3311,17 +3421,6 @@
       "url": "https://github.com/OOIUa/hongguo-ios/releases/tag/v0.2.1"
     },
     {
-      "appID": "com.atebits.Tweetie2",
-      "title": "NeoFreeBird 12.51 · 10 Dec 2026",
-      "identifier": "NeoFreeBird-release-v6.11.1",
-      "caption": "NeoFreeBird 12.51 is available.",
-      "date": "2026-12-10T04:11:02Z",
-      "tintColor": "#1DA1F2",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/NeoFreeBird/app/releases/tag/v6.11.1"
-    },
-    {
       "appID": "com.stik.stikdebug",
       "title": "StikDebug 3.3.0 · 10 Dec 2026",
       "identifier": "StikDebug-release-3.3.0",
@@ -3355,17 +3454,6 @@
       "url": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
     },
     {
-      "appID": "com.pxx917144686.App",
-      "title": "APP 3.1.1 · 09 Dec 2026",
-      "identifier": "APP-release-3.1.1",
-      "caption": "APP 3.1.1 is available.",
-      "date": "2026-12-09T19:58:44Z",
-      "tintColor": "#50B080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pxx917144686/APP/releases/tag/3.1.1"
-    },
-    {
       "appID": "dev.ibuilder.app",
       "title": "iBuilder 0.2.1 · 09 Dec 2026",
       "identifier": "iBuilder-release-v0.2.1",
@@ -3375,28 +3463,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
       "notify": true,
       "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.1"
-    },
-    {
-      "appID": "com.liuliuya.PiliNative",
-      "title": "LiLite 1.0.70 · 09 Dec 2026",
-      "identifier": "LiLite-release-v1.0.70",
-      "caption": "LiLite 1.0.70 is available.",
-      "date": "2026-12-09T18:18:50Z",
-      "tintColor": "#14C8F5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.70"
-    },
-    {
-      "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.6.44 · 09 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.6.44-460",
-      "caption": "Ghost Remote 1.6.44 is available.",
-      "date": "2026-12-09T18:18:46Z",
-      "tintColor": "#009051",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.44-460"
     },
     {
       "appID": "thewonderofyou.Feather",
@@ -3430,17 +3496,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/news.webp",
       "notify": true,
       "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.51.1"
-    },
-    {
-      "appID": "dev.bilisail.bilisail",
-      "title": "BiliSail 1.3.2 · 08 Dec 2026",
-      "identifier": "BiliSail-release-v1.3.2+8",
-      "caption": "BiliSail 1.3.2 is available.",
-      "date": "2026-12-08T17:42:34Z",
-      "tintColor": "#F06080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.2+8"
     },
     {
       "appID": "com.thm.orcaios",
@@ -3487,39 +3542,6 @@
       "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.1.9"
     },
     {
-      "appID": "me.rrmm.douduo",
-      "title": "DouDuo 2.2.0 · 08 Dec 2026",
-      "identifier": "DouDuo-release-v2.2.0",
-      "caption": "DouDuo 2.2.0 is available.",
-      "date": "2026-12-08T08:26:06Z",
-      "tintColor": "#FE2C55",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v2.2.0"
-    },
-    {
-      "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.2.0 · 08 Dec 2026",
-      "identifier": "GuoDuo-release-v1.2.0",
-      "caption": "GuoDuo 1.2.0 is available.",
-      "date": "2026-12-08T07:42:45Z",
-      "tintColor": "#EE3B45",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.2.0"
-    },
-    {
-      "appID": "com.thebcd69.bcd",
-      "title": "BCD 0.1.1005 · 08 Dec 2026",
-      "identifier": "BCD-release-v0.1.1005",
-      "caption": "BCD 0.1.1005 is available.",
-      "date": "2026-12-08T05:15:35Z",
-      "tintColor": "#90D0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1005"
-    },
-    {
       "appID": "com.twindesk.ios",
       "title": "TwinDesk 3.3.4 · 08 Dec 2026",
       "identifier": "TwinDesk-release-v3.3.4",
@@ -3551,17 +3573,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
       "notify": true,
       "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.3"
-    },
-    {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.50 · 07 Dec 2026",
-      "identifier": "WQ Files-release-v0.9.50",
-      "caption": "WQ Files 0.9.50 is available.",
-      "date": "2026-12-07T19:05:23Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.50"
     },
     {
       "appID": "com.example.kazumi",
@@ -3958,17 +3969,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Chance/images/news.webp",
       "notify": true,
       "url": "https://github.com/moffatman/chan/releases/tag/v1.2.9+126-forked-engine"
-    },
-    {
-      "appID": "sb.moe.kumone-ios",
-      "title": "Kumone 0.3.38 · 22 Nov 2026",
-      "identifier": "Kumone-release-v0.3.38",
-      "caption": "Kumone 0.3.38 is available.",
-      "date": "2026-11-22T15:28:06Z",
-      "tintColor": "#E05040",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kumone/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/missuo/kumone/releases/tag/v0.3.38"
     },
     {
       "appID": "com.xuegao.theosmobilecompiler",

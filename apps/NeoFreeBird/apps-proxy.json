@@ -24,10 +24,10 @@
       "versions": [
         {
           "version": "12.51",
-          "date": "2026-12-10T04:11:02Z",
-          "localizedDescription": "# Version 6.11.1\r\n\r\n## New Features\r\n- Updated X to 12.51\r\n- Turning on “Hide Blocked Retweets” now hides blocked users in lists\r\n- Adds custom refresh sounds (same restrictions as custom send sounds)\r\n- Enabled the Undo and Redo Refresh buttons\r\n- Enabled the native articles composer  (X is rolling out Articles to non-Premium users, this is out of my control)\r\n- Updated the media downloader to use the refreshed menus\r\n\r\n## Fixes\r\n- Fixed poll bars being missing on the Dim theme\r\n- Fixed the “Lock Twitter” option permanently locking users out of the app\r\n- Fixed the web reply option not working\r\n- Fixed the video timestamp option not working\r\n- Fixed the spaces bar leaving a blank spot when the option to hide it was on\r\n- Fixed sideloading through SideStore/AltStore\r\n- Fixed sensitive profiles and tweets being hidden\r\n- Fixed the default reply sorting always loading replies by relevancy by @asgeirtj in https://github.com/NeoFreeBird/app/pull/356\r\n- Fixed forced LTR breaking Arabic text\r\n- Fixed Liquid Glass breaking some accent colors in versions 12.50+\r\n- Fixed the reply sort order being broken when sorting by most liked\r\n- Fixed the custom tab bar not being locked in correctly\r\n- Fixed Fast Blocking not working\r\n\r\n## Localizations\r\n* QoL and new strings ES Localization update by @polygonMicrosystems in https://github.com/NeoFreeBird/app/pull/326\r\n* Update Brazilian Portuguese localization for vertical tab bar by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/324\r\n* Add vertical tab rail localization strings by @so-5699 in https://github.com/NeoFreeBird/app/pull/329\r\n* zh-Hant to 7.4.0 by @mumuisdog in https://github.com/NeoFreeBird/app/pull/332\r\n* Update Brazilian Portuguese translation for timeline refresh confirmation by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/340\r\n* Add European Portuguese (pt-PT) localization for NeoFreeBird v7 by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/342\r\n* Add confirmation for timeline refresh by @so-5699 in https://github.com/NeoFreeBird/app/pull/344\r\n* Add optional timeline margins for wide phone windows by @nelwang in https://github.com/NeoFreeBird/app/pull/343\r\n* Add new localization strings for Japanese by @so-5699 in https://github.com/NeoFreeBird/app/pull/346\r\n* Update French translations [2026-12-04] by @jleroy in https://github.com/NeoFreeBird/app/pull/348\r\n* Arabic Localization Update by @ipapplus in https://github.com/NeoFreeBird/app/pull/351\r\n* Update Brazilian Portuguese localization for iPhone Duo margins and web login by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/352\r\n* Update European Portuguese localization for iPhone Duo margins and web login by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/353\r\n* L10n/ja 189c9f7 by @so-5699 in https://github.com/NeoFreeBird/app/pull/361\r\n* Updated localization languages for Simplified Chinese by @shy1248 in https://github.com/NeoFreeBird/app/pull/362\r\n* Update Brazilian Portuguese localization for custom refresh sounds by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/364\r\n* Update European Portuguese localization for custom refresh sounds by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/365\r\n\r\n## New Contributors\r\n* @chloebubble made their first contribution in https://github.com/NeoFreeBird/app/pull/333\r\n* @nugraizy made their first contribution in https://github.com/NeoFreeBird/app/pull/345\r\n* @nelwang made their first contribution in https://github.com/NeoFreeBird/app/pull/343\r\n* @asgeirtj made their first contribution in https://github.com/NeoFreeBird/app/pull/356\r\n\r\n**Full Changelog**: https://github.com/NeoFreeBird/app/compare/v6.11.0...v6.11.1",
-          "downloadURL": "https://gh-proxy.com/https://github.com/NeoFreeBird/app/releases/download/v6.11.1/NeoFreeBird-sideloaded-Twitter_6.11.1_12.51.ipa",
-          "size": 295310976,
+          "date": "2026-12-10T22:04:15Z",
+          "localizedDescription": "# Version 7.4.2\r\n\r\n## Fixes\r\n- Fixed tweets and replies being unable to be sent\r\n- Fixed extremely slow loading times by @tristanpinto in https://github.com/NeoFreeBird/app/pull/369\r\n\r\n## New Contributors\r\n* @tristanpinto made their first contribution in https://github.com/NeoFreeBird/app/pull/369\r\n\r\n**Full Changelog**: https://github.com/NeoFreeBird/app/compare/v7.4.1...v7.4.2",
+          "downloadURL": "https://gh-proxy.com/https://github.com/NeoFreeBird/app/releases/download/v7.4.2/NeoFreeBird-sideloaded-Twitter_7.4.2_12.51.ipa",
+          "size": 295337284,
           "minOSVersion": "15.0"
         }
       ]
@@ -37,13 +37,13 @@
     {
       "appID": "com.atebits.Tweetie2",
       "title": "NeoFreeBird 12.51 · 10 Dec 2026",
-      "identifier": "NeoFreeBird-release-v6.11.1",
+      "identifier": "NeoFreeBird-release-v7.4.2",
       "caption": "NeoFreeBird 12.51 is available.",
-      "date": "2026-12-10T04:11:02Z",
+      "date": "2026-12-10T22:04:15Z",
       "tintColor": "#1DA1F2",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/news.webp",
       "notify": true,
-      "url": "https://github.com/NeoFreeBird/app/releases/tag/v6.11.1"
+      "url": "https://github.com/NeoFreeBird/app/releases/tag/v7.4.2"
     }
   ]
 }
