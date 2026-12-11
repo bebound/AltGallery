@@ -1397,9 +1397,9 @@
       // Back where it was: the rail picks up again once the sheet is gone.
       syncRailAuto();
     };
-    // Wait for the panel's longest transition before removing the sheet, so the
-    // dismissal animation reaches its final frame.
-    if (reduceMotion()) finish();    else closeTimer = window.setTimeout(finish, 520);
+    // The panel exits in 500ms; keep it mounted briefly for the final frame.
+    if (reduceMotion()) finish();
+    else closeTimer = window.setTimeout(finish, 540);
   }
 
   function trapFocus(event) {

@@ -129,6 +129,11 @@
     opacity: 0.12;
     animation: drift-b 38s ease-in-out infinite alternate;
   }
+  /* Large fixed blur layers stall touch input on iOS Safari; the gradients
+     already fade to transparent, so touch-first devices can render them unblurred. */
+  @media (hover: none) and (pointer: coarse) {
+    .aurora .blob { filter: none; }
+  }
   @media (prefers-color-scheme: dark) {
     .aurora .blob { opacity: 0.24; }
     .aurora .b2 { opacity: 0.16; }
@@ -1009,6 +1014,15 @@
   }
   .modal.open .modal-backdrop { opacity: 1; }
   .modal.open .modal-panel { opacity: 1; transform: none; }
+  .modal.closing .modal-backdrop {
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+  .modal.closing .modal-panel {
+    opacity: 0;
+    transform: translateY(20px) scale(0.965);
+    transition: opacity 500ms var(--ease-sheet), transform 500ms var(--ease-sheet);
+  }
   .modal-scroll {
     --scrollbar-thumb: color-mix(in srgb, var(--fg) 50%, var(--surface));
     overflow-y: auto;
@@ -1364,6 +1378,7 @@
       transform: translateY(64px);
     }
     .modal.open .modal-panel { transform: none; }
+    .modal.closing .modal-panel { transform: translateY(64px); }
     .modal-panel::before {
       content: "";
       position: absolute;
