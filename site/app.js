@@ -1855,7 +1855,7 @@
 
   $("#modal-close").addEventListener("click", () => closeModal());
   modal.addEventListener("click", (event) => {
-    if (!event.target.classList.contains("modal-backdrop")) return;
+    if (modalPanel.contains(event.target)) return;
     closeModal();
   });
   // Keep the non-passive guard off the scrolling body so touch scrolling can

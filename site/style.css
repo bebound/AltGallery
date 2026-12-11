@@ -976,6 +976,7 @@
   .modal.closing { pointer-events: none; }
   .modal-backdrop {
     position: absolute;
+    cursor: pointer;
     inset: 0;
     background: var(--modal-backdrop);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
@@ -1022,21 +1023,22 @@
     top: 12px;
     right: 12px;
     z-index: 3;
-    width: 36px;
-    height: 36px;
+    width: 48px;
+    height: 48px;
     display: grid;
     place-items: center;
+    padding: 0;
     border: 0;
     border-radius: 50%;
-    background: var(--surface-2);
-    color: var(--muted);
+    background: var(--modal-backdrop);
+    color: var(--fg);
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   }
-  .modal-close:hover { background: color-mix(in srgb, var(--fg) 14%, var(--surface-2)); color: var(--fg); transform: scale(1.06); }
+  .modal-close:hover { background: var(--modal-backdrop); color: var(--fg); transform: scale(1.06); }
   .modal-close:active { transform: scale(0.94); }
 
-  .m-head { display: flex; align-items: flex-start; gap: 18px; padding-right: 34px; }
+  .m-head { display: flex; align-items: flex-start; gap: 18px; padding-right: 64px; }
   .m-icon { width: clamp(64px, 9vw, 84px); height: clamp(64px, 9vw, 84px); border-radius: 24%; }
   .m-icon .icon-letter { font-size: 28px; }
   .m-titles { min-width: 0; flex: 1; }
@@ -1325,7 +1327,6 @@
     box-shadow: var(--shadow-lg);
   }
   .modal-close {
-    background: var(--surface);
     border: 1px solid color-mix(in srgb, var(--fg) 7%, transparent);
     box-shadow: 0 4px 14px -10px color-mix(in srgb, var(--fg) 28%, transparent);
   }
@@ -1377,7 +1378,7 @@
       pointer-events: none;
     }
     .modal-scroll { padding-top: 26px; padding-bottom: max(26px, env(safe-area-inset-bottom, 0px)); }
-    .m-head { padding-right: 30px; }
+    .m-head { padding-right: 64px; }
     .m-actions .btn { flex: 1 1 auto; }
     .recent-card { flex-basis: min(72vw, 300px); }
   }
