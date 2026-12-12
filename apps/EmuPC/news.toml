@@ -1,0 +1,16 @@
+# render_news.py config: uv run tools/render_news.py --out apps/EmuPC
+
+name = "EmuPC"
+tagline = "PC game emulator\nJIT required"
+
+[colors]
+tagline_color = "#6F3788"  # Keep the tagline legible on the pale derived background.
+# BEGIN GENERATED DEFAULT COLORS (render_news.py)
+# tint = "#AF52DE"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#AF52DE"  # bottom-right glow (default: [source] tint_color)
+# background = "#EBEBD6"  # gradient base (derived from the icon's dominant color)
+# bg_mid = "#F3F3E7"  # gradient mid stop (derived from background)
+# bg_dark = "#DEDEBB"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#BDBD51"  # tagline text (derived from background)
+# END GENERATED DEFAULT COLORS

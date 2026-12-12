@@ -162,6 +162,9 @@ iPhone / iPad 上的 AI 插件开发工作台——内嵌 Clang / LLD 与 Logos 
 ### <img src="apps/EhPanda/icon.webp" alt="EhPanda icon" width="24" align="top"> <a href="https://github.com/EhPanda-Team/EhPanda">EhPanda</a>
 使用 SwiftUI 与 TCA 构建的非官方 E-Hentai iOS 应用。
 
+### <img src="apps/EmuPC/icon.webp" alt="EmuPC icon" width="24" align="top"> <a href="https://github.com/yabdelsa2862-lab/EmuPC">EmuPC</a>
+畅玩你拥有的 Windows 游戏 — 通过 Metal 运行 DirectX 9–12，需启用 JIT。
+
 ### <img src="apps/Erosion-CN/icon.webp" alt="Erosion-CN icon" width="24" align="top"> <a href="https://github.com/Kianuni/Erosion-CN">Erosion-CN</a>
 iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱——基于 worse_query，内置写入安全加固、应用前差异预览与原厂状态恢复。
 

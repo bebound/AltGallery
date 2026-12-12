@@ -1,0 +1,42 @@
+# altgen config for the EmuPC AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "yabdelsa2862-lab/EmuPC"
+
+[source]
+name = "EmuPC"
+subtitle = "EmuPC AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for EmuPC"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/icon.webp"
+website = "https://github.com/yabdelsa2862-lab/EmuPC"
+tint_color = "#AF52DE"
+
+[app]
+name = "EmuPC"
+bundle_identifier = "io.github.emupc.EmuPC"
+category = "games"
+developer_name = "EmuPC"
+subtitle = "Play the Windows games you own"
+description = "Run Windows games from Steam, GOG, Epic, EA, itch.io, or Amazon Games on iPhone and iPad through FEX-Emu, Wine, and Metal. Play with a controller, touch controls, or keyboard and mouse; JIT is required."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/home-phone-r.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/game-card-phone-r.webp",
+]
+tint_color = "#AF52DE"
+min_os_version = "17.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+asset_pattern = "EmuPC-.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp"
+
+[output]
+path = "apps.json"
