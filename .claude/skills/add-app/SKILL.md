@@ -500,6 +500,19 @@ change between apps.
       `[app] screenshots` list in config.toml (then regenerate apps.json).
       ```
 
+    - **Multiple downloaded screenshot candidates need the user's choice.** If
+      step 3 downloaded multiple upstream screenshots and left them for the user
+      to review, warn:
+      ```
+      ⚠️ Warning: downloaded multiple screenshot candidates for <AppName> and
+      left them for your review: <file1.webp>, <file2.webp>, … . No screenshots
+      were selected automatically. Choose which files to include and update the
+      `[app] screenshots` list in apps/<AppName>/config.toml (then regenerate
+      apps.json).
+      ```
+      List the actual `.webp` filenames. This warning does not apply when the
+      user supplied the screenshots or when there is only one candidate.
+
     - **`version_source = "ipa"` was set.** If step 2f/4 set
       `version_source = "ipa"` because the tag/filename-derived version differs
       from the ipa's `CFBundleShortVersionString`, warn:
@@ -535,4 +548,5 @@ change between apps.
 - [ ] `README.md` keeps the project's own language, `README_CN.md` carries a Chinese description (translated when the app is English)
 - [ ] `site/i18n/zh.json` entry added when the catalog text is English (skipped when it is already Chinese) — no local `build_site.py` / `make_proxy.py` run, CI builds both
 - [ ] if no screenshots could be found, the user was explicitly warned (never proceed silently)
+- [ ] if multiple upstream screenshot candidates were downloaded for user selection, the final report warned the user and listed their `.webp` filenames
 - [ ] if `version_source = "ipa"` was set, the final report included the warning with the derived vs. ipa version values (never proceed silently)
