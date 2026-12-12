@@ -1,0 +1,41 @@
+# altgen config for the AirBeep AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "LinkPass888/AirBeep"
+
+[source]
+name = "AirBeep"
+subtitle = "AirBeep AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for AirBeep"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/icon.webp"
+website = "https://github.com/LinkPass888/AirBeep"
+tint_color = "#1080F0"
+
+[app]
+name = "AirBeep"
+bundle_identifier = "com.linkpass888.airbeep"
+category = "utilities"
+developer_name = "LinkPass888"
+subtitle = "Silence iOS call-recording disclosure tones"
+description = "An iOS utility that silences the built-in call-recording disclosure tones. Original tones are backed up automatically and can be restored at any time. Requires iOS 18.1+."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/main.webp",
+]
+tint_color = "#1080F0"
+min_os_version = "18.1"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+asset_pattern = "airbeep-v.*-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/news.webp"
+
+[output]
+path = "apps.json"

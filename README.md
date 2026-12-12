@@ -57,6 +57,9 @@ Don't see an app you want? [Create an issue](https://github.com/bebound/AltGalle
 ### <img src="apps/Aidoku/icon.webp" alt="Aidoku icon" width="24" align="top"> <a href="https://github.com/Aidoku/Aidoku">Aidoku</a>
 Free and open source manga reader for iOS and iPadOS — WASM extension sources, local CBZ files, downloads and AniList/MyAnimeList tracking.
 
+### <img src="apps/AirBeep/icon.webp" alt="AirBeep icon" width="24" align="top"> <a href="https://github.com/LinkPass888/AirBeep">AirBeep</a>
+Silence iOS call-recording disclosure tones — backs up the originals automatically so they can be restored at any time.
+
 ### <img src="apps/AirCard/icon.webp" alt="AirCard-iOS icon" width="24" align="top"> <a href="https://github.com/Mak5er/AirCard-iOS">AirCard-iOS</a>
 Apple Wallet card skins, passcode themes and wallpapers — lock screen dialers and PosterBoard artwork, applied on device without a jailbreak.
 

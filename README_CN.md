@@ -57,6 +57,9 @@
 ### <img src="apps/Aidoku/icon.webp" alt="Aidoku icon" width="24" align="top"> <a href="https://github.com/Aidoku/Aidoku">Aidoku</a>
 免费开源的 iOS 与 iPadOS 漫画阅读器——支持 WASM 扩展源、本地 CBZ、下载与 AniList/MyAnimeList 追番同步。
 
+### <img src="apps/AirBeep/icon.webp" alt="AirBeep icon" width="24" align="top"> <a href="https://github.com/LinkPass888/AirBeep">AirBeep</a>
+静音 iOS 通话录音提示音 — 自动备份原始提示音，随时可恢复。
+
 ### <img src="apps/AirCard/icon.webp" alt="AirCard-iOS icon" width="24" align="top"> <a href="https://github.com/Mak5er/AirCard-iOS">AirCard-iOS</a>
 Apple 钱包卡面、锁屏密码键盘主题与 PosterBoard 壁纸——在设备上直接应用，无需越狱。
 
