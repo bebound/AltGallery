@@ -144,6 +144,9 @@ iPhone 与 iPad 上的 Windows 游戏——由 Wine、FEX 与 Metal 驱动、内
 ### <img src="apps/Doer/icon.webp" alt="Doer icon" width="24" align="top"> <a href="https://github.com/moliango/doer">Doer</a>
 Linux.do 的原生 iOS 客户端。
 
+### <img src="apps/DSMgr/icon.webp" alt="DSMgr icon" width="24" align="top"> <a href="https://github.com/kuroyukihime0/DSMgr">DSMgr</a>
+面向 Synology NAS 的跨平台管理客户端，适配 DSM 7.3 / 7.4 — 管理文件、相册、容器、下载、存储与虚拟机。
+
 ### <img src="apps/DolphiniOS/icon.webp" alt="DolphiniOS icon" width="24" align="top"> <a href="https://github.com/OatmealDome/dolphin-ios">DolphiniOS</a>
 iOS/iPadOS 的 GameCube 与 Wii 模拟器——基于全新 DolphiniOS 代码库的 Dolphin 移植版。
 

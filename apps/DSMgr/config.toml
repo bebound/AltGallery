@@ -1,0 +1,47 @@
+# altgen config for the DSMgr AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "kuroyukihime0/DSMgr"
+
+[source]
+name = "DSMgr"
+subtitle = "DSMgr AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for DSMgr"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/icon.webp"
+website = "https://github.com/kuroyukihime0/DSMgr"
+tint_color = "#1264D1"
+
+[app]
+name = "DSMgr"
+bundle_identifier = "com.iky.dsmgr"
+category = "utilities"
+developer_name = "kuroyukihime0"
+subtitle = "面向 Synology NAS 的跨平台管理客户端，适配 DSM 7.3 / 7.4"
+description = "DSMgr 是一款基于 Kotlin Multiplatform 与 Compose Multiplatform 构建的 Synology NAS 管理客户端，支持 Android、iOS、macOS、Windows 和 Linux，并针对 DSM 7.3 / 7.4 适配。它集中管理文件、Synology Photos、Docker 容器、下载任务、存储、套件与虚拟机，并内置 AI 运维助手。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/01_auth_light.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/02_dashboard_light.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/05_files.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/07_docker.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/09_opshub.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/14_storage.webp",
+]
+tint_color = "#1264D1"
+min_os_version = "15.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): match DSMgr IPA release assets.
+asset_pattern = "^DSMgr-.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/news.webp"
+
+[output]
+path = "apps.json"
