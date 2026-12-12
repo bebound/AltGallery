@@ -1,0 +1,47 @@
+{
+  "name": "EmuPC",
+  "subtitle": "EmuPC AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for EmuPC",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/icon.webp",
+  "website": "https://github.com/yabdelsa2862-lab/EmuPC",
+  "tintColor": "#AF52DE",
+  "apps": [
+    {
+      "name": "EmuPC",
+      "bundleIdentifier": "io.github.emupc.EmuPC",
+      "developerName": "EmuPC",
+      "subtitle": "Play the Windows games you own",
+      "localizedDescription": "Run Windows games from Steam, GOG, Epic, EA, itch.io, or Amazon Games on iPhone and iPad through FEX-Emu, Wine, and Metal. Play with a controller, touch controls, or keyboard and mouse; JIT is required.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/home-phone-r.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/game-card-phone-r.webp"
+      ],
+      "tintColor": "#AF52DE",
+      "category": "games",
+      "versions": [
+        {
+          "version": "2.0.9",
+          "date": "2026-12-08T04:19:51Z",
+          "localizedDescription": "## New in 2.0.9\n\n- **Mods:** a new **Mods** tab finds mods for the games in your library on Thunderstore, the Hollow Knight community's mod list and Steam Workshop. **Get** adds a mod and everything it needs, such as BepInEx. Turn mods on and off or remove them, and the game's own files come back. Adult and outdated mods are hidden, and Hollow Knight files are checked against the list's checksums.\n- **Your own mod files:** add a .zip, .7z, .dll or folder to any game (Game details › Mods, or the Mods tab). EmuPC puts it in the right folder and keeps any file it replaces.\n- **Play with friends:** import a profile code from r2modman or the Thunderstore Mod Manager (Export profile as code) to get the same mods, versions and settings as your friend.\n- **With a controller:** Mods is on the Home row, in the Xbox button menu and on each game's page. A gets or turns a mod on/off, X removes it (or pastes a copied friend's code on Get mods), Y changes the sort.\n\nMods are new: if one doesn't load in a game, please open an issue with the game, the mod and the log. Keep mods out of online games with anti-cheat.\n\nInstall it over your current EmuPC to keep your games and settings. AltStore and SideStore users get it from the EmuPC source.\n\nSHA-256: `d714dce1612840754f8cfc60d734a92035639f859edf5f52d71f52a6347e9650`",
+          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.0.9/EmuPC-2.0.9.ipa",
+          "size": 181372560,
+          "minOSVersion": "17.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "io.github.emupc.EmuPC",
+      "title": "EmuPC 2.0.9 · 08 Dec 2026",
+      "identifier": "EmuPC-release-v2.0.9",
+      "caption": "EmuPC 2.0.9 is available.",
+      "date": "2026-12-08T04:19:51Z",
+      "tintColor": "#AF52DE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.0.9"
+    }
+  ]
+}

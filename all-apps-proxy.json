@@ -942,6 +942,30 @@
       ]
     },
     {
+      "name": "EmuPC",
+      "bundleIdentifier": "io.github.emupc.EmuPC",
+      "developerName": "EmuPC",
+      "subtitle": "Play the Windows games you own",
+      "localizedDescription": "Run Windows games from Steam, GOG, Epic, EA, itch.io, or Amazon Games on iPhone and iPad through FEX-Emu, Wine, and Metal. Play with a controller, touch controls, or keyboard and mouse; JIT is required.",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/home-phone-r.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/game-card-phone-r.webp"
+      ],
+      "tintColor": "#AF52DE",
+      "category": "games",
+      "versions": [
+        {
+          "version": "2.0.9",
+          "date": "2026-12-08T04:19:51Z",
+          "localizedDescription": "## New in 2.0.9\n\n- **Mods:** a new **Mods** tab finds mods for the games in your library on Thunderstore, the Hollow Knight community's mod list and Steam Workshop. **Get** adds a mod and everything it needs, such as BepInEx. Turn mods on and off or remove them, and the game's own files come back. Adult and outdated mods are hidden, and Hollow Knight files are checked against the list's checksums.\n- **Your own mod files:** add a .zip, .7z, .dll or folder to any game (Game details › Mods, or the Mods tab). EmuPC puts it in the right folder and keeps any file it replaces.\n- **Play with friends:** import a profile code from r2modman or the Thunderstore Mod Manager (Export profile as code) to get the same mods, versions and settings as your friend.\n- **With a controller:** Mods is on the Home row, in the Xbox button menu and on each game's page. A gets or turns a mod on/off, X removes it (or pastes a copied friend's code on Get mods), Y changes the sort.\n\nMods are new: if one doesn't load in a game, please open an issue with the game, the mod and the log. Keep mods out of online games with anti-cheat.\n\nInstall it over your current EmuPC to keep your games and settings. AltStore and SideStore users get it from the EmuPC source.\n\nSHA-256: `d714dce1612840754f8cfc60d734a92035639f859edf5f52d71f52a6347e9650`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.0.9/EmuPC-2.0.9.ipa",
+          "size": 181372560,
+          "minOSVersion": "17.0"
+        }
+      ]
+    },
+    {
       "name": "Erosion-CN",
       "bundleIdentifier": "com.jbdotparty.Erosion",
       "developerName": "Kianuni",
@@ -1406,12 +1430,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.22-release",
-          "buildVersion": "23",
-          "date": "2026-12-11T08:14:49Z",
-          "localizedDescription": "### 更新内容\n\n- **Telegram 三端增强**：新增 `t.me` 应用内深链路由、TDLib / MTProto 大视频直连、内置看图体验，并为桌面端补齐 Telegram 频道入口。\n- **Android TV 端重构与优化**：对齐 PC 端 Obsidian Cinema 风格（悬浮展开导航栏、全宽影院级 Hero、3-Tab 工作台），补齐 TV 端 18+ 成人片源开关，修复边缘挤压/竖排文字/切换闪黑与列表渲染卡顿问题。\n- **视频后台 / 息屏播放（#123）**：iOS 与 Android 片源/播放器设置新增「后台与息屏播放」开关，开启后锁屏或切到后台可继续音频播放，返回前台自动恢复画面。\n- **iOS 听书后台持续播放（#121）**：统一插件听书与 Legado 有声书引擎，关闭全屏听书页后音频在后台继续播放，底部展示全局迷你播放条。\n- **iOS 顶栏/底栏双击回顶（#122）**：在根页面再次点击当前已选中的底部 Tab 时平滑滚动回顶部，不触发刷新、不中断媒体播放。\n- **音乐音量记忆与专辑/歌单搜索（#117）**：修复 Windows/Desktop 音乐音量重启重置为 100% 的问题；Desktop 音乐页新增专辑歌单视图与歌单内搜索，iOS 歌单详情新增歌曲搜索。\n- **Android 导航修复**：修复从「我的」进入「小说」后再点底部「我的」无法返回的问题，并兼容关闭底部「小说」入口时的二级页返回。\n\n---\n- **iOS**：包内版本 1.0.22 build 23（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.22-android（versionCode 122）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：2d87f79239e56b04b74d8292483f187935a72d17\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/48737075471",
-          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.22-release/STV-1.0.22b23-unsigned.ipa",
-          "size": 60982156,
+          "version": "1.0.23-release",
+          "buildVersion": "24",
+          "date": "2026-12-12T06:49:46Z",
+          "localizedDescription": "### 更新内容\n\n- **音乐板块界面与多端布局升级**：融合极简动效设计与 iDuanJu 全局调色板，重构 iOS / iPadOS 与 PC 桌面端音乐首页、顶栏胶囊导航、心情分类网格及迷你/全屏播放器布局，消除 iPad / macOS 双侧边栏拥挤问题。\n- **在线歌单搜索全端接入（#130）**：在插件规范新增可选 `searchPlaylists` 能力，iOS、Android 与 PC 桌面端同步支持在线歌单搜索与歌单详情浏览。\n- **PC 桌面端 HEIC / HEIF 封面转码兼容**：本地媒体代理自动识别 HEIC / HEIF 及字节动态封面并转为 PNG 输出，解决不支持 HEIC 解码的电脑系统封面无法显示的问题。\n- **弹幕大字号、7 档速度与移动端防掉帧优化**：\n  - 全端扩展弹幕字号上限与快捷预设（iOS / iPadOS 最高 `240% / 38pt`，Android 手机/平板/TV 最高 `250% / 40sp`，PC 桌面端 `12–52px` 且解除 `280px` 弹幕区域高度硬上限），统一提供 7 档滚动速度（超慢至飞速）。\n  - Android TV 新增遥控器专属「弹幕设置」侧边面板（支持实时预览）与「我的 → 电视弹幕偏好」全局入口。\n  - iOS 重构为原生 `CADisplayLink`（60/120Hz ProMotion）+ `CALayer` 对象池 + `CGImage` 精灵缓存渲染；Android 引入 `ImageBitmap` 精灵缓存、VSync 单调插值时钟与后台线程排布；PC 桌面端改用 `ValueNotifier` 直驱重绘与 `TextPainter` 缓存，显著减少掉帧卡顿。\n- **iOS 隐私锁与细节修复（#126）**：修复后台重锁后「继续观看」列表未立即刷新隐藏的问题。\n\n---\n- **iOS**：包内版本 1.0.23 build 24（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.23-android（versionCode 123）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：a4481075f726f271e0c8454e1d4c2f1641150c2c\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/48940725680",
+          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.23-release/STV-1.0.23b24-unsigned.ipa",
+          "size": 61310730,
           "minOSVersion": "16.0"
         }
       ]
@@ -1460,11 +1484,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.1.9",
-          "date": "2026-12-08T09:08:42Z",
-          "localizedDescription": "### 新增\n\n- 新增多声道输出：片源带 5.1 / 7.1 声轨时保留原始声道布局，不再混成双声道。证书签名安装时把 bundle id（标识符）改为证书 id，或者直接用 AltStore 等自签，才能够使用耳机的空间音频\n\n### 优化\n\n- 超分辨率改用计算着色器，线条修复在相同档位下开销更低；效率档与质量档的含义不变\n- 重新分配解复用缓存：常规档前向缓存从 1500 MiB 降到 192 MiB，另给 64 MiB 后向缓存；低内存档前向缓存从 2 MiB 升到 16 MiB，后向 4 MiB。慢速源不再一停一停，也不容易撞 iOS 内存上限\n- 弹幕解析与渲染移出主线程，弹幕量大时拖动进度条和切换菜单不再卡顿；登录后注入 Cookie 改为并发写入，站点多时等待明显变短\n- 推荐页轮播卡片的尺寸在封面全部解码完之前按占位比例计算，不再随每张图加载完跳一次；占位比例调整为 3:4，定形时几乎看不出位移\n\n### 修复\n\n- 修复横屏退出全屏时先转竖屏再转回横屏的抖动：改为按退出那一刻的设备方向判断，设备竖着才转竖屏，横着或平放保持横屏；全屏期间开关方向锁定也能正确处理\n- 修复快速切集后被历史续播改回原来那一集\n- 修复弹幕在切换播放倍速时回跳抽搐\n- 修复结尾 5 秒内退出时历史进度被清零：历史页进度条和「已看完」状态恢复准确，下次起播仍从头开始\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n**交流群：** <https://t.me/kazumiswift>",
-          "downloadURL": "https://gh-proxy.com/https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.9/Kazumi_ios_v3.1.9_no_sign.ipa",
-          "size": 21430046,
+          "version": "3.1.10",
+          "date": "2026-12-12T07:24:26Z",
+          "localizedDescription": "### 新增\n\n- 播放设置新增「手势设置」分组：双击快进/快退时长、双击播放/暂停、长按倍速播放、横向滑动调整进度、竖向滑动调音量和亮度都能单独开关，快进与倍速还多一个「关闭」档。默认行为不变，这些开关一并进入设置备份\n- 支持用 POST 等方式取播放列表的站点：这类 m3u8 拿不到可重放的地址，改为把内容存成临时列表再播放，起播和下载都能走通；规则 API 级别提升到 10\n- 下载分片改走后台会话：退到后台或锁屏时下载继续，单片停滞 60 秒才判超时重试\n\n### 优化\n\n- 播放页的弹幕设置、弹幕检索、投屏、一起看、播放信息改成右侧滑入的深色玻璃抽屉，与选集面板同一套观感；关闭按钮统一成右上角的 X，打开弹幕设置和弹幕检索不再自动暂停\n- 播放信息里的媒体地址移到顶部，点击即可复制\n- 弹幕输入改到键盘上方的附件栏，键盘弹起时画面不再缩小、不再被挤矮\n- 定时关闭到点后暂停并退出播放页，不再留在页面上\n- 推荐页刷新改成跟随季度和事件：热门番组每次冷启动拉一次最新清单，本季新番、综合排名与收藏榜进入新季度才重拉，不再按固定天数过期\n- 骨架屏只呼吸一次，并响应「减弱动态效果」，不再无限循环\n- 加载提示整块加阴影，纯白画面上也看得清\n- 轮播卡片的占位比例改回 2:3，与货架瓷砖一致\n- 横屏进出全屏改为点下立刻按目标尺寸重建一次，画面跟着转场连续放大，不再等转场落定后才跳一下\n- 推荐页货架封面改为延伸到右侧竖栏下方，不再在竖栏前被截断\n\n### 修复\n\n- 修复转屏那一下误判卡住、误报正在跳转而闪加载圈：现在要连续几拍异常才亮圈，真实卡顿仍会提示\n- 修复本地视频显示虚假的下载网速\n- 修复已播与总集数把 OP/ED/SP 也算进去：时间表卡片、番剧详情页和收藏库统一只数本篇\n- 修复截屏闪光一直没真正显示出来\n- 修复锁上画面后解锁按钮只闪一下就消失：现在单独浮现 1.2 秒，点画面重新计满\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n**交流群：** <https://t.me/kazumiswift>",
+          "downloadURL": "https://gh-proxy.com/https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.10/Kazumi_ios_v3.1.10_no_sign.ipa",
+          "size": 21486513,
           "minOSVersion": "26.0"
         }
       ]
@@ -1560,11 +1584,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.73",
-          "date": "2026-12-11T23:51:31Z",
-          "localizedDescription": "### 新功能\n\n- 听视频页重做成音乐播放器的样子：\n  - 封面为主，底色取自封面；宽窗口分两栏。\n  - 一行播放控制：顺序、上一首、播放暂停、下一首、待播；倍速、歌词、AirPlay、定时关闭收在下面一行。\n  - 从视频页、番剧页进入时由播放画面放大过来（iOS 26 及以上的手机宽度）。\n- 竖屏视频左滑进入 UP 主的视频后，会从下方弹出 TA 的投稿列表：\n  - 双列卡片，正在播放的那条有标记，打开时停在它上面。\n  - 点一条直接跳过去播放；之后点顶部「…的更多投稿」可以再打开。\n- 长按倍速时可以下滑锁定倍速（设置 › 播放器 › 播放倍速，默认关闭）：\n  - 长按时底部出现「拖动到此处锁定倍速」，拖进去松手就锁定，不用一直按着。\n  - 点「取消」，或再长按拖进去松手，恢复原倍速；换视频或手动改倍速也会解除。\n  - 竖屏和普通播放器都能用。\n- 换主题有了过渡动画：新主题从点的位置以圆形展开。\n- 主题商店：\n  - 「获取」会显示下载进度，下载完按钮变成「应用」，点了才生效。\n  - 去掉了「只下载，先不使用」。\n- 动态页顶部的投稿、番剧、专栏分类可以隐藏（设置 › 动态设置 › 顶部分类）。\n\n### 改进\n\n- 竖屏视频上下滑动更灵敏：慢一点的竖滑不会再被吞掉。\n- 竖屏点评论，评论区立刻跟着升起，不再顿一下。\n- 主题页和主题商店滚动更流畅；商店卡片直接显示主题的头图。\n- 主题商店在连不上 jsDelivr 主域名的网络下，会换其他节点下载主题包和图片。\n- 空间页等页面右上角的按钮进页面时就在，跟着系统的玻璃过渡出现，不再闪出来。\n- 屏蔽动态关键词、空降助手地址这类文字输入去掉了保存按钮，编辑结束即生效。\n- 空降助手不再内置服务器：公共服务已停止，默认留空，可以填自己的地址。\n\n### 修复\n\n- 竖屏视频评论区：\n  - 从楼中楼手势返回，评论区不再变暗闪一下。\n  - 点发评论按钮，按钮不再消失、键盘收回后又闪出来。\n  - 楼中楼的「按时间 / 按热度」排版对齐了。\n  - 点进空间页和返回时不再闪出错乱的布局。\n  - 去掉了下拉刷新。\n- 用了主题时，底栏图标偶尔先闪一下系统图标再变回主题图标。\n- 竖屏视频偶尔有画面没声音、要划走再回来才有声（#42）：播放器发现这种情况会自己恢复一次。真正的原因还没确认，更新后仍遇到请反馈。\n- 听视频的 0.75× 和 1.25× 之前会被记成 0.8× 和 1.3×。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.73/LiLite-1.0.73-unsigned.ipa",
-          "size": 38424180,
+          "version": "1.0.74",
+          "date": "2026-12-12T07:43:58Z",
+          "localizedDescription": "### 新功能\n\n- Agent 模式向所有登录账号开放（我的 › Agent 模式）：\n  - 填自己的模型 API Key 使用：DeepSeek、OpenAI、Google Gemini、Anthropic Claude，或自定义的兼容接口。Key 存在本机钥匙串，模型配置和会话按账号分开。\n  - 用一句话让它帮你：搜视频、看视频信息和评论、整理收藏和稍后再看、看消息和动态、调整轻哩的设置，也能打开网页读内容。\n  - 两种模式：「自动模式」下点赞、收藏这类能撤回的操作直接执行，发评论、发动态等会先问你；「YOLO 模式」全部直接执行。\n  - 长任务在底栏上方显示进度；iOS 26 及以上切到后台也会继续，锁屏和灵动岛显示进度，做完发通知。\n  - 回复里的视频、评论链接在轻哩内打开，保留播放进度和评论定位。\n  - 技能与个性化：可以导入技能和角色卡，设置称呼与偏好；内置主题制作技能，能让它帮你做主题，并在本机管理做好的主题。\n- 消息提醒（设置 › 通知 › 消息推送）：\n  - iOS 安排后台刷新时，轻哩直接向 B 站查询未读消息并发出本地通知，不经过轻哩的服务器。\n  - 提醒可能延迟，低电量模式下可能暂停；从后台划掉轻哩后要重新打开才能继续。\n  - 为了锁屏时也能查询，当前账号的 SESSDATA 会单独存一份在本机钥匙串，关闭后删除。\n\n### 改进\n\n- 评论回复详情页（点「共 N 条回复」进入）：\n  - 推入时不再掉帧。\n  - 返回手势跟手：页面和手指对齐，松手按速度滑出或弹回。\n  - 竖屏评论抽屉和 iPad / Duo 的右侧评论栏也一样（右侧栏还没在真机上试过）。\n- 竖屏评论区的「简介 / 评论」切换：下划线跟着手指滑动，过半就切换，不再等页面停稳才动。\n- 竖屏左滑进 UP 主的视频后弹出的投稿列表改成白底，和评论区一致。\n\n### 修复\n\n- 视频页评论区：在回复详情里往上翻、播放器收成「继续播放」后返回，下面的评论不再空出一大片，返回后也停在收起的位置，不会跳回去。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.74/LiLite-1.0.74-unsigned.ipa",
+          "size": 38807774,
           "minOSVersion": "17.0"
         }
       ]
@@ -1790,11 +1814,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.6.0",
-          "date": "2026-12-05T12:37:23Z",
-          "localizedDescription": "## English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\n\n### MeloX Website\n\nVisit the [MeloX website](https://melox.luoxe.cn/) for project information and the latest news.\n\n### Downloads\n\n- `MeloX-iOS-unsigned.ipa`: unsigned iOS package containing the Apple Watch app\n- `MeloX-iOS-no-watch-unsigned.ipa`: unsigned package for iPhone and iPad only\n\n### Installation\n\nSign the IPA you choose before installing it.\n\n### Build Information\n\n- Version: `v1.6.0`\n- Commit: `8dc1142308582a4e26e11598bd0d26e6418365a9`\n- Build: `188`\n\n## 简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\n\n### MeloX 官网\n\n访问 [MeloX 官网](https://melox.luoxe.cn/) 了解项目与最新动态。\n\n### 下载说明\n\n- `MeloX-iOS-unsigned.ipa`：包含 Apple Watch App 的 iOS 未签名安装包\n- `MeloX-iOS-no-watch-unsigned.ipa`：仅供 iPhone 和 iPad 使用的未签名安装包\n\n### 安装说明\n\n请选择所需的 IPA，签名后安装。\n\n### 版本信息\n\n- 版本：`v1.6.0`\n- Commit：`8dc1142308582a4e26e11598bd0d26e6418365a9`\n- 构建编号：`188`\n\n## What's New / 更新内容\n\n## 简体中文\n\n- 增加了仅含 iPhone 和 iPad 应用的 IPA，可在 CI 构建和 GitHub Release 中与含 Apple Watch 应用的版本按需选择\n- 增加了网易云音乐扫码和短信验证码登录，可切换到官方网页继续登录\n- 增加了独立的音乐插件源设置，支持 QQ 音乐扫码登录和插件提供的网页登录，搜索与播放可沿用已登录的账号\n- 增加了首页、音乐库和底部标签栏的独立显示开关与排序，同一页面可在多处显示，首页的推荐也可隐藏或移动\n- 增加了歌单、排行榜和专辑曲目列表的封面展示，封面与序号并排显示，可在通用设置中关闭\n- 增加了锁屏全屏封面，可在系统播放设置中开启。支持网易云动态封面，没有动态素材时显示静态封面（感谢 @Hurt-In-Dream）\n- 增加了锁屏和控制中心的歌曲收藏按钮，可收藏或取消收藏当前播放的网易云歌曲\n- 增加了播放器内的 AirPlay 输出选择，连接 AirPlay 设备时歌词会按系统报告的输出延迟自动对齐\n- 增加了对第三方开源歌词库 MelismaKit 的支持，可在歌词外观设置中启用。支持逐字高亮、暂停时查看歌词，以及点按跳转时的逐行跟随动画。开启歌词模糊时，自动换行会同时虚化上一句的原文和翻译\n- 增加了播放器外观中的背景渲染画质选项，可在自动、高、标准和低之间选择以平衡观感与续航\n- 修复了 iPad 播放器歌词栏边缘裁掉间奏圆点和逐字高亮的问题\n- 修复了 iPad 常规宽度下从侧栏或顶部标签打开搜索时页面空白的问题\n- 修复了 iPad 底部迷你播放器在旋转屏幕或调整窗口大小时，歌曲可能从头播放的问题\n- 修复了私人漫游只播放首批歌曲的问题。播放到队尾或向下浏览队列时会继续获取推荐\n- 修复了点击音乐插件源的信息按钮后，详情页可能立即关闭的问题\n- 修复了 QQ 音乐插件搜索提示 UNAVAILABLE 的问题。主搜索不可用时，会显示 QQ 音乐搜索建议中的匹配歌曲\n- 修复了逐字强调时歌词字体容易抖动，以及点按歌词跳转时有时缺少相邻歌词依次跟随动画的问题\n- 优化了歌词滚动与换行动效的流畅度，减少进度同步和逐帧渲染带来的卡顿\n- 优化了 Apple Music、流光和模糊封面背景的性能与功耗，预烘焙背景模糊并按系统电量与温控自动调整渲染负载\n\n## English\n\n- Added an iPhone and iPad only IPA to CI builds and GitHub Releases alongside the IPA that includes the Apple Watch app\n- Added QR code and SMS sign-in for NetEase Cloud Music, with the official website available as an alternative\n- Added dedicated Music Sources settings with QR and web sign-in. Search and playback use the account signed in to each source, including QQ Music\n- Added independent visibility and ordering for pages in Home, Library, and the tab bar. Pages can appear in multiple locations, and For You can be moved or hidden on Home\n- Added artwork alongside track numbers in playlists, charts, and albums, with an option to hide it in General settings\n- Added optional full-screen Lock Screen artwork with animated NetEase covers and a static fallback (thanks to @Hurt-In-Dream)\n- Added a Lock Screen and Control Center button to favorite or unfavorite the current NetEase song\n- Added an AirPlay route picker to the player and automatic lyric timing compensation for AirPlay output latency\n- Added the third-party open-source MelismaKit renderer in Lyrics Appearance, with word-by-word highlighting, lyrics visible while paused, and cascading line motion when tapping a lyric. With lyric blur enabled, the previous line and its translation blur together as playback moves on\n- Added a Background Render Quality option in Player Appearance (Automatic, High, Standard, Low) to balance visual detail and battery life\n- Fixed clipped interlude dots and word highlights at the edge of the iPad lyrics panel\n- Fixed a blank Search page when opened from the sidebar or top tab bar on iPad\n- Fixed songs sometimes restarting when rotating an iPad or resizing its window with the mini player visible\n- Fixed Personal FM stopping after its first batch. Playing to the end or scrolling down the queue fetches more recommendations\n- Fixed music source details sometimes closing immediately after tapping the Info button\n- Fixed QQ Music searches failing with UNAVAILABLE. When the main search is unavailable, matching tracks are retrieved from QQ Music search suggestions\n- Fixed text jitter during word-by-word emphasis and cases where tapping a lyric to seek skipped the cascading follow animation\n- Improved lyrics scrolling and animation smoothness with steadier playback timing and lighter per-frame rendering\n- Improved performance and power efficiency for Apple Music, Flowing Light, and Blurred Artwork backgrounds with pre-baked blur, bounded GPU rendering, and adaptive frame rates",
-          "downloadURL": "https://gh-proxy.com/https://github.com/youshen2/MeloX/releases/download/v1.6.0/MeloX-iOS-unsigned.ipa",
-          "size": 34402925,
+          "version": "1.6.1",
+          "date": "2026-12-12T07:52:42Z",
+          "localizedDescription": "## English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\n\n### MeloX Website\n\nVisit the [MeloX website](https://melox.luoxe.cn/) for project information and the latest news.\n\n### Downloads\n\n- `MeloX-iOS-unsigned.ipa`: unsigned iOS package containing the Apple Watch app\n- `MeloX-iOS-no-watch-unsigned.ipa`: unsigned package for iPhone and iPad only\n\n### Installation\n\nSign the IPA you choose before installing it.\n\n### Build Information\n\n- Version: `v1.6.1`\n- Commit: `0b5ee73a9d0adfc4e35620059c90db033efa0460`\n- Build: `199`\n\n## 简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\n\n### MeloX 官网\n\n访问 [MeloX 官网](https://melox.luoxe.cn/) 了解项目与最新动态。\n\n### 下载说明\n\n- `MeloX-iOS-unsigned.ipa`：包含 Apple Watch App 的 iOS 未签名安装包\n- `MeloX-iOS-no-watch-unsigned.ipa`：仅供 iPhone 和 iPad 使用的未签名安装包\n\n### 安装说明\n\n请选择所需的 IPA，签名后安装。\n\n### 版本信息\n\n- 版本：`v1.6.1`\n- Commit：`0b5ee73a9d0adfc4e35620059c90db033efa0460`\n- 构建编号：`199`\n\n## What's New / 更新内容\n\n## 简体中文\n\n- 增加了播放页悬浮窗歌词按钮的显示开关，隐藏后可将投送按钮从音量条右侧移到该位置\n- 增加了悬浮窗歌词背景不透明度设置，可将歌词背景调至透明，画中画窗口的实际底色取决于系统\n- 增加了歌曲和专辑的 🅴 标志，方便在搜索、曲目列表和播放页区分露骨内容版本\n- 修复了网易云音乐登录二维码失效的问题\n- 修复了歌曲播放结束或切歌后，听歌时长未正确上报到网易云音乐的问题\n- 修复了自上传且未匹配网易云曲库的网盘歌曲无法显示内嵌歌词的问题\n- 修复了大歌单随机播放容易重复开场的问题。网易云歌曲按云端顺序播放，起点会避开最近听过的歌曲，收藏歌曲页也可直接随机播放\n- 优化了 MelismaKit 歌词的排版和滚动效果，长按歌词可直接分享选中的句子（感谢 @kmgcc）\n- iOS 默认开启 MelismaKit 歌词渲染，保留已保存的开关设置\n\n## English\n\n- Added an option to hide the Floating Lyrics button in the player and move AirPlay from the volume slider to its place\n- Added a background opacity slider for floating lyrics. The lyrics background can be fully transparent, while the system controls the Picture in Picture window backdrop\n- Added an 🅴 badge to distinguish explicit songs and albums in search results, track lists and the player\n- Fixed invalid QR codes when signing in to NetEase Cloud Music\n- Fixed listening time reporting to NetEase Cloud Music when a track finishes or is skipped\n- Fixed missing embedded lyrics for Cloud Drive uploads without a matching NetEase catalog track\n- Fixed repetitive openings when shuffling large playlists. NetEase tracks follow the cloud order, starting past recently played songs. Shuffle is also available in Liked Songs\n- Improved MelismaKit lyrics layout and scrolling. Touch and hold a line to share it (thanks to @kmgcc)\n- MelismaKit is now enabled by default on iOS. Your saved preference is preserved",
+          "downloadURL": "https://gh-proxy.com/https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-unsigned.ipa",
+          "size": 34588870,
           "minOSVersion": "26.0"
         }
       ]
@@ -2975,11 +2999,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.0.4",
-          "date": "2026-12-07T12:02:59Z",
-          "localizedDescription": "- 新增：聊天彩蛋，修改已有彩蛋和新建彩蛋的关键词、有效期、掉落图片（支持动图）、数量和动画样式，可一键还原官方配置\n- 优化：换启动图时可以从相册或「文件」选图\n- 修复：iOS 26 上导出格式等选择框指向页面顶部，没有指向点的按钮",
-          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/WCLab/releases/download/v1.0.4/WCLab_1.0.4.ipa",
-          "size": 993354,
+          "version": "2.0",
+          "date": "2026-12-12T07:46:04Z",
+          "localizedDescription": "- 新增：hotd0g 利用链，**无需 App Group**，自签名 / 没有 Group 的证书也能读写微信容器\r\n- 调整：侧载支持范围按上游 hotd0g 的说明为 **iOS 15.0 – 27.3 RC**\r\n- 新增：关于页「利用链」切换（hotd0g / worse_query），默认 hotd0g。\r\n- 新增：英 / 繁 / 简 / 越 四种语言的 README",
+          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/WCLab/releases/download/v2.0/WCLab_2.0.ipa",
+          "size": 1133788,
           "minOSVersion": "16.0"
         }
       ]
@@ -3212,6 +3236,61 @@
   ],
   "news": [
     {
+      "appID": "moye.MeloX",
+      "title": "MeloX 1.6.1 · 12 Dec 2026",
+      "identifier": "MeloX-release-v1.6.1",
+      "caption": "MeloX 1.6.1 is available.",
+      "date": "2026-12-12T07:52:42Z",
+      "tintColor": "#E04030",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MeloX/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/youshen2/MeloX/releases/tag/v1.6.1"
+    },
+    {
+      "appID": "com.huami.wclab",
+      "title": "WCLab 2.0 · 12 Dec 2026",
+      "identifier": "WCLab-release-v2.0",
+      "caption": "WCLab 2.0 is available.",
+      "date": "2026-12-12T07:46:04Z",
+      "tintColor": "#00C060",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0"
+    },
+    {
+      "appID": "com.liuliuya.PiliNative",
+      "title": "LiLite 1.0.74 · 12 Dec 2026",
+      "identifier": "LiLite-release-v1.0.74",
+      "caption": "LiLite 1.0.74 is available.",
+      "date": "2026-12-12T07:43:58Z",
+      "tintColor": "#14C8F5",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.74"
+    },
+    {
+      "appID": "com.linkpass.kazumi",
+      "title": "Kazumi-Swift 3.1.10 · 12 Dec 2026",
+      "identifier": "Kazumi-Swift-release-v3.1.10",
+      "caption": "Kazumi-Swift 3.1.10 is available.",
+      "date": "2026-12-12T07:24:26Z",
+      "tintColor": "#45A992",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi-Swift/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.1.10"
+    },
+    {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.0.23-release · 12 Dec 2026",
+      "identifier": "i短剧-release-v1.0.23-release",
+      "caption": "i短剧 1.0.23-release is available.",
+      "date": "2026-12-12T06:49:46Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.23-release"
+    },
+    {
       "appID": "com.coolapk.desktop",
       "title": "CoolapkDesktop 1.51.2 · 12 Dec 2026",
       "identifier": "CoolapkDesktop-release-v1.51.2",
@@ -3243,17 +3322,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
       "notify": true,
       "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.2"
-    },
-    {
-      "appID": "com.liuliuya.PiliNative",
-      "title": "LiLite 1.0.73 · 11 Dec 2026",
-      "identifier": "LiLite-release-v1.0.73",
-      "caption": "LiLite 1.0.73 is available.",
-      "date": "2026-12-11T23:51:31Z",
-      "tintColor": "#14C8F5",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.73"
     },
     {
       "appID": "com.rayc.cilicili",
@@ -3331,17 +3399,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
       "notify": true,
       "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.0-462"
-    },
-    {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.0.22-release · 11 Dec 2026",
-      "identifier": "i短剧-release-v1.0.22-release",
-      "caption": "i短剧 1.0.22-release is available.",
-      "date": "2026-12-11T08:14:49Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.22-release"
     },
     {
       "appID": "com.duke486.pixez.ipad",
@@ -3553,15 +3610,15 @@
       "url": "https://github.com/iam567/rich4-renew-app/releases/tag/v1.4.2"
     },
     {
-      "appID": "com.linkpass.kazumi",
-      "title": "Kazumi-Swift 3.1.9 · 08 Dec 2026",
-      "identifier": "Kazumi-Swift-release-v3.1.9",
-      "caption": "Kazumi-Swift 3.1.9 is available.",
-      "date": "2026-12-08T09:08:42Z",
-      "tintColor": "#45A992",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi-Swift/images/news.webp",
+      "appID": "io.github.emupc.EmuPC",
+      "title": "EmuPC 2.0.9 · 08 Dec 2026",
+      "identifier": "EmuPC-release-v2.0.9",
+      "caption": "EmuPC 2.0.9 is available.",
+      "date": "2026-12-08T04:19:51Z",
+      "tintColor": "#AF52DE",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
       "notify": true,
-      "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.1.9"
+      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.0.9"
     },
     {
       "appID": "com.twindesk.ios",
@@ -3606,17 +3663,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi/images/news.webp",
       "notify": true,
       "url": "https://github.com/Predidit/Kazumi/releases/tag/2.4.9"
-    },
-    {
-      "appID": "com.huami.wclab",
-      "title": "WCLab 1.0.4 · 07 Dec 2026",
-      "identifier": "WCLab-release-v1.0.4",
-      "caption": "WCLab 1.0.4 is available.",
-      "date": "2026-12-07T12:02:59Z",
-      "tintColor": "#00C060",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/huami1314/WCLab/releases/tag/v1.0.4"
     },
     {
       "appID": "com.google.ios.youtube",
@@ -3705,17 +3751,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mornye/images/news.webp",
       "notify": true,
       "url": "https://github.com/mornyeapp/Mornye/releases/tag/v5.5.1"
-    },
-    {
-      "appID": "moye.MeloX",
-      "title": "MeloX 1.6.0 · 05 Dec 2026",
-      "identifier": "MeloX-release-v1.6.0",
-      "caption": "MeloX 1.6.0 is available.",
-      "date": "2026-12-05T12:37:23Z",
-      "tintColor": "#E04030",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MeloX/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/youshen2/MeloX/releases/tag/v1.6.0"
     },
     {
       "appID": "com.kdt.livecontainer",

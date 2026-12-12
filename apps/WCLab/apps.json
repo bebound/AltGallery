@@ -21,11 +21,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.0.4",
-          "date": "2026-12-07T12:02:59Z",
-          "localizedDescription": "- 新增：聊天彩蛋，修改已有彩蛋和新建彩蛋的关键词、有效期、掉落图片（支持动图）、数量和动画样式，可一键还原官方配置\n- 优化：换启动图时可以从相册或「文件」选图\n- 修复：iOS 26 上导出格式等选择框指向页面顶部，没有指向点的按钮",
-          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v1.0.4/WCLab_1.0.4.ipa",
-          "size": 993354,
+          "version": "2.0",
+          "date": "2026-12-12T07:46:04Z",
+          "localizedDescription": "- 新增：hotd0g 利用链，**无需 App Group**，自签名 / 没有 Group 的证书也能读写微信容器\r\n- 调整：侧载支持范围按上游 hotd0g 的说明为 **iOS 15.0 – 27.3 RC**\r\n- 新增：关于页「利用链」切换（hotd0g / worse_query），默认 hotd0g。\r\n- 新增：英 / 繁 / 简 / 越 四种语言的 README",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0/WCLab_2.0.ipa",
+          "size": 1133788,
           "minOSVersion": "16.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.huami.wclab",
-      "title": "WCLab 1.0.4 · 07 Dec 2026",
-      "identifier": "WCLab-release-v1.0.4",
-      "caption": "WCLab 1.0.4 is available.",
-      "date": "2026-12-07T12:02:59Z",
+      "title": "WCLab 2.0 · 12 Dec 2026",
+      "identifier": "WCLab-release-v2.0",
+      "caption": "WCLab 2.0 is available.",
+      "date": "2026-12-12T07:46:04Z",
       "tintColor": "#00C060",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/news.webp",
       "notify": true,
-      "url": "https://github.com/huami1314/WCLab/releases/tag/v1.0.4"
+      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0"
     }
   ]
 }
