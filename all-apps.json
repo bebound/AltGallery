@@ -456,12 +456,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.3.2",
-          "buildVersion": "9",
-          "date": "2026-12-10T17:38:04Z",
-          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.2+9 · 首页分区、稍后再看与专栏历史 ⛵**\n\n本次汇总自 1.3.2+8 以来的更新。首页分区随 B 站官网更新，稍后再看可以批量清理或按顺序观看。登录后打开专栏正文也会记录到云端历史。\n\n**🧭 分区与推荐**\n\n- **首页分区**按 B 站官网目录动态加载分区和顺序，使用新版分区推荐流，修复动物等分区曾出现的空列表，支持继续下滑加载。稿件缺少分区名时，分区关键词过滤会使用当前分区的名称。\n- **精选与上下滑推荐**桌面精选切换至官方桌面端使用的推荐接口。移动端分别按首页推荐卡片、精选页和普通视频菜单的入口传递推荐信息，并更新首批和续批请求。桌面首页与精选均省略微信安装状态字段。\n\n**📚 稍后再看与阅读历史**\n\n- **稍后再看**新增「一键清空」「清理已观看」和「观看全部」，标签栏与历史记录页统一。清理操作经确认后作用于整个账号列表。「观看全部」从当前标签的第一个可播放普通视频开始，按列表顺序加入队列，沿用已有自动播放和连播设置。\n- **专栏阅读历史**登录后，旧版专栏与符合条件的新版专栏在正文首次显示时写入云端历史。文集按实际打开的篇目记录。\n\n**🛠️ 搜索与播放修复**\n\n- **搜索框**在顶部搜索框使用复制、粘贴等编辑菜单时保留输入焦点。使用独立搜索页时，顶部只读入口直接打开搜索页。\n- **弹幕输入**弹窗使用播放器控件主题，修复浅色主题下通过快捷键打开弹窗时输入文字难以辨认的问题。\n- **空降助手**默认服务器更新为 `https://bsb.prts.cc`，已填写的自定义服务器地址继续生效。\n\n完整更新范围：[v1.3.2+8 → v1.3.2+9](https://github.com/CKopoer/BiliSail/compare/v1.3.2%2B8...00e2e82f01951817b275e46f5351dd10ba6008ad)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：00e2e82f01951817b275e46f5351dd10ba6008ad\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/48604458616) 中所列的来源构建产物。\n- 仅包含本次选中的平台；包旁附 SHA-256 校验文件。\n- BiliSail-1.3.2+9-release-bundle.zip 汇总本次所选平台的完整产物，包含安装包、构建信息、mux 源码归档、校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage 与 Flatpak。AppImage 基线为 Ubuntu 24.04，Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
-          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.2%2B9/BiliSail-1.3.2%2B9-ios-arm64-unsigned.ipa",
-          "size": 48763168,
+          "version": "1.3.3",
+          "buildVersion": "0",
+          "date": "2026-12-12T08:35:47Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.3+0 · 合集批量下载与点播恢复 ⛵**\n\n本次汇总自 1.3.2+9 以来的更新。下载时可以跨同一合集选择多个视频和分 P，下载完成后可以按作品浏览。点播新增过期地址刷新，并改善反复卡在缓冲时的换线。\n\n**⬇️ 下载与离线播放**\n\n- **合集批量下载** 在下载弹窗中可一次勾选同一合集的多个投稿，也可以展开多 P 投稿逐项选择。弹窗定位到当前分 P，默认只选中这一 P。其他投稿缺少分 P 信息时，可点「加载分 P」后继续选择。\n- **已完成按作品归组** 下载中心的「已完成」按合集、剧集季和多 P 投稿归组。打开作品即可按原顺序查看已下载的内容，也可以按合集名、投稿标题或分集名搜索。\n- **在线观看入口** 每个已下载版本都可以离线播放，也可以点「在线观看」直接打开对应的在线分 P 或剧集。\n\n**🛠️ 播放与交互修复**\n\n- **点播地址过期恢复** 播放中断时，如果音视频地址即将过期或媒体请求被明确拒绝，会重新获取当前分 P 或剧集的播放地址，尝试从中断处续播，并沿用原有画质、音质和倍速。每次中断最多自动恢复一次，播放稳定推进后，后续独立中断可以再次恢复。\n- **反复缓冲时切换线路** 点播多次卡在缓冲且可播放缓存持续没有增长时，会尝试切换到可用的备用线路。短暂断流仍由播放器自行重试。\n- **滚动弹幕** 修复拖动进度条后滚动弹幕可能在同一行重叠或追尾的问题。\n- **合集长标题** 鼠标悬停在播放页合集列表里被截断的标题上，可查看完整视频标题。\n\n**📖 项目文档**\n\n- **项目首页** 精简功能和下载说明，新增桌面首页、桌面播放和 Android 播放截图。\n\n完整更新范围：[v1.3.2+9 → v1.3.3+0](https://github.com/CKopoer/BiliSail/compare/v1.3.2%2B9...452abefd8239d1de5573339bd7f58e1ea970fae1)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：452abefd8239d1de5573339bd7f58e1ea970fae1\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/48952184055) 中所列的来源构建产物。\n- 仅包含本次选中的平台；包旁附 SHA-256 校验文件。\n- BiliSail-1.3.3+0-release-bundle.zip 汇总本次所选平台的完整产物，包含安装包、构建信息、mux 源码归档、校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage 与 Flatpak。AppImage 基线为 Ubuntu 24.04，Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.3%2B0/BiliSail-1.3.3%2B0-ios-arm64-unsigned.ipa",
+          "size": 48794934,
           "minOSVersion": "15.0"
         }
       ]
@@ -835,6 +835,34 @@
           "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v2.3.0/DouDuo-2.3.0-unsigned.ipa",
           "size": 22719774,
           "minOSVersion": "26.0"
+        }
+      ]
+    },
+    {
+      "name": "DSMgr",
+      "bundleIdentifier": "com.iky.dsmgr",
+      "developerName": "kuroyukihime0",
+      "subtitle": "面向 Synology NAS 的跨平台管理客户端，适配 DSM 7.3 / 7.4",
+      "localizedDescription": "DSMgr 是一款基于 Kotlin Multiplatform 与 Compose Multiplatform 构建的 Synology NAS 管理客户端，支持 Android、iOS、macOS、Windows 和 Linux，并针对 DSM 7.3 / 7.4 适配。它集中管理文件、Synology Photos、Docker 容器、下载任务、存储、套件与虚拟机，并内置 AI 运维助手。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/01_auth_light.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/02_dashboard_light.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/05_files.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/07_docker.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/09_opshub.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/14_storage.webp"
+      ],
+      "tintColor": "#1264D1",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.7.3",
+          "date": "2026-12-09T02:31:58Z",
+          "localizedDescription": "### 稳定性加固与相册细节修复\n- **全站 `BindPagerTabSync` 极端时序竞态消除**：引入 `PagerSyncTracker` 同步标记外部点击目标与来自 Pager 的回写来源，彻底消除惯性停稳瞬间点击 Tab 被弹回旧页、以及打断跨页动画继续拖拽时被反向抢占手势的问题；同步补齐 `LaunchedEffect(pagerState, selectedPage)` 与 `selectedPage >= 0` 保护。\n- **相册交互与状态一致性打磨**：\n  - **右侧时间轴滑块加固**：`TimelineEdgeScrubber` 改为 `.pointerInput(Unit)` + `try/finally` 复位 `isDragging`，避免拖动中容器高度变化导致气泡常驻；空闲态移除 26dp 单击拦截，解决 7–9 列高密度模式下最右列照片点击被误吞问题；\n  - **保留个人/共享空间各自滚动位置**：切回已缓存空间时不再强制滚回顶部，未命中缓存时在加载前调用非挂起 `requestScrollToItem(0)`，避免网络返回后打断用户滚动；\n  - **批量删除防串台与空态可下拉刷新**：批量删除期间禁止切换 Tab 并通过 `reloadSeq` 校验结果落盘；相册 3 处空态统一接入 `DsmgrEmptyState` 支持下拉刷新。",
+          "downloadURL": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.7.3/DSMgr-1.7.3.ipa",
+          "size": 18289779,
+          "minOSVersion": "15.0"
         }
       ]
     },
@@ -1430,12 +1458,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.23-release",
-          "buildVersion": "24",
-          "date": "2026-12-12T06:49:46Z",
-          "localizedDescription": "### 更新内容\n\n- **音乐板块界面与多端布局升级**：融合极简动效设计与 iDuanJu 全局调色板，重构 iOS / iPadOS 与 PC 桌面端音乐首页、顶栏胶囊导航、心情分类网格及迷你/全屏播放器布局，消除 iPad / macOS 双侧边栏拥挤问题。\n- **在线歌单搜索全端接入（#130）**：在插件规范新增可选 `searchPlaylists` 能力，iOS、Android 与 PC 桌面端同步支持在线歌单搜索与歌单详情浏览。\n- **PC 桌面端 HEIC / HEIF 封面转码兼容**：本地媒体代理自动识别 HEIC / HEIF 及字节动态封面并转为 PNG 输出，解决不支持 HEIC 解码的电脑系统封面无法显示的问题。\n- **弹幕大字号、7 档速度与移动端防掉帧优化**：\n  - 全端扩展弹幕字号上限与快捷预设（iOS / iPadOS 最高 `240% / 38pt`，Android 手机/平板/TV 最高 `250% / 40sp`，PC 桌面端 `12–52px` 且解除 `280px` 弹幕区域高度硬上限），统一提供 7 档滚动速度（超慢至飞速）。\n  - Android TV 新增遥控器专属「弹幕设置」侧边面板（支持实时预览）与「我的 → 电视弹幕偏好」全局入口。\n  - iOS 重构为原生 `CADisplayLink`（60/120Hz ProMotion）+ `CALayer` 对象池 + `CGImage` 精灵缓存渲染；Android 引入 `ImageBitmap` 精灵缓存、VSync 单调插值时钟与后台线程排布；PC 桌面端改用 `ValueNotifier` 直驱重绘与 `TextPainter` 缓存，显著减少掉帧卡顿。\n- **iOS 隐私锁与细节修复（#126）**：修复后台重锁后「继续观看」列表未立即刷新隐藏的问题。\n\n---\n- **iOS**：包内版本 1.0.23 build 24（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.23-android（versionCode 123）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：a4481075f726f271e0c8454e1d4c2f1641150c2c\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/48940725680",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.23-release/STV-1.0.23b24-unsigned.ipa",
-          "size": 61310730,
+          "version": "1.0.26-release",
+          "buildVersion": "27",
+          "date": "2026-12-12T10:13:48Z",
+          "localizedDescription": "### 更新内容\n\n- **iPhone Duo（折叠屏）与宽屏页面布局修复**：\n  - 修复 `HomeView` 横向分页 `ScrollView` 未裁剪边界导致展开态首页右侧安全区漏出下一页（「频道」页按钮与标签）的问题。\n  - 重新平衡 `ProfileView`（「我的」页）宽屏双列布局，将频道/漫画/音乐/下载/片源/插件与版本信息均分至左列，与右列外观主题、版本列表、备份迁移及维护卡片 1:1 对齐，彻底消除折叠屏及 iPad 左半屏大面积空白。\n\n---\n- **iOS**：包内版本 1.0.26 build 27（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.26-android（versionCode 126）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：7c78027457014e75b784c3d24fef4049a5b08c8f\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/48957941970",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.26-release/STV-1.0.26b27-unsigned.ipa",
+          "size": 61537895,
           "minOSVersion": "16.0"
         }
       ]
@@ -1534,11 +1562,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.1",
-          "date": "2026-12-11T14:03:53Z",
-          "localizedDescription": "### Added\n\n- **Downloads**: a separate download quality (by default the playback quality), and songs NetEase won't let you download can come from your enabled audio sources, checked before they are kept (#260, #256).\n- **Downloads**: export downloaded songs as “Artist - Title” files — to a folder on macOS, through the share sheet on iOS (#260, #256).\n\n### Fixed\n\n- **Lyrics**: after relaunching, lyrics appear right away instead of after 4–5 seconds (#254).\n- **macOS**: switches in Settings use the app's red instead of the system blue, and the Spatial Audio description uses the full row width (#258, #255).\n- **macOS**: entering or leaving a playlist no longer flickers (#258, #255).\n- **macOS**: card grids no longer break their columns when the sidebar is shown or hidden (#253).\n- **iOS**: the comments page opened from the lyrics is no longer empty, and the Personal FM, artist and podcast play buttons respond again (#258, #257, #259).\n- **iOS**: lyric lines no longer show twice at line changes, and Daily Recs no longer shows its title twice (#258, #254).\n- **iOS**: Import Source in Settings looks like the other rows, and testing a custom source right after importing it no longer reports a failure (#261).\n\n### Improved\n\n- **macOS**: the first opening of Now Playing after launch is smoother, and showing or hiding the sidebar costs less (#252, #253).\n\n---\n\n### 新增\n\n- **下载**：可以单独设置下载音质（默认跟随播放音质）；网易云不让下载的歌会从已启用的音源下载，校验通过后才保存（#260、#256）。\n- **下载**：已下载的歌曲可以导出为「歌手 - 歌名」文件，macOS 存到指定文件夹，iOS 通过分享面板（#260、#256）。\n\n### 修复\n\n- **歌词**：重新打开应用后，歌词会马上显示，不用再等 4–5 秒（#254）。\n- **macOS**：设置里的开关改用应用的红色，不再是系统蓝；「空间音频」说明会占满整行（#258、#255）。\n- **macOS**：进入或返回歌单时不再闪烁（#258、#255）。\n- **macOS**：显示或隐藏侧边栏时，卡片网格不再错位（#253）。\n- **iOS**：从歌词右滑打开的评论页不再是空的，私人漫游、歌手和播客的播放按钮可以正常点了（#258、#257、#259）。\n- **iOS**：换行时歌词不再出现重影，每日推荐的标题不再显示两遍（#258、#254）。\n- **iOS**：设置里的「导入音源」和其他行样式一致，导入后马上点「测试」也不会再报失败（#261）。\n\n### 改进\n\n- **macOS**：启动后第一次打开播放页更流畅，显示或隐藏侧边栏的开销更小（#252、#253）。",
-          "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.4.1/Kumone-iOS-0.4.1.ipa",
-          "size": 4771288,
+          "version": "0.4.2",
+          "date": "2026-12-12T09:20:32Z",
+          "localizedDescription": "### Fixed\n\n- **AutoMix**: with smart transitions on, back-to-back tracks from the same album played in order hand over gapless instead of being crossfaded, so albums made to flow from one track into the next play as intended (#263).\n\n---\n\n### 修复\n\n- **AutoMix**：开着智能过渡时，同一张专辑里按顺序相邻的两首歌改为无缝衔接，不再交叉淡入，前后连成一体的专辑能按原样听完（#263）。",
+          "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.4.2/Kumone-iOS-0.4.2.ipa",
+          "size": 4772249,
           "minOSVersion": "16.0"
         }
       ]
@@ -2747,11 +2775,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "2.3.1",
-          "date": "2026-12-06T16:37:59Z",
-          "localizedDescription": "## Swift C001APK（S001）v2.3.1\n\n> **iOS 端最好的酷安第三方客户端，没有之一**\n\n### 🏷️ 版本与提交信息\n- **Tag 版本**：`v2.3.1`\n- **Commit**：`4e27285` — 问题修复 - 修复：顶栏宽度异常 - 加入取色器，可自定义主题色 - 加入是否自动收起底栏开关 - 修复：进入内置浏览器返回后底栏消失 - 顶栏分类按钮尺寸优化\n\n\n### 📦 安装包下载与加速镜像\n- **直接下载（指定版本）**：[`Swift-C001APK-v2.3.1-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.3.1/Swift-C001APK-v2.3.1-unsigned.ipa)\n- **直接下载（固定文件名）**：[`Swift-C001APK-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.3.1/Swift-C001APK-unsigned.ipa)\n- **🚀 GitHub 代理加速下载（ghproxy）**：[`Swift-C001APK-unsigned.ipa`](https://gh-proxy.org/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.3.1/Swift-C001APK-unsigned.ipa)\n\n### 🔧 安装方式\n- **AltStore / SideStore / Sideloadly / 轻松签（ESign）**：导入 `.ipa` 并使用个人 Apple ID 或企业证书签名安装。\n- **导入[自定义源](https://gh-proxy.org/https://raw.githubusercontent.com/AsrielXuwu/swift-c001apk/main/apps.json)**\n\n\n**Full Changelog**: https://github.com/AsrielXuwu/swift-c001apk/compare/v2.3.0...v2.3.1",
-          "downloadURL": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.3.1/Swift-C001APK-v2.3.1-unsigned.ipa",
-          "size": 10563607,
+          "version": "2.5.2",
+          "date": "2026-12-12T09:51:33Z",
+          "localizedDescription": "## Swift C001APK（S001）v2.5.2\n\n> **iOS 端最好的酷安第三方客户端，没有之一**\n\n### 🏷️ 版本与提交信息\n- **Tag 版本**：`v2.5.2`\n- **Commit**：`2b3dc9a` — 问题修复/UI调整 - 顶栏横向滚动列表加入长按展开菜单 - 个人主页/话题/数码设备等详情页顶栏下方的分类栏改为竖向滚轮样式，并放入右下角，可左滑/右滑/长按/上下滑动（收起后的提示条也有相同的手势） - 用户空间长按签名可拷贝内容 - 可删除自己发布的评论/动态（长按/右上角菜单中） - 评论区/楼中楼的可跳转内容现在也可使用长按菜单，可双击复制文本 - 修复：拥有HDR的Live图，保存后丢失HDR - 修复：Live图播放的时候缩放异常 - 修复：全屏查看Gif无法单击隐藏菜单 - 修复：被删除/不存在的帖子跳转/链接复制异常 - 修复：动态详情页的堆叠图片被意外展开 - 修复：数码设备详情页切换分类后退出再进入无限加载 - 修复：部分元素间距过大 - 修复：发图片/表情异常、表情显示异常、表情分类错误，删除多余已失效表情 - 修复：评论置顶/删除评论/删除动态等功能 - 修复：评论置顶/取消置顶反复重排序/状态更新不及时 - 其他bug修复 - 更多无缝动画\n\n\n### 📦 安装包下载与加速镜像\n- **直接下载（指定版本）**：[`Swift-C001APK-v2.5.2-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.5.2/Swift-C001APK-v2.5.2-unsigned.ipa)\n- **直接下载（固定文件名）**：[`Swift-C001APK-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.5.2/Swift-C001APK-unsigned.ipa)\n- **🚀 GitHub 代理加速下载（ghproxy）**：[`Swift-C001APK-unsigned.ipa`](https://gh-proxy.org/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.5.2/Swift-C001APK-unsigned.ipa)\n\n### 🔧 安装方式\n- **AltStore / SideStore / Sideloadly / 轻松签（ESign）**：导入 `.ipa` 并使用个人 Apple ID 或企业证书签名安装。\n- **导入[自定义源](https://gh-proxy.org/https://raw.githubusercontent.com/AsrielXuwu/swift-c001apk/main/apps.json)**\n\n\n**Full Changelog**: https://github.com/AsrielXuwu/swift-c001apk/compare/v2.3.1...v2.5.2",
+          "downloadURL": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.5.2/Swift-C001APK-v2.5.2-unsigned.ipa",
+          "size": 10450528,
           "minOSVersion": "26.0"
         }
       ]
@@ -2999,11 +3027,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.0",
-          "date": "2026-12-12T07:46:04Z",
-          "localizedDescription": "- 新增：hotd0g 利用链，**无需 App Group**，自签名 / 没有 Group 的证书也能读写微信容器\r\n- 调整：侧载支持范围按上游 hotd0g 的说明为 **iOS 15.0 – 27.3 RC**\r\n- 新增：关于页「利用链」切换（hotd0g / worse_query），默认 hotd0g。\r\n- 新增：英 / 繁 / 简 / 越 四种语言的 README",
-          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0/WCLab_2.0.ipa",
-          "size": 1133788,
+          "version": "2.0.3",
+          "date": "2026-12-12T08:55:43Z",
+          "localizedDescription": "- 修复：微信容器检测顺序回到 2.0——先 LaunchServices / SpringBoardServices / LS 数据库，三条都找不到才去申请容器树逃逸兜底；27.0.1 上 0.23 秒完成，不再卡「检测中」\n- 修复：逃逸探测加了硬预算（2.5 秒）与失败后退避，任何情况下都不会把环境检测挂住",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.3/WCLab_2.0.3.ipa",
+          "size": 1138249,
           "minOSVersion": "16.0"
         }
       ]
@@ -3236,6 +3264,61 @@
   ],
   "news": [
     {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.0.26-release · 12 Dec 2026",
+      "identifier": "i短剧-release-v1.0.26-release",
+      "caption": "i短剧 1.0.26-release is available.",
+      "date": "2026-12-12T10:13:48Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.26-release"
+    },
+    {
+      "appID": "app.asxw.s001.ios",
+      "title": "Swift C001APK 2.5.2 · 12 Dec 2026",
+      "identifier": "Swift C001APK-release-v2.5.2",
+      "caption": "Swift C001APK 2.5.2 is available.",
+      "date": "2026-12-12T09:51:33Z",
+      "tintColor": "#0FC060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v2.5.2"
+    },
+    {
+      "appID": "sb.moe.kumone-ios",
+      "title": "Kumone 0.4.2 · 12 Dec 2026",
+      "identifier": "Kumone-release-v0.4.2",
+      "caption": "Kumone 0.4.2 is available.",
+      "date": "2026-12-12T09:20:32Z",
+      "tintColor": "#E05040",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kumone/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/missuo/kumone/releases/tag/v0.4.2"
+    },
+    {
+      "appID": "com.huami.wclab",
+      "title": "WCLab 2.0.3 · 12 Dec 2026",
+      "identifier": "WCLab-release-v2.0.3",
+      "caption": "WCLab 2.0.3 is available.",
+      "date": "2026-12-12T08:55:43Z",
+      "tintColor": "#00C060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.3"
+    },
+    {
+      "appID": "dev.bilisail.bilisail",
+      "title": "BiliSail 1.3.3 · 12 Dec 2026",
+      "identifier": "BiliSail-release-v1.3.3+0",
+      "caption": "BiliSail 1.3.3 is available.",
+      "date": "2026-12-12T08:35:47Z",
+      "tintColor": "#F06080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.3+0"
+    },
+    {
       "appID": "moye.MeloX",
       "title": "MeloX 1.6.1 · 12 Dec 2026",
       "identifier": "MeloX-release-v1.6.1",
@@ -3245,17 +3328,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MeloX/images/news.webp",
       "notify": true,
       "url": "https://github.com/youshen2/MeloX/releases/tag/v1.6.1"
-    },
-    {
-      "appID": "com.huami.wclab",
-      "title": "WCLab 2.0 · 12 Dec 2026",
-      "identifier": "WCLab-release-v2.0",
-      "caption": "WCLab 2.0 is available.",
-      "date": "2026-12-12T07:46:04Z",
-      "tintColor": "#00C060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0"
     },
     {
       "appID": "com.liuliuya.PiliNative",
@@ -3278,17 +3350,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi-Swift/images/news.webp",
       "notify": true,
       "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.1.10"
-    },
-    {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.0.23-release · 12 Dec 2026",
-      "identifier": "i短剧-release-v1.0.23-release",
-      "caption": "i短剧 1.0.23-release is available.",
-      "date": "2026-12-12T06:49:46Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.23-release"
     },
     {
       "appID": "com.coolapk.desktop",
@@ -3355,17 +3416,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AnimeFlow/images/news.webp",
       "notify": true,
       "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.0"
-    },
-    {
-      "appID": "sb.moe.kumone-ios",
-      "title": "Kumone 0.4.1 · 11 Dec 2026",
-      "identifier": "Kumone-release-v0.4.1",
-      "caption": "Kumone 0.4.1 is available.",
-      "date": "2026-12-11T14:03:53Z",
-      "tintColor": "#E05040",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kumone/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/missuo/kumone/releases/tag/v0.4.1"
     },
     {
       "appID": "com.github.cyrilpeng.veneranext",
@@ -3467,17 +3517,6 @@
       "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.51"
     },
     {
-      "appID": "dev.bilisail.bilisail",
-      "title": "BiliSail 1.3.2 · 10 Dec 2026",
-      "identifier": "BiliSail-release-v1.3.2+9",
-      "caption": "BiliSail 1.3.2 is available.",
-      "date": "2026-12-10T17:38:04Z",
-      "tintColor": "#F06080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.2+9"
-    },
-    {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
       "title": "CarWithin 1.1.2 · 10 Dec 2026",
       "identifier": "CarWithin-release-v1.1.2",
@@ -3575,6 +3614,17 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Suwayomi-Tsumiru/images/news.webp",
       "notify": true,
       "url": "https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v1.7.0"
+    },
+    {
+      "appID": "com.iky.dsmgr",
+      "title": "DSMgr 1.7.3 · 09 Dec 2026",
+      "identifier": "DSMgr-release-v1.7.3",
+      "caption": "DSMgr 1.7.3 is available.",
+      "date": "2026-12-09T02:31:58Z",
+      "tintColor": "#1264D1",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.7.3"
     },
     {
       "appID": "com.thm.orcaios",
@@ -3696,17 +3746,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
       "notify": true,
       "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.9"
-    },
-    {
-      "appID": "app.asxw.s001.ios",
-      "title": "Swift C001APK 2.3.1 · 06 Dec 2026",
-      "identifier": "Swift C001APK-release-v2.3.1",
-      "caption": "Swift C001APK 2.3.1 is available.",
-      "date": "2026-12-06T16:37:59Z",
-      "tintColor": "#0FC060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v2.3.1"
     },
     {
       "appID": "com.zephyr.breeze",

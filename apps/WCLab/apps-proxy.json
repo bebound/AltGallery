@@ -21,11 +21,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.0",
-          "date": "2026-12-12T07:46:04Z",
-          "localizedDescription": "- 新增：hotd0g 利用链，**无需 App Group**，自签名 / 没有 Group 的证书也能读写微信容器\r\n- 调整：侧载支持范围按上游 hotd0g 的说明为 **iOS 15.0 – 27.3 RC**\r\n- 新增：关于页「利用链」切换（hotd0g / worse_query），默认 hotd0g。\r\n- 新增：英 / 繁 / 简 / 越 四种语言的 README",
-          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/WCLab/releases/download/v2.0/WCLab_2.0.ipa",
-          "size": 1133788,
+          "version": "2.0.3",
+          "date": "2026-12-12T08:55:43Z",
+          "localizedDescription": "- 修复：微信容器检测顺序回到 2.0——先 LaunchServices / SpringBoardServices / LS 数据库，三条都找不到才去申请容器树逃逸兜底；27.0.1 上 0.23 秒完成，不再卡「检测中」\n- 修复：逃逸探测加了硬预算（2.5 秒）与失败后退避，任何情况下都不会把环境检测挂住",
+          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/WCLab/releases/download/v2.0.3/WCLab_2.0.3.ipa",
+          "size": 1138249,
           "minOSVersion": "16.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.huami.wclab",
-      "title": "WCLab 2.0 · 12 Dec 2026",
-      "identifier": "WCLab-release-v2.0",
-      "caption": "WCLab 2.0 is available.",
-      "date": "2026-12-12T07:46:04Z",
+      "title": "WCLab 2.0.3 · 12 Dec 2026",
+      "identifier": "WCLab-release-v2.0.3",
+      "caption": "WCLab 2.0.3 is available.",
+      "date": "2026-12-12T08:55:43Z",
       "tintColor": "#00C060",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/news.webp",
       "notify": true,
-      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0"
+      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.3"
     }
   ]
 }

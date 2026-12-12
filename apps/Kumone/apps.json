@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.1",
-          "date": "2026-12-11T14:03:53Z",
-          "localizedDescription": "### Added\n\n- **Downloads**: a separate download quality (by default the playback quality), and songs NetEase won't let you download can come from your enabled audio sources, checked before they are kept (#260, #256).\n- **Downloads**: export downloaded songs as “Artist - Title” files — to a folder on macOS, through the share sheet on iOS (#260, #256).\n\n### Fixed\n\n- **Lyrics**: after relaunching, lyrics appear right away instead of after 4–5 seconds (#254).\n- **macOS**: switches in Settings use the app's red instead of the system blue, and the Spatial Audio description uses the full row width (#258, #255).\n- **macOS**: entering or leaving a playlist no longer flickers (#258, #255).\n- **macOS**: card grids no longer break their columns when the sidebar is shown or hidden (#253).\n- **iOS**: the comments page opened from the lyrics is no longer empty, and the Personal FM, artist and podcast play buttons respond again (#258, #257, #259).\n- **iOS**: lyric lines no longer show twice at line changes, and Daily Recs no longer shows its title twice (#258, #254).\n- **iOS**: Import Source in Settings looks like the other rows, and testing a custom source right after importing it no longer reports a failure (#261).\n\n### Improved\n\n- **macOS**: the first opening of Now Playing after launch is smoother, and showing or hiding the sidebar costs less (#252, #253).\n\n---\n\n### 新增\n\n- **下载**：可以单独设置下载音质（默认跟随播放音质）；网易云不让下载的歌会从已启用的音源下载，校验通过后才保存（#260、#256）。\n- **下载**：已下载的歌曲可以导出为「歌手 - 歌名」文件，macOS 存到指定文件夹，iOS 通过分享面板（#260、#256）。\n\n### 修复\n\n- **歌词**：重新打开应用后，歌词会马上显示，不用再等 4–5 秒（#254）。\n- **macOS**：设置里的开关改用应用的红色，不再是系统蓝；「空间音频」说明会占满整行（#258、#255）。\n- **macOS**：进入或返回歌单时不再闪烁（#258、#255）。\n- **macOS**：显示或隐藏侧边栏时，卡片网格不再错位（#253）。\n- **iOS**：从歌词右滑打开的评论页不再是空的，私人漫游、歌手和播客的播放按钮可以正常点了（#258、#257、#259）。\n- **iOS**：换行时歌词不再出现重影，每日推荐的标题不再显示两遍（#258、#254）。\n- **iOS**：设置里的「导入音源」和其他行样式一致，导入后马上点「测试」也不会再报失败（#261）。\n\n### 改进\n\n- **macOS**：启动后第一次打开播放页更流畅，显示或隐藏侧边栏的开销更小（#252、#253）。",
-          "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.4.1/Kumone-iOS-0.4.1.ipa",
-          "size": 4771288,
+          "version": "0.4.2",
+          "date": "2026-12-12T09:20:32Z",
+          "localizedDescription": "### Fixed\n\n- **AutoMix**: with smart transitions on, back-to-back tracks from the same album played in order hand over gapless instead of being crossfaded, so albums made to flow from one track into the next play as intended (#263).\n\n---\n\n### 修复\n\n- **AutoMix**：开着智能过渡时，同一张专辑里按顺序相邻的两首歌改为无缝衔接，不再交叉淡入，前后连成一体的专辑能按原样听完（#263）。",
+          "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.4.2/Kumone-iOS-0.4.2.ipa",
+          "size": 4772249,
           "minOSVersion": "16.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "sb.moe.kumone-ios",
-      "title": "Kumone 0.4.1 · 11 Dec 2026",
-      "identifier": "Kumone-release-v0.4.1",
-      "caption": "Kumone 0.4.1 is available.",
-      "date": "2026-12-11T14:03:53Z",
+      "title": "Kumone 0.4.2 · 12 Dec 2026",
+      "identifier": "Kumone-release-v0.4.2",
+      "caption": "Kumone 0.4.2 is available.",
+      "date": "2026-12-12T09:20:32Z",
       "tintColor": "#E05040",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kumone/images/news.webp",
       "notify": true,
-      "url": "https://github.com/missuo/kumone/releases/tag/v0.4.1"
+      "url": "https://github.com/missuo/kumone/releases/tag/v0.4.2"
     }
   ]
 }
