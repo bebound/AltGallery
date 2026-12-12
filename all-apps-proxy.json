@@ -68,11 +68,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.0.4",
-          "date": "2026-12-12T12:26:58Z",
-          "localizedDescription": "## [3.0.4] - 2026-12-12\n\n### English / Improved\n- **Much smaller app.** Switched to a traditional light/dark icon set; the\n  download shrinks from about 5.3 MB to about 260 KB.\n- **Clearer home screen.** The lock switch is now **Lock cache**, with\n  preventing system write-back explained in its subtitle, and a note to\n  always unlock the cache before uninstalling the app.\n- **Detection failures now explain themselves.** If the current tone state\n  cannot be detected, the home screen shows why the switches are unavailable\n  and links straight to the log.\n- Built with the iOS 27.1 SDK.\n\n---\n\n### 中文 / 优化\n- **包体积大幅减小。** 图标换回传统浅/深图标集，安装包从约 5.3 MB 降到\n  约 260 KB。\n- **首页文案更清楚。** 锁定开关改名为**锁定缓存**，防系统写回写在开关\n  小字里，并新增注释：卸载软件前一定要先解锁缓存。\n- **检测失败有明确提示。** 无法检测当前提示音状态时，首页会说明开关为什么\n  不可用，并可直达日志。\n- 采用 iOS 27.1 SDK 构建。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/LinkPass888/AirBeep/releases/download/v3.0.4/airbeep-v3.0.4-unsigned.ipa",
-          "size": 259932,
+          "version": "3.0.5",
+          "date": "2026-12-12T16:10:52Z",
+          "localizedDescription": "## [3.0.5] - 2026-12-13\n\n### English / Improved\n- **iCloud Drive hint.** If detection fails because the carrier bookmark\n  cannot be built, the home screen now suggests opening the Files app and\n  creating any folder or file in iCloud Drive, then trying again. A standing\n  note also reminds you to make sure iCloud Drive is turned on for the\n  system Files app.\n\n---\n\n### 中文 / 优化\n- **iCloud 云盘提示。** 因 carrier bookmark 无法建立导致检测失败时，首页\n  会提示打开「文件」App，在 iCloud 云盘里随便新建一个文件夹或文件后\n  再试；下方注释常驻提醒：请确保系统「文件」App 的 iCloud 云盘处于\n  开启状态。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/LinkPass888/AirBeep/releases/download/v3.0.5/airbeep-v3.0.5-unsigned.ipa",
+          "size": 260357,
           "minOSVersion": "18.1"
         }
       ]
@@ -3073,11 +3073,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.9.61",
-          "date": "2026-12-12T14:41:36Z",
-          "localizedDescription": "> **Requires:** iOS 16.0 or later. iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 16/17/18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** a development signature (`get-task-allow`) or `com.apple.developer.siri`. On iOS 18 and iOS 27 it also needs a FileProvider carrier; iOS 16/17 reach the folders without one. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n# Worse Query Files 0.9.61\n\nhotd0g needs less than 0.9.60 said: a development signature is enough, without the Siri entitlement, and a signature without an App Group now falls back to hotd0g instead of failing the startup check. Choose Icon also takes your own images.\n\n## New\n\n- **Choose Icon from Photos or Files:** touch and hold an app → **Choose Icon…** now also offers **From Photos** and **From Files**, for apps the App Store doesn't have (sideloaded, removed, extensions). The image is cropped to its centered square and kept on the device as a 256 × 256 PNG; nothing is sent.\n\n## Changed\n\n- **No Siri entitlement needed with a development signature:** hotd0g also works with `get-task-allow`, which development profiles give. A build with neither Siri nor an App Group listed every app on iPadOS 27.0.1, signed with a paid development profile and with a free Apple ID certificate. Distribution certificates (Feather, ESign and similar) still need `com.apple.developer.siri`. 0.9.60's notes said Siri was always required.\n- **No App Group: hotd0g instead:** on iOS 26/27 the startup check failed without an App Group, although the access code already used hotd0g then. It now tries hotd0g and shows App Group as skipped when hotd0g connects (unless **Access Route** is **worse_query only**).\n- **Choose Icon has a Search button:** without results, a **Search the App Store** row runs the search, instead of only the keyboard's Search key.\n- **Quieter Log:** hotd0g logs the first granted folder and then a count every 500, instead of one line per folder (1,430 of 1,462 lines on one iPad).\n\n## Fixed\n\n- **Chosen icons show at once:** an icon picked in Choose Icon (App Store, Photos or Files) only appeared after a relaunch, because the list redrew before the old icon was dropped from the cache. The same applied to App Store icons arriving in the background.\n- **Crash Logs through hotd0g:** confirmed on iPadOS 27.0.1, where hotd0g reads `Library/Logs/CrashReporter` and the Cache Cleaner lists Crash Logs.\n\n## Credit\n\nhotd0g: Simon Münch (lostfnm), GPL-3.0-or-later. worse_query: Taj C (forcequit), GPL-3.0-or-later.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/kolbicz/WQFiles/releases/download/v0.9.61/WQFiles.ipa",
-          "size": 3725934,
+          "version": "0.9.63",
+          "date": "2026-12-12T20:11:37Z",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement. On iOS 18 and iOS 27 it needs a FileProvider carrier; iOS 15/16/17 reach the folders without one. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n# Worse Query Files 0.9.63\n\nClearer help when the Siri Shortcuts service behind hotd0g stops working, a selection toolbar that fits in every language, and a long list of fixes from a code review: restores, moves, cache cleaning, the editors and Wi-Fi Sharing.\n\n## New\n\n- **Favorites at the top:** in the new design, the Favorites heading has a menu with **Show at the Top**, which moves Favorites above Containers.\n- **Wi-Fi Sharing lockout:** wrong passwords in a row lock the browser out for longer each time, and each address can hold at most 8 connections.\n\n## Changed\n\n- **hotd0g's \"connection failed\" says what to do:** error 4097 (and the EPERM refusal from iOS 15) mean the Siri Shortcuts service isn't running or is stuck, not that the signature is wrong. The startup check, the container lists, the hotd0g Local Setup timeout and the Log now say to restart the device, or on a jailbroken device to kill `siriactionsd` (for example with CocoaTop), which starts again on the next connection (#94). The old \"refused this app\" note about signatures is gone.\n- **hotd0g fails fast:** when the service is lost mid-listing, the next folders fail at once instead of each waiting out three timeouts. The startup check logs whether the service answers.\n- **Access Route applies at once:** changing it drops the cached grants and listings, so the new route is used without restarting WQ Files.\n- **Selection toolbar with icons:** Move, Rename, Compress and Delete are icons (folder, pencil, zipper, trash can), as in the Files app. With text, long translations such as Spanish pushed Delete off the screen. VoiceOver still reads their names.\n- **Choose Icon doesn't open the keyboard:** the app name is already filled in and **Search the App Store** runs the search; dragging the list closes the keyboard. It used to cover From Photos and From Files with no way to close it.\n- **Update banner names the newest release:** with an update already known, the start screen asks again (at most every five minutes), so it no longer shows the version it found last time.\n- **Credits:** \"Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm\", tappable for both.\n- **Import Files:** when a file you import has the name of something in the folder that WQ Files can't read (a folder, or an unreadable file), the dialog offers **Keep Both** instead of overwriting it. Replacing a readable file works as before, and Import as Backup is unchanged.\n- **Unsaved edits:** Home and tapping the current tab again ask about every screen being closed that has changes, not only the top one.\n- **Faster:** after a backup, import or restore, Apps reads the backups again instead of rescanning every container; a folder is sorted once per listing instead of on every search keystroke.\n\n## Fixed\n\n- **\"worse_query only\" worked the wrong way round:** where hotd0g is the only route nothing opened, and where worse_query works it didn't keep hotd0g out.\n- **Restore:** a backup without a checklist no longer empties a part it doesn't hold (Compare likewise). Pull to refresh and Pause Scan wait while a restore, backup, clear or import runs. If a restore fails, the message says the data was put back to its state from before the restore.\n- **Moving a SQLite database:** a multi-select Move could leave the database at the destination without the rows still in its `-wal` file when that name already existed there. Now the files of a database move together or not at all.\n- **Cache cleaning:** the Cache Cleaner leaves out WQ Files' own folder and skips a folder whose identity wasn't recorded instead of emptying it by path; the Shortcuts cleaning actions only empty the folder they checked. Clear Data checks **Allow Deleting** again before each part.\n- **Plist editor:** a binary plist with shared values could expand to gigabytes when opened; values are counted first.\n- **SQLite:** text that isn't valid UTF-8 shows instead of disappearing; a database opened through `/var` can be saved, and a refused save leaves no backup behind.\n- **Syntax highlighting:** files with many blank lines no longer slow it down; long runs can be cancelled and stop after 4 seconds.\n- **Shortcuts:** Restore App Backup refuses a backup taken while the app was writing; List App Backups lists exactly what Restore App Backup accepts.\n- **iOS 15/16:** empty folders and searches show their message again (No Matches for a search), and editors show Home next to their Back button on iOS 15. On iOS 15 the app database was searched again every 32 seconds.\n- **Translations:** app and backup names, and folder and app names, were swapped in several languages; the note after \"Freed …\" sat mid-sentence in eight; the restore question in German, French, Polish and Turkish read as if the backup would be deleted.\n\n## Credit\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/kolbicz/WQFiles/releases/download/v0.9.63/WQFiles.ipa",
+          "size": 3775340,
           "minOSVersion": "26.0"
         }
       ]
@@ -3287,6 +3287,28 @@
   ],
   "news": [
     {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.63 · 12 Dec 2026",
+      "identifier": "WQ Files-release-v0.9.63",
+      "caption": "WQ Files 0.9.63 is available.",
+      "date": "2026-12-12T20:11:37Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.63"
+    },
+    {
+      "appID": "com.linkpass888.airbeep",
+      "title": "AirBeep 3.0.5 · 12 Dec 2026",
+      "identifier": "AirBeep-release-v3.0.5",
+      "caption": "AirBeep 3.0.5 is available.",
+      "date": "2026-12-12T16:10:52Z",
+      "tintColor": "#1080F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.5"
+    },
+    {
       "appID": "com.armsx2.ios",
       "title": "ARMSX2 2.6.1-nightly.20261212.1412 · 12 Dec 2026",
       "identifier": "ARMSX2-release-nightly-20261212",
@@ -3296,17 +3318,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
       "notify": true,
       "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261212"
-    },
-    {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.61 · 12 Dec 2026",
-      "identifier": "WQ Files-release-v0.9.61",
-      "caption": "WQ Files 0.9.61 is available.",
-      "date": "2026-12-12T14:41:36Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.61"
     },
     {
       "appID": "com.duke486.pixez.ipad",
@@ -3351,17 +3362,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniBaka/images/news.webp",
       "notify": true,
       "url": "https://github.com/AniBakaBaka/AniBaka/releases/tag/5.3.0+261211"
-    },
-    {
-      "appID": "com.linkpass888.airbeep",
-      "title": "AirBeep 3.0.4 · 12 Dec 2026",
-      "identifier": "AirBeep-release-v3.0.4",
-      "caption": "AirBeep 3.0.4 is available.",
-      "date": "2026-12-12T12:26:58Z",
-      "tintColor": "#1080F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.4"
     },
     {
       "appID": "com.local.STV",
