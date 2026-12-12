@@ -55,6 +55,29 @@
       ]
     },
     {
+      "name": "AirBeep",
+      "bundleIdentifier": "com.linkpass888.airbeep",
+      "developerName": "LinkPass888",
+      "subtitle": "Silence iOS call-recording disclosure tones",
+      "localizedDescription": "An iOS utility that silences the built-in call-recording disclosure tones. Original tones are backed up automatically and can be restored at any time. Requires iOS 18.1+.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/main.webp"
+      ],
+      "tintColor": "#1080F0",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "3.0.4",
+          "date": "2026-12-12T12:26:58Z",
+          "localizedDescription": "## [3.0.4] - 2026-12-12\n\n### English / Improved\n- **Much smaller app.** Switched to a traditional light/dark icon set; the\n  download shrinks from about 5.3 MB to about 260 KB.\n- **Clearer home screen.** The lock switch is now **Lock cache**, with\n  preventing system write-back explained in its subtitle, and a note to\n  always unlock the cache before uninstalling the app.\n- **Detection failures now explain themselves.** If the current tone state\n  cannot be detected, the home screen shows why the switches are unavailable\n  and links straight to the log.\n- Built with the iOS 27.1 SDK.\n\n---\n\n### 中文 / 优化\n- **包体积大幅减小。** 图标换回传统浅/深图标集，安装包从约 5.3 MB 降到\n  约 260 KB。\n- **首页文案更清楚。** 锁定开关改名为**锁定缓存**，防系统写回写在开关\n  小字里，并新增注释：卸载软件前一定要先解锁缓存。\n- **检测失败有明确提示。** 无法检测当前提示音状态时，首页会说明开关为什么\n  不可用，并可直达日志。\n- 采用 iOS 27.1 SDK 构建。",
+          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.4/airbeep-v3.0.4-unsigned.ipa",
+          "size": 259932,
+          "minOSVersion": "18.1"
+        }
+      ]
+    },
+    {
       "name": "AirCard-iOS",
       "bundleIdentifier": "com.mak5er.aircard",
       "developerName": "Mak5er",
@@ -149,12 +172,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "5.2.5",
-          "buildVersion": "261113",
-          "date": "2026-11-18T12:04:44Z",
-          "localizedDescription": "本次更新重点优化手机端打开番剧详情和返回的体验，新增本地字体导入，并更新四个内置播放源。\r\n\r\n### 界面与交互\r\n\r\n- **优化番剧详情转场。** 点击卡片后，圆角小窗口从封面位置逐渐铺满全屏，返回时收回卡片。适配 Android 预测性返回和 iOS 侧滑返回手势。\r\n- **支持导入自定义字体。** 在「设置 → 外观 → 导入字体」选择本地 `.ttf` 或 `.otf` 文件，重启应用后会恢复已导入的字体。\r\n- **调整移动端底部导航。** 优化拖动切换和随滚动收起、显示的交互。社区发帖按钮随底栏一同收起。\r\n\r\n### 性能优化/修复\r\n\r\n- 优化 Android 首页触摸采样和海报网格绘制，减轻慢速滚动时的细节抖动。\r\n- 减少封面加载、详情刷新和播放选源时的重复处理。内存紧张时释放部分后台标签页。\r\n- 修复ios和macos异常播放器黑屏的问题。\r\n\r\n### 播放\r\n\r\n- 修复部分 HLS 视频因上游返回重复响应头而无法正常读取分片的问题。\r\n\r\n### 平台兼容\r\n\r\n- 统一 Android 各架构安装包的版本号，避免同一版本因架构不同而被识别为不同构建。\r\n- 同步 iOS 和 macOS 的媒体库与播放器渲染插件版本，并更新 Windows 打包流程以兼容六位构建号。\r\n**Full Changelog**: https://github.com/AniBakaBaka/AniBaka/compare/5.2.4+1101...5.2.5+261113",
-          "downloadURL": "https://github.com/AniBakaBaka/AniBaka/releases/download/5.2.5%2B261113/baka-5.2.5%2B261113-ios-unsigned.ipa",
-          "size": 23563780,
+          "version": "5.3.0",
+          "buildVersion": "261211",
+          "date": "2026-12-12T12:32:00Z",
+          "localizedDescription": "### 播放与选集\r\n\r\n- 修复片源倒序、缺集或穿插特别篇时，续播、上一集、下一集和 DLNA 投屏可能跳错集的问题。\r\n- 新增「切到后台时暂停播放」开关，默认开启。切到后台、切换剧集或关闭播放页时，都会保存当前进度。\r\n- 优化进度条拖动体验，拖动时预览目标位置，松手后跳转。短距离快进、快退或调整弹幕偏移后，弹幕会立即重新对时。\r\n- 修复快速连续选集时，较早的播放请求覆盖最后一次选择，或上一集的弹幕、片头片尾标注出现在当前集的问题。\r\n- 优化「一起看」的播放进度与房间状态同步。断线重连后恢复控制权限，聊天消息重复到达或中途漏收时会重新校准记录。\r\n\r\n### 追番与观看历史\r\n\r\n- 新增选集列表长按标记，可直接切换单集的「看过」状态。标记先保存在本机，已连接 Bangumi 时会同步到对应分集。（#44，@Yullieuli）\r\n- 单集看完的判定从 95% 调整为 90%。开启「播放完成自动点格子」后，达到该进度即可标记看过。（#44，@Yullieuli）\r\n- 优化播放页「追番」按钮，可直接选择想看、在看、看过、搁置或抛弃。修改后立即显示新状态，并保留原有评分、标签、短评和观看进度。（#44，@Yullieuli）\r\n- 优化追番列表，大量收藏可分页加载，剩余集数会结合本机标记和 Bangumi 进度计算。AniBaka 服务器暂时无法连接时，可查看上次缓存的收藏。（#44，@Yullieuli）\r\n- 修复 Bangumi 同步中断或返回不完整列表时可能误删收藏的问题。切换账号后，各账号的待同步修改分别保存。\r\n- 观看历史按番剧归并，可展开查看每一集的记录，也可按作品多选删除。切换播放源后，同一部番剧的记录仍可一起查看。（#44，@Yullieuli）\r\n\r\n### 搜索与播放源\r\n\r\n- 重做播放源选择面板，集中显示目标集数、搜索进度和可即播线路。多个来源指向同一视频地址时会合并展示，仍可手动选择来源与线路。\r\n- 优化自动换源。播放失败时先刷新当前地址，再尝试同一集的其他线路和匹配片源。手动选源优先，减少同名作品、不同季度之间的误匹配。\r\n- 聚合搜索现在会陆续显示各来源的结果。单个来源搜索失败时可直接重试，遇到站点验证时可在应用内打开验证页，完成后继续搜索。（#44，@Yullieuli）\r\n- 优化规则中心的订阅刷新与规则选择。同一规则出现在多个订阅中时，优先采用可下载的较新版本。\r\n\r\n### 下载与媒体库\r\n\r\n- 修复批量缓存可能选错集数或线路的问题。任务沿用提交时的选择，关闭选集面板或继续换源播放后，下载仍可在后台进行。\r\n- 优化 HLS 断点续传。重试时复用与当前播放列表匹配的已下载分片，修复部分按字节范围切片的视频下载不完整的问题。\r\n- 修复部分 HLS 片源预加载下一集时混用两集分片的问题。优化磁力链接与种子的边下边播，拖动进度时优先下载目标位置所需的数据。\r\n- 修复 WebDAV 目录名含空格、`#` 或 `?` 时可能无法打开的问题。目录读取失败可直接重试，空目录和没有可播放文件的目录会分别提示。\r\n\r\n### 平台与界面\r\n\r\n- Windows 首页新增「继续观看」，优先显示今日更新的番剧。点击可从上次位置续播，已看完当前集时可接着播放下一集。（#44，@Yullieuli）\r\n- Windows 播放器支持滚轮调节播放音量，全屏时鼠标静置会自动隐藏。倍速、画面、投屏和「一起看」统一使用侧边面板，手机竖屏时从底部打开。（#44，@Yullieuli）\r\n- 移除 Windows 实验室中的 DLSS 5 视频增强及其帧生成选项。修复 AnimeJaNai「同帧对比」期间切集后仍等待上一集画面的问题。\r\n- Android 新增 `gpu-next` 视频渲染选项，设备不兼容时自动回退到 `gpu`。\r\n- 优化 Android TV 遥控器操作，方向键可快进、快退，返回键逐层收起选集面板和播放控件。刷新登录二维码后旧码失效，关闭日志导出窗口时会结束临时分享。\r\n\r\n### 首页、社区与应用更新\r\n\r\n- 优化首页轮播、排行榜和长评论列表的加载与滚动，减少重复请求。切换标签页后保留浏览位置。\r\n- 修正更新时间表中深夜放送和跨日上线的归属，改善周日深夜与下周一交界处的剧集显示。\r\n- 修复社区评论连续点击时重复发送的问题。发送失败会保留草稿，发送期间新输入的文字也会保留。\r\n- 应用线路切换即时生效。番剧详情、放送表等公开接口暂时不可用时，会自动尝试备用线路。（#44，@Yullieuli）\r\n- 更新服务暂时不可用时，自动从 GitHub Releases 检查当前平台的版本。修复已安装最新版仍可能收到强制更新提示的问题。（#44，@Yullieuli）\r\n- 重整手机、桌面与 TV 共用的播放逻辑。\r\n## What's Changed\r\n* fix(player): 按集号定位剧集、支持长按标记看过，修复追番无响应 by @Yullieuli in https://github.com/AniBakaBaka/AniBaka/pull/44\r\n\r\n## New Contributors\r\n* @Yullieuli made their first contribution in https://github.com/AniBakaBaka/AniBaka/pull/44\r\n\r\n**Full Changelog**: https://github.com/AniBakaBaka/AniBaka/compare/5.2.5+261113...5.3.0+261211",
+          "downloadURL": "https://github.com/AniBakaBaka/AniBaka/releases/download/5.3.0%2B261211/baka-5.3.0%2B261211-ios-unsigned.ipa",
+          "size": 23663604,
           "minOSVersion": "13.0"
         }
       ]
@@ -327,11 +350,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.6.1-nightly.20261210.0410",
-          "date": "2026-12-10T11:00:28Z",
-          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Android: overlays from the quick menu, set per game\n- Android: a held L2/R2 stays held while a stick moves\n- GS: the burst memo's filter is keyed by a quick key, not the signature\n- GS: one packet compare per burst memo lookup, block hashes read once\n- GS: the copy road's box holds the last row and column of a line\n- GS: the burst memo files a burst under a hash of its whole first draw\n- GS/Vulkan: draws that read the target as input attachments join the driver's run\n- Android: regenerate the PGO profile on master after the placement merge\n- Placement: a kept IOP thread off goes back on only where the IOP's work puts the EE over the frame\n- Android: regenerate the PGO profile on the thread placement tip\n- Placement: a kept IOP thread off goes back on when the EE's serial path is over the frame\n- Placement: the window record carries the EE's waits on the other threads\n- microVU: Shutdown closes the VU thread that Reserve opened\n- MTVU: Wait for path-1 room on what the GS thread has read, not on its lock\n- Android: regenerate the PGO profile on the thread placement tip\n- Placement: the IOP thread off is left on after two sessions without a verdict\n- Placement: at full speed, try the IOP thread the game database started off\n- Placement: sessions with only void looks do not freeze a switch\n- Placement: a first win the scene moved under keeps a switch only beside a second win\n- Placement: a structural look that beats both its baselines counts, even when they disagree\n- Android tests: a game's settings screen saves its thread choices as its own\n- Placement: Auto does not run the GS split where its frame threads outnumber the fast processors\n- Android: regenerate the PGO profile on the thread placement tip\n- Placement: a structural look that plainly loses ends early and is its own verdict\n- Placement: the window record says how many controller windows were late\n- Placement: a sleep is ruled off for late frames only when spinning would have had fewer\n- Placement: blame a sleep for a late frame only for oversleep past its own usual\n- Settings: one description of Auto that holds on every platform\n- Placement: a database entry that turns a thread on is where Auto starts\n- Spin time: the thread clock only for a spin that yields or is held off\n- Placement: resetting a running game's record cannot race its writes\n- Placement: the record's writes leave the CPU thread\n- Settings: a memory settings section can be set whole before it exists\n- Placement: a loss remembered with a prime is removed from the record too\n- Tests: the caught-spin tests hold under load\n- Android: the gsrunner and eerunner link the LTO core with emulated TLS below API 29\n- Placement: a database entry that turns a thread on yields to the global choice\n- Settings: delete thread pinning, Affinity Control Mode and gsrunner's -affinity\n- Placement: the record of each game is a file of its own\n- GameDB: the IOP thread entries come back, and iopThread: 1 turns the thread on\n- Settings: a game's own on/off thread switches become its On or Off\n- Settings pages: the GS split sits with the live settings; no gaps in Qt's grid\n- Translations: the VU1, IOP and GS split thread choices' strings\n- Android: a thread choice outside Auto, On and Off is Auto, as in the core\n- GameDB: the VU1 and IOP thread entries are not offered as switchable fixes\n- Placement: a game database entry beats the global thread choice\n- Placement: remove unused code and correct two comments\n- IOP thread: a PS1 mode switch no longer resets the EE recompiler\n- Spin time is the waiting thread's own processor time where the wait yields\n- Placement: the CPU thread's reads and the limits take no lock the sampler holds\n- Placement: setting and forcing a wait policy cannot lose each other's write\n- VMManager: the limiter's timer slack goes back when the VM shuts down\n- GS: the ring-full wait for the back thread follows the GS back group\n- Placement: a thread that registers between VMs gets the whole cpuset\n- Placement: a follower of the prime's owner runs on the rest of its class\n- Placement: a switch's undecided line is read without the locale\n- Placement: a plan kept while a thread is forced does not store the forced thread\n- Placement: a second look is not run at full speed\n- Placement: the prime arbiter leaves a disturbance's window and a pair's looks alone\n- Tests: the lockstep tests' settings guard restores the SIF deferral setting\n- iOS: the VU1 thread and GS multi-threading are Auto, On or Off\n- VMManager: the VU1 thread's Auto default counts every core on Apple too\n- Android: regenerate the PGO profile on the thread placement tip\n- Placement: count each wait group's spins that caught their work, and its sleeps\n- Threading: a kernel semaphore wait that a signal interrupts waits again\n- Placement: delete the planner's ranking of whole plans by demand\n- Placement tests: a semaphore wait's lateness is checked against its release\n- Placement: judge a late frame with the oversleep and longest frame of its own window\n- Placement: rule a sleep off on its recent late frames, not its lifetime rate\n- Placement: a look that measured no processor time is cancelled, not a miss\n- Placement: a group whose look missed is not looked at again that boot\n- Placement: state the sleep verdict's reasons in measured figures\n- Placement: a limiter sleep entered past its deadline overslept nothing\n- Placement: no sleeping wait is decided on one 3-second look\n- Placement: judge a sleeping wait by how late its own wake-ups were\n- Placement: keep a structural switch on one winning look and one that did not lose\n- Android: regenerate the PGO profile on the thread placement source\n- Placement: a late frame counts against a sleep only within what the wait really slept\n- Placement: replay the Android device chains of the sleep verdicts; store the counts every 10 s\n- Placement: the boot line names the sleep verdicts the record holds\n- Placement: a sleep verdict needs counts from both sides that can bear being final\n- Placement: only a late frame an oversleep could make counts for or against a sleep\n- Placement: a sleep whose late frames were the game's stays for the game\n- Placement: a sleep the late-frame count rules off stays off for the game\n- Placement: a dropped sleep's late-frame counts carry over to the next boot\n- Auto-tune: test that Spider-Man 3's night scene is not offered No Readbacks\n- Auto-tune: the download mode is offered only where the GS thread waits on readbacks\n- GS: count the GS thread's waits on the GPU on OpenGL and Metal\n- Auto-tune: the GPU-wait line is 0.2 waits per vsync\n- Placement: after each pair of looks, auto-tune gets one lever trial\n- Auto-tune: a slow game whose GS thread waits for the GPU every frame is GPU-bound\n- Auto-tune: a placement switch is settled as long as placement settles it\n- Placement: the shortfall door counts slow windows over a span\n- Placement: a pooled verdict needs two counted looks\n- Placement: a free change's longest-frame allowance follows the baseline's spread\n- Turning the EE cycle-rate governor on or off keeps the recompiled code\n- Turning the IOP thread on or off keeps the recompiled code\n- Placement: hold auto-tune back only while a look runs or is due\n- Placement: a switch with no verdict is remembered and decided from its pooled looks\n- Placement: a sleep dropped before there is a spinning rate is judged once there is one\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261208...0a9a34bac53742fb165e7ac195b405614cdca51a",
-          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261210/ARMSX2-nightly-20261210-0a9a34bac5-iOS-arm64.ipa",
-          "size": 41576863,
+          "version": "2.6.1-nightly.20261212.1412",
+          "date": "2026-12-12T14:46:24Z",
+          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- iOS: step the phone rumble envelope from main\n- iOS: uninstall texture packs from the browser\n- iOS: free each texture's paths as soon as it is unpacked\n- iOS: hash a downloaded pack without holding it in memory\n- iOS: give the texture pack page the same footer as the per-game panel\n- iOS: say whether a new texture pack is already on in the running game\n- iOS: sort texture packs once per key and keep the newest marker\n- iOS: keep the texture browser grid on screen after a rotation\n- iOS: translate the texture pack browser\n- iOS: browse texture packs as a cover grid with a page per pack\n- iOS: read the texture catalog's creators and revisions, cache it\n- iOS: VU1 Thread and GS Multi-threading pickers on the new settings pages\n- iOS: translate theme gallery pickers, one name for Hardcore Mode\n- iOS: translate the settings texts the first check missed\n- iOS: info text for left stick horizontal inversion in a game's panel\n- iOS: translate every settings text and test that it stays that way\n- iOS: info texts for Controller, Virtual Pad, Appearance and the rest of Settings\n- iOS: explain every emulation setting behind an info button\n- iOS: a GS Multi-threading change waits for the next boot\n- iOS: add AA1 under Hardware Fixes\n- iOS: MetalFX Quality, with the sharpening right under it\n- GS/Metal: MetalFX quality levels, crop and the right output usage\n- iOS: info buttons in the text colour, empty cheat lists keep old offs\n- iOS: a cheat clears an old per-game off, hidden rows leave the order\n- iOS: common settings first in search, small titles on two pages\n- iOS: translate the new settings texts\n- iOS: one game's panel keeps its joined rows, menu values in text colour\n- iOS: shorter Appearance and small pages, glass or dark rows\n- iOS: start the Settings list at the top of a portrait phone\n- iOS: one game's settings save only what changed, without an on switch\n- iOS: drop the empty room above the Settings, BIOS and Games titles\n- iOS: shorter Virtual Pad, Game Controller and Audio pages\n- iOS: new Settings list with search, shorter pages, presets ask first\n- iOS: shared cards, rows and info text for the settings pages\n- Android: offer a test build the release it leads up to\n- GameDB: Fate/unlimited codes [Best Price] takes the original's EE fix\n- GameDB: Fix many Japanese game titles (from PCSX2)\n- GameDB: Fix a few Japanese game titles (from PCSX2)\n- GameDB: Add and fix many JP game titles (from PCSX2)\n- GameDB: Add missing JP-codes and fix a few game titles (from PCSX2)\n- GameDB: Stuntman and Driv3r run the EE at Exact clamping again\n- Android: USB Devices as a section of Controls; PS2 Mode lists Controls and Patches once\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261210...3587306ea12950b16fc2573be0a1cddb50b0b97f",
+          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261212/ARMSX2-nightly-20261212-3587306ea1-iOS-arm64.ipa",
+          "size": 42357603,
           "minOSVersion": "17.0"
         }
       ]
@@ -559,11 +582,11 @@
       "category": "photo-video",
       "versions": [
         {
-          "version": "1.3.4",
-          "date": "2026-11-20T07:44:48Z",
-          "localizedDescription": "## Camlo v1.3.4 (Build 27)\n\n### 彻底修复 iOS 真机锁屏景深破框不触发 (#7, #3)\n- **定位并满足 `WallpaperKit` 原生景深白名单校验**：通过逆向 iOS `WallpaperKit.framework` (`supportsDepthEffect`)，确认系统会在切换真机锁屏前强制检查路径中是否包含 `Clownfish` 标记（`ParameterizedCA` 检查 `wallpaper.ca` 所在 `.wallpaper` 路径；`LayeredAnimation` 检查 `floatingAnimationFileNameKey` 指向的 `Floating.ca` 路径）；若不满足，系统即记录 `Depth not supported, collapsing floating view into foreground view` 并将前景层降级压到系统时间之后（导致在 Camlo App 内能遮挡 `09:41`，回到系统真机锁屏却总是时间压人物）。\n- **双引擎与历史壁纸自动原地自愈**：现已全面升级 3D `ParameterizedCA`（`7920.Camlo_Clownfish_3D-...wallpaper`）与滑动变身/实况 `LayeredAnimation`（`7400.Clownfish_WWDC_2022-...wallpaper` / `7400.WWDC_2022_Clownfish_Floating-...ca`）；**已保存在金库或外部导入的旧版 `.tendies` 壁纸**在升级至 `v1.3.4` 后会自动原地自愈迁移，无需重新创作。\n\n### 重塑 3D 陀螺仪 (`ParameterizedCA`) 立体视差与消重影 (#3)\n- **消除主体背后「双重轮廓重影」**：将背景 (`BG`) 与前景抠图 (`FG`) 的静止超采样倍率对齐为严格 `1:1`（`1.065x`），彻底解决旧版 `1.104x` 与 `1.052x` 尺寸不一致导致静止或晃动时人物头部、剑柄外侧露出一圈较大残影的问题。\n- **自动背景遮挡补全 (Occlusion Inpainting)**：在编译 3D 陀螺仪壁纸及金库自愈旧包时，自动对被前景抠图遮住的背景区域执行多尺度金字塔与水平扫线上下文补全，晃动手机错位时背后露出自然衔接的天空/云海/背景纹理，不再出现克隆人影。\n- **增加 `sublayerTransform` 3D 透视与立体倾斜**：收窄合理平移幅度并加入 `transform.rotation.x` / `transform.rotation.y` 空间倾角变换，还原接近原生的立体视差体验。\n- **云端全部 76 套官方 `.tendies` 同步升级**：涵盖「次元 3D」「海岸海报 3D」「iPhone Duo」「馆藏名画」共 76 套官方云端包已全部重新编译并通过 `CAPackage` 与 SHA-256 校验。\n\n---\n\n### Fix On-Device Lock Screen Clock-Depth (#7, #3)\n- **Satisfies `WallpaperKit` `Clownfish` Depth Gate**: Disassembling `WallpaperKit.framework` (`supportsDepthEffect`) confirmed that iOS collapses `FLOATING` behind the system clock (`\"Depth not supported, collapsing floating view into foreground view\"`) unless `\"Clownfish\"` appears in the `ParameterizedCA` bundle path or `LayeredAnimation` `Floating.ca` path. Both Camlo compilers (`7920.Camlo_Clownfish_3D-...wallpaper` & `7400.WWDC_2022_Clownfish_Floating-...ca`), all 76 cloud `.tendies` packs, and automatic in-place Vault/import self-healing now conform cleanly.\n\n### Overhaul 3D Gyroscope (`ParameterizedCA`) Spatial Depth & Ghosting Fix (#3)\n- **Exact 1:1 Rest Registration (`1.065x`)**: Aligns `Camlo_BG_Overscan` and `Camlo_FG_Overscan` scale identically so subjects register pixel-for-pixel at neutral rest.\n- **Exterior-Inward Background Occlusion Inpainting**: Automatically inpaints the occluded region behind `cutout_lock.png` / `cutout_unlock.png` in background JPEGs so tilting reveals continuous background scenery instead of a duplicated ghost silhouette.\n- **True 3D Perspective Tilt**: Adds `sublayerTransform` perspective projection (`m34 = -0.0010`), matched `zPosition=\"0\"` parallax planes, and subtle `transform.rotation.x/y` angular tilt alongside tight balanced translation.\n\n> ⚠️ **iOS Compatibility Reminder**: On-device Computer-Free Direct Write supports **iOS / iPadOS 26.0 – 27.3 beta 1** (Apple patched `worse_query` in `27.3 beta 2`). Creation, 120Hz preview, and `.tendies` export continue to work on all versions.",
-          "downloadURL": "https://github.com/Kianuni/Camlo/releases/download/v1.3.4/Camlo_v1.3.4_Bilingual.ipa",
-          "size": 9563095,
+          "version": "1.3.5",
+          "date": "2026-12-12T13:40:42Z",
+          "localizedDescription": "## Camlo v1.3.5 (Build 28)\n\n### 修复真机锁屏「昼夜双生」不随系统深色模式切换 (#10)\n- **重构为同包 `Light / Dark` 原生状态树** *(特别感谢 [@skyblue-girl](https://github.com/skyblue-girl) 在 [#10](https://github.com/Kianuni/Camlo/issues/10) 提供的真机对照排查与补丁参考)*：针对 `PosterBoard / CollectionsPoster` 在真机锁屏上不按描述符 `dark` 字段切换独立 `7401` 副包的机制，现将标准动画通道（`LayeredAnimation`）下的日间与夜间图层树合并编译进同一套 `7400` `.ca` 包内，由 `<Stage> Light` / `<Stage> Dark` 原生状态驱动系统深浅色切换；同时在非当前外观下自动将隐藏侧 `CAEmitterLayer` 的粒子 `birthRate` 归零以降低锁屏待机功耗。\n- **明确 3D 陀螺仪（`ParameterizedCA`）与昼夜自动切换的通道边界**：因 `ParameterizedCA` 底层由 `<wallpaperPropertyGroups>`（`v_sleep` / `v_lock` / `v_home`）驱动，系统侧无深浅色状态维度，工坊内「昼夜双生」与「3D 陀螺仪视差」现已设为自动二选一互斥并展示明确说明，同时移除无效重复的 `7401` / `wallpaper_dark.ca` 副包，避免壁纸包体积无谓翻倍。\n- **修复工坊「对调」按钮与升级 120Hz 实时舞台 / X-Ray**：修复变身工坊点击锁屏/解锁「对调」按钮时未同步交换夜间底图与夜间抠图的问题；升级金库 `120Hz` 实时预览舞台（同包 `Light / Dark` 状态平滑过渡不重载）与 `X-Ray` 透视面板的状态识别。\n\n---\n\n### Fix On-Device Day/Night Lock Screen Switching & Studio Swap (#10)\n- **Unified In-Bundle `Light / Dark` State Trees** *(Special thanks to [@skyblue-girl](https://github.com/skyblue-girl) in [#10](https://github.com/Kianuni/Camlo/issues/10) for the on-device investigation and reference patch)*: Because `PosterBoard / CollectionsPoster` drives appearance inside a single `.ca` set rather than swapping to a separate `7401` bundle on the Lock Screen, `LayeredAnimation` Day and Night layer trees are now compiled together inside `7400.WWDC_2022_*` using native `<Stage> Light` / `<Stage> Dark` states (automatically zeroing hidden `CAEmitterLayer` `birthRate` to save battery).\n- **Clean Mutual Exclusion with 3D Gyroscope (`ParameterizedCA`)**: Since `ParameterizedCA` `<wallpaperPropertyGroups>` only interpolates `v_sleep` / `v_lock` / `v_home` without an appearance axis, Studio now cleanly toggles between Day/Night (`LayeredAnimation`) and 3D Gyro (`ParameterizedCA`) with inline guidance and drops unused duplicate dark `.ca` bundles.\n- **Studio Swap Fix & 120Hz Stage / X-Ray Upgrade**: Swapping Lock and Unlock media in Slide-to-Morph Studio now swaps paired Night images and Night cutouts in lockstep; `LiveCAPreviewView` animates `Light ↔ Dark` states seamlessly in-memory at 120Hz, and X-Ray reports `Light` / `Dark` state coverage.\n\n---\n\n### Install & Checksum / 下载安装与校验\n- **SideStore / AltStore / Feather Source / 官方软件源**：`https://raw.githubusercontent.com/Kianuni/Camlo/main/apps.json`\n- **IPA Asset / 安装包**：`Camlo_v1.3.5_Bilingual.ipa` (`9,566,762` bytes; preserve `App Group` entitlements when signing for direct on-device apply)\n- **SHA-256**：`69f656eb821b6387cc74fb533edd2467156e787effd35bc406c7984fda608c8d`\n\n> ⚠️ **iOS Compatibility Reminder**: On-device Computer-Free Direct Write supports **iOS / iPadOS 26.0 – 27.3 beta 1** (Apple patched `worse_query` in `27.3 beta 2`). Creation, 120Hz preview, and `.tendies` export continue to work on all versions.",
+          "downloadURL": "https://github.com/Kianuni/Camlo/releases/download/v1.3.5/Camlo_v1.3.5_Bilingual.ipa",
+          "size": 9566762,
           "minOSVersion": "26.0"
         }
       ]
@@ -1009,11 +1032,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.0.8",
-          "date": "2026-11-28T02:48:12Z",
-          "localizedDescription": "## Erosion-CN v1.0.8 (Build 33)\n\n> [!IMPORTANT]\n> **System Compatibility / 系统兼容性提示**  \n> - **Supported / 完整支持**：`iOS / iPadOS 27.0 – 27.2.1` and `27.3 beta 1` (`24C503*`).  \n> - **Patched / 已封堵**：Apple patched `worse_query` starting in **`iOS 27.3 beta 2` (`24C5049d+`)**. Do **NOT** update past `27.3 beta 1` if you rely on Erosion-CN.\n\n---\n\n### What's New / 更新内容\n\n1. **Dedicated \"Import Files\" (Multi-Select) & \"Import Folder\" (Recursive Copy) / 拆分「导入文件（多选）」与「导入文件夹（递归复制）」** *(Thanks to [@leopoldchou](https://github.com/leopoldchou) in [#75](https://github.com/Kianuni/Erosion-CN/issues/75) / 感谢 [@leopoldchou](https://github.com/leopoldchou) 在 [#75](https://github.com/Kianuni/Erosion-CN/issues/75) 提出)*\n   - Split file and folder picking into two dedicated menu entries in `FileBrowserView` with automatic container write-access grants and streaming copies without memory spikes.\n   - Added a collision prompt when destination names already exist: **Keep Both** (auto-numbered renaming with paired SQLite companion sync) or **Replace** (atomic safe swap).\n\n2. **Multi-Select Mode & Batch Action Bar / 多选模式与底部批量操作栏**\n   - Added **Select Items… / 选择文件…** in the top-right action menu with **Select All / Deselect All** controls and a bottom action bar supporting **Batch Share / 批量分享**, **Batch Zip / 批量打包**, and **Batch Delete / 批量删除** (with destructive confirmation and per-item failure reporting).\n\n3. **Destructive Delete Confirmations & Actionable Error Alerts / 删除二次确认弹窗与真实错误提示**\n   - Added red destructive confirmation dialogs showing exact target names/counts before deleting any single file, folder, or multi-selected batch.\n   - Surfaced exact localized failure reasons across Delete, Unzip, Zip, Rename (now pre-filled with the current filename), Duplicate, and New File/Folder/Plist actions.\n\n4. **ZIP Extraction Confirmation & Dual Mode / ZIP 解压缩确认与双模式解压**\n   - Tapping or long-pressing a `.zip` file now asks for confirmation with two choices: **Extract to Current Folder / 解压到当前目录** or **Extract to Subfolder / 解压到同名文件夹** (avoiding name collisions).\n   - Runs off the main thread with a live status indicator, pre-validates path traversal and archive symlink escapes, and displays the exact failure reason in an alert when extraction fails.\n\n5. **File Manager Safety & UX Hardening / 文件管理器底层安全护栏与交互增强**\n   - **Container Root & Protected Path Guard / 容器根目录与高危文件保护**：Blocks deleting, renaming, or overwriting app/system container roots, container metadata plists, factory backup vault files, `.erosion_adlock` sentinels, and `com.apple.MobileGestalt.plist`.\n   - **SQLite Companion Set (`-wal` / `-shm` / `-journal`) Protection / SQLite 伴随文件联动保护**：Uses non-invasive `fcntl(F_GETLK)` and active 10-second WAL write checks to block modifying in-use databases, syncs companions on delete/rename/Keep-Both import, and translates `EAGAIN (35)` / `EBUSY` / `EACCES` / `ENOSPC` into clear bilingual guidance.\n   - **Folder Rename, Empty/No-Results States & Optional Async Folder Sizes / 文件夹重命名、空目录占位与可选文件夹体积**：Added guarded folder rename, `ContentUnavailableView` empty/search states, stable path-based item IDs, and an optional **Show Folder Sizes / 显示文件夹大小** toggle in Browser Settings (asynchronous POSIX sizing integrated with Size sorting).\n\n> 📜 Full changelog / 完整更新日志：**[CHANGELOG.md](https://github.com/Kianuni/Erosion-CN/blob/main/CHANGELOG.md)** · User Guide / 使用指南：**[USAGE_GUIDE.md](https://github.com/Kianuni/Erosion-CN/blob/main/USAGE_GUIDE.md)**\n\n---\n\n### Install & Checksum / 下载安装与校验\n\n- **SideStore / AltStore / Feather Official Source / 官方更新源**：`https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json` *(auto-synced by CI after release / 发版后由 GitHub Actions 自动同步)*\n- **IPA Asset / 安装包文件**：`Erosion_v1.0.8_Bilingual.ipa` (`7,081,576` bytes; preserve `App Group` entitlements when signing)\n- **SHA-256**：`44186817c66b8d6be18530ca47107408337f0c3c60ffa6d6e7d7c435272ac3c6`",
-          "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.8/Erosion_v1.0.8_Bilingual.ipa",
-          "size": 7081576,
+          "version": "1.0.9",
+          "date": "2026-12-12T13:21:44Z",
+          "localizedDescription": "## Erosion-CN v1.0.9 (Build 34)\n\n> [!IMPORTANT]\n> **System Compatibility / 系统兼容性提示**  \n> - **Supported / 完整支持**：`iOS / iPadOS 27.0 – 27.2.1` and `27.3 beta 1` (`24C503*`).  \n> - **Patched / 已封堵**：Apple patched `worse_query` starting in **`iOS 27.3 beta 2` (`24C5049d+`)**. Do **NOT** update past `27.3 beta 1` if you rely on Erosion-CN.\n\n---\n\n### What's New / 更新内容\n\n1. **Fixed Dialer Keypad Theme in Chinese System Language / 修复中文系统语言下「拨号键盘美化」不生效** *(Thanks to [@netcookies](https://github.com/netcookies) in [#98](https://github.com/Kianuni/Erosion-CN/issues/98))*\n   - Replaced single-token `split(separator: \"-\").first` detection (which skipped `other` and truncated hyphenated tags like `zh-Hans`) with exact `TelephonyUI-10` prefix parsing, writing and resetting across all detected prefixes on disk plus `other` and `en`.\n\n2. **Fixed \"Lift Regional Restrictions\" Toggle Bouncing Back on Pre-Modified Devices / 修复旧工具改机后「解除地区限制」开关卡绿无法关闭** *(Thanks to [@micalchan](https://github.com/micalchan) in [#93](https://github.com/Kianuni/Erosion-CN/issues/93))*\n   - Added live uncached `SysCfg` hardware detection (`RegionalBehaviorChinaBrick`) and dual-SIM board model checks, ensuring turning off the region toggle never writes a polluted `LL` / `LL/A` baseline value back into `CacheExtra`.\n\n3. **Legacy Hardware Guardrail for 80% Charge Limit / 旧机型「启用 80% 充电上限」硬件防呆锁定** *(Thanks to [@paisu](https://github.com/paisu) in [#97](https://github.com/Kianuni/Erosion-CN/issues/97) & [@xiongqi798](https://github.com/xiongqi798) in [#67](https://github.com/Kianuni/Erosion-CN/issues/67))*\n   - Auto-locks `80%` Charge Limit on pre-iPhone-15 PMUs where missing hardware registers cause `Settings → Battery → Battery Health` to spin infinitely (keeps the toggle unlocked if already enabled so users can turn it off in one tap).\n\n4. **Built-In Cainiao Splash Ad Rule, `AppleFlow v1.0.2` Siri AI Domain Sync & Copy Polish / 内置菜鸟开屏缓存规则、分流域名同步与文案精简**\n   - Added `Library/Caches/com.pinterest.PINDiskCache.CNLaunchSplashFileDiskCache` for Cainiao (`com.cainiao.cnwireless`) *(Thanks to [@zoumingjie1703-oss](https://github.com/zoumingjie1703-oss) in [#96](https://github.com/Kianuni/Erosion-CN/issues/96))*.\n   - Synced `DOMAIN,api-siri-prod.apple.com` and `fake-ip-filter` in built-in Surge `.sgmodule` & Stash `.stoverride` exports (`AppleFlow v1.0.2`).\n   - Streamlined verbose in-app alert and info descriptions ([#95](https://github.com/Kianuni/Erosion-CN/issues/95)).\n\n> 📜 Full changelog / 完整更新日志：**[CHANGELOG.md](https://github.com/Kianuni/Erosion-CN/blob/main/CHANGELOG.md)** · User Guide / 使用指南：**[USAGE_GUIDE.md](https://github.com/Kianuni/Erosion-CN/blob/main/USAGE_GUIDE.md)**\n\n---\n\n### Install & Checksum / 下载安装与校验\n\n- **SideStore / AltStore / Feather Official Source / 官方更新源**：`https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json` *(auto-synced by CI after release / 发版后由 GitHub Actions 自动同步)*\n- **IPA Asset / 安装包文件**：`Erosion_v1.0.9_Bilingual.ipa` (`7,088,180` bytes; preserve `App Group` entitlements when signing)\n- **SHA-256**：`0614285675c195d256c0c9b0a2f6390fb6a4571ceee4d6e2cb8f3afb6848e3fe`",
+          "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.9/Erosion_v1.0.9_Bilingual.ipa",
+          "size": 7088180,
           "minOSVersion": "26.0"
         }
       ]
@@ -2292,11 +2315,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.3.7",
-          "date": "2026-12-11T02:49:16Z",
-          "localizedDescription": "## 简体中文\n\n> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n### 更新内容\n\n- **图片翻译正式版**：从实验性全面升级为正式版本——大幅提升文字识别定位与画面重绘还原度，支持倾斜文字与局部彩色字样，点击译文即可随时对照原图；新增**滑图自动翻译**与 **1–5 页后台预翻译**（可在 AI 翻译设置中自由开关与调节页数），连续看漫画流畅不等待；特定内容自动切换本机离线翻译，兼顾隐私与可用性。\n- **多语言更新日志与近期历史**：更新内容支持按当前应用语言自动呈现（简体中文、繁體中文、English、日本語、한국어），切换语言即刻生效；「关于」页新增「更新日志」入口，更新弹窗下方也同步展示最近 5 个版本记录。\n- **轻小说单段落菜单**：长按单个段落即可呼出原生操作菜单，顺滑跟手，不再误触翻页或切换顶栏。\n- **小组件与界面打磨**：修复桌面小组件在透明 / 色调主屏幕模式下的遮罩显示与图片内存占用；稳定画师主页在 iPhone / iPad 上的布局宽度，优化评论翻译展开动效，并精简多处设置文案。\n\n### 近期回顾（含 v2.3.6）\n\n如您跳过了 v2.3.6，本次更新同样包含以下改进：\n\n- **启动页与搜索提效**：「启动时打开」支持直接指定首页或速览的具体分栏；在搜索页再点底部「搜索」可直接呼出键盘。\n- **资源下载体验修复**：修复小说字体与离线翻译语言包持续加载的问题，支持实时下载进度与后台续传。\n- **更多控制选项**：新增桌面小组件内容过滤、小说关键词屏蔽与自定义图片磁盘缓存上限。\n\n### 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n\n---\n\n## English\n\n> **SideStore / AltStore / Feather / appdb Source**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n### What's New\n\n- **Image Translation (Full Release)**: Graduating from experimental to full release with sharper text grounding and cleaner typesetting, rotated text and inline accent colors, and tap-to-peek original comparison. Added **Auto-Translate on Swipe** and configurable **1–5 Page Prefetch** in AI Translation settings for effortless multi-page manga reading, plus automatic on-device offline fallback for specific artworks.\n- **Localized Release Notes & History**: Release notes now automatically adapt to your in-app language (English, Simplified/Traditional Chinese, Japanese, Korean) with instant switching. Added a **Release Notes** entry in *About* and a recent 5-version history section inside the update details sheet.\n- **Single-Paragraph Menu in Novel Reader**: Long-press any paragraph to open a native context menu without accidentally triggering page turns or toggling reader controls.\n- **Widgets & UI Polish**: Fixed Home Screen widget scrim legibility in Clear/Tinted modes and capped archival image memory across sizes; stabilized artist profile header sizing on iPhone/iPad, smoothed comment translation animations, and tightened settings copy.\n\n### Also Included from v2.3.6\n\nIn case you missed v2.3.6, this release also includes:\n\n- **Faster Launch & Search**: Choose the exact Home feed or QuickView tab for *Open on Launch*, and tap the Search tab again while on Search to summon the keyboard.\n- **Reliable Downloads**: Fixed stuck downloads for novel fonts and offline translation packs with live progress and background continuation.\n- **More Controls**: Added widget content filtering, novel keyword muting, and configurable image disk cache limits.\n\n### Installation\n\n`PixAP-iOS.ipa` works on iPhone and iPad (requires iOS / iPadOS 26.0+). Sign and sideload with your preferred tool, and verify with `PixAP-iOS.sha256`.",
-          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.3.7/PixAP-iOS.ipa",
-          "size": 15831948,
+          "version": "2.3.9",
+          "date": "2026-12-12T14:38:40Z",
+          "localizedDescription": "## 简体中文\n\n> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n### 更新内容\n\n- **作品详情滑动切换与边缘返回**：从任意列表打开作品后，可在中间区域顺滑左右切换相邻作品并在接近末尾时自动续载；「允许从右侧滑动返回」与滑动切换自然共存，左右边缘均支持即时响应与平滑缩放返回。\n- **大图查看器翻页优化**：提升未缩放及放大状态下的左右翻页灵敏度，保留放大浏览的顺滑惯性并优化触边翻页体验，切换页面后自动重置缩放。\n- **体验与稳定性提升**：加固版本升级时的偏好设置迁移与引导状态保留，优化多图详情页引导响应，并进一步精简设置与界面文案。\n\n### 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n\n---\n\n## English\n\n> **SideStore / AltStore / Feather / appdb Source**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n### What's New\n\n- **Swipe-to-Switch & Edge Return**: Swipe smoothly through artworks from any list with automatic tail loading; right-edge swipe-back now works seamlessly alongside swipe-to-switch with instant interactive zoom-back from both edges.\n- **Smoother Photo Viewer Paging**: Improved horizontal paging responsiveness whether zoomed in or at 1x, preserving silky panning inertia while making boundary page turns effortless and resetting zoom on page changes.\n- **Reliability & Polish**: Hardened preference migration across upgrades, sped up the multi-page quick-jump guide, and streamlined settings and UI copy.\n\n### Installation\n\n`PixAP-iOS.ipa` works on iPhone and iPad (requires iOS / iPadOS 26.0+). Sign and sideload with your preferred tool, and verify with `PixAP-iOS.sha256`.",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.3.9/PixAP-iOS.ipa",
+          "size": 15834359,
           "minOSVersion": "26.0"
         }
       ]
@@ -3050,11 +3073,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.9.51",
-          "date": "2026-12-10T17:56:22Z",
-          "localizedDescription": "> **Requires:** iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. **Not supported:** iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see [Tested devices](https://github.com/kolbicz/WQFiles#tested-devices).\n> **Needs:** a sideloading tool that keeps the App Group entitlement; see [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) in the README.\n\n# Worse Query Files 0.9.51\n\nPick the right icon for sideloaded apps, replace files from Wi-Fi Sharing, App Store icons from your language's store, and a round of fixes for SQLite databases, Wi-Fi Sharing and unsaved edits.\n\n## New\n\n- **Choose Icon:** long-press an app in **Apps** → **Choose Icon…**, search the App Store and pick the app whose icon it should show. Made for sideloaded apps re-signed under another bundle ID. **Reset Icon** goes back. Works with **App Store Icons** off too; nothing is sent until you tap **Search**, and then only the search text.\n- **Wi-Fi Sharing: Replace Existing Files.** With **Allow Uploads** on, a second switch lets an upload replace the file with the same name instead of saving it as \"name 2\". The old file is kept in **File Backups**. It's off by default and remembered once you turn it on; it only acts while **Allow Uploads** is on, which still starts off each time. Folders are never replaced. ([#90](https://github.com/kolbicz/WQFiles/issues/90))\n\n## Fixed\n\n- **App Store Icons:** apps sold only in another country's store (for example China-only apps on a US device) kept the placeholder; WQ Files now also asks the store of your device language. A Wi-Fi login page or other bad answer no longer marks apps as \"not in the App Store\" for a week.\n- **SQLite databases:**\n  - Restoring a database with its `-wal` over one with an empty `-wal` left out the changes in the `-wal`.\n  - Moving or renaming a database away from a `-wal` that still holds changes is refused now. Select the database and its `-wal` together to move them.\n  - After an edit or delete in a table with triggers, the list showed old values for other rows.\n- **Unsaved edits and New Design:** switching **New Design** threw away unsaved changes in another tab. It asks first now.\n- **Large text files opened as hex** when the 4 MB preview cut fell inside a character (common in Chinese, Japanese or emoji text).\n- **ZIP extraction** kept no permissions: scripts lost their executable bit and private files became readable to all.\n- **Import** could overwrite a file that changed after you confirmed replacing it.\n- **Hex viewer:** a search started before saving could jump to a match in the old bytes.\n- **Wi-Fi Sharing:** **Stop** now ends downloads already running; a folder ZIP that had to skip unreadable files says so in its name; and what it sends is checked to still be inside the shared folder.\n- **Cache Cleaner** empties only the folder it scanned, never one put in its place since.\n- **Custom inspectors:** a value that throws could crash WQ Files; a name starting with \" .\" installed hidden; names differing only by `/` or `:` replaced each other.\n- **Simplified Chinese:** the messages after an interrupted restore said it had completed; they now say the data was put back.\n\n## Changed\n\n- **Faster and lighter:** the folder count before a delete, the SQLite table list, Wi-Fi uploads, opening files and App Store downloads all use less memory, disk or main-thread time.\n- **App Store Icons** footer in Settings says what goes to Apple and points to **Choose Icon**.\n- **Translations:** new messages in all 44 languages; clearer German wording. The README lists all 44 languages.\n\n## Credit\n\nNew design: GpGp700. Sandbox technique: [worse_query](https://github.com/forcequitOS/worse_query) by Taj C (forcequit). Container enumeration: [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Shortcuts read switch: Earth10514TW. Replace Existing Files idea: nftcworks. Translations: Mr3242-Scripter (30 languages), iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to the user who reported the missing App Store icons. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: `59de5f197f64d1722a728ae3a9de118f4d3f5822a3d872f33889e28f5e2b9d59`",
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.51/WQFiles.ipa",
-          "size": 3678660,
+          "version": "0.9.61",
+          "date": "2026-12-12T14:41:36Z",
+          "localizedDescription": "> **Requires:** iOS 16.0 or later. iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 16/17/18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** a development signature (`get-task-allow`) or `com.apple.developer.siri`. On iOS 18 and iOS 27 it also needs a FileProvider carrier; iOS 16/17 reach the folders without one. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n# Worse Query Files 0.9.61\n\nhotd0g needs less than 0.9.60 said: a development signature is enough, without the Siri entitlement, and a signature without an App Group now falls back to hotd0g instead of failing the startup check. Choose Icon also takes your own images.\n\n## New\n\n- **Choose Icon from Photos or Files:** touch and hold an app → **Choose Icon…** now also offers **From Photos** and **From Files**, for apps the App Store doesn't have (sideloaded, removed, extensions). The image is cropped to its centered square and kept on the device as a 256 × 256 PNG; nothing is sent.\n\n## Changed\n\n- **No Siri entitlement needed with a development signature:** hotd0g also works with `get-task-allow`, which development profiles give. A build with neither Siri nor an App Group listed every app on iPadOS 27.0.1, signed with a paid development profile and with a free Apple ID certificate. Distribution certificates (Feather, ESign and similar) still need `com.apple.developer.siri`. 0.9.60's notes said Siri was always required.\n- **No App Group: hotd0g instead:** on iOS 26/27 the startup check failed without an App Group, although the access code already used hotd0g then. It now tries hotd0g and shows App Group as skipped when hotd0g connects (unless **Access Route** is **worse_query only**).\n- **Choose Icon has a Search button:** without results, a **Search the App Store** row runs the search, instead of only the keyboard's Search key.\n- **Quieter Log:** hotd0g logs the first granted folder and then a count every 500, instead of one line per folder (1,430 of 1,462 lines on one iPad).\n\n## Fixed\n\n- **Chosen icons show at once:** an icon picked in Choose Icon (App Store, Photos or Files) only appeared after a relaunch, because the list redrew before the old icon was dropped from the cache. The same applied to App Store icons arriving in the background.\n- **Crash Logs through hotd0g:** confirmed on iPadOS 27.0.1, where hotd0g reads `Library/Logs/CrashReporter` and the Cache Cleaner lists Crash Logs.\n\n## Credit\n\nhotd0g: Simon Münch (lostfnm), GPL-3.0-or-later. worse_query: Taj C (forcequit), GPL-3.0-or-later.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.61/WQFiles.ipa",
+          "size": 3725934,
           "minOSVersion": "26.0"
         }
       ]
@@ -3264,6 +3287,83 @@
   ],
   "news": [
     {
+      "appID": "com.armsx2.ios",
+      "title": "ARMSX2 2.6.1-nightly.20261212.1412 · 12 Dec 2026",
+      "identifier": "ARMSX2-release-nightly-20261212",
+      "caption": "ARMSX2 2.6.1-nightly.20261212.1412 is available.",
+      "date": "2026-12-12T14:46:24Z",
+      "tintColor": "#20B0E0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261212"
+    },
+    {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.61 · 12 Dec 2026",
+      "identifier": "WQ Files-release-v0.9.61",
+      "caption": "WQ Files 0.9.61 is available.",
+      "date": "2026-12-12T14:41:36Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.61"
+    },
+    {
+      "appID": "com.duke486.pixez.ipad",
+      "title": "PixAP 2.3.9 · 12 Dec 2026",
+      "identifier": "PixAP-release-v2.3.9",
+      "caption": "PixAP 2.3.9 is available.",
+      "date": "2026-12-12T14:38:40Z",
+      "tintColor": "#42A5F5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.3.9"
+    },
+    {
+      "appID": "com.kianuni.Camlo",
+      "title": "Camlo 1.3.5 · 12 Dec 2026",
+      "identifier": "Camlo-release-v1.3.5",
+      "caption": "Camlo 1.3.5 is available.",
+      "date": "2026-12-12T13:40:42Z",
+      "tintColor": "#6B4EFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Camlo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Kianuni/Camlo/releases/tag/v1.3.5"
+    },
+    {
+      "appID": "com.jbdotparty.Erosion",
+      "title": "Erosion-CN 1.0.9 · 12 Dec 2026",
+      "identifier": "Erosion-CN-release-v1.0.9",
+      "caption": "Erosion-CN 1.0.9 is available.",
+      "date": "2026-12-12T13:21:44Z",
+      "tintColor": "#D07030",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Erosion-CN/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.9"
+    },
+    {
+      "appID": "ani.baka",
+      "title": "AniBaka 5.3.0 · 12 Dec 2026",
+      "identifier": "AniBaka-release-5.3.0+261211",
+      "caption": "AniBaka 5.3.0 is available.",
+      "date": "2026-12-12T12:32:00Z",
+      "tintColor": "#60B0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniBaka/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/AniBakaBaka/AniBaka/releases/tag/5.3.0+261211"
+    },
+    {
+      "appID": "com.linkpass888.airbeep",
+      "title": "AirBeep 3.0.4 · 12 Dec 2026",
+      "identifier": "AirBeep-release-v3.0.4",
+      "caption": "AirBeep 3.0.4 is available.",
+      "date": "2026-12-12T12:26:58Z",
+      "tintColor": "#1080F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.4"
+    },
+    {
       "appID": "com.local.STV",
       "title": "i短剧 1.0.26-release · 12 Dec 2026",
       "identifier": "i短剧-release-v1.0.26-release",
@@ -3451,17 +3551,6 @@
       "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.0-462"
     },
     {
-      "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 2.3.7 · 11 Dec 2026",
-      "identifier": "PixAP-release-v2.3.7",
-      "caption": "PixAP 2.3.7 is available.",
-      "date": "2026-12-11T02:49:16Z",
-      "tintColor": "#42A5F5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.3.7"
-    },
-    {
       "appID": "com.atebits.Tweetie2",
       "title": "NeoFreeBird 12.51 · 10 Dec 2026",
       "identifier": "NeoFreeBird-release-v7.4.2",
@@ -3506,17 +3595,6 @@
       "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.3.0"
     },
     {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.51 · 10 Dec 2026",
-      "identifier": "WQ Files-release-v0.9.51",
-      "caption": "WQ Files 0.9.51 is available.",
-      "date": "2026-12-10T17:56:22Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.51"
-    },
-    {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
       "title": "CarWithin 1.1.2 · 10 Dec 2026",
       "identifier": "CarWithin-release-v1.1.2",
@@ -3526,17 +3604,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
       "notify": true,
       "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.1.2"
-    },
-    {
-      "appID": "com.armsx2.ios",
-      "title": "ARMSX2 2.6.1-nightly.20261210.0410 · 10 Dec 2026",
-      "identifier": "ARMSX2-release-nightly-20261210",
-      "caption": "ARMSX2 2.6.1-nightly.20261210.0410 is available.",
-      "date": "2026-12-10T11:00:28Z",
-      "tintColor": "#20B0E0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261210"
     },
     {
       "appID": "mumu.pduola.WQManager",
@@ -3957,17 +4024,6 @@
       "url": "https://github.com/June6699/dart_simple_live/releases/tag/v1.13.4"
     },
     {
-      "appID": "com.jbdotparty.Erosion",
-      "title": "Erosion-CN 1.0.8 · 28 Nov 2026",
-      "identifier": "Erosion-CN-release-v1.0.8",
-      "caption": "Erosion-CN 1.0.8 is available.",
-      "date": "2026-11-28T02:48:12Z",
-      "tintColor": "#D07030",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Erosion-CN/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.8"
-    },
-    {
       "appID": "com.g8row.photosbackup",
       "title": "Photos Backup 0.4.1 · 27 Nov 2026",
       "identifier": "Photos Backup-release-0.4.1",
@@ -4111,17 +4167,6 @@
       "url": "https://github.com/Kianuni/WQGuard/releases/tag/v1.3.6"
     },
     {
-      "appID": "com.kianuni.Camlo",
-      "title": "Camlo 1.3.4 · 20 Nov 2026",
-      "identifier": "Camlo-release-v1.3.4",
-      "caption": "Camlo 1.3.4 is available.",
-      "date": "2026-11-20T07:44:48Z",
-      "tintColor": "#6B4EFF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Camlo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Kianuni/Camlo/releases/tag/v1.3.4"
-    },
-    {
       "appID": "org.animeko.animeko",
       "title": "Animeko 6.4.1 · 18 Nov 2026",
       "identifier": "Animeko-release-v6.4.1",
@@ -4131,17 +4176,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Animeko/images/news.webp",
       "notify": true,
       "url": "https://github.com/open-ani/animeko/releases/tag/v6.4.1"
-    },
-    {
-      "appID": "ani.baka",
-      "title": "AniBaka 5.2.5 · 18 Nov 2026",
-      "identifier": "AniBaka-release-5.2.5+261113",
-      "caption": "AniBaka 5.2.5 is available.",
-      "date": "2026-11-18T12:04:44Z",
-      "tintColor": "#60B0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniBaka/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/AniBakaBaka/AniBaka/releases/tag/5.2.5+261113"
     },
     {
       "appID": "com.utmapp.UTM",

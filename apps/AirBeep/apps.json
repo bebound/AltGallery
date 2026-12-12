@@ -1,0 +1,46 @@
+{
+  "name": "AirBeep",
+  "subtitle": "AirBeep AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for AirBeep",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/icon.webp",
+  "website": "https://github.com/LinkPass888/AirBeep",
+  "tintColor": "#1080F0",
+  "apps": [
+    {
+      "name": "AirBeep",
+      "bundleIdentifier": "com.linkpass888.airbeep",
+      "developerName": "LinkPass888",
+      "subtitle": "Silence iOS call-recording disclosure tones",
+      "localizedDescription": "An iOS utility that silences the built-in call-recording disclosure tones. Original tones are backed up automatically and can be restored at any time. Requires iOS 18.1+.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/main.webp"
+      ],
+      "tintColor": "#1080F0",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "3.0.4",
+          "date": "2026-12-12T12:26:58Z",
+          "localizedDescription": "## [3.0.4] - 2026-12-12\n\n### English / Improved\n- **Much smaller app.** Switched to a traditional light/dark icon set; the\n  download shrinks from about 5.3 MB to about 260 KB.\n- **Clearer home screen.** The lock switch is now **Lock cache**, with\n  preventing system write-back explained in its subtitle, and a note to\n  always unlock the cache before uninstalling the app.\n- **Detection failures now explain themselves.** If the current tone state\n  cannot be detected, the home screen shows why the switches are unavailable\n  and links straight to the log.\n- Built with the iOS 27.1 SDK.\n\n---\n\n### 中文 / 优化\n- **包体积大幅减小。** 图标换回传统浅/深图标集，安装包从约 5.3 MB 降到\n  约 260 KB。\n- **首页文案更清楚。** 锁定开关改名为**锁定缓存**，防系统写回写在开关\n  小字里，并新增注释：卸载软件前一定要先解锁缓存。\n- **检测失败有明确提示。** 无法检测当前提示音状态时，首页会说明开关为什么\n  不可用，并可直达日志。\n- 采用 iOS 27.1 SDK 构建。",
+          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.4/airbeep-v3.0.4-unsigned.ipa",
+          "size": 259932,
+          "minOSVersion": "18.1"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.linkpass888.airbeep",
+      "title": "AirBeep 3.0.4 · 12 Dec 2026",
+      "identifier": "AirBeep-release-v3.0.4",
+      "caption": "AirBeep 3.0.4 is available.",
+      "date": "2026-12-12T12:26:58Z",
+      "tintColor": "#1080F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.4"
+    }
+  ]
+}
