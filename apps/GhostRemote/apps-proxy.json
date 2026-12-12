@@ -21,12 +21,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.6.44",
-          "buildVersion": "461",
-          "date": "2026-12-11T05:53:10Z",
-          "localizedDescription": "iGhostVT 1.6.44-461 is a maintenance release that trims internal code and documentation, hardens monotonic timing and replay-bound invariants, and expands automated repository checks; it connects to devices on any 1.6 release.\n\n- Monotonic elapsed-time checks across the daemon, supervisors, and ZMODEM progress throttling now use saturating subtraction instead of wrapping arithmetic, preventing negative-delta underflow.\n- Consolidated duplicated UI, daemon, CLI, and relay code paths while preserving all existing behavior and adding automated invariant and regression checks across builds and tests.\n- Fixed stale relay rate-limit documentation and aligned remote version compatibility wording in the READMEs.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.6.44-461-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.6.44-461.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.6.44-461/GhostRemote-1.6.44-461.ipa",
-          "size": 7341174,
+          "version": "1.7.0",
+          "buildVersion": "462",
+          "date": "2026-12-11T09:06:08Z",
+          "localizedDescription": "iGhostVT 1.7.0-462 starts the 1.7 release line with the maintenance work of 1.6.44-461: a slimmer codebase, hardened timing invariants, and more automated checks; it connects to devices on 1.7 releases.\n\n- Monotonic elapsed-time checks across the daemon, supervisors, and ZMODEM progress throttling use saturating subtraction instead of wrapping arithmetic, so a negative delta can no longer underflow.\n- Duplicated UI, daemon, CLI, and relay code paths are consolidated with all existing behavior preserved, and automated invariant and regression checks now run across builds and tests.\n- Devices on different release lines cannot connect to each other, so a device on a 1.6 release cannot connect to one on 1.7. Update the Mac app and the iPhone app together: iGhostVT on your Macs and jailbroken devices, and Ghost Remote on your iPhones and iPads.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.0-462-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.0-462.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.0-462/GhostRemote-1.7.0-462.ipa",
+          "size": 7341183,
           "minOSVersion": "15.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.6.44 · 11 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.6.44-461",
-      "caption": "Ghost Remote 1.6.44 is available.",
-      "date": "2026-12-11T05:53:10Z",
+      "title": "Ghost Remote 1.7.0 · 11 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.7.0-462",
+      "caption": "Ghost Remote 1.7.0 is available.",
+      "date": "2026-12-11T09:06:08Z",
       "tintColor": "#009051",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
       "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.44-461"
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.0-462"
     }
   ]
 }

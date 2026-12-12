@@ -22,11 +22,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "1.51.1",
-          "date": "2026-12-09T01:28:30Z",
-          "localizedDescription": "## v1.51.1 更新日志\r\n\r\n比较范围 `v1.51.0 → v1.51.1`\r\n\r\n### 新增\r\n\r\n- 移动端新增震动反馈，覆盖点赞、收藏、关注、投票等互动，以及下拉达到刷新阈值时。可在外观设置中开启「按钮震动反馈」，默认关闭。\r\n\r\n### 修复\r\n\r\n- 修复 Android 从动态详情返回首页时闪白的问题。\r\n- 修复评论菜单的复制行为。选中文字时只复制当前评论的选中内容，未选中时复制整条评论的纯文本并保留换行。",
-          "downloadURL": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.51.1/coolapk-v1.51.1-ios-arm64-unsigned.ipa",
-          "size": 9374442,
+          "version": "1.51.2",
+          "date": "2026-12-12T03:08:55Z",
+          "localizedDescription": "## v1.51.2\r\n\r\n比较范围：`v1.51.1` → `v1.51.2`\r\n\r\n### 修复\r\n\r\n- 修复移动端长按评论时操作菜单遮挡选中文字的问题。\r\n- 修复个人主页的动态列表混入其他作者帖子的问题。\r\n- 修复返回浏览历史时列表不更新、刚看过的帖子未及时显示的问题。\r\n- 修复个人主页的有效等级被空值覆盖，导致等级徽标消失的问题。\r\n- 恢复用户屏蔽和取消屏蔽功能，屏蔽管理与官方名单同步。",
+          "downloadURL": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.51.2/coolapk-v1.51.2-ios-arm64-unsigned.ipa",
+          "size": 9382083,
           "minOSVersion": "14.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.coolapk.desktop",
-      "title": "CoolapkDesktop 1.51.1 · 09 Dec 2026",
-      "identifier": "CoolapkDesktop-release-v1.51.1",
-      "caption": "CoolapkDesktop 1.51.1 is available.",
-      "date": "2026-12-09T01:28:30Z",
+      "title": "CoolapkDesktop 1.51.2 · 12 Dec 2026",
+      "identifier": "CoolapkDesktop-release-v1.51.2",
+      "caption": "CoolapkDesktop 1.51.2 is available.",
+      "date": "2026-12-12T03:08:55Z",
       "tintColor": "#24C8DB",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/news.webp",
       "notify": true,
-      "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.51.1"
+      "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.51.2"
     }
   ]
 }

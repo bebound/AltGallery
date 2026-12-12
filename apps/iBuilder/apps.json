@@ -22,11 +22,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.2.1",
-          "date": "2026-12-09T18:20:18Z",
-          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n> [!NOTE]\n> **Same engine as 0.2.0** (framework id unchanged): games already built with 0.2.0 **do not need a rebuild**.\n\n**New**\n- **Fast build from solid `.nsz` + update**: merging a solid-compressed `.nsz` base game with its update no longer decompresses the stream again on each backward read. The decoded part is kept in a temporary file (only when there is enough free space). Mortal Kombat 11 + update: `RomFS.img` (27.8 GB) in about 80 s instead of several hours, byte-for-byte identical to the image built from `.nsp`.\n- **« Controls » screen in the game sheet**, applied at the next launch:\n  - controller: Standard, A/B swapped, A/B + X/Y swapped, or button by button;\n  - touch controls: size (small, medium, large) and left stick position (corner, higher, inward).\n\n**Known limits**\n- Swapping A/B on the **touch buttons** is not possible yet: the remap applies to physical controllers.\n- Nothing in this release has been played on an iPhone from this exact build before publishing.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
-          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.1/iBuilder-0.2.1.ipa",
-          "size": 70949163,
+          "version": "0.2.2",
+          "date": "2026-12-12T01:52:41Z",
+          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n> [!IMPORTANT]\n> **New engine and shader chain `1c374d88f11f`** (engine rebased on NX2Apple main): games built with 0.2.1 **must be rebuilt**.\n\n**Engine**\n- Engine patches rebased on NX2Apple main; Rust stage 3 shader chain and SPIRV-Cross ported to it.\n- Mario Kart World: no crash and no 20 s hang on quit.\n- Capture button takes a screenshot; many race and leak fixes (PSO, teardown, pads, LDN, nsz/romfs).\n\n**Games**\n- Naruto Shippuden: Ultimate Ninja Storm 4 EU (`01006CF00CF60000`) profile; the OpenGL library is built at stage 3, so one launch is enough.\n- Each game's OpenGL capture table is now bundled (OpenGL capture was off on iPhone for every game).\n- An empty provisional PSO seed list is replaced by the official one, and the app's own shader packs are no longer mistaken for an exported game on iOS (fewer first-play stutters).\n\n**App**\n- Touch layout editor in Game settings (move and resize each group, per game or for all).\n- Saves: import a JKSV save from the game page, also for a game never launched.\n- \"Send logs\" (was \"Send AIR report\"): the whole scrubbed logs zip is attached.\n- Controls, display, HDR and game language rows shown only for the games that offer them.\n- Errors say why instead of failing silently (NAS, saves, `.p12`, notifications, deletes, sources).\n- NAS redownload for built games whose local file is missing; SFTP / Files folders read two levels deep.\n\n**Fixes** from several bug-hunt passes across pipeline, VFS, shader, SFTP, LAN, OTA, signing, CLI and scripts (see #40).\n\n**Known limits**\n- This IPA was built on the maintainer's Mac (Xcode 27) from `main` and the pinned engine inputs: the GitHub build job does not compile the app with the runner's Xcode 26.6 yet.\n- Nothing in this release has been played on an iPhone from this exact build before publishing.",
+          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.2/iBuilder-0.2.2.ipa",
+          "size": 82491718,
           "minOSVersion": "26.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "dev.ibuilder.app",
-      "title": "iBuilder 0.2.1 · 09 Dec 2026",
-      "identifier": "iBuilder-release-v0.2.1",
-      "caption": "iBuilder 0.2.1 is available.",
-      "date": "2026-12-09T18:20:18Z",
+      "title": "iBuilder 0.2.2 · 12 Dec 2026",
+      "identifier": "iBuilder-release-v0.2.2",
+      "caption": "iBuilder 0.2.2 is available.",
+      "date": "2026-12-12T01:52:41Z",
       "tintColor": "#EFB15A",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.1"
+      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.2"
     }
   ]
 }

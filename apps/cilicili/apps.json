@@ -21,11 +21,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.1",
-          "date": "2026-12-10T10:05:42Z",
-          "localizedDescription": "## v2.1 更新说明（Build 797）\n\n本版本在 `v2.0.3`（Build `569`）基础上累计推进 85 个提交，带来 **全应用 17 阶段深度性能与功耗优化**、**Apple HIG 全页面视觉与原生液态玻璃精修（Part 1–21）**、**竖屏视频默认 16:9 窗口与评论体验升级**，以及 **iPhone Duo 内外屏状态栏与多形态适配修复**。\n\n---\n\n### 一、全应用性能与功耗深度优化（Phase 1–17）\n\n- **图片加载与内存缓存管线升级**：\n  - 统一内存解码缓存与跨尺寸图片复用、引入并发降采样解码池与 `mmap` 快速磁盘缓存（含 `fileKey` 有界记忆化）、单主机收敛与 `AVIF` 优先回退，实现卡片滑动出图零主线程 `Task` 延迟。\n  - 全链路移除图片 URL、缓存键与 CDN 容灾候选的正则及 `URLComponents` 解析开销，`sourcePixelSizes` 去除 `NSValue` 装箱。\n- **冷启动与网络请求加速**：\n  - Keychain 凭据合并读取、零 `MainActor` 请求快照、内存解码对象缓存与磁盘 SWR、冷启动封面预取及 HTTP/3 预连接。\n  - API 请求拼接、Cookie 提取、PlayURL 过期检测与 WBI 缓存键全面切换零 `URLComponents` 快路径，GET 请求合并键改为流式增量 `SHA-256`，全仓共享 `JSONDecoder` / `JSONEncoder`。\n- **视频起播、弹幕渲染与智能防挡降耗**：\n  - 新增热内存 Range 缓存与跨 CDN HLS 片段复用，零拷贝解析 `SIDX` / `fMP4` / `M3U8` 代理流；字幕查找切换 `O(1)` 游标，隔离播放器与直播间状态广播，显著降低持续播放时的 CPU 占用与发热。\n  - 弹幕智能防挡：SVG 路径升级为流式零分配字节扫描器；移动端位图遮罩（`.mobMaskBitmap`）升级为 8-bit A8 256 项查表解包，**遮罩内存与显存纹理占用直降 4 倍**。\n  - 弹幕 XML 解析升级为流式 UTF-8 字节扫描（异常格式自动回退 Foundation `XMLParser`），本地 SponsorBlock 重构为单遍扫描，直播 WebSocket 升级为零数组拆包与 `Substring` 命令切片。\n- **评论、动态与文本渲染加速**：\n  - 评论 gRPC 解码全面切换零拷贝指针 `BiliProtoReader.withPinnedData`，配合 UIKit 评论表预估行高缓存与预加载大幅提升热门评论区滑动流畅度。\n  - 全应用 167 处 `String.trimmedNil` 切换零 Foundation 桥接快路径；评论时间戳、链接、富文本与 `BiliContentFilter`（商品/抽奖/动态广告过滤）改为零分配 UTF-8 扫描与单遍 64 槽桶查表；`DynamicJSONValue` 改为频率优先预分配解码。\n\n---\n\n### 二、视频详情页、竖屏播放与评论区体验升级\n\n- **新增「竖屏视频默认 16:9 窗口」开关（默认开启）**：\n  - 进入竖屏视频默认停靠顶部 16:9 播放窗口，下拉可平滑放大至完整竖屏画面，上拉最小收缩回顶部 16:9 区域（可在「我的 → 详情与评论」按需关闭）。\n- **评论弹窗与树状回复体验优化**：\n  - 评论弹窗默认启用限高（转为内置默认能力并清理旧配置项）；修复竖屏视频缩至最小画面时评论、分P、播放设置弹窗顶部与视频下缘存在缝隙的问题，并在紧凑 iPhone 上统一单档贴合视频下缘。\n  - 收敛评论回复弹窗头栏控件，支持树状视图点击回复直跳定位；评论总数并入顶部输入胶囊，移除二级评论弹窗冗余底部回复栏。\n  - 修复评论区在激活、回复补拉与快速滚动时偶发的行高裁切与内容错位问题。\n- **视频简介与操作栏精修**：\n  - 移除展开简介区中的 BV 号胶囊、UP 主粉丝数胶囊与底部圆角卡片容器，让简介正文直接自然呈现（「更多 `...`」菜单仍保留「复制 BV 号」功能）。\n  - 液态玻璃操作按钮数量角标置顶显示且未选中图标还原中性配色；默认开启竖屏弹幕显示（`hidesInPortrait` 默认关闭）。\n\n---\n\n### 三、Apple HIG 全页面精修与稳定性修复\n\n- **导航栏、首页与标题排版**：\n  - 首页右上角升级为同心液态玻璃头像与原生 `UIBarButtonItem.badge` 未读红点（点击直达消息中心），统一 44pt 左上标题滚动切换器与 `.automatic` 原生顶部边缘。\n  - 修复首页连续多次下拉刷新时无法拉取新内容的问题。\n  - 将 `StableVideoTitleText` 迁移至 TextKit 1 并结合字节级 CJK 检测，彻底修复中文视频标题提前换行与整词挤出问题；开启视频封面时长显示时隐藏动态视频封面重叠播放图标。\n- **视觉主题与全模块 HIG 一致性**：\n  - 浅色主题采用 WCAG AA 达标的强调色（`#E54B78`），统一明暗模式对比度、浅色弹窗外观同步与全屏看图器安全区避让；系统性打磨搜索、动态、直播、UP 主空间、私信消息、个人片库与设置子页的排版层次、触控热区、无障碍播报与破坏性操作二次确认。\n- **播放器崩溃修复（#76 / #77）**：\n  - 确保全屏舞台挂载始终在同一 `UIWindow` 内完成，避免跨窗口容器迁移触发 `UIViewControllerHierarchyInconsistency` 闪退。\n\n---\n\n### 四、iPhone Duo 内外屏与 iPad 适配完善\n\n- **Duo 外屏默认隐藏状态栏**：修复 iPhone Duo 外屏未默认隐藏顶部时间与信号信息的问题，内屏与外屏浏览页、视频详情页及动态详情页均统一默认隐藏状态栏（普通非 Duo 机型保持显示）。\n- **外屏与横屏分栏细节优化**：统一 Duo 导航栏方向设置并支持隐藏右侧竖栏发弹幕按钮；优化外屏评论区右侧 78pt 避让与仅点赞按钮偏移、外屏设置页居中边距与宽屏评论多图宽度上限；修复退出全屏后外屏播放设置弹窗遮挡视频或控制器异常游离的问题。\n\n---\n\n### 五、产物校验信息\n\n- 对应提交：`110e687c`（`main` 分支）\n- 应用版本：`2.1`（Build `797`）\n- 最低系统要求：`iOS 26.1+`\n- 未签名 IPA：`bili-release-unsigned.ipa`（Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- SHA-256 校验值：\n  ```\n  0975e70e5a57a6d30d0a5896ec4cf99cb02346b0575eebd7fa119dc351f20e18  bili-release-unsigned.ipa\n  ```",
-          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.1/bili-release-unsigned.ipa",
-          "size": 29586153,
+          "version": "2.1.1",
+          "date": "2026-12-11T18:24:12Z",
+          "localizedDescription": "## v2.1.1 更新说明（Build 823）\n\n本版本在 `v2.1`（Build `797`）基础上累计推进 **25** 个提交，带来 **投屏与画面显示控制**、**视频页暂停态 120Hz 滑动流畅度与原生 `.hard` 边缘效果恢复**、**四套自动深浅/着色应用图标家族与空间优化瘦身**，以及 **「我的 → 关于」Apple Design 图标精修**。\n\n---\n\n### 一、投屏与画面显示控制\n- **全屏沉浸式投屏控制台（AirPlay / DLNA）**：\n  - 全新设计 `overFullScreen` 独立投屏控制页，支持自适应纯色浅/深色表面与层次过渡阴影，进入投屏自动暂停本地播放并在原位展示 16:9 投屏占位卡片，退出投屏页面自动停止 DLNA 或回收 AirPlay 视频并带侧滑误触防护。\n  - 默认启用 AirPlay 直连流传输，支持全路径清晰度切换、DLNA 单集循环、无障碍对比度增强与 iPad 弹窗适配，并在锁屏状态下提供 AirPlay 状态保护。\n- **播放器画面比例、镜像与全屏锁屏**：\n  - 新增画幅填充/适应模式切换、水平镜像翻转与全屏方向锁屏开关；横屏进入投屏支持平滑返回竖屏并优化投屏按钮圆形锐度与图标光学居中。\n\n---\n\n### 二、视频页暂停态 120Hz 滑动流畅度与原生 `.hard` 恢复\n- **无缝嵌套滚动接力与 120Hz 零掉帧**：\n  - 重构视频详情页暂停收起态的嵌套滚动接力逻辑，改用纯 UIKit 透明折叠顶栏与弹性吸附（spring snap），消除暂停收起滚动时的帧率抖动。\n- **恢复原生 `.hard` 顶部滚动边缘效果与外观隔离**：\n  - 精确恢复暂停收起态顶部 `topEdgeEffect.style = .hard`，并保持浅/深色外观与系统状态栏文字严格隔离，透明玻璃按钮与标题在明暗模式下均清晰无黑块。\n\n---\n\n### 三、四套自动深浅/着色应用图标家族与空间优化瘦身\n- **四套全自动适配图标家族**：\n  - 完整内置 4 套自动跟随系统浅色、深色与主屏着色（Tinted）模式切换的应用图标：**经典精修（默认）**、**液态播放**、**灵动萌颜** 与 **怀旧原版**，支持自动兼容迁移旧版图标偏好。\n  - 在「我的 → 显示与界面 → 应用图标」提供简洁的四格圆角实时预览选择器（无冗余文字标题，随明暗模式实时切换缩略图，完整保留无障碍标签、选中态语义与 44pt+ 触控热区）。\n- **方案 A 图标瘦身与 `actool --optimization space` 空间优化**：\n  - 对 4 套共 12 张 1024×1024 应用图标 PNG 执行保边去噪与自适应最优调色板量化（保持 sRGB、无 Alpha、平均 PSNR `40.90 dB`、渐变顺滑无色带），并在 Debug/Release 构建中启用 `ASSETCATALOG_COMPILER_OPTIMIZATION = space;`。\n  - `Assets.car` 由 `22.15 MiB` 压至 **`4.10 MiB`**（zip 压缩后 `3.95 MiB`），未签名 Release IPA 整包体积由 `39.75 MiB` 降至 **`21.80 MiB`**（较 `v2.1` 的 `28.21 MiB` 再减 `6.41 MiB`）。\n\n---\n\n### 四、「我的 → 关于」Apple Design 图标精修\n- 抽离并全页统一 `28×28 pt` 连续圆角图标徽章组件（`SettingsRowIconBadge`），使「关于」区域 4 项与上方设置分组标题左缘精确对齐。\n- 按克制语义配色升级 4 项图标：**版本**（`info.circle.fill` · `.secondary`，有更新态保持色彩稳定）、**检查更新**（`arrow.down.circle.fill` · `.blue`）、**启动时自动检查更新**（`arrow.clockwise.circle.fill` · `.indigo`，替换原 `sparkles`）、**项目地址**（`chevron.left.forwardslash.chevron.right` · `.secondary`，消除重复外链箭头，保留单击打开与长按复制反馈）。\n\n---\n\n### 五、产物校验信息\n- **对应提交**：`f9a76e51`（`main` 分支，`v2.1..HEAD` 共 `25` 个提交）\n- **应用版本**：`2.1.1`（Build `823`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**：`bili-release-unsigned.ipa`（**`21.80 MiB`** / `22,859,361` bytes；Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- **完整源码归档**：`cilicili-v2.1.1-source.zip`（**`17.67 MiB`** / `18,530,169` bytes；基于标签 `v2.1.1` / `f9a76e51` 由 `git archive` 生成，不含签名凭据、构建缓存与 `.git`）\n- **SHA-256 校验值**：\n```text\nffcdabf5d3b1b0b319f343ffffb97dc4761e33d617c6059bf49e883f8aed34ec  bili-release-unsigned.ipa\n19d15d5b2e9d7c765f52980883775908a0b8da48365f1d6a523d4661277aca45  cilicili-v2.1.1-source.zip\n```",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.1.1/bili-release-unsigned.ipa",
+          "size": 22859361,
           "minOSVersion": "26.1"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.rayc.cilicili",
-      "title": "cilicili 2.1 · 10 Dec 2026",
-      "identifier": "cilicili-release-v2.1",
-      "caption": "cilicili 2.1 is available.",
-      "date": "2026-12-10T10:05:42Z",
+      "title": "cilicili 2.1.1 · 11 Dec 2026",
+      "identifier": "cilicili-release-v2.1.1",
+      "caption": "cilicili 2.1.1 is available.",
+      "date": "2026-12-11T18:24:12Z",
       "tintColor": "#F06090",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.1"
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.1.1"
     }
   ]
 }

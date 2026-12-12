@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.8.0",
-          "date": "2026-12-10T15:26:41Z",
-          "localizedDescription": "# HGhubX v3.8.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面重构站点验证与 Cookie 管理（就地快捷浮层、软件内嵌式浏览器捕获、统一持久化、Netscape `cookies.txt` 导入与局域网加密同步），新增桌面端竖屏播放高度最大化贴边模式；同时修复 `hls.js` 播放独立音轨 HLS 流无声问题、补齐 `8K` 自适应清晰度识别并隔离不支持历史接口的账号同步失败（Android TV 独立版同步发布 `tv-v3.8.0`）。\n\n## 新增与优化\n1. **全新站点验证与 Cookie 全链路管理（#650）**：\n   - 播放或列表遇到需要 Cookie/人机验证的报错时，错误条高亮「站点验证与 Cookie」主按钮（支持源插件标准信号 `SRC_COOKIE_REQUIRED` / `SRC_SITE_VERIFY` 并兼容旧源 403 与关键词），点开在当前页面就地弹出浮层，完成验证或导入后自动关闭并重试当前播放。\n   - 移除冗余的「打开原站浏览器」，「浏览器登录 / 验证」升级为软件内嵌式隔离弹窗（Windows/macOS 使用主窗内嵌子 WebView，Linux/iOS/Android/HarmonyOS 统一软件卡片风格）；打开后停留至用户主动点「保存 Cookie 并完成」，允许跳转公网 HTTPS 第三方登录/验证页，保存时严格仅提取该源授权域名下的 Cookie。\n   - 后台自动过盾、内置浏览器捕获、手动导入（新增兼容 Netscape `cookies.txt` 格式）与局域网接收的 Cookie 全部统一落盘持久化，同源按域名全量替换；重启、切源与清缓存均保留，切换代理节点仅自动剔除 `cf_clearance`，退出账号仅清当前源会话态。\n   - 新增「站点 Cookie 管理」统一汇总页（位于「视频源管理」顶部与「设置 → 存储」）、源卡片脱敏角标、切源弹窗快捷入口以及按域名展示的脱敏键名视图（绝不回显明文值）。\n   - 支持通过已配对局域网加密通道手动推送单源 Cookie，或在推送视频源时按需勾选「附带站点 Cookie（默认关闭）」，方便电脑/手机向手机或 Android TV 同步站点 Cookie（绝不进入分享链接或后台静默片库同步）。\n2. **桌面端竖屏播放高度最大化贴边模式（#620、#651）**：Windows、macOS 与 Linux 自动识别竖屏视频（`videoHeight > videoWidth`），在播放器控制条与桌面顶栏提供独立「竖屏高度最大化」切换入口与快捷键 `Shift+F`（不劫持原有 `F` 全屏、标题栏最大化及窗口置顶）；进入后高度撑满显示器工作区、宽度按视频比例自动收窄并默认贴右侧停靠（支持拖动与微调并记忆停靠位置，自动收起左侧导航栏与窄窗底部抽屉面板）；刷到横屏视频保持窄窗不跳变，切离播放页或触发全屏/最大化时自动还原原窗口尺寸。\n3. **自适应画质新增 `8K` 档位识别（#648）**：未显式声明 `qualities[]` 的多码率 HLS 主清单现可正确识别 `4320p` / `8K` 变体标签，配合源声明动态画质放开 4K 以上档位展示。\n\n## 修复\n1. **独立音轨 HLS 视频播放无声（#648）**：此前打包将 `hls.js` 别名指向精简版 `hls.light`，裁掉了 `AudioTrackController` / `AudioStreamController`，导致含 `#EXT-X-MEDIA:TYPE=AUDIO` 分离音轨的 HLS 播放完全无声 -> 切换为完整版 `hls.js` 按需懒加载构建，分离音轨流恢复正常出声。\n2. **账号同步遇不支持观看历史接口时中断失败与同源升级残留熔断（#649、#652）**：此前部分支持登录但未实现观看历史写入接口的视频源在播放后因 `accountHistoryRecord` 抛出 `SRC_UNSUPPORTED` 连带熔断整个账号的点赞与收藏同步，且用户原地覆盖升级同 ID 新版源后旧熔断标记不会自动清除 -> 隔离历史读写与整套账号同步的熔断边界，并在同 ID 视频源原地升级版本时自动重置熔断状态、触发补同步与脏历史重传（源验收脚本同步补齐 `manifest.account.features` 与导出方法的 1:1 静态校验）。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3008000`），可从 `v3.7.x`/`v3.6.x` 直接覆盖升级，保留全部本地数据、视频源、站点 Cookie、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.8.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n- 感谢功能建议者 `snowhoo`（#620）。\n\n## 验证\n- 主线合入全部 PR（#648、#649、#650、#651、#652）后 CI 全绿：[标准版 CI #48572826148](https://github.com/zxsos/HGhubX/actions/runs/48572826148)、[TV CI #48572826302](https://github.com/zxsos/HGhubX/actions/runs/48572826302)、[Publish i18n Packs #48572826194](https://github.com/zxsos/HGhubX/actions/runs/48572826194)。\n- 发布前本地版本与门禁核验：`node scripts/check-version-sync.mjs --target all`、`node scripts/check-doc-links.mjs`、`node scripts/check-shell-purity.mjs`、`node scripts/check-i18n.mjs`、`node scripts/check-size-budgets.mjs`、`node scripts/check-apple-workflows.mjs` 全部退出 `0`。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.8.0/HGhubX_3.8.0_ios.ipa",
-          "size": 7563422,
+          "version": "3.8.2",
+          "date": "2026-12-11T17:11:25Z",
+          "localizedDescription": "# HGhubX v3.8.2\n\n本次更新适用于标准版（Windows、macOS、Linux、Android、iOS 和 HarmonyOS），提升长剧集视频源单次抓取节点上限，并修复诊断日志已用空间统计偏高问题。\n\n## 新增与优化\n1. **长剧集视频源单次查询上限提升至 5000（#685）**：提升视频源运行时单次页面节点匹配数量上限，数百至上千集的短剧或长剧视频源可直接完整加载全集目录，不再被截断在 200 集。\n\n## 修复\n1. **诊断日志已用空间统计超限（#686）**：日志容量统计不再重复计入临时私有导出副本，设置页已用空间与设定上限保持一致；启动、调整上限与清空日志时自动清理历史滞留导出，仅保留最新一份。\n\n## 安装与兼容提示\n- Windows 安装包支持覆盖升级，也可使用便携包；macOS 使用 Universal DMG；Linux 按发行版选择 amd64 DEB 或 x86_64 RPM。\n- Android 请按处理器架构选择签名 APK（`versionCode=3008002`），以相同签名覆盖安装可保留应用数据；iOS IPA 与 HarmonyOS HAP 如有提供，均需自行签名安装。\n- Android TV 同步独立发布为 `tv-v3.8.1`，不与标准版混装。\n\n## 验证\n- 主干最新代码已通过[标准版 CI #48824229958](https://github.com/zxsos/HGhubX/actions/runs/48824229958)与[TV CI #48824230145](https://github.com/zxsos/HGhubX/actions/runs/48824230145)。\n- 发布前已完成本地版本字段同步、文档链接、壳净度、i18n、体积预算与 Apple 工作流核验。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.8.2/HGhubX_3.8.2_ios.ipa",
+          "size": 8061957,
           "minOSVersion": "15.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.hghubx.app",
-      "title": "HGhubX 3.8.0 · 10 Dec 2026",
-      "identifier": "HGhubX-release-v3.8.0",
-      "caption": "HGhubX 3.8.0 is available.",
-      "date": "2026-12-10T15:26:41Z",
+      "title": "HGhubX 3.8.2 · 11 Dec 2026",
+      "identifier": "HGhubX-release-v3.8.2",
+      "caption": "HGhubX 3.8.2 is available.",
+      "date": "2026-12-11T17:11:25Z",
       "tintColor": "#60CDFF",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
       "notify": true,
-      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.8.0"
+      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.8.2"
     }
   ]
 }
