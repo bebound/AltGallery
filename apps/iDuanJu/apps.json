@@ -25,12 +25,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.26-release",
-          "buildVersion": "27",
-          "date": "2026-12-12T10:13:48Z",
-          "localizedDescription": "### 更新内容\n\n- **iPhone Duo（折叠屏）与宽屏页面布局修复**：\n  - 修复 `HomeView` 横向分页 `ScrollView` 未裁剪边界导致展开态首页右侧安全区漏出下一页（「频道」页按钮与标签）的问题。\n  - 重新平衡 `ProfileView`（「我的」页）宽屏双列布局，将频道/漫画/音乐/下载/片源/插件与版本信息均分至左列，与右列外观主题、版本列表、备份迁移及维护卡片 1:1 对齐，彻底消除折叠屏及 iPad 左半屏大面积空白。\n\n---\n- **iOS**：包内版本 1.0.26 build 27（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.26-android（versionCode 126）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：7c78027457014e75b784c3d24fef4049a5b08c8f\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/48957941970",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.26-release/STV-1.0.26b27-unsigned.ipa",
-          "size": 61537895,
+          "version": "1.0.27-release",
+          "buildVersion": "28",
+          "date": "2026-12-13T05:18:51Z",
+          "localizedDescription": "### 更新内容\n\n- **4K 播放源与代理能力升级（iOS / Android / Desktop）**：\n  - 放行插件 `play()` 返回的公网单播 HTTPS-443 IP CDN 节点（如看剧AI `专享4K-Y`），同时严格保持对内网/回环/链路本地/CGNAT/ULA 及私网 DNS 重绑定的 SSRF 防护。\n  - 修复本地 HLS 代理对 `#EXT-X-BYTERANGE` `.png` 伪装分片吞掉 `Range:` 请求头的问题，确保 `4K海外-官方C` 等字节区间 HLS 流正常返回 `206 Partial Content`。\n- **筛选找片体验升级（iOS / Android / Desktop）**：\n  - iOS 首页支持 `filterPanel` 能力的视频插件（如「看剧AI」「看剧AI · 午夜剧场」）新增可展开内嵌「筛选」面板。\n  - 三端筛选面板的「年份 / 年代」维度升级为原生竖向可滚动下拉菜单（带已选高亮与一键清除）。\n- **插件封面解密与缓存修复（iOS / Android / Desktop）**：\n  - 新增 `xor` + `dataUrl` 封面转换支持（修复「看剧AI · 午夜剧场」异或编码 `.txt` 封面无法加载问题）。\n  - 补充黄果 `hfdqcn.cn` 与通用 `//pic.*/upload_01/` AES 封面解密识别，并修复 `CoverStore` 写入非图片缓存后反复不刷新的问题。\n- **iPhone Duo（折叠屏）与大屏方向适配（iOS）**：\n  - 修复大屏展开态播放器与全局方向策略旋转错乱 90° 的问题，优化横屏播放器安全区与 HUD 布局。\n\n---\n- **iOS**：包内版本 1.0.27 build 28（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.27-android（versionCode 127）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：ed0ff6f56fd67bc9f1777ed327180920157ab00e\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49066757693",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.27-release/STV-1.0.27b28-unsigned.ipa",
+          "size": 61597025,
           "minOSVersion": "16.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.local.STV",
-      "title": "i短剧 1.0.26-release · 12 Dec 2026",
-      "identifier": "i短剧-release-v1.0.26-release",
-      "caption": "i短剧 1.0.26-release is available.",
-      "date": "2026-12-12T10:13:48Z",
+      "title": "i短剧 1.0.27-release · 13 Dec 2026",
+      "identifier": "i短剧-release-v1.0.27-release",
+      "caption": "i短剧 1.0.27-release is available.",
+      "date": "2026-12-13T05:18:51Z",
       "tintColor": "#F05060",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.26-release"
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.27-release"
     }
   ]
 }

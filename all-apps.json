@@ -300,11 +300,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.1.3",
-          "date": "2026-12-11T09:14:34Z",
-          "localizedDescription": "```js\r\n\r\n1.改进：UI\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e415ea4b-8f0f-4e02-b4d0-a5fdd1cad5e7\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ab162329-63ff-4de4-8f5e-7ed04118848d\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/596bab32-60b1-467a-9da2-1731bcf00ee9\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/23fe980d-bfd0-41fd-85a5-91d85a10e5bb\" />",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.3/APP_3.1.3.ipa",
-          "size": 68742842,
+          "version": "3.1.4",
+          "date": "2026-12-13T00:17:10Z",
+          "localizedDescription": "# Unlicense 许可证——你用、改、卖，换命名，你开心就好！\r\n\r\n```js\r\n\r\n1.新增：下载页-下载任务-脱壳- iOS26特征包（比如：Google APP）\r\n2.改进：UI背景、渲染、合成，导致的掉帧和卡顿\r\n3.下载：继续完善 多线程 下载\r\n\r\n```\r\n<img width=\"1320\" height=\"717\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a9c35776-3c9e-44ec-969d-914b4983aab8\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/572dbd5e-8aed-48e2-9611-4ddece554556\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1ca118e8-3b21-473f-b897-1401b89753ab\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9c6ffc0b-fb34-45ff-a24a-61c82b8120ad\" />",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.4/APP_3.1.4.ipa",
+          "size": 74743214,
           "minOSVersion": "16.4"
         }
       ]
@@ -350,11 +350,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.6.1-nightly.20261212.1412",
-          "date": "2026-12-12T14:46:24Z",
-          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- iOS: step the phone rumble envelope from main\n- iOS: uninstall texture packs from the browser\n- iOS: free each texture's paths as soon as it is unpacked\n- iOS: hash a downloaded pack without holding it in memory\n- iOS: give the texture pack page the same footer as the per-game panel\n- iOS: say whether a new texture pack is already on in the running game\n- iOS: sort texture packs once per key and keep the newest marker\n- iOS: keep the texture browser grid on screen after a rotation\n- iOS: translate the texture pack browser\n- iOS: browse texture packs as a cover grid with a page per pack\n- iOS: read the texture catalog's creators and revisions, cache it\n- iOS: VU1 Thread and GS Multi-threading pickers on the new settings pages\n- iOS: translate theme gallery pickers, one name for Hardcore Mode\n- iOS: translate the settings texts the first check missed\n- iOS: info text for left stick horizontal inversion in a game's panel\n- iOS: translate every settings text and test that it stays that way\n- iOS: info texts for Controller, Virtual Pad, Appearance and the rest of Settings\n- iOS: explain every emulation setting behind an info button\n- iOS: a GS Multi-threading change waits for the next boot\n- iOS: add AA1 under Hardware Fixes\n- iOS: MetalFX Quality, with the sharpening right under it\n- GS/Metal: MetalFX quality levels, crop and the right output usage\n- iOS: info buttons in the text colour, empty cheat lists keep old offs\n- iOS: a cheat clears an old per-game off, hidden rows leave the order\n- iOS: common settings first in search, small titles on two pages\n- iOS: translate the new settings texts\n- iOS: one game's panel keeps its joined rows, menu values in text colour\n- iOS: shorter Appearance and small pages, glass or dark rows\n- iOS: start the Settings list at the top of a portrait phone\n- iOS: one game's settings save only what changed, without an on switch\n- iOS: drop the empty room above the Settings, BIOS and Games titles\n- iOS: shorter Virtual Pad, Game Controller and Audio pages\n- iOS: new Settings list with search, shorter pages, presets ask first\n- iOS: shared cards, rows and info text for the settings pages\n- Android: offer a test build the release it leads up to\n- GameDB: Fate/unlimited codes [Best Price] takes the original's EE fix\n- GameDB: Fix many Japanese game titles (from PCSX2)\n- GameDB: Fix a few Japanese game titles (from PCSX2)\n- GameDB: Add and fix many JP game titles (from PCSX2)\n- GameDB: Add missing JP-codes and fix a few game titles (from PCSX2)\n- GameDB: Stuntman and Driv3r run the EE at Exact clamping again\n- Android: USB Devices as a section of Controls; PS2 Mode lists Controls and Patches once\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261210...3587306ea12950b16fc2573be0a1cddb50b0b97f",
-          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261212/ARMSX2-nightly-20261212-3587306ea1-iOS-arm64.ipa",
-          "size": 42357603,
+          "version": "2.6.1-nightly.20261213.0028",
+          "date": "2026-12-13T01:03:20Z",
+          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Tests: the worker's hold in the WaitForEmpty tests starts after the wait\n- iOS: stop the menu music players instead of pausing them\n- iOS: the live preview return pill sits below the Dynamic Island\n- iOS: one Settings Preset checked at a time, shown in the Settings list\n- iOS: Sorani Kurdish as an app language\n- Android: put scrambled DualSense / DualShock 4 layouts back\n- Placement: judge a plan only with the processors it was made for\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261212...6dda8839a15d9f827809a21382163b9209b35ddb",
+          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261213/ARMSX2-nightly-20261213-6dda8839a1-iOS-arm64.ipa",
+          "size": 42473967,
           "minOSVersion": "17.0"
         }
       ]
@@ -480,11 +480,11 @@
       "versions": [
         {
           "version": "1.3.3",
-          "buildVersion": "0",
-          "date": "2026-12-12T08:35:47Z",
-          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.3+0 · 合集批量下载与点播恢复 ⛵**\n\n本次汇总自 1.3.2+9 以来的更新。下载时可以跨同一合集选择多个视频和分 P，下载完成后可以按作品浏览。点播新增过期地址刷新，并改善反复卡在缓冲时的换线。\n\n**⬇️ 下载与离线播放**\n\n- **合集批量下载** 在下载弹窗中可一次勾选同一合集的多个投稿，也可以展开多 P 投稿逐项选择。弹窗定位到当前分 P，默认只选中这一 P。其他投稿缺少分 P 信息时，可点「加载分 P」后继续选择。\n- **已完成按作品归组** 下载中心的「已完成」按合集、剧集季和多 P 投稿归组。打开作品即可按原顺序查看已下载的内容，也可以按合集名、投稿标题或分集名搜索。\n- **在线观看入口** 每个已下载版本都可以离线播放，也可以点「在线观看」直接打开对应的在线分 P 或剧集。\n\n**🛠️ 播放与交互修复**\n\n- **点播地址过期恢复** 播放中断时，如果音视频地址即将过期或媒体请求被明确拒绝，会重新获取当前分 P 或剧集的播放地址，尝试从中断处续播，并沿用原有画质、音质和倍速。每次中断最多自动恢复一次，播放稳定推进后，后续独立中断可以再次恢复。\n- **反复缓冲时切换线路** 点播多次卡在缓冲且可播放缓存持续没有增长时，会尝试切换到可用的备用线路。短暂断流仍由播放器自行重试。\n- **滚动弹幕** 修复拖动进度条后滚动弹幕可能在同一行重叠或追尾的问题。\n- **合集长标题** 鼠标悬停在播放页合集列表里被截断的标题上，可查看完整视频标题。\n\n**📖 项目文档**\n\n- **项目首页** 精简功能和下载说明，新增桌面首页、桌面播放和 Android 播放截图。\n\n完整更新范围：[v1.3.2+9 → v1.3.3+0](https://github.com/CKopoer/BiliSail/compare/v1.3.2%2B9...452abefd8239d1de5573339bd7f58e1ea970fae1)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：452abefd8239d1de5573339bd7f58e1ea970fae1\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/48952184055) 中所列的来源构建产物。\n- 仅包含本次选中的平台；包旁附 SHA-256 校验文件。\n- BiliSail-1.3.3+0-release-bundle.zip 汇总本次所选平台的完整产物，包含安装包、构建信息、mux 源码归档、校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage 与 Flatpak。AppImage 基线为 Ubuntu 24.04，Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
-          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.3%2B0/BiliSail-1.3.3%2B0-ios-arm64-unsigned.ipa",
-          "size": 48794934,
+          "buildVersion": "2",
+          "date": "2026-12-13T03:33:37Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\r\n>\r\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\r\n\r\n**BiliSail 1.3.3+2 · Android TV 与宽屏导航 ⛵**\r\n\r\n本次汇总自 1.3.3+0 以来的更新，新增 Android TV 界面和遥控操作。宽屏导航合并到一体式顶栏，播放队列支持随机顺序，登录凭据可以自动续期，Linux 新增 DEB 安装包。\r\n\r\n**📺 Android TV**\r\n\r\n- **电视界面与遥控导航** 支持从电视桌面启动，自动识别电视布局，默认横屏。用方向键、确认和返回即可浏览首页、搜索、查看动态和个人空间，也可在「设置 → 外观 → 界面模式」手动切换回标准界面。\r\n- **电视播放与常用操作** 全屏控件适配遥控器，可定位进度、选集、调节弹幕和字幕。下载、离线播放、互动和投屏也增加了遥控操作入口。电视适配已完成部分模拟器与自动化验证，ARM 电视和盒子仍待实机验证。\r\n\r\n**🛠️ 播放与弹幕**\r\n\r\n- **随机播放** 稍后再看、收藏夹、订阅合集和 UP 主投稿的播放列表可在顺序、倒序和随机之间切换。切换时保留当前视频、进度和分 P 顺序，选集、连播与投屏沿用同一队列顺序。\r\n- **片段跳过快捷键** 可按 J 跳过当前命中的片头、片尾或空降助手片段。播放器「信息」页可查看对应的时间范围。\r\n- **起播、切画质与媒体输出** 修复起播等待期间暂停仍可能开始播放、起播前的快进目标被续播位置覆盖等问题。同一分 P 的兼容 SDR 音视频切换画质或音质时可复用播放器。完善 HDR 输出重试、杜比视界回退和 Android 杜比音轨判定，修正 Linux PulseAudio 的 E-AC-3 采样率协商。\r\n- **点播与直播弹幕** 点播弹幕按播放时间分段连续加载，移除每段和待显示队列的固定条数上限，仍限制缓存和绘制资源。编辑直播弹幕时，移除图片表情会同时清除对应的文字标签。\r\n\r\n**💬 浏览与界面**\r\n\r\n- **宽屏一体式顶栏** 桌面和平板侧栏布局整合搜索、返回、页面标题和频道。桌面把导航与窗口标题栏合并，工作区标签靠左排列，播放标题居中，Windows 和 Linux 的窗口按钮贴齐顶边。\r\n- **标签页与返回历史** 单、双标签连续打开媒体时复用播放页，可按访问顺序返回并恢复历史视频的位置和播放状态，历史不再按条数截断。多标签模式可在「设置 → 播放 → 多标签页播放容量」调整播放页上限，默认 16 个，设为 0 即为无限制。\r\n- **图片查看与后台开销** 图片查看器复用已载入的公开原图，并沿翻页方向预载相邻图片。减少动态列表、隐藏页面和章节进度条的重复布局，内存紧张时回收闲置图片与弹幕缓存，减少批量下载的列表刷新和重复写入。\r\n\r\n**👤 账号、私信与收藏**\r\n\r\n- **登录与续期** 各平台统一使用扫码、密码和短信登录，移除官网登录入口，已登录会话仍可继续使用。有有效刷新凭据的 App 会话可自动续期，需要重新认证时会提示。\r\n- **私信与收藏** 有有效 App 会话时，私信列表、正文和发送改用 App 通道；仅有 Web 会话时沿用 Web 通道。减少打开自己创建的收藏夹和读取视频点赞、投币、收藏状态时的重复请求。\r\n\r\n**📦 平台与打包**\r\n\r\n- **Android 分包** 提供 ARM64 和 ARMv7 安装包，手机、平板和电视按 CPU 架构选用同一套安装包。\r\n- **Linux DEB 与校验文件** Linux x64 新增 DEB，与 AppImage、Flatpak 一同提供。独立的 SHA-256 校验文件集中到汇总 ZIP 和 Actions 构建产物，Windows 公钥证书仍随安装包分别提供。\r\n\r\n完整更新范围：[v1.3.3+0 → v1.3.3+2](https://github.com/CKopoer/BiliSail/compare/v1.3.3%2B0...960923fa829f5fe80ff82b277d282c70f818d6d8)\r\n\r\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\r\n\r\n**📦 构建与安装说明**\r\n\r\n- 源码提交：960923fa829f5fe80ff82b277d282c70f818d6d8\r\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/49060244706) 中所列的来源构建产物。\r\n- BiliSail-1.3.3+2-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\r\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\r\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\r\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\r\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\r\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.3+2-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\r\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.3%2B2/BiliSail-1.3.3%2B2-ios-arm64-unsigned.ipa",
+          "size": 48999189,
           "minOSVersion": "15.0"
         }
       ]
@@ -1481,12 +1481,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.26-release",
-          "buildVersion": "27",
-          "date": "2026-12-12T10:13:48Z",
-          "localizedDescription": "### 更新内容\n\n- **iPhone Duo（折叠屏）与宽屏页面布局修复**：\n  - 修复 `HomeView` 横向分页 `ScrollView` 未裁剪边界导致展开态首页右侧安全区漏出下一页（「频道」页按钮与标签）的问题。\n  - 重新平衡 `ProfileView`（「我的」页）宽屏双列布局，将频道/漫画/音乐/下载/片源/插件与版本信息均分至左列，与右列外观主题、版本列表、备份迁移及维护卡片 1:1 对齐，彻底消除折叠屏及 iPad 左半屏大面积空白。\n\n---\n- **iOS**：包内版本 1.0.26 build 27（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.26-android（versionCode 126）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：7c78027457014e75b784c3d24fef4049a5b08c8f\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/48957941970",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.26-release/STV-1.0.26b27-unsigned.ipa",
-          "size": 61537895,
+          "version": "1.0.27-release",
+          "buildVersion": "28",
+          "date": "2026-12-13T05:18:51Z",
+          "localizedDescription": "### 更新内容\n\n- **4K 播放源与代理能力升级（iOS / Android / Desktop）**：\n  - 放行插件 `play()` 返回的公网单播 HTTPS-443 IP CDN 节点（如看剧AI `专享4K-Y`），同时严格保持对内网/回环/链路本地/CGNAT/ULA 及私网 DNS 重绑定的 SSRF 防护。\n  - 修复本地 HLS 代理对 `#EXT-X-BYTERANGE` `.png` 伪装分片吞掉 `Range:` 请求头的问题，确保 `4K海外-官方C` 等字节区间 HLS 流正常返回 `206 Partial Content`。\n- **筛选找片体验升级（iOS / Android / Desktop）**：\n  - iOS 首页支持 `filterPanel` 能力的视频插件（如「看剧AI」「看剧AI · 午夜剧场」）新增可展开内嵌「筛选」面板。\n  - 三端筛选面板的「年份 / 年代」维度升级为原生竖向可滚动下拉菜单（带已选高亮与一键清除）。\n- **插件封面解密与缓存修复（iOS / Android / Desktop）**：\n  - 新增 `xor` + `dataUrl` 封面转换支持（修复「看剧AI · 午夜剧场」异或编码 `.txt` 封面无法加载问题）。\n  - 补充黄果 `hfdqcn.cn` 与通用 `//pic.*/upload_01/` AES 封面解密识别，并修复 `CoverStore` 写入非图片缓存后反复不刷新的问题。\n- **iPhone Duo（折叠屏）与大屏方向适配（iOS）**：\n  - 修复大屏展开态播放器与全局方向策略旋转错乱 90° 的问题，优化横屏播放器安全区与 HUD 布局。\n\n---\n- **iOS**：包内版本 1.0.27 build 28（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.27-android（versionCode 127）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：ed0ff6f56fd67bc9f1777ed327180920157ab00e\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49066757693",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.27-release/STV-1.0.27b28-unsigned.ipa",
+          "size": 61597025,
           "minOSVersion": "16.0"
         }
       ]
@@ -1510,11 +1510,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.4.9",
-          "date": "2026-12-07T13:44:44Z",
-          "localizedDescription": "- 新增 android 平台计算着色器支持以加速超分辨率计算\r\n- 优化视频解析器",
-          "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.9/Kazumi_ios_2.4.9_no_sign.ipa",
-          "size": 30514267,
+          "version": "2.5.0",
+          "date": "2026-12-13T11:51:25Z",
+          "localizedDescription": "- 现在追番页优先显示个人评分 (#2928) (@mority398)\r\n- 现在 windows 便携版支持自动更新 (#2437 #2744 #2881) (@liaman-li)\r\n- 新增 brotli 与 zstd 压缩流支持 (@Predidit)\r\n- 修复 Linux 平台的托盘功能 (@Predidit)\r\n- 修复倍速播放时弹幕缺失或重复的问题 (@Predidit)\r\n- 修复 Linux 平台部分视频源解析超时的问题 (@Predidit)\r\n- 修复部分使用站内代理地址的视频源无法播放的问题 (@koolcandy)",
+          "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.5.0/Kazumi_ios_2.5.0_no_sign.ipa",
+          "size": 30666036,
           "minOSVersion": "13.0"
         }
       ]
@@ -2094,11 +2094,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "NusaNX-0.3.1",
-          "date": "2026-11-29T11:54:38Z",
-          "localizedDescription": "### Fixes & Improvements\r\n    - **Unreal Engine Shader Scanning:** Added support for\r\n    unencrypted UE4 v9 FrozenIndex `.pak` files, raised scan limits\r\n    (512 MB per member / 4 GB total), split archive vs. inline scan\r\n    budgets, and improved IoStore TOC diagnostics.\r\n    - **NVN / OpenGL & Metal Runtime:** Clamped and vertically scaled\r\n    tall 2D/buffer textures to stay within Metal's 16,384 px texture\r\n    height limit, added non-black frame & GL shader/PSO diagnostics,\r\n    and removed false `[RED]` log warnings on missing optional\r\n    pipeline prewarm seed lists.\r\n    - **Service Stubs:** Added host `hid` service session handling\r\n    and per-command log deduplication in `hle_sf`.\r\n    - **Addons & Compatibility UI:** Enabled `Add Update / DLC…` for\r\n    external ports, separated **`Not Verify`** vs **`Not Playable`**\r\n    badges (keeping `Not Verify` titles testable), and added explicit\r\n    **`NusaNX <version>`** badges (`0.3` / `0.3.1`) to the Playable\r\n    list.",
-          "downloadURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3.1/NusaNX-0.3.1.ipa",
-          "size": 11600073,
+          "version": "NusaNX-0.4",
+          "date": "2026-12-13T03:28:35Z",
+          "localizedDescription": "On-device Nintendo Switch (`.nsp` / `.xci` / `.nup`) to native iOS/iPadOS ARM64 & Apple Metal Studio — **Public Release v0.4 (Build 40)**.\r\n\r\n## What's New in v0.4\r\n\r\n- **Multi-Program & Double-Launch Fix:** Extracts all Program NCAs in multi-game collections (e.g. *Assassin's Creed: The Rebel Collection*) with seamless `ExecuteProgram` / relaunch handoff, an in-app Sub-Game launcher, and fixed SSD digest validation.\r\n- **30 / 60 FPS Pacing & Frame Regulator:** Always-accessible **Frame rate (30 / 60 fps)** toggle in Game Settings with display pacing, plus dynamic frame regulator discovery (`hle_fpslock`) for *EA SPORTS FC 27*.\r\n- **Controls & Co-op:** Added an on-screen **Touchscreen Right Analog (R) Stick** with in-game toggle, customizable gamepad skins, and dual-controller co-op fixes.\r\n- **Display Aspect Options:** Fixed Fill edge cropping and added **Fill Screen (No Crop)** and **Zoom Crop** modes.\r\n- **Compatibility & Telemetry:** Tracks **300+ verified playable titles** and adds automatic playable frame thumbnail verification on-device (`nonblack > 0`) for compatibility tracking.\r\n\r\n## Supporter Features (Optional)\r\n\r\n- **3 Console Home Layouts:** Switch Home, PS5 Home, and Xbox Dashboard with responsive iPhone/iPad scaling and ambient soundtracks.\r\n- **OTA Themes Store:** Download new themes (*Switch OLED Frost*, *Night City Cyber*, *PS5 Astro Cobalt*, *Xbox Emerald Halo*, *Sakura Tokyo Pastel*) directly in-app without reinstalling.\r\n- **Rich Game Media:** Auto-fetches eShop boxart and 10s gameplay video previews during porting (automatically skipped when offline).\r\n- **Cloud Save Sync & Discord Badge:** Sync saves across devices, unlock `@Supporter` + `#supporter` on Discord, and activate instantly via Key or Ko-fi email.\r\n- *100% of Supporter contributions fund dedicated testing storage for game fixes and purchasing & maintaining **Online Multiplayer** servers for the next update.*\r\n\r\n---\r\n\r\n## Requirements\r\n\r\n| Component | Requirement |\r\n| :--- | :--- |\r\n| **iPhone** | Apple A14 Bionic or later · **iOS 26.0+** *(all A-series GPUs use ASTC 4x4 / software no-BC fallback)* |\r\n| **iPad** | Apple A14 Bionic / M1 or later · **iPadOS 26.0+** *(Apple M-series supports hardware BC textures)* |\r\n| **Graphics / Arch** | Apple Silicon `arm64` · Apple **Metal** |\r\n| **Game Files & Keys** | Your own legally dumped games + `prod.keys` *(not required for `.nup`)* |\r\n| **Sideloading** | **AltStore**, **SideStore**, **LiveContainer**, or personal `.p12` *(enable **Increased Memory Limit** for heavier titles)* |\r\n\r\n---\r\n\r\n## Installation\r\n\r\n1. Download **`NusaNX-0.4-public.ipa`** from the **Assets** section below.\r\n2. Sign and sideload using **AltStore**, **SideStore**, **LiveContainer**, or your preferred signing tool *(enable **Increased Memory Limit**)*.\r\n3. Import your `prod.keys` and select a legally dumped game (`.nsp`, `.xci` or `.nup`).\r\n4. Port and install the generated game IPA, or launch directly via Direct Play / LiveContainer.\r\n\r\n## Community & Support\r\n\r\n- **Discord:** https://discord.gg/a4eFRuzCH\r\n- **Support on Ko-fi:** https://ko-fi.com/nusanx\r\n\r\n## Legal Notice\r\n\r\nNo Nintendo firmware, decryption keys, or copyrighted game assets are included. Use only game dumps and keys you are legally authorized to use. This project is not affiliated with or endorsed by Nintendo.",
+          "downloadURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.4/NusaNX.0.4.ipa",
+          "size": 12293158,
           "minOSVersion": "15.0"
         }
       ]
@@ -2772,7 +2772,7 @@
         {
           "version": "3.3.0",
           "date": "2026-12-10T01:26:49Z",
-          "localizedDescription": "- Migrate off LocalDevVPN. Note: our alternative app has delisted itself and is removing loopback functionality, sorry for the interruption while we find another course of action.\r\n- Location simulation and route screen overhaul.\r\n- LiVe AcTiViTiEs! Try a new route simulation then leave the app! (Doesn't work in LC) This was really fun to make lol.\r\n\r\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.2.2...3.3.0",
+          "localizedDescription": "- Migrate off LocalDevVPN to sing-box MT. Note: sing-box removed their loopback functionality, sorry for the interruption while we find another course of action. There are still loopbacks out there but we don't want to draw attention to any and get them termed or anything\r\n- Location simulation and route screen overhaul.\r\n- LiVe AcTiViTiEs! Try a new route simulation then leave the app! (Doesn't work in LC) This was really fun to make lol.\r\n\r\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.2.2...3.3.0",
           "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.3.0/StikDebug-3.3.0.ipa",
           "size": 17353262,
           "minOSVersion": "17.4"
@@ -2824,10 +2824,10 @@
       "versions": [
         {
           "version": "0.1.0",
-          "date": "2026-12-12T02:51:08Z",
-          "localizedDescription": "* Recover Bonjour advertising on iOS and macOS after registration failures\n* Fix element coordinates of apps placed in compatibility mode on iOS\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement disconnects\n* Fix tapping table cells on iOS\n* Fix iOS build tags in computer package\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command handling\n* Split Swiplet builder into @swipt/builder\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app and build tooling\n* Add Android core, device layer, graphics backend, and local app RPCs\n* Support multi-platform swiplet builds and availability checks in CLI\n* Split automation runtime and host by target OS with API level 4\n* Unify internal/graphics with event-driven Darwin cancellation\n* Extract api.Publish and api.Device\n* Extract tailscale.Controller and rename login Wait to Complete\n* Extract internal/fault, internal/screen, and internal/selector\n* Avoid redundant SpringBoard reads when dismissing setup alerts\n* Fix sideload setup stalling on permission alerts and reopening Settings\n* Discover vphone virtual machines without Launchpad\n* Request unicast mDNS responses in the CLI\n* Replace polling loops with event-driven notifications\n* Fix sideload setup opening Settings after the Always location alert\n* Stream discovered devices into the CLI device picker\n* Request Always location access for the background service\n* Fix pairing, language updates and container SQLite in the driver\n* Fix cellular data being detected on Wi-Fi\n* Fix wrong and unsourced claims in comments\n* Fix the inner display of iPhone Duo being ignored\n* Translate the CLI with i18next\n* Enable strict type checking for the CLI and the dev tools\n* Add contexts to the CLI translations\n* Rework the swipt-driver interface and add API tokens to swipt driver\n* Fix the driver build tool ignoring unpack options for ZIP archives\n* Replace the hand-written ZIP code of the CLI with fflate\n* Simplify screen streaming and recording\n* Share one atomic file write\n* Fix mDNS browsing and name conflict handling\n* Simplify the JavaScriptCore adapter\n* Add swipt driver to serve a device from the computer\n* Build the Linux and Windows driver with the WebKit of a Bun release\n* Port the driver and the CLI to Linux and Windows\n* Follow Apple's terms and style guides in the CLI translations\n* Improve automatic unlocking\n* Remove unsourced and misattributed claims from comments\n* Require iOS 26 for the accessibility API\n* Fix network lockdown connections closing without a heartbeat\n* Extend Swiplet icon colors\n* Add the chart and data grid components\n* Remove the guards against bad values from Swiplets\n* Add stream actions and the process API\n* Fix lifecycle and concurrency bugs\n* Simplify loopback VPN setup\n* Fix cancellation and validation bugs\n* Follow the Apple Style Guide in the CLI strings\n* Allow sideload install to downgrade Swipt\n* Fix fetch crashing in Swiplet interfaces\n* Clean up legacy designs\n* Pause services and the API while the device is unavailable\n* Replace the background audio with the developer service\n* Fix slow detection of unsupported networks\n* Resolve DNS with the system configuration on iOS\n* Detect the foreground app right after connecting\n* Connect touch input before the first tap\n* Send input without checking the lock state\n* Split the CLI commands into one file each\n* Fix the detection of the foreground app\n* Download swiplet updates on demand and show progress\n* Number enumerations with iota\n* Skip unchanged builds in dev install\n* Reformat code\n* Fix the position of the repository loading indicator\n* Fix choosing VPN addresses that do not loop back\n* Generate the CLI's Protobuf code as TypeScript\n* Move the CLI to TypeScript\n* Generate Protobuf code with buf\n* Version releases automatically and publish packages on release\n* Use the stable official swiplets feed in stable builds\n* Replace outdated Developer Disk Images\n* Fix tunnel uploads stalling on large TLS records\n* Fix loopback setup not advancing after the tunnel is found\n* Merge the release workflow into the build workflow\n* Fix publishing when the new draft is not listed yet\n* Reject outdated swiplets\n* Add available() and minimum iOS versions for swiplets\n* Support iOS 17.4\n* Fix calls hanging when their results can't be converted\n* Fix accessibility snapshots failing on infinite frames\n* Refactor the screen API\n* Cancel Vision requests when the call is aborted\n* Accept only file handles as files\n* Track the foreground app without accessibility and close idle accessibility connections\n* Fix setup failing to open Swipt\n* Fix slow device list\n* Fix screen-viewing notification dismissal\n* Add CONTRIBUTING.md\n* Fix leaked accessibility connections\n* Check the API level against the last stable release\n* Improve accessibility reads and taps\n* Add HTTP APIs\n* Restore missing localizations\n* Detect loopback VPNs with IPv6 addresses\n* Add swiplet API levels and an updates sheet\n* Add Tailscale support\n* Improve Cloudflare tunnel setup\n* Preserve error causes\n* Show that cellular data is unsupported in setup\n* Recover automation from dropped device connections\n* Update outdated Developer Disk Images\n* Add basic vphone support\n* Separate the app intents API and match the system dialogs\n* Move graphics to Objective-C in cgo\n* Fix setup failing while Swipt relaunches\n* Share the install flow between sideload and dev\n* Fix missing Developer Disk Image in IPA\n* Share the bundle identifier between sideload and dev builds\n* Preserve the swiplet order in swiplets.json\n* Add sideload setup command\n* Persist the simulated location\n* Add the official swiplet repository\n* Move preferredLocalizations to @swipt/api/localization\n* Remove the expo-localization shim from extensions\n* Add place search to swiplets\n* Add expo-maps to swiplets\n* Fix database change events firing before commit\n* Close the screen feed sooner when idle\n* Fix the swiplet runtime without the dev menu\n* Fix element taps and their timeline events\n* Fix updating Swipt on a locked device\n* Print API URLs after sideloading\n* Cache sideload downloads\n* Re-provision when the signing certificate is revoked\n* Add skills update workflow\n* Build only what changed\n* Localize the CLI\n* Add CLI translations\n* Move documentation to swipt.io\n* Fix sideload masking device errors\n* Clean up documentation content\n* Imprve the pairing guide\n* Fix pairing expiring in the background\n* Fix swipt-server published to GitHub releases\n* Localize the documentation\n* Add initial documentation\n* Add documentation site\n* Open Settings when the developer is not trusted\n* Reuse the ExpoModulesJSI build in the app\n* Improve CI caching and reliability\n* Only list sideloaded devices for update and uninstall\n* Add sideload command\n* Add app icon\n* Update DeveloperDiskImage\n* Add CLI REPL server\n* Format with bun fmt\n* Move simple development commands back to the Makefile\n* Add golangci-lint and fix lint issues\n* Fix the Swipt package versions in new projects\n* Fix the missing installed build check\n* Fix the REPL output format\n* Fix expo-sqlite missing APIs\n* Fix per-iteration let bindings in Swiplet interfaces\n* Fix bad values from Swiplets crashing Swipt\n* Build ExpoModulesCore from source\n* Give Swiplet interfaces the web APIs of extensions\n* Isolate Swiplet interfaces from each other\n* Support import in the REPL\n* Fix crypto.subtle missing algorithms\n* Fix TextDecoder missing legacy encodings\n* Load parts of the runtime on demand\n* Fix web APIs that didn't follow their standards\n* Remove the network APIs\n* Remove expo-file-system\n* Give each Swiplet and the REPL a cache directory\n* Fix native bindings leaking to Swiplets\n* Reduce the memory used by ASCII scripts\n* Choose the install device by name or UDID\n* Rework networking for Swiplets\n* Update frontend dependencies\n* Add SQLite support for Swiplets\n* Fix the CI build\n* Build and install the app with one command\n* Organize the CLI by what each command operates on\n* Make the SDK usable without helper scripts\n* Refactor onboarding UI\n* Add swiplet info, reordering and database tables\n* Hold taps for a millisecond and drop the hold option and the rest after drags\n* Add accessibility.tap, which taps an element once a tap would reach it\n* Retry a launch when the previous process is still exiting\n* Reopen the swiplet behind an error notification and give interfaces reportError\n* Localize the App Shortcuts phrases with strings files\n* Skip screen probes while the region keeps changing and trace recording.find\n* Recognize text at the density its minimum height needs\n* Fix touch moves dropped by the device\n* Share one downscaled frame between screen comparisons\n* Keep the input connection when unlocking an unlocked device\n* Keep the screen geometry while its orientation holds\n* Tell the foreground app from the device's process states\n* Trace screen matching, input and the screen feed\n* Give the REPL a data directory\n* Find matches in screen recordings\n* Localize the app and swiplets\n* Add screen.find\n* Align recording frames with the event clock\n* Recognize text in the device languages by default\n* Use the Remote Desktop mode for the screen feed\n* Cache the lock state for input\n* Replace accessibility locators with find and element actions\n* Add README\n* Report swiplet interface errors and logs\n* Fix the swiplet archive layout\n* Use a standard alert to confirm swiplet deletion\n* Support worklets in swiplet interfaces\n* Rebuild the runtime bundle when shared sources change\n* Apply Metro transforms in swiplet builds\n* Improve CI caching\n* Show swiplet interfaces full screen and snapshot the front app by default\n* Fix the publish check ignoring the CLI\n* Refactor the CLI\n* Import swiplets only as .swiplet files and simplify the swiplet list\n* Merge the Go CLI into the npm CLI\n* Describe sources in package.json\n* Publish packages only when they change\n* Localize repository names\n* Align repository rows with the add row\n* Fix URL fields\n* Add repository icons\n* Put Add Repository first\n* Copy the license when publishing\n* List swiplets relative to the source by default\n* Add swiplet repositories\n* Fix nightly package publishing\n* Add .swiplet files and the npm API packages\n* Restructure swiplet SDK and add shared file system API\n* Fix loopback VPN prompt\n* Move protobuf to internal/proto\n* Add swiplet\n* Separate local and Cloudflare MCP servers\n* Fix setText not registering as an edit in text views\n* Add Cloudflare tunnel for MCP server\n* Replace slog with sing logger\n* Fix workflow file list paths\n* Move workflow editor bar to keyboard accessory\n* Advertise MCP server via Bonjour and show local host name\n* Move automatic unlock to its own page and apply changes live\n* Simplify server start and stop with MCP\n* Init commit",
+          "date": "2026-12-13T01:25:46Z",
+          "localizedDescription": "* Expose Darwin notifications to swiplets and support jailbroken iOS 16.4 in the builder\n* Fix missed taps on switches on jailbroken iOS\n* Retry accessibility reads while apps start on jailbroken iOS\n* Fix stale foreground app tracking after process termination on iOS\n* Recover Bonjour advertising on iOS and macOS after registration failures\n* Fix element coordinates of apps placed in compatibility mode on iOS\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement disconnects\n* Fix tapping table cells on iOS\n* Fix iOS build tags in computer package\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command handling\n* Split Swiplet builder into @swipt/builder\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app and build tooling\n* Add Android core, device layer, graphics backend, and local app RPCs\n* Support multi-platform swiplet builds and availability checks in CLI\n* Split automation runtime and host by target OS with API level 4\n* Unify internal/graphics with event-driven Darwin cancellation\n* Extract api.Publish and api.Device\n* Extract tailscale.Controller and rename login Wait to Complete\n* Extract internal/fault, internal/screen, and internal/selector\n* Avoid redundant SpringBoard reads when dismissing setup alerts\n* Fix sideload setup stalling on permission alerts and reopening Settings\n* Discover vphone virtual machines without Launchpad\n* Request unicast mDNS responses in the CLI\n* Replace polling loops with event-driven notifications\n* Fix sideload setup opening Settings after the Always location alert\n* Stream discovered devices into the CLI device picker\n* Request Always location access for the background service\n* Fix pairing, language updates and container SQLite in the driver\n* Fix cellular data being detected on Wi-Fi\n* Fix wrong and unsourced claims in comments\n* Fix the inner display of iPhone Duo being ignored\n* Translate the CLI with i18next\n* Enable strict type checking for the CLI and the dev tools\n* Add contexts to the CLI translations\n* Rework the swipt-driver interface and add API tokens to swipt driver\n* Fix the driver build tool ignoring unpack options for ZIP archives\n* Replace the hand-written ZIP code of the CLI with fflate\n* Simplify screen streaming and recording\n* Share one atomic file write\n* Fix mDNS browsing and name conflict handling\n* Simplify the JavaScriptCore adapter\n* Add swipt driver to serve a device from the computer\n* Build the Linux and Windows driver with the WebKit of a Bun release\n* Port the driver and the CLI to Linux and Windows\n* Follow Apple's terms and style guides in the CLI translations\n* Improve automatic unlocking\n* Remove unsourced and misattributed claims from comments\n* Require iOS 26 for the accessibility API\n* Fix network lockdown connections closing without a heartbeat\n* Extend Swiplet icon colors\n* Add the chart and data grid components\n* Remove the guards against bad values from Swiplets\n* Add stream actions and the process API\n* Fix lifecycle and concurrency bugs\n* Simplify loopback VPN setup\n* Fix cancellation and validation bugs\n* Follow the Apple Style Guide in the CLI strings\n* Allow sideload install to downgrade Swipt\n* Fix fetch crashing in Swiplet interfaces\n* Clean up legacy designs\n* Pause services and the API while the device is unavailable\n* Replace the background audio with the developer service\n* Fix slow detection of unsupported networks\n* Resolve DNS with the system configuration on iOS\n* Detect the foreground app right after connecting\n* Connect touch input before the first tap\n* Send input without checking the lock state\n* Split the CLI commands into one file each\n* Fix the detection of the foreground app\n* Download swiplet updates on demand and show progress\n* Number enumerations with iota\n* Skip unchanged builds in dev install\n* Reformat code\n* Fix the position of the repository loading indicator\n* Fix choosing VPN addresses that do not loop back\n* Generate the CLI's Protobuf code as TypeScript\n* Move the CLI to TypeScript\n* Generate Protobuf code with buf\n* Version releases automatically and publish packages on release\n* Use the stable official swiplets feed in stable builds\n* Replace outdated Developer Disk Images\n* Fix tunnel uploads stalling on large TLS records\n* Fix loopback setup not advancing after the tunnel is found\n* Merge the release workflow into the build workflow\n* Fix publishing when the new draft is not listed yet\n* Reject outdated swiplets\n* Add available() and minimum iOS versions for swiplets\n* Support iOS 17.4\n* Fix calls hanging when their results can't be converted\n* Fix accessibility snapshots failing on infinite frames\n* Refactor the screen API\n* Cancel Vision requests when the call is aborted\n* Accept only file handles as files\n* Track the foreground app without accessibility and close idle accessibility connections\n* Fix setup failing to open Swipt\n* Fix slow device list\n* Fix screen-viewing notification dismissal\n* Add CONTRIBUTING.md\n* Fix leaked accessibility connections\n* Check the API level against the last stable release\n* Improve accessibility reads and taps\n* Add HTTP APIs\n* Restore missing localizations\n* Detect loopback VPNs with IPv6 addresses\n* Add swiplet API levels and an updates sheet\n* Add Tailscale support\n* Improve Cloudflare tunnel setup\n* Preserve error causes\n* Show that cellular data is unsupported in setup\n* Recover automation from dropped device connections\n* Update outdated Developer Disk Images\n* Add basic vphone support\n* Separate the app intents API and match the system dialogs\n* Move graphics to Objective-C in cgo\n* Fix setup failing while Swipt relaunches\n* Share the install flow between sideload and dev\n* Fix missing Developer Disk Image in IPA\n* Share the bundle identifier between sideload and dev builds\n* Preserve the swiplet order in swiplets.json\n* Add sideload setup command\n* Persist the simulated location\n* Add the official swiplet repository\n* Move preferredLocalizations to @swipt/api/localization\n* Remove the expo-localization shim from extensions\n* Add place search to swiplets\n* Add expo-maps to swiplets\n* Fix database change events firing before commit\n* Close the screen feed sooner when idle\n* Fix the swiplet runtime without the dev menu\n* Fix element taps and their timeline events\n* Fix updating Swipt on a locked device\n* Print API URLs after sideloading\n* Cache sideload downloads\n* Re-provision when the signing certificate is revoked\n* Add skills update workflow\n* Build only what changed\n* Localize the CLI\n* Add CLI translations\n* Move documentation to swipt.io\n* Fix sideload masking device errors\n* Clean up documentation content\n* Imprve the pairing guide\n* Fix pairing expiring in the background\n* Fix swipt-server published to GitHub releases\n* Localize the documentation\n* Add initial documentation\n* Add documentation site\n* Open Settings when the developer is not trusted\n* Reuse the ExpoModulesJSI build in the app\n* Improve CI caching and reliability\n* Only list sideloaded devices for update and uninstall\n* Add sideload command\n* Add app icon\n* Update DeveloperDiskImage\n* Add CLI REPL server\n* Format with bun fmt\n* Move simple development commands back to the Makefile\n* Add golangci-lint and fix lint issues\n* Fix the Swipt package versions in new projects\n* Fix the missing installed build check\n* Fix the REPL output format\n* Fix expo-sqlite missing APIs\n* Fix per-iteration let bindings in Swiplet interfaces\n* Fix bad values from Swiplets crashing Swipt\n* Build ExpoModulesCore from source\n* Give Swiplet interfaces the web APIs of extensions\n* Isolate Swiplet interfaces from each other\n* Support import in the REPL\n* Fix crypto.subtle missing algorithms\n* Fix TextDecoder missing legacy encodings\n* Load parts of the runtime on demand\n* Fix web APIs that didn't follow their standards\n* Remove the network APIs\n* Remove expo-file-system\n* Give each Swiplet and the REPL a cache directory\n* Fix native bindings leaking to Swiplets\n* Reduce the memory used by ASCII scripts\n* Choose the install device by name or UDID\n* Rework networking for Swiplets\n* Update frontend dependencies\n* Add SQLite support for Swiplets\n* Fix the CI build\n* Build and install the app with one command\n* Organize the CLI by what each command operates on\n* Make the SDK usable without helper scripts\n* Refactor onboarding UI\n* Add swiplet info, reordering and database tables\n* Hold taps for a millisecond and drop the hold option and the rest after drags\n* Add accessibility.tap, which taps an element once a tap would reach it\n* Retry a launch when the previous process is still exiting\n* Reopen the swiplet behind an error notification and give interfaces reportError\n* Localize the App Shortcuts phrases with strings files\n* Skip screen probes while the region keeps changing and trace recording.find\n* Recognize text at the density its minimum height needs\n* Fix touch moves dropped by the device\n* Share one downscaled frame between screen comparisons\n* Keep the input connection when unlocking an unlocked device\n* Keep the screen geometry while its orientation holds\n* Tell the foreground app from the device's process states\n* Trace screen matching, input and the screen feed\n* Give the REPL a data directory\n* Find matches in screen recordings\n* Localize the app and swiplets\n* Add screen.find\n* Align recording frames with the event clock\n* Recognize text in the device languages by default\n* Use the Remote Desktop mode for the screen feed\n* Cache the lock state for input\n* Replace accessibility locators with find and element actions\n* Add README\n* Report swiplet interface errors and logs\n* Fix the swiplet archive layout\n* Use a standard alert to confirm swiplet deletion\n* Support worklets in swiplet interfaces\n* Rebuild the runtime bundle when shared sources change\n* Apply Metro transforms in swiplet builds\n* Improve CI caching\n* Show swiplet interfaces full screen and snapshot the front app by default\n* Fix the publish check ignoring the CLI\n* Refactor the CLI\n* Import swiplets only as .swiplet files and simplify the swiplet list\n* Merge the Go CLI into the npm CLI\n* Describe sources in package.json\n* Publish packages only when they change\n* Localize repository names\n* Align repository rows with the add row\n* Fix URL fields\n* Add repository icons\n* Put Add Repository first\n* Copy the license when publishing\n* List swiplets relative to the source by default\n* Add swiplet repositories\n* Fix nightly package publishing\n* Add .swiplet files and the npm API packages\n* Restructure swiplet SDK and add shared file system API\n* Fix loopback VPN prompt\n* Move protobuf to internal/proto\n* Add swiplet\n* Separate local and Cloudflare MCP servers\n* Fix setText not registering as an edit in text views\n* Add Cloudflare tunnel for MCP server\n* Replace slog with sing logger\n* Fix workflow file list paths\n* Move workflow editor bar to keyboard accessory\n* Advertise MCP server via Bonjour and show local host name\n* Move automatic unlock to its own page and apply changes live\n* Simplify server start and stop with MCP\n* Init commit",
           "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-          "size": 65661856,
+          "size": 65666672,
           "minOSVersion": "16.4"
         }
       ]
@@ -3287,6 +3287,83 @@
   ],
   "news": [
     {
+      "appID": "com.example.kazumi",
+      "title": "Kazumi 2.5.0 · 13 Dec 2026",
+      "identifier": "Kazumi-release-2.5.0",
+      "caption": "Kazumi 2.5.0 is available.",
+      "date": "2026-12-13T11:51:25Z",
+      "tintColor": "#4CAF50",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Predidit/Kazumi/releases/tag/2.5.0"
+    },
+    {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.0.27-release · 13 Dec 2026",
+      "identifier": "i短剧-release-v1.0.27-release",
+      "caption": "i短剧 1.0.27-release is available.",
+      "date": "2026-12-13T05:18:51Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.27-release"
+    },
+    {
+      "appID": "dev.bilisail.bilisail",
+      "title": "BiliSail 1.3.3 · 13 Dec 2026",
+      "identifier": "BiliSail-release-v1.3.3+2",
+      "caption": "BiliSail 1.3.3 is available.",
+      "date": "2026-12-13T03:33:37Z",
+      "tintColor": "#F06080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.3+2"
+    },
+    {
+      "appID": "com.nusanx.studio",
+      "title": "NusaNX NusaNX-0.4 · 13 Dec 2026",
+      "identifier": "NusaNX-release-NusaNX-0.4",
+      "caption": "NusaNX NusaNX-0.4 is available.",
+      "date": "2026-12-13T03:28:35Z",
+      "tintColor": "#00C2FF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NusaNX/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/optimalabsistem/NusaNX/releases/tag/NusaNX-0.4"
+    },
+    {
+      "appID": "io.nekohasekai.swipt",
+      "title": "Swipt 0.1.0 · 13 Dec 2026",
+      "identifier": "Swipt-release-nightly",
+      "caption": "Swipt 0.1.0 is available.",
+      "date": "2026-12-13T01:25:46Z",
+      "tintColor": "#455A64",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swipt/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
+    },
+    {
+      "appID": "com.armsx2.ios",
+      "title": "ARMSX2 2.6.1-nightly.20261213.0028 · 13 Dec 2026",
+      "identifier": "ARMSX2-release-nightly-20261213",
+      "caption": "ARMSX2 2.6.1-nightly.20261213.0028 is available.",
+      "date": "2026-12-13T01:03:20Z",
+      "tintColor": "#20B0E0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261213"
+    },
+    {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.1.4 · 13 Dec 2026",
+      "identifier": "APP-release-3.1.4",
+      "caption": "APP 3.1.4 is available.",
+      "date": "2026-12-13T00:17:10Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.1.4"
+    },
+    {
       "appID": "cz.kolbi.wqfiles",
       "title": "WQ Files 0.9.63 · 12 Dec 2026",
       "identifier": "WQ Files-release-v0.9.63",
@@ -3307,17 +3384,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/news.webp",
       "notify": true,
       "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.5"
-    },
-    {
-      "appID": "com.armsx2.ios",
-      "title": "ARMSX2 2.6.1-nightly.20261212.1412 · 12 Dec 2026",
-      "identifier": "ARMSX2-release-nightly-20261212",
-      "caption": "ARMSX2 2.6.1-nightly.20261212.1412 is available.",
-      "date": "2026-12-12T14:46:24Z",
-      "tintColor": "#20B0E0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261212"
     },
     {
       "appID": "com.duke486.pixez.ipad",
@@ -3364,17 +3430,6 @@
       "url": "https://github.com/AniBakaBaka/AniBaka/releases/tag/5.3.0+261211"
     },
     {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.0.26-release · 12 Dec 2026",
-      "identifier": "i短剧-release-v1.0.26-release",
-      "caption": "i短剧 1.0.26-release is available.",
-      "date": "2026-12-12T10:13:48Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.26-release"
-    },
-    {
       "appID": "app.asxw.s001.ios",
       "title": "Swift C001APK 2.5.2 · 12 Dec 2026",
       "identifier": "Swift C001APK-release-v2.5.2",
@@ -3406,17 +3461,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/news.webp",
       "notify": true,
       "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.3"
-    },
-    {
-      "appID": "dev.bilisail.bilisail",
-      "title": "BiliSail 1.3.3 · 12 Dec 2026",
-      "identifier": "BiliSail-release-v1.3.3+0",
-      "caption": "BiliSail 1.3.3 is available.",
-      "date": "2026-12-12T08:35:47Z",
-      "tintColor": "#F06080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.3+0"
     },
     {
       "appID": "moye.MeloX",
@@ -3461,17 +3505,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/news.webp",
       "notify": true,
       "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.51.2"
-    },
-    {
-      "appID": "io.nekohasekai.swipt",
-      "title": "Swipt 0.1.0 · 12 Dec 2026",
-      "identifier": "Swipt-release-nightly",
-      "caption": "Swipt 0.1.0 is available.",
-      "date": "2026-12-12T02:51:08Z",
-      "tintColor": "#455A64",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swipt/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
     },
     {
       "appID": "dev.ibuilder.app",
@@ -3527,17 +3560,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Venera-Next/images/news.webp",
       "notify": true,
       "url": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.20.0"
-    },
-    {
-      "appID": "com.pxx917144686.App",
-      "title": "APP 3.1.3 · 11 Dec 2026",
-      "identifier": "APP-release-3.1.3",
-      "caption": "APP 3.1.3 is available.",
-      "date": "2026-12-11T09:14:34Z",
-      "tintColor": "#50B080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pxx917144686/APP/releases/tag/3.1.3"
     },
     {
       "appID": "wiki.qaq.GhostRemote",
@@ -3771,17 +3793,6 @@
       "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.3"
     },
     {
-      "appID": "com.example.kazumi",
-      "title": "Kazumi 2.4.9 · 07 Dec 2026",
-      "identifier": "Kazumi-release-2.4.9",
-      "caption": "Kazumi 2.4.9 is available.",
-      "date": "2026-12-07T13:44:44Z",
-      "tintColor": "#4CAF50",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Predidit/Kazumi/releases/tag/2.4.9"
-    },
-    {
       "appID": "com.google.ios.youtube",
       "title": "YouProEXTRA 21.49.5 · 07 Dec 2026",
       "identifier": "YouProEXTRA-release-youproextra-ipa4",
@@ -4000,17 +4011,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WrapPin/images/news.webp",
       "notify": true,
       "url": "https://github.com/suversal/WrapPin/releases/tag/v1.0.29"
-    },
-    {
-      "appID": "com.nusanx.studio",
-      "title": "NusaNX NusaNX-0.3.1 · 29 Nov 2026",
-      "identifier": "NusaNX-release-NusaNX-0.3.1",
-      "caption": "NusaNX NusaNX-0.3.1 is available.",
-      "date": "2026-11-29T11:54:38Z",
-      "tintColor": "#00C2FF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NusaNX/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/optimalabsistem/NusaNX/releases/tag/NusaNX-0.3.1"
     },
     {
       "appID": "com.xycz.simple-live",

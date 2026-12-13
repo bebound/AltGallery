@@ -20,11 +20,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "NusaNX-0.3.1",
-          "date": "2026-11-29T11:54:38Z",
-          "localizedDescription": "### Fixes & Improvements\r\n    - **Unreal Engine Shader Scanning:** Added support for\r\n    unencrypted UE4 v9 FrozenIndex `.pak` files, raised scan limits\r\n    (512 MB per member / 4 GB total), split archive vs. inline scan\r\n    budgets, and improved IoStore TOC diagnostics.\r\n    - **NVN / OpenGL & Metal Runtime:** Clamped and vertically scaled\r\n    tall 2D/buffer textures to stay within Metal's 16,384 px texture\r\n    height limit, added non-black frame & GL shader/PSO diagnostics,\r\n    and removed false `[RED]` log warnings on missing optional\r\n    pipeline prewarm seed lists.\r\n    - **Service Stubs:** Added host `hid` service session handling\r\n    and per-command log deduplication in `hle_sf`.\r\n    - **Addons & Compatibility UI:** Enabled `Add Update / DLC…` for\r\n    external ports, separated **`Not Verify`** vs **`Not Playable`**\r\n    badges (keeping `Not Verify` titles testable), and added explicit\r\n    **`NusaNX <version>`** badges (`0.3` / `0.3.1`) to the Playable\r\n    list.",
-          "downloadURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3.1/NusaNX-0.3.1.ipa",
-          "size": 11600073,
+          "version": "NusaNX-0.4",
+          "date": "2026-12-13T03:28:35Z",
+          "localizedDescription": "On-device Nintendo Switch (`.nsp` / `.xci` / `.nup`) to native iOS/iPadOS ARM64 & Apple Metal Studio — **Public Release v0.4 (Build 40)**.\r\n\r\n## What's New in v0.4\r\n\r\n- **Multi-Program & Double-Launch Fix:** Extracts all Program NCAs in multi-game collections (e.g. *Assassin's Creed: The Rebel Collection*) with seamless `ExecuteProgram` / relaunch handoff, an in-app Sub-Game launcher, and fixed SSD digest validation.\r\n- **30 / 60 FPS Pacing & Frame Regulator:** Always-accessible **Frame rate (30 / 60 fps)** toggle in Game Settings with display pacing, plus dynamic frame regulator discovery (`hle_fpslock`) for *EA SPORTS FC 27*.\r\n- **Controls & Co-op:** Added an on-screen **Touchscreen Right Analog (R) Stick** with in-game toggle, customizable gamepad skins, and dual-controller co-op fixes.\r\n- **Display Aspect Options:** Fixed Fill edge cropping and added **Fill Screen (No Crop)** and **Zoom Crop** modes.\r\n- **Compatibility & Telemetry:** Tracks **300+ verified playable titles** and adds automatic playable frame thumbnail verification on-device (`nonblack > 0`) for compatibility tracking.\r\n\r\n## Supporter Features (Optional)\r\n\r\n- **3 Console Home Layouts:** Switch Home, PS5 Home, and Xbox Dashboard with responsive iPhone/iPad scaling and ambient soundtracks.\r\n- **OTA Themes Store:** Download new themes (*Switch OLED Frost*, *Night City Cyber*, *PS5 Astro Cobalt*, *Xbox Emerald Halo*, *Sakura Tokyo Pastel*) directly in-app without reinstalling.\r\n- **Rich Game Media:** Auto-fetches eShop boxart and 10s gameplay video previews during porting (automatically skipped when offline).\r\n- **Cloud Save Sync & Discord Badge:** Sync saves across devices, unlock `@Supporter` + `#supporter` on Discord, and activate instantly via Key or Ko-fi email.\r\n- *100% of Supporter contributions fund dedicated testing storage for game fixes and purchasing & maintaining **Online Multiplayer** servers for the next update.*\r\n\r\n---\r\n\r\n## Requirements\r\n\r\n| Component | Requirement |\r\n| :--- | :--- |\r\n| **iPhone** | Apple A14 Bionic or later · **iOS 26.0+** *(all A-series GPUs use ASTC 4x4 / software no-BC fallback)* |\r\n| **iPad** | Apple A14 Bionic / M1 or later · **iPadOS 26.0+** *(Apple M-series supports hardware BC textures)* |\r\n| **Graphics / Arch** | Apple Silicon `arm64` · Apple **Metal** |\r\n| **Game Files & Keys** | Your own legally dumped games + `prod.keys` *(not required for `.nup`)* |\r\n| **Sideloading** | **AltStore**, **SideStore**, **LiveContainer**, or personal `.p12` *(enable **Increased Memory Limit** for heavier titles)* |\r\n\r\n---\r\n\r\n## Installation\r\n\r\n1. Download **`NusaNX-0.4-public.ipa`** from the **Assets** section below.\r\n2. Sign and sideload using **AltStore**, **SideStore**, **LiveContainer**, or your preferred signing tool *(enable **Increased Memory Limit**)*.\r\n3. Import your `prod.keys` and select a legally dumped game (`.nsp`, `.xci` or `.nup`).\r\n4. Port and install the generated game IPA, or launch directly via Direct Play / LiveContainer.\r\n\r\n## Community & Support\r\n\r\n- **Discord:** https://discord.gg/a4eFRuzCH\r\n- **Support on Ko-fi:** https://ko-fi.com/nusanx\r\n\r\n## Legal Notice\r\n\r\nNo Nintendo firmware, decryption keys, or copyrighted game assets are included. Use only game dumps and keys you are legally authorized to use. This project is not affiliated with or endorsed by Nintendo.",
+          "downloadURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.4/NusaNX.0.4.ipa",
+          "size": 12293158,
           "minOSVersion": "15.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "com.nusanx.studio",
-      "title": "NusaNX NusaNX-0.3.1 · 29 Nov 2026",
-      "identifier": "NusaNX-release-NusaNX-0.3.1",
-      "caption": "NusaNX NusaNX-0.3.1 is available.",
-      "date": "2026-11-29T11:54:38Z",
+      "title": "NusaNX NusaNX-0.4 · 13 Dec 2026",
+      "identifier": "NusaNX-release-NusaNX-0.4",
+      "caption": "NusaNX NusaNX-0.4 is available.",
+      "date": "2026-12-13T03:28:35Z",
       "tintColor": "#00C2FF",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NusaNX/images/news.webp",
       "notify": true,
-      "url": "https://github.com/optimalabsistem/NusaNX/releases/tag/NusaNX-0.3.1"
+      "url": "https://github.com/optimalabsistem/NusaNX/releases/tag/NusaNX-0.4"
     }
   ]
 }
