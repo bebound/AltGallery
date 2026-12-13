@@ -103,7 +103,7 @@ iPhone 与 iPad 上的 Windows 游戏——由 Wine、FEX 与 Metal 驱动、内
 使用 SwiftUI 开发的多平台音乐播放器——内置网易云、QQ 与酷狗音乐源，支持本地歌单、离线下载与逐字歌词。
 
 ### <img src="apps/BiliFast/icon.webp" alt="BiliFast icon" width="24" align="top"> <a href="https://github.com/KaiC5504/BiliFast">BiliFast</a>
-还是熟悉的味道，就是快了亿点点 — 从零写的第三方 B 站客户端，内置 BTR 引擎同时从多个 CDN 节点拉取视频。
+bilibili 第三方客户端，还是熟悉的味道，就是快了亿点点 — 内置 BTR 引擎同时从多个 CDN 节点拉取视频。
 
 ### <img src="apps/BiliSail/icon.webp" alt="BiliSail icon" width="24" align="top"> <a href="https://github.com/CKopoer/BiliSail">BiliSail</a>
 专注观看体验的跨平台 Bilibili 第三方客户端 — 支持视频、影视、直播和课程播放。

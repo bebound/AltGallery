@@ -3,15 +3,17 @@
 # a light shade of the icon's dominant color.
 
 name = "BiliFast"
-tagline = "更快的第三方 B 站客户端"
+tagline = "更快的第三方\nBilibili 客户端"
 
 # Color notes — each key below controls one element of the image. All are
-# optional: unset keys are auto-derived. Shown values are the current result.
+# optional: unset keys are auto-derived. The generated comments below are auto-derived defaults; uncomment a key to pin an override.
 [colors]
-# tint = "#FB7299"          # NEW UPDATE badge + top-left glow (default: [app] tint_color)
-# tint_alt = "#FB7299"      # bottom-right glow (default: [source] tint_color)
-# background = "#D6EBDD"    # gradient base (derived from the icon's dominant color)
-# bg_mid = "#E7F3EB"        # gradient mid stop (derived from background)
-# bg_dark = "#BBDEC6"       # gradient end stop (derived from background)
-# text_color = "#111111"    # app name (auto white/black)
-# tagline_color = "#51BD75" # tagline text (derived from background)
+# BEGIN GENERATED DEFAULT COLORS (render_news.py)
+# tint = "#FB7299"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#FB7299"  # bottom-right glow (default: [source] tint_color)
+# background = "#D6DFEB"  # gradient base (derived from the icon's dominant color)
+# bg_mid = "#E7ECF3"  # gradient mid stop (derived from background)
+# bg_dark = "#BBCADE"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#5180BD"  # tagline text (derived from background)
+# END GENERATED DEFAULT COLORS
