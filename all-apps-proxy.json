@@ -68,11 +68,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.0.6",
-          "date": "2026-12-14T01:34:10Z",
-          "localizedDescription": "### English / Changed\n- **System requirement raised to iOS/iPadOS 26.0.** Supported range is now\n  iOS/iPadOS 26.0–27.3 RC; later versions are untested but not blocked.\n  Versions below 26.0 cannot install or run the app. The hotd0g\n  vulnerability cannot access `/private/var/mobile/Library` on iOS 18;\n  on iOS 18.1–18.7, use the old airlift-based\n  [v2.5.2](https://github.com/LinkPass888/AirBeep/releases/tag/v2.5.2) instead.\n\n---\n\n### 中文 / 变更\n- **系统要求提高到 iOS/iPadOS 26.0。** 支持范围改为\n  iOS/iPadOS 26.0–27.3 RC，之后的版本未经测试但不拦截。\n  低于 26.0 的版本无法安装或运行。hotd0g 漏洞在 iOS 18 上不支持\n  访问 `/private/var/mobile/Library`；iOS 18.1–18.7 推荐使用旧漏洞\n  airlift 的 [v2.5.2](https://github.com/LinkPass888/AirBeep/releases/tag/v2.5.2)。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/LinkPass888/AirBeep/releases/download/v3.0.6/airbeep-v3.0.6-unsigned.ipa",
-          "size": 255855,
+          "version": "3.0.7",
+          "date": "2026-12-14T07:24:35Z",
+          "localizedDescription": "## [3.0.7] - 2026-12-14\n\n### English / Added\n- **Signature warning.** If the signed application-identifier does not match\n  the app's bundle id, a one-time alert says the two disagree and the app may\n  not work. The system service compares exactly these two values.\n- The signing line in the log now prints the bundle id next to the\n  application-identifier, so a mismatch can be spotted without guessing.\n\n### English / Fixed\n- **Works without iCloud Drive.** When the iCloud Drive carrier bookmark could\n  not be built, every operation failed. It now falls back to the app's own\n  container as the carrier, so iCloud Drive is no longer required.\n\n### English / Removed\n- The iCloud Drive hints on the home screen and in the notes below the\n  switches, which are no longer needed.\n\n---\n\n### 中文 / 新增\n- **签名提醒。** 当签名的证书 application-identifier 与软件 bundle identifier\n  不一致时，启动后会弹窗提示可能无法使用。系统服务校验的正是这两项。\n- 日志里的签名信息现在会一并打印 bundle id，不一致时不用再猜。\n\n### 中文 / 修复\n- **不依赖 iCloud 云盘。** 原先 iCloud 云盘的 carrier 书签建不出来时，\n  所有操作都会失败；现在改为回退到 App 自己的容器作为 carrier，\n  不再需要开启 iCloud 云盘。\n\n### 中文 / 移除\n- 首页和开关下方关于 iCloud 云盘的提示，已经不再需要。\n\n---\n\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/LinkPass888/AirBeep/releases/download/v3.0.7/airbeep-v3.0.7-unsigned.ipa",
+          "size": 256987,
           "minOSVersion": "18.1"
         }
       ]
@@ -3307,6 +3307,17 @@
   ],
   "news": [
     {
+      "appID": "com.linkpass888.airbeep",
+      "title": "AirBeep 3.0.7 · 14 Dec 2026",
+      "identifier": "AirBeep-release-v3.0.7",
+      "caption": "AirBeep 3.0.7 is available.",
+      "date": "2026-12-14T07:24:35Z",
+      "tintColor": "#1080F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.7"
+    },
+    {
       "appID": "com.wqguard.app",
       "title": "WQGuard 1.3.7 · 14 Dec 2026",
       "identifier": "WQGuard-release-v1.3.7",
@@ -3382,17 +3393,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
       "notify": true,
       "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.1.3"
-    },
-    {
-      "appID": "com.linkpass888.airbeep",
-      "title": "AirBeep 3.0.6 · 14 Dec 2026",
-      "identifier": "AirBeep-release-v3.0.6",
-      "caption": "AirBeep 3.0.6 is available.",
-      "date": "2026-12-14T01:34:10Z",
-      "tintColor": "#1080F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.6"
     },
     {
       "appID": "com.pxx917144686.App",
