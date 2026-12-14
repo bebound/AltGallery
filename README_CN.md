@@ -228,6 +228,9 @@ iPhone 与 iPad 上的 Steam 大屏幕模式——通过 Madeira 运行时本地
 ### <img src="apps/Iridium/icon.webp" alt="Iridium icon" width="24" align="top"> <a href="https://github.com/intraducine/iridium">Iridium</a>
 实验性的 iPhone 与 iPad Windows 游戏运行时——把自有的游戏汇入一个资料库，用触控、手柄或键盘游玩。
 
+### <img src="apps/iReloc/icon.webp" alt="iReloc icon" width="24" align="top"> <a href="https://github.com/copymuse/iReloc">iReloc</a>
+面向 iPhone 与 iPad 的本机虚拟外设定位模拟工具 — 无需实体外设或电脑，在设备本机完成 GPS 定位模拟。
+
 ### <img src="apps/iTorrent/icon.webp" alt="iTorrent icon" width="24" align="top"> <a href="https://github.com/XITRIX/iTorrent">iTorrent</a>
 iOS 种子客户端。
 

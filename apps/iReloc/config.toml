@@ -1,0 +1,41 @@
+# altgen config for the iReloc AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "copymuse/iReloc"
+
+[source]
+name = "iReloc"
+subtitle = "iReloc AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for iReloc"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iReloc/icon.webp"
+website = "https://ireloc.com"
+tint_color = "#007AFF"
+
+[app]
+name = "iReloc"
+bundle_identifier = "com.ireloc.ios"
+category = "utilities"
+developer_name = "copymuse"
+subtitle = "面向 iPhone 与 iPad 的本机虚拟外设定位模拟工具"
+description = "iReloc 是一款运行在 iPhone 与 iPad 本机的外设级定位模拟应用，通过系统 CoreAccessories 创建虚拟外设并以标准 GPS 配件身份注入实时坐标。无需实体外设、电脑、VPN 或 Wi-Fi，可在蜂窝网络下独立运行。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iReloc/icon.webp"
+screenshots = []
+tint_color = "#007AFF"
+min_os_version = "16.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): match the versioned iReloc ipa assets.
+# Match versioned iReloc release ipa assets.
+asset_pattern = "iReloc-v.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iReloc/images/news.webp"
+
+[output]
+path = "apps.json"
