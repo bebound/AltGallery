@@ -26,11 +26,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.3.9",
-          "date": "2026-12-12T14:38:40Z",
-          "localizedDescription": "## 简体中文\n\n> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n### 更新内容\n\n- **作品详情滑动切换与边缘返回**：从任意列表打开作品后，可在中间区域顺滑左右切换相邻作品并在接近末尾时自动续载；「允许从右侧滑动返回」与滑动切换自然共存，左右边缘均支持即时响应与平滑缩放返回。\n- **大图查看器翻页优化**：提升未缩放及放大状态下的左右翻页灵敏度，保留放大浏览的顺滑惯性并优化触边翻页体验，切换页面后自动重置缩放。\n- **体验与稳定性提升**：加固版本升级时的偏好设置迁移与引导状态保留，优化多图详情页引导响应，并进一步精简设置与界面文案。\n\n### 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n\n---\n\n## English\n\n> **SideStore / AltStore / Feather / appdb Source**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n### What's New\n\n- **Swipe-to-Switch & Edge Return**: Swipe smoothly through artworks from any list with automatic tail loading; right-edge swipe-back now works seamlessly alongside swipe-to-switch with instant interactive zoom-back from both edges.\n- **Smoother Photo Viewer Paging**: Improved horizontal paging responsiveness whether zoomed in or at 1x, preserving silky panning inertia while making boundary page turns effortless and resetting zoom on page changes.\n- **Reliability & Polish**: Hardened preference migration across upgrades, sped up the multi-page quick-jump guide, and streamlined settings and UI copy.\n\n### Installation\n\n`PixAP-iOS.ipa` works on iPhone and iPad (requires iOS / iPadOS 26.0+). Sign and sideload with your preferred tool, and verify with `PixAP-iOS.sha256`.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Duke486/PixAP/releases/download/v2.3.9/PixAP-iOS.ipa",
-          "size": 15834359,
+          "version": "2.4.0",
+          "date": "2026-12-13T17:14:43Z",
+          "localizedDescription": "## 简体中文\n\n> 如需订阅 SideStore / AltStore 等软件源，可在[项目首页](https://github.com/Duke486/PixAP)一键订阅。\n\n**重要更新**：全面升级小说阅读、统一历史记录与底层流畅度。\n\n- **小说全新体验**：小说详情、连载目录与搜索界面焕新，自动记住每部连载读到哪一话，翻页和双语翻译更顺手。\n- **历史记录统一与上锁**：插画和小说历史合二为一，可按类型单独清空；新增「历史与统计锁」和「过滤历史记录」，隐私更安心。\n- **看图与搜索更顺手**：大图底栏直接点击翻译图片，详情页一键保存全部、长按单图单独保存；搜索栏常驻顶部，下翻出现一键回顶按钮。\n- **大幅提速与更稳**：长漫画滑动、动图播放、列表加载与缓存管理全面提速，长时间浏览更流畅稳定。\n\n### 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n\n---\n\n## English\n\n> Want to subscribe via SideStore, AltStore, or other sources? One-click subscribe from the [project homepage](https://github.com/Duke486/PixAP).\n\n**Major Update**: A major refresh for novels, unified history, and smoother everyday performance.\n\n- **Refreshed Novel Experience**: Redesigned novel details, series chapters, and novel search, with automatic last-read tracking per series and smoother page turns and bilingual translation.\n- **Unified History & Privacy Lock**: Illustration and novel history now live in one place with separate clear options, plus new History & Stats Lock and Filter History toggles.\n- **Easier Viewing & Search**: Tap to translate images right from the photo viewer bar, one-tap save all in artwork detail (or long-press a single image), and enjoy a pinned search bar with a quick scroll-to-top button.\n- **Faster & More Reliable**: Noticeably smoother long-manga scrolling, animated artwork playback, feed loading, and cache handling.\n\n### Installation\n\n`PixAP-iOS.ipa` works on iPhone and iPad (requires iOS / iPadOS 26.0+). Sign and sideload with your preferred tool, and verify with `PixAP-iOS.sha256`.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Duke486/PixAP/releases/download/v2.4.0/PixAP-iOS.ipa",
+          "size": 16526416,
           "minOSVersion": "26.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 2.3.9 · 12 Dec 2026",
-      "identifier": "PixAP-release-v2.3.9",
-      "caption": "PixAP 2.3.9 is available.",
-      "date": "2026-12-12T14:38:40Z",
+      "title": "PixAP 2.4.0 · 13 Dec 2026",
+      "identifier": "PixAP-release-v2.4.0",
+      "caption": "PixAP 2.4.0 is available.",
+      "date": "2026-12-13T17:14:43Z",
       "tintColor": "#42A5F5",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.3.9"
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.4.0"
     }
   ]
 }

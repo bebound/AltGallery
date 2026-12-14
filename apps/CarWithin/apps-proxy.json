@@ -21,11 +21,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.1.2",
-          "date": "2026-12-10T14:13:43Z",
-          "localizedDescription": "# CarWithin iOS 1.1.2\n\n## 仪表投屏\n\n- 新增 **五羊本田 NWT150 Pro（2025 款）7 寸仪表实验档**，支持仪表控制确认、时间应答和重连后请求关键帧。 [#288](https://github.com/xmz28/CarWithin/pull/288)\n- 修复 **五羊本田 NWG150** 因缺少通道确认而循环重连的问题。 [#299](https://github.com/xmz28/CarWithin/pull/299)\n- 改善 **无极 250RR** 的拉帧积压和重复送帧，减少由此引起的花屏。 [#302](https://github.com/xmz28/CarWithin/pull/302)\n- 调整 **春风 800MT-X** 的竖屏源画布和图标布局，针对旧版 iOS 上的裁切与底栏重叠。 [#294](https://github.com/xmz28/CarWithin/pull/294)\n\n## 诊断与 BMS\n\n- 在「设置 → 日志 → 调试模式」可查看、分享和清理诊断日志。开启后最多保留 4 天的记录，每天上限 4 MB。关闭后仍可导出简短的诊断日志。 [#296](https://github.com/xmz28/CarWithin/pull/296)\n- **艳阳 BMS** 辅助读取超时后恢复主数据轮询，避免总压等读数停更。 [#260](https://github.com/xmz28/CarWithin/pull/260)\n\n## 安装\n\n- **构建 26**，最低支持 iOS／iPadOS 16.0。下载 `CarWithin-1.1.2-unsigned.ipa` 后用侧载工具签名安装。覆盖升级时沿用之前安装的 Bundle ID 和兼容的签名配置。\n- NWT150 Pro 与 800MT-X 联合测试版已通过维护者兼容性复测。800MT-X 在 iOS 16–18 上的布局效果，以及 250RR 调整后的持续出画表现，仍待对应设备复测。\n\n## English\n\n- Added an experimental preset for the 2025 Wuyang Honda NWT150 Pro 7-inch dashboard.\n- Fixed reconnect loops on the NWG150, improved frame pacing on the Voge 250RR, and adjusted the CFMOTO 800MT-X portrait layout.\n- Added Debug Mode for viewing, sharing, and clearing diagnostic logs. Fixed YanYang BMS polling when an auxiliary read times out.\n- Build 26 requires iOS or iPadOS 16.0 or later. Sign the unsigned IPA before installing. Reuse your existing bundle identifier and a compatible signing setup when updating.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/xmz28/CarWithin/releases/download/v1.1.2/CarWithin-1.1.2-unsigned.ipa",
-          "size": 6571136,
+          "version": "1.1.3",
+          "date": "2026-12-14T02:38:20Z",
+          "localizedDescription": "# CarWithin iOS 1.1.3\n\n- 新增 7 个仪表实验档，覆盖春风 450MT、450NK、675NK、800NK Advanced，五羊本田 NWF150 智能扶手版、高金 STORR500 铁甲蛹和无极 DS625X（2026 款）。\n- 改善九号首帧等待和解码中断后的画面恢复，优化极核仪表发现和内存管理，减少浏览器投屏时的视频复制。\n- 调整钱江赛 600RS、升仕 368G、春风 500SR 和豪爵 UFR150 VVL 的保活或拉帧应答。修正贝纳利 552X（2025 款）画幅。\n- iOS 16 本机 CarPlay 启动超时会提示卡在哪一步。视频通道连通后若只收到配置，会继续请求关键帧。\n\n### 仪表连接与画幅\n\n- 春风四款新档适用于提供 Wi-Fi 热点的 MotoPlay 仪表。停车后打开仪表互联页，让 iPhone 加入仪表 Wi-Fi，退出原厂 App 投屏，再启动 CarPlay。800NK Advanced 默认预留顶部显示区。触控和车把按键仍待验证。\n- NWF150 智能扶手版使用 600×726 竖屏，高金 STORR500 使用 480×624 竖屏。2026 款 DS625X 增加仪表对时应答。新档均需按年款、仪表和固件实车复测。\n- 2025 款贝纳利 552X 的 CarPlay 画布、采集应答和编码尺寸统一为 800×368。其他年款沿用原设置。\n- 钱江赛 600RS 改进保活与断线诊断。升仕 368G、春风 500SR 增加双通道保活，豪爵 UFR150 VVL 逐次回应拉帧请求。\n\n### 投屏恢复与诊断\n\n- 九号解码器中断后，短暂保留一张可用关键帧，帮助静止地图恢复更新。极核可通过 Bonjour 发现仪表，保存确认过的地址，并在系统发出内存警告时释放可重建的画布缓存。\n- iOS 16 区分控制连接、验证、视频流请求和首帧等待。若系统尚未请求视频流，补发关键帧无法解决该阶段的黑屏，仍需原机排查。\n\n### 安装\n\n构建 27，最低支持 iOS / iPadOS 16.0。下载 `CarWithin-1.1.3-unsigned.ipa` 后自行签名安装。覆盖升级请沿用原 Bundle ID 和兼容的签名配置，以保留预设和车辆记录。\n\n## English\n\n- Added seven experimental dashboard presets for the CFMOTO 450MT, 450NK, 675NK and 800NK Advanced, Wuyang Honda NWF150 smart armrest edition, GK STORR500 and 2026 Voge DS625X.\n- Improved Ninebot video startup and decoder recovery, ZEEHO discovery and memory handling, and reduced video buffer copies during browser streaming.\n- Updated keepalives or frame replies for the QJMotor 600RS, Zontes 368G, CFMOTO 500SR and Haojue UFR150 VVL. Corrected the 2025 Benelli 552X display area.\n- Local CarPlay on iOS 16 now identifies the startup stage that timed out and retries keyframe requests when only video configuration arrives.\n\n### Dashboard setup and recovery\n\n- The four new CFMOTO presets require a MotoPlay dashboard that provides a Wi-Fi hotspot. Open the dashboard connection page while parked, join its Wi-Fi, stop casting in the official app and start CarPlay. The 800NK Advanced reserves space at the top. Touch and handlebar controls still need testing.\n- The portrait canvases are 600×726 for the NWF150 and 480×624 for the STORR500. The 2026 DS625X responds to clock synchronization requests. Compatibility varies by model year and firmware.\n- The 2025 Benelli 552X now uses 800×368 for the source, capture reply and encoder. Other years retain their previous settings.\n- Ninebot retains a recovery keyframe during decoder interruptions. ZEEHO supports Bonjour discovery and saves confirmed addresses. The app releases rebuildable rendering caches on memory warnings.\n- On iOS 16, cases where the system never requests a video stream still require investigation on the affected device.\n\nBuild 27 requires iOS or iPadOS 16.0 or later. Sign the unsigned IPA before installing. Reuse the previous bundle ID and compatible signing credentials for an in-place update.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/xmz28/CarWithin/releases/download/v1.1.3/CarWithin-1.1.3-unsigned.ipa",
+          "size": 6616498,
           "minOSVersion": "16.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
-      "title": "CarWithin 1.1.2 · 10 Dec 2026",
-      "identifier": "CarWithin-release-v1.1.2",
-      "caption": "CarWithin 1.1.2 is available.",
-      "date": "2026-12-10T14:13:43Z",
+      "title": "CarWithin 1.1.3 · 14 Dec 2026",
+      "identifier": "CarWithin-release-v1.1.3",
+      "caption": "CarWithin 1.1.3 is available.",
+      "date": "2026-12-14T02:38:20Z",
       "tintColor": "#03E4BD",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
       "notify": true,
-      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.1.2"
+      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.1.3"
     }
   ]
 }

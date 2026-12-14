@@ -1,0 +1,43 @@
+{
+  "name": "iReloc",
+  "subtitle": "iReloc AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for iReloc",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iReloc/icon.webp",
+  "website": "https://ireloc.com",
+  "tintColor": "#007AFF",
+  "apps": [
+    {
+      "name": "iReloc",
+      "bundleIdentifier": "com.ireloc.ios",
+      "developerName": "copymuse",
+      "subtitle": "面向 iPhone 与 iPad 的本机虚拟外设定位模拟工具",
+      "localizedDescription": "iReloc 是一款运行在 iPhone 与 iPad 本机的外设级定位模拟应用，通过系统 CoreAccessories 创建虚拟外设并以标准 GPS 配件身份注入实时坐标。无需实体外设、电脑、VPN 或 Wi-Fi，可在蜂窝网络下独立运行。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iReloc/icon.webp",
+      "tintColor": "#007AFF",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-10T12:20:10Z",
+          "localizedDescription": "- **Anti-Reselling & Disclaimer**: Added clear anti-reselling notices and legal disclaimers.\r\n- **Fixed Plaintext MFi-v3 Credential Exposure in IPA**: Removed plaintext `MFi/` files from the `.ipa` bundle and switched to encrypted embedded credential protection.\r\n- **Comprehensive AI-Assisted UI & UX Polish**: Refined the UI and interaction experience across all screens with AI assistance for a cleaner interface and smoother, friendlier interactions.\r\n- **Anti-Snapback & Background Keep-Alive Enhancements**: Eliminated void-fix gaps during live updates and soft reconnects, added high-authority distant NMEA output, smooth micro-drift, `CLBackgroundActivitySession` authorization guards, and expanded `gs-loc` anti-snapback rules.\r\n- **Copy & Localization Refinements**: Polished user-facing copy across all 6 languages into clear, plain guidance and added Settings navigation hints to the PiP refresh overlay.",
+          "downloadURL": "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+          "size": 6845016,
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.ireloc.ios",
+      "title": "iReloc 1.1.0 · 10 Dec 2026",
+      "identifier": "iReloc-release-1.1.0",
+      "caption": "iReloc 1.1.0 is available.",
+      "date": "2026-12-10T12:20:10Z",
+      "tintColor": "#007AFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iReloc/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/copymuse/iReloc/releases/tag/1.1.0"
+    }
+  ]
+}

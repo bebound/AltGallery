@@ -20,11 +20,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.0.5",
-          "date": "2026-12-12T16:10:52Z",
-          "localizedDescription": "## [3.0.5] - 2026-12-13\n\n### English / Improved\n- **iCloud Drive hint.** If detection fails because the carrier bookmark\n  cannot be built, the home screen now suggests opening the Files app and\n  creating any folder or file in iCloud Drive, then trying again. A standing\n  note also reminds you to make sure iCloud Drive is turned on for the\n  system Files app.\n\n---\n\n### 中文 / 优化\n- **iCloud 云盘提示。** 因 carrier bookmark 无法建立导致检测失败时，首页\n  会提示打开「文件」App，在 iCloud 云盘里随便新建一个文件夹或文件后\n  再试；下方注释常驻提醒：请确保系统「文件」App 的 iCloud 云盘处于\n  开启状态。",
-          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.5/airbeep-v3.0.5-unsigned.ipa",
-          "size": 260357,
+          "version": "3.0.6",
+          "date": "2026-12-14T01:34:10Z",
+          "localizedDescription": "### English / Changed\n- **System requirement raised to iOS/iPadOS 26.0.** Supported range is now\n  iOS/iPadOS 26.0–27.3 RC; later versions are untested but not blocked.\n  Versions below 26.0 cannot install or run the app. The hotd0g\n  vulnerability cannot access `/private/var/mobile/Library` on iOS 18;\n  on iOS 18.1–18.7, use the old airlift-based\n  [v2.5.2](https://github.com/LinkPass888/AirBeep/releases/tag/v2.5.2) instead.\n\n---\n\n### 中文 / 变更\n- **系统要求提高到 iOS/iPadOS 26.0。** 支持范围改为\n  iOS/iPadOS 26.0–27.3 RC，之后的版本未经测试但不拦截。\n  低于 26.0 的版本无法安装或运行。hotd0g 漏洞在 iOS 18 上不支持\n  访问 `/private/var/mobile/Library`；iOS 18.1–18.7 推荐使用旧漏洞\n  airlift 的 [v2.5.2](https://github.com/LinkPass888/AirBeep/releases/tag/v2.5.2)。",
+          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.6/airbeep-v3.0.6-unsigned.ipa",
+          "size": 255855,
           "minOSVersion": "18.1"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "com.linkpass888.airbeep",
-      "title": "AirBeep 3.0.5 · 12 Dec 2026",
-      "identifier": "AirBeep-release-v3.0.5",
-      "caption": "AirBeep 3.0.5 is available.",
-      "date": "2026-12-12T16:10:52Z",
+      "title": "AirBeep 3.0.6 · 14 Dec 2026",
+      "identifier": "AirBeep-release-v3.0.6",
+      "caption": "AirBeep 3.0.6 is available.",
+      "date": "2026-12-14T01:34:10Z",
       "tintColor": "#1080F0",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/news.webp",
       "notify": true,
-      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.5"
+      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.6"
     }
   ]
 }
