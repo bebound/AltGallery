@@ -1,0 +1,38 @@
+# altgen config for the Facet AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "huami1314/Facet"
+
+[source]
+name = "Facet"
+subtitle = "Facet AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Facet"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/icon.webp"
+website = "https://github.com/huami1314/Facet"
+tint_color = "#1C1C1E"
+
+[app]
+name = "Facet"
+bundle_identifier = "com.huami.facet"
+category = "utilities"
+developer_name = "huamidev"
+subtitle = "Customize Apple Wallet card faces, app icons and iOS system features"
+description = "Facet is an iOS customization utility for Apple Wallet card artwork, custom app icons, app badges, status bar overrides, Camera switches, system tweaks, call-recording tones, Shortcuts, and Control Center widgets. Requires iOS 16.0 or later."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/icon.webp"
+screenshots = []
+tint_color = "#1C1C1E"
+min_os_version = "16.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+asset_pattern = "Facet_.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp"
+
+[output]
+path = "apps.json"

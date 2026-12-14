@@ -64,6 +64,10 @@
     "subtitle": "使用 SwiftUI 与 TCA 构建的非官方 E-Hentai iOS 应用。",
     "description": "EhPanda 是用 SwiftUI 与 TCA 构建的非官方 E-Hentai iOS 与 iPadOS 客户端。支持几乎全部 E-Hentai 画廊分类、带筛选的画廊浏览、含标签与相关画廊的详情页、评论的发布/编辑/回复、H@H 归档、种子列表、E-Hentai 设置，以及在受限网络下绕过 SNI（域名前置）。内置多语言，应用图标与强调色均可自定义。"
   },
+  "com.huami.facet": {
+    "subtitle": "自定义 Apple 钱包卡面、应用图标与 iOS 系统功能",
+    "description": "Facet 是一款 iOS 系统自定义工具，涵盖 Apple 钱包卡面、自定义应用图标、应用角标、状态栏覆盖、相机开关、系统调整、通话录音提示音、快捷指令与控制中心小组件。需要 iOS 16.0 或更高版本。"
+  },
   "app.fathom.emulator": {
     "subtitle": "面向 iOS 的 x86-64 PC 模拟器——通过 FEXCore 在运行时将 x86-64 Linux 可执行文件转译为 ARM64 运行。需要 JIT，并在运行时附加调试器。",
     "description": "一款面向 iOS 的 x86-64 PC 模拟器。Fathom 通过在运行中把 x86-64 程序翻译为 ARM64，让 iPhone 或 iPad 运行 x86-64 Linux 程序；翻译由 FEX-Emu 背后的动态重编译器 FEXCore 完成，并配有原生 SwiftUI 前端。\n\n导入一个静态链接的 x86-64 Linux 可执行文件，打开它，按下运行即可。Fathom 会把它映射进客户机地址空间，将指令交给 FEXCore 的 JIT，应答其 Linux 系统调用，并显示输出。\n\nJIT 需要 StikDebug 附加到进程来处理可执行内存的陷阱；缺失时 Fathom 会在启动时自动询问。\n\n请注意：目前只能运行静态链接、位置无关的可执行文件（-static-pie）。暂不支持动态链接的二进制与 32 位 x86，且尚未实现线程，因此客户机为单线程运行。"

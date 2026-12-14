@@ -177,6 +177,9 @@ iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱——基于 worse_que
 ### <img src="apps/EscapeOS/icon.webp" alt="EscapeOS icon" width="24" align="top"> <a href="https://github.com/pwnapplehat/EscapeOS">EscapeOS</a>
 On-device file browser and backup tool for another app's Data container — browse, edit, back up and restore Documents, Library and tmp with no jailbreak or Keychain access.
 
+### <img src="apps/Facet/icon.webp" alt="Facet icon" width="24" align="top"> <a href="https://github.com/huami1314/Facet">Facet</a>
+Customize Apple Wallet card faces, app icons and iOS system features — with camera controls and Shortcuts.
+
 ### <img src="apps/Fathom/icon.webp" alt="Fathom icon" width="24" align="top"> <a href="https://github.com/Leviidev/Fathom">Fathom</a>
 x86-64 PC emulator for iOS — runs x86-64 Linux executables by translating them to ARM64 at runtime with FEXCore. Requires JIT and a debugger attached at runtime.
 
