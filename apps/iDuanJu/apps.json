@@ -25,12 +25,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.29-release",
-          "buildVersion": "30",
-          "date": "2026-12-14T04:52:58Z",
-          "localizedDescription": "### 更新内容\n\n- **插件级代理策略声明与国内源直连（三端 + 红果插件 v2.0.22）**：\n  - `idj1` 插件规范新增可选字段 `permissions.proxy`（支持 `\"system\"` 默认跟随系统/手动代理，或 `\"direct\"` 强制直连绕过代理），同时作用于插件脚本 HTTP 请求、封面/图片加载及音视频播放流；单次 `host.http.request({ direct })` 仍可按请求覆盖。\n  - **iOS**：`PluginRuntime`、`PluginMedia`（`idjimg://` 封面/图片）、`LocalHLSProxy`、`EpisodePlaybackLoader` 与内置 `HongguoClient` 全面支持直连 `URLSession`（禁用 HTTP/HTTPS/SOCKS 代理）。\n  - **Android**：`PluginHost`、`PluginImageHttp` 与 `PluginImageFetcher` 支持 `Proxy.NO_PROXY` 直连客户端。\n  - **Desktop**：Rust `plugin_runtime` 与本地 `ProxyServer`（`ProxyTicket.direct`）在开启系统或手动代理时自动通过 `direct_client` 直连封面与播放流。\n  - **红果短剧插件 v2.0.22**：已声明 `permissions.proxy: \"direct\"`，开启系统/手动代理时不再误走代理。\n- **iOS 26 / 27 原生大液态玻璃双轨兼容（iOS）**：\n  - `iOS 26+`（含 iOS 27）首次启动默认启用「液态玻璃」主题，并在手机窄屏模式接入系统原生 `TabView` + `.tabBarMinimizeBehavior(.onScrollDown)` 大液态玻璃底栏，自动获得物理折射滑块与下滑收缩；音乐/听书迷你播放条通过 `.tabViewBottomAccessory` 原生融合到底栏，二级页面自动隐藏底栏。\n  - **iOS 16–25 低版本兼容**：自动保持自定义 `GlassTabBar` 懒加载容器与「曜石手绘」默认主题；切至「液态玻璃」时走升级版 `LiquidGlassFallback`（通透度与顶部镜面高光优化），卡片在液态玻璃模式下切换为平滑细描边。\n\n---\n- **iOS**：包内版本 1.0.29 build 30（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.29-android（versionCode 129）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：3a16a398a1d8d3cd99656bdc7a1cf1144a3c3f37\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49210731695",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.29-release/STV-1.0.29b30-unsigned.ipa",
-          "size": 61634994,
+          "version": "1.0.30-release",
+          "buildVersion": "31",
+          "date": "2026-12-14T08:49:56Z",
+          "localizedDescription": "### 更新内容\n\n- **iOS 26 / 27 原生大液态玻璃底栏体验修复（iOS）**：\n  - 修复进入详情页/播放器/设置等二级页面时原生底部导航栏不隐藏的问题（移除根视图强制 `.visible` 并新增 UIKit `HideBottomBarHelper` 同步 `hidesBottomBarWhenPushed`）。\n  - 首页新增 `HomeTabBarScrollBinder`，将当前可见片源页的纵向 `UIScrollView` 绑定为 `contentScrollView(for: .bottom)`，使首页下滑同样触发系统原生 `.tabBarMinimizeBehavior(.onScrollDown)` 自动收起底栏。\n  - 在液态玻璃模式下关闭顶部 `AmbientGlow` 扩散光晕，消除顶部色雾干扰。\n- **三端全套图文 + 内嵌点击播放视频/音频播放器**：\n  - 详情页 `blocks` 自动合并连续同封面多线路视频块（如 HLS / H265 / MP4）为单个带线路切换的 16:9 内嵌播放器，默认展示封面、点击封面后原地起播，支持播放/暂停、进度条拖动、静音、切换线路与一键全屏衔接（iOS 接入 `LocalHLSProxy` 修复 HLS/Referer 播放；Android 使用 Media3 `ExoPlayer`；Desktop 使用 `media_kit` + 本地 `ProxyServer`）。\n  - 三端同步新增 `audio` 音频块原地播放条，多图预览灯箱升级为可左右滑动的图集浏览并展示页码。\n- **预约剧云端书架同步与上线本地提醒（三端 + 红果插件 v2.0.23）**：\n  - 红果插件 `v2.0.23` 透出 `releaseTime`（预计上线时间戳）并为榜单请求新增四节点自动容错轮换。\n  - 三端详情页自动识别未上线预约剧，将主按钮切换为「预约 · 预计 X 月 X 日上线 / 已预约」，点击同步至官方云端书架；iOS 端新增 `UpcomingNotifier` 基于本地日历通知在上线当日自动提醒（无需推送证书，自签版 100% 可用）。\n\n---\n- **iOS**：包内版本 1.0.30 build 31（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.30-android（versionCode 130）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：f44a063affe22f7e3414504818e378f9efbf94c6\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49240923629",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.30-release/STV-1.0.30b31-unsigned.ipa",
+          "size": 61753884,
           "minOSVersion": "16.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.local.STV",
-      "title": "i短剧 1.0.29-release · 14 Dec 2026",
-      "identifier": "i短剧-release-v1.0.29-release",
-      "caption": "i短剧 1.0.29-release is available.",
-      "date": "2026-12-14T04:52:58Z",
+      "title": "i短剧 1.0.30-release · 14 Dec 2026",
+      "identifier": "i短剧-release-v1.0.30-release",
+      "caption": "i短剧 1.0.30-release is available.",
+      "date": "2026-12-14T08:49:56Z",
       "tintColor": "#F05060",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.29-release"
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.30-release"
     }
   ]
 }
