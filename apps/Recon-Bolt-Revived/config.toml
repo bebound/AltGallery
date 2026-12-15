@@ -1,0 +1,45 @@
+# altgen config for the Recon Bolt Revived AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "TMaume/Recon-Bolt-Revived"
+
+[source]
+name = "Recon Bolt Revived"
+subtitle = "Recon Bolt Revived AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Recon Bolt Revived"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/icon.webp"
+website = "https://github.com/TMaume/Recon-Bolt-Revived"
+tint_color = "#1D8BFF"
+
+[app]
+name = "Recon Bolt Revived"
+# The IPA main app keeps this ID; its widget extension uses com.dtl21.Recon-Bolt.Widgets.
+bundle_identifier = "com.dtl21.Recon-Bolt"
+category = "utilities"
+developer_name = "TMaume"
+subtitle = "Open-source Valorant companion for iOS"
+description = "Full Recon Bolt Revived app including 12 interactive Home & Lock Screen widgets."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/career.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/duels.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/match-summary.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/statistics.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/weapons.webp",
+]
+tint_color = "#1D8BFF"
+min_os_version = "16.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+asset_pattern = "^Recon_Bolt-v.*-Widgets\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/news.webp"
+
+[output]
+path = "apps.json"
