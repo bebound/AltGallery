@@ -1522,7 +1522,7 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.34-release",
+          "version": "1.0.34",
           "buildVersion": "35",
           "date": "2026-12-15T12:42:01Z",
           "localizedDescription": "### 更新内容\n\n- **iOS 26/27 顶栏与原生液态玻璃底栏同步修复**：\n  - 修复 `HomeTabBarScrollBinder` / `TopBarScrollCollapseObserver` 重绑滚动视图时状态归零失步导致顶栏偶发卡死隐藏的问题，并将上滑展开阈值对齐原生底栏、增加停滚自动吸附与全链路底栏展开联动（二级页返回、点击收起态 Dock、音乐迷你条展开、回顶等均同步展开顶栏）。\n  - 消除 iOS 26/27 透明安全区占位触发的系统 `UIScrollEdgeEffect` 雾化横带（修复播放音乐时迷你条与底栏之间的发白截断条及顶栏收起后的状态栏模糊重影），并动态提升带音乐/听书迷你条时的底部可滚留白。\n- **插件详情二级列表真分页与上限放开（iOS / Android / Desktop）**：\n  - 将 `detail({ mode: \"list\", items })` 单页条目上限由写死的 `120` 条放宽至 `2000` 条，解决超 120 部作品的合集/标签详情被截断的问题。\n  - 新增真分页支持：请求透传 `page` 与可选游标 `cursor`，返回解析 `hasMore`、`total` / `totalCount`、`nextPage` 与 `nextCursor` / `cursor`，跨页自动去重并内置零新增防死循环保护；旧插件 100% 向后兼容。\n  - 详情页「作品列表」新增触底自动加载更多、加载进度角标（`已加载 M / 共 N 部`）、失败重试与手动「加载更多」交互。\n- **全三端架构瘦身：移除 TVBox 与苹果 CMS / 采集站支持（iOS / Android / Desktop）**：\n  - 完整移除 TVBox（含内置 Python / Spider / Web 嗅探运行时、点播与配置页）及苹果 CMS（MacCMS / 采集站）遗留代码与构建依赖，聚焦原生 `idj1` 插件生态并缩减包体积。\n  - 保留旧版历史记录、收藏及云同步备份的向后解码兼容，确保老用户平滑升级不丢失数据。\n\n---\n- **iOS**：包内版本 1.0.34 build 35（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.34-android（versionCode 134）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：ed0a6bb306088ab73caade76d53acfa3980d131b\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49536473303",
@@ -3393,9 +3393,9 @@
     },
     {
       "appID": "com.local.STV",
-      "title": "i短剧 1.0.34-release · 15 Dec 2026",
+      "title": "i短剧 1.0.34 · 15 Dec 2026",
       "identifier": "i短剧-release-v1.0.34-release",
-      "caption": "i短剧 1.0.34-release is available.",
+      "caption": "i短剧 1.0.34 is available.",
       "date": "2026-12-15T12:42:01Z",
       "tintColor": "#F05060",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
