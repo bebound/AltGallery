@@ -34,13 +34,13 @@ min_os_version = "16.0"
 
 [versions]
 strip_v_prefix = true
+version_source = "filename"
+version_pattern = "^STV-(\\d+\\.\\d+(?:\\.\\d+)?)"
 include_prereleases = false
-# Tags are like v1.6b41 and assets are STV-1.6b41-unsigned.ipa; extract the
-# clean version (1.6) and the beta/build number (41) from the tag/filename.
-version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
-build_version_pattern = "b(\\d+)"
+# Extract the app version and build number from the IPA asset filename.
 # asset_pattern is a regex (not glob): matches STV-<version>-unsigned.ipa
 asset_pattern = "STV-.*\\.ipa$"
+build_version_pattern = "b(\\d+)"
 
 [news]
 title_template = "{name} {version} · {date}"
