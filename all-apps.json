@@ -654,11 +654,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.2",
-          "date": "2026-12-14T22:20:41Z",
-          "localizedDescription": "## v2.2 更新说明（Build 986）\n\n本版本在 `v2.1.1`（Build `823`）基础上全面升级 **竖屏连续刷视频流**、**全播放器纯清透液态玻璃视觉体系**、**iPhone Duo 折叠屏横竖屏与竖栏深度适配**、**视频流横屏全可视区弹幕** 以及 **灵动岛后台播放策略收口**，带来更流畅、通透且克制的原生播放体验。\n\n---\n\n### 一、全新竖屏连续刷「视频流」体验全面成熟\n\n- **官方 Story 推荐流与普通推荐自由切换**：\n  - 接入 B 站官方 `/x/v2/feed/index/story` 推荐流，支持持续续加载、去重过滤与独立游标，不干扰首页推荐进度；修复官方 Story 请求 `-400` 校验问题并在「推荐诊断」中提供 Story 流状态与日志导出。\n  - **未登录** 时默认使用普通推荐内容；**已登录** 时可在设置中自由切换「视频流推荐来源」（官方 Story 流 / 普通推荐），首页视频播放模式默认调整为「自动」。\n- **双渲染层零黑闪切换与静音 Standby 预解码**：\n  - 彻底取消视频流进场与翻页封面占位闪跳，改用纯黑底直接起播首帧，并通过同层 Standby 预解码无缝接力、防裁剪停靠与非 Standby 旧帧/黑闪屏蔽，显著降低上下滑切条黑闪与卡顿。\n  - 切条即时清理上一条视频弹幕，杜绝切视频后旧弹幕短暂残留闪灭；上下滑切换底部视频信息与进度条增加顺滑淡入淡出动画；支持长标题点按展开、播完自动切下一条。\n- **视频流交互与界面精修**：\n  - 去除独立「+ 关注」按钮，UP 主头像改为复用视频详情页的关注角标与长按/点按菜单交互；左上角首页切换菜单图标改为中性主色；评论、播放设置与收藏等弹窗在视频流下强制统一使用官方暗色外观。\n  - 按 Apple HIG 优化视频流「显示互动数量」显示：采用全屏宽自适应舒展胶囊与轻量化数字层级，精准避开 iOS 27 大圆角底栏溢出折叠红线（解决部分机型底栏变成无响应 `...` 溢出按钮的问题），并修复翻页后底栏按钮回调失效问题。\n\n---\n\n### 二、全播放器纯清透液态玻璃（Liquid Glass）与转场视觉修复\n\n- **视频流顶栏与底部横栏全面升级纯清透液态玻璃**：\n  - 隐藏系统 `UIToolbar` / `UINavigationBar` 默认 `.regular` 共享磨砂底壳，统一改用官方 `.glassEffect(.clear.interactive())` 清透胶囊与圆钮，根治浅色模式下进入视频流时底栏玻璃先白后黑的闪烁问题。\n  - 同步锁定根 `UITabBar` 始终跟随应用内容外观，修复浅色模式下从视频流返回首页时底部 `TabBar` 先黑后白闪烁的问题。\n- **全播放器底部进度条统一官方清透玻璃**：\n  - 普通视频竖屏详情页、横屏全屏、视频流与纯音频播放器底部进度条统一去白漆底轨，采用官方 `.glassEffect(.clear)` 清透底轨搭配更通透克制的半透已播放段，并在开启系统「降低透明度 / 增强对比度」时自动增强对比度兜底。\n\n---\n\n### 三、弹幕区域与灵动岛播放状态优化\n\n- **视频流横屏视频支持完整弹幕区域分档**：\n  - 解除视频流横屏视频弹幕被硬截断在顶部黑边（约 4 行）的限制，扩展为顶栏下至底部信息栏上的完整安全可视区，并完整响应弹幕设置中的 **`1/4` / `半屏` / `3/4` / `全屏`** 比例（`1/4` 仍自然落在上方黑边，`全屏` 铺满安全区且不压顶部与底部控件）。\n  - 透传上移后横屏视频真实画框矩形，在视频流横屏下恢复并精准对齐智能人像防挡脸蒙版。\n- **灵动岛「正在播放」策略收口**：\n  - 修复前台观看普通视频或视频流时灵动岛常驻显示播放状态的问题：改为 **仅在退出到后台且处于「听视频模式」或开启「后台播放」时** 发布系统 Now Playing（显示灵动岛与锁屏控制）。\n  - 后台手动暂停保留暂停态便于锁屏/耳机续播，返回前台时立即清空 `MPNowPlayingInfoCenter` 并彻底注销全部 `MPRemoteCommandCenter` 远程控制目标，零残留。\n\n---\n\n### 四、iPhone Duo 折叠屏与全局界面优化\n\n- **iPhone Duo 全形态视频流与横屏修复**：\n  - 全面放开 iPhone Duo 折叠外屏、展开内屏竖屏与展开内屏横屏（`951×669`）的视频流入口；视频流点赞/评论/投币/收藏与返回/发弹幕操作栏方向严格对齐系统设置中的「TabBar 与工具栏方向」，并校准右侧竖栏互动计数尺寸（`40×34 pt`），修复开启互动数量后竖栏退回横栏的问题。\n  - 修复 iPhone Duo 横屏全屏播放时弹幕仍停留在未全屏画布位置，以及内屏横屏退出全屏瞬间简介区闪现返回按钮与简介/评论切换栏的问题。\n- **动态页卡片与设置项统一**：\n  - 动态页等高网格与瀑布流视频卡片统一参考首页自适应 16:9 比例收紧底部留白；「显示互动数量」统一收口到「我的 → 设置」中与普通播放页共用同一开关（视频流 0 计数同步展示）。\n\n---\n\n### 五、产物校验信息\n\n- **对应提交**：`6fa1fa44`（`main` 分支，标签 `v2.2`）\n- **应用版本**：`2.2`（Build `986`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**：`bili-release-unsigned.ipa`（`22.35 MiB` / `23,431,682` bytes；Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- **完整源码归档**：`cilicili-v2.2-source.zip`（`17.84 MiB` / `18,710,276` bytes；基于标签 `v2.2` / `6fa1fa44` 由 `git archive` 生成，不含签名凭据、构建缓存与 `.git`）\n- **SHA-256 校验值**：\n\n```text\n57b94a9106525243a0a06396c7f72d0c7aab8d1ac3981a9c35832d4d026fb9be  bili-release-unsigned.ipa\ne41c7893cdddb643d20a63ac743a1708249831e9c6366b6b64f140e64fab2653  cilicili-v2.2-source.zip\n```",
-          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2/bili-release-unsigned.ipa",
-          "size": 23431682,
+          "version": "2.2.1",
+          "date": "2026-12-15T14:12:58Z",
+          "localizedDescription": "## v2.2.1 更新说明（Build 1008）\n\n本版本在 `v2.2`（Build `986`）基础上重点围绕 **直播详情页全面重构与起播全链路提速**、**全局视频封面比例自定义（同步占位组件）**、**底部 TabBar 空心/实心高对比质感升级** 以及 **检查更新防 GitHub API 限流** 进行体验打磨，带来更快、更顺手且细节更统一的原生浏览与观看体验。\n\n---\n\n### 一、直播详情页全面重构与起播全链路提速\n\n- **直播起播全链路提速**：\n  - 消除包含 fMP4 在内的直播首帧前强行 `seek` 与 `automaticallyWaitsToMinimizeStalling` 停顿等待，首帧出画后再恢复稳态缓冲。\n  - 新增同规格多 CDN 节点 `.m3u8` 并发极速测优与死节点健康度降权，缩短慢启动换线阈值（fMP4 `2.4s` / TS `2.0s`）并改为按真实媒体缓冲判定（支持最多 2 跳跨不同主机换线）。\n  - 首帧前延后房间辅助请求与关注查询，点击进房瞬间并发预拉流，并支持无渲染表面提前建流，显著缩短首帧等待时间。\n- **直播间视觉、交互与发弹幕闭环**：\n  - 按 Apple HIG 精修直播详情页：统一顶部安全区反馈胶囊、确认未开播时呈现柔和模糊封面离线舞台、精简去重底部工具栏与聊天流沉浸延展至液态玻璃底栏下方；支持 iPhone Duo 展开屏 / iPad 横屏左右双栏（左 66% 画面与主播卡 / 右 34% 实时弹幕）以及横屏单层内嵌设置抽屉。\n  - 正常开播时移除「直播中」状态徽标，仅在未开播时保留提示；移除独立「+ 关注」按钮，主播头像对齐视频详情页的角标样式与菜单交互。\n  - 底部工具栏新增「发弹幕」按钮，完整打通直播发弹幕接口、字号/位置/颜色样式选择、2 秒发送冷却、风控屏蔽词提示与离线本地回显。\n- **直播弹幕与竖屏窗口手势优化**：\n  - 直播弹幕列表改为「上面是新的、下面是旧的」，下翻查看旧弹幕时顶部弹出带未读条数的回新胶囊；修复直播画面弹幕被黑边裁切的问题，完整覆盖整个视频播放器区域。\n  - 新增「竖屏直播默认 16:9 窗口」开关（默认开启，位于「我的 → 详情与评论」，自动排除 iPhone Duo 内屏横屏与 iPad 横屏分栏）；缩放手势限制为仅拖动视频区域以外触发，避免误触播放器内手势，并彻底消除拖动弹幕区缩放窗口时的相对滚动。\n- **直播与视频默认画质分网络设置优化**：\n  - 在「我的 → 播放设置」中新增「直播默认画质」，支持分别配置 Wi-Fi（默认蓝光）与蜂窝网络（默认超清）画质。\n  - 将「视频默认画质」与「直播默认画质」统一精简为标题后内联单色 Wi-Fi / 蜂窝网络 SF 图标（`wifi` / `cellularbars`），释放横向空间并保留完整旁白朗读标签。\n\n---\n\n### 二、全局「视频封面比例」自定义（全应用与占位组件同步联动）\n\n- 在「我的 → 首页与搜索 → 首页」中新增「视频封面比例」选项，支持自由切换 **`16:9`（默认） / `16:10` / `4:3`**，并纳入设置搜索与备份恢复。\n- 调整比例后，首页四套布局、搜索视频结果、动态页（经典列表 / 瀑布流 / 等高网格）、UP 主空间与收藏夹预览、视频详情页相关推荐、历史/收藏/稍后再看列表，以及全应用对应的加载骨架屏与占位组件全部同步缩放，消除加载前后高度跳变。\n\n---\n\n### 三、底部 TabBar 空心/实心高对比质感升级\n\n- 根底栏图标全面改为「未选中空心 / 选中 `.fill` 实心」成对样式，取消底栏选中主题色染色、改用深色纯白/浅色纯黑的中性单色风格（页面内部按钮与控件仍完整保留应用主题色），彻底解决 iOS 27 自动填实空心符号的问题，滑动液态玻璃放大镜时可平滑实时切换空心↔实心。\n- 图标光学规格升级至 `22 pt .semibold` 粗线并紧贴底边基线对齐，未选中态改为高对比度炭黑（浅色）/ 亮白（深色），在半透液态玻璃底栏上更清晰扎实。\n\n---\n\n### 四、应用内「检查更新」防 GitHub API 限流\n\n- 当 `api.github.com` 因共享代理或 NAT 出口触发 `403 / 429` 频率限制时，自动无缝降级解析 GitHub 网页端 Releases、Assets 与 Atom Feed 获取最新版本号、中文更新说明及 `.ipa` 下载链接，显著提升检查更新可用性。\n\n---\n\n### 五、产物校验信息\n\n- **对应提交**：`a4b2df87`（`main` 分支，标签 `v2.2.1`）\n- **应用版本**：`2.2.1`（Build `1008`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**：`bili-release-unsigned.ipa`（`22.51 MiB` / `23,607,783` bytes；Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- **完整源码归档**：`cilicili-v2.2.1-source.zip`（`17.89 MiB` / `18,759,528` bytes；基于标签 `v2.2.1` / `a4b2df87` 由 `git archive` 生成，不含签名凭据、构建缓存与 `.git`）\n- **SHA-256 校验值**：\n\n```text\n7f551c00f3f7fa5ac17bf11d489d9b94780ec35b4c922f37b9990ca7818d1122  bili-release-unsigned.ipa\n47a06beca19370ab1e42faab9dcda4fa993a6d891ad07d7a68462339b565c51a  cilicili-v2.2.1-source.zip\n```",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.1/bili-release-unsigned.ipa",
+          "size": 23607783,
           "minOSVersion": "26.1"
         }
       ]
@@ -1522,12 +1522,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.32-release",
-          "buildVersion": "33",
-          "date": "2026-12-14T18:45:46Z",
-          "localizedDescription": "### 更新内容\n\n- **iOS 16 首页顶栏点击失灵与分页卡顿修复**：\n  - 修复 iOS 16 `TabView(.page)` 切换来源时因缺少 `visited` 记录与重建整树导致的吞点击和反复卸载重绘卡顿问题。\n  - iOS 16 下移除顶栏横向 `ScrollView` 内按钮的 `.contextMenu` 竞争手势与多余隐式动画，恢复轻点秒切。\n- **全 App 顶栏去模糊渐变与平滑滚动收起（iOS）**：\n  - 移除顶栏丑陋的 `.ultraThinMaterial` 模糊渐变雾与 `.scrollEdgeEffectStyle(.soft)` 雾化边缘，改为干净利落的实底 + 0.5pt 细边线；详情页等沉浸式头部保持大封面完整铺满至状态栏。\n  - 为首页、音乐、TVBox、漫画、小说及搜索结果页统一接入跟手平滑收起/展开顶栏（下滑自动收起、上滑/回顶平滑展开，状态栏保持纯底不穿字，零跳帧闪烁）；二级导航页保持干净固定实底。\n  - 移除首页动态源列表右下角常驻悬浮刷新按钮（保留下拉刷新、重复点击 Tab 回顶及下滑后按需出现的返回顶部按钮）。\n- **二级页面进出底部 Tab Bar 瞬时丝滑过渡（iOS）**：\n  - 移除会误改栈顶首页 `hidesBottomBarWhenPushed` 的 `HideBottomBarHelper` 与外层延迟锁，改用 iOS 18/26/27 原生 `UITabBarController.setTabBarHidden(_:animated:)` 统一接管进出动画，并提前 iOS 16–25 自定义底栏的返回回调时机，实现进二级页必隐藏、点返回或右滑松手瞬间滑出。\n- **漫画阅读器操作逻辑全面重构（iOS）**：\n  - 新增插件漫画章节正序自动规范化，彻底修复倒序章节导致「上一话 / 下一话」颠倒的问题。\n  - 新增「自动下一话」开关（默认开启，顶栏一键切换），支持竖屏条漫触底防抖无缝自动切话，以及左右翻页模式首末页点左右 1/3 无缝衔接上一话末页 / 下一话首页。\n  - 新增阅读器内章节目录抽屉（支持正序/倒序与当前话定位）；修复切章不重置缩放、重复跳旧页码、阅读进度越界及切章闪现上一话旧图等问题。\n\n---\n- **iOS**：包内版本 1.0.32 build 33（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.32-android（versionCode 132）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：39c92fd61877ae329db3c741b81982d9c1ddcdbc\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49355682951",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.32-release/STV-1.0.32b33-unsigned.ipa",
-          "size": 62514322,
+          "version": "1.0.34-release",
+          "buildVersion": "35",
+          "date": "2026-12-15T12:42:01Z",
+          "localizedDescription": "### 更新内容\n\n- **iOS 26/27 顶栏与原生液态玻璃底栏同步修复**：\n  - 修复 `HomeTabBarScrollBinder` / `TopBarScrollCollapseObserver` 重绑滚动视图时状态归零失步导致顶栏偶发卡死隐藏的问题，并将上滑展开阈值对齐原生底栏、增加停滚自动吸附与全链路底栏展开联动（二级页返回、点击收起态 Dock、音乐迷你条展开、回顶等均同步展开顶栏）。\n  - 消除 iOS 26/27 透明安全区占位触发的系统 `UIScrollEdgeEffect` 雾化横带（修复播放音乐时迷你条与底栏之间的发白截断条及顶栏收起后的状态栏模糊重影），并动态提升带音乐/听书迷你条时的底部可滚留白。\n- **插件详情二级列表真分页与上限放开（iOS / Android / Desktop）**：\n  - 将 `detail({ mode: \"list\", items })` 单页条目上限由写死的 `120` 条放宽至 `2000` 条，解决超 120 部作品的合集/标签详情被截断的问题。\n  - 新增真分页支持：请求透传 `page` 与可选游标 `cursor`，返回解析 `hasMore`、`total` / `totalCount`、`nextPage` 与 `nextCursor` / `cursor`，跨页自动去重并内置零新增防死循环保护；旧插件 100% 向后兼容。\n  - 详情页「作品列表」新增触底自动加载更多、加载进度角标（`已加载 M / 共 N 部`）、失败重试与手动「加载更多」交互。\n- **全三端架构瘦身：移除 TVBox 与苹果 CMS / 采集站支持（iOS / Android / Desktop）**：\n  - 完整移除 TVBox（含内置 Python / Spider / Web 嗅探运行时、点播与配置页）及苹果 CMS（MacCMS / 采集站）遗留代码与构建依赖，聚焦原生 `idj1` 插件生态并缩减包体积。\n  - 保留旧版历史记录、收藏及云同步备份的向后解码兼容，确保老用户平滑升级不丢失数据。\n\n---\n- **iOS**：包内版本 1.0.34 build 35（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.34-android（versionCode 134）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：ed0a6bb306088ab73caade76d53acfa3980d131b\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49536473303",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.34-release/STV-1.0.34b35-unsigned.ipa",
+          "size": 55438470,
           "minOSVersion": "16.0"
         }
       ]
@@ -2492,6 +2492,33 @@
       ]
     },
     {
+      "name": "Recon Bolt Revived",
+      "bundleIdentifier": "com.dtl21.Recon-Bolt",
+      "developerName": "TMaume",
+      "subtitle": "Open-source Valorant companion for iOS",
+      "localizedDescription": "Full Recon Bolt Revived app including 12 interactive Home & Lock Screen widgets.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/career.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/duels.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/match-summary.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/statistics.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/weapons.webp"
+      ],
+      "tintColor": "#1D8BFF",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "2.6",
+          "date": "2026-12-15T00:56:58Z",
+          "localizedDescription": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.6-Widgets.ipa`** *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and **AltStore / SideStore / iloader** on free Apple IDs (`ALTAppGroups` remapping supported) if you have 2 App IDs available. **Sideloadly cannot remap `ALTAppGroups` on free Apple IDs, so widgets will not work with Sideloadly.**\n> - **`Recon_Bolt-v2.6-NoWidgets.ipa`** *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for **Sideloadly** on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor feature, UI, and performance update introducing the **9-chapter Act Wrapped**, per-map **Heat Maps**, **Interactive Line-Ups Map**, **Landscape Desk Companion**, preloaded **Stats**, and the **Tactical** app icon suite.\n\n### Highlights\n\n* **Act Wrapped Overhaul (9 Chapters):**\n  * Rebuilt **Act Wrapped** into 9 interactive chapters covering Chronotype & stamina curves, gunplay mechanics & Body Map, spatial kill/cemetery heatmaps, economy & clutches, annotated RR timeline, squad & nemesis social stats, Store & Recon Bolt Archive, and interactive quizzes.\n  * Added **Hype / Roast** editorial tone switching, **Multi-Account Merge**, and customizable **9:16 Share Cards** (4 card types, 4 visual themes, and optional username hiding).\n* **Per-Map Heat Maps & Preloaded Stats:**\n  * Added a dedicated **Heat Maps** subview in Stats showing kill hotspots and death cemetery callout zones for every played map (excluding Skirmish).\n  * Added background preloading (`StatisticsPreloadCache`) for instant Stats tab rendering without UI pop-in.\n* **Interactive Line-Ups Map:**\n  * Added zoomable tactical minimaps with dynamic screen-space spot clustering and direct video previews.\n* **Landscape Desk Companion:**\n  * Added 2nd-screen landscape Desk Mode for live matches and Agent Select with team Scout switcher, quick agent lock, and Awake screen lock.\n* **App Icons & Release Cards:**\n  * Added the **Tactical** app icon suite (**Tactical Heatmap** as the new default, **Wrapped Gold**, and **Radar Emerald**), moved **Blueprint Blue** into the Blueprint category, and added the `v2.6` Release Share Card.\n\n### How to Install\n\nDownload one of the `.ipa` files below and sideload it onto your iOS device using:\n\n* Windows / macOS: **AltStore / SideStore** (supports Widgets) or [Sideloadly](https://sideloadly.io/) (use `NoWidgets` on free Apple IDs)\n* Linux: [iloader](https://github.com/nab138/iloader) (supports Widgets) or `xtool install --usb <file>.ipa`",
+          "downloadURL": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.6/Recon_Bolt-v2.6-Widgets.ipa",
+          "size": 242034478,
+          "minOSVersion": "16.0"
+        }
+      ]
+    },
+    {
       "name": "RepoPocket",
       "bundleIdentifier": "com.wm0104.RepoPocket",
       "developerName": "wm0104",
@@ -3319,7 +3346,7 @@
         {
           "version": "0.10.2",
           "date": "2026-12-15T06:32:09Z",
-          "localizedDescription": "### What's Changed\r\n\r\n* fix: 点赞按钮接入已有震动反馈 by @hhh2210 in https://github.com/huamurui/zhihu-minus-minus/pull/234\r\n* fix: Android 上内容操作栏改为不透明，悬浮栏里的赞同胶囊去掉中性灰底 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/214\r\n* fix: 收起问题描述后让下方内容留在原处，避免整页空白 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/215\r\n* fix: 用户主页简介按 HTML 显示可见文本，不再出现 <br/> by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/241\r\n* fix: 段落评论数以段落评论接口为准，并修正段落评论分页参数 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/242\r\n* fix: 收藏夹显示修正：已收藏状态、按钮顺序与私密标记 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/240\r\n* feat: 本地过滤可扩展到所有内容列表 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/239\r\n* feat(layout): 双栏支持展开阅读、列表当前项高亮与水平安全区适配 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/249\r\n* iOS 首页接入原生导航栏与原位搜索，退出时保留阅读位置 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/247\r\n* feat: 支持用户头像、主页 banner 及多处详情页图片查看大图与保存 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/253\r\n* feat(rich-content): 划线讨论 Sheet、跨段划线评论修复与 iOS 评论图标高清绘制 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/248\r\n* 改善 iOS 液态玻璃导航栏的进退场动画和系统返回体验(ios26+会有更多原生的交互反馈，duo 的适配应该也会好许多) by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/246\r\n* fix: 设置里把首页顶部分区和底部导航栏分开列出并加说明 by @hhh2210 in https://github.com/huamurui/zhihu-minus-minus/pull/251\r\n* 修复 Android 回答详情惯性滚动时横纵滑动切换不灵敏的问题 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/257\r\n\r\n## New Contributors\r\n* @hhh2210 made their first contribution in https://github.com/huamurui/zhihu-minus-minus/pull/234\r\n\r\n**Full Changelog**: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.1...v0.10.2",
+          "localizedDescription": "### What's Changed\r\n\r\n* fix: 点赞按钮接入已有震动反馈 by @hhh2210 in https://github.com/huamurui/zhihu-minus-minus/pull/234\r\n* fix: Android 上内容操作栏改为不透明，悬浮栏里的赞同胶囊去掉中性灰底 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/214\r\n* fix: 收起问题描述后让下方内容留在原处，避免整页空白 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/215\r\n* fix: 用户主页简介按 HTML 显示可见文本，不再出现 <br/> by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/241\r\n* fix: 段落评论数以段落评论接口为准，并修正段落评论分页参数 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/242\r\n* fix: 收藏夹显示修正：已收藏状态、按钮顺序与私密标记 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/240\r\n* feat: 本地过滤可扩展到所有内容列表 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/239\r\n* feat(layout): 双栏支持展开阅读、列表当前项高亮与水平安全区适配 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/249\r\n* iOS 首页接入原生导航栏与原位搜索，退出时保留阅读位置 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/247\r\n* feat: 支持用户头像、主页 banner 及多处详情页图片查看大图与保存 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/253\r\n* feat(rich-content): 划线讨论 Sheet、跨段划线评论修复与 iOS 评论图标高清绘制 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/248\r\n* 改善 iOS 液态玻璃导航栏的进退场动画和系统返回体验(ios26+会有更多原生的交互反馈，duo 的适配应该也会好许多，好吧 ipad 首页有点怪x) by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/246\r\n* fix: 设置里把首页顶部分区和底部导航栏分开列出并加说明 by @hhh2210 in https://github.com/huamurui/zhihu-minus-minus/pull/251\r\n* 修复 Android 回答详情惯性滚动时横纵滑动切换不灵敏的问题 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/257\r\n\r\n### New Contributors\r\n* @hhh2210 made their first contribution in https://github.com/huamurui/zhihu-minus-minus/pull/234\r\n\r\n**Full Changelog**: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.1...v0.10.2",
           "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.2/zhihu-minus-minus-v0.10.2-unsigned.ipa",
           "size": 14945592,
           "minOSVersion": "15.1"
@@ -3353,6 +3380,28 @@
     }
   ],
   "news": [
+    {
+      "appID": "com.rayc.cilicili",
+      "title": "cilicili 2.2.1 · 15 Dec 2026",
+      "identifier": "cilicili-release-v2.2.1",
+      "caption": "cilicili 2.2.1 is available.",
+      "date": "2026-12-15T14:12:58Z",
+      "tintColor": "#F06090",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2.1"
+    },
+    {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.0.34-release · 15 Dec 2026",
+      "identifier": "i短剧-release-v1.0.34-release",
+      "caption": "i短剧 1.0.34-release is available.",
+      "date": "2026-12-15T12:42:01Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.34-release"
+    },
     {
       "appID": "com.jbdotparty.Erosion",
       "title": "Erosion-CN 1.0.10 · 15 Dec 2026",
@@ -3442,6 +3491,17 @@
       "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.8"
     },
     {
+      "appID": "com.dtl21.Recon-Bolt",
+      "title": "Recon Bolt Revived 2.6 · 15 Dec 2026",
+      "identifier": "Recon Bolt Revived-release-v2.6",
+      "caption": "Recon Bolt Revived 2.6 is available.",
+      "date": "2026-12-15T00:56:58Z",
+      "tintColor": "#1D8BFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.6"
+    },
+    {
       "appID": "com.imxieyi.andarium",
       "title": "Andarium 1.3 · 15 Dec 2026",
       "identifier": "Andarium-release-andarium-1.3",
@@ -3462,28 +3522,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
       "notify": true,
       "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.0.19"
-    },
-    {
-      "appID": "com.rayc.cilicili",
-      "title": "cilicili 2.2 · 14 Dec 2026",
-      "identifier": "cilicili-release-v2.2",
-      "caption": "cilicili 2.2 is available.",
-      "date": "2026-12-14T22:20:41Z",
-      "tintColor": "#F06090",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2"
-    },
-    {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.0.32-release · 14 Dec 2026",
-      "identifier": "i短剧-release-v1.0.32-release",
-      "caption": "i短剧 1.0.32-release is available.",
-      "date": "2026-12-14T18:45:46Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.32-release"
     },
     {
       "appID": "app.altriayu.jellume",
