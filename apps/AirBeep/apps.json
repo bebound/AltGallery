@@ -20,11 +20,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.0.7",
-          "date": "2026-12-14T07:24:35Z",
-          "localizedDescription": "## [3.0.7] - 2026-12-14\r\n\r\n### English / Added\r\n- **Signature warning.** If the signed application-identifier does not match\r\n  the app's bundle id, a one-time alert says the two disagree and the app may\r\n  not work.\r\n\r\n### English / Fixed\r\n- **Works without iCloud Drive.** When the iCloud Drive carrier bookmark could\r\n  not be built, every operation failed. It now falls back to the app's own\r\n  container as the carrier, so iCloud Drive is no longer required.\r\n\r\n### English / Removed\r\n- The iCloud Drive hints on the home screen and in the notes below the\r\n  switches, which are no longer needed.\r\n\r\n---\r\n\r\n### 中文 / 新增\r\n- **签名提醒。** 当签名的证书 application-identifier 与软件 bundle identifier\r\n  不一致时，启动后会弹窗提示可能无法使用。\r\n\r\n### 中文 / 修复\r\n- **不依赖 iCloud 云盘。** 原先 iCloud 云盘的 carrier 书签建不出来时，\r\n  所有操作都会失败；现在改为回退到 App 自己的容器作为 carrier，\r\n  不再需要开启 iCloud 云盘。\r\n\r\n### 中文 / 移除\r\n- 首页和开关下方关于 iCloud 云盘的提示，已经不再需要。\r\n\r\n---\r\n\r\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）。",
-          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.7/airbeep-v3.0.7-unsigned.ipa",
-          "size": 256987,
+          "version": "3.0.8",
+          "date": "2026-12-15T01:37:36Z",
+          "localizedDescription": "## [3.0.8] - 2026-12-15\n\n### English / Fixed\n- **Silencing no longer fails when a tone file is missing.** On some iOS 27\n  devices StopDisclosure.caf is absent or replaced by a folder; AirBeep now\n  skips unreadable optional files instead of failing and rolling back.\n\n### English / Changed\n- **iCloud Drive hint restored.** AirBeep still needs iCloud Drive. When the\n  tone files cannot be reached, the home screen again tells you to turn on\n  iCloud Drive for the Files app, and the note below the switches is back.\n- **Signature warning shows once.** The alert about a certificate\n  application-identifier that does not match the bundle id now appears on\n  first launch after install only, not every time the app opens.\n- Lock confirmation title unified to \"Lock cache\"; Chinese copy spacing fixed.\n\n---\n\n### 中文 / 修复\n- **提示音文件缺失时静音不再失败。** 部分 iOS 27 设备上 StopDisclosure.caf\n  缺失或被换成目录，AirBeep 现在会跳过读不到的可选文件，不再静音失败回滚。\n\n### 中文 / 变更\n- **恢复 iCloud 云盘提示。** AirBeep 仍需要开启 iCloud 云盘。无法访问提示音\n  文件时，首页会重新提示开启「文件」App 的 iCloud 云盘，开关下方的提醒也已恢复。\n- **签名提醒只弹一次。** 证书 application-identifier 与 bundle id 不一致的弹窗，\n  改为安装后首次打开时提示，不再每次打开都弹。\n- 锁定弹窗标题统一为「锁定缓存」，证书提示中文加空格。\n\n---\n\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）；需开启 iCloud 云盘 / iCloud Drive required。",
+          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.8/airbeep-v3.0.8-unsigned.ipa",
+          "size": 255858,
           "minOSVersion": "18.1"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "com.linkpass888.airbeep",
-      "title": "AirBeep 3.0.7 · 14 Dec 2026",
-      "identifier": "AirBeep-release-v3.0.7",
-      "caption": "AirBeep 3.0.7 is available.",
-      "date": "2026-12-14T07:24:35Z",
+      "title": "AirBeep 3.0.8 · 15 Dec 2026",
+      "identifier": "AirBeep-release-v3.0.8",
+      "caption": "AirBeep 3.0.8 is available.",
+      "date": "2026-12-15T01:37:36Z",
       "tintColor": "#1080F0",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/news.webp",
       "notify": true,
-      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.7"
+      "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.8"
     }
   ]
 }

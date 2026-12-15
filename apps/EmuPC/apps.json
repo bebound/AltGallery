@@ -21,11 +21,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.0.18",
-          "date": "2026-12-14T00:36:18Z",
-          "localizedDescription": "## EmuPC 2.0.18\n\nEmuPC has a new look, and it brings together every fix from the 2.0.10 to 2.0.17 betas plus a new round of game fixes.\n\n### A fresh new look\n- **New home screen.** Your last game fills the top with its art, with a big **Play** button to pick up where you left off and a **Played recently** row below.\n- **Controller home.** Big game covers sit in a sliding row, and the name and details change as you move. A Store banner shows your friends' most-played game and a pick for you.\n- **Simpler game page.** It shows the art, the cover, Play and the key facts, sized to fit its content. **Advanced settings** opens the full details. Options and Mods open right inside the controller home's details panel.\n- **Downloads** show a clear status with a big percentage. Unfinished Steam downloads survive a relaunch or reinstall and come back paused.\n- **Settings** follow the iOS style with coloured icons. Console-style menus no longer cover the whole screen.\n- **New app icon.**\n\n### Game fixes\n- **Java games** (Project Zomboid, Slay the Spire) no longer freeze at startup. Two parts of the x86 emulator could wait on each other forever (#28, #32). Slay the Spire also gets the OpenGL layer it needs.\n- **Ubisoft Connect games** start. Ubisoft's launcher used to quit right away with \"Error at hooking\", and now it runs, signs in and starts the game. Far Cry 3 and Far Cry 4 have been played this way, and **Rayman Legends** gets recommended settings (#36). Thanks to rbarton124 for the Ubisoft Connect work.\n- **The Sims 3** gets past \"Service initialization failed\" and has recommended settings (#21).\n- **Dave the Diver** no longer freezes at startup (#25, #26).\n- **Balatro and other LÖVE games** no longer crash on start (#17).\n- **Slay the Spire 2, Stardew Valley and other .NET games** no longer freeze a few seconds into startup (#16).\n- **The Binding of Isaac and other 32-bit games** that reserve a big block of memory keep it inside their own memory, instead of crashing at startup (#15).\n- **Unity 6 games** (R.E.P.O.) draw at the screen's real size instead of one stretched pixel.\n- **RimWorld on an older branch** (such as 1.6) starts that branch's own program. When Steam updates a game or switches its branch, EmuPC now deletes the files the new version dropped, as Steam on Windows does (#33).\n- **Direct3D 9 games** no longer sit on a black window when the Wine Direct3D option is set without desktop OpenGL (#34).\n\n### Smoother and faster\n- **OpenGL games aren't halved by the 60 FPS limit** any more. A frame that ran slightly long used to cost a whole extra frame (#15).\n- **OpenGL games that grow their picture** after starting no longer lose its right side (#15).\n- **60 Hz iPads** are no longer stuck at 30 FPS (#22).\n- **AVX support** for 64-bit games that use it across threads.\n- The FPS readout now counts frames from games running through GL4ES.\n\n### JIT and setup\n- **JIT without LocalDevVPN.** LocalDevVPN has left the App Store. Enable JIT now works through any VPN that reaches this device: sing-box MT (Loopback profile), Clash Mi, WireGuard, Shadowrocket, Loon, Surge and others (#27). See the [guide](https://yabdelsa2862-lab.github.io/EmuPC/guide.html#vpn).\n- **\"Graphics card the game sees\"** now reaches 32-bit games, DirectDraw and Wine's Direct3D (#21).\n- **DirectX setup** in Steam games is skipped instead of failing every install, because EmuPC already has what it installs (#20).\n- Crash logs for 32-bit games now say where the crash happened, which helps fix games we can't test.\n\nThanks to everyone who tested the betas and sent logs, and to @sKiLdUsT for the memory and OpenGL fixes in 2.0.15 and 2.0.16.\n\nInstall it over your current EmuPC to keep your games and settings.\n\nSHA-256: `7569f17c1b6b57bf3f5933e74ba4abbdefac098938cb7b0b97c416df13bbba6c`",
-          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.0.18/EmuPC-2.0.18.ipa",
-          "size": 182873184,
+          "version": "2.0.19",
+          "date": "2026-12-14T23:26:36Z",
+          "localizedDescription": "## EmuPC 2.0.19\n\nControllers and on-screen controls work together better, and this release fixes a round of game issues.\n\n### Controls\n- **On-screen controller for controller games.** A game that plays with a controller (Steam lists controller support, or the game uses XInput or SDL) starts with the on-screen Xbox controller instead of keyboard keys.\n- **On-screen controls follow your real controller.** Connect a controller during a game and the on-screen controls hide. Disconnect it and they come back, so you can keep playing by touch. `env.MADEIRA_TOUCH_HIDE_WITH_PAD = 0` keeps the old behaviour.\n- **Microphone pill** shows for 3 seconds when it changes, then fades, instead of staying on screen (#28).\n\n### Game fixes\n- **Cards & Tankards and other Unity games** no longer get the OpenGL layer by mistake, which left a flat single-colour screen. If you remove a setting EmuPC added to a game's config, it now stays removed (#35).\n- **RimWorld and other Unity games** that look for Arial or Calibri now show their menu text. EmuPC adds free stand-ins with the same letter widths (#33).\n- **Stardew Valley and other MonoGame games**: EmuPC clears leftover OpenGL errors that made MonoGame think it had no framebuffer support (#25).\n- **Persona 3 Reload**: code the game patches while it runs is now translated again, instead of running the old version (#39).\n- **Vortex and other Electron apps** get the 32 GB memory block Chromium asks for when **Large memory reservations** is on (#43).\n- **Ubisoft Connect** errors now name the exact failure in the log (#36).\n\n### Library and look\n- **Newer Steam games show their covers** (Meccha Chameleon and others).\n- **Steam helper apps** (Steamworks Common Redistributables, Proton, runtimes) no longer show up as games.\n- **Store and Settings** no longer have an empty gap under the search field.\n\nPlease report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).",
+          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.0.19/EmuPC-2.0.19.ipa",
+          "size": 183622458,
           "minOSVersion": "17.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "io.github.emupc.EmuPC",
-      "title": "EmuPC 2.0.18 · 14 Dec 2026",
-      "identifier": "EmuPC-release-v2.0.18",
-      "caption": "EmuPC 2.0.18 is available.",
-      "date": "2026-12-14T00:36:18Z",
+      "title": "EmuPC 2.0.19 · 14 Dec 2026",
+      "identifier": "EmuPC-release-v2.0.19",
+      "caption": "EmuPC 2.0.19 is available.",
+      "date": "2026-12-14T23:26:36Z",
       "tintColor": "#AF52DE",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
       "notify": true,
-      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.0.18"
+      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.0.19"
     }
   ]
 }

@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.5.29",
-          "date": "2026-12-03T00:07:41Z",
-          "localizedDescription": "- 新增消息中心\r\n- 新增显示未识别剧集的功能\r\n- 新增番剧纠错功能\r\n- 新增网络图片缓存功能\r\n- 新增缓存清理功能\r\n- 观看记录页面新增搜索功能\r\n- 观看记录页面新增云端/本地/画廊(本地)\r\n- 安卓平台新增帧率设置功能\r\n- 优化性能\r\n- 优化错误页UI\r\n- 修复退出播放页面时系统媒体控制器不消失的问题\r\n- 修复安卓平台应用内更新没有存储权限的问题\r\n- 尝试修复平板会变成TV模式的问题",
-          "downloadURL": "https://github.com/Sle2p/AniCh/releases/download/1.5.29/anich-ios-no_sign-1.5.29.ipa",
-          "size": 41583725,
+          "version": "1.5.30",
+          "date": "2026-12-15T04:23:25Z",
+          "localizedDescription": "- 升级Flutter版本\r\n- 新增全局字体大小调节功能\r\n- 新增过渡动画\r\n- 新增共享元素过渡动画\r\n- 观看记录在长按删除的基础上添加单独的删除按钮",
+          "downloadURL": "https://github.com/Sle2p/AniCh/releases/download/1.5.30/anich-ios-no_sign-1.5.30.ipa",
+          "size": 25307024,
           "minOSVersion": "12.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "app.anich",
-      "title": "AniCh 1.5.29 · 03 Dec 2026",
-      "identifier": "AniCh-release-1.5.29",
-      "caption": "AniCh 1.5.29 is available.",
-      "date": "2026-12-03T00:07:41Z",
+      "title": "AniCh 1.5.30 · 15 Dec 2026",
+      "identifier": "AniCh-release-1.5.30",
+      "caption": "AniCh 1.5.30 is available.",
+      "date": "2026-12-15T04:23:25Z",
       "tintColor": "#F0E0D0",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.29"
+      "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.30"
     }
   ]
 }
