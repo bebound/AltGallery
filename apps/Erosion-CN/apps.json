@@ -22,11 +22,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.0.9",
-          "date": "2026-12-12T13:21:44Z",
-          "localizedDescription": "## Erosion-CN v1.0.9 (Build 34)\n\n> [!IMPORTANT]\n> **System Compatibility / 系统兼容性提示**  \n> - **Supported / 完整支持**：`iOS / iPadOS 27.0 – 27.2.1` and `27.3 beta 1` (`24C503*`).  \n> - **Patched / 已封堵**：Apple patched `worse_query` starting in **`iOS 27.3 beta 2` (`24C5049d+`)**. Do **NOT** update past `27.3 beta 1` if you rely on Erosion-CN.\n\n---\n\n### What's New / 更新内容\n\n1. **Fixed Dialer Keypad Theme in Chinese System Language / 修复中文系统语言下「拨号键盘美化」不生效** *(Thanks to [@netcookies](https://github.com/netcookies) in [#98](https://github.com/Kianuni/Erosion-CN/issues/98))*\n   - Replaced single-token `split(separator: \"-\").first` detection (which skipped `other` and truncated hyphenated tags like `zh-Hans`) with exact `TelephonyUI-10` prefix parsing, writing and resetting across all detected prefixes on disk plus `other` and `en`.\n\n2. **Fixed \"Lift Regional Restrictions\" Toggle Bouncing Back on Pre-Modified Devices / 修复旧工具改机后「解除地区限制」开关卡绿无法关闭** *(Thanks to [@micalchan](https://github.com/micalchan) in [#93](https://github.com/Kianuni/Erosion-CN/issues/93))*\n   - Added live uncached `SysCfg` hardware detection (`RegionalBehaviorChinaBrick`) and dual-SIM board model checks, ensuring turning off the region toggle never writes a polluted `LL` / `LL/A` baseline value back into `CacheExtra`.\n\n3. **Legacy Hardware Guardrail for 80% Charge Limit / 旧机型「启用 80% 充电上限」硬件防呆锁定** *(Thanks to [@paisu](https://github.com/paisu) in [#97](https://github.com/Kianuni/Erosion-CN/issues/97) & [@xiongqi798](https://github.com/xiongqi798) in [#67](https://github.com/Kianuni/Erosion-CN/issues/67))*\n   - Auto-locks `80%` Charge Limit on pre-iPhone-15 PMUs where missing hardware registers cause `Settings → Battery → Battery Health` to spin infinitely (keeps the toggle unlocked if already enabled so users can turn it off in one tap).\n\n4. **Built-In Cainiao Splash Ad Rule, `AppleFlow v1.0.2` Siri AI Domain Sync & Copy Polish / 内置菜鸟开屏缓存规则、分流域名同步与文案精简**\n   - Added `Library/Caches/com.pinterest.PINDiskCache.CNLaunchSplashFileDiskCache` for Cainiao (`com.cainiao.cnwireless`) *(Thanks to [@zoumingjie1703-oss](https://github.com/zoumingjie1703-oss) in [#96](https://github.com/Kianuni/Erosion-CN/issues/96))*.\n   - Synced `DOMAIN,api-siri-prod.apple.com` and `fake-ip-filter` in built-in Surge `.sgmodule` & Stash `.stoverride` exports (`AppleFlow v1.0.2`).\n   - Streamlined verbose in-app alert and info descriptions ([#95](https://github.com/Kianuni/Erosion-CN/issues/95)).\n\n> 📜 Full changelog / 完整更新日志：**[CHANGELOG.md](https://github.com/Kianuni/Erosion-CN/blob/main/CHANGELOG.md)** · User Guide / 使用指南：**[USAGE_GUIDE.md](https://github.com/Kianuni/Erosion-CN/blob/main/USAGE_GUIDE.md)**\n\n---\n\n### Install & Checksum / 下载安装与校验\n\n- **SideStore / AltStore / Feather Official Source / 官方更新源**：`https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json` *(auto-synced by CI after release / 发版后由 GitHub Actions 自动同步)*\n- **IPA Asset / 安装包文件**：`Erosion_v1.0.9_Bilingual.ipa` (`7,088,180` bytes; preserve `App Group` entitlements when signing)\n- **SHA-256**：`0614285675c195d256c0c9b0a2f6390fb6a4571ceee4d6e2cb8f3afb6848e3fe`",
-          "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.9/Erosion_v1.0.9_Bilingual.ipa",
-          "size": 7088180,
+          "version": "1.0.10",
+          "date": "2026-12-15T08:44:23Z",
+          "localizedDescription": "## Erosion-CN v1.0.10 (Build 35)\n\n> [!IMPORTANT]\n> **System Compatibility / 系统兼容性提示**  \n> - **Supported / 完整支持**：`iOS / iPadOS 27.0 – 27.2.1` and `27.3 beta 1` (`24C503*`).  \n> - **Patched / 已封堵**：Apple patched `worse_query` starting in **`iOS 27.3 beta 2` (`24C5049d+`)**. Do **NOT** update past `27.3 beta 1` if you rely on Erosion-CN.\n\n---\n\n### What's New / 更新内容\n\n1. **Major File Manager Performance Optimization for Large (10,000+ File) Directories / 大幅优化文件管理器在万级海量文件目录下的加载、滚动与多选流畅度** *(Thanks to [@leopoldchou](https://github.com/leopoldchou) in [#75](https://github.com/Kianuni/Erosion-CN/issues/75))*\n   - **Cancellable Fast Enumeration & Instant Back Navigation / 单次 `lstat` 极速扫描与中途秒退**：Replaced per-file `DateFormatter` allocations and main-thread sorting with cancellable POSIX `opendir`/`readdir` + `lstat` scanning and off-main-thread sorting/filtering — tapping **Back** mid-load cancels immediately without freezing UI navigation.\n   - **Zero File-Body Disk I/O During Scrolling / 消除滚动期间的主线程磁盘读取**：Removed synchronous full-file Plist/UTF-8 reads from `FileRow.onAppear`, replacing them with on-demand `128 B` / `4 KB` header prefix checks only when opening or long-pressing an item.\n   - **Progressive Infinite-Scroll Mounting & `O(1)` Multi-Select / 大目录按需分批挂载与 `O(1)` 多选**：Precomputed canonical item `id` and formatted byte strings, added seamless progressive `400`-item page mounting for massive directories (while keeping search and **Select All** scoped to the full directory), and reduced multi-select toggling and selection counts to `O(1)`.\n\n> 📜 Full changelog / 完整更新日志：**[CHANGELOG.md](https://github.com/Kianuni/Erosion-CN/blob/main/CHANGELOG.md)** · User Guide / 使用指南：**[USAGE_GUIDE.md](https://github.com/Kianuni/Erosion-CN/blob/main/USAGE_GUIDE.md)**\n\n---\n\n### Install & Checksum / 下载安装与校验\n\n- **SideStore / AltStore / Feather Official Source / 官方更新源**：`https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json` *(auto-synced by CI after release / 发版后由 GitHub Actions 自动同步)*\n- **IPA Asset / 安装包文件**：`Erosion_v1.0.10_Bilingual.ipa` (`7,106,333` bytes; preserve `App Group` entitlements when signing)\n- **SHA-256**：`18e6a48f83df28460c5fa6b8111f90d596559f0204c9764311abf58bfe00b18c`",
+          "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.10/Erosion_v1.0.10_Bilingual.ipa",
+          "size": 7106333,
           "minOSVersion": "26.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.jbdotparty.Erosion",
-      "title": "Erosion-CN 1.0.9 · 12 Dec 2026",
-      "identifier": "Erosion-CN-release-v1.0.9",
-      "caption": "Erosion-CN 1.0.9 is available.",
-      "date": "2026-12-12T13:21:44Z",
+      "title": "Erosion-CN 1.0.10 · 15 Dec 2026",
+      "identifier": "Erosion-CN-release-v1.0.10",
+      "caption": "Erosion-CN 1.0.10 is available.",
+      "date": "2026-12-15T08:44:23Z",
       "tintColor": "#D07030",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Erosion-CN/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.9"
+      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.10"
     }
   ]
 }
