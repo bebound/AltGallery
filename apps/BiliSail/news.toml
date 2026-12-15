@@ -3,15 +3,17 @@
 # a light shade of the icon's dominant color.
 
 name = "BiliSail"
-tagline = "跨平台 Bilibili\n第三方客户端"
+tagline = "跨平台 BiliBili\n第三方客户端"
 
 # Color notes — each key below controls one element of the image. All are
-# optional: unset keys are auto-derived. Shown values are the current result.
+# optional: unset keys are auto-derived. The generated comments below are auto-derived defaults; uncomment a key to pin an override.
 [colors]
-# tint = "#73B480"          # NEW UPDATE badge + top-left glow (default: [app] tint_color)
-# tint_alt = "#00AEEF"      # bottom-right glow (default: [source] tint_color)
-# background = "#D6EBDD"    # gradient base (derived from the icon's dominant color)
-# bg_mid = "#E7F3EB"        # gradient mid stop (derived from background)
-# bg_dark = "#BBDEC6"       # gradient end stop (derived from background)
-# text_color = "#111111"    # app name (auto white/black)
-# tagline_color = "#51BD75" # tagline text (derived from background)
+# BEGIN GENERATED DEFAULT COLORS (render_news.py)
+# tint = "#F06080"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#F06080"  # bottom-right glow (default: [source] tint_color)
+# background = "#EBD6DA"  # gradient base (derived from the icon's dominant color)
+# bg_mid = "#F3E7E9"  # gradient mid stop (derived from background)
+# bg_dark = "#DEBBC1"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#BD5166"  # tagline text (derived from background)
+# END GENERATED DEFAULT COLORS

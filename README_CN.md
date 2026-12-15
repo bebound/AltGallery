@@ -103,13 +103,13 @@ iPhone 与 iPad 上的 Windows 游戏——由 Wine、FEX 与 Metal 驱动、内
 使用 SwiftUI 开发的多平台音乐播放器——内置网易云、QQ 与酷狗音乐源，支持本地歌单、离线下载与逐字歌词。
 
 ### <img src="apps/BiliFast/icon.webp" alt="BiliFast icon" width="24" align="top"> <a href="https://github.com/KaiC5504/BiliFast">BiliFast</a>
-bilibili 第三方客户端，还是熟悉的味道，就是快了亿点点 — 内置 BTR 引擎同时从多个 CDN 节点拉取视频。
+BiliBili 第三方客户端，还是熟悉的味道，就是快了亿点点 — 内置 BTR 引擎同时从多个 CDN 节点拉取视频。
 
 ### <img src="apps/BiliSail/icon.webp" alt="BiliSail icon" width="24" align="top"> <a href="https://github.com/CKopoer/BiliSail">BiliSail</a>
-专注观看体验的跨平台 Bilibili 第三方客户端 — 支持视频、影视、直播和课程播放。
+专注观看体验的跨平台 BiliBili 第三方客户端 — 支持视频、影视、直播和课程播放。
 
 ### <img src="apps/BiliSponsorBlock/icon.webp" alt="BiliSponsorBlock icon" width="24" align="top"> <a href="https://github.com/lcmovie/BiliSponsorBlock-ios">BiliSponsorBlock</a>
-官方哔哩哔哩 iOS App 的 SponsorBlock 空降助手插件——自动跳过赞助、自我推广、片头片尾等片段，支持分类独立设置与进度条彩色标记。
+官方BiliBili iOS App 的 SponsorBlock 空降助手插件——自动跳过赞助、自我推广、片头片尾等片段，支持分类独立设置与进度条彩色标记。
 
 ### <img src="apps/BitChord/icon.webp" alt="BitChord icon" width="24" align="top"> <a href="https://github.com/maanya145/BitChord-iOS">BitChord</a>
 开源 YouTube Music 客户端，iPhone 与 iPad 通用——由 BitChord Android 版移植而来的 SwiftUI 应用，支持十余家歌词源的同步歌词、下载与 Automix 无缝过渡。
@@ -127,7 +127,7 @@ bilibili 第三方客户端，还是熟悉的味道，就是快了亿点点 — 
 适用于 iOS 与 Android 的匿名版浏览器——基于 Flutter 的客户端，支持多栏布局、媒体画廊、收藏串帖、过滤器与归档支持。
 
 ### <img src="apps/cilicili/icon.webp" alt="cilicili icon" width="24" align="top"> <a href="https://github.com/Rone89/cilicili">cilicili</a>
-使用 SwiftUI 开发的哔哩哔哩第三方客户端 — 专注更轻量的浏览、动态、视频播放和弹幕体验。
+使用 SwiftUI 开发的BiliBili第三方客户端 — 专注更轻量的浏览、动态、视频播放和弹幕体验。
 
 ### <img src="apps/Cloudn/icon.webp" alt="Cloudn icon" width="24" align="top"> <a href="https://github.com/mengangs/Cloudn">Cloudn</a>
 网盘分享与短视频高速解析下载 — 支持 19+ 网盘、近 50 个短视频与图集平台，解析全部在手机本地完成。
@@ -253,7 +253,7 @@ Jellyfin 和 Emby 媒体库客户端 — 支持 iOS 和 Android，通过 media_k
 原生 NetEase Cloud Music iOS 客户端（雲の音），直连网易云音乐真实 API，支持灰色歌曲解锁与歌词。
 
 ### <img src="apps/LiLite/icon.webp" alt="LiLite icon" width="24" align="top"> <a href="https://github.com/liuliuya2333/LiLite">LiLite</a>
-轻盈顺滑的第三方哔哩哔哩客户端 — SwiftUI / UIKit 原生编写，支持 mpv / AVPlayer 双内核、弹幕与离线缓存。
+轻盈顺滑的第三方BiliBili客户端 — SwiftUI / UIKit 原生编写，支持 mpv / AVPlayer 双内核、弹幕与离线缓存。
 
 ### <img src="apps/LightNovelShelf/icon.webp" alt="LightNovelShelf icon" width="24" align="top"> <a href="https://github.com/LightNovelShelf/Flutter">LightNovelShelf</a>
 轻书架官方 Flutter 客户端，支持书架管理、在线阅读与翻页动画。
@@ -349,7 +349,7 @@ iPhone 上的 PC 游戏，原生运行、无需串流——64 位与 32 位 Wind
 面向 iPhone 与 iPad 的 PlayStation 3 模拟器——基于 RPCS3，支持社区补丁、成就、游玩时长与存档数据。
 
 ### <img src="apps/PureLive/icon.webp" alt="PureLive icon" width="24" align="top"> <a href="https://github.com/liuchuancong/pure_live">PureLive</a>
-基于 Flutter 的开源多平台直播聚合播放器，支持 Bilibili、虎牙、斗鱼、快手、抖音、网易 CC、Twitch 及自定义 M3U/M3U8 直播源。
+基于 Flutter 的开源多平台直播聚合播放器，支持 BiliBili、虎牙、斗鱼、快手、抖音、网易 CC、Twitch 及自定义 M3U/M3U8 直播源。
 
 ### <img src="apps/RepoPocket/icon.webp" alt="RepoPocket icon" width="24" align="top"> <a href="https://github.com/wm0104/RepoPocket">RepoPocket</a>
 在 iPhone、iPad 上浏览 GitHub 与管理 Git 项目 — 支持阅读代码与 README、编辑提交、下载文件，并管理发行版与 Actions。

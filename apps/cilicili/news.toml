@@ -3,4 +3,15 @@
 # tagline_color, name_color, badge_fill, badge_stroke. Omitted = auto-derived.
 
 name = "cilicili"
-tagline = "使用 SwiftUI 开发的\n哔哩哔哩第三方客户端"
+tagline = "使用 SwiftUI 开发的\nBiliBili第三方客户端"
+
+[colors]
+# BEGIN GENERATED DEFAULT COLORS (render_news.py)
+# tint = "#F06090"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#F06090"  # bottom-right glow (default: [source] tint_color)
+# background = "#EBD6DD"  # gradient base (derived from the icon's dominant color)
+# bg_mid = "#F3E7EB"  # gradient mid stop (derived from background)
+# bg_dark = "#DEBBC6"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#BD5175"  # tagline text (derived from background)
+# END GENERATED DEFAULT COLORS
