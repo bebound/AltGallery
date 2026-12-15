@@ -237,6 +237,9 @@ iPhone 与 iPad 上的 Steam 大屏幕模式——通过 Madeira 运行时本地
 ### <img src="apps/iTorrent/icon.webp" alt="iTorrent icon" width="24" align="top"> <a href="https://github.com/XITRIX/iTorrent">iTorrent</a>
 iOS 种子客户端。
 
+### <img src="apps/Jellume/icon.webp" alt="Jellume icon" width="24" align="top"> <a href="https://github.com/eater-altria/Jellume">Jellume</a>
+Jellyfin 和 Emby 媒体库客户端 — 支持 iOS 和 Android，通过 media_kit / mpv 播放。
+
 ### <img src="apps/Kazumi/icon.webp" alt="Kazumi icon" width="24" align="top"> <a href="https://github.com/Predidit/Kazumi">Kazumi</a>
 基于自定义规则的番剧采集APP，支持流媒体在线观看、弹幕与实时超分辨率，使用 Flutter 实现。
 

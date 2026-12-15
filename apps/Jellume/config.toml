@@ -1,0 +1,47 @@
+# altgen config for the Jellume AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "eater-altria/Jellume"
+
+[source]
+name = "Jellume"
+subtitle = "Jellume AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Jellume"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/icon.webp"
+website = "https://github.com/eater-altria/Jellume"
+tint_color = "#D0E0F0"
+
+[app]
+name = "Jellume"
+bundle_identifier = "app.altriayu.jellume"
+category = "entertainment"
+developer_name = "Altria"
+subtitle = "Jellyfin 和 Emby 媒体库客户端"
+description = "Jellume 是免费的 iOS 和 Android 客户端，用 Flutter 开发，通过 media_kit / mpv 播放。使用前请准备自己的 Jellyfin 或 Emby 服务器和账号。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/home.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/servers.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/history.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/settings.webp",
+]
+tint_color = "#D0E0F0"
+min_os_version = "15.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# Releases are titled "Jellume <version>"; read the version from that title.
+version_source = "release"
+version_pattern = "^Jellume (\\d+\\.\\d+(?:\\.\\d+)?)"
+# Select the iOS unsigned IPA, not the Android APKs.
+asset_pattern = "^Jellume-.*-ios-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp"
+
+[output]
+path = "apps.json"
