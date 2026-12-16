@@ -654,11 +654,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.2.1",
-          "date": "2026-12-15T14:12:58Z",
-          "localizedDescription": "## v2.2.1 更新说明（Build 1008）\n\n本版本在 `v2.2`（Build `986`）基础上重点围绕 **直播详情页全面重构与起播全链路提速**、**全局视频封面比例自定义（同步占位组件）**、**底部 TabBar 空心/实心高对比质感升级** 以及 **检查更新防 GitHub API 限流** 进行体验打磨，带来更快、更顺手且细节更统一的原生浏览与观看体验。\n\n---\n\n### 一、直播详情页全面重构与起播全链路提速\n\n- **直播起播全链路提速**：\n  - 消除包含 fMP4 在内的直播首帧前强行 `seek` 与 `automaticallyWaitsToMinimizeStalling` 停顿等待，首帧出画后再恢复稳态缓冲。\n  - 新增同规格多 CDN 节点 `.m3u8` 并发极速测优与死节点健康度降权，缩短慢启动换线阈值（fMP4 `2.4s` / TS `2.0s`）并改为按真实媒体缓冲判定（支持最多 2 跳跨不同主机换线）。\n  - 首帧前延后房间辅助请求与关注查询，点击进房瞬间并发预拉流，并支持无渲染表面提前建流，显著缩短首帧等待时间。\n- **直播间视觉、交互与发弹幕闭环**：\n  - 按 Apple HIG 精修直播详情页：统一顶部安全区反馈胶囊、确认未开播时呈现柔和模糊封面离线舞台、精简去重底部工具栏与聊天流沉浸延展至液态玻璃底栏下方；支持 iPhone Duo 展开屏 / iPad 横屏左右双栏（左 66% 画面与主播卡 / 右 34% 实时弹幕）以及横屏单层内嵌设置抽屉。\n  - 正常开播时移除「直播中」状态徽标，仅在未开播时保留提示；移除独立「+ 关注」按钮，主播头像对齐视频详情页的角标样式与菜单交互。\n  - 底部工具栏新增「发弹幕」按钮，完整打通直播发弹幕接口、字号/位置/颜色样式选择、2 秒发送冷却、风控屏蔽词提示与离线本地回显。\n- **直播弹幕与竖屏窗口手势优化**：\n  - 直播弹幕列表改为「上面是新的、下面是旧的」，下翻查看旧弹幕时顶部弹出带未读条数的回新胶囊；修复直播画面弹幕被黑边裁切的问题，完整覆盖整个视频播放器区域。\n  - 新增「竖屏直播默认 16:9 窗口」开关（默认开启，位于「我的 → 详情与评论」，自动排除 iPhone Duo 内屏横屏与 iPad 横屏分栏）；缩放手势限制为仅拖动视频区域以外触发，避免误触播放器内手势，并彻底消除拖动弹幕区缩放窗口时的相对滚动。\n- **直播与视频默认画质分网络设置优化**：\n  - 在「我的 → 播放设置」中新增「直播默认画质」，支持分别配置 Wi-Fi（默认蓝光）与蜂窝网络（默认超清）画质。\n  - 将「视频默认画质」与「直播默认画质」统一精简为标题后内联单色 Wi-Fi / 蜂窝网络 SF 图标（`wifi` / `cellularbars`），释放横向空间并保留完整旁白朗读标签。\n\n---\n\n### 二、全局「视频封面比例」自定义（全应用与占位组件同步联动）\n\n- 在「我的 → 首页与搜索 → 首页」中新增「视频封面比例」选项，支持自由切换 **`16:9`（默认） / `16:10` / `4:3`**，并纳入设置搜索与备份恢复。\n- 调整比例后，首页四套布局、搜索视频结果、动态页（经典列表 / 瀑布流 / 等高网格）、UP 主空间与收藏夹预览、视频详情页相关推荐、历史/收藏/稍后再看列表，以及全应用对应的加载骨架屏与占位组件全部同步缩放，消除加载前后高度跳变。\n\n---\n\n### 三、底部 TabBar 空心/实心高对比质感升级\n\n- 根底栏图标全面改为「未选中空心 / 选中 `.fill` 实心」成对样式，取消底栏选中主题色染色、改用深色纯白/浅色纯黑的中性单色风格（页面内部按钮与控件仍完整保留应用主题色），彻底解决 iOS 27 自动填实空心符号的问题，滑动液态玻璃放大镜时可平滑实时切换空心↔实心。\n- 图标光学规格升级至 `22 pt .semibold` 粗线并紧贴底边基线对齐，未选中态改为高对比度炭黑（浅色）/ 亮白（深色），在半透液态玻璃底栏上更清晰扎实。\n\n---\n\n### 四、应用内「检查更新」防 GitHub API 限流\n\n- 当 `api.github.com` 因共享代理或 NAT 出口触发 `403 / 429` 频率限制时，自动无缝降级解析 GitHub 网页端 Releases、Assets 与 Atom Feed 获取最新版本号、中文更新说明及 `.ipa` 下载链接，显著提升检查更新可用性。\n\n---\n\n### 五、产物校验信息\n\n- **对应提交**：`a4b2df87`（`main` 分支，标签 `v2.2.1`）\n- **应用版本**：`2.2.1`（Build `1008`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**：`bili-release-unsigned.ipa`（`22.51 MiB` / `23,607,783` bytes；Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- **完整源码归档**：`cilicili-v2.2.1-source.zip`（`17.89 MiB` / `18,759,528` bytes；基于标签 `v2.2.1` / `a4b2df87` 由 `git archive` 生成，不含签名凭据、构建缓存与 `.git`）\n- **SHA-256 校验值**：\n\n```text\n7f551c00f3f7fa5ac17bf11d489d9b94780ec35b4c922f37b9990ca7818d1122  bili-release-unsigned.ipa\n47a06beca19370ab1e42faab9dcda4fa993a6d891ad07d7a68462339b565c51a  cilicili-v2.2.1-source.zip\n```",
-          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.1/bili-release-unsigned.ipa",
-          "size": 23607783,
+          "version": "2.2.2",
+          "date": "2026-12-16T16:51:21Z",
+          "localizedDescription": "## v2.2.2 更新说明（Build 1023）\n\n本版本在 `v2.2.1`（Build `1008`）基础上重点带来 **全新纯本地「每日必看」个性化推荐频道**、**全应用液态玻璃通用按钮单色统一** 以及 **iPad「视频流」入口与横竖屏/分屏完整修复**，所有推荐画像与周报数据均在设备本机计算与存储，零第三方服务器、零账号数据上传。\n\n---\n\n### 一、全新纯本地「每日必看」首页频道\n\n- **端侧多源精选与透明推荐**：\n  - 在首页顶部频道切换菜单新增 **「每日必看」**，完全在设备本机融合观看历史、收藏、稍后再看、关注 UP 新作、全站热门、每周必看、24h 增长榜与双种子相关延伸生成每日清单。\n  - 支持 **推荐风格**（精准贴合 / 均衡精选 / 破圈探索）、**时长筛选**（不限 / ≤5 分 / 5–15 分 / ≥15 分）与 **每区推荐条数** 自定义，零网络瞬间重排；长按卡片支持「查看推荐依据」逐项拆解评分来源与不感兴趣/少看分区/本地屏蔽 UP 反馈。\n- **高效刷看与回看能力**：\n  - 「今日必看」支持一键 **连刷**（直接进入原生竖屏沉浸连刷播放器，未看优先）与登录态 **批量加入稍后再看**；支持当日候选池 **零网络多词快搜**（标题 / UP 主 / 分区 / 标签）。\n  - 支持 **下拉刷新直接换一批** 以及 **在首页时再点/连点底部「首页」回顶并自动刷新换一批**；已看视频自动标注「已看」角标并支持一键「隐去并补齐」；保留最近 **7 天往期日报** 本地归档随时回看。\n- **本机标签画像、每周周报与定时提醒**：\n  - 提供交互式 **「我的标签画像」**（支持自定义最多 8 个「想看主题词」、最多 4 个「置顶分区」、查看/恢复已屏蔽标签与不感兴趣偏好）与 **「每周观看周报」**（自然周一至周日统计、12 周归档、本周实时预览、纯文字摘要与 3x Retina 自适应深浅色海报图片分享，支持本地 JSON 导出与导入）。\n  - 全应用任意入口观看视频均自动节流回流完播率（严格尊重无痕模式）；支持纯本机 **每日定时提醒通知**，点击通知直达「每日必看」（可在画像页或「我的 → 首页、动态与搜索 → 每日必看」中配置）。\n- **Apple HIG 视觉与交互精修**：\n  - 采用日报刊头卡片结构、自适应有/无边框首页布局（实时跟随单列 / 双列 / 有边框切换）、WCAG AA 达标柔和强调色、全员 ≥44pt 触控热区，以及与推荐/直播页统一的右上角头像按钮 + 播放设置同款单色 `gear` 每日必看设置菜单。\n\n---\n\n### 二、全应用液态玻璃通用按钮单色统一\n\n- 统一清理全应用液态玻璃工具栏、弹窗按钮（推荐依据/标签画像/周报）、收藏与稍后再看排序及底部多选栏、首页与消息中心浮层玻璃提示胶囊、私信玻璃附件/发送图标、评论输入条转发图标以及全屏清透玻璃锁屏图标的主题色染色，回归干净通透的中性单色。\n- 视频详情、视频流与专栏底栏的 **「已点赞 / 已投币 / 已收藏」** 选中态继续保留主题色高亮，兼顾操作反馈辨识度。\n\n---\n\n### 三、修复 iPad 无法进入「视频流」\n\n- 修复 iPad 用户点击首页顶部菜单「视频流」无反应的问题，放行 iPad 全方向与任意窗口尺寸（竖屏、横屏、分屏、台前调度）进入「视频流」，同时保持首页点击普通视频卡片仍进入经典双栏详情页。\n- 同步修复 iPad 旋转与窗口缩放时的「视频流」保活、详情页返回「视频流」入口，以及 iPad（及 iPhone Duo 展开内屏）横屏刷视频流时「播完自动切到下一条」不触发的问题。\n\n---\n\n### 四、产物校验信息\n\n- **对应提交**：`20417a6f`（`main` 分支，标签 `v2.2.2`）\n- **应用版本**：`2.2.2`（Build `1023`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**：`bili-release-unsigned.ipa`（`23.58 MiB` / `24,729,521` bytes；Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- **完整源码归档**：`cilicili-v2.2.2-source.zip`（`18.01 MiB` / `18,885,351` bytes；基于标签 `v2.2.2` / `20417a6f` 由 `git archive` 生成，不含签名凭据、构建缓存与 `.git`）\n- **SHA-256 校验值**：\n\n```text\nbd57fff242e6ccbfbdfeaf17c4c42a68b0be59c174cf4068da3db01e7808c825  bili-release-unsigned.ipa\n9d77c1091430c20d019cde02483015e43b7000baf2bd970ff048b9363b284f43  cilicili-v2.2.2-source.zip\n```",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.2/bili-release-unsigned.ipa",
+          "size": 24729521,
           "minOSVersion": "26.1"
         }
       ]
@@ -1522,12 +1522,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.35",
-          "buildVersion": "36",
-          "date": "2026-12-16T09:15:43Z",
-          "localizedDescription": "### 更新内容\n\n- **全三端原生支持 `type: \"live\"` 直播插件（iOS / Android 含 TV / Desktop）**：\n  - 将已启用的 `type: \"live\"` 插件纳入首页来源、发现/分类、搜索及 Android TV 片源与分组，同时排除出点播「换源」流程。\n  - 兼容带完整 `detail` 频道列表与省略 `detail` 直出播放的直播插件；播放直播插件时自动进入直播态（锁定 `1.0×` 倍速、禁用自动连播队列/跳过片头/断点续播与进度条，保留频道抽屉与线路切换）。\n- **三端滑动卡顿专项优化与 iOS 26/27 底栏返回修复**：\n  - 修复 iOS 26/27 滚动收起原生液态玻璃底栏后进入二级页返回、底栏展开卡死不再随滚动收起的问题（返回稳定后与首次触控自动重装 `tabBarMinimizeBehavior` 并重绑纵向 `UIScrollView`）。\n  - iOS 隔离 `HomeView` 顶栏收起状态、修复 KVO 异步回弹竞态、拆分后台听书/歌词时钟避免打断根树、移除短剧切集主线程 `drawHierarchy` 与重复 `AVAudioSession` IPC、限制插件封面反条纹并发；Android 消除双层全屏离屏玻璃捕获并补齐 Coil 磁盘缓存、反条纹下采样与 Compose 稳定模型配置；PC 端拆分 `MaterialApp` 主题与高频媒体进度通知，全站封面补齐 DPR `cacheWidth` 与模糊隔离。\n- **短剧无缝连播队列与连续虚拟弹幕舞台（三端）**：\n  - 播放层接入原生队列（iOS `AVQueuePlayer` + MPV `prefetch-playlist`、Android Media3 Playlist、PC `media_kit` Playlist），自动连播与预缓冲切集消除黑屏遮罩与重建停顿，完整保留上下滑切集、画中画与单集进度条。\n  - 弹幕层切集不再卸载舞台，新增下一集弹幕预取与首屏第 1 页流式下发，并在自动连播跨集时维持连续虚拟舞台时钟与轨道顺接，彻底消除弹幕闪断。\n- **自定义底部栏 / 侧栏排序与命名 + Sync v2 同步（三端）**：\n  - 支持自由排序、自定义名称与恢复默认（iOS 底栏、Android 手机底栏/平板侧栏/TV 侧栏、PC 左侧悬浮栏），通过 Sync v2 `portable.homePrefs`（`bottomTabOrder` / `bottomTabLabels`）跨端三方合并同步，并修复 iOS 非原生/涂鸦底栏图标错位问题。\n- **音乐搜索扩容分页与全端本机歌单管理（三端）**：\n  - 音乐聚合搜索单源单页上限由 18/20 提升至 50、移除 UI 30 条硬截断、兼容 `items`/`songs`/`list`/`data` 多字段解析，补齐真分页「加载更多」、显式「搜索」按钮、多源筛选与 0 结果清晰空态。\n  - 补齐 iOS 本机歌单删除/重命名/移除单曲 UI 入口、Android 二次确认与详情管理，并为 PC 端新增完整的本机自建/克隆/重命名/删除歌单与 Sync v2 同步支持。\n- **PC 端核心功能补齐与 Android/PC 订阅自动更新**：\n  - PC 端补齐多季排序与详情海报栏、播放内切季与三级「播完连刷推荐」、订阅 6 小时自动更新/6 路并发刷新/目录浏览挑装与 `update.url` 可更新检查、字幕与音轨切换、`跳过片头`、弹幕防挡字幕、定时关闭、画面适应/铺满、技术信息 HUD、Rust `HLSAdFilter` 切片去广告、WebDAV 自动同步与完整上传/拉取/测试/清除管理、外观「跟随系统」、小说阅读器样式设置，并修复设置页重复弹幕字号滑块。\n  - Android 端同步补齐插件订阅源 6 小时静默自动更新与顶部开关。\n\n---\n- **iOS**：包内版本 1.0.35 build 36（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.35-android（versionCode 135）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：f48483c4865608c2c67b2ca08365167354a44ddb\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49754210888",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.35-release/STV-1.0.35b36-unsigned.ipa",
-          "size": 55745077,
+          "version": "1.0.36",
+          "buildVersion": "37",
+          "date": "2026-12-16T11:47:10Z",
+          "localizedDescription": "### 更新内容\n\n- **全三端插件 Cloudflare 显式人机验证修复（iOS / Android 含 TV / Desktop）**：\n  - iOS：补齐插件请求遇到 Cloudflare 挑战后的显式验证协调与可视化验证弹窗，并在首页、详情、播放页及通用错误态接入「立即验证」入口；验证完成后同步更新 `User-Agent` 与 Cookie 自动重试，取消时返回结构化验证目标以便手动再试。\n  - Android（含 TV）：新增共享 Cloudflare 挑战识别逻辑，支持插件授权域名自动唤起系统 WebView 验证页（并为 Android TV 挂载独立验证浮层），修复重试计数重置与 15 秒冷却防重复弹窗，补齐错误态手动触发验证入口。\n  - Desktop（Rust）：在插件运行时 `http.fetch` 中补齐 Cloudflare 挑战页检测与 `E_CF_REQUIRED` 结构化错误透传，统一三端验证触发行为。\n- **修复 PC 与 Android 自动连播重复播放同一集的问题**：\n  - PC 端恢复 `mpv` `keep-open=yes` 确保 `stream.completed` 播完回调稳定触发，移除易导致曲目错位重复的播放列表原地增删与并发重复预缓冲，改用本地预缓冲缓存 + 确定性单集切换，同时保留自动连播时的连续虚拟弹幕舞台。\n  - Android 端移除 `PlayerSession` 中不稳定的 ExoPlayer 播放列表原地追加/移除逻辑，改为播完回调中结合 `EpisodeCache` 预加载缓存确定性切换至下一集，彻底修复“集数往下走但画面重复播上一集”的问题，并保持流畅无黑屏衔接与连续虚拟弹幕。\n- **修复 iOS 切集时进度条与屏幕「第 X 集」闪烁**：\n  - 移除 iOS 18+ 自动连播时多余的「第 X 集」居中提示及随带触发的 `flashChrome()` 控件显隐闪烁，限制被动提示不再自动拉起底栏控件，并移除进度条 `PlayerTimelineV3` 的 `.id(i)` 强制重建，改为按集数变化平滑重置拖动态，切集画面干净无闪动。\n- **修复 iOS 键盘弹出误判小屏导致整页缩小的问题**：\n  - 在 `RootTabView` 引入忽略键盘安全区的稳定视口高度测量，当软件键盘弹出导致可用高度跌破 `740pt` 但屏幕宽度未变时锁定原有高度，不再误触紧凑小屏模式引起标题、卡片与间距整页缩小；横竖屏旋转、分屏及台前调度等宽度变化仍即时适配。\n\n---\n- **iOS**：包内版本 1.0.36 build 37（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.36-android（versionCode 136）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：a4f1ff38c399e797d0c2fbda51858aa1fbfc7455\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49782198045",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.36-release/STV-1.0.36b37-unsigned.ipa",
+          "size": 55789135,
           "minOSVersion": "16.0"
         }
       ]
@@ -1549,11 +1549,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.20.1",
-          "date": "2026-12-15T15:28:25Z",
-          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.20.1+126-g54e958f77290",
-          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.20.1%2B126-g54e958f77290/Jellume-1.20.1-ios-unsigned.ipa",
-          "size": 22257517,
+          "version": "1.21.0",
+          "date": "2026-12-16T15:06:22Z",
+          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.21.0+129-g51e1e3e524a6",
+          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.21.0%2B129-g51e1e3e524a6/Jellume-1.21.0-ios-unsigned.ipa",
+          "size": 22258298,
           "minOSVersion": "15.0"
         }
       ]
@@ -3167,11 +3167,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.9.72",
-          "date": "2026-12-14T12:59:46Z",
-          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n\nThe Cache Cleaner works on iOS 15 again, a Home button on every folder screen, Go to Path remembers your paths, Exclude takes effect on the first tap, and many dialogs that stayed in English are now translated. New installations start with Flow.\n\n## New\n\n- **Home on every folder:** the house button is on every folder screen and goes to the Home start screen in one tap, also from the Apps, Clean and Backups tabs. On iPhone the tab bar is hidden while browsing, so this is the quick way out. On the Home tab's first folder, where Back led to the start screen too, Home replaces Back; swiping back still works.\n- **Go to Path history:** Go to Path is now a sheet. Under the path field it lists the last 20 paths you opened there, newest first: tap one to open it again; remove one with its ×, a swipe or a long press.\n- **Go to Path locations:** the same sheet lists the roots the sandbox escapes reach, to jump straight there: `/private/var/mobile/Containers`, `Media` and `Library` (Library on iOS 26 and later).\n\n## Changed\n\n- **New installations start with Flow:** the Flow Home layout, Favorites at the top and Reopen Last Folder off. Updates keep the settings you have.\n- **Favorites in Flow:** they are cards that match Flow's Tools buttons, with a star and the folder name. VoiceOver reads their names.\n\n## Fixed\n\n- **iOS 15: Cache Cleaner and other changes failed (#102).** iOS 15 refuses the step-by-step folder walk WQ Files uses to rule out symbolic links, so cleaning, deleting and saving ended in \"Operation not permitted\". WQ Files now opens the folder in one call and checks that its real path is exactly the one requested. Tested on iPadOS 15.8.8: the Cache Cleaner freed 3.98 GB. iPadOS 27.0.1 is unchanged.\n- **Exclude:** excluding an app sometimes seemed to do nothing until you tapped it a second time; Apps and the Cache Cleaner redrew with the old list. Now it takes effect at once.\n- **Cache Cleaner:**\n  - Including an excluded app again no longer re-selects caches you had unchecked by hand, so the next Clean can't delete what you kept.\n  - Long-pressing a row restored from a damaged or older scan could crash the app; that row's menu is now refused, as cleaning already was.\n  - A folder or file you added no longer shows as \"(null)\" when its app can't be identified.\n- **Apps:** a pending **Restore Now** could be skipped when a backup refresh finished after a new scan had started.\n- **Favorites:** a damaged saved favorite could crash the start screen; it's now skipped.\n- **Themes:** exporting a theme with a long name containing emoji could produce a name that can't be saved.\n- **Crash reports:** recording a crash could itself hang the app. The report now takes the registers straight from the crash instead of building a backtrace.\n\n## Translations\n\n- Now translated in every language:\n  - the hotd0g **Access Route** and **Local Setup** dialogs\n  - the Troubleshooting footer in Settings\n  - restore failures\n  - the playback failure reasons under \"Cannot play\"\n  - the \"iOS not supported\" screen\n  - the Home layout names **Flow** and **Minimal**\n  - the new Go to Path **Locations** section\n- File names and paths in dialogs are no longer translated by mistake. For example, a file called \"Data\" showed as \"Dati\" in Italian.\n\n## Docs\n\n- [How to sideload WQ Files](https://github.com/kolbicz/WQFiles/blob/main/docs/sideloading.md) properly.\n\n## Credit\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.72/WQFiles.ipa",
-          "size": 3983302,
+          "version": "0.9.73",
+          "date": "2026-12-16T11:50:24Z",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.73\n\nFolders can be shown as icons, pictures and videos get thumbnails, and search results can be selected to move or delete several at once. Files that iOS won't let you save now open read-only instead of failing at Save.\n\n## New\n\n- **Icons view:** in any folder, ••• › **List** or **Icons**. Icons is a grid of tiles with the same tap, long-press menu and Select as the list.\n- **Thumbnails:** pictures and videos show a preview in the list, the grid and search results. On by default. Pictures over 40 MB keep their icon.\n- **File kinds:** the list shows each file's kind, such as \"JPEG image\", between its size and date.\n- **Select search results:** in **Search Inside Folders** and **Largest Files**, tap Select, then move or delete several results at once. Deleting works the same way as on a folder screen.\n\n## Changed\n\n- **Files iOS won't let you save open read-only (#101).** Before a viewer opens, WQ Files checks whether the file can be saved, without changing it. If it can't, the text, plist, hex and SQLite viewers open read-only, so an edit no longer fails only when you tap Save. The text and hex viewers say \"read only\" at the top.\n- **Apps during a scan (#109):** tapping an app while a scan runs opens its sheet with **Open Data Folder** and **Copy Bundle ID**, instead of doing nothing. Back up, restore and clear become available when the scan is done. During a backup, restore or clear, taps still wait.\n- **hotd0g setup comes to you (#107):** when hotd0g is the only route, other apps' folders fail and there is no carrier, the startup check opens **Set Up hotd0g Without iCloud** by itself, once per launch. Before, you had to find hotd0g Local Setup in Troubleshooting.\n- **System Data and System Groups (#103)** are hidden when the signature has no App Group. Without one only hotd0g runs, and it can't reach those areas, so on iOS 27 they were offered but failed to open. A note about hotd0g is shown instead.\n\n## Fixed\n\n- **Apps, Cache Cleaner:** while a scan runs, the \"Last scanned\" line no longer shows the previous scan's date, which read like the running one's. It comes back with the old results if you pause.\n- **Cache Cleaner:** with folders or files you added yourself in the list, the heading now says how many items there are, instead of counting them as apps and extensions.\n- **Flow Home:** fixed a memory error in drawing the wave lines on the Flow cards.\n\n## Translations\n\n- The new **List**, **Icons** and **Thumbnails** options and the Apps scan note are translated in every language.\n\n## Docs\n\n- README: on iOS 27.2.1, Library opens in part (#101). hotd0g grants Library and Logs/CrashReporter, but Caches and Preferences are refused by both routes.\n\n## Credit\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.73/WQFiles.ipa",
+          "size": 4009125,
           "minOSVersion": "26.0"
         }
       ]
@@ -3344,11 +3344,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "0.10.2",
-          "date": "2026-12-15T06:32:09Z",
-          "localizedDescription": "### What's Changed\r\n\r\n* fix: 点赞按钮接入已有震动反馈 by @hhh2210 in https://github.com/huamurui/zhihu-minus-minus/pull/234\r\n* fix: Android 上内容操作栏改为不透明，悬浮栏里的赞同胶囊去掉中性灰底 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/214\r\n* fix: 收起问题描述后让下方内容留在原处，避免整页空白 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/215\r\n* fix: 用户主页简介按 HTML 显示可见文本，不再出现 <br/> by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/241\r\n* fix: 段落评论数以段落评论接口为准，并修正段落评论分页参数 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/242\r\n* fix: 收藏夹显示修正：已收藏状态、按钮顺序与私密标记 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/240\r\n* feat: 本地过滤可扩展到所有内容列表 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/239\r\n* feat(layout): 双栏支持展开阅读、列表当前项高亮与水平安全区适配 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/249\r\n* iOS 首页接入原生导航栏与原位搜索，退出时保留阅读位置 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/247\r\n* feat: 支持用户头像、主页 banner 及多处详情页图片查看大图与保存 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/253\r\n* feat(rich-content): 划线讨论 Sheet、跨段划线评论修复与 iOS 评论图标高清绘制 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/248\r\n* 改善 iOS 液态玻璃导航栏的进退场动画和系统返回体验(ios26+会有更多原生的交互反馈，duo 的适配应该也会好许多，好吧 ipad 首页有点怪x) by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/246\r\n* fix: 设置里把首页顶部分区和底部导航栏分开列出并加说明 by @hhh2210 in https://github.com/huamurui/zhihu-minus-minus/pull/251\r\n* 修复 Android 回答详情惯性滚动时横纵滑动切换不灵敏的问题 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/257\r\n\r\n### New Contributors\r\n* @hhh2210 made their first contribution in https://github.com/huamurui/zhihu-minus-minus/pull/234\r\n\r\n**Full Changelog**: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.1...v0.10.2\r\n\r\n\r\n\r\nhttps://github.com/user-attachments/assets/835c21fa-3220-48a9-b20c-a86e2f6fe854",
-          "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.2/zhihu-minus-minus-v0.10.2-unsigned.ipa",
-          "size": 14945592,
+          "version": "0.10.3",
+          "date": "2026-12-16T15:01:43Z",
+          "localizedDescription": "✨ 新增\r\n\r\n- 设置中新增「知乎网页版」，支持在应用内浏览知乎，并拦截外部应用跳转。\r\n\r\n🔧 优化与修复\r\n\r\n- 优化 iOS 底部导航栏交互，回滚时自动展开，避免横向翻页误触发。\r\n- 补充 iOS 点击首页标签刷新时的触感反馈。\r\n- 优化回答预览加载失败时的错误提示，方便排查代理及去广告规则导致的问题。\r\n- 修复话题「精华」和「等待回答」列表加载异常。\r\n- 修复 Android 打开知乎网页版时可能出现的闪退。\r\n- 更新部分依赖及 README，补充更多界面截图。\r\n- 正文图片加载失败后自动重试一次，仍然失败时可点击占位图重新加载。\r\n\r\n❤️ 感谢贡献\r\n\r\n感谢 @hhh2210、@NobetaSena 的贡献！\r\n\r\n完整更新记录：v0.10.2...v0.10.3\r\n\r\n\r\n**Full Changelog**: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.2...v0.10.3",
+          "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.3/zhihu-minus-minus-v0.10.3-unsigned.ipa",
+          "size": 15361147,
           "minOSVersion": "15.1"
         }
       ]
@@ -3369,17 +3369,83 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.2.1",
-          "date": "2026-12-10T05:01:44Z",
-          "localizedDescription": "### 新增\n- 新增横屏「左 / 中 / 右」三分区手势设置与可视化分区示意图（默认左亮度、中切集、右音量），并支持横屏跟手上下拖拽切集。\n- 新增竖屏横向滑动调节播放进度手势，避让屏幕边缘系统手势区并兼容切集操作。\n- 新增应用内「参与 Beta 版本更新」开关与 gh.monlor 国内加速线路，支持检查预发布测试版与四线路自动切换。\n- 新增「新剧上新」日历「今日上新」筛选与公开「官方预约榜」，支持分页查看及直接预约待上线新剧。\n- 新增搜索页「热门搜剧榜」横滑海报条与更多热搜剧名推荐。\n\n### 优化\n- 优化整体视觉与交互风格，重绘 4 枚圆角矢量底部导航图标，统一发现、搜索、热门榜单（短剧榜与演员榜新增 Top 3 领奖台）及新剧日历的影院编辑风格界面。\n- 优化弹幕设置面板为「样式 / 屏蔽词」双页签布局，新增 5 格可视化屏占比选择、步进滑块与文字效果实时预览。\n- 优化冷启动速度与「猜你喜欢」推荐体验，新增匿名播放/推荐设备身份本地持久化、首页未看推荐缓存秒开、首集直接起播（后台并行补全详情）、延迟启动更新检查，以及推荐会话跨启动续接与曝光过滤上报。\n- 优化播放器自动画质选流策略（最高分辨率优先、同档优先 H.264，并按设备 HEVC 硬解能力智能调度）、右侧栏展示真实收藏数与本集评论数，以及「我的」页继续观看卡片直接续播。\n- 优化短信登录的设备身份加密持久化与单接口校验流程。\n\n### 修复\n- 修复竖屏上滑切集偶尔回弹的问题（#22）。\n- 修复横屏锁定后旋转设备会解除触控锁的问题（#24）。\n- 修复长按临时倍速切换时弹幕清屏的问题（#25）。\n- 修复评论面板展开时点击画面误触播放/暂停，以及退出播放器后详情页选中集数未同步、后台/画中画首帧触发与后台播完误跳下一季的问题。",
-          "downloadURL": "https://github.com/OOIUa/hongguo-ios/releases/download/v0.2.1/Hongguo-iOS-0.2.1-unsigned.ipa",
-          "size": 3727769,
+          "version": "0.2.2",
+          "date": "2026-12-16T15:32:44Z",
+          "localizedDescription": "### 新增\n- 首页新增「真人剧」频道，发现页可左右滑动切换短剧、漫剧和 AI 剧。\n- 片单新增「概览」和「追更」，可查看连载更新、批量取消追更，并自定义四个频道的顺序。\n- 「我的」新增观看统计，可查看每日观看时长、连续观看天数和近 16 周热力图。\n- 播放器支持 0.5× 至 3× 无级调速，可按 0.01× 微调，并提供三种倍速面板。\n- 播放时可切换「原始比例」和「等比铺满」，下次播放沿用上次选择。\n- 支持境外手机号验证码登录，可直接粘贴带国际区号的号码。\n\n### 优化\n- 沉浸暗场首页可按观看进度续播，开启自动连播后可接着看下一集。推荐预加载可单独关闭。\n- 优化首页竖屏试看画幅。横屏时评论从右侧展开，按住亮度或音量按钮上下滑动即可调节。\n- 改进云端收藏和取消收藏，支持在预约榜直接预约或取消预约真人剧，也可从新剧日历、剧集详情和「我的预约」取消预约。\n- 提升深色模式下搜索框、上新日历和热门榜单的文字辨识度。\n\n### 修复\n- 修复部分分集因播放信息为空而无法开始播放的问题。\n- 修复部分剧集在首页试看和正片播放时声音偏小的问题。\n- 修复返回首页后试看进度丢失、顶部频道偶尔无法点击的问题。",
+          "downloadURL": "https://github.com/OOIUa/hongguo-ios/releases/download/v0.2.2/Hongguo-iOS-0.2.2-unsigned.ipa",
+          "size": 4545893,
           "minOSVersion": "17.0"
         }
       ]
     }
   ],
   "news": [
+    {
+      "appID": "com.rayc.cilicili",
+      "title": "cilicili 2.2.2 · 16 Dec 2026",
+      "identifier": "cilicili-release-v2.2.2",
+      "caption": "cilicili 2.2.2 is available.",
+      "date": "2026-12-16T16:51:21Z",
+      "tintColor": "#F06090",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2.2"
+    },
+    {
+      "appID": "com.ooiua.hongguo.ios",
+      "title": "红果独立版 0.2.2 · 16 Dec 2026",
+      "identifier": "红果独立版-release-v0.2.2",
+      "caption": "红果独立版 0.2.2 is available.",
+      "date": "2026-12-16T15:32:44Z",
+      "tintColor": "#E8463F",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/OOIUa/hongguo-ios/releases/tag/v0.2.2"
+    },
+    {
+      "appID": "app.altriayu.jellume",
+      "title": "Jellume 1.21.0 · 16 Dec 2026",
+      "identifier": "Jellume-release-direct-v1.21.0+129-g51e1e3e524a6",
+      "caption": "Jellume 1.21.0 is available.",
+      "date": "2026-12-16T15:06:22Z",
+      "tintColor": "#D0E0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.21.0+129-g51e1e3e524a6"
+    },
+    {
+      "appID": "com.huamu013.ZhihuMinusMinus",
+      "title": "ZhihuMinusMinus 0.10.3 · 16 Dec 2026",
+      "identifier": "ZhihuMinusMinus-release-v0.10.3",
+      "caption": "ZhihuMinusMinus 0.10.3 is available.",
+      "date": "2026-12-16T15:01:43Z",
+      "tintColor": "#0084FF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZhihuMinusMinus/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.3"
+    },
+    {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.73 · 16 Dec 2026",
+      "identifier": "WQ Files-release-v0.9.73",
+      "caption": "WQ Files 0.9.73 is available.",
+      "date": "2026-12-16T11:50:24Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.73"
+    },
+    {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.0.36 · 16 Dec 2026",
+      "identifier": "i短剧-release-v1.0.36-release",
+      "caption": "i短剧 1.0.36 is available.",
+      "date": "2026-12-16T11:47:10Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.36-release"
+    },
     {
       "appID": "com.linkpass.kazumi",
       "title": "Kazumi-Swift 3.2.0 · 16 Dec 2026",
@@ -3401,17 +3467,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
       "notify": true,
       "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.80"
-    },
-    {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.0.35 · 16 Dec 2026",
-      "identifier": "i短剧-release-v1.0.35-release",
-      "caption": "i短剧 1.0.35 is available.",
-      "date": "2026-12-16T09:15:43Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.35-release"
     },
     {
       "appID": "com.huami.facet",
@@ -3568,28 +3623,6 @@
       "url": "https://github.com/pxx917144686/APP/releases/tag/3.1.9"
     },
     {
-      "appID": "app.altriayu.jellume",
-      "title": "Jellume 1.20.1 · 15 Dec 2026",
-      "identifier": "Jellume-release-direct-v1.20.1+126-g54e958f77290",
-      "caption": "Jellume 1.20.1 is available.",
-      "date": "2026-12-15T15:28:25Z",
-      "tintColor": "#D0E0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.20.1+126-g54e958f77290"
-    },
-    {
-      "appID": "com.rayc.cilicili",
-      "title": "cilicili 2.2.1 · 15 Dec 2026",
-      "identifier": "cilicili-release-v2.2.1",
-      "caption": "cilicili 2.2.1 is available.",
-      "date": "2026-12-15T14:12:58Z",
-      "tintColor": "#F06090",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2.1"
-    },
-    {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
       "title": "CarWithin 1.2.0 · 15 Dec 2026",
       "identifier": "CarWithin-release-v1.2.0",
@@ -3599,17 +3632,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
       "notify": true,
       "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.2.0"
-    },
-    {
-      "appID": "com.huamu013.ZhihuMinusMinus",
-      "title": "ZhihuMinusMinus 0.10.2 · 15 Dec 2026",
-      "identifier": "ZhihuMinusMinus-release-v0.10.2",
-      "caption": "ZhihuMinusMinus 0.10.2 is available.",
-      "date": "2026-12-15T06:32:09Z",
-      "tintColor": "#0084FF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZhihuMinusMinus/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.2"
     },
     {
       "appID": "com.twindesk.ios",
@@ -3676,17 +3698,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
       "notify": true,
       "url": "https://github.com/Duke486/PixAP/releases/tag/v2.4.1"
-    },
-    {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.72 · 14 Dec 2026",
-      "identifier": "WQ Files-release-v0.9.72",
-      "caption": "WQ Files 0.9.72 is available.",
-      "date": "2026-12-14T12:59:46Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.72"
     },
     {
       "appID": "com.iky.dsmgr",
@@ -3962,17 +3973,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQManager/images/news.webp",
       "notify": true,
       "url": "https://github.com/hseons/WQManager/releases/tag/v0.7.1"
-    },
-    {
-      "appID": "com.ooiua.hongguo.ios",
-      "title": "红果独立版 0.2.1 · 10 Dec 2026",
-      "identifier": "红果独立版-release-v0.2.1",
-      "caption": "红果独立版 0.2.1 is available.",
-      "date": "2026-12-10T05:01:44Z",
-      "tintColor": "#E8463F",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/OOIUa/hongguo-ios/releases/tag/v0.2.1"
     },
     {
       "appID": "com.llayerlinux.LSX4RuntimeProbe",
