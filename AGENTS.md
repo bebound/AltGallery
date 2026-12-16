@@ -737,11 +737,20 @@ not free-form either — `config.toml` `[app] subtitle` is the **anchor**:
 | README line | `README.md` / `README_CN.md` only | **starts with the subtitle**, then may add one concrete detail after ` — ` |
 | `description` | sheet → "About" | the upstream paragraph; longer, may list requirements |
 
+Before adding or updating app copy, inspect the upstream GitHub repository's
+`description` field as well as its README. The repo description may name a
+specific service or product that a generic README headline omits. When there is
+no AltStore app metadata supplying the copy, preserve that identity in
+`subtitle`, `description`, the README line, and the Chinese overlay where
+applicable; when structured AltStore metadata exists, use it as the primary
+source and cross-check it against the repo description and README.
+
 So a README line is `subtitle` plus at most one clause of real information
 (a requirement, a platform, a headline feature) taken from the project's own
-README — never a rewording of the same sentence. `site/i18n/zh.json` mirrors
-`subtitle` and `description`, each a translation of its field, so the English
-and Chinese cards read as the same sentence.
+README or GitHub repository description — never a rewording of the same
+sentence. `site/i18n/zh.json` mirrors `subtitle` and `description`, each a
+translation of its field, so the English and Chinese cards read as the same
+sentence.
 
 When the subtitle itself is wrong or stale, fix it in `config.toml` and
 regenerate — the README line, the Chinese overlay and the site all follow it.

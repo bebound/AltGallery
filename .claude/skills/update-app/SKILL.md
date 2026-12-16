@@ -1,6 +1,6 @@
 ---
 name: update-app
-description: Handle a repo migration or app rename for an app already in AltGallery. The user supplies the existing app folder name and the new repo URL; Claude moves the folder with git mv (preserving history), re-extracts the project metadata from the new repo (AltStore source / README / release ipa — description, subtitle, bundle id, developer, icon, screenshots), converts the icon and screenshots to WebP before re-rendering news, re-checks the tag/release/filename-derived `version` and `buildVersion` independently against the release ipa (`version_source = "ipa"` only when the short version differs and stable metadata cannot derive it), updates config.toml (repo, URLs, tint, min_os_version, asset_pattern), deletes and rewrites news.toml from the template when the icon changed (none of the old color pins survive the new artwork) or updates it in place when it did not, always re-renders images/news.webp, regenerates apps.json, and updates the README entry. Use when an app's GitHub repo moves to a new owner/repo, the app is renamed, or both.
+description: Handle a repo migration or app rename for an app already in AltGallery. The user supplies the existing app folder name and the new repo URL; Claude moves the folder with git mv (preserving history), re-extracts the project metadata from the new repo (AltStore source / GitHub repository description / README / release ipa — description, subtitle, bundle id, developer, icon, screenshots), converts the icon and screenshots to WebP before re-rendering news, re-checks the tag/release/filename-derived `version` and `buildVersion` independently against the release ipa (`version_source = "ipa"` only when the short version differs and stable metadata cannot derive it), updates config.toml (repo, URLs, tint, min_os_version, asset_pattern), deletes and rewrites news.toml from the template when the icon changed (none of the old color pins survive the new artwork) or updates it in place when it did not, always re-renders images/news.webp, regenerates apps.json, and updates the README entry. Use when an app's GitHub repo moves to a new owner/repo, the app is renamed, or both.
 ---
 
 # Updating an App: Repo Migration or Rename
@@ -88,9 +88,11 @@ which app was meant.
    - Find the project's own AltStore source and map it to the config fields
      (name, bundleIdentifier, developerName, subtitle, localizedDescription,
      iconURL, tintColor, screenshots, minOSVersion, downloadURL).
-   - No source: derive description/subtitle from the new README, and get
-     `bundle_identifier` / `min_os_version` from a release ipa with
-     `uv run tools/ipa_bundle_id.py`. Never invent an identifier.
+   - No source: derive description/subtitle from both the new repo's GitHub
+     API `description` and README. Preserve a specifically named service or
+     product even if the README uses a generic headline. Get `bundle_identifier`
+     / `min_os_version` from a release ipa with `uv run tools/ipa_bundle_id.py`.
+     Never invent an identifier.
    - **Re-verify the bundle identifier.** A rename or ownership change can
      ship a different identifier; silently carrying the old one over makes
      the gallery install a different app (or fail). If the new repo offers no
@@ -277,7 +279,8 @@ which app was meant.
      folder name — do not blindly copy the folder.
    - Move the entry if the new display name changes its alphabetical
      position in the list.
-   - Refresh the one-line description when the project's description changed.
+   - Refresh the one-line description when the README or GitHub repository
+     description changed; preserve any named service/product identity.
    - Re-anchor it on `config.toml` `[app] subtitle` after any subtitle change:
      the line starts with the subtitle, then at most one detail clause
      (AGENTS.md → [Three texts, one
@@ -313,7 +316,7 @@ which app was meant.
 - [ ] inputs confirmed; old folder matched case-sensitively
 - [ ] new display name resolved from the new repo's source/README; ambiguity asked about
 - [ ] folder moved with `git mv` (two-step for case-only renames), history preserved
-- [ ] metadata re-extracted from the **new** repo, not the old redirect
+- [ ] metadata re-extracted from the **new** repo, not the old redirect; GitHub API `description` checked alongside README for app identity/copy
 - [ ] bundle identifier re-verified (or explicitly reported as unverified)
 - [ ] IPA `CFBundleShortVersionString` and `CFBundleVersion` re-checked independently against generated `versions[0].version` and `versions[0].buildVersion`; no build number appended to `version`
 - [ ] `version_source = "ipa"` added, kept, or dropped based only on whether stable release metadata derives the IPA short version

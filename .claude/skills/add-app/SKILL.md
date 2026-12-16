@@ -1,6 +1,6 @@
 ---
 name: add-app
-description: Add a new app to the AltGallery repo. When the project already ships its own AltStore source (apps.json), extracts the fields it needs from that source to pre-fill config.toml; otherwise reads the bundle identifier and version metadata out of a release .ipa with tools/ipa_bundle_id.py, verifies AltGen's generated `version` and `buildVersion` independently against the IPA's `CFBundleShortVersionString` and `CFBundleVersion`, and uses `version_source = "ipa"` only when stable release metadata cannot derive the short version; selects an icon in this order: render a complete repo Icon Composer `.icon` bundle with tools/render_icon.py, use a suitable repo raster (default light `AppIcon.png` for `*.appiconset`), or extract from the release ipa with tools/ipa_icon.py (pausing for the user to choose if the default is ambiguous). Creates apps/<AppName>/, writes config.toml and news.toml, downloads icon + screenshots and converts both to WebP with tools/to_webp.py before rendering the news image, samples a tint color from the icon, renders images/news.webp, generates apps.json with altgen (local verification only), and adds the README "Available Apps" entry. Both apps.json and all-apps.json are generated and committed by the CI workflow — never update or commit them locally. Use whenever the user wants to add a new app / a new IPA source to the gallery.
+description: Add a new app to the AltGallery repo. Checks GitHub repository metadata `description` alongside README when deriving app copy, so named services and product identity are preserved. When the project already ships its own AltStore source (apps.json), extracts the fields it needs from that source to pre-fill config.toml; otherwise reads the bundle identifier and version metadata out of a release .ipa with tools/ipa_bundle_id.py, verifies AltGen's generated `version` and `buildVersion` independently against the IPA's `CFBundleShortVersionString` and `CFBundleVersion`, and uses `version_source = "ipa"` only when stable release metadata cannot derive the short version; selects an icon in this order: render a complete repo Icon Composer `.icon` bundle with tools/render_icon.py, use a suitable repo raster (default light `AppIcon.png` for `*.appiconset`), or extract from the release ipa with tools/ipa_icon.py (pausing for the user to choose if the default is ambiguous). Creates apps/<AppName>/, writes config.toml and news.toml, downloads icon + screenshots and converts both to WebP with tools/to_webp.py before rendering the news image, samples a tint color from the icon, renders images/news.webp, generates apps.json with altgen (local verification only), and adds the README "Available Apps" entry. Both apps.json and all-apps.json are generated and committed by the CI workflow — never update or commit them locally. Use whenever the user wants to add a new app / a new IPA source to the gallery.
 ---
 
 # Adding a New App to AltGallery
@@ -10,8 +10,8 @@ reference details (icon color sampling, news rendering) live in AGENTS.md —
 the key gotchas are inlined here, and links point at the full sections.
 
 When the project already ships its own AltStore source, extract its metadata
-first (step 2) so `config.toml` is pre-filled from the source instead of being
-re-derived from the README by hand.
+first (step 2) so `config.toml` is pre-filled from the source. Without one,
+derive app copy from both the GitHub repository description and README.
 
 **Every `config.toml` in this repo follows one template — `apps/PiliPlus/config.toml`.**
 Read it and copy it when writing a new one (step 4): header comment, section
@@ -28,9 +28,11 @@ change between apps.
 > [Exploration Cost](../../../AGENTS.md#exploration-cost).
 
 1. **Create the folder**
+
    ```bash
    mkdir -p apps/<AppName>/images
    ```
+
    Use the project's display name (match the GitHub repo's casing).
 
 2. **Extract fields from the project's AltStore source, or from a release ipa**
@@ -43,22 +45,39 @@ change between apps.
    GitHub Releases, so only the app-level metadata and the latest version are
    needed — not the full version history.**
 
+   **Also inspect the GitHub repository description, not just the README.**
+   Fetch the API `description` field:
+
+   ```bash
+   curl -sL https://api.github.com/repos/<owner>/<repo> | jq -r '.description'
+   ```
+
+   Use it alongside the README when deriving `[app] subtitle` / `description`
+   and the README/i18n copy. Preserve a named upstream service or product even
+   when the README uses only a generic category. If an AltStore source provides
+   those fields, its structured app metadata remains primary; use the repository
+   description and README to cross-check the product identity.
+
    a. **Locate it** — grep the README for a source URL or `apps.json` path, or
       list the repo tree:
+
       ```bash
       # any JSON links in the README (source URL, altstore badge)
       curl -sL https://raw.githubusercontent.com/<owner>/<repo>/<default-branch>/README.md \
         | grep -oE 'https?://[^ )">]+\.json' | sort -u
       ```
+
    b. **Fetch and inspect** it (pick the `.apps[]` entry matching the app):
+
       ```bash
       curl -sL <source-url> \
         | jq '.apps[0] | {name, bundleIdentifier, developerName, category, subtitle, localizedDescription, iconURL, tintColor, minOSVersion: .versions[0].minOSVersion, downloadURL: .versions[0].downloadURL}'
       ```
+
    c. **Map to `config.toml`** (AltStore JSON key → TOML key):
 
       | AltStore source field | `config.toml` |
-      |---|---|
+      | --- | --- |
       | `apps[0].name` | `[app] name` (and the folder name) |
       | `apps[0].bundleIdentifier` | `[app] bundle_identifier` |
       | `apps[0].developerName` | `[app] developer_name` |
@@ -86,14 +105,16 @@ change between apps.
         for `[app] description` (a one-to-two sentence summary reads better).
       - When the source has no `tintColor`, sample one from the icon instead
         (step 5).
-      - No source (or stale/broken)? Derive the fields from the README as
-        before, but take `bundle_identifier`/`min_os_version` from the ipa
-        (step e).
+      - No source (or stale/broken)? Derive app copy from both the GitHub
+        repository description and README, preserving any specifically named
+        service or product; take `bundle_identifier`/`min_os_version` from the
+        ipa (step e).
 
    e. **When no source provides the identifier — read it from a release ipa**
 
       AltStore installs fail when the identifier does not match the app, so
       never write a placeholder or copy one from a README:
+
       ```bash
       # 1. latest ipa asset — also the exact filename for asset_pattern
       curl -sL "https://api.github.com/repos/<owner>/<repo>/releases/latest" \
@@ -103,6 +124,7 @@ change between apps.
       curl -sL -o /tmp/<AppName>.ipa "<url-from-1>"
       uv run tools/ipa_bundle_id.py /tmp/<AppName>.ipa --json
       ```
+
       Use `bundle_id` and `min_os_version`; `asset_pattern` must match the
       asset name from step 1. A uv script with no dependencies (nothing to
       install); exit 1 when unreadable. Delete the ipa only after steps 2f and
@@ -316,7 +338,7 @@ change between apps.
    Run this **before step 6** (render_news) and before listing screenshots —
    the `.webp` names are the ones every later step references.
 
-4. **Write `config.toml`** — `apps/PiliPlus/config.toml` is the repo's
+1. **Write `config.toml`** — `apps/PiliPlus/config.toml` is the repo's
    reference config. **Read it and copy it**, don't retype a remembered
    skeleton:
 
@@ -391,16 +413,18 @@ change between apps.
      carries the version. Use IPA mode only when none can reliably derive the
      IPA's `CFBundleShortVersionString`, with a one-line English comment
      naming both values so nobody "fixes" it back:
+
      ```toml
      # The tag gives 2.3, while the IPA reports 2.3.1 (build 63).
      version_source = "ipa"
      ```
 
-5. **Sample a tint color** (when the project has no official brand color in
+2. **Sample a tint color** (when the project has no official brand color in
    its AltStore source — otherwise reuse the source's `tintColor` directly):
    call the existing sampler in `tools/render_news.py` →
    `extract_icon_color()` instead of re-implementing the PIL sampling (see
    AGENTS.md → [Icon Color Sampling](#icon-color-sampling-pil)):
+
    ```bash
    PYTHONPATH=tools uv run --python 3.11 --with pillow python3 -c "from render_news import extract_icon_color; from pathlib import Path; print(extract_icon_color(Path('apps/<AppName>/icon.webp')))"
    ```
@@ -432,7 +456,7 @@ change between apps.
 
    Worked examples: `apps/Iridium/`, `apps/iPadn/`, `apps/Orca/`.
 
-6. **Write `news.toml`** with `name` and `tagline`; colors can be omitted.
+3. **Write `news.toml`** with `name` and `tagline`; colors can be omitted.
    After a successful render, `render_news.py` writes the current derived
    palette as comments under `[colors]`. Those comments are informational and
    do not pin any colors. If the rendered palette needs app-specific contrast,
@@ -448,9 +472,11 @@ change between apps.
 
    Then render the shared promo image (AGENTS.md → [Generating News
    Images](../AGENTS.md#generating-news-images)):
+
    ```bash
    uv run tools/render_news.py --out apps/<AppName>
    ```
+
    Renders `apps/<AppName>/images/news.webp` (1600x1200, 4:3, lossy WebP at
    q90) into the working tree (do not auto-commit). It reads the icon by
    stem, so it must run **after** step 3b converted it to `icon.webp`. The
@@ -459,10 +485,12 @@ change between apps.
    bare `python3 tools/render_news.py` skips that metadata and fails with an
    import error.
 
-7. **Generate `apps.json`** — **never hand-edit it**:
+4. **Generate `apps.json`** — **never hand-edit it**:
+
    ```bash
    cd apps/<AppName> && uvx altgen -c config.toml
    ```
+
    ⚠️ **After ANY `config.toml` change, regenerate** — never leave config and
    `apps.json` out of sync. If rate-limited or fetching from a private repo,
    use `GITHUB_TOKEN=$(gh auth token) uvx altgen -c config.toml`. This local
@@ -471,7 +499,7 @@ change between apps.
    (`.github/workflows/update.yml`) regenerates and commits the real
    `apps.json` — same as `all-apps.json` — after your change merges.
 
-8. **Do NOT commit `all-apps.json`** — like `apps.json`, the repo-root JSON is
+5. **Do NOT commit `all-apps.json`** — like `apps.json`, the repo-root JSON is
    generated and committed by the CI workflow
    (`.github/workflows/update.yml`) after your change merges; never commit
    either file locally. To verify the new app's source after its `config.toml`
@@ -481,12 +509,14 @@ change between apps.
    `git status` — leave it for the workflow. Your change ships only
    `apps/<AppName>/` plus the README entry.
 
-9. **Update README** — add the app to **Available Apps**, icon inline before
+6. **Update README** — add the app to **Available Apps**, icon inline before
    the name:
+
    ```html
    ### <img src="apps/<AppName>/icon.webp" alt="<AppName> icon" width="24" align="top"> <a href="https://github.com/owner/name"><AppName></a>
    Short one-line description.
    ```
+
    Use the icon's actual file name in the `src` (`icon.webp` after step 3b — a
    Markdown `src` has to name the real file).
    ⚠️ Use `align="top"` on the icon — `align="center"` renders ~7px low on
@@ -533,7 +563,7 @@ change between apps.
    change merges, and a key that matches no bundle identifier is reported
    there.
 
-10. **Final warnings** — this is the LAST step. Before finishing, check for
+7. **Final warnings** — this is the LAST step. Before finishing, check for
     the conditions below and output an explicit warning for each one that
     applies. These warnings are required — never end the add-app flow silently
     when they apply.
@@ -541,6 +571,7 @@ change between apps.
     - **No screenshots found.** If step 3 could not obtain any screenshots
       (empty `apps/<AppName>/images/`, no `screenshots` field in the source, no
       `images`/`assets` folder in the repo, broken URLs, …), warn:
+
       ```
       ⚠️ Warning: no screenshots found for <AppName> — apps/<AppName>/images/ is
       empty. The app will show without screenshots in the gallery. When you have
@@ -551,6 +582,7 @@ change between apps.
     - **Multiple downloaded screenshot candidates need the user's choice.** If
       step 3 downloaded multiple upstream screenshots and left them for the user
       to review, warn:
+
       ```
       ⚠️ Warning: downloaded multiple screenshot candidates for <AppName> and
       left them for your review: <file1.webp>, <file2.webp>, … . No screenshots
@@ -558,22 +590,27 @@ change between apps.
       `[app] screenshots` list in apps/<AppName>/config.toml (then regenerate
       apps.json).
       ```
+
       List the actual `.webp` filenames. This warning does not apply when the
       user supplied the screenshots or when there is only one candidate.
 
     - **`version_source = "ipa"` was set.** If step 2f/4 set
       `version_source = "ipa"` because the configured tag/release/filename
       version differs from the IPA's `CFBundleShortVersionString`, warn:
+
       ```
       ⚠️ Warning: <AppName> uses version_source = "ipa" (configured source gives
       <derived>, ipa reports <ipa-version>). Every CI run will download each ipa
       to read its version. This is correct here, but it is a recurring cost — keep
       it only while the mismatch exists.
       ```
+
       Fill in `<derived>` and `<ipa-version>` with the actual values from step 2f.
 
 ## Checklist
+
 - [ ] `config.toml` copied from `apps/PiliPlus/config.toml` (read at run time, not from memory) — shared header/section order/wording/URLs left untouched, only app-specific values replaced
+- [ ] GitHub repository `description` checked alongside README for product/service identity; app copy preserves that identity when no AltStore app metadata supplies it
 - [ ] fields extracted from the project's own AltStore source (when one exists); `category` taken from `apps[0].category` when present and valid, else chosen manually; `tintColor` normalized to `#RRGGBB`
 - [ ] `[app] category` set to one of `developer`, `entertainment`, `games`, `lifestyle`, `other`, `photo-video`, `social`, `utilities`
 - [ ] `bundle_identifier` and `min_os_version` from the source or the ipa (`tools/ipa_bundle_id.py`) — no `com.example.*` placeholder
