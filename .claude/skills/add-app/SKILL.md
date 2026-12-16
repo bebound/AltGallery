@@ -1,6 +1,6 @@
 ---
 name: add-app
-description: Add a new app to the AltGallery repo. When the project already ships its own AltStore source (apps.json), extracts the fields it needs from that source to pre-fill config.toml; otherwise reads the bundle identifier and version metadata out of a release .ipa with tools/ipa_bundle_id.py, verifies AltGen's default tag-derived version (or the configured tag/release/filename version) against the ipa and uses version_source = ipa only when they differ, and selects an icon in this order: render a complete repo Icon Composer `.icon` bundle with tools/render_icon.py, use a suitable repo raster (default light `AppIcon.png` for `*.appiconset`), or extract from the release ipa with tools/ipa_icon.py (pausing for the user to choose if the default is ambiguous). Creates apps/<AppName>/, writes config.toml and news.toml, downloads icon + screenshots and converts both to WebP with tools/to_webp.py before rendering the news image, samples a tint color from the icon, renders images/news.webp, generates apps.json with altgen (local verification only), and adds the README "Available Apps" entry. Both apps.json and all-apps.json are generated and committed by the CI workflow — never update or commit them locally. Use whenever the user wants to add a new app / a new IPA source to the gallery.
+description: Add a new app to the AltGallery repo. When the project already ships its own AltStore source (apps.json), extracts the fields it needs from that source to pre-fill config.toml; otherwise reads the bundle identifier and version metadata out of a release .ipa with tools/ipa_bundle_id.py, verifies AltGen's generated `version` and `buildVersion` independently against the IPA's `CFBundleShortVersionString` and `CFBundleVersion`, and uses `version_source = "ipa"` only when stable release metadata cannot derive the short version; selects an icon in this order: render a complete repo Icon Composer `.icon` bundle with tools/render_icon.py, use a suitable repo raster (default light `AppIcon.png` for `*.appiconset`), or extract from the release ipa with tools/ipa_icon.py (pausing for the user to choose if the default is ambiguous). Creates apps/<AppName>/, writes config.toml and news.toml, downloads icon + screenshots and converts both to WebP with tools/to_webp.py before rendering the news image, samples a tint color from the icon, renders images/news.webp, generates apps.json with altgen (local verification only), and adds the README "Available Apps" entry. Both apps.json and all-apps.json are generated and committed by the CI workflow — never update or commit them locally. Use whenever the user wants to add a new app / a new IPA source to the gallery.
 ---
 
 # Adding a New App to AltGallery
@@ -69,7 +69,8 @@ change between apps.
       | `apps[0].screenshots` (objects' `imageURL`, or strings) | download to `images/*` (step 3) |
       | `apps[0].versions[0].minOSVersion` | `[app] min_os_version` |
       | `apps[0].versions[0].downloadURL` | ipa filename → `[versions] asset_pattern` |
-      | `apps[0].versions[0].version` | leading `v` → `[versions] strip_v_prefix` |
+      | `apps[0].versions[0].version` | comparison target for `[versions]` version extraction; validate against IPA `CFBundleShortVersionString` |
+      | `apps[0].versions[0].buildVersion` | comparison target for independent `buildVersion` extraction; validate against IPA `CFBundleVersion` |
       | root `name` / `subtitle` / `description` / `website` | `[source] *` |
 
    d. **Caveats**
@@ -118,7 +119,8 @@ change between apps.
       then compare:
 
       ```bash
-      uv run tools/ipa_bundle_id.py /tmp/<AppName>.ipa --json | jq -r '.version'
+      uv run tools/ipa_bundle_id.py /tmp/<AppName>.ipa --json \
+        | jq '{ipa_version: .version, ipa_build: .build}'
       ```
 
       - **What altgen would put in `apps.json`:** by default, the release
@@ -134,13 +136,24 @@ change between apps.
         `version_source = "ipa"` reads `CFBundleShortVersionString` from the main
         app's `Info.plist` (falling back to `CFBundleVersion`), ignores
         `version_pattern`, and falls back to the tag-derived value if unreadable.
-      - **Build version is separate:** `build_version_pattern` extracts
-        `buildVersion`; `build_version_source` defaults to `"filename"` and
-        can select `"tag"` or `"release"`. No match means no buildVersion.
-      - **What the ipa reports:** `CFBundleShortVersionString` from
-        `tools/ipa_bundle_id.py`. The two can disagree even on the newest
-        release (AltStore: tag `v2.3`, ipa `2.3.1`, build 63).
-
+      - **`buildVersion` is independent:** `build_version_pattern` is paired
+        with `build_version_source`, which defaults to `"filename"` and can
+        select `"tag"` or `"release"`. No pattern or no match omits
+        `buildVersion`. For a tag `v5.6.4+175`, use
+        `version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"` to derive
+        `version = "5.6.4"`, and `build_version_source = "tag"` with
+        `build_version_pattern = "\\+(\\d+)$"` to derive
+        `buildVersion = "175"`. Never combine these as `version = "5.6.4+175"`.
+      - **Compare both fields separately against the IPA:** its JSON `.version`
+        is `CFBundleShortVersionString` and `.build` is `CFBundleVersion`.
+        Generated `versions[0].version` must match `.version`; generated
+        `versions[0].buildVersion` must independently match `.build` when a
+        build number is available from stable release metadata. A mismatch in
+        `version` may require a different version source/pattern; a mismatch in
+        `buildVersion` requires fixing its own pattern/source, never changing
+        `version_source` or appending the build number to `version`. These
+        values can disagree with an existing AltStore source even on the newest
+        release (for example, tag `v2.3`, IPA version `2.3.1`, build `63`).
       Prefer a regex over stable release metadata before using IPA mode. If
       the default tag-derived version differs, first check whether a
       `version_pattern` over the raw tag can extract the IPA version. If the
@@ -560,8 +573,8 @@ change between apps.
 - [ ] fields extracted from the project's own AltStore source (when one exists); `category` taken from `apps[0].category` when present and valid, else chosen manually; `tintColor` normalized to `#RRGGBB`
 - [ ] `[app] category` set to one of `developer`, `entertainment`, `games`, `lifestyle`, `other`, `photo-video`, `social`, `utilities`
 - [ ] `bundle_identifier` and `min_os_version` from the source or the ipa (`tools/ipa_bundle_id.py`) — no `com.example.*` placeholder
-- [ ] version confirmed against the IPA (step 2f): AltGen defaults to `version_source = "tag"`; try regex extraction from tag/release/filename first, and use `version_source = "ipa"` (with a comment) only when none can reliably yield the IPA version
-- [ ] `build_version_pattern` / `build_version_source` configured independently only when a build number should be extracted (`build_version_source` defaults to `filename`; optional `tag` or `release`)
+- [ ] `versions[0].version` matches IPA `CFBundleShortVersionString`, and `versions[0].buildVersion` independently matches `CFBundleVersion` when build metadata exists; never append the build number to `version`
+- [ ] `version_source = "ipa"` is used only when stable tag/release/filename metadata cannot derive the IPA short version; build-number mismatches are fixed through their own `build_version_source` / `build_version_pattern`
 - [ ] every version regex accepts both `1.2.3` and `1.2` — the patch group is optional, `(\\d+\\.\\d+(?:\\.\\d+)?)`, never a hard `\\d+\\.\\d+\\.\\d+`
 - [ ] ipa deleted afterwards
 - [ ] `apps/<AppName>/{config.toml, news.toml, icon.<ext>, images/*}` all present

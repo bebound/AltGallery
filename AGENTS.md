@@ -93,9 +93,20 @@ affects only that fallback, not regex input or a regex match. `ipa` reads
 `CFBundleVersion`), ignores `version_pattern`, and falls back to the tag-derived
 version if the IPA cannot be read.
 
+AltStore's `versions[].version` and `versions[].buildVersion` are separate
+fields and must be derived and validated separately against IPA metadata:
+`version` ↔ `CFBundleShortVersionString`; `buildVersion` ↔ `CFBundleVersion`.
+Never append a build number to `version` or treat a combined string such as
+`5.6.4+175` as equivalent to `version = "5.6.4"` and
+`buildVersion = "175"`. `version_source = "ipa"` selects the IPA's short
+version (falling back to `CFBundleVersion` only when unavailable); it does not
+populate `buildVersion`.
+
 Build-number extraction is independent: `build_version_pattern` is paired
 with `build_version_source`, which defaults to `filename` and also accepts
 `tag` or `release`. No pattern or no match means `buildVersion` is omitted.
+When the build is encoded in a tag, select `build_version_source = "tag"` and
+extract it with its own pattern (e.g. `\\+(\\d+)$` for `v5.6.4+175`).
 
 Prefer stable release metadata over IPA parsing: start with the default
 tag-derived version, then use `version_pattern` against the tag, release name,
@@ -502,6 +513,10 @@ curl -sL "https://api.github.com/repos/<owner>/<repo>/releases/latest" \
 uv run tools/ipa_bundle_id.py App.ipa            # com.example.App
 uv run tools/ipa_bundle_id.py App.ipa --json     # + name, version, build, min_os_version
 ```
+
+In the JSON output, `version` is `CFBundleShortVersionString` and `build` is
+`CFBundleVersion`. Compare these separately with AltStore `versions[].version`
+and `versions[].buildVersion`; never combine them into one version string.
 
 Stdlib only — the inline metadata declares no dependencies, so nothing is
 installed. stdout is the identifier alone, notes go to stderr, exit 1 when

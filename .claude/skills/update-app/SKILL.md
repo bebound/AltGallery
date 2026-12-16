@@ -1,6 +1,6 @@
 ---
 name: update-app
-description: Handle a repo migration or app rename for an app already in AltGallery. The user supplies the existing app folder name and the new repo URL; Claude moves the folder with git mv (preserving history), re-extracts the project metadata from the new repo (AltStore source / README / release ipa — description, subtitle, bundle id, developer, icon, screenshots), converts the icon and screenshots to WebP before re-rendering news, re-checks the tag/filename-derived version against the release ipa (version_source = ipa when they differ), updates config.toml (repo, URLs, tint, min_os_version, asset_pattern), deletes and rewrites news.toml from the template when the icon changed (none of the old color pins survive the new artwork) or updates it in place when it did not, always re-renders images/news.webp, regenerates apps.json, and updates the README entry. Use when an app's GitHub repo moves to a new owner/repo, the app is renamed, or both.
+description: Handle a repo migration or app rename for an app already in AltGallery. The user supplies the existing app folder name and the new repo URL; Claude moves the folder with git mv (preserving history), re-extracts the project metadata from the new repo (AltStore source / README / release ipa — description, subtitle, bundle id, developer, icon, screenshots), converts the icon and screenshots to WebP before re-rendering news, re-checks the tag/release/filename-derived `version` and `buildVersion` independently against the release ipa (`version_source = "ipa"` only when the short version differs and stable metadata cannot derive it), updates config.toml (repo, URLs, tint, min_os_version, asset_pattern), deletes and rewrites news.toml from the template when the icon changed (none of the old color pins survive the new artwork) or updates it in place when it did not, always re-renders images/news.webp, regenerates apps.json, and updates the README entry. Use when an app's GitHub repo moves to a new owner/repo, the app is renamed, or both.
 ---
 
 # Updating an App: Repo Migration or Rename
@@ -96,18 +96,23 @@ which app was meant.
      the gallery install a different app (or fail). If the new repo offers no
      way to verify it, keep the existing value and say in the report that it
      was not re-verified.
-   - **Re-check the version — always** (the `/add-app` step 2f check, against
-     the **new** repo). Download the latest release ipa (it is not optional
-     here, even when a source supplied the metadata: the source's version is
-     only what its own generator read) and compare the ipa's
-     `CFBundleShortVersionString` (`uv run tools/ipa_bundle_id.py --json`)
-     with the version altgen would derive from the new release **tag** minus a
-     leading `v`, or, when `version_pattern` is set, the release **name** /
-     asset **filename**. They can disagree (AltStore: tag `v2.3`, ipa `2.3.1`,
-     build 63). Mismatch → `version_source = "ipa"` in `[versions]` (step 4);
-     agreement → the default, with no `version_source`. Never fake a match by
-     rewriting the tag, `strip_v_prefix`, or `version_pattern`. Keep the ipa
-     until the icon decision below is settled, then delete it.
+   - **Re-check version and build separately — always** (the `/add-app` step 2f
+     check, against the **new** repo). Download the latest release ipa (it is
+     not optional here, even when a source supplied the metadata: its
+     `versions[0]` values reflect only what its own generator read), then
+     compare the IPA's `.version` (`CFBundleShortVersionString`) and `.build`
+     (`CFBundleVersion`) from `uv run tools/ipa_bundle_id.py --json` with the
+     new AltStore source's `versions[0].version` and `versions[0].buildVersion`
+     independently. Never accept a combined value such as `5.6.4+175` in
+     `version` as a match for version `5.6.4` plus build `175`.
+     A `version` mismatch → first check stable tag/release-name/filename
+     patterns, then use `version_source = "ipa"` only if none can derive the
+     IPA short version; matching `version` → omit `version_source`. A
+     `buildVersion` mismatch → fix `build_version_source` /
+     `build_version_pattern` independently; never use `version_source = "ipa"`
+     or append the build number to `version` to fix it. Never fake a match by
+     rewriting the tag or `strip_v_prefix`. Keep the ipa until the icon decision
+     below is settled, then delete it.
    - **Icon:** follow the same three-source order as `/add-app`:
      1. If the new repo includes a complete Icon Composer `.icon` bundle, render
         it with `uv run tools/render_icon.py /path/to/Name.icon --appearance light --out apps/<NewName>/icon.png`.
@@ -189,11 +194,19 @@ which app was meant.
      patch part optional, `(\\d+\\.\\d+(?:\\.\\d+)?)`, not `(\\d+\\.\\d+\\.\\d+)`
      — releases without a patch number would otherwise be dropped. Keep the
      anchors/affixes the new repo's tags need derivable from them;
+   - derive `version` and `buildVersion` independently: `version_pattern` /
+     `version_source` produce `version`, while `build_version_pattern` /
+     `build_version_source` produce `buildVersion`. Compare them separately
+     with IPA `CFBundleShortVersionString` / `CFBundleVersion`. For a tag like
+     `v5.6.4+175`, use a version pattern that yields `5.6.4` and a separate
+     `build_version_source = "tag"`, `build_version_pattern = "\\+(\\d+)$"`
+     that yields build `175`; never leave `5.6.4+175` in `version`;
    - `version_source = "ipa"` is **re-decided, never inherited blindly**: keep
-     it only when step 3's check against the new repo still finds a
-     tag/filename-vs-ipa mismatch; add it when the check now differs; drop it
-     (and its comment) when the new repo's releases agree. Rewrite its comment
-     with the new repo's values — an inherited one names the old tag;
+     it only when step 3's check finds a `version` mismatch that stable
+     tag/release/filename metadata cannot resolve; add it when the new repo
+     differs; drop it (and its comment) when stable metadata derives the IPA
+     short version. Rewrite its comment with the new repo's values — an
+     inherited one names the old tag;
    - update any comment that names old assets or tag formats.
 
 5. **Reset `news.toml` when the icon changed, otherwise update it in place**
@@ -300,7 +313,8 @@ which app was meant.
 - [ ] folder moved with `git mv` (two-step for case-only renames), history preserved
 - [ ] metadata re-extracted from the **new** repo, not the old redirect
 - [ ] bundle identifier re-verified (or explicitly reported as unverified)
-- [ ] tag/filename-derived version re-checked against the new repo's release ipa; `version_source = "ipa"` added, kept, or dropped to match
+- [ ] IPA `CFBundleShortVersionString` and `CFBundleVersion` re-checked independently against generated `versions[0].version` and `versions[0].buildVersion`; no build number appended to `version`
+- [ ] `version_source = "ipa"` added, kept, or dropped based only on whether stable release metadata derives the IPA short version
 - [ ] icon refreshed from the new repo when available; existing icon kept when not
 - [ ] new screenshots downloaded when available; existing kept otherwise; missing screenshots warned about
 - [ ] icon/screenshots converted to WebP before the news render; `icon_url`, README `src` and `[app] screenshots` name the `.webp` files
