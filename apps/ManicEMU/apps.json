@@ -22,11 +22,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.0.2",
-          "date": "2026-11-02T08:03:58Z",
-          "localizedDescription": "- Improved 3DS performance\r\n- Nimbus in Artic Base now supports the latest Pretendo\r\n- Improved Home Menu performance on the Azahar core\r\n- Fixed Wii pointer behavior for affected users\r\n- Added MeloCafe Link support\r\n- iPad now supports windowed apps\r\n- Redesigned the SNES skin\r\n- Added skin fallback: iPad can use iPhone skins\r\n- Support for iPhone Duo\r\n- Fixed AirPlay not working on iOS 27 or later\r\n- Added BitBop, a new sister app to Manic EMU for retro game music\r\n- Other bug fixes and improvements",
-          "downloadURL": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.0.2/ManicEMU.v2.0.2.SideloadJIT.ipa",
-          "size": 293317769,
+          "version": "2.1.0",
+          "date": "2026-12-16T01:25:41Z",
+          "localizedDescription": "- Added PS2 support\r\n  · RetroAchievements\r\n  · Advanced core settings\r\n  · Online Cheat Codes, resolution, and Save States\r\n- Added PSV support\r\n  · JIT support\r\n  · Advanced core settings\r\n  · Online Cheat Codes, patches, mods, and trophies\r\n- Integrated the PokeDaisy core\r\n  · A creative, powerful core with a built-in game companion\r\n  · GB, GBC, GBA, and NDS\r\n  · Dual-screen skins for GB, GBC, and GBA\r\n  · NDS adds a \"Game Companion\" settings option to switch what's shown on the secondary screen\r\n- Added watchOS support\r\n  · GB, GBA, GBC, NES, FDS, SNES, SG-1000, GG, MS, MD, and NGP/NGPC\r\n  · Game Save sync\r\n  · Screenshots, Fast Forward, Save States, and volume\r\n  · Manage watchOS games anytime from Manic EMU on iOS\r\n- Added tvOS support\r\n  · Nearly the same experience as Manic EMU on iOS\r\n  · Same platforms as iOS, except WebKit cores such as J2ME and Flash\r\n  · Two Library modes\r\n  · Transfer mode uses your iPhone or iPad as external storage: data is read from the device and written back to iOS in real time\r\n  · Local mode stores data on Apple TV\r\n  · Global navigation with Siri Remote and external controllers\r\n  · Top Shelf shortcuts for history and the Library\r\n  · Use the iOS Remote app trackpad as a pointer on 3DS, NDS, Wii, PokeDaisy, DOS, and Symbian\r\n  · Hold Select in a game to enter pointer mode and tap the screen\r\n  · Dual-screen layout like the 3DS/NDS, with an option to add a main/sub-screen layout, allowing flexible configuration of the position and size of the main and sub screens\r\n- Improved navigation with external controllers\r\n- More accurate, faster cover matching\r\n- BlastEm core for MD, 32X, MCD, MS, GG, and SG-1000\r\n- Bismuth core for NES\r\n- RomM supports hosts on Tailscale\r\n- RetroAchievements now includes built-in sounds, and you can upload your own\r\n- Delta duo skin compatible\r\n- Wii adds a simulated shaking feature\r\n- Fix the issue where Azahar save states fail\r\n- Fix crashes in the NGC/Wii JIT environment\r\n- Fix crashes caused by NGC rotation\r\n- Fix screen corruption in NDS (DeSmuME core) at higher resolutions\r\n- Fix input errors when multiple controllers are connected and used for gameplay at the same time\r\n- Fix LAN connection failures\r\n- Fix the issue where Flex skins fail to adjust the screen layout on iPhone Duo",
+          "downloadURL": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.1.0/ManicEMU.v2.1.0.SideloadJIT.ipa",
+          "size": 326348407,
           "minOSVersion": "15.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.aoshuang.manicemu",
-      "title": "ManicEMU 2.0.2 · 02 Nov 2026",
-      "identifier": "ManicEMU-release-v2.0.2",
-      "caption": "ManicEMU 2.0.2 is available.",
-      "date": "2026-11-02T08:03:58Z",
+      "title": "ManicEMU 2.1.0 · 16 Dec 2026",
+      "identifier": "ManicEMU-release-v2.1.0",
+      "caption": "ManicEMU 2.1.0 is available.",
+      "date": "2026-12-16T01:25:41Z",
       "tintColor": "#F0F0A0",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ManicEMU/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.0.2"
+      "url": "https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.1.0"
     }
   ]
 }

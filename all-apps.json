@@ -149,7 +149,7 @@
           "version": "1.3",
           "buildVersion": "20",
           "date": "2026-12-15T00:13:32Z",
-          "localizedDescription": "### What's new\r\n- **Profiles**: keep several Androids on one device, each with its own apps, accounts, files and snapshots. Home's Snapshots row is now Profiles. A choice applies at the next start, so Andarium asks to be closed and reopened. Home Screen icons, Shortcuts and Search open apps only in the profile they belong to.\r\n- **Display**: Resolution, Screen area and 120 Hz now sit together under Display on Home (120 Hz moves out of Performance and shows on a ProMotion iPhone or iPad only for resolutions that support it).\r\n- **Performance**: apps open up to 20% faster than in 1.2. With JIT, apps open up to 51% faster than in 1.2, and 32-bit apps run up to 91% faster.\r\n- **Security patch**: Android's security patch level is now November 1, 2026 (1.2: October 1, 2026).\r\n- **Clipboard**: send text you copy on this device to Android's clipboard with one tap.\r\n- **Port forwarding**: reach a server running in Android from this device, or from other devices if you allow it, under Settings > Developer > Port forwarding. Up to 16 TCP or UDP forwards per profile; no Local Network permission is needed.\r\n- **Text to speech**: Android can now speak with this device's voices. Choose \"iOS voices\" in Android's text-to-speech settings (it is not chosen automatically); languages this device has no voice for fall back to Android's built-in engine (eSpeak NG).\r\n- **Apple Pencil**: on iPad, Apple Pencil works in Android as a stylus, with touch, hover, pressure, tilt, squeeze as the barrel button and double tap as the eraser. Not yet tested with a physical Apple Pencil.\r\n- **Spanish (Spain)**: Andarium is now also in Spanish.\r\n- **Screen readers**: Andarium follows the screen reader Android used last, not only TalkBack, and Settings switches it on and off.\r\n- **Text messages**: \"Send text message…\" accepts sender names that use the GSM 7-bit alphabet, up to 11 characters (some symbols, such as €, count as two).\r\n- **JIT** (builds with JIT only): Stats shows whether Android runs on JIT. If you turned JIT on and it is not ready, Andarium asks before it starts without JIT.\r\n- Fixes and improvements:\r\n  - Fixed apps and files added just before iOS closed Andarium sometimes being lost; Android now saves changes within about two seconds, and installs and imports wait for the save to finish\r\n  - Sound no longer restarts after a short stall\r\n  - With JIT: if StikDebug disconnects while JIT is being prepared, Andarium no longer gets stuck, and you can turn JIT on again from Home without relaunching\r\n  - A start that fails for lack of the Increased Memory Limit capability now says so, and \"How to fix\" is its main button\r\n  - Setting up a virtual machine no longer overwrites a folder that already holds virtual machine data; Andarium offers Repair or Erase Virtual Machine instead\r\n\r\nThanks to @jodansi90 for the Spanish translation and to @sahib453 for the first work on switching between Android profiles.\r\n\r\n### Sideloading\r\nYou can sideload the app with [AltStore](https://altstore.io) or [SideStore](https://sidestore.io). Add this source there to get updates:\r\n\r\n```\r\nhttps://raw.githubusercontent.com/imxieyi/Kernarium/main/sideload/source.json\r\n```\r\n\r\nSee the [Sideloading](https://github.com/imxieyi/Kernarium/wiki/Sideloading) page for the steps, the requirements and the memory capabilities.\r\n\r\n### Prebuilt artifacts\r\n- **android-6.18-arm64-4k-20261213-k61867r2-android-arm64.tar.gz**: the accepted Android kernel bundle. Extract it into `.build/kernel/artifacts/`.\r\n- **lineage24-mainline6.18-4k-20261214-los24-r39.tar.gz**: the accepted Android system release.\r\n- **lineage24-mainline6.18-4k-20261214-los24-r39-aot.tar.gz**: the AOT artifact of that release. Extract both anywhere, then run `android/lineage-24/tools/install-release.py --source <dir>/lineage24-mainline6.18-4k-20261214-los24-r39 --aot-artifact <dir>/lineage24-mainline6.18-4k-20261214-los24-r39-aot`.",
+          "localizedDescription": "### What's new\r\n- **Profiles**: keep several Androids on one device, each with its own apps, accounts, files and snapshots. Home's Snapshots row is now Profiles. A choice applies at the next start, so Andarium asks to be closed and reopened. Home Screen icons, Shortcuts and Search open apps only in the profile they belong to.\r\n- **Display**: Resolution, Screen area and 120 Hz now sit together under Display on Home (120 Hz moves out of Performance and shows on a ProMotion iPhone or iPad only for resolutions that support it).\r\n- **Performance**: apps open up to 20% faster than in 1.2. With JIT, apps open up to 51% faster than in 1.2, and 32-bit apps run up to 91% faster.\r\n- **Security patch**: Android's security patch level is now November 1, 2026 (1.2: October 1, 2026).\r\n- **Clipboard**: send text you copy on this device to Android's clipboard with one tap.\r\n- **Port forwarding**: reach a server running in Android from this device, or from other devices if you allow it, under Settings > Developer > Port forwarding. Up to 16 TCP or UDP forwards per profile; no Local Network permission is needed.\r\n- **Text to speech**: Android can now speak with this device's voices. Choose \"iOS voices\" in Android's text-to-speech settings (it is not chosen automatically); languages this device has no voice for fall back to Android's built-in engine (eSpeak NG).\r\n- **Apple Pencil**: on iPad, Apple Pencil works in Android as a stylus, with touch, hover, pressure, tilt, squeeze as the barrel button and double tap as the eraser.\r\n- **Spanish (Spain)**: Andarium is now also in Spanish.\r\n- **Screen readers**: Andarium follows the screen reader Android used last, not only TalkBack, and Settings switches it on and off.\r\n- **Text messages**: \"Send text message…\" accepts sender names that use the GSM 7-bit alphabet, up to 11 characters (some symbols, such as €, count as two).\r\n- **JIT** (builds with JIT only): Stats shows whether Android runs on JIT. If you turned JIT on and it is not ready, Andarium asks before it starts without JIT.\r\n- Fixes and improvements:\r\n  - Fixed apps and files added just before iOS closed Andarium sometimes being lost; Android now saves changes within about two seconds, and installs and imports wait for the save to finish\r\n  - Sound no longer restarts after a short stall\r\n  - With JIT: if StikDebug disconnects while JIT is being prepared, Andarium no longer gets stuck, and you can turn JIT on again from Home without relaunching\r\n  - A start that fails for lack of the Increased Memory Limit capability now says so, and \"How to fix\" is its main button\r\n  - Setting up a virtual machine no longer overwrites a folder that already holds virtual machine data; Andarium offers Repair or Erase Virtual Machine instead\r\n\r\nThanks to @jodansi90 for the Spanish translation and to @sahib453 for the first work on switching between Android profiles.\r\n\r\n### Sideloading\r\nYou can sideload the app with [AltStore](https://altstore.io) or [SideStore](https://sidestore.io). Add this source there to get updates:\r\n\r\n```\r\nhttps://raw.githubusercontent.com/imxieyi/Kernarium/main/sideload/source.json\r\n```\r\n\r\nSee the [Sideloading](https://github.com/imxieyi/Kernarium/wiki/Sideloading) page for the steps, the requirements and the memory capabilities.\r\n\r\n### Prebuilt artifacts\r\n- **android-6.18-arm64-4k-20261213-k61867r2-android-arm64.tar.gz**: the accepted Android kernel bundle. Extract it into `.build/kernel/artifacts/`.\r\n- **lineage24-mainline6.18-4k-20261214-los24-r39.tar.gz**: the accepted Android system release.\r\n- **lineage24-mainline6.18-4k-20261214-los24-r39-aot.tar.gz**: the AOT artifact of that release. Extract both anywhere, then run `android/lineage-24/tools/install-release.py --source <dir>/lineage24-mainline6.18-4k-20261214-los24-r39 --aot-artifact <dir>/lineage24-mainline6.18-4k-20261214-los24-r39-aot`.",
           "downloadURL": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.3/Andarium-1.3-20.ipa",
           "size": 1274099672,
           "minOSVersion": "26.0"
@@ -301,11 +301,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.1.8",
-          "date": "2026-12-15T01:49:10Z",
-          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2727\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bdffcfd9-b432-4ae9-905a-68e3485ab10f\" />",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.8/APP_3.1.8.ipa",
-          "size": 74982730,
+          "version": "3.1.9",
+          "date": "2026-12-15T19:09:24Z",
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2408\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8447bc59-a1c1-4d3d-be11-05ecae2bdf76\" />",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.9/APP_3.1.9.ipa",
+          "size": 75021634,
           "minOSVersion": "16.4"
         }
       ]
@@ -481,11 +481,11 @@
       "versions": [
         {
           "version": "1.3.3",
-          "buildVersion": "2",
-          "date": "2026-12-13T03:33:37Z",
-          "localizedDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\r\n>\r\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\r\n\r\n**BiliSail 1.3.3+2 · Android TV 与宽屏导航 ⛵**\r\n\r\n本次汇总自 1.3.3+0 以来的更新，新增 Android TV 界面和遥控操作。宽屏导航合并到一体式顶栏，播放队列支持随机顺序，登录凭据可以自动续期，Linux 新增 DEB 安装包。\r\n\r\n**📺 Android TV**\r\n\r\n- **电视界面与遥控导航** 支持从电视桌面启动，自动识别电视布局，默认横屏。用方向键、确认和返回即可浏览首页、搜索、查看动态和个人空间，也可在「设置 → 外观 → 界面模式」手动切换回标准界面。\r\n- **电视播放与常用操作** 全屏控件适配遥控器，可定位进度、选集、调节弹幕和字幕。下载、离线播放、互动和投屏也增加了遥控操作入口。电视适配已完成部分模拟器与自动化验证，ARM 电视和盒子仍待实机验证。\r\n\r\n**🛠️ 播放与弹幕**\r\n\r\n- **随机播放** 稍后再看、收藏夹、订阅合集和 UP 主投稿的播放列表可在顺序、倒序和随机之间切换。切换时保留当前视频、进度和分 P 顺序，选集、连播与投屏沿用同一队列顺序。\r\n- **片段跳过快捷键** 可按 J 跳过当前命中的片头、片尾或空降助手片段。播放器「信息」页可查看对应的时间范围。\r\n- **起播、切画质与媒体输出** 修复起播等待期间暂停仍可能开始播放、起播前的快进目标被续播位置覆盖等问题。同一分 P 的兼容 SDR 音视频切换画质或音质时可复用播放器。完善 HDR 输出重试、杜比视界回退和 Android 杜比音轨判定，修正 Linux PulseAudio 的 E-AC-3 采样率协商。\r\n- **点播与直播弹幕** 点播弹幕按播放时间分段连续加载，移除每段和待显示队列的固定条数上限，仍限制缓存和绘制资源。编辑直播弹幕时，移除图片表情会同时清除对应的文字标签。\r\n\r\n**💬 浏览与界面**\r\n\r\n- **宽屏一体式顶栏** 桌面和平板侧栏布局整合搜索、返回、页面标题和频道。桌面把导航与窗口标题栏合并，工作区标签靠左排列，播放标题居中，Windows 和 Linux 的窗口按钮贴齐顶边。\r\n- **标签页与返回历史** 单、双标签连续打开媒体时复用播放页，可按访问顺序返回并恢复历史视频的位置和播放状态，历史不再按条数截断。多标签模式可在「设置 → 播放 → 多标签页播放容量」调整播放页上限，默认 16 个，设为 0 即为无限制。\r\n- **图片查看与后台开销** 图片查看器复用已载入的公开原图，并沿翻页方向预载相邻图片。减少动态列表、隐藏页面和章节进度条的重复布局，内存紧张时回收闲置图片与弹幕缓存，减少批量下载的列表刷新和重复写入。\r\n\r\n**👤 账号、私信与收藏**\r\n\r\n- **登录与续期** 各平台统一使用扫码、密码和短信登录，移除官网登录入口，已登录会话仍可继续使用。有有效刷新凭据的 App 会话可自动续期，需要重新认证时会提示。\r\n- **私信与收藏** 有有效 App 会话时，私信列表、正文和发送改用 App 通道；仅有 Web 会话时沿用 Web 通道。减少打开自己创建的收藏夹和读取视频点赞、投币、收藏状态时的重复请求。\r\n\r\n**📦 平台与打包**\r\n\r\n- **Android 分包** 提供 ARM64 和 ARMv7 安装包，手机、平板和电视按 CPU 架构选用同一套安装包。\r\n- **Linux DEB 与校验文件** Linux x64 新增 DEB，与 AppImage、Flatpak 一同提供。独立的 SHA-256 校验文件集中到汇总 ZIP 和 Actions 构建产物，Windows 公钥证书仍随安装包分别提供。\r\n\r\n完整更新范围：[v1.3.3+0 → v1.3.3+2](https://github.com/CKopoer/BiliSail/compare/v1.3.3%2B0...960923fa829f5fe80ff82b277d282c70f818d6d8)\r\n\r\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\r\n\r\n**📦 构建与安装说明**\r\n\r\n- 源码提交：960923fa829f5fe80ff82b277d282c70f818d6d8\r\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/49060244706) 中所列的来源构建产物。\r\n- BiliSail-1.3.3+2-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\r\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\r\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\r\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\r\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\r\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.3+2-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\r\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
-          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.3%2B2/BiliSail-1.3.3%2B2-ios-arm64-unsigned.ipa",
-          "size": 48999189,
+          "buildVersion": "3",
+          "date": "2026-12-13T17:02:43Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\r\n>\r\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\r\n\r\n**BiliSail 1.3.3+3 · 追番时间表与影视筛选 ⛵**\r\n\r\n本次汇总自 1.3.3+2 以来的更新。番剧、国创和放映厅新增筛选与最近追看，番剧和国创可按日期查看更新。播放方面修复部分在线分轨视频缓冲后失声的问题，Windows 新增自动切换系统 HDR 的选项。\r\n\r\n**🎬 番剧、国创与放映厅**\r\n\r\n- **筛选与排序** 在推荐、索引及放映厅各分类中，可按页面提供的地区、风格、年份、付费类型等条件筛选。切换筛选或排序时保留当前位置，方便继续浏览。\r\n- **追番时间表** 番剧与国创各有独立排期，默认显示今天。有集号的排期可直达对应集。\r\n- **最近追看与海报角标** 登录后可在推荐页继续最近追番或追剧，点「查看全部」可按想看、在看、看过筛选。海报右上角显示服务端提供的角标。\r\n\r\n**🛠️ 播放与窗口**\r\n\r\n- **缓冲后失声恢复** 当在线 DASH 视频已经继续播放而音轨仍无数据时，确认音轨异常后自动尝试恢复，并保留当前倍速与播放位置。\r\n- **Windows 自动切换系统 HDR** 在「设置 → 播放 → 视频编解码 → 自动切换系统 HDR」可选「仅全屏」或「始终自动」，默认关闭。退出对应播放状态后，会还原本次由 BiliSail 开启的系统 HDR。\r\n- **独立播放窗口** Windows 和 macOS 的独立播放窗采用与主窗相同的最小尺寸。macOS 双标签页模式下，播放窗恢复按系统偏好与主窗合并为原生标签。\r\n\r\n**💬 动态、历史与界面**\r\n\r\n- **动态 UP 主列表** 动态和视频动态可在「最近更新」与「全部关注」之间切换，保留当前选中的 UP 主。\r\n- **观看历史与收藏刷新** 返回历史记录、稍后再看或我的收藏时，会刷新当前列表并保留筛选。历史卡片直接显示云端观看进度，省去逐条补查详情。影视和课程卡片可点击具体集名继续观看。\r\n- **稍后再看队列** 从稍后再看进入播放后，把相关推荐加入稍后再看会同步更新当前播放与投屏列表。按顺序浏览时，新加入的视频排在最前。\r\n- **导航与全文提示** 各平台默认使用单标签页，升级时保留已保存的导航模式。应用方向设置中标明「自动」为推荐选项。「设置 → 外观 → 显示全文提示」可控制悬停或长按时的全文提示，Android 和 iOS 默认关闭，其他平台默认开启。修复宽屏顶栏切换标签时短暂闪黑。\r\n\r\n**📦 下载与平台**\r\n\r\n- **桌面下载目录** Windows、macOS 和 Linux 可在「下载 → 下载设置 → 自定义下载目录」通过系统选择器选择文件夹。新目录用于后续任务，已有任务仍可从原位置继续下载和播放。\r\n- **应用图标** Android 8.0 及以上使用自适应桌面图标，减少不同形状的遮罩裁切。调整 iOS、iPadOS 和 macOS 图标留白。\r\n\r\n完整更新范围：[v1.3.3+2 → v1.3.3+3](https://github.com/CKopoer/BiliSail/compare/v1.3.3%2B2...1fdd181ef6ea8c2a0374151a9d9266790c727dea)\r\n\r\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\r\n\r\n**📦 构建与安装说明**\r\n\r\n- 源码提交：1fdd181ef6ea8c2a0374151a9d9266790c727dea\r\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/49137057761) 中所列的来源构建产物。\r\n- BiliSail-1.3.3+3-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\r\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\r\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\r\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\r\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\r\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.3+3-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\r\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.3%2B3/BiliSail-1.3.3%2B3-ios-arm64-unsigned.ipa",
+          "size": 48758536,
           "minOSVersion": "15.0"
         }
       ]
@@ -853,11 +853,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "3.0.3",
-          "date": "2026-12-15T07:51:54Z",
-          "localizedDescription": "# DouDuo 3.0.3\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新功能\n- 设置：Duo 外屏时间电池显示与内外屏菜单对齐开关\n- 续火花/直播：改后台网页代发与官网双击点赞\n- 转发：点发送即关面板，后台网页代发后提示\n- 转发：原生选好友，后台网页分享框代发\n\n## 修复\n- Duo：胶囊挪动量放在忽略安全区之前，免挪过头\n- Duo：概念胶囊按极简按钮列算法对齐状态列\n- Duo：右缘胶囊对齐改读系统遮挡区并记录位置\n- Duo：展开横放右缘胶囊对齐系统状态列\n- 私信：关原生发私信，转发和发文字改回网页\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.0.3/DouDuo-3.0.3-unsigned.ipa",
-          "size": 22953725,
+          "version": "3.0.4",
+          "date": "2026-12-16T05:03:28Z",
+          "localizedDescription": "# DouDuo 3.0.4\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新功能\n- 概念模式：「更多」里加「锁横屏」，竖屏时点一下转成横屏并锁住；横屏右下角常驻解锁按钮，解锁后跟系统自动横竖屏\n- 概念模式：导航胶囊中间三格可自定义（设置 → 导航胶囊图标），推荐和更多固定；默认改为 搜索 / 信息 / 我的，直播挪进「更多」\n- 搜索：点搜索时按正在看的视频猜一个词，灰字显示在搜索框里，直接点搜索就搜它，也可以自己输入；评论区不再显示相关搜索\n- 概念模式：横屏收起导航胶囊时，播放进度画到灵动岛一圈\n- 设置：新增「省电帧率」开关，划视频的收尾动画最多 60 帧，省电少发热\n\n## 优化\n- 播放：当前视频也走边下边播，下载跟着播放进度走，不再一口气拉满整条\n- 播放：当前视频缓冲快见底时，预加载的下一条先让路，长视频播几秒就卡的情况更少\n- 播放：弹幕降到 60 帧、文字图改后台预画；画面没放大时视频直接上屏，更省电\n- 启动：读剪贴板分享链接挪到后台，打开时不再卡一秒\n- 储存空间：缓存上限默认 1GB，超了先清网页缓存，再清已下好的视频\n\n## 修复\n- 我的：切换账号后，作品和喜欢按新账号重新拉取\n- 点灵动岛回顶时，不再跳到还没起播的黑视频\n- 概念模式：横屏时弹幕键自动避开灵动岛\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.0.4/DouDuo-3.0.4-unsigned.ipa",
+          "size": 22993980,
           "minOSVersion": "26.0"
         }
       ]
@@ -1008,11 +1008,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.0.19",
-          "date": "2026-12-14T23:26:36Z",
-          "localizedDescription": "## EmuPC 2.0.19\n\nControllers and on-screen controls work together better, and this release fixes a round of game issues.\n\n### Controls\n- **On-screen controller for controller games.** A game that plays with a controller (Steam lists controller support, or the game uses XInput or SDL) starts with the on-screen Xbox controller instead of keyboard keys.\n- **On-screen controls follow your real controller.** Connect a controller during a game and the on-screen controls hide. Disconnect it and they come back, so you can keep playing by touch. `env.MADEIRA_TOUCH_HIDE_WITH_PAD = 0` keeps the old behaviour.\n- **Microphone pill** shows for 3 seconds when it changes, then fades, instead of staying on screen (#28).\n\n### Game fixes\n- **Cards & Tankards and other Unity games** no longer get the OpenGL layer by mistake, which left a flat single-colour screen. If you remove a setting EmuPC added to a game's config, it now stays removed (#35).\n- **RimWorld and other Unity games** that look for Arial or Calibri now show their menu text. EmuPC adds free stand-ins with the same letter widths (#33).\n- **Stardew Valley and other MonoGame games**: EmuPC clears leftover OpenGL errors that made MonoGame think it had no framebuffer support (#25).\n- **Persona 3 Reload**: code the game patches while it runs is now translated again, instead of running the old version (#39).\n- **Vortex and other Electron apps** get the 32 GB memory block Chromium asks for when **Large memory reservations** is on (#43).\n- **Ubisoft Connect** errors now name the exact failure in the log (#36).\n\n### Library and look\n- **Newer Steam games show their covers** (Meccha Chameleon and others).\n- **Steam helper apps** (Steamworks Common Redistributables, Proton, runtimes) no longer show up as games.\n- **Store and Settings** no longer have an empty gap under the search field.\n\nPlease report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).",
-          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.0.19/EmuPC-2.0.19.ipa",
-          "size": 183622458,
+          "version": "2.1",
+          "date": "2026-12-15T01:09:46Z",
+          "localizedDescription": "## EmuPC 2.1\n\nA round of game fixes, from Ubisoft Connect to Vortex, plus StikDebug inside LiveContainer.\n\n### Game fixes\n- **Ubisoft Connect games no longer stop with a Visual C++ \"Runtime Error!\"** after syncing achievements. Ubisoft Connect looks for Windows' `icu.dll` to read time zones. EmuPC now has one, which passes the calls to the ICU library built into iOS (#36).\n- **Rayman Legends** keeps its saved screen size in step with EmuPC's **Resolution**, so it no longer draws in a small top-left corner. It also runs windowed, so it no longer hides itself when Ubisoft Connect opens a window. Its recommended settings include an Xbox 360 controller that's there from the start (#36).\n- **Persona 3 Reload**: the touch controller is there from the moment the game starts, so the game sees it (#39).\n- **Stardew Valley**: its recommended settings keep .NET's code memory protected, which fixes a hang at startup (#25).\n- **Vortex and other Electron apps**: with **Large memory reservations** on and `env.MADEIRA_SC_PA_POOLS = 1` in the app's config, Chromium gets all of the memory it uses from its 32 GB pool, instead of half of it (#43).\n- **Unreal Engine games** are no longer mistaken for OpenGL games. A wrong OpenGL line an older EmuPC added to a Direct3D game's settings is removed (#39).\n\n### JIT\n- **StikDebug inside LiveContainer**: EmuPC recognises LiveContainer more reliably, so **Enable JIT with StikDebug** is offered there again instead of showing *Not detected*. Older StikDebug versions are detected too (#12).\n\n### For contributors\n- The public repository matches the code this build comes from, and a clean build from source works: the patch scripts, the OpenGL layer, the Windows runtime pieces and `tools/build/package-ipa.sh` (#45).\n\nPlease report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `fda798ab53a7d0dded3d0938ad7b164e2f313adb8bafde9f4538a36ea0f8579d`",
+          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1/EmuPC-2.1.ipa",
+          "size": 183854742,
           "minOSVersion": "17.0"
         }
       ]
@@ -1033,11 +1033,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.0.10",
-          "date": "2026-12-15T08:44:23Z",
-          "localizedDescription": "## Erosion-CN v1.0.10 (Build 35)\n\n> [!IMPORTANT]\n> **System Compatibility / 系统兼容性提示**  \n> - **Supported / 完整支持**：`iOS / iPadOS 27.0 – 27.2.1` and `27.3 beta 1` (`24C503*`).  \n> - **Patched / 已封堵**：Apple patched `worse_query` starting in **`iOS 27.3 beta 2` (`24C5049d+`)**. Do **NOT** update past `27.3 beta 1` if you rely on Erosion-CN.\n\n---\n\n### What's New / 更新内容\n\n1. **Major File Manager Performance Optimization for Large (10,000+ File) Directories / 大幅优化文件管理器在万级海量文件目录下的加载、滚动与多选流畅度** *(Thanks to [@leopoldchou](https://github.com/leopoldchou) in [#75](https://github.com/Kianuni/Erosion-CN/issues/75))*\n   - **Cancellable Fast Enumeration & Instant Back Navigation / 单次 `lstat` 极速扫描与中途秒退**：Replaced per-file `DateFormatter` allocations and main-thread sorting with cancellable POSIX `opendir`/`readdir` + `lstat` scanning and off-main-thread sorting/filtering — tapping **Back** mid-load cancels immediately without freezing UI navigation.\n   - **Zero File-Body Disk I/O During Scrolling / 消除滚动期间的主线程磁盘读取**：Removed synchronous full-file Plist/UTF-8 reads from `FileRow.onAppear`, replacing them with on-demand `128 B` / `4 KB` header prefix checks only when opening or long-pressing an item.\n   - **Progressive Infinite-Scroll Mounting & `O(1)` Multi-Select / 大目录按需分批挂载与 `O(1)` 多选**：Precomputed canonical item `id` and formatted byte strings, added seamless progressive `400`-item page mounting for massive directories (while keeping search and **Select All** scoped to the full directory), and reduced multi-select toggling and selection counts to `O(1)`.\n\n> 📜 Full changelog / 完整更新日志：**[CHANGELOG.md](https://github.com/Kianuni/Erosion-CN/blob/main/CHANGELOG.md)** · User Guide / 使用指南：**[USAGE_GUIDE.md](https://github.com/Kianuni/Erosion-CN/blob/main/USAGE_GUIDE.md)**\n\n---\n\n### Install & Checksum / 下载安装与校验\n\n- **SideStore / AltStore / Feather Official Source / 官方更新源**：`https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json` *(auto-synced by CI after release / 发版后由 GitHub Actions 自动同步)*\n- **IPA Asset / 安装包文件**：`Erosion_v1.0.10_Bilingual.ipa` (`7,106,333` bytes; preserve `App Group` entitlements when signing)\n- **SHA-256**：`18e6a48f83df28460c5fa6b8111f90d596559f0204c9764311abf58bfe00b18c`",
-          "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.10/Erosion_v1.0.10_Bilingual.ipa",
-          "size": 7106333,
+          "version": "1.0.11",
+          "date": "2026-12-16T03:08:01Z",
+          "localizedDescription": "## Erosion-CN v1.0.11 (Build 36)\n\n> [!IMPORTANT]\n> **System Compatibility / 系统兼容性提示**  \n> - **Supported / 完整支持**：`iOS / iPadOS 27.0 – 27.2.1` and `27.3 beta 1` (`24C503*`).  \n> - **Patched / 已封堵**：Apple patched `worse_query` starting in **`iOS 27.3 beta 2` (`24C5049d+`)**. Do **NOT** update past `27.3 beta 1` if you rely on Erosion-CN.\n\n---\n\n### What's New / 更新内容\n\n1. **Streamlined Main UI Footers & Removed Technical Jargon Clutter / 全面精简主界面分组脚注与技术副标题** *(Thanks to [@undef1ned-dev0](https://github.com/undef1ned-dev0) in [#107](https://github.com/Kianuni/Erosion-CN/issues/107))*\n   - **Trimmed Verbose Section Footers & Internal Key Subtitles / 移除长段原理脚注与内部键名副标题**：Cleaned up multi-line technical essays and internal symbol/flag names across Home, Tweaks, Settings, MobileGestalt, Lock-Screen Config, Splash Ad Blocker, Cache Cleaner, and Diagnostics views; detailed notes remain accessible on demand via each item's `(i)` info popup.\n   - **Removed `[Beta]` Prefix Clutter & Redundant Healthy-State Rows / 去除常驻测试标签与无异常占位行**：Stripped repetitive `[测试特性]` / `[测试]` prefixes across feature lists, and collapsed healthy dynamic-offset rows and permanently guarded high-risk experimental toggles from the main list by default (auto-surfacing on conflicts or when *Show Hidden Tweaks* is enabled; full offset calibration report moved to *Gestalt Settings → View Dynamic Cache Offsets*), while preserving 100% of hardware guardrails and bilingual EN/ZH support.\n\n> 📜 Full changelog / 完整更新日志：**[CHANGELOG.md](https://github.com/Kianuni/Erosion-CN/blob/main/CHANGELOG.md)** · User Guide / 使用指南：**[USAGE_GUIDE.md](https://github.com/Kianuni/Erosion-CN/blob/main/USAGE_GUIDE.md)**\n\n---\n\n### Install & Checksum / 下载安装与校验\n\n- **SideStore / AltStore / Feather Official Source / 官方更新源**：`https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json` *(auto-synced by CI after release / 发版后由 GitHub Actions 自动同步)*\n- **IPA Asset / 安装包文件**：`Erosion_v1.0.11_Bilingual.ipa` (`7,104,594` bytes; preserve `App Group` entitlements when signing)\n- **SHA-256**：`9cc5a40ef1ea7752cb54d08cc3ec2109b3c871985d997233ba9e406211e93a6c`",
+          "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.11/Erosion_v1.0.11_Bilingual.ipa",
+          "size": 7104594,
           "minOSVersion": "26.0"
         }
       ]
@@ -1200,12 +1200,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.7.0",
-          "buildVersion": "462",
-          "date": "2026-12-11T09:06:08Z",
-          "localizedDescription": "iGhostVT 1.7.0-462 starts the 1.7 release line with the maintenance work of 1.6.44-461: a slimmer codebase, hardened timing invariants, and more automated checks; it connects to devices on 1.7 releases.\n\n- Monotonic elapsed-time checks across the daemon, supervisors, and ZMODEM progress throttling use saturating subtraction instead of wrapping arithmetic, so a negative delta can no longer underflow.\n- Duplicated UI, daemon, CLI, and relay code paths are consolidated with all existing behavior preserved, and automated invariant and regression checks now run across builds and tests.\n- Devices on different release lines cannot connect to each other, so a device on a 1.6 release cannot connect to one on 1.7. Update the Mac app and the iPhone app together: iGhostVT on your Macs and jailbroken devices, and Ghost Remote on your iPhones and iPads.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.0-462-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.0-462.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.0-462/GhostRemote-1.7.0-462.ipa",
-          "size": 7341183,
+          "version": "1.7.2",
+          "buildVersion": "463",
+          "date": "2026-12-16T01:55:18Z",
+          "localizedDescription": "iGhostVT 1.7.2-463 speeds up remote connections, network switching, and relay throughput, updates Ghostty, and fixes remote session and settings-observer bugs; it connects to devices on any 1.7 release.\n\n- Remote connections open and restore faster over relays and away networks: hosts can park ready connections at the relay so apps connect without waiting for a callback, apps and the CLI remember per network when a host's direct address does not answer and dial the relay immediately, apps keep a spare connection ready to active hosts and send the hello a round trip sooner with TLS False Start (retrying cleanly when TLS has no secret at ready), and multiple tabs restored through the relay connect concurrently without Nagle delay on the host's loopback hop.\n- Switching networks and streaming bulk output over remote links is smoother: active tabs move promptly to a new connection after a network change and return from relay to direct when the host is reachable again, fast paths widen the output window while slow or noisy links stay responsive, and the Linux relay uses kernel zero-copy splicing for bulk bursts while holding no buffers for quiet terminals (built with Go 1.27).\n- Closing or detaching remote tabs no longer leaves stray sessions behind: the host flushes a device's final bytes when a relay leg ends so trailing detach and close messages are not lost, closes mirror tabs whose session ended before attaching, and notifies the host when a tab detaches while paused mid-move.\n- Updates `libghostty-spm` to `2.2.2026121401` (Ghostty `e92100b9`): preserves soft wraps and prompt marks across row shifts, widens emoji with skin-tone modifiers, excludes trailing punctuation from path links, stops `clear` and Cmd+K from pushing the screen into scrollback, fixes color glyph premultiplication, and releases Core Foundation objects cleanly.\n- Fixes a crash when observing settings changes from a background thread by keeping the defaults observer's read off the main actor.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.2-463-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.2-463.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.2-463/GhostRemote-1.7.2-463.ipa",
+          "size": 7453930,
           "minOSVersion": "15.0"
         }
       ]
@@ -1349,11 +1349,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.2.2",
-          "date": "2026-12-12T01:52:41Z",
-          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n> [!IMPORTANT]\n> **New engine and shader chain `1c374d88f11f`** (engine rebased on NX2Apple main): games built with 0.2.1 **must be rebuilt**.\n\n**Engine**\n- Engine patches rebased on NX2Apple main; Rust stage 3 shader chain and SPIRV-Cross ported to it.\n- Mario Kart World: no crash and no 20 s hang on quit.\n- Capture button takes a screenshot; many race and leak fixes (PSO, teardown, pads, LDN, nsz/romfs).\n\n**Games**\n- Naruto Shippuden: Ultimate Ninja Storm 4 EU (`01006CF00CF60000`) profile; the OpenGL library is built at stage 3, so one launch is enough.\n- Each game's OpenGL capture table is now bundled (OpenGL capture was off on iPhone for every game).\n- An empty provisional PSO seed list is replaced by the official one, and the app's own shader packs are no longer mistaken for an exported game on iOS (fewer first-play stutters).\n\n**App**\n- Touch layout editor in Game settings (move and resize each group, per game or for all).\n- Saves: import a JKSV save from the game page, also for a game never launched.\n- \"Send logs\" (was \"Send AIR report\"): the whole scrubbed logs zip is attached.\n- Controls, display, HDR and game language rows shown only for the games that offer them.\n- Errors say why instead of failing silently (NAS, saves, `.p12`, notifications, deletes, sources).\n- NAS redownload for built games whose local file is missing; SFTP / Files folders read two levels deep.\n\n**Fixes** from several bug-hunt passes across pipeline, VFS, shader, SFTP, LAN, OTA, signing, CLI and scripts (see #40).\n\n**Known limits**\n- This IPA was built on the maintainer's Mac (Xcode 27) from `main` and the pinned engine inputs: the GitHub build job does not compile the app with the runner's Xcode 26.6 yet.\n- Nothing in this release has been played on an iPhone from this exact build before publishing.",
-          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.2/iBuilder-0.2.2.ipa",
-          "size": 82491718,
+          "version": "0.2.3",
+          "date": "2026-12-16T01:49:16Z",
+          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n> [!IMPORTANT]\n> **New engine and shader chain `802d58183c87`**: games built with 0.2.2 **must be rebuilt** once. Saves are kept.\n\n**Engine**\n- Engine moved to nxnative `c0c465fa` and NX2Apple `main` `65e00769`.\n- OpenGL and Vulkan games keep their compiled pipelines from one launch to the next.\n- Opt-in settings: sharper textures, display filters, frame pacing, MetalFX, GPU memory savers.\n\n**Games**\n- **32-bit games, experimental**: the app now tries them and tells you so. They may not start, or may stop while you play.\n- Built-in Oodle and LZ5 decoders: the shaders of games that use these formats are read without your signing certificate. The game's own decoder stays as a fallback.\n- More shader archive formats and more game profiles (677 bundled).\n- Shader packs over 16 GiB (#36).\n\n**App**\n- **Nine languages**: German, Italian, Japanese, Korean and Brazilian Portuguese join English, French, Spanish and Simplified Chinese.\n- Search in Settings.\n- Interface texts reviewed, and many fixes across the app, the pipeline and the shader tools (see #45).\n\n**Under the hood**\n- Updated libraries, among them the SFTP client used for a NAS (see #45 and #47).\n\n**Known limits**\n- Nothing in this release has been played on an iPhone from this exact build before publishing.\n- The updated SFTP client was checked by its tests, not against a real NAS.\n- This IPA was built on the maintainer's Mac (Xcode 27): the GitHub build job does not compile the app with the runner's Xcode 26.6 yet.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
+          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.3/iBuilder-0.2.3.ipa",
+          "size": 112720085,
           "minOSVersion": "26.0"
         }
       ]
@@ -1425,11 +1425,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.3.1",
-          "date": "2026-09-18T23:43:28Z",
-          "localizedDescription": "Hey everyone,\r\nSorry for not working on or updating this app in a while, but this release fixes the -80045 sign in issue and other bugs!",
-          "downloadURL": "https://github.com/NexSideloading/iRAM-Plus/releases/download/v1.3.1/iRAM-Plus.ipa",
-          "size": 4562979,
+          "version": "1.3.2",
+          "date": "2026-12-16T03:06:50Z",
+          "localizedDescription": "- Bug fixes & improvements",
+          "downloadURL": "https://github.com/NexSideloading/iRAM-Plus/releases/download/v1.3.2/iRAM-Plus.ipa",
+          "size": 4678509,
           "minOSVersion": "16.0"
         }
       ]
@@ -1549,11 +1549,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.19.4",
-          "date": "2026-12-14T16:51:35Z",
-          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.19.4+121-g6479c54d716b",
-          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.19.4%2B121-g6479c54d716b/Jellume-1.19.4-ios-unsigned.ipa",
-          "size": 22231269,
+          "version": "1.20.1",
+          "date": "2026-12-15T15:28:25Z",
+          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.20.1+126-g54e958f77290",
+          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.20.1%2B126-g54e958f77290/Jellume-1.20.1-ios-unsigned.ipa",
+          "size": 22257517,
           "minOSVersion": "15.0"
         }
       ]
@@ -1702,11 +1702,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.78",
-          "date": "2026-12-14T16:46:20Z",
-          "localizedDescription": "### 新功能\n\n- 补帧（Beta，默认关）：在 设置 › 画面与音轨 › 画质增强 里打开，iOS 26 起才有这个开关。\n  - 24、25、30 帧的视频补到 48–60 帧，App 内核和系统内核都能用。\n  - 直播、HDR、超过 1080P 或 30 帧的视频、倍速、画中画、隔空播放、低电量模式和手机过热时自动不补，原因写在「播放信息」的「补帧」一行。\n  - 更耗电、更容易发热；用 App 内核时，画面和声音会一起晚约 1.5 帧。隔空播放还没实测。\n- 竖屏模式照官方：\n  - 竖着的视频在视频页点全屏，会进入竖屏模式，可以上下滑看更多视频。设置 › 详情与播放控制 › 竖屏模式 里可以关掉「竖屏视频全屏用竖屏模式播放」。\n  - 竖屏模式有自己的「播放方式」，和视频页的「播放顺序」分开。默认自动循环，和官方一样；选「自动连播」时，播完会像上滑一样翻到下一条。\n\n### 改进\n\n- 「播放顺序」默认照官方改成自动连播：合集、分 P 接着播下一个，单个视频播完出结束页（原来默认播完暂停）。自己选过的不受影响。\n- 离线缓存：下载中进度条下面显示下载速度和「已下载 / 总大小」，暂停时也显示已下载多少。\n- 空降助手接上 BilibiliSponsorBlock 的服务器列表，打开就能用（GitHub #50）：\n  - 默认「自动」，官方服务器连不上时依次换镜像。\n  - 设置 › 空降助手 › 服务器 里可以手动选服务器，能看到各台的地区和实测延迟，也可以填自定义地址。\n- AI 字幕：\n  - 生成时显示进度；没生成成功时写明原因。\n  - 充电专属视频也能生成：充过电的识别完整音频，只能试看的识别能试看的那一段。\n  - 这部分还没在真机上实测。\n- 动态卡片：主题带页面壁纸或玻璃卡片时，卡片加左右边距和圆角，露出壁纸；没装这类主题时照官方铺满屏宽。\n- 竖屏视频在视频页播完时，拉高的播放器先收回 16:9，再出结束页；点重播再展开。\n\n### 修复\n\n- 在 LiveContainer 里打开就闪退。现在可以在容器里正常使用，第一次打开时提示运行在容器环境；由于第三方库注入存在未知性，这类安装不会向轻哩上报崩溃。没在容器里时，被注入的 App 仍会在启动时退出。（还没在真的 LiveContainer 里实测，遇到问题请反馈。）\n- 播放数、粉丝数等计数四舍五入到整数：现在照官方显示一位小数，10.7万 不再显示成 11万。\n- 关掉竖屏模式后，竖屏视频全屏播完的结束页按横屏排版，两头出屏，返回、收藏、分享都看不到。\n- 短信登录：填了验证码仍提示「请先获取验证码」。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.78/LiLite-1.0.78-unsigned.ipa",
-          "size": 39962599,
+          "version": "1.0.79",
+          "date": "2026-12-15T19:03:14Z",
+          "localizedDescription": "### 新功能\n\n- 直播间弹幕点按照官方重做：\n  - 点弹幕正文，弹出面板：回复弹幕、举报弹幕、复制弹幕。\n  - 点昵称、粉丝牌或主播标签，弹出用户卡：头像、等级、粉丝牌、粉丝和关注数，下面是更多（举报、屏蔽此人的弹幕、复制、查看主页）、私信、@ 和关注；点头像或名字进主页。\n  - 点「回复 @某人」里的名字，打开被回复那个人的卡；点空白处不响应，也不再震动。\n  - iOS 26 起是液态玻璃样式。\n- 画质里加「转 HDR」一档：在 设置 › 画面与音轨 › 画质增强 打开「SDR 转 HDR」后，画质菜单里多一档「1080P60 转 HDR」这样的选项，并把它设为默认画质。播放时换成别的画质会像平常一样记住，之后按那个画质播，开关不会关；再选「转 HDR」又设回默认。只在 App 内核、屏幕支持 HDR 时出现。\n- 听视频页「最近收听」：没在播时列出听过的视频，点一下从上次的位置接着听。每个账号各一份，最多 100 条，可以左滑删除或清空；无痕模式和离线缓存不记。\n- 灵动岛和锁屏播放卡照官方：快进快退改成 15 秒，左边加星标，点一下给当前视频点赞（已经赞过不会取消）。\n\n### 改进\n\n- 视频在前台播放时也登记到控制中心和锁屏，照官方。这可能是杜比全景声的空间音频「固定」切不过去、控制中心只显示「多声道可用」的原因之一（GitHub #55）；还没在 AirPods 上实测，有问题请继续反馈。\n- 系统内核的画中画，回到 App 时自动收起，和 App 内核一样；以前小窗会一直浮在页面上。\n- 分享到微信改成「【标题】链接」，和 QQ 一样；以前只给链接，微信里的卡片没有标题。\n- 本机生成 AI 字幕时，下载音频中途断网会从断点接着下，最多重连 3 次。\n- 「卡片一镜到底」下面加了一句说明。\n\n### 修复\n\n- 竖屏视频在视频页播完、出结束页时卡死，之后被系统关掉（GitHub #54）。\n- 直播间偶尔进去没声音、要退出重进才有。\n- 直播间往上翻弹幕时，新弹幕一多，正在看的弹幕会消失、列表变空白。\n- 几个闪退：\n  - iOS 27 上首页推荐、热门列表偶发的闪退（多在刚打开 App 或从视频页返回后不久）。\n  - 用系统内核播放时偶发的闪退。\n  - App 内核播放时，音频回调偶发的闪退。\n  - 在 Mac 上运行 iPad 版时，打开视频偶发的闪退。\n  - 前两个没能在本机复现，是按崩溃报告做的修复，要看新版本上线后的数据才能确认。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.79/LiLite-1.0.79-unsigned.ipa",
+          "size": 40071096,
           "minOSVersion": "17.0"
         }
       ]
@@ -1853,11 +1853,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.0.2",
-          "date": "2026-11-02T08:03:58Z",
-          "localizedDescription": "- Improved 3DS performance\r\n- Nimbus in Artic Base now supports the latest Pretendo\r\n- Improved Home Menu performance on the Azahar core\r\n- Fixed Wii pointer behavior for affected users\r\n- Added MeloCafe Link support\r\n- iPad now supports windowed apps\r\n- Redesigned the SNES skin\r\n- Added skin fallback: iPad can use iPhone skins\r\n- Support for iPhone Duo\r\n- Fixed AirPlay not working on iOS 27 or later\r\n- Added BitBop, a new sister app to Manic EMU for retro game music\r\n- Other bug fixes and improvements",
-          "downloadURL": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.0.2/ManicEMU.v2.0.2.SideloadJIT.ipa",
-          "size": 293317769,
+          "version": "2.1.0",
+          "date": "2026-12-16T01:25:41Z",
+          "localizedDescription": "- Added PS2 support\r\n  · RetroAchievements\r\n  · Advanced core settings\r\n  · Online Cheat Codes, resolution, and Save States\r\n- Added PSV support\r\n  · JIT support\r\n  · Advanced core settings\r\n  · Online Cheat Codes, patches, mods, and trophies\r\n- Integrated the PokeDaisy core\r\n  · A creative, powerful core with a built-in game companion\r\n  · GB, GBC, GBA, and NDS\r\n  · Dual-screen skins for GB, GBC, and GBA\r\n  · NDS adds a \"Game Companion\" settings option to switch what's shown on the secondary screen\r\n- Added watchOS support\r\n  · GB, GBA, GBC, NES, FDS, SNES, SG-1000, GG, MS, MD, and NGP/NGPC\r\n  · Game Save sync\r\n  · Screenshots, Fast Forward, Save States, and volume\r\n  · Manage watchOS games anytime from Manic EMU on iOS\r\n- Added tvOS support\r\n  · Nearly the same experience as Manic EMU on iOS\r\n  · Same platforms as iOS, except WebKit cores such as J2ME and Flash\r\n  · Two Library modes\r\n  · Transfer mode uses your iPhone or iPad as external storage: data is read from the device and written back to iOS in real time\r\n  · Local mode stores data on Apple TV\r\n  · Global navigation with Siri Remote and external controllers\r\n  · Top Shelf shortcuts for history and the Library\r\n  · Use the iOS Remote app trackpad as a pointer on 3DS, NDS, Wii, PokeDaisy, DOS, and Symbian\r\n  · Hold Select in a game to enter pointer mode and tap the screen\r\n  · Dual-screen layout like the 3DS/NDS, with an option to add a main/sub-screen layout, allowing flexible configuration of the position and size of the main and sub screens\r\n- Improved navigation with external controllers\r\n- More accurate, faster cover matching\r\n- BlastEm core for MD, 32X, MCD, MS, GG, and SG-1000\r\n- Bismuth core for NES\r\n- RomM supports hosts on Tailscale\r\n- RetroAchievements now includes built-in sounds, and you can upload your own\r\n- Delta duo skin compatible\r\n- Wii adds a simulated shaking feature\r\n- Fix the issue where Azahar save states fail\r\n- Fix crashes in the NGC/Wii JIT environment\r\n- Fix crashes caused by NGC rotation\r\n- Fix screen corruption in NDS (DeSmuME core) at higher resolutions\r\n- Fix input errors when multiple controllers are connected and used for gameplay at the same time\r\n- Fix LAN connection failures\r\n- Fix the issue where Flex skins fail to adjust the screen layout on iPhone Duo",
+          "downloadURL": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.1.0/ManicEMU.v2.1.0.SideloadJIT.ipa",
+          "size": 326348407,
           "minOSVersion": "15.0"
         }
       ]
@@ -2664,11 +2664,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "4.4.0",
-          "date": "2026-12-10T08:58:18Z",
-          "localizedDescription": "## What's new in 4.4.0\r\n\r\n### New\r\n- Added auto-connect for LocalDevVPN, so idevice installs turn it on and wait for it instead of failing\r\n- Added a custom User-Agent in Settings › Sources, plus per-source overrides, based on the idea from @miuirussia in [#40](https://github.com/faroukbmiled/RyukSign/pull/40)\r\n- Added Merge Entitlements in Signing Options\r\n- Added Notifications settings to pick which toasts show, their style, position and duration, plus a toast History\r\n- Added RyukSign Source to the recommended sources\r\n- Added a split Settings layout on iPad and the unfolded iPhone Duo\r\n- Added Premium RyukSign Sources to Settings with your premium end date and a reminder before it ends\r\n\r\n### Improvements\r\n- Improved signing on wide screens with app details and options side by side\r\n- Improved toasts to follow your accent color and swipe away more smoothly\r\n- Improved Settings by grouping source and app update options in one place\r\n- Improved premium keys: buy, find and manage them on the new RyukSign website\r\n\r\n### Fixes\r\n\r\n- Fixed downloads remembering the wrong source when the same app is in several sources\r\n- Fixed adding a source by URL sometimes not saving\r\n- Fixed item counts reading \"1 items\"\r\n- Fixed the \"Learn more\" link and some settings descriptions getting cut off\r\n\r\n\r\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.3.0...v4.4.0\r\n\r\n<sub>Built 2026-12-10 from [`fcf25e3`](https://github.com/faroukbmiled/RyukSign/commit/fcf25e37b2166bcc5e0d0d64071c9ad83d5c0871)</sub>",
-          "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.4.0/RyukSign.ipa",
-          "size": 22580668,
+          "version": "4.5.0",
+          "date": "2026-12-15T21:48:57Z",
+          "localizedDescription": "## What's new in 4.5.0\n\n### New\n\n- Added Escape Scan to check apps and tweaks for sandbox escape code, manually or before signing\n- Added review for flagged apps in batches and auto sign, without stopping the queue\n- Added an Escape Scan allow list that matches files by contents, so same-named fakes are still caught\n- Added protection against the hotd0g sandbox escape\n- Added Replace Existing Tweaks to swap tweaks from an earlier sign\n- Added Keep Recent Downloads\n- Added Menu Items to hide optional long-press actions\n- Added install history with redownload, share and certificate details\n- Added Updates First sorting to the Library\n- Added search to Activity Logs\n\n### Improvements\n\n- Improved Block Sandbox Escape against stolen tokens, hard links, clones and inode lookups\n- Improved in-app notifications with a cleaner look and a countdown ring\n\n### Fixes\n\n- Fixed re-signing adding a second copy of the sandbox escape guard and file picker fix\n- Fixed the download overlay title wrapping onto two lines\n- Fixed Activity Logs closing right after opening\n- Fixed LocalDevVPN auto-connect on newer versions\n- Fixed LocalDevVPN opening Feather instead of RyukSign\n- Fixed a freeze when deleting other versions after a batch install\n- Fixed a double spinner when signing and Show Logs not opening\n\n\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.4.0...v4.5.0\n\n<sub>Built 2026-12-15 from [`f6f94b5`](https://github.com/faroukbmiled/RyukSign/commit/f6f94b5b80af0bb6c1d8effcd0144235e2185296)</sub>",
+          "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.5.0/RyukSign.ipa",
+          "size": 22798634,
           "minOSVersion": "16.0"
         }
       ]
@@ -3319,11 +3319,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.0.4",
-          "date": "2026-12-02T13:37:32Z",
-          "localizedDescription": "知新 (ZFeed) · Android：大多数设备请下载 arm64-v8a 主包；其余 compat APK 仅供对应架构。iOS 为未签名 IPA，SideStore / AltStore 订阅源：https://github.com/mcxen/ZFeed/releases/latest/download/altstore-source.json 。校验见 SHA256SUMS.txt。\n\n<!-- Release notes generated using configuration in .github/release.yml at 0ef57326d263d5bfa67963fd9e77e9c6379b57c7 -->\n\n\n\n**Full Changelog**: https://github.com/mcxen/ZFeed/compare/v0.0.3...v0.0.4",
-          "downloadURL": "https://github.com/mcxen/ZFeed/releases/download/v0.0.4/zfeed-v0.0.4-unsigned.ipa",
-          "size": 16381006,
+          "version": "0.0.5",
+          "date": "2026-12-16T04:31:00Z",
+          "localizedDescription": "知新 (ZFeed) · Android：大多数设备请下载 arm64-v8a 主包；其余 compat APK 仅供对应架构。iOS 为未签名 IPA，SideStore / AltStore 订阅源：https://github.com/mcxen/ZFeed/releases/latest/download/altstore-source.json 。校验见 SHA256SUMS.txt。\r\n\r\n<!-- Release notes generated using configuration in .github/release.yml at ed4783888172c4a58f9d89042e692b91c5b8ba4e -->\r\n\r\n\r\n\r\n**Full Changelog**: https://github.com/mcxen/ZFeed/compare/v0.0.4...v0.0.5",
+          "downloadURL": "https://github.com/mcxen/ZFeed/releases/download/v0.0.5/zfeed-v0.0.5-unsigned.ipa",
+          "size": 16383437,
           "minOSVersion": "16.4"
         }
       ]
@@ -3346,7 +3346,7 @@
         {
           "version": "0.10.2",
           "date": "2026-12-15T06:32:09Z",
-          "localizedDescription": "### What's Changed\r\n\r\n* fix: 点赞按钮接入已有震动反馈 by @hhh2210 in https://github.com/huamurui/zhihu-minus-minus/pull/234\r\n* fix: Android 上内容操作栏改为不透明，悬浮栏里的赞同胶囊去掉中性灰底 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/214\r\n* fix: 收起问题描述后让下方内容留在原处，避免整页空白 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/215\r\n* fix: 用户主页简介按 HTML 显示可见文本，不再出现 <br/> by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/241\r\n* fix: 段落评论数以段落评论接口为准，并修正段落评论分页参数 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/242\r\n* fix: 收藏夹显示修正：已收藏状态、按钮顺序与私密标记 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/240\r\n* feat: 本地过滤可扩展到所有内容列表 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/239\r\n* feat(layout): 双栏支持展开阅读、列表当前项高亮与水平安全区适配 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/249\r\n* iOS 首页接入原生导航栏与原位搜索，退出时保留阅读位置 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/247\r\n* feat: 支持用户头像、主页 banner 及多处详情页图片查看大图与保存 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/253\r\n* feat(rich-content): 划线讨论 Sheet、跨段划线评论修复与 iOS 评论图标高清绘制 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/248\r\n* 改善 iOS 液态玻璃导航栏的进退场动画和系统返回体验(ios26+会有更多原生的交互反馈，duo 的适配应该也会好许多，好吧 ipad 首页有点怪x) by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/246\r\n* fix: 设置里把首页顶部分区和底部导航栏分开列出并加说明 by @hhh2210 in https://github.com/huamurui/zhihu-minus-minus/pull/251\r\n* 修复 Android 回答详情惯性滚动时横纵滑动切换不灵敏的问题 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/257\r\n\r\n### New Contributors\r\n* @hhh2210 made their first contribution in https://github.com/huamurui/zhihu-minus-minus/pull/234\r\n\r\n**Full Changelog**: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.1...v0.10.2",
+          "localizedDescription": "### What's Changed\r\n\r\n* fix: 点赞按钮接入已有震动反馈 by @hhh2210 in https://github.com/huamurui/zhihu-minus-minus/pull/234\r\n* fix: Android 上内容操作栏改为不透明，悬浮栏里的赞同胶囊去掉中性灰底 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/214\r\n* fix: 收起问题描述后让下方内容留在原处，避免整页空白 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/215\r\n* fix: 用户主页简介按 HTML 显示可见文本，不再出现 <br/> by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/241\r\n* fix: 段落评论数以段落评论接口为准，并修正段落评论分页参数 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/242\r\n* fix: 收藏夹显示修正：已收藏状态、按钮顺序与私密标记 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/240\r\n* feat: 本地过滤可扩展到所有内容列表 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/239\r\n* feat(layout): 双栏支持展开阅读、列表当前项高亮与水平安全区适配 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/249\r\n* iOS 首页接入原生导航栏与原位搜索，退出时保留阅读位置 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/247\r\n* feat: 支持用户头像、主页 banner 及多处详情页图片查看大图与保存 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/253\r\n* feat(rich-content): 划线讨论 Sheet、跨段划线评论修复与 iOS 评论图标高清绘制 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/248\r\n* 改善 iOS 液态玻璃导航栏的进退场动画和系统返回体验(ios26+会有更多原生的交互反馈，duo 的适配应该也会好许多，好吧 ipad 首页有点怪x) by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/246\r\n* fix: 设置里把首页顶部分区和底部导航栏分开列出并加说明 by @hhh2210 in https://github.com/huamurui/zhihu-minus-minus/pull/251\r\n* 修复 Android 回答详情惯性滚动时横纵滑动切换不灵敏的问题 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/257\r\n\r\n### New Contributors\r\n* @hhh2210 made their first contribution in https://github.com/huamurui/zhihu-minus-minus/pull/234\r\n\r\n**Full Changelog**: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.1...v0.10.2\r\n\r\n\r\n\r\nhttps://github.com/user-attachments/assets/835c21fa-3220-48a9-b20c-a86e2f6fe854",
           "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.2/zhihu-minus-minus-v0.10.2-unsigned.ipa",
           "size": 14945592,
           "minOSVersion": "15.1"
@@ -3381,6 +3381,127 @@
   ],
   "news": [
     {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 3.0.4 · 16 Dec 2026",
+      "identifier": "DouDuo-release-v3.0.4",
+      "caption": "DouDuo 3.0.4 is available.",
+      "date": "2026-12-16T05:03:28Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.0.4"
+    },
+    {
+      "appID": "com.mcxen.ZFeed",
+      "title": "ZFeed 0.0.5 · 16 Dec 2026",
+      "identifier": "ZFeed-release-v0.0.5",
+      "caption": "ZFeed 0.0.5 is available.",
+      "date": "2026-12-16T04:31:00Z",
+      "tintColor": "#F97316",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/mcxen/ZFeed/releases/tag/v0.0.5"
+    },
+    {
+      "appID": "com.jbdotparty.Erosion",
+      "title": "Erosion-CN 1.0.11 · 16 Dec 2026",
+      "identifier": "Erosion-CN-release-v1.0.11",
+      "caption": "Erosion-CN 1.0.11 is available.",
+      "date": "2026-12-16T03:08:01Z",
+      "tintColor": "#D07030",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Erosion-CN/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.11"
+    },
+    {
+      "appID": "novadev.iram-plus",
+      "title": "iRAM+ 1.3.2 · 16 Dec 2026",
+      "identifier": "iRAM+-release-v1.3.2",
+      "caption": "iRAM+ 1.3.2 is available.",
+      "date": "2026-12-16T03:06:50Z",
+      "tintColor": "#64BE7E",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iRAM-Plus/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/NexSideloading/iRAM-Plus/releases/tag/v1.3.2"
+    },
+    {
+      "appID": "wiki.qaq.GhostRemote",
+      "title": "Ghost Remote 1.7.2 · 16 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.7.2-463",
+      "caption": "Ghost Remote 1.7.2 is available.",
+      "date": "2026-12-16T01:55:18Z",
+      "tintColor": "#009051",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.2-463"
+    },
+    {
+      "appID": "dev.ibuilder.app",
+      "title": "iBuilder 0.2.3 · 16 Dec 2026",
+      "identifier": "iBuilder-release-v0.2.3",
+      "caption": "iBuilder 0.2.3 is available.",
+      "date": "2026-12-16T01:49:16Z",
+      "tintColor": "#EFB15A",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.3"
+    },
+    {
+      "appID": "com.aoshuang.manicemu",
+      "title": "ManicEMU 2.1.0 · 16 Dec 2026",
+      "identifier": "ManicEMU-release-v2.1.0",
+      "caption": "ManicEMU 2.1.0 is available.",
+      "date": "2026-12-16T01:25:41Z",
+      "tintColor": "#F0F0A0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ManicEMU/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.1.0"
+    },
+    {
+      "appID": "ryuk2.anoxclan.com",
+      "title": "RyukSign 4.5.0 · 15 Dec 2026",
+      "identifier": "RyukSign-release-v4.5.0",
+      "caption": "RyukSign 4.5.0 is available.",
+      "date": "2026-12-15T21:48:57Z",
+      "tintColor": "#7080F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.5.0"
+    },
+    {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.1.9 · 15 Dec 2026",
+      "identifier": "APP-release-3.1.9",
+      "caption": "APP 3.1.9 is available.",
+      "date": "2026-12-15T19:09:24Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.1.9"
+    },
+    {
+      "appID": "com.liuliuya.PiliNative",
+      "title": "LiLite 1.0.79 · 15 Dec 2026",
+      "identifier": "LiLite-release-v1.0.79",
+      "caption": "LiLite 1.0.79 is available.",
+      "date": "2026-12-15T19:03:14Z",
+      "tintColor": "#14C8F5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.79"
+    },
+    {
+      "appID": "app.altriayu.jellume",
+      "title": "Jellume 1.20.1 · 15 Dec 2026",
+      "identifier": "Jellume-release-direct-v1.20.1+126-g54e958f77290",
+      "caption": "Jellume 1.20.1 is available.",
+      "date": "2026-12-15T15:28:25Z",
+      "tintColor": "#D0E0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.20.1+126-g54e958f77290"
+    },
+    {
       "appID": "com.rayc.cilicili",
       "title": "cilicili 2.2.1 · 15 Dec 2026",
       "identifier": "cilicili-release-v2.2.1",
@@ -3401,28 +3522,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
       "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.34-release"
-    },
-    {
-      "appID": "com.jbdotparty.Erosion",
-      "title": "Erosion-CN 1.0.10 · 15 Dec 2026",
-      "identifier": "Erosion-CN-release-v1.0.10",
-      "caption": "Erosion-CN 1.0.10 is available.",
-      "date": "2026-12-15T08:44:23Z",
-      "tintColor": "#D07030",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Erosion-CN/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.10"
-    },
-    {
-      "appID": "me.rrmm.douduo",
-      "title": "DouDuo 3.0.3 · 15 Dec 2026",
-      "identifier": "DouDuo-release-v3.0.3",
-      "caption": "DouDuo 3.0.3 is available.",
-      "date": "2026-12-15T07:51:54Z",
-      "tintColor": "#FE2C55",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.0.3"
     },
     {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
@@ -3469,17 +3568,6 @@
       "url": "https://github.com/InukaAsith/TwinDesk/releases/tag/v3.3.5"
     },
     {
-      "appID": "com.pxx917144686.App",
-      "title": "APP 3.1.8 · 15 Dec 2026",
-      "identifier": "APP-release-3.1.8",
-      "caption": "APP 3.1.8 is available.",
-      "date": "2026-12-15T01:49:10Z",
-      "tintColor": "#50B080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pxx917144686/APP/releases/tag/3.1.8"
-    },
-    {
       "appID": "com.linkpass888.airbeep",
       "title": "AirBeep 3.0.8 · 15 Dec 2026",
       "identifier": "AirBeep-release-v3.0.8",
@@ -3489,6 +3577,17 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/news.webp",
       "notify": true,
       "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.8"
+    },
+    {
+      "appID": "io.github.emupc.EmuPC",
+      "title": "EmuPC 2.1 · 15 Dec 2026",
+      "identifier": "EmuPC-release-v2.1",
+      "caption": "EmuPC 2.1 is available.",
+      "date": "2026-12-15T01:09:46Z",
+      "tintColor": "#AF52DE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1"
     },
     {
       "appID": "com.dtl21.Recon-Bolt",
@@ -3511,39 +3610,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/news.webp",
       "notify": true,
       "url": "https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.3"
-    },
-    {
-      "appID": "io.github.emupc.EmuPC",
-      "title": "EmuPC 2.0.19 · 14 Dec 2026",
-      "identifier": "EmuPC-release-v2.0.19",
-      "caption": "EmuPC 2.0.19 is available.",
-      "date": "2026-12-14T23:26:36Z",
-      "tintColor": "#AF52DE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.0.19"
-    },
-    {
-      "appID": "app.altriayu.jellume",
-      "title": "Jellume 1.19.4 · 14 Dec 2026",
-      "identifier": "Jellume-release-direct-v1.19.4+121-g6479c54d716b",
-      "caption": "Jellume 1.19.4 is available.",
-      "date": "2026-12-14T16:51:35Z",
-      "tintColor": "#D0E0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.19.4+121-g6479c54d716b"
-    },
-    {
-      "appID": "com.liuliuya.PiliNative",
-      "title": "LiLite 1.0.78 · 14 Dec 2026",
-      "identifier": "LiLite-release-v1.0.78",
-      "caption": "LiLite 1.0.78 is available.",
-      "date": "2026-12-14T16:46:20Z",
-      "tintColor": "#14C8F5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.78"
     },
     {
       "appID": "com.duke486.pixez.ipad",
@@ -3667,6 +3733,17 @@
       "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa3"
     },
     {
+      "appID": "dev.bilisail.bilisail",
+      "title": "BiliSail 1.3.3 · 13 Dec 2026",
+      "identifier": "BiliSail-release-v1.3.3+3",
+      "caption": "BiliSail 1.3.3 is available.",
+      "date": "2026-12-13T17:02:43Z",
+      "tintColor": "#F06080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.3+3"
+    },
+    {
       "appID": "io.nekohasekai.screensharing",
       "title": "Open Screen Sharing 1.1.0 · 13 Dec 2026",
       "identifier": "Open Screen Sharing-release-v1.1.0",
@@ -3687,17 +3764,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi/images/news.webp",
       "notify": true,
       "url": "https://github.com/Predidit/Kazumi/releases/tag/2.5.0"
-    },
-    {
-      "appID": "dev.bilisail.bilisail",
-      "title": "BiliSail 1.3.3 · 13 Dec 2026",
-      "identifier": "BiliSail-release-v1.3.3+2",
-      "caption": "BiliSail 1.3.3 is available.",
-      "date": "2026-12-13T03:33:37Z",
-      "tintColor": "#F06080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.3+2"
     },
     {
       "appID": "com.nusanx.studio",
@@ -3810,17 +3876,6 @@
       "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.51.2"
     },
     {
-      "appID": "dev.ibuilder.app",
-      "title": "iBuilder 0.2.2 · 12 Dec 2026",
-      "identifier": "iBuilder-release-v0.2.2",
-      "caption": "iBuilder 0.2.2 is available.",
-      "date": "2026-12-12T01:52:41Z",
-      "tintColor": "#EFB15A",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.2"
-    },
-    {
       "appID": "com.hghubx.app",
       "title": "HGhubX 3.8.2 · 11 Dec 2026",
       "identifier": "HGhubX-release-v3.8.2",
@@ -3852,17 +3907,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Venera-Next/images/news.webp",
       "notify": true,
       "url": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.20.0"
-    },
-    {
-      "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.7.0 · 11 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.0-462",
-      "caption": "Ghost Remote 1.7.0 is available.",
-      "date": "2026-12-11T09:06:08Z",
-      "tintColor": "#009051",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.0-462"
     },
     {
       "appID": "com.atebits.Tweetie2",
@@ -3907,17 +3951,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQManager/images/news.webp",
       "notify": true,
       "url": "https://github.com/hseons/WQManager/releases/tag/v0.7.1"
-    },
-    {
-      "appID": "ryuk2.anoxclan.com",
-      "title": "RyukSign 4.4.0 · 10 Dec 2026",
-      "identifier": "RyukSign-release-v4.4.0",
-      "caption": "RyukSign 4.4.0 is available.",
-      "date": "2026-12-10T08:58:18Z",
-      "tintColor": "#7080F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.4.0"
     },
     {
       "appID": "com.ooiua.hongguo.ios",
@@ -4105,17 +4138,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilotLite/images/news.webp",
       "notify": true,
       "url": "https://github.com/singleton-altman/MoviePilotLite/releases/tag/release-v1.3.3-2026-12-04"
-    },
-    {
-      "appID": "com.mcxen.ZFeed",
-      "title": "ZFeed 0.0.4 · 02 Dec 2026",
-      "identifier": "ZFeed-release-v0.0.4",
-      "caption": "ZFeed 0.0.4 is available.",
-      "date": "2026-12-02T13:37:32Z",
-      "tintColor": "#F97316",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/mcxen/ZFeed/releases/tag/v0.0.4"
     },
     {
       "appID": "com.wm0104.RepoPocket",
@@ -4525,17 +4547,6 @@
       "url": "https://github.com/playportdev/playport/releases/tag/v0.5.0"
     },
     {
-      "appID": "com.aoshuang.manicemu",
-      "title": "ManicEMU 2.0.2 · 02 Nov 2026",
-      "identifier": "ManicEMU-release-v2.0.2",
-      "caption": "ManicEMU 2.0.2 is available.",
-      "date": "2026-11-02T08:03:58Z",
-      "tintColor": "#F0F0A0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ManicEMU/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.0.2"
-    },
-    {
       "appID": "com.jeetraj.tdrive",
       "title": "TDrive 3.1.9 · 02 Nov 2026",
       "identifier": "TDrive-release-v3.1.9",
@@ -4732,17 +4743,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/SceneBox/images/news.webp",
       "notify": true,
       "url": "https://github.com/donbytyqi/scenebox/releases/tag/v1.0.4"
-    },
-    {
-      "appID": "novadev.iram-plus",
-      "title": "iRAM+ 1.3.1 · 18 Sep 2026",
-      "identifier": "iRAM+-release-v1.3.1",
-      "caption": "iRAM+ 1.3.1 is available.",
-      "date": "2026-09-18T23:43:28Z",
-      "tintColor": "#64BE7E",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iRAM-Plus/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/NexSideloading/iRAM-Plus/releases/tag/v1.3.1"
     },
     {
       "appID": "app.fathom.emulator",

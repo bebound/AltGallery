@@ -20,11 +20,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "3.0.3",
-          "date": "2026-12-15T07:51:54Z",
-          "localizedDescription": "# DouDuo 3.0.3\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新功能\n- 设置：Duo 外屏时间电池显示与内外屏菜单对齐开关\n- 续火花/直播：改后台网页代发与官网双击点赞\n- 转发：点发送即关面板，后台网页代发后提示\n- 转发：原生选好友，后台网页分享框代发\n\n## 修复\n- Duo：胶囊挪动量放在忽略安全区之前，免挪过头\n- Duo：概念胶囊按极简按钮列算法对齐状态列\n- Duo：右缘胶囊对齐改读系统遮挡区并记录位置\n- Duo：展开横放右缘胶囊对齐系统状态列\n- 私信：关原生发私信，转发和发文字改回网页\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.0.3/DouDuo-3.0.3-unsigned.ipa",
-          "size": 22953725,
+          "version": "3.0.4",
+          "date": "2026-12-16T05:03:28Z",
+          "localizedDescription": "# DouDuo 3.0.4\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新功能\n- 概念模式：「更多」里加「锁横屏」，竖屏时点一下转成横屏并锁住；横屏右下角常驻解锁按钮，解锁后跟系统自动横竖屏\n- 概念模式：导航胶囊中间三格可自定义（设置 → 导航胶囊图标），推荐和更多固定；默认改为 搜索 / 信息 / 我的，直播挪进「更多」\n- 搜索：点搜索时按正在看的视频猜一个词，灰字显示在搜索框里，直接点搜索就搜它，也可以自己输入；评论区不再显示相关搜索\n- 概念模式：横屏收起导航胶囊时，播放进度画到灵动岛一圈\n- 设置：新增「省电帧率」开关，划视频的收尾动画最多 60 帧，省电少发热\n\n## 优化\n- 播放：当前视频也走边下边播，下载跟着播放进度走，不再一口气拉满整条\n- 播放：当前视频缓冲快见底时，预加载的下一条先让路，长视频播几秒就卡的情况更少\n- 播放：弹幕降到 60 帧、文字图改后台预画；画面没放大时视频直接上屏，更省电\n- 启动：读剪贴板分享链接挪到后台，打开时不再卡一秒\n- 储存空间：缓存上限默认 1GB，超了先清网页缓存，再清已下好的视频\n\n## 修复\n- 我的：切换账号后，作品和喜欢按新账号重新拉取\n- 点灵动岛回顶时，不再跳到还没起播的黑视频\n- 概念模式：横屏时弹幕键自动避开灵动岛\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.0.4/DouDuo-3.0.4-unsigned.ipa",
+          "size": 22993980,
           "minOSVersion": "26.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "me.rrmm.douduo",
-      "title": "DouDuo 3.0.3 · 15 Dec 2026",
-      "identifier": "DouDuo-release-v3.0.3",
-      "caption": "DouDuo 3.0.3 is available.",
-      "date": "2026-12-15T07:51:54Z",
+      "title": "DouDuo 3.0.4 · 16 Dec 2026",
+      "identifier": "DouDuo-release-v3.0.4",
+      "caption": "DouDuo 3.0.4 is available.",
+      "date": "2026-12-16T05:03:28Z",
       "tintColor": "#FE2C55",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.0.3"
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.0.4"
     }
   ]
 }
