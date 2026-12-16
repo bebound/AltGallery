@@ -1,0 +1,45 @@
+# altgen config for the Pikapika AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "ComicSparks/pikapika"
+
+[source]
+name = "Pikapika"
+subtitle = "Pikapika AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Pikapika"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/icon.webp"
+website = "https://github.com/ComicSparks/pikapika"
+tint_color = "#F080A0"
+
+[app]
+name = "Pikapika"
+bundle_identifier = "opensource.pikapika"
+category = "entertainment"
+developer_name = "ComicSparks"
+subtitle = "Ad-free Bika manga client for iOS and other platforms"
+description = "An easy-to-use, ad-free client for browsing Bika (哔咔) comics on Windows, macOS, Linux, Android, and iOS. It supports downloads, offline reading, and transferring downloads between devices."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/images/categories_screen.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/images/comic_list.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/images/download_list_screen.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/images/reader.webp",
+]
+tint_color = "#F080A0"
+min_os_version = "13.0"
+
+[versions]
+include_prereleases = false
+version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): select this app's iOS IPA.
+# Match the iOS unsigned IPA; Android builds are also attached to releases.
+asset_pattern = "^pikapika-.*-ios_nosign-flutter_.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/images/news.webp"
+
+[output]
+path = "apps.json"

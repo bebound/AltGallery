@@ -335,6 +335,9 @@ Orca（智能体开发环境）的 iPhone 客户端——与智能体对话、�
 ### <img src="apps/Orchard/icon.webp" alt="Orchard icon" width="24" align="top"> <a href="https://github.com/MakrSas/orchard-ios">Orchard</a>
 在 iPhone 应用里运行 Apple Silicon macOS Ventura——通过 Apple 自有链路启动真实 arm64 客户机，经由 Metal 绘制。
 
+### <img src="apps/Pikapika/icon.webp" alt="Pikapika icon" width="24" align="top"> <a href="https://github.com/ComicSparks/pikapika">Pikapika</a>
+适用于 iOS 等多平台的无广告哔咔漫画客户端 — 支持跨平台浏览、下载哔咔漫画，并在设备间导入和导出下载内容。
+
 ### <img src="apps/PiliPlus/icon.webp" alt="PiliPlus icon" width="24" align="top"> <a href="https://github.com/bggRGjQaUbCoE/PiliPlus">PiliPlus</a>
 使用Flutter开发的BiliBili第三方客户端。
 
