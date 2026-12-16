@@ -33,6 +33,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): each release publishes a single ipa, named VeneraNext-ios-*.ipa
 asset_pattern = "VeneraNext-ios.*\\.ipa$"
+build_version_pattern = "\\+(\\d+)\\.ipa$"
 
 [news]
 title_template = "{name} {version} · {date}"
