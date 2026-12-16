@@ -301,11 +301,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.1.9",
-          "date": "2026-12-15T19:09:24Z",
-          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2408\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8447bc59-a1c1-4d3d-be11-05ecae2bdf76\" />",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.9/APP_3.1.9.ipa",
-          "size": 75021634,
+          "version": "3.2.0",
+          "date": "2026-12-16T19:19:13Z",
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.0/APP_3.2.0.ipa",
+          "size": 75200140,
           "minOSVersion": "16.4"
         }
       ]
@@ -1200,12 +1200,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.7.2",
-          "buildVersion": "463",
-          "date": "2026-12-16T01:55:18Z",
-          "localizedDescription": "iGhostVT 1.7.2-463 speeds up remote connections, network switching, and relay throughput, updates Ghostty, and fixes remote session and settings-observer bugs; it connects to devices on any 1.7 release.\n\n- Remote connections open and restore faster over relays and away networks: hosts can park ready connections at the relay so apps connect without waiting for a callback, apps and the CLI remember per network when a host's direct address does not answer and dial the relay immediately, apps keep a spare connection ready to active hosts and send the hello a round trip sooner with TLS False Start (retrying cleanly when TLS has no secret at ready), and multiple tabs restored through the relay connect concurrently without Nagle delay on the host's loopback hop.\n- Switching networks and streaming bulk output over remote links is smoother: active tabs move promptly to a new connection after a network change and return from relay to direct when the host is reachable again, fast paths widen the output window while slow or noisy links stay responsive, and the Linux relay uses kernel zero-copy splicing for bulk bursts while holding no buffers for quiet terminals (built with Go 1.27).\n- Closing or detaching remote tabs no longer leaves stray sessions behind: the host flushes a device's final bytes when a relay leg ends so trailing detach and close messages are not lost, closes mirror tabs whose session ended before attaching, and notifies the host when a tab detaches while paused mid-move.\n- Updates `libghostty-spm` to `2.2.2026121401` (Ghostty `e92100b9`): preserves soft wraps and prompt marks across row shifts, widens emoji with skin-tone modifiers, excludes trailing punctuation from path links, stops `clear` and Cmd+K from pushing the screen into scrollback, fixes color glyph premultiplication, and releases Core Foundation objects cleanly.\n- Fixes a crash when observing settings changes from a background thread by keeping the defaults observer's read off the main actor.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.2-463-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.2-463.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.2-463/GhostRemote-1.7.2-463.ipa",
-          "size": 7453930,
+          "version": "1.7.3",
+          "buildVersion": "464",
+          "date": "2026-12-16T19:00:49Z",
+          "localizedDescription": "iGhostVT 1.7.3-464 keeps running terminals alive across updates on Mac and jailbroken iOS/iPadOS; it connects to devices on any 1.7 release.\n\n- Updating iGhostVT no longer ends open terminals: the helpers hand off live shells, scrollback, and terminal state across an in-place binary reload, and the app reattaches each tab when it comes back. The first update that preserves sessions is the next update from 1.7.3 onward.\n- On Mac, the relaunched app asks the running helper to reload into the verified, notarized update instead of re-registering the LaunchAgent, waiting for the helper to settle before opening tabs so no stray launch tab appears and background update launches do not steal remotely held sessions.\n- On jailbroken iOS and iPadOS, package upgrades keep running shells alive — including upgrades run from inside an iGhostVT terminal — and fall back to a full daemon restart whenever no sessions are open, the launchd plist changes, or the helper cannot reload cleanly.\n- Update confirmations, CLI messages, and remote batch update dialogs reflect when a host keeps its terminals running across an update instead of warning that every session will end.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.3-464-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.3-464.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.3-464/GhostRemote-1.7.3-464.ipa",
+          "size": 7457780,
           "minOSVersion": "15.0"
         }
       ]
@@ -1349,11 +1349,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.2.3",
-          "date": "2026-12-16T01:49:16Z",
-          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n> [!IMPORTANT]\n> **New engine and shader chain `802d58183c87`**: games built with 0.2.2 **must be rebuilt** once. Saves are kept.\n\n> [!NOTE]\n> **IPA replaced on 16 December 2026** (build `202612160905`, it was `202612160138`). One fix: a shader shared by two libraries could be compiled twice at the same time. It cost a little build time and never gave a wrong result. If you installed the first file, games you already built do not need a rebuild. The new IPA is built from `b08f8496` (#51), one commit after the tag.\n\n**Engine**\n- Engine moved to nxnative `c0c465fa` and NX2Apple `main` `65e00769`.\n- OpenGL and Vulkan games keep their compiled pipelines from one launch to the next.\n- Opt-in settings: sharper textures, display filters, frame pacing, MetalFX, GPU memory savers.\n\n**Games**\n- **32-bit games, experimental**: the app now tries them and tells you so. They may not start, or may stop while you play.\n- Built-in Oodle and LZ5 decoders: the shaders of games that use these formats are read without your signing certificate. The game's own decoder stays as a fallback.\n- More shader archive formats and more game profiles (677 bundled).\n- Shader packs over 16 GiB (#36).\n\n**App**\n- **Nine languages**: German, Italian, Japanese, Korean and Brazilian Portuguese join English, French, Spanish and Simplified Chinese.\n- Search in Settings.\n- Interface texts reviewed, and many fixes across the app, the pipeline and the shader tools (see #45).\n\n**Under the hood**\n- Updated libraries, among them the SFTP client used for a NAS (see #45 and #47).\n\n**Known limits**\n- Nothing in this release has been played on an iPhone from this exact build before publishing.\n- The updated SFTP client was checked by its tests, not against a real NAS.\n- This IPA was built on the maintainer's Mac (Xcode 27): the GitHub build job does not compile the app with the runner's Xcode 26.6 yet.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
-          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.3/iBuilder-0.2.3.ipa",
-          "size": 112721224,
+          "version": "0.2.4",
+          "date": "2026-12-16T18:35:44Z",
+          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n> [!IMPORTANT]\n> **0.2.4 fixes the app closing at launch on an iPhone.** If your 0.2.3 closes as soon as you open it, install 0.2.4 **over it, without deleting the app**: deleting it would also erase your games and saves.\n\n**The launch crash, in detail**\n- **What you saw**: on an iPhone, 0.2.3 closed less than half a second after it was opened, every time. Signing it again or installing it with another tool changed nothing.\n- **Cause**: the app prepares its Settings screen as soon as it opens. That screen had grown into one very large block of nested elements, and describing it needed more than 1.2 MB of working memory (the \"stack\"). An iPhone gives about 1 MB to the part of an app that draws the screen, so iOS closed the app.\n- **Why it was missed**: the simulator used to test the app gives 8 MB, so the same build opened normally there.\n- **Fix**: the sections of Settings and of the game page are now separate, smaller blocks (`AnyView` in SwiftUI). The app opens with less than 0.4 MB. Nothing changes on screen.\n- **Check**: the app is now also tested in the simulator with the iPhone's limit, and with half of it.\n\n**Also fixed**\n- A shader shared by two libraries could be compiled twice at the same time during a build. It cost a little time and never gave a wrong result.\n\n**Do I have to rebuild my games?**\n- **From 0.2.3**: no.\n- **From 0.2.2 or older**: yes, once (new engine and shader chain `802d58183c87`). Saves are kept.\n\n---\n\n**Coming from 0.2.2? This is what 0.2.3 brought**\n\n**Engine**\n- Engine moved to nxnative `c0c465fa` and NX2Apple `main` `65e00769`.\n- OpenGL and Vulkan games keep their compiled pipelines from one launch to the next.\n- Opt-in settings: sharper textures, display filters, frame pacing, MetalFX, GPU memory savers.\n\n**Games**\n- **32-bit games, experimental**: the app now tries them and tells you so. They may not start, or may stop while you play.\n- Built-in Oodle and LZ5 decoders: the shaders of games that use these formats are read without your signing certificate. The game's own decoder stays as a fallback.\n- More shader archive formats and more game profiles (677 bundled).\n- Shader packs over 16 GiB (#36).\n\n**App**\n- **Nine languages**: German, Italian, Japanese, Korean and Brazilian Portuguese join English, French, Spanish and Simplified Chinese.\n- Search in Settings.\n- Interface texts reviewed, and many fixes across the app, the pipeline and the shader tools (see #45).\n\n**Under the hood**\n- Updated libraries, among them the SFTP client used for a NAS (see #45 and #47).\n\n**Known limits**\n- The program in this IPA is byte for byte the one that was installed and opened on an iPhone as a corrected 0.2.3; only the version number and the files generated with it differ. No game was confirmed played on it before publishing.\n- The updated SFTP client was checked by its tests, not against a real NAS.\n- This IPA was built on the maintainer's Mac (Xcode 27): the GitHub build job does not compile the app with the runner's Xcode 26.6 yet.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
+          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.4/iBuilder-0.2.4.ipa",
+          "size": 112524031,
           "minOSVersion": "26.0"
         }
       ]
@@ -1549,11 +1549,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.21.0",
-          "date": "2026-12-16T15:06:22Z",
-          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.21.0+129-g51e1e3e524a6",
-          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.21.0%2B129-g51e1e3e524a6/Jellume-1.21.0-ios-unsigned.ipa",
-          "size": 22258298,
+          "version": "1.23.0",
+          "date": "2026-12-16T17:30:10Z",
+          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.23.0+131-gd27e13a8f0e5",
+          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.23.0%2B131-gd27e13a8f0e5/Jellume-1.23.0-ios-unsigned.ipa",
+          "size": 22365599,
           "minOSVersion": "15.0"
         }
       ]
@@ -2011,11 +2011,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "4.8.0",
-          "date": "2026-12-04T23:22:24Z",
-          "localizedDescription": "# What's New in Mori 4.8.0\r\n\r\n### New Features & Enhancements\r\n\r\n* **Redesigned Home Screen**: Left-aligned header with quick Settings (top left) and History (top right) buttons, loading spinner next to the Mori title, outlined \"Media link\" input, and a bottom-left menu with a dropup for Gallery, Tools, and the Downloads bubble (red dot while downloads are active).\r\n* **Split Paste / Analyze FAB**: A single 52px Paste button when the input is empty; once a link is entered, Paste shrinks into a 40px compact button above the Analyze button.\r\n* **Rename Title (#36)**: Pencil button next to Copy Caption turns the title into an inline input (Enter/blur or ✓ to save, Esc to cancel). The new title is used for filenames (single, Download All, PDF), copy caption, and History.\r\n* **SoundCloud Support**: Direct scraper with `on.soundcloud.com` shortlink resolving, dynamic `client_id` extraction, `api-v2.soundcloud.com/resolve`, progressive MP3 first, then HLS audio merged into `.m4a` with per-segment progress.\r\n* **Weibo Support**: Direct scraper via `m.weibo.cn` (with `$render_data` fallback) for MP4 videos and multi-photo posts including retweets, plus Weibo TV (`/tv/show/<oid>`) through `h5.video.weibo.com` without login. Mori now supports **18 platforms**.\r\n* **8 Color Palettes**: Material You style palettes in Settings → Appearance (default, mint, olive, rose, ocean, lavender, amber, slate), each with light and dark previews.\r\n* **Diagnostics Page**: Platform/version/viewport summary, connection, storage and history count, active network config, native bridge status, health check for 22 endpoints (GitHub OTA plus all scrapers with S1/S2), the 10 latest errors, and a Copy diagnostics report (JSON) button.\r\n* **History Multi-Select**: Checkboxes in Edit mode with a sticky Delete (N) button to remove several items in one confirmation.\r\n* **Batch Modal Selection & Retry**: Per-item checkboxes before Download all (N), plus a Retry failed button that re-analyzes only failed links.\r\n* **Unread History Indicator**: Red dot on the History icon when a new download is saved, cleared once History is opened.\r\n* **Privacy Lock Scope**: Choose to lock Gallery & History, Gallery only, or History only.\r\n* **New Download Settings**: Clean Filename, Skip Duplicate URL, and Download Notifications toggles, plus Concurrent Downloads 10 and 20 at once.\r\n* **Android Download Notification**: Progress bar, size and speed info, silent updates, tap to open Mori, and a Cancel action that also clears the bubble and progress UI.\r\n* **Request Feature**: Report a Bug and Request Feature in About & Help can be sent through GitHub Issues or WhatsApp.\r\n\r\n### UI & Design\r\n\r\n* **Full-Screen Pages**: History, Settings, Tools, and Gallery open full screen with a Back button. Settings slides in from the left (→ back on the right), History from the right, Tools/Gallery from the bottom.\r\n* **Settings Reorganized**: 8 main items. Storage & Download split into Downloads and Storage, Diagnostics added, lists grouped with section dividers, and Hide Progress Bar moved to Downloads.\r\n* **Softer Dark Mode**: Warm charcoal palette with a new `--card-border` token, so borders no longer form bright white boxes.\r\n* **Consistent Styling**: User Guide, Choose Server, confirm dialogs, Batch modal, History buttons, Gallery toolbar, Download Bubble, update popup, and the share sheet (Quick Save) now use the Home design tokens.\r\n* **Sentence Case**: Removed ALL-CAPS styling across the UI and converted uppercase strings in 5 locales.\r\n* **Matching Skeleton**: The analyze skeleton now mirrors the real result card.\r\n* **Updated Guides**: User Guide, How to Use, and About Mori refreshed for the new layout in all 11 languages, with a warning about long (30+ minute) videos.\r\n* Removed the Show Gallery Tab and Show Tools Tab toggles.\r\n\r\n### Bug Fixes & Scraper Repairs\r\n\r\n* **TikTokIO Downloads Hanging**: Dedicated headers without `Range`, plus connect/read timeouts so stuck downloads time out and fall back.\r\n* **Instagram Routing**: Server 1 tries direct embed extraction before falling back, validates token expiry (`k_exp`), detects more URL variants (`instagr.am`, `ddinstagram.com`), and the SaveVid/SnapSave label is renamed to FastDL.\r\n* **Bandcamp Direct Extraction**: Reads `data-tralbum` straight from `*.bandcamp.com` before falling back to bandcampdownloader.app.\r\n* **History Audio Leak**: Video/audio no longer keeps playing after closing a History modal with the Back button; page swipes are blocked while a modal or the gallery viewer is open.\r\n* **History Scrolling**: Fixed cards being clipped by WebKit during fast scrolling.\r\n* **Duplicate History Items**: Items sharing the same URL can now be selected and deleted individually.\r\n* **Gallery Dialogs**: Confirm dialogs no longer appear behind the Gallery viewer.\r\n* **RTL Layout**: Fixed Arabic & Kurdish layout for the new Home, share sheet, and controls.\r\n* **Weibo Previews**: Fixed image previews on native (no proxy, Weibo Referer, base64 responses).\r\n* Fixed Video/Music Path backgrounds overriding Settings lists, dropup icons staying highlighted, and the download bubble now fills to 100% before showing Saved (✓).\r\n\r\n### Performance & Reliability\r\n\r\n* **Instant Theme Switching**: Transitions are paused while switching dark mode or palettes, so changes apply without lag.\r\n* **Live Background**: Particles no longer reset when the keyboard opens, and pointer events on inputs/buttons are ignored.\r\n* **i18n Cleanup**: Removed 26 unused keys and added new Home/Settings keys across all 11 locales.\r\n* Scrollbars are hidden globally while scrolling still works.\r\n\r\n**Full Changelog**: https://github.com/coflyn/Mori/compare/v4.7.0...v4.8.0",
-          "downloadURL": "https://github.com/coflyn/Mori/releases/download/v4.8.0/Mori-v4.8.0-iOS-Unsigned.ipa",
-          "size": 2289238,
+          "version": "4.9.0",
+          "date": "2026-12-16T23:25:27Z",
+          "localizedDescription": "# What's New in Mori 4.9.0\n\n### New Features & Enhancements\n\n* **File Sizes Before Download (#52)**: Quality buttons in the app and Quick Save show the file size when the server reports it.\n* **Facebook 1080p (#52)**: Available when the post offers it. SnapSave renders the file first, so it takes a little longer than 720p.\n* **TikTok Live Photos**: Photo posts save live photos as MP4, still slides as photos, and the sound as MP3.\n* **Reddit Galleries**: Photo galleries now download at original size.\n* **Private DNS Shortcut**: Settings → Network opens Android's network settings, where you can set Private DNS for the whole phone.\n* **Privacy Page**: [PRIVACY.md](https://github.com/coflyn/Mori/blob/main/PRIVACY.md) lists the third-party services Mori contacts.\n\n### UI & Design\n\n* **Classic Navigation Bar**: Brings back the bottom navbar and the 4.7.0 Home controls, with Paste inside the input and a full-width Analyze button. Turn it on in Settings → Look & feel.\n* **Liquid (Beta)**: A new glass style in Settings → Look & feel → Glassmorphism. With the Classic Navigation Bar on, hold the navbar to lift a water drop that follows your finger. On Android the glass edges bend what is behind them; iOS uses a plain blur.\n* **Translations**: Corrected typos, made Indonesian terms consistent, and added missing messages.\n\n### Bug Fixes & Scraper Repairs\n\n* **Reddit (#49)**: Posts are read from Reddit's own embed page, with every available resolution up to 1080p. RapidSave is now only a fallback.\n* **YouTube Server 2**: Working again after failing on every download.\n* **Compress PDF**: Shrinks only the images inside the file, so text stays selectable and links keep working. If the result would not be smaller, Mori tells you and saves nothing.\n* **Filenames**: Non-Latin and accented titles are kept, and parallel downloads with the same title no longer overwrite each other.\n* **History**: Auto-clear no longer deletes favorites. When storage is full, old download links are dropped before whole entries.\n* **Quick Save**: Uses the same folders as the app, accepts links followed by Chinese text, and respects Incognito Mode.\n* **Cancel**: Cancelling a batch or playlist no longer stops other downloads.\n* **Tools**: Compressed video and FPS results are kept when you switch to another app.\n* **Gallery**: No longer reports a file as deleted when it was not.\n\n### Performance & Reliability\n\n* **Long Downloads**: No longer stop after an hour with the screen off, and no longer crash at Android 15's background time limit.\n* **Parallel Downloads**: A finished Quick Save download no longer stops the notification of the others.\n* **Gallery**: Keeps more thumbnails between launches and scrolls without re-sorting the whole list.\n* **Request Timeout**: The setting now works on Android.\n\n### Security\n\n* Closed a share path that let another app run JavaScript inside Mori, and script injection through History thumbnails and Quick Save labels.\n* **Privacy Lock**: Fixed a bypass that let someone set a new PIN without knowing the old one. Five wrong PINs now start a timeout that doubles with each further mistake. The phone's PIN or pattern works as a fallback for fingerprint.\n\n### Removed\n\n* **Link Resolver**: It depended on third-party bypass services that kept breaking. Tools now has 11 items.\n* **DNS over HTTPS**: The setting never changed which DNS server requests used, and it sent the hostnames you opened to Google or Cloudflare. Use Private DNS instead.\n\n**Full Changelog**: https://github.com/coflyn/Mori/compare/v4.8.0...v4.9.0",
+          "downloadURL": "https://github.com/coflyn/Mori/releases/download/v4.9.0/Mori-v4.9.0-iOS-Unsigned.ipa",
+          "size": 2293453,
           "minOSVersion": "14.0"
         }
       ]
@@ -3381,6 +3381,61 @@
   ],
   "news": [
     {
+      "appID": "com.mori.downloader",
+      "title": "Mori 4.9.0 · 16 Dec 2026",
+      "identifier": "Mori-release-v4.9.0",
+      "caption": "Mori 4.9.0 is available.",
+      "date": "2026-12-16T23:25:27Z",
+      "tintColor": "#27282A",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mori/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/coflyn/Mori/releases/tag/v4.9.0"
+    },
+    {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.2.0 · 16 Dec 2026",
+      "identifier": "APP-release-3.2.0",
+      "caption": "APP 3.2.0 is available.",
+      "date": "2026-12-16T19:19:13Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.2.0"
+    },
+    {
+      "appID": "wiki.qaq.GhostRemote",
+      "title": "Ghost Remote 1.7.3 · 16 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.7.3-464",
+      "caption": "Ghost Remote 1.7.3 is available.",
+      "date": "2026-12-16T19:00:49Z",
+      "tintColor": "#009051",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.3-464"
+    },
+    {
+      "appID": "dev.ibuilder.app",
+      "title": "iBuilder 0.2.4 · 16 Dec 2026",
+      "identifier": "iBuilder-release-v0.2.4",
+      "caption": "iBuilder 0.2.4 is available.",
+      "date": "2026-12-16T18:35:44Z",
+      "tintColor": "#EFB15A",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.4"
+    },
+    {
+      "appID": "app.altriayu.jellume",
+      "title": "Jellume 1.23.0 · 16 Dec 2026",
+      "identifier": "Jellume-release-direct-v1.23.0+131-gd27e13a8f0e5",
+      "caption": "Jellume 1.23.0 is available.",
+      "date": "2026-12-16T17:30:10Z",
+      "tintColor": "#D0E0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.23.0+131-gd27e13a8f0e5"
+    },
+    {
       "appID": "com.rayc.cilicili",
       "title": "cilicili 2.2.2 · 16 Dec 2026",
       "identifier": "cilicili-release-v2.2.2",
@@ -3401,17 +3456,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/news.webp",
       "notify": true,
       "url": "https://github.com/OOIUa/hongguo-ios/releases/tag/v0.2.2"
-    },
-    {
-      "appID": "app.altriayu.jellume",
-      "title": "Jellume 1.21.0 · 16 Dec 2026",
-      "identifier": "Jellume-release-direct-v1.21.0+129-g51e1e3e524a6",
-      "caption": "Jellume 1.21.0 is available.",
-      "date": "2026-12-16T15:06:22Z",
-      "tintColor": "#D0E0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.21.0+129-g51e1e3e524a6"
     },
     {
       "appID": "com.huamu013.ZhihuMinusMinus",
@@ -3568,28 +3612,6 @@
       "url": "https://github.com/NexSideloading/iRAM-Plus/releases/tag/v1.3.2"
     },
     {
-      "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.7.2 · 16 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.2-463",
-      "caption": "Ghost Remote 1.7.2 is available.",
-      "date": "2026-12-16T01:55:18Z",
-      "tintColor": "#009051",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.2-463"
-    },
-    {
-      "appID": "dev.ibuilder.app",
-      "title": "iBuilder 0.2.3 · 16 Dec 2026",
-      "identifier": "iBuilder-release-v0.2.3",
-      "caption": "iBuilder 0.2.3 is available.",
-      "date": "2026-12-16T01:49:16Z",
-      "tintColor": "#EFB15A",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.3"
-    },
-    {
       "appID": "com.aoshuang.manicemu",
       "title": "ManicEMU 2.1.0 · 16 Dec 2026",
       "identifier": "ManicEMU-release-v2.1.0",
@@ -3610,17 +3632,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
       "notify": true,
       "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.5.0"
-    },
-    {
-      "appID": "com.pxx917144686.App",
-      "title": "APP 3.1.9 · 15 Dec 2026",
-      "identifier": "APP-release-3.1.9",
-      "caption": "APP 3.1.9 is available.",
-      "date": "2026-12-15T19:09:24Z",
-      "tintColor": "#50B080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pxx917144686/APP/releases/tag/3.1.9"
     },
     {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
@@ -4116,17 +4127,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mornye/images/news.webp",
       "notify": true,
       "url": "https://github.com/mornyeapp/Mornye/releases/tag/v5.5.1"
-    },
-    {
-      "appID": "com.mori.downloader",
-      "title": "Mori 4.8.0 · 04 Dec 2026",
-      "identifier": "Mori-release-v4.8.0",
-      "caption": "Mori 4.8.0 is available.",
-      "date": "2026-12-04T23:22:24Z",
-      "tintColor": "#27282A",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mori/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/coflyn/Mori/releases/tag/v4.8.0"
     },
     {
       "appID": "com.altman.moviepilot",

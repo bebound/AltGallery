@@ -21,12 +21,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.7.2",
-          "buildVersion": "463",
-          "date": "2026-12-16T01:55:18Z",
-          "localizedDescription": "iGhostVT 1.7.2-463 speeds up remote connections, network switching, and relay throughput, updates Ghostty, and fixes remote session and settings-observer bugs; it connects to devices on any 1.7 release.\n\n- Remote connections open and restore faster over relays and away networks: hosts can park ready connections at the relay so apps connect without waiting for a callback, apps and the CLI remember per network when a host's direct address does not answer and dial the relay immediately, apps keep a spare connection ready to active hosts and send the hello a round trip sooner with TLS False Start (retrying cleanly when TLS has no secret at ready), and multiple tabs restored through the relay connect concurrently without Nagle delay on the host's loopback hop.\n- Switching networks and streaming bulk output over remote links is smoother: active tabs move promptly to a new connection after a network change and return from relay to direct when the host is reachable again, fast paths widen the output window while slow or noisy links stay responsive, and the Linux relay uses kernel zero-copy splicing for bulk bursts while holding no buffers for quiet terminals (built with Go 1.27).\n- Closing or detaching remote tabs no longer leaves stray sessions behind: the host flushes a device's final bytes when a relay leg ends so trailing detach and close messages are not lost, closes mirror tabs whose session ended before attaching, and notifies the host when a tab detaches while paused mid-move.\n- Updates `libghostty-spm` to `2.2.2026121401` (Ghostty `e92100b9`): preserves soft wraps and prompt marks across row shifts, widens emoji with skin-tone modifiers, excludes trailing punctuation from path links, stops `clear` and Cmd+K from pushing the screen into scrollback, fixes color glyph premultiplication, and releases Core Foundation objects cleanly.\n- Fixes a crash when observing settings changes from a background thread by keeping the defaults observer's read off the main actor.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.2-463-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.2-463.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.2-463/GhostRemote-1.7.2-463.ipa",
-          "size": 7453930,
+          "version": "1.7.3",
+          "buildVersion": "464",
+          "date": "2026-12-16T19:00:49Z",
+          "localizedDescription": "iGhostVT 1.7.3-464 keeps running terminals alive across updates on Mac and jailbroken iOS/iPadOS; it connects to devices on any 1.7 release.\n\n- Updating iGhostVT no longer ends open terminals: the helpers hand off live shells, scrollback, and terminal state across an in-place binary reload, and the app reattaches each tab when it comes back. The first update that preserves sessions is the next update from 1.7.3 onward.\n- On Mac, the relaunched app asks the running helper to reload into the verified, notarized update instead of re-registering the LaunchAgent, waiting for the helper to settle before opening tabs so no stray launch tab appears and background update launches do not steal remotely held sessions.\n- On jailbroken iOS and iPadOS, package upgrades keep running shells alive — including upgrades run from inside an iGhostVT terminal — and fall back to a full daemon restart whenever no sessions are open, the launchd plist changes, or the helper cannot reload cleanly.\n- Update confirmations, CLI messages, and remote batch update dialogs reflect when a host keeps its terminals running across an update instead of warning that every session will end.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.3-464-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.3-464.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.3-464/GhostRemote-1.7.3-464.ipa",
+          "size": 7457780,
           "minOSVersion": "15.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.7.2 · 16 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.2-463",
-      "caption": "Ghost Remote 1.7.2 is available.",
-      "date": "2026-12-16T01:55:18Z",
+      "title": "Ghost Remote 1.7.3 · 16 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.7.3-464",
+      "caption": "Ghost Remote 1.7.3 is available.",
+      "date": "2026-12-16T19:00:49Z",
       "tintColor": "#009051",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
       "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.2-463"
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.3-464"
     }
   ]
 }
