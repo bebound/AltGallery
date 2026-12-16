@@ -198,11 +198,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.5.30",
-          "date": "2026-12-15T04:23:25Z",
-          "localizedDescription": "- 升级Flutter版本\r\n- 新增全局字体大小调节功能\r\n- 新增过渡动画\r\n- 新增共享元素过渡动画\r\n- 观看记录在长按删除的基础上添加单独的删除按钮",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Sle2p/AniCh/releases/download/1.5.30/anich-ios-no_sign-1.5.30.ipa",
-          "size": 25307024,
+          "version": "1.5.31",
+          "date": "2026-12-16T05:56:05Z",
+          "localizedDescription": "- 回退Flutter版本解决部分用户卡顿、闪退的问题\r\n- 修复鸿蒙平台无法保存图片的问题",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Sle2p/AniCh/releases/download/1.5.31/anich-ios-no_sign-1.5.31.ipa",
+          "size": 41666992,
           "minOSVersion": "12.0"
         }
       ]
@@ -402,11 +402,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.1.1012",
-          "date": "2026-12-14T12:09:20Z",
-          "localizedDescription": "# BCD 0.1.1012 (Beta)\n\n## ⚠️ IMPORTANT: Read Before Downloading — LocalDevVPN Users Do NOT Need This Update\n\n**This release is ONLY for users who do not have access to LocalDevVPN** (following its removal from the App Store) and need the new opt-in **WireGuard loopback** alternative.\n\n- **There are NO game fixes, engine changes, or performance improvements in 0.1.1012 compared to 0.1.1009.**\n- **If you already have LocalDevVPN installed and working, you do NOT need to download or install this update — stay on 0.1.1009.**\n- **LocalDevVPN remains the #1 recommended method** and continues to work exactly as before.\n\n---\n\nBCD 0.1.1012 adds an opt-in built-in **WireGuard loopback** JIT option for both **Built-in StikJIT** and **StikDebug** (iOS 26+ and LiveContainer with Helper Process Support) as a free App Store alternative following LocalDevVPN's removal from the App Store, and updates JIT setup and connection diagnostics so existing LocalDevVPN installations continue working unchanged.\n\n## WireGuard Loopback for JIT (Experimental, Opt-in)\n\n- **Built-in WireGuard loopback responder (`env.MADEIRA_WG_LOOPBACK = 1`, off by default).** Turn on **Settings › JIT › Local connection › WireGuard loopback (Experimental)** to use the official free App Store **WireGuard** app instead of LocalDevVPN. Existing LocalDevVPN and StikDebug users are unaffected unless they opt in.\n- **One-tap setup & minimal loopback config.** **Settings › JIT › Local connection** includes **Get WireGuard** (App Store) and **Share Loopback config** (`BCD-Loopback.conf`), which routes only `10.7.0.1/32` to `127.0.0.1:51820` without altering internet routing or system DNS.\n- **Works with both Built-in StikJIT and StikDebug (iOS 26+).**\n  - Strictly loopback-only (`127.0.0.1:51820`, powered by `boringtun 0.7.1`, BSD-3-Clause) with fast stale-session re-handshake recovery.\n  - Automatically hands off `127.0.0.1:51820` to BCD's bundled `MadeiraJITHelper` extension during Built-in JIT attach and relays the tunnel in the helper process for **StikDebug** over a loopback-only control socket, keeping the tunnel alive while debugger attachment and JIT pool allocation suspend BCD and reclaiming the port immediately after detach.\n  - Because `MadeiraJITHelper` requires iOS 26+ (or LiveContainer with Helper Process Support ready), iOS 18 StikDebug users continue using an independent local VPN app.\n- **First-tap settle polish.** Extended the WireGuard loopback probe settle window in **Test** and **Enable JIT** (up to 8 s on newly connected tunnels while iOS binds `lockdownd`, still returning in ~1 ms once ready) and included the tunnel source address in probe diagnostics.\n\n### Quick setup (WireGuard loopback)\n\n#### 1. Set up the WireGuard loopback tunnel (once)\n\n1. In BCD, open **Settings › JIT › Local connection** and turn on **WireGuard loopback (Experimental)**.\n2. Tap **Get WireGuard** to install the official free **WireGuard** app from the App Store.\n3. Tap **Share Loopback config** and import `BCD-Loopback.conf` into WireGuard.\n4. Connect the **BCD-Loopback** tunnel in WireGuard, return to BCD, and tap **Test** to confirm the local connection answers.\n\n#### 2. Enable JIT with Built-in StikJIT (iOS 26+ / LiveContainer with Helper Process Support)\n\n1. In **Settings › JIT**, select **Built-in** (or **Automatic**).\n2. Pair this device on-device (**Pair this iPhone/iPad**, iOS 27+) or import your remote pairing file (**Import a pairing file**).\n3. Tap **Check setup** to verify the device and prepare the Developer Disk Image.\n4. Tap **Enable JIT** (or press **Play** on any game). BCD's bundled helper attaches automatically—no other app opens.\n\n#### 3. Enable JIT with StikDebug (iOS 26+ / LiveContainer with Helper Process Support)\n\n1. Install **StikDebug** and import your device's pairing file into StikDebug.\n2. On devices where StikDebug does not automatically run custom scripts (such as older iOS 26 non-TXM devices), open StikDebug **Settings** and enable **Always Run Scripts**.\n3. In BCD **Settings › JIT**, select **StikDebug**, make sure **WireGuard loopback (Experimental)** is on and the **BCD-Loopback** tunnel is connected in WireGuard.\n4. Tap **Enable JIT** inside BCD (or press **Play** on a game)—do **not** launch BCD from StikDebug's own app list, so BCD's helper relays WireGuard and passes BCD's script while StikDebug attaches.\n\n> **Note:** On **iOS 18**, BCD's bundled helper cannot run, so StikDebug still requires an independent local VPN app (such as a previously installed/redownloaded LocalDevVPN).\n\n## LocalDevVPN Removal Recovery & JIT Diagnostics\n\n- **Redownload guidance instead of broken store links.** Replaced the removed LocalDevVPN App Store link in first-run setup and **Settings › JIT** with Apple's **Redownload help** instructions for users who previously downloaded LocalDevVPN under their Apple Account, while keeping one-tap **Connect LocalDevVPN** when it is already installed.\n- **Clearer JIT connection states.** Separated local route detection, short loopback **Test**, and **Check setup** (paired helper + Developer Disk Image verification) so transport checks and device verification are reported distinctly and stale network checks do not mask helper failures.\n- **Scoped legacy JIT shortcut.** Kept the legacy iOS 27 **JIT shortcut** available only on eligible installations where LocalDevVPN is installed outside LiveContainer.\n- **Third-party notices.** Bundled `boringtun 0.7.1` (`BSD-3-Clause`) and updated `THIRD-PARTY-NOTICES.md` and `LICENSES-rppairing-crates.txt`.\n\n## The November 2026 Steam client in BCD Dock (experimental)\n\n### How BCD Dock starts Steam games\n\nBCD Dock runs Valve's own Steam client library, `steamclient64.dll`, inside BCD. It uses your Steam sign-in and Valve's ownership and licence checks, provides the Steam interfaces games call, prepares per-account programs where required, and handles offline sign-in. You can enable Friends during games in **Settings › Accounts › Steam**.\n\n### Choosing a Steam client\n\n**Settings › BCD Dock › Steam client** offers three builds.\n\n- **Jan 2026** is the default. It supports Friends.\n- **Sep 2026** provides newer interfaces for games such as Grim Dawn, Hades II and Enshrouded. Choose January or November when you need Friends.\n- **Nov 2026** is the client Valve published on November 13. It supports Friends and includes `SteamUser024`, `SteamInput007`, `SteamNetworkingSockets013`, `SteamGameServer016` and `SteamMatchMakingServers003`. Auto-Tune can suggest it when a game requests a Steam interface the selected client lacks. September also supplies `SteamUtils011`.\n\nSwitching carries over installed games, saves and settings, and keeps the earlier client's folder so you can switch back. BCD Dock checks the exact client build before signing in and gives report code 30 when the file is unrecognized.\n\n### Why BCD Dock can launch games on its own\n\nThe game's Steam calls already go through Valve's client library. Launching from BCD Dock gives each game its own configuration and leaves the memory, address space and JIT capacity used by the full Steam window available to the game. BCD's library handles downloads and updates for its game library, owned DLC, beta branches, Workshop items, Steam Cloud and launch options.\n\nSteam for Windows is an optional tool for the Steam store, account and community pages, achievements, the friends list and chat outside games, and updating games installed in Steam's own library folder. It is off by default under **Settings › BCD Dock › Steam for Windows**. The Steam phone app or website also covers many of those tasks.\n\nInstall help, game reports and ideas: [BCD-Games Discord](https://discord.gg/43TmupTVug).\n\n**BCD.ipa** — installable package for AltStore Classic and SideStore.\n\n**BCD-source.tar.xz** — corresponding source and build files.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/thebcd69/bcd-games/releases/download/v0.1.1012/BCD.ipa",
-          "size": 240217760,
+          "version": "0.1.1014",
+          "date": "2026-12-16T07:59:10Z",
+          "localizedDescription": "# BCD 0.1.1014 (Beta)\n\nThis update covers the changes since **0.1.1012**. It adds an in-app aspect ratio mod installer, improves Steam Cloud save handling, and updates the game profiles and runtime paths used by Football Manager 27, Hades, NINJA GAIDEN Σ2, WARRIORS OROCHI 3 Ultimate, and other games.\n\n## Aspect ratio mods\n\n- Open **Mods › Aspect Ratio Mod** on a supported Steam game installed on the device. For entries that support automatic installation, BCD downloads the selected files on demand and verifies their SHA-256 checksums. The catalog contains 208 hosted entries and one external author download.\n- Use **Sync** on supported mods to apply changes to the game's configured resolution. **Remove** restores the files BCD backed up and removes the DLL overrides it added for that mod. Manual entries link to the relevant mod page.\n- BCD checks for conflicting files and DLL settings before applying a mod. Close the game and Steam for Windows and let downloads or file operations finish before installing, syncing, or removing one.\n\n## Arcade, controllers, and settings\n\n- On the iPhone Duo outer screen in portrait, the Arcade side rail docks in the vertical system strip below the clock and status controls. The rail scrolls when space is tight, and the current page stays in place when the rail moves.\n- Added a per-game **SDL2 controller fix (disable raw input)** under **Controls**. This lets affected SDL2 games such as Hades use XInput when their raw-input path ignores the controller.\n- The optional early XInput connection now reserves **player 1** even when the touch controller is assigned to another player. Touch input still goes to its selected player.\n- The **Smaller JIT pool** setting explains that a pool size explicitly set in **All Settings** takes priority. Fixed-address launch logs now distinguish the image size BCD measured from the address range the launch actually reserved.\n- Clarified the Direct3D capability warning on GPUs that lack Metal Tier 2 argument buffers. The Windows Desktop remains available for compatible 2D programs, launchers, and installers.\n\n## Steam Dock and Steam Cloud\n\n- Launching an installed game from Steam settings now applies its saved Dock profile through the same launch path as the Library. This covers settings that could be skipped when starting games such as **Grand Theft Auto V** and **Grand Theft Auto IV** from Steam settings.\n- Added an optional clean-exit setting for games such as **Wandering Sword** and **WITCH ON THE HOLY NIGHT**. BCD returns to the library after the game rendered, the Dock host confirms a normal exit, and the complete process list shows the game has ended.\n- Steam Cloud now rechecks the active account, game session, save location, and local file before writing a download or uploading a save. A transfer stops if its comparison goes stale. Upload on quit waits for consecutive matching save comparisons.\n- When multiple Windows profiles exist, **Balatro** follows Wine's verified roaming folder. Sync history and backups are scoped to that folder, so a new profile gets its own comparison. If BCD cannot verify the folder, it leaves the saves in place.\n- Steam library refresh failures now report the request stage, item count, and elapsed time. Steam Cloud reports when a comparison or transfer was interrupted by an account, game, or save change.\n\n## Game fixes and recommended settings\n\n| Game | Change |\n| --- | --- |\n| Football Manager 27 | Fixed two ARM64EC startup failure paths. One could deadlock during an instruction-cache flush, and the other could crash while calling a memory-copy routine. |\n| S.T.A.L.K.E.R.: Clear Sky | Retries the affected Shader Model 1.4 texture instruction compile through Shader Model 2.0. |\n| Tom Clancy's Ghost Recon Future Soldier | Corrected HLSL register selection when a shader declares bindings for more than one stage, including the tone-mapping compile failure. |\n| Mini Ninjas | Fixed invalid output values in the 32-bit D3DX9 effect compiler's failure path and added an optional Wine effect compiler for the game. |\n| Amatsutsumi | The optional source-built Direct3D 11 renderer validates a missing blend descriptor pointer and correctly handles calls that only request validation. AutoTune suggests this renderer for the matching crash. |\n| Supermarket Simulator Prologue | DXMT keeps its memory-pressure controls active when available process memory reaches zero after a valid reading. |\n| Hades | Added the SDL2 controller setting to the recommended profile. |\n| NINJA GAIDEN Σ2 (Master Collection) | Added a recommended profile with DXMT Direct3D 9 and DXVA2 for startup, rendering and video playback. |\n| WARRIORS OROCHI 3 Ultimate Definitive Edition | Added a recommended profile with DXMT Direct3D 9, DXVA2 and local Direct3D 11 texture sharing for the game's video textures. |\n\nUse **Reset to Recommended** in a game's settings to apply the current profile to an existing installation. Save any custom values you want to reuse first.\n\n## Runtime options and graphics diagnostics\n\n- Added an opt-in 16 KB host-page write trap for self-modifying 64-bit code, relevant to **Persona 5 Royal**. Separate advanced FEX options can use supported Apple CPU instructions or lower the priority of selected spin-loop threads. The optional ARM64EC fast-exit build step now applies after the new startup fixes.\n- Extended opt-in Direct3D 11 texture sharing to the local path used when a texture has no Mach port. The fix applies to the 32-bit renderer and to the source-built 64-bit renderer. BCD can select that 64-bit renderer when local sharing is enabled, and an explicit renderer choice takes priority.\n- Added opt-in 64-bit **H.264 video** and **AAC audio** decoding through VideoToolbox and AudioToolbox. A matching game profile can select the video and audio components separately.\n- Added an opt-in sparse reservation path for very large virtual address requests. It can map real memory where a game uses part of a large reservation, including the 48 GiB Unreal Engine 5 allocation pattern tracked in **PUKEY GODDESS SHOT TRICK** and **Dumpster Gang Demo**.\n- Direct3D 12 performance reporting now counts valid completed GPU timing intervals. WineMetal reports whether a failed local buffer upload lacked an allocation or a CPU mapping. That distinction helps diagnose **Path of Exile 2**.\n- BCD records when a pause overlaps iOS backgrounding, which helps separate background suspension from an in-game freeze. It also limits repeated engine messages seen in **The Great Ace Attorney Chronicles** and **Resident Evil Requiem** so the useful part of the log is easier to find.\n\n## AutoTune and compatibility\n\nI reviewed **658 logs** for this update. AutoTune has **56 new rules** and **27 revised rules**. The compatibility catalog adds **37 device reports**, bringing it to **81 device reports** alongside **90 documented game entries**. Recommended settings and compatibility data are bundled with the app.\n\nAutoTune now respects explicit swap coverage, pays closer attention to process and render activity, and distinguishes cases it can suggest a setting for from cases that need a new log. The following changes cover the affected launch signatures:\n\n- **Rendering and graphics options**. Adds targeted DXMT Direct3D 9 suggestions for **Dota Underlords** and **Stellaris**, extends the **Borderlands 2** launcher rule to **Borderlands: The Pre-Sequel**, and adds optional Direct3D 12 interface and tiled-resource suggestions for **God of War Ragnarök** and **Jurassic World Evolution 2**. **Sonic World DX** gets a Zink suggestion for its failed OpenGL context, and **Beatblock** reports its SDL3 OpenGL context failure more precisely. AutoTune now recognizes a GPU queue failure in the Windows Desktop Direct3D 11 test. The present counter tracks calls, so the visible picture needs its own check.\n- **Video and sound**. Offers the bundled ASF components for the matching **Resident Evil 2** failure when the 64-bit decoder is already enabled, and offers the video decoder for the matching **Digimon World: Next Order** failure. For **Tetris Effect: Connected**, AutoTune explains when a full JIT pool blocked audio libraries and suggests which settings to try manually. It recognizes audio activity with zero gameplay frames in the partial **Gears of War: Reloaded** log. Short audio buffer suggestions now require recorded frame presentations or time spent in the game.\n- **Memory and address-space trials**. Adds targeted guidance for **PUKEY GODDESS SHOT TRICK** and two separate **Cyberpunk 2077** reservation failures. Distinguishes a partially held fixed address range in **FINAL FANTASY RESONANCE Demo** from the oversized fixed image in **Skyrim Together Reborn** and the separate 32-bit game launch in **L.A. Noire**. It also recognizes an Ubisoft launcher that exhausted its 32-bit address windows, an EA browser address conflict, and cases where a split JIT pool was already created or where increased memory was already available.\n- **Runtime and library trials**. Adds a targeted **qwave** suggestion for **R.E.P.O.**, .NET startup guidance for **Ballionaire** and Steam and direct Epic launches of **GOALS**, and a targeted setting for **Don't Starve Together**'s imported runtime data. A separate diagnosis suggests trying a split JIT pool manually when its dedicated server runs out of code memory. **Cladun Returns: This Is Sengoku!** gets an optional Japanese code-page suggestion.\n- **Steam launch attribution**. Explains the Steam client requirement when **Left 4 Dead 2** is opened as a standalone executable, identifies a **Counter-Strike 2** launch that requested Vulkan while Vulkan was inactive, and distinguishes **Call of Duty: Black Ops** service startup timeouts from later Steam service errors, including result 55 in affected Dock launches.\n- **Installation and prerequisites**. Adds specific help for **Axiom Verge 2** (SDL2), the **FIFA 14** selector (Visual Basic 6), **Assassin's Creed III** (Ubisoft launcher library), the original **Bulletstorm** (Games for Windows Live), **Forza Motorsport 6 Apex** (matching 64-bit runtime), **Delta Force** (TenBase loader error), and the **Marvel Rivals** launcher (Windows Installer). Also improves guidance for missing 32-bit MFC, missing Bink video files in games such as **Call of Duty: World at War**, failed WebView2 installation, and a **Level Up** installer that has finished and needs a separate game launch.\n- **Crash and exit attribution**. Improves reports for **Knights of the Old Republic**, **Buffy**, **Darksiders II Deathinitive Edition**, **Far Cry 3**, **Far Cry 4**, **WWE 2K20**, **Peggle Nights**, **YOU and ME and HER: A Love Story**, and the later CBC assertion seen in **A Plague Tale: Innocence**. AutoTune distinguishes an active launcher or child, the first game fault, and errors during cleanup. It also limits historical shader-readback, page-boundary write, and early exit diagnoses to the situations they describe.\n- **Other guidance**. Refines the DirectInput callback, OpenGL, Unity video, and iPadOS pointer-lock messages so they describe the failure that was actually recorded.\n\nCompatibility and AutoTune suggestions depend on the device, launch route and settings. For a game that still fails, use **Send Log** and include the game, device, iOS version, and what happened right before it stopped.\n\n## Downloads\n\n- **BCD.ipa** is the sideload package for AltStore Classic or SideStore. BCD requires iOS or iPadOS 18 or newer.\n- **BCD-source.tar.xz** contains the corresponding source and build files. The build pipeline now uses the BCD name consistently for generated IPA artifacts, and the bundled third-party notices were updated.\n\nInstall help, game reports, and ideas are welcome in [BCD-Games on Discord](https://discord.gg/43TmupTVug).",
+          "downloadURL": "https://gh-proxy.com/https://github.com/thebcd69/bcd-games/releases/download/v0.1.1014/BCD.ipa",
+          "size": 240701010,
           "minOSVersion": "18.0"
         }
       ]
@@ -1077,11 +1077,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.2.3",
-          "date": "2026-12-14T12:46:40Z",
-          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.2.3/CHANGELOG_ZH-CN.md)\n\n### Added\n\n- **iPhone Duo & iPad adaptive display support**: supports full-screen resizing on unfolded inner displays and all orientations without triggering the unadapted compatibility prompt.\n- **Expanded Camera switches** (automatically filtered by device model and iOS version):\n  - Always-on top indicators: live physical lens aperture, manual focus position, and Dual Capture front PIP indicator.\n  - Practical switches: single shot on self-timer (disables 10-photo burst), preserve all Camera settings, night starburst mitigation, C2PA provenance capture, orientation guide overlay, mute video recording audio, and alternate Camera UI layout.\n  - Advanced overrides: Personal Photographer mode (iOS 27+), plus Smart Framing, Cinematic audio mixing, TrueVideo, and Ultra Wide/Telephoto Night mode on older models.\n- **Four new System Tweaks groups** (all with in-place backups and one-tap restore):\n  - **Display**: high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays.\n  - **Safari**: unlimited tabs (removes the 500-tab limit) and built-in automatic dark mode for web pages (iOS 27+).\n  - **Clipboard**: disable Universal Clipboard while keeping Handoff, announce all silent background pastes, and play a sound on paste.\n  - **Accessibility**: hide the Back Tap confirmation banner, enhanced percussion/vocals in Music Haptics, and AssistiveTouch bubble mode.\n\n### Fixed\n\n- Fixed Call Tones silencing failing on iOS 27 devices where `StopDisclosure.caf` is absent or replaced by a directory.\n- Fixed preference backup permission errors when saving System Tweaks or Camera switches on some systems.\n- Fixed \"Dual front & rear video\" resetting after a force restart.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/Facet/releases/download/v0.2.3/Facet_0.2.3.ipa",
-          "size": 1597951,
+          "version": "0.2.5",
+          "date": "2026-12-16T08:44:08Z",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.2.5/CHANGELOG_ZH-CN.md)\n\n### Improved\n\n- **Auto-activate Sandbox Token**: Opening **About → Sandbox Token (blobswap)** now automatically activates and refreshes the transferable sandbox-extension token in the background once per session (without overwriting your clipboard or showing a popup), so you don't need to tap Activate every time you revisit the page.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/Facet/releases/download/v0.2.5/Facet_0.2.5.ipa",
+          "size": 1621341,
           "minOSVersion": "16.0"
         }
       ]
@@ -1351,9 +1351,9 @@
         {
           "version": "0.2.3",
           "date": "2026-12-16T01:49:16Z",
-          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n> [!IMPORTANT]\n> **New engine and shader chain `802d58183c87`**: games built with 0.2.2 **must be rebuilt** once. Saves are kept.\n\n**Engine**\n- Engine moved to nxnative `c0c465fa` and NX2Apple `main` `65e00769`.\n- OpenGL and Vulkan games keep their compiled pipelines from one launch to the next.\n- Opt-in settings: sharper textures, display filters, frame pacing, MetalFX, GPU memory savers.\n\n**Games**\n- **32-bit games, experimental**: the app now tries them and tells you so. They may not start, or may stop while you play.\n- Built-in Oodle and LZ5 decoders: the shaders of games that use these formats are read without your signing certificate. The game's own decoder stays as a fallback.\n- More shader archive formats and more game profiles (677 bundled).\n- Shader packs over 16 GiB (#36).\n\n**App**\n- **Nine languages**: German, Italian, Japanese, Korean and Brazilian Portuguese join English, French, Spanish and Simplified Chinese.\n- Search in Settings.\n- Interface texts reviewed, and many fixes across the app, the pipeline and the shader tools (see #45).\n\n**Under the hood**\n- Updated libraries, among them the SFTP client used for a NAS (see #45 and #47).\n\n**Known limits**\n- Nothing in this release has been played on an iPhone from this exact build before publishing.\n- The updated SFTP client was checked by its tests, not against a real NAS.\n- This IPA was built on the maintainer's Mac (Xcode 27): the GitHub build job does not compile the app with the runner's Xcode 26.6 yet.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
+          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n> [!IMPORTANT]\n> **New engine and shader chain `802d58183c87`**: games built with 0.2.2 **must be rebuilt** once. Saves are kept.\n\n> [!NOTE]\n> **IPA replaced on 16 December 2026** (build `202612160905`, it was `202612160138`). One fix: a shader shared by two libraries could be compiled twice at the same time. It cost a little build time and never gave a wrong result. If you installed the first file, games you already built do not need a rebuild. The new IPA is built from `b08f8496` (#51), one commit after the tag.\n\n**Engine**\n- Engine moved to nxnative `c0c465fa` and NX2Apple `main` `65e00769`.\n- OpenGL and Vulkan games keep their compiled pipelines from one launch to the next.\n- Opt-in settings: sharper textures, display filters, frame pacing, MetalFX, GPU memory savers.\n\n**Games**\n- **32-bit games, experimental**: the app now tries them and tells you so. They may not start, or may stop while you play.\n- Built-in Oodle and LZ5 decoders: the shaders of games that use these formats are read without your signing certificate. The game's own decoder stays as a fallback.\n- More shader archive formats and more game profiles (677 bundled).\n- Shader packs over 16 GiB (#36).\n\n**App**\n- **Nine languages**: German, Italian, Japanese, Korean and Brazilian Portuguese join English, French, Spanish and Simplified Chinese.\n- Search in Settings.\n- Interface texts reviewed, and many fixes across the app, the pipeline and the shader tools (see #45).\n\n**Under the hood**\n- Updated libraries, among them the SFTP client used for a NAS (see #45 and #47).\n\n**Known limits**\n- Nothing in this release has been played on an iPhone from this exact build before publishing.\n- The updated SFTP client was checked by its tests, not against a real NAS.\n- This IPA was built on the maintainer's Mac (Xcode 27): the GitHub build job does not compile the app with the runner's Xcode 26.6 yet.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
           "downloadURL": "https://gh-proxy.com/https://github.com/Absenti/iBuilder/releases/download/v0.2.3/iBuilder-0.2.3.ipa",
-          "size": 112720085,
+          "size": 112721224,
           "minOSVersion": "26.0"
         }
       ]
@@ -1522,12 +1522,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.34",
-          "buildVersion": "35",
-          "date": "2026-12-15T12:42:01Z",
-          "localizedDescription": "### 更新内容\n\n- **iOS 26/27 顶栏与原生液态玻璃底栏同步修复**：\n  - 修复 `HomeTabBarScrollBinder` / `TopBarScrollCollapseObserver` 重绑滚动视图时状态归零失步导致顶栏偶发卡死隐藏的问题，并将上滑展开阈值对齐原生底栏、增加停滚自动吸附与全链路底栏展开联动（二级页返回、点击收起态 Dock、音乐迷你条展开、回顶等均同步展开顶栏）。\n  - 消除 iOS 26/27 透明安全区占位触发的系统 `UIScrollEdgeEffect` 雾化横带（修复播放音乐时迷你条与底栏之间的发白截断条及顶栏收起后的状态栏模糊重影），并动态提升带音乐/听书迷你条时的底部可滚留白。\n- **插件详情二级列表真分页与上限放开（iOS / Android / Desktop）**：\n  - 将 `detail({ mode: \"list\", items })` 单页条目上限由写死的 `120` 条放宽至 `2000` 条，解决超 120 部作品的合集/标签详情被截断的问题。\n  - 新增真分页支持：请求透传 `page` 与可选游标 `cursor`，返回解析 `hasMore`、`total` / `totalCount`、`nextPage` 与 `nextCursor` / `cursor`，跨页自动去重并内置零新增防死循环保护；旧插件 100% 向后兼容。\n  - 详情页「作品列表」新增触底自动加载更多、加载进度角标（`已加载 M / 共 N 部`）、失败重试与手动「加载更多」交互。\n- **全三端架构瘦身：移除 TVBox 与苹果 CMS / 采集站支持（iOS / Android / Desktop）**：\n  - 完整移除 TVBox（含内置 Python / Spider / Web 嗅探运行时、点播与配置页）及苹果 CMS（MacCMS / 采集站）遗留代码与构建依赖，聚焦原生 `idj1` 插件生态并缩减包体积。\n  - 保留旧版历史记录、收藏及云同步备份的向后解码兼容，确保老用户平滑升级不丢失数据。\n\n---\n- **iOS**：包内版本 1.0.34 build 35（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.34-android（versionCode 134）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：ed0a6bb306088ab73caade76d53acfa3980d131b\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49536473303",
-          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.34-release/STV-1.0.34b35-unsigned.ipa",
-          "size": 55438470,
+          "version": "1.0.35",
+          "buildVersion": "36",
+          "date": "2026-12-16T09:15:43Z",
+          "localizedDescription": "### 更新内容\n\n- **全三端原生支持 `type: \"live\"` 直播插件（iOS / Android 含 TV / Desktop）**：\n  - 将已启用的 `type: \"live\"` 插件纳入首页来源、发现/分类、搜索及 Android TV 片源与分组，同时排除出点播「换源」流程。\n  - 兼容带完整 `detail` 频道列表与省略 `detail` 直出播放的直播插件；播放直播插件时自动进入直播态（锁定 `1.0×` 倍速、禁用自动连播队列/跳过片头/断点续播与进度条，保留频道抽屉与线路切换）。\n- **三端滑动卡顿专项优化与 iOS 26/27 底栏返回修复**：\n  - 修复 iOS 26/27 滚动收起原生液态玻璃底栏后进入二级页返回、底栏展开卡死不再随滚动收起的问题（返回稳定后与首次触控自动重装 `tabBarMinimizeBehavior` 并重绑纵向 `UIScrollView`）。\n  - iOS 隔离 `HomeView` 顶栏收起状态、修复 KVO 异步回弹竞态、拆分后台听书/歌词时钟避免打断根树、移除短剧切集主线程 `drawHierarchy` 与重复 `AVAudioSession` IPC、限制插件封面反条纹并发；Android 消除双层全屏离屏玻璃捕获并补齐 Coil 磁盘缓存、反条纹下采样与 Compose 稳定模型配置；PC 端拆分 `MaterialApp` 主题与高频媒体进度通知，全站封面补齐 DPR `cacheWidth` 与模糊隔离。\n- **短剧无缝连播队列与连续虚拟弹幕舞台（三端）**：\n  - 播放层接入原生队列（iOS `AVQueuePlayer` + MPV `prefetch-playlist`、Android Media3 Playlist、PC `media_kit` Playlist），自动连播与预缓冲切集消除黑屏遮罩与重建停顿，完整保留上下滑切集、画中画与单集进度条。\n  - 弹幕层切集不再卸载舞台，新增下一集弹幕预取与首屏第 1 页流式下发，并在自动连播跨集时维持连续虚拟舞台时钟与轨道顺接，彻底消除弹幕闪断。\n- **自定义底部栏 / 侧栏排序与命名 + Sync v2 同步（三端）**：\n  - 支持自由排序、自定义名称与恢复默认（iOS 底栏、Android 手机底栏/平板侧栏/TV 侧栏、PC 左侧悬浮栏），通过 Sync v2 `portable.homePrefs`（`bottomTabOrder` / `bottomTabLabels`）跨端三方合并同步，并修复 iOS 非原生/涂鸦底栏图标错位问题。\n- **音乐搜索扩容分页与全端本机歌单管理（三端）**：\n  - 音乐聚合搜索单源单页上限由 18/20 提升至 50、移除 UI 30 条硬截断、兼容 `items`/`songs`/`list`/`data` 多字段解析，补齐真分页「加载更多」、显式「搜索」按钮、多源筛选与 0 结果清晰空态。\n  - 补齐 iOS 本机歌单删除/重命名/移除单曲 UI 入口、Android 二次确认与详情管理，并为 PC 端新增完整的本机自建/克隆/重命名/删除歌单与 Sync v2 同步支持。\n- **PC 端核心功能补齐与 Android/PC 订阅自动更新**：\n  - PC 端补齐多季排序与详情海报栏、播放内切季与三级「播完连刷推荐」、订阅 6 小时自动更新/6 路并发刷新/目录浏览挑装与 `update.url` 可更新检查、字幕与音轨切换、`跳过片头`、弹幕防挡字幕、定时关闭、画面适应/铺满、技术信息 HUD、Rust `HLSAdFilter` 切片去广告、WebDAV 自动同步与完整上传/拉取/测试/清除管理、外观「跟随系统」、小说阅读器样式设置，并修复设置页重复弹幕字号滑块。\n  - Android 端同步补齐插件订阅源 6 小时静默自动更新与顶部开关。\n\n---\n- **iOS**：包内版本 1.0.35 build 36（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.35-android（versionCode 135）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：f48483c4865608c2c67b2ca08365167354a44ddb\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49754210888",
+          "downloadURL": "https://gh-proxy.com/https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.35-release/STV-1.0.35b36-unsigned.ipa",
+          "size": 55745077,
           "minOSVersion": "16.0"
         }
       ]
@@ -1602,11 +1602,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.1.10",
-          "date": "2026-12-12T07:24:26Z",
-          "localizedDescription": "### 新增\n\n- 播放设置新增「手势设置」分组：双击快进/快退时长、双击播放/暂停、长按倍速播放、横向滑动调整进度、竖向滑动调音量和亮度都能单独开关，快进与倍速还多一个「关闭」档。默认行为不变，这些开关一并进入设置备份\n- 支持用 POST 等方式取播放列表的站点：这类 m3u8 拿不到可重放的地址，改为把内容存成临时列表再播放，起播和下载都能走通；规则 API 级别提升到 10\n- 下载分片改走后台会话：退到后台或锁屏时下载继续，单片停滞 60 秒才判超时重试\n\n### 优化\n\n- 播放页的弹幕设置、弹幕检索、投屏、一起看、播放信息改成右侧滑入的深色玻璃抽屉，与选集面板同一套观感；关闭按钮统一成右上角的 X，打开弹幕设置和弹幕检索不再自动暂停\n- 播放信息里的媒体地址移到顶部，点击即可复制\n- 弹幕输入改到键盘上方的附件栏，键盘弹起时画面不再缩小、不再被挤矮\n- 定时关闭到点后暂停并退出播放页，不再留在页面上\n- 推荐页刷新改成跟随季度和事件：热门番组每次冷启动拉一次最新清单，本季新番、综合排名与收藏榜进入新季度才重拉，不再按固定天数过期\n- 骨架屏只呼吸一次，并响应「减弱动态效果」，不再无限循环\n- 加载提示整块加阴影，纯白画面上也看得清\n- 轮播卡片的占位比例改回 2:3，与货架瓷砖一致\n- 横屏进出全屏改为点下立刻按目标尺寸重建一次，画面跟着转场连续放大，不再等转场落定后才跳一下\n- 推荐页货架封面改为延伸到右侧竖栏下方，不再在竖栏前被截断\n\n### 修复\n\n- 修复转屏那一下误判卡住、误报正在跳转而闪加载圈：现在要连续几拍异常才亮圈，真实卡顿仍会提示\n- 修复本地视频显示虚假的下载网速\n- 修复已播与总集数把 OP/ED/SP 也算进去：时间表卡片、番剧详情页和收藏库统一只数本篇\n- 修复截屏闪光一直没真正显示出来\n- 修复锁上画面后解锁按钮只闪一下就消失：现在单独浮现 1.2 秒，点画面重新计满\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n**交流群：** <https://t.me/kazumiswift>",
-          "downloadURL": "https://gh-proxy.com/https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.10/Kazumi_ios_v3.1.10_no_sign.ipa",
-          "size": 21486513,
+          "version": "3.2.0",
+          "date": "2026-12-16T09:38:22Z",
+          "localizedDescription": "### 新增\n\n- Bangumi 加速拆成三项独立选线路：番剧条目（直连 / kazumi.fyi / agm.lat / chii.sarl）、时间表与榜单（直连 / kazumi.fyi）、搜索（直连 / agm.lat / chii.sarl），展开菜单显示各线路延迟。搜索、收藏榜与综合排名现在可以走公益镜像，默认 agm.lat；评论、开启 NSFW 后的搜索、受限条目与收藏同步仍直连官方\n- 强调色新增 11 种 iOS 系统配色（系统蓝、系统绿、系统靛蓝等）\n\n### 优化\n\n- 推荐页缓存跨线路兜底：换镜像或镜像拉不到时先用已有缓存顶上，不再整行消失；拉取失败时顶部横幅报错并可重新加载，提示更换镜像或检查网络\n- 加速菜单 60 秒内重复展开复用上次延迟结果，不再每次都发探测请求\n- 引导的欢迎与完成两屏重排为 iOS 原生欢迎页样式\n- 配色卡片三块改成实际在用的颜色：深色外观强调色、强调色淡底、浅色外观强调色\n\n### 修复\n\n- 修复菜单式按钮（如应用主题）切深浅色不实时变色、要退出重进才变\n- 修复深色模式下多处按钮白字盖浅色背景看不清\n- Bangumi 返回 403 时显示服务端给出的具体原因（如邮箱未验证），不再一律提示令牌被拒绝\n- 弹幕时钟硬对齐阈值随播放倍速缩放，倍速播放时弹幕不再频繁跳变对齐\n- 远程 m3u8 清单预取兼容 brotli / zstd 压缩，清单被压缩的站点也能正常起播\n- 规则站点的 Set-Cookie 正确回存，cookie 过期与删除按响应处理，登录态不再莫名丢失\n- 离线播放进度条的缓冲段直接画满\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n- 评论仍直连官方，官方域名不可达时评论加载不了\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n**交流群：** <https://t.me/kazumiswift>",
+          "downloadURL": "https://gh-proxy.com/https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.2.0/Kazumi_ios_v3.2.0_no_sign.ipa",
+          "size": 20629713,
           "minOSVersion": "26.0"
         }
       ]
@@ -1702,11 +1702,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.79",
-          "date": "2026-12-15T19:03:14Z",
-          "localizedDescription": "### 新功能\n\n- 直播间弹幕点按照官方重做：\n  - 点弹幕正文，弹出面板：回复弹幕、举报弹幕、复制弹幕。\n  - 点昵称、粉丝牌或主播标签，弹出用户卡：头像、等级、粉丝牌、粉丝和关注数，下面是更多（举报、屏蔽此人的弹幕、复制、查看主页）、私信、@ 和关注；点头像或名字进主页。\n  - 点「回复 @某人」里的名字，打开被回复那个人的卡；点空白处不响应，也不再震动。\n  - iOS 26 起是液态玻璃样式。\n- 画质里加「转 HDR」一档：在 设置 › 画面与音轨 › 画质增强 打开「SDR 转 HDR」后，画质菜单里多一档「1080P60 转 HDR」这样的选项，并把它设为默认画质。播放时换成别的画质会像平常一样记住，之后按那个画质播，开关不会关；再选「转 HDR」又设回默认。只在 App 内核、屏幕支持 HDR 时出现。\n- 听视频页「最近收听」：没在播时列出听过的视频，点一下从上次的位置接着听。每个账号各一份，最多 100 条，可以左滑删除或清空；无痕模式和离线缓存不记。\n- 灵动岛和锁屏播放卡照官方：快进快退改成 15 秒，左边加星标，点一下给当前视频点赞（已经赞过不会取消）。\n\n### 改进\n\n- 视频在前台播放时也登记到控制中心和锁屏，照官方。这可能是杜比全景声的空间音频「固定」切不过去、控制中心只显示「多声道可用」的原因之一（GitHub #55）；还没在 AirPods 上实测，有问题请继续反馈。\n- 系统内核的画中画，回到 App 时自动收起，和 App 内核一样；以前小窗会一直浮在页面上。\n- 分享到微信改成「【标题】链接」，和 QQ 一样；以前只给链接，微信里的卡片没有标题。\n- 本机生成 AI 字幕时，下载音频中途断网会从断点接着下，最多重连 3 次。\n- 「卡片一镜到底」下面加了一句说明。\n\n### 修复\n\n- 竖屏视频在视频页播完、出结束页时卡死，之后被系统关掉（GitHub #54）。\n- 直播间偶尔进去没声音、要退出重进才有。\n- 直播间往上翻弹幕时，新弹幕一多，正在看的弹幕会消失、列表变空白。\n- 几个闪退：\n  - iOS 27 上首页推荐、热门列表偶发的闪退（多在刚打开 App 或从视频页返回后不久）。\n  - 用系统内核播放时偶发的闪退。\n  - App 内核播放时，音频回调偶发的闪退。\n  - 在 Mac 上运行 iPad 版时，打开视频偶发的闪退。\n  - 前两个没能在本机复现，是按崩溃报告做的修复，要看新版本上线后的数据才能确认。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.79/LiLite-1.0.79-unsigned.ipa",
-          "size": 40071096,
+          "version": "1.0.80",
+          "date": "2026-12-16T09:35:29Z",
+          "localizedDescription": "### 新功能\n\n- 首页 ASMR 频道（默认不显示，在 设置 › 外观与布局 › 导航布局 › 首页频道 里添加）：\n  - 顶上是「全部收听」「随机」「定时关闭」和频道内搜索（搜 UP 主、触发音）；定时关闭开着时按钮上显示剩余时间。\n  - 按触发音分类：推荐、助眠、耳语、敲击、口腔音、采耳、按摩、翻书、心跳、情景、白噪音；可按综合、最多播放、最新发布、最多收藏排序，按时长筛选。\n  - 自动去掉和 ASMR 无关的视频（游戏实况、翻唱、测评之类），充电专属（只能试听）的不显示。\n  - 点一下视频，就以听视频的方式从这一条开始连着听当前列表，锁屏也不停；正在听的那条封面角上显示「收听中」。长按或 ⋮ 菜单里可以「看视频」「加入待播」。\n  - iPad 和 iPhone Duo 展开时按首页推荐那样的卡片排列。\n\n### 改进\n\n- 听视频起播更快：从头播时音频的索引和开头一次取回；在 Wi-Fi 下会预先取好前后各一个，切过去基本不用等（走流量、低数据模式不预取）。手机 Wi-Fi 实测点下到出声：视频页切听视频约 0.6–0.9 秒，自动连播到下一 P 约 0.5 秒。\n- 视频页播放器下面那排按钮换成官方的图标：字幕是「CC」框（开着字幕时是实心的），全屏是四角框，播放/暂停也换成官方那套。\n- iPhone Duo 展开竖着拿时，视频页（含番剧）收起状态栏，画面和弹幕顶到屏幕最上面，不再空着一条黑带。\n\n### 修复\n\n- 下拉刷新拉得远一点时，列表会上下抽一下（各个列表页都有）；刷新很快就回来时，收回刷新图标那一下也会跳。\n- 1.0.79 起在 App 里看视频时灵动岛一直显示正在播放：撤回了「前台播放也登记到控制中心和锁屏」，改回 1.0.78 的样子（开着后台播放离开 App 后才出现）。1.0.79 说明里关于杜比全景声空间音频（GitHub #55）的那条推测也随之作废。\n- 系统内核播放时，视频需要转码的情况下偶发的闪退。这是偶发问题，本机没能再次复现，是按崩溃日志做的修复。\n- 听视频页点「下一首」时，偶尔整个页面会收起来。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/liuliuya2333/LiLite/releases/download/v1.0.80/LiLite-1.0.80-unsigned.ipa",
+          "size": 40195621,
           "minOSVersion": "17.0"
         }
       ]
@@ -2864,11 +2864,11 @@
       "category": "developer",
       "versions": [
         {
-          "version": "3.3.0",
-          "date": "2026-12-10T01:26:49Z",
-          "localizedDescription": "- Migrate off LocalDevVPN to sing-box MT. Note: sing-box removed their loopback functionality, sorry for the interruption while we find another course of action. There are still loopbacks out there but we don't want to draw attention to any and get them termed or anything\r\n- Location simulation and route screen overhaul.\r\n- LiVe AcTiViTiEs! Try a new route simulation then leave the app! (Doesn't work in LC) This was really fun to make lol.\r\n\r\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.2.2...3.3.0",
-          "downloadURL": "https://gh-proxy.com/https://github.com/StikDebug/StikDebug/releases/download/3.3.0/StikDebug-3.3.0.ipa",
-          "size": 17353262,
+          "version": "3.4.0",
+          "date": "2026-12-16T06:07:23Z",
+          "localizedDescription": "* Yet another loopback VPN migration\r\n* Proper Apple TV support\r\n* Misc fixes, including #507\r\n\r\n## What's Changed\r\n* feat: add Swipterm to supported apps by @nekohasekai in https://github.com/StikDebug/StikDebug/pull/505\r\n\r\n## New Contributors\r\n* @nekohasekai made their first contribution in https://github.com/StikDebug/StikDebug/pull/505\r\n\r\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.3.0...3.4.0",
+          "downloadURL": "https://gh-proxy.com/https://github.com/StikDebug/StikDebug/releases/download/3.4.0/StikDebug-3.4.0.ipa",
+          "size": 17399661,
           "minOSVersion": "17.4"
         }
       ]
@@ -3144,11 +3144,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.0.3",
-          "date": "2026-12-12T08:55:43Z",
-          "localizedDescription": "- 修复：微信容器检测顺序回到 2.0——先 LaunchServices / SpringBoardServices / LS 数据库，三条都找不到才去申请容器树逃逸兜底；27.0.1 上 0.23 秒完成，不再卡「检测中」\n- 修复：逃逸探测加了硬预算（2.5 秒）与失败后退避，任何情况下都不会把环境检测挂住",
-          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/WCLab/releases/download/v2.0.3/WCLab_2.0.3.ipa",
-          "size": 1138249,
+          "version": "2.0.5",
+          "date": "2026-12-16T08:43:18Z",
+          "localizedDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题",
+          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+          "size": 1152643,
           "minOSVersion": "16.0"
         }
       ]
@@ -3381,6 +3381,94 @@
   ],
   "news": [
     {
+      "appID": "com.linkpass.kazumi",
+      "title": "Kazumi-Swift 3.2.0 · 16 Dec 2026",
+      "identifier": "Kazumi-Swift-release-v3.2.0",
+      "caption": "Kazumi-Swift 3.2.0 is available.",
+      "date": "2026-12-16T09:38:22Z",
+      "tintColor": "#45A992",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi-Swift/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.2.0"
+    },
+    {
+      "appID": "com.liuliuya.PiliNative",
+      "title": "LiLite 1.0.80 · 16 Dec 2026",
+      "identifier": "LiLite-release-v1.0.80",
+      "caption": "LiLite 1.0.80 is available.",
+      "date": "2026-12-16T09:35:29Z",
+      "tintColor": "#14C8F5",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.80"
+    },
+    {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.0.35 · 16 Dec 2026",
+      "identifier": "i短剧-release-v1.0.35-release",
+      "caption": "i短剧 1.0.35 is available.",
+      "date": "2026-12-16T09:15:43Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.35-release"
+    },
+    {
+      "appID": "com.huami.facet",
+      "title": "Facet 0.2.5 · 16 Dec 2026",
+      "identifier": "Facet-release-v0.2.5",
+      "caption": "Facet 0.2.5 is available.",
+      "date": "2026-12-16T08:44:08Z",
+      "tintColor": "#1C1C1E",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.5"
+    },
+    {
+      "appID": "com.huami.wclab",
+      "title": "WCLab 2.0.5 · 16 Dec 2026",
+      "identifier": "WCLab-release-v2.0.5",
+      "caption": "WCLab 2.0.5 is available.",
+      "date": "2026-12-16T08:43:18Z",
+      "tintColor": "#00C060",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5"
+    },
+    {
+      "appID": "com.thebcd69.bcd",
+      "title": "BCD 0.1.1014 · 16 Dec 2026",
+      "identifier": "BCD-release-v0.1.1014",
+      "caption": "BCD 0.1.1014 is available.",
+      "date": "2026-12-16T07:59:10Z",
+      "tintColor": "#90D0F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1014"
+    },
+    {
+      "appID": "com.stik.stikdebug",
+      "title": "StikDebug 3.4.0 · 16 Dec 2026",
+      "identifier": "StikDebug-release-3.4.0",
+      "caption": "StikDebug 3.4.0 is available.",
+      "date": "2026-12-16T06:07:23Z",
+      "tintColor": "#4080F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/StikDebug/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/StikDebug/StikDebug/releases/tag/3.4.0"
+    },
+    {
+      "appID": "app.anich",
+      "title": "AniCh 1.5.31 · 16 Dec 2026",
+      "identifier": "AniCh-release-1.5.31",
+      "caption": "AniCh 1.5.31 is available.",
+      "date": "2026-12-16T05:56:05Z",
+      "tintColor": "#F0E0D0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.31"
+    },
+    {
       "appID": "me.rrmm.douduo",
       "title": "DouDuo 3.0.4 · 16 Dec 2026",
       "identifier": "DouDuo-release-v3.0.4",
@@ -3480,17 +3568,6 @@
       "url": "https://github.com/pxx917144686/APP/releases/tag/3.1.9"
     },
     {
-      "appID": "com.liuliuya.PiliNative",
-      "title": "LiLite 1.0.79 · 15 Dec 2026",
-      "identifier": "LiLite-release-v1.0.79",
-      "caption": "LiLite 1.0.79 is available.",
-      "date": "2026-12-15T19:03:14Z",
-      "tintColor": "#14C8F5",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.79"
-    },
-    {
       "appID": "app.altriayu.jellume",
       "title": "Jellume 1.20.1 · 15 Dec 2026",
       "identifier": "Jellume-release-direct-v1.20.1+126-g54e958f77290",
@@ -3513,17 +3590,6 @@
       "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2.1"
     },
     {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.0.34 · 15 Dec 2026",
-      "identifier": "i短剧-release-v1.0.34-release",
-      "caption": "i短剧 1.0.34 is available.",
-      "date": "2026-12-15T12:42:01Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.34-release"
-    },
-    {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
       "title": "CarWithin 1.2.0 · 15 Dec 2026",
       "identifier": "CarWithin-release-v1.2.0",
@@ -3544,17 +3610,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZhihuMinusMinus/images/news.webp",
       "notify": true,
       "url": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.2"
-    },
-    {
-      "appID": "app.anich",
-      "title": "AniCh 1.5.30 · 15 Dec 2026",
-      "identifier": "AniCh-release-1.5.30",
-      "caption": "AniCh 1.5.30 is available.",
-      "date": "2026-12-15T04:23:25Z",
-      "tintColor": "#F0E0D0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.30"
     },
     {
       "appID": "com.twindesk.ios",
@@ -3632,28 +3687,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
       "notify": true,
       "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.72"
-    },
-    {
-      "appID": "com.huami.facet",
-      "title": "Facet 0.2.3 · 14 Dec 2026",
-      "identifier": "Facet-release-v0.2.3",
-      "caption": "Facet 0.2.3 is available.",
-      "date": "2026-12-14T12:46:40Z",
-      "tintColor": "#1C1C1E",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.3"
-    },
-    {
-      "appID": "com.thebcd69.bcd",
-      "title": "BCD 0.1.1012 · 14 Dec 2026",
-      "identifier": "BCD-release-v0.1.1012",
-      "caption": "BCD 0.1.1012 is available.",
-      "date": "2026-12-14T12:09:20Z",
-      "tintColor": "#90D0F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1012"
     },
     {
       "appID": "com.iky.dsmgr",
@@ -3832,17 +3865,6 @@
       "url": "https://github.com/missuo/kumone/releases/tag/v0.4.2"
     },
     {
-      "appID": "com.huami.wclab",
-      "title": "WCLab 2.0.3 · 12 Dec 2026",
-      "identifier": "WCLab-release-v2.0.3",
-      "caption": "WCLab 2.0.3 is available.",
-      "date": "2026-12-12T08:55:43Z",
-      "tintColor": "#00C060",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.3"
-    },
-    {
       "appID": "moye.MeloX",
       "title": "MeloX 1.6.1 · 12 Dec 2026",
       "identifier": "MeloX-release-v1.6.1",
@@ -3852,17 +3874,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MeloX/images/news.webp",
       "notify": true,
       "url": "https://github.com/youshen2/MeloX/releases/tag/v1.6.1"
-    },
-    {
-      "appID": "com.linkpass.kazumi",
-      "title": "Kazumi-Swift 3.1.10 · 12 Dec 2026",
-      "identifier": "Kazumi-Swift-release-v3.1.10",
-      "caption": "Kazumi-Swift 3.1.10 is available.",
-      "date": "2026-12-12T07:24:26Z",
-      "tintColor": "#45A992",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi-Swift/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.1.10"
     },
     {
       "appID": "com.coolapk.desktop",
@@ -3962,17 +3973,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hongguo/images/news.webp",
       "notify": true,
       "url": "https://github.com/OOIUa/hongguo-ios/releases/tag/v0.2.1"
-    },
-    {
-      "appID": "com.stik.stikdebug",
-      "title": "StikDebug 3.3.0 · 10 Dec 2026",
-      "identifier": "StikDebug-release-3.3.0",
-      "caption": "StikDebug 3.3.0 is available.",
-      "date": "2026-12-10T01:26:49Z",
-      "tintColor": "#4080F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/StikDebug/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/StikDebug/StikDebug/releases/tag/3.3.0"
     },
     {
       "appID": "com.llayerlinux.LSX4RuntimeProbe",

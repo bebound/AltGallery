@@ -25,12 +25,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.34",
-          "buildVersion": "35",
-          "date": "2026-12-15T12:42:01Z",
-          "localizedDescription": "### 更新内容\n\n- **iOS 26/27 顶栏与原生液态玻璃底栏同步修复**：\n  - 修复 `HomeTabBarScrollBinder` / `TopBarScrollCollapseObserver` 重绑滚动视图时状态归零失步导致顶栏偶发卡死隐藏的问题，并将上滑展开阈值对齐原生底栏、增加停滚自动吸附与全链路底栏展开联动（二级页返回、点击收起态 Dock、音乐迷你条展开、回顶等均同步展开顶栏）。\n  - 消除 iOS 26/27 透明安全区占位触发的系统 `UIScrollEdgeEffect` 雾化横带（修复播放音乐时迷你条与底栏之间的发白截断条及顶栏收起后的状态栏模糊重影），并动态提升带音乐/听书迷你条时的底部可滚留白。\n- **插件详情二级列表真分页与上限放开（iOS / Android / Desktop）**：\n  - 将 `detail({ mode: \"list\", items })` 单页条目上限由写死的 `120` 条放宽至 `2000` 条，解决超 120 部作品的合集/标签详情被截断的问题。\n  - 新增真分页支持：请求透传 `page` 与可选游标 `cursor`，返回解析 `hasMore`、`total` / `totalCount`、`nextPage` 与 `nextCursor` / `cursor`，跨页自动去重并内置零新增防死循环保护；旧插件 100% 向后兼容。\n  - 详情页「作品列表」新增触底自动加载更多、加载进度角标（`已加载 M / 共 N 部`）、失败重试与手动「加载更多」交互。\n- **全三端架构瘦身：移除 TVBox 与苹果 CMS / 采集站支持（iOS / Android / Desktop）**：\n  - 完整移除 TVBox（含内置 Python / Spider / Web 嗅探运行时、点播与配置页）及苹果 CMS（MacCMS / 采集站）遗留代码与构建依赖，聚焦原生 `idj1` 插件生态并缩减包体积。\n  - 保留旧版历史记录、收藏及云同步备份的向后解码兼容，确保老用户平滑升级不丢失数据。\n\n---\n- **iOS**：包内版本 1.0.34 build 35（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.34-android（versionCode 134）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：ed0a6bb306088ab73caade76d53acfa3980d131b\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49536473303",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.34-release/STV-1.0.34b35-unsigned.ipa",
-          "size": 55438470,
+          "version": "1.0.35",
+          "buildVersion": "36",
+          "date": "2026-12-16T09:15:43Z",
+          "localizedDescription": "### 更新内容\n\n- **全三端原生支持 `type: \"live\"` 直播插件（iOS / Android 含 TV / Desktop）**：\n  - 将已启用的 `type: \"live\"` 插件纳入首页来源、发现/分类、搜索及 Android TV 片源与分组，同时排除出点播「换源」流程。\n  - 兼容带完整 `detail` 频道列表与省略 `detail` 直出播放的直播插件；播放直播插件时自动进入直播态（锁定 `1.0×` 倍速、禁用自动连播队列/跳过片头/断点续播与进度条，保留频道抽屉与线路切换）。\n- **三端滑动卡顿专项优化与 iOS 26/27 底栏返回修复**：\n  - 修复 iOS 26/27 滚动收起原生液态玻璃底栏后进入二级页返回、底栏展开卡死不再随滚动收起的问题（返回稳定后与首次触控自动重装 `tabBarMinimizeBehavior` 并重绑纵向 `UIScrollView`）。\n  - iOS 隔离 `HomeView` 顶栏收起状态、修复 KVO 异步回弹竞态、拆分后台听书/歌词时钟避免打断根树、移除短剧切集主线程 `drawHierarchy` 与重复 `AVAudioSession` IPC、限制插件封面反条纹并发；Android 消除双层全屏离屏玻璃捕获并补齐 Coil 磁盘缓存、反条纹下采样与 Compose 稳定模型配置；PC 端拆分 `MaterialApp` 主题与高频媒体进度通知，全站封面补齐 DPR `cacheWidth` 与模糊隔离。\n- **短剧无缝连播队列与连续虚拟弹幕舞台（三端）**：\n  - 播放层接入原生队列（iOS `AVQueuePlayer` + MPV `prefetch-playlist`、Android Media3 Playlist、PC `media_kit` Playlist），自动连播与预缓冲切集消除黑屏遮罩与重建停顿，完整保留上下滑切集、画中画与单集进度条。\n  - 弹幕层切集不再卸载舞台，新增下一集弹幕预取与首屏第 1 页流式下发，并在自动连播跨集时维持连续虚拟舞台时钟与轨道顺接，彻底消除弹幕闪断。\n- **自定义底部栏 / 侧栏排序与命名 + Sync v2 同步（三端）**：\n  - 支持自由排序、自定义名称与恢复默认（iOS 底栏、Android 手机底栏/平板侧栏/TV 侧栏、PC 左侧悬浮栏），通过 Sync v2 `portable.homePrefs`（`bottomTabOrder` / `bottomTabLabels`）跨端三方合并同步，并修复 iOS 非原生/涂鸦底栏图标错位问题。\n- **音乐搜索扩容分页与全端本机歌单管理（三端）**：\n  - 音乐聚合搜索单源单页上限由 18/20 提升至 50、移除 UI 30 条硬截断、兼容 `items`/`songs`/`list`/`data` 多字段解析，补齐真分页「加载更多」、显式「搜索」按钮、多源筛选与 0 结果清晰空态。\n  - 补齐 iOS 本机歌单删除/重命名/移除单曲 UI 入口、Android 二次确认与详情管理，并为 PC 端新增完整的本机自建/克隆/重命名/删除歌单与 Sync v2 同步支持。\n- **PC 端核心功能补齐与 Android/PC 订阅自动更新**：\n  - PC 端补齐多季排序与详情海报栏、播放内切季与三级「播完连刷推荐」、订阅 6 小时自动更新/6 路并发刷新/目录浏览挑装与 `update.url` 可更新检查、字幕与音轨切换、`跳过片头`、弹幕防挡字幕、定时关闭、画面适应/铺满、技术信息 HUD、Rust `HLSAdFilter` 切片去广告、WebDAV 自动同步与完整上传/拉取/测试/清除管理、外观「跟随系统」、小说阅读器样式设置，并修复设置页重复弹幕字号滑块。\n  - Android 端同步补齐插件订阅源 6 小时静默自动更新与顶部开关。\n\n---\n- **iOS**：包内版本 1.0.35 build 36（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.35-android（versionCode 135）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：f48483c4865608c2c67b2ca08365167354a44ddb\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49754210888",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.35-release/STV-1.0.35b36-unsigned.ipa",
+          "size": 55745077,
           "minOSVersion": "16.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.local.STV",
-      "title": "i短剧 1.0.34 · 15 Dec 2026",
-      "identifier": "i短剧-release-v1.0.34-release",
-      "caption": "i短剧 1.0.34 is available.",
-      "date": "2026-12-15T12:42:01Z",
+      "title": "i短剧 1.0.35 · 16 Dec 2026",
+      "identifier": "i短剧-release-v1.0.35-release",
+      "caption": "i短剧 1.0.35 is available.",
+      "date": "2026-12-16T09:15:43Z",
       "tintColor": "#F05060",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.34-release"
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.35-release"
     }
   ]
 }

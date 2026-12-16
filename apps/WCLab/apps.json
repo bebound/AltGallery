@@ -21,11 +21,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.0.3",
-          "date": "2026-12-12T08:55:43Z",
-          "localizedDescription": "- 修复：微信容器检测顺序回到 2.0——先 LaunchServices / SpringBoardServices / LS 数据库，三条都找不到才去申请容器树逃逸兜底；27.0.1 上 0.23 秒完成，不再卡「检测中」\n- 修复：逃逸探测加了硬预算（2.5 秒）与失败后退避，任何情况下都不会把环境检测挂住",
-          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.3/WCLab_2.0.3.ipa",
-          "size": 1138249,
+          "version": "2.0.5",
+          "date": "2026-12-16T08:43:18Z",
+          "localizedDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+          "size": 1152643,
           "minOSVersion": "16.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.huami.wclab",
-      "title": "WCLab 2.0.3 · 12 Dec 2026",
-      "identifier": "WCLab-release-v2.0.3",
-      "caption": "WCLab 2.0.3 is available.",
-      "date": "2026-12-12T08:55:43Z",
+      "title": "WCLab 2.0.5 · 16 Dec 2026",
+      "identifier": "WCLab-release-v2.0.5",
+      "caption": "WCLab 2.0.5 is available.",
+      "date": "2026-12-16T08:43:18Z",
       "tintColor": "#00C060",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/news.webp",
       "notify": true,
-      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.3"
+      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5"
     }
   ]
 }
