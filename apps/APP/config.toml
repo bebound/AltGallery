@@ -30,7 +30,6 @@ tint_color = "#50B080"
 min_os_version = "16.4"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
 # asset_pattern is a regex (not glob): APP_.*\.ipa$ matches release ipas

@@ -30,7 +30,6 @@ tint_color = "#8040C0"
 min_os_version = "15.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 # Three historical ipa naming schemes: ios-v<version>-<date>.ipa (recent),
 # app-unsigned.ipa (older v<version>-ios-<date> tags). The transitional

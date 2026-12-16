@@ -29,7 +29,6 @@ tint_color = "#2EA6A4"
 min_os_version = "26.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 # Tags are name-prefixed (andarium-1.2); extract the semver from the tag.
 version_pattern = "(\\d+\\.\\d+(?:\\.\\d+)?)"

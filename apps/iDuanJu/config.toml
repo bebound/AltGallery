@@ -33,7 +33,6 @@ tint_color = "#F05060"
 min_os_version = "16.0"
 
 [versions]
-strip_v_prefix = true
 version_source = "filename"
 version_pattern = "^STV-(\\d+\\.\\d+(?:\\.\\d+)?)"
 include_prereleases = false

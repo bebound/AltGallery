@@ -33,7 +33,6 @@ tint_color = "#F5B544"
 min_os_version = "26.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
 # asset_pattern is a regex (not glob): each release ships Playport-<version>.ipa

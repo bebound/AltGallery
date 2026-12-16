@@ -189,7 +189,9 @@ which app was meant.
      (e.g. `"^NewName\\.ipa$"`) or `".*\\.ipa$"` for any ipa;
    - `strip_v_prefix`, `version_pattern`, `build_version_pattern`, and
      `include_prereleases` only when the new tags/assets need them — drop
-     stale patterns that encode the old repo's scheme;
+     stale patterns that encode the old repo's scheme. With `version_pattern`,
+     `strip_v_prefix` affects only the non-match tag fallback, not the regex
+     input or successful match; omit it unless that fallback should strip `v`;
    - ⚠️ a version regex must accept **both `1.2.3` and `1.2`**: write the
      patch part optional, `(\\d+\\.\\d+(?:\\.\\d+)?)`, not `(\\d+\\.\\d+\\.\\d+)`
      — releases without a patch number would otherwise be dropped. Keep the

@@ -33,7 +33,6 @@ tint_color = "#42A5F5"
 min_os_version = "26.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
 # asset_pattern is a regex (not glob): match the single iOS ipa asset

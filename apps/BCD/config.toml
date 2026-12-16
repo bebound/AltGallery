@@ -33,7 +33,6 @@ tint_color = "#90D0F0"
 min_os_version = "18.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
 # asset_pattern is a regex (not glob): releases ship a single BCD.ipa alongside

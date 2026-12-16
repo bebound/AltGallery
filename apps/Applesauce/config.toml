@@ -29,7 +29,6 @@ tint_color = "#F01F14"
 min_os_version = "15.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 # Tags are ios-v0.4.2, which strip_v_prefix leaves alone, so the version is
 # read from the release name ("Applesauce 0.4.2") instead.

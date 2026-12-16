@@ -123,19 +123,21 @@ change between apps.
         | jq '{ipa_version: .version, ipa_build: .build}'
       ```
 
-      - **What altgen would put in `apps.json`:** by default, the release
-        **tag** with one leading `v` stripped (`version_source = "tag"`,
-        `strip_v_prefix = true`). Without `version_pattern`, that tag-derived
-        value is used directly. With `version_pattern`, the regex is searched
+      - **What altgen would put in `apps.json`:** with no
+        `version_pattern`, the tag is used and a leading `v` is removed when
+        `strip_v_prefix = true`. With `version_pattern`, the regex is searched
         against raw tag text by default; `version_source` can instead select
         the release **name** (`"release"`) or IPA asset **filename**
         (`"filename"`). Group 1 (or the full match without a capture group)
         becomes the version; no match falls back to the tag-derived value.
         In tag mode the regex sees the leading `v`, if present;
         `strip_v_prefix` affects only the fallback, not regex input or matches.
-        `version_source = "ipa"` reads `CFBundleShortVersionString` from the main
-        app's `Info.plist` (falling back to `CFBundleVersion`), ignores
-        `version_pattern`, and falls back to the tag-derived value if unreadable.
+        When `version_pattern` is set, omit `strip_v_prefix` unless the intended
+        non-match fallback should remove a leading `v`; it never changes a
+        successful regex match. `version_source = "ipa"` reads
+        `CFBundleShortVersionString` from the main app's `Info.plist` (falling
+        back to `CFBundleVersion`), ignores `version_pattern`, and falls back to
+        the tag-derived value if unreadable.
       - **`buildVersion` is independent:** `build_version_pattern` is paired
         with `build_version_source`, which defaults to `"filename"` and can
         select `"tag"` or `"release"`. No pattern or no match omits
@@ -364,7 +366,9 @@ change between apps.
      against the raw selected text; capture group 1 (or the full match) is
      the version, and a miss falls back to the tag-derived version.
      `strip_v_prefix` affects only that fallback, so a tag regex must account
-     for its raw leading `v` (for example `^v?`).
+     for its raw leading `v` (for example `^v?`). When a pattern is present,
+     omit `strip_v_prefix` unless that fallback should strip a leading `v`;
+     the flag does not affect a successful regex match.
 
      ⚠️ **A version regex must accept both `1.2.3` and `1.2`** — releases do
      not all carry a patch number, so write the patch part optional:

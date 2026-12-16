@@ -25,7 +25,6 @@ tint_color = "#007AFF"
 min_os_version = "16.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
 # asset_pattern is a regex (not glob): match the versioned iReloc ipa assets.

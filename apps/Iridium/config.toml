@@ -28,7 +28,6 @@ tint_color = "#1C1C1E"
 min_os_version = "18.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 # The repo also tags build dependencies (e.g. deps-metal-shader-converter-…),
 # which never start with a digit, so the anchored pattern skips them.

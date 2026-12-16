@@ -31,7 +31,6 @@ tint_color = "#2090F0"
 min_os_version = "17.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = true
 # asset_pattern is a regex (not glob): only the iOS app, never the Mac
 # companion dmg/zip or other assets.

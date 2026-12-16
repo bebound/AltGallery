@@ -33,7 +33,6 @@ tint_color = "#FB7299"
 min_os_version = "15.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): each iOS release ships one ipa, named
 # bili-<host version>-BiliSponsorBlock.V<plugin version>.ipa.

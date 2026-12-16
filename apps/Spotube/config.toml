@@ -32,7 +32,6 @@ tint_color = "#4C7EEB"
 min_os_version = "18.2"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 # The iOS bundle never stamps a version: Info.plist has no
 # CFBundleShortVersionString override and the xcode project sets no

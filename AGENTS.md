@@ -88,10 +88,13 @@ changing them: https://github.com/bebound/AltGen. `version_source` defaults to
 pattern, it searches the selected raw text (the tag still includes its leading
 `v`); group 1, or the full match when there is no capture group, becomes the
 version. A non-match falls back to the tag-derived version. `strip_v_prefix`
-affects only that fallback, not regex input or a regex match. `ipa` reads
-`CFBundleShortVersionString` from the main app's `Info.plist` (falling back to
-`CFBundleVersion`), ignores `version_pattern`, and falls back to the tag-derived
-version if the IPA cannot be read.
+affects only that fallback, not regex input or a regex match. When
+`version_pattern` is configured, omit `strip_v_prefix` unless the intended
+non-match fallback should remove a leading `v`; the flag does not improve or
+modify a successful pattern match. `ipa` reads `CFBundleShortVersionString` from
+the main app's `Info.plist` (falling back to `CFBundleVersion`), ignores
+`version_pattern`, and falls back to the tag-derived version if the IPA cannot
+be read.
 
 AltStore's `versions[].version` and `versions[].buildVersion` are separate
 fields and must be derived and validated separately against IPA metadata:

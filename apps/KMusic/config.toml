@@ -29,7 +29,6 @@ tint_color = "#F03050"
 min_os_version = "14.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): release ipa filenames vary (2.2.0.ipa, _2.3.0_22.2.ipa, ...)
 asset_pattern = ".*\\.ipa$"

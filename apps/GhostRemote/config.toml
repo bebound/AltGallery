@@ -28,7 +28,6 @@ tint_color = "#009051"
 min_os_version = "15.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): releases also ship a macOS app, debs
 # and dSYM bundles, so match the Ghost Remote ipa name only.

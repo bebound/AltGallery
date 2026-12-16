@@ -32,7 +32,6 @@ tint_color = "#1DA1F2"
 min_os_version = "15.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): match only the Twitter-branded
 # sideloaded ipa requested for this source, not the X or TrollStore builds.

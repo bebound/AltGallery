@@ -32,7 +32,6 @@ tint_color = "#0FC060"
 min_os_version = "26.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
 # asset_pattern is a regex (not glob): match the versioned unsigned ipa

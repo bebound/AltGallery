@@ -32,7 +32,6 @@ tint_color = "#1264D1"
 min_os_version = "15.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
 # asset_pattern is a regex (not glob): match DSMgr IPA release assets.

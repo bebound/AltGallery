@@ -31,7 +31,6 @@ tint_color = "#E09090"
 min_os_version = "15.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 # Release tags carry a build suffix (v6.2.0+53) and each release ships two
 # ipas, so keep the 3D-cover build only and take the plain version out of the

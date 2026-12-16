@@ -28,7 +28,6 @@ tint_color = "#497C4A"
 min_os_version = "15.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
 # Tags are like v1.2.9+126-forked-engine; extract the clean semver from the
 # release name (v1.2.9+126), which matches the ipa's version (1.2.9).
