@@ -28,7 +28,9 @@
 
 ## Request an App
 
-Don't see an app you want? [Create an issue](https://github.com/bebound/AltGallery/issues/new) and I'll add it to the gallery. Please include the app's name and a link to its GitHub repo (or an IPA / release URL) so I can verify and add it.
+Have an app in mind? [Open an issue](https://github.com/bebound/AltGallery/issues/new) with its name and a link to the GitHub repo (or an IPA / release URL) so I can review it.
+
+Please note that AltGallery is curated: submitting an issue or PR does not guarantee that an app will be added or a change merged. I prioritize projects with a consistent track record of active maintenance and clear community interest. Each suggestion is reviewed individually, and submissions that don't fit these criteria may be declined or closed.
 
 ## Screenshots
 

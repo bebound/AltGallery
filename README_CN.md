@@ -28,7 +28,9 @@
 
 ## 请求添加应用
 
-没找到想要的应用？[提交 issue](https://github.com/bebound/AltGallery/issues/new)，我会把它加入图库。请附上应用名称及其 GitHub 仓库链接（或 IPA / Release URL），以便我验证并添加。
+没找到想要的应用？[提交 issue](https://github.com/bebound/AltGallery/issues/new)，并附上应用名称及其 GitHub 仓库链接（或 IPA / Release URL），以便我评估。
+
+请注意，AltGallery 不会收录所有提议的项目：提交 issue 或 PR 不代表应用一定会被收录，也不代表 PR 一定会合并。我会优先考虑有稳定维护记录、社区关注度较高的项目。每项提议都会单独评估，不符合这些标准或项目范围的投稿可能会被拒绝或关闭。
 
 ## 截图
 
