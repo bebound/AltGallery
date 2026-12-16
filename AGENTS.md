@@ -340,8 +340,12 @@ in `news.toml`; they remain comments, so they do not pin a palette. Uncomment a
 key to adjust the palette for this app. If an app's generated colors lack
 contrast, set an app-specific override in its `news.toml`; change the
 derivation in `tools/render_news.py` only when the shared defaults should
-change across apps. The icon is found by stem, so `icon.png` and `icon.webp` both work
-with no flag (see [Icon format](#icon-format)). The rendered
+change across apps. **Do not re-render news for screenshot-only updates**:
+screenshots do not appear in the promo image, and a render also refreshes the
+generated color comments in `news.toml`. Re-render when the icon, tagline,
+news colors, or other promo content changes. The icon is found by stem, so
+`icon.png` and `icon.webp` both work with no flag (see [Icon
+format](#icon-format)). The rendered
 `apps/<AppName>/images/news.webp` stays in the working
 tree — the URL in `config.toml` `[news] image_url` already points at it. Do
 not auto-commit it.
@@ -675,6 +679,22 @@ unpacked zip), **that set is the set**: copy them into
 `apps/<AppName>/images/`, convert them to WebP like any other artwork, and
 point each `screenshots` entry at the `.webp` file. Never rename them to
 `home.png`/`detail.png`. Don't keep hunting the repo for alternatives.
+
+After the final screenshot set is in place and converted, run this helper from
+the repo root to synchronize `[app].screenshots`:
+
+```bash
+uv run tools/update_screenshots.py <AppName>
+```
+
+It recursively includes every non-hidden WebP under `apps/<AppName>/images/`
+except `news.webp`, uses the raw URL base from `[app].icon_url`, and changes only
+the screenshot array. It does not inspect image content and refuses to run if
+non-news raster images remain; convert those with `uv run tools/to_webp.py`
+first. Run it only after the user has finalized the screenshot set, not while
+multiple candidates are awaiting review. After it changes `config.toml`,
+regenerate that app with `cd apps/<AppName> && uvx altgen -c config.toml`.
+Screenshot-only updates do not require a README change or a news render.
 
 `news.webp` is the one file in that folder that is generated — leave it to
 `tools/render_news.py` (see [Generating News
