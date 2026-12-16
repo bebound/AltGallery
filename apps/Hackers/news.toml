@@ -1,0 +1,24 @@
+# render_news.py config: uv run tools/render_news.py --out apps/Hackers
+# The icon's histogram is neutral, so use a grayscale palette rather than
+# treating its faint background tint as a brand color.
+
+name = "Hackers"
+tagline = "Hacker News reader"
+
+[colors]
+tint = "#1C1C1E"
+tint_alt = "#1C1C1E"
+background = "#EDEDED"
+bg_mid = "#F7F7F7"
+bg_dark = "#DCDCDC"
+text_color = "#111111"
+tagline_color = "#6E6E73"
+# BEGIN GENERATED DEFAULT COLORS (render_news.py)
+# tint = "#1C1C1E"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#1C1C1E"  # bottom-right glow (default: [source] tint_color)
+# background = "#EBD6E0"  # gradient base (derived from the icon's dominant color)
+# bg_mid = "#F3E7ED"  # gradient mid stop (derived from background)
+# bg_dark = "#DEBBCB"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#BD5185"  # tagline text (derived from background)
+# END GENERATED DEFAULT COLORS

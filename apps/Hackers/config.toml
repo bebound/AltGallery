@@ -1,0 +1,44 @@
+# altgen config for the Hackers AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "weiran/Hackers"
+
+[source]
+name = "Hackers"
+subtitle = "Hackers AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Hackers"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hackers/icon.webp"
+website = "https://github.com/weiran/Hackers"
+tint_color = "#1C1C1E"
+
+[app]
+name = "Hackers"
+bundle_identifier = "com.weiranzhang.Hackers"
+category = "entertainment"
+developer_name = "Weiran Zhang"
+subtitle = "A native Hacker News reader for iPhone and iPad"
+description = "An open-source Hacker News client for iPhone and iPad, built with SwiftUI. It offers fast feed browsing, readable comment threads, voting, bookmarks, and search."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hackers/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hackers/images/main.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hackers/images/comment.webp",
+]
+tint_color = "#1C1C1E"
+min_os_version = "26.0"
+
+[versions]
+include_prereleases = false
+# Each release ships one IPA; asset_pattern is a regex, not a glob.
+asset_pattern = "^Hackers\\.ipa$"
+version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+build_version_source = "tag"
+build_version_pattern = "\\+(\\d+)$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hackers/images/news.webp"
+
+[output]
+path = "apps.json"

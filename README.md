@@ -197,6 +197,9 @@ MobileGestalt editor for iOS 27 with region-code tweaks and presets — capabili
 ### <img src="apps/GhostRemote/icon.webp" alt="Ghost Remote icon" width="24" align="top"> <a href="https://github.com/owngoal-dev/iGhostVT">Ghost Remote</a>
 Open terminals on your other iGhostVT devices — pair with a six-digit code over your local network or a self-hosted relay.
 
+### <img src="apps/Hackers/icon.webp" alt="Hackers icon" width="24" align="top"> <a href="https://github.com/weiran/Hackers">Hackers</a>
+A native Hacker News reader for iPhone and iPad — with fast feed browsing, threaded comments, bookmarks, and search.
+
 ### <img src="apps/GlobalRefresh/icon.webp" alt="GlobalRefresh icon" width="24" align="top"> <a href="https://github.com/Yoroin/GlobalRefresh-PiP">GlobalRefresh</a>
 基于 iOS 画中画的悬浮窗高刷辅助工具——后台保活与完全隐藏，适配 iOS 15–27。
 
