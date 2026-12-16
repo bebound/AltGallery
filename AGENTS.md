@@ -80,6 +80,30 @@ altgen reads the GitHub Releases API; if rate-limited or the repo is private,
 pass a token (`--token` > `GITHUB_TOKEN` env > `[github].token` in
 config.toml).
 
+AltGen version parsing lives in `[versions]` TOML settings; these settings are
+not CLI flags in `uvx altgen --help`. Check the current upstream README before
+changing them: https://github.com/bebound/AltGen. `version_source` defaults to
+`"tag"` and accepts `tag`, `release`, `filename`, or `ipa`. Without
+`version_pattern`, AltGen uses the tag with `strip_v_prefix` applied. With a
+pattern, it searches the selected raw text (the tag still includes its leading
+`v`); group 1, or the full match when there is no capture group, becomes the
+version. A non-match falls back to the tag-derived version. `strip_v_prefix`
+affects only that fallback, not regex input or a regex match. `ipa` reads
+`CFBundleShortVersionString` from the main app's `Info.plist` (falling back to
+`CFBundleVersion`), ignores `version_pattern`, and falls back to the tag-derived
+version if the IPA cannot be read.
+
+Build-number extraction is independent: `build_version_pattern` is paired
+with `build_version_source`, which defaults to `filename` and also accepts
+`tag` or `release`. No pattern or no match means `buildVersion` is omitted.
+
+Prefer stable release metadata over IPA parsing: start with the default
+tag-derived version, then use `version_pattern` against the tag, release name,
+or asset filename (selecting the corresponding `version_source`) when that is
+where the actual version is encoded. Use `version_source = "ipa"` only when
+none of those sources can reliably derive the version reported by the IPA,
+such as rolling releases with no version in their tag, name, or filename.
+
 **Rule: after ANY `config.toml` change, regenerate — never leave the two out
 of sync, and never hand-edit `apps.json`.**
 
