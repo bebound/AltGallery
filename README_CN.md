@@ -380,6 +380,9 @@ iOS 端本地应用签名与安装工具 — Feather 分支，附带插件管理
 ### <img src="apps/SceneBox/icon.webp" alt="SceneBox icon" width="24" align="top"> <a href="https://github.com/donbytyqi/scenebox">SceneBox</a>
 面向 iOS、iPadOS、tvOS 与 Mac（Catalyst）的种子串流客户端，使用 SwiftUI 编写。
 
+### <img src="apps/ServerBox/icon.webp" alt="ServerBox icon" width="24" align="top"> <a href="https://github.com/lollipopkit/ServerBox">ServerBox</a>
+监控并管理 Linux、Unix 和 Windows 服务器 — 支持 SSH/Mosh、SFTP、容器、虚拟化与远程桌面。
+
 ### <img src="apps/Shirox/icon.webp" alt="Shirox icon" width="24" align="top"> <a href="https://github.com/xibrox/Shirox">Shirox</a>
 面向 iOS 的个人动漫与漫画库管理器——通过 AniList 和 MyAnimeList 追踪进度，并从你连接的来源在 iPhone、iPad 与 Mac 上播放。
 

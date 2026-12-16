@@ -380,6 +380,9 @@ On-device iOS app signer and installer — a Feather fork with a tweak manager, 
 ### <img src="apps/SceneBox/icon.webp" alt="SceneBox icon" width="24" align="top"> <a href="https://github.com/donbytyqi/scenebox">SceneBox</a>
 Torrent streaming client for iOS, iPadOS, tvOS and Mac (Catalyst), written in SwiftUI.
 
+### <img src="apps/ServerBox/icon.webp" alt="ServerBox icon" width="24" align="top"> <a href="https://github.com/lollipopkit/ServerBox">ServerBox</a>
+Monitor and manage Linux, Unix, and Windows servers — with SSH/Mosh, SFTP, containers, virtualization and remote desktop.
+
 ### <img src="apps/Shirox/icon.webp" alt="Shirox icon" width="24" align="top"> <a href="https://github.com/xibrox/Shirox">Shirox</a>
 Personal anime and manga library manager for iOS — track with AniList and MyAnimeList, and play from your own sources on iPhone, iPad and Mac.
 

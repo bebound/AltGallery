@@ -1,0 +1,46 @@
+# altgen config for the ServerBox AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "lollipopkit/ServerBox"
+
+[source]
+name = "ServerBox"
+subtitle = "ServerBox AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for ServerBox"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/icon.webp"
+website = "https://serverbox.lollipopkit.com"
+tint_color = "#E06060"
+
+[app]
+name = "ServerBox"
+bundle_identifier = "com.lollipopkit.toolbox"
+category = "utilities"
+developer_name = "lollipopkit"
+subtitle = "Monitor and manage Linux, Unix, and Windows servers"
+description = "A cross-platform toolbox for monitoring and managing Linux, Unix, and Windows servers. It brings live metrics, SSH/Mosh terminals, file management, containers, virtualization, remote desktop, and an AI Agent together in one app."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/agent.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/container.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/files.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/home.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/remote-desktop.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/terminal.webp",
+]
+tint_color = "#E06060"
+min_os_version = "15.0"
+
+[versions]
+include_prereleases = false
+version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+asset_pattern = "ServerBox_v.*_NoSign\\.ipa$"
+build_version_pattern = "^ServerBox_v\\d+\\.\\d+\\.(\\d+)_NoSign\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/news.webp"
+
+[output]
+path = "apps.json"
