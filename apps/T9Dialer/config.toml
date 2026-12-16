@@ -1,0 +1,38 @@
+# altgen config for the T9Dialer AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "sngxpro3/t9-dialer"
+
+[source]
+name = "T9Dialer"
+subtitle = "T9Dialer AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for T9Dialer"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/T9Dialer/icon.webp"
+website = "https://github.com/sngxpro3/t9-dialer"
+tint_color = "#084888"
+
+[app]
+name = "T9Dialer"
+bundle_identifier = "com.noah.t9dialer"
+category = "utilities"
+developer_name = "sngxpro3"
+subtitle = "T9 拼音拨号器"
+description = "仿原生电话的 T9 拨号器：拼音首字母与全拼双方案快速找联系人，支持收藏、最近通话与双卡线路提示，点按通过系统电话拨出。侧载安装使用。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/T9Dialer/icon.webp"
+tint_color = "#084888"
+min_os_version = "17.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+# asset_pattern is a regex (not glob): match the unsigned IPA asset only
+asset_pattern = "T9Dialer-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/T9Dialer/images/news.webp"
+
+[output]
+path = "apps.json"
