@@ -192,6 +192,9 @@ A cross-platform Jellyfin frontend built on Flutter — stream or sync media to 
 ### <img src="apps/GestaltX/icon.webp" alt="GestaltX icon" width="24" align="top"> <a href="https://github.com/huamidev/GestaltX">GestaltX</a>
 MobileGestalt editor for iOS 27 with region-code tweaks and presets — capability flags and a typed plist field editor, with backups.
 
+### <img src="apps/Getipa/icon.webp" alt="Getipa icon" width="24" align="top"> <a href="https://github.com/sngxpro3/Getipa">Getipa</a>
+An IPA app store for GitHub projects — hot picks, curated recommendations and custom AltStore sources, with downloads handed off to LCSign and update monitoring for favourites.
+
 ### <img src="apps/GhostRemote/icon.webp" alt="Ghost Remote icon" width="24" align="top"> <a href="https://github.com/owngoal-dev/iGhostVT">Ghost Remote</a>
 Open terminals on your other iGhostVT devices — pair with a six-digit code over your local network or a self-hosted relay.
 
@@ -401,6 +404,9 @@ On-device JIT enabler and device toolbox for iOS 17.4+, built on idevice.
 
 ### <img src="apps/Swipt/icon.webp" alt="Swipt icon" width="24" align="top"> <a href="https://github.com/swipt-automation/swipt">Swipt</a>
 The universal iOS automation platform — JavaScript swiplets, a TypeScript SDK and an MCP-compatible API.
+
+### <img src="apps/T9Dialer/icon.webp" alt="T9Dialer icon" width="24" align="top"> <a href="https://github.com/sngxpro3/t9-dialer">T9Dialer</a>
+A T9 pinyin dialer in the style of the native Phone app — find contacts by initials or full pinyin, with favourites, recents and dual-SIM line hints.
 
 ### <img src="apps/TDrive/icon.webp" alt="TDrive icon" width="24" align="top"> <a href="https://github.com/ndgthuan/tdrive">TDrive</a>
 Turn your private Telegram storage into a cloud drive — browse, search, preview and mount files kept in your own Telegram account.

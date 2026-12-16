@@ -192,6 +192,9 @@ iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱——基于 worse_que
 ### <img src="apps/GestaltX/icon.webp" alt="GestaltX icon" width="24" align="top"> <a href="https://github.com/huamidev/GestaltX">GestaltX</a>
 面向 iOS 27 的 MobileGestalt 编辑器——区域代码调整、设备预设、能力开关与带类型的 plist 字段编辑器，支持备份。
 
+### <img src="apps/Getipa/icon.webp" alt="Getipa icon" width="24" align="top"> <a href="https://github.com/sngxpro3/Getipa">Getipa</a>
+GitHub IPA 应用商店——热门精选、少年歌行pro推荐与自定义软件源，下载一键转 LCSign 签名，收藏项目自动监控更新。
+
 ### <img src="apps/GhostRemote/icon.webp" alt="Ghost Remote icon" width="24" align="top"> <a href="https://github.com/owngoal-dev/iGhostVT">Ghost Remote</a>
 在另一台 iGhostVT 设备上打开终端——用六位数字代码配对，通过局域网或自建中继访问。
 
@@ -401,6 +404,9 @@ iOS 端本地应用签名与安装工具 — Feather 分支，附带插件管理
 
 ### <img src="apps/Swipt/icon.webp" alt="Swipt icon" width="24" align="top"> <a href="https://github.com/swipt-automation/swipt">Swipt</a>
 通用 iOS 自动化平台——JavaScript swiplet、TypeScript SDK 与兼容 MCP 的 API。
+
+### <img src="apps/T9Dialer/icon.webp" alt="T9Dialer icon" width="24" align="top"> <a href="https://github.com/sngxpro3/t9-dialer">T9Dialer</a>
+仿原生电话的 T9 拼音拨号器——首字母与全拼双方案找联系人，支持收藏、最近通话与双卡线路提示。
 
 ### <img src="apps/TDrive/icon.webp" alt="TDrive icon" width="24" align="top"> <a href="https://github.com/ndgthuan/tdrive">TDrive</a>
 把 Telegram 私人存储变成云盘——浏览、搜索、预览并挂载保存在你自己 Telegram 账号中的文件。
