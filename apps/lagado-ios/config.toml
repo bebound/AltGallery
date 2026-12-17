@@ -1,0 +1,45 @@
+# altgen config for the 小浣熊阅读 AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "Aminark/legado-ios"
+
+[source]
+name = "小浣熊阅读"
+subtitle = "小浣熊阅读 AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for 小浣熊阅读"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/icon.webp"
+website = "https://github.com/Aminark/legado-ios"
+tint_color = "#315C50"
+
+[app]
+name = "小浣熊阅读"
+bundle_identifier = "com.epiboly.legado"
+category = "utilities"
+developer_name = "Aminark"
+subtitle = "搜书快一点，读书舒服一点"
+description = "一款优先兼容阅读书源的开源 iOS 阅读器，支持书架、搜索、阅读排版、本地 TXT、语音朗读和 RSS。应用不提供书源或在线书库，书源需自行导入。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/bookshelf.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/reader.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/search.webp",
+]
+tint_color = "#315C50"
+min_os_version = "15.0"
+
+[versions]
+include_prereleases = false
+version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): legado-ios-.*\.ipa$ matches release IPA assets
+# build_version_pattern captures the independent build number from the IPA filename.
+asset_pattern = "legado-ios-.*\\.ipa$"
+build_version_pattern = "build(\\d+)"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/news.webp"
+
+[output]
+path = "apps.json"

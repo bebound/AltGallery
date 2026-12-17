@@ -455,6 +455,9 @@ File browser and maintenance panel for your own app containers — browse, clean
 ### <img src="apps/WrapPin/icon.webp" alt="WrapPin icon" width="24" align="top"> <a href="https://github.com/suversal/WrapPin">WrapPin</a>
 本机虚拟定位与步行路线测试工具 — 通过设备配对在 iPhone 上固定位置、模拟步行或驾车路线，停止时恢复真实位置。
 
+### <img src="apps/lagado-ios/icon.webp" alt="小浣熊阅读 icon" width="24" align="top"> <a href="https://github.com/Aminark/legado-ios">小浣熊阅读</a>
+搜书快一点，读书舒服一点 — 兼容阅读书源，并支持本地 TXT / EPUB、离线听书与 RSS。
+
 ### <img src="apps/YouProEXTRA/icon.webp" alt="YouProEXTRA icon" width="24" align="top"> <a href="https://github.com/mrdrvt99/YouProEXTRA">YouProEXTRA</a>
 YouTube mod with customizable tweaks — YouPro, YTLite and other modules bundled into one IPA builder.
 
