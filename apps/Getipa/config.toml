@@ -1,0 +1,43 @@
+# altgen config for the Getipa AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "sngxpro3/Getipa"
+
+[source]
+name = "Getipa"
+subtitle = "Getipa AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Getipa"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/icon.webp"
+website = "https://github.com/sngxpro3/Getipa"
+tint_color = "#7030E0"
+
+[app]
+name = "Getipa"
+bundle_identifier = "com.sngx.getipa"
+category = "utilities"
+developer_name = "公众号少年歌行pro"
+subtitle = "轻量版 iOS IPA 商店客户端"
+description = "Getipa 是一款轻量版 iOS IPA 商店客户端，可浏览与搜索 GitHub Release 中的 IPA 项目，并支持本地下载和更新监控。下载链接可一键转入 LCSign，由用户自己的证书完成签名与安装。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/store1.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/store2.webp",
+]
+tint_color = "#7030E0"
+min_os_version = "16.0"
+
+[versions]
+include_prereleases = false
+version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+# Matches the current release asset Getipa-unsigned.ipa.
+asset_pattern = "Getipa-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp"
+
+[output]
+path = "apps.json"

@@ -194,6 +194,9 @@ A cross-platform Jellyfin frontend built on Flutter — stream or sync media to 
 ### <img src="apps/GestaltX/icon.webp" alt="GestaltX icon" width="24" align="top"> <a href="https://github.com/huamidev/GestaltX">GestaltX</a>
 MobileGestalt editor for iOS 27 with region-code tweaks and presets — capability flags and a typed plist field editor, with backups.
 
+### <img src="apps/Getipa/icon.webp" alt="Getipa icon" width="24" align="top"> <a href="https://github.com/sngxpro3/Getipa">Getipa</a>
+轻量版 iOS IPA 商店客户端 — 浏览 GitHub Release 中的 IPA 项目，并一键转入 LCSign 进行签名安装。
+
 ### <img src="apps/GhostRemote/icon.webp" alt="Ghost Remote icon" width="24" align="top"> <a href="https://github.com/owngoal-dev/iGhostVT">Ghost Remote</a>
 Open terminals on your other iGhostVT devices — pair with a six-digit code over your local network or a self-hosted relay.
 
