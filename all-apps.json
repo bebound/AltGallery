@@ -301,11 +301,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.2.0",
-          "date": "2026-12-16T19:19:13Z",
-          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.0/APP_3.2.0.ipa",
-          "size": 75200140,
+          "version": "3.2.1",
+          "date": "2026-12-17T12:59:40Z",
+          "localizedDescription": "```js\r\n\r\n1.修改：搜索页面“搜索历史”在玻璃模式中点击无效果问题\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1f67080f-f0ad-4303-af68-0e32430a76eb\" />",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.1/APP_3.2.1.ipa",
+          "size": 75207197,
           "minOSVersion": "16.4"
         }
       ]
@@ -1186,6 +1186,30 @@
       ]
     },
     {
+      "name": "Getipa",
+      "bundleIdentifier": "com.sngx.getipa",
+      "developerName": "公众号少年歌行pro",
+      "subtitle": "轻量版 iOS IPA 商店客户端",
+      "localizedDescription": "Getipa 是一款轻量版 iOS IPA 商店客户端，可浏览与搜索 GitHub Release 中的 IPA 项目，并支持本地下载和更新监控。下载链接可一键转入 LCSign，由用户自己的证书完成签名与安装。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/store1.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/store2.webp"
+      ],
+      "tintColor": "#7030E0",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.3.1",
+          "date": "2026-12-17T05:09:58Z",
+          "localizedDescription": "Getipa v1.3.1 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
+          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.3.1/Getipa-unsigned.ipa",
+          "size": 1805174,
+          "minOSVersion": "16.0"
+        }
+      ]
+    },
+    {
       "name": "Ghost Remote",
       "bundleIdentifier": "wiki.qaq.GhostRemote",
       "developerName": "OwnGoal Studio",
@@ -1258,6 +1282,31 @@
           "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.3.1/GuoDuo-1.3.1-unsigned.ipa",
           "size": 11224717,
           "minOSVersion": "18.4"
+        }
+      ]
+    },
+    {
+      "name": "Hackers",
+      "bundleIdentifier": "com.weiranzhang.Hackers",
+      "developerName": "Weiran Zhang",
+      "subtitle": "A native Hacker News reader for iPhone and iPad",
+      "localizedDescription": "An open-source Hacker News client for iPhone and iPad, built with SwiftUI. It offers fast feed browsing, readable comment threads, voting, bookmarks, and search.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hackers/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hackers/images/main.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hackers/images/comment.webp"
+      ],
+      "tintColor": "#1C1C1E",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "5.6.4",
+          "buildVersion": "175",
+          "date": "2026-12-02T12:19:12Z",
+          "localizedDescription": "From Top, open one story’s comments and go back. Open a different story’s article and check that one Back tap returns to Top.",
+          "downloadURL": "https://github.com/weiran/Hackers/releases/download/v5.6.4%2B175/Hackers.ipa",
+          "size": 11420255,
+          "minOSVersion": "26.0"
         }
       ]
     },
@@ -1549,11 +1598,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.23.0",
-          "date": "2026-12-16T17:30:10Z",
-          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.23.0+131-gd27e13a8f0e5",
-          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.23.0%2B131-gd27e13a8f0e5/Jellume-1.23.0-ios-unsigned.ipa",
-          "size": 22365599,
+          "version": "1.25.2",
+          "date": "2026-12-17T13:29:21Z",
+          "localizedDescription": "## 用手机配置电视\n\n* 在 Android TV 或 Apple TV 上打开「设置 → 远程配置」。手机和电视连到同一个可信的局域网后，用手机扫码，核对六位配对码并在电视上确认。\n* 在手机上添加、测试和排序 Jellyfin 或 Emby 服务器，调整播放、字幕、弹幕等设置，保存后同步到电视。Apple TV 上的二维码、配对码和按钮也放大了。\n\n## 更新与播放\n\n* Android Direct 版可在「关于 → 检查更新」下载适合设备的安装包，校验通过后由系统提示安装。\n* 修复 Emby 缺少片长时无法从 Trakt 续播，以及起播时可能跳回服务器旧进度的问题。\n* 修复拖动进度条后仍重复请求旧视频片段的问题。正常播放时，如果服务器提前断开，播放器仍会尝试从断点续传。\n\n## 下载说明\n\nAndroid 设备通常选择 ARM64，仅支持 32 位 ARM 的设备请选择 ARMv7。iOS 的 IPA 未签名，安装前需自行签名。本页不含 tvOS 安装包。\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/compare/direct-v1.23.0%2B131-gd27e13a8f0e5...direct-v1.25.2%2B141-ga5e20df3b204",
+          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.25.2%2B141-ga5e20df3b204/Jellume-1.25.2-ios-unsigned.ipa",
+          "size": 22515473,
           "minOSVersion": "15.0"
         }
       ]
@@ -2337,6 +2386,32 @@
       ]
     },
     {
+      "name": "Pikapika",
+      "bundleIdentifier": "opensource.pikapika",
+      "developerName": "ComicSparks",
+      "subtitle": "Ad-free Bika manga client for iOS and other platforms",
+      "localizedDescription": "An easy-to-use, ad-free client for browsing Bika (哔咔) comics on Windows, macOS, Linux, Android, and iOS. It supports downloads, offline reading, and transferring downloads between devices.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/images/categories_screen.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/images/comic_list.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/images/download_list_screen.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/images/reader.webp"
+      ],
+      "tintColor": "#F080A0",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.8.31",
+          "date": "2026-12-14T20:47:41Z",
+          "localizedDescription": "<!--\r\n\r\n- Method 1：[Buy a cup of cappuccino / 买一杯卡布奇诺 / カプチーノを一杯買う / 카푸치노 한 잔 사기 / Comprar una taza de capuchino / Acheter une tasse de cappuccino](https://github.com/niuhuan/crops/releases/tag/v.0.0.1)\r\n\r\n-->\r\n\r\n如果进去是浏览器, 在当前页面找密码输入到地址栏回车\r\n\r\n更新内容: 图片超分, 设置里找, 修复了patreon发电, 阅读器中的菜单变得丰富\r\n\r\n发电功能已经恢复,  订单有一小时到几天延迟 \r\n[用爱发电](https://github.com/niuhuan/crops/releases/tag/v.0.0.1) 限时活动, 填写推荐人, 双方多拿时长. \r\n\r\n若在软件里点了“[网络加速](https://fast.ssnet1.com/register?code=5fbqTYhj)”买了年费加速器, 并且知道怎么加群, 请联系管理员领取赠送的发电\r\n\r\n\r\n\r\nThe author will not publish this software’s source code or build artifacts through any channel other than GitHub. This project is provided solely for programming communication and learning purposes. Please comply with all applicable laws and regulations in your jurisdiction. The author assumes no responsibility for any actions or consequences arising from your downloading, using, or distributing the source code or build artifacts of this project; any resulting legal disputes or liabilities shall be borne solely by you.\r\n\r\n作者不会在 GitHub 以外的任何渠道发布本软件的源代码或构建产物。本项目仅用于编程交流与学习之目的。请您遵守所在地适用的法律法规。对于您下载、使用、传播本项目源代码或构建产物所引发的任何行为与后果，作者不承担任何责任；由此产生的任何法律纠纷或责任均由您自行承担。\r\n\r\n作者は、GitHub 以外のいかなる手段でも本ソフトウェアのソースコードまたはビルド成果物を公開しません。本プロジェクトは、プログラミングに関する交流および学習目的のみに提供されます。居住地域で適用される法令を遵守してください。本プロジェクトのソースコードまたはビルド成果物のダウンロード、使用、配布等に起因する一切の行為および結果について、作者は責任を負いません。これにより生じたいかなる法的紛争または責任も、利用者ご自身が負担するものとします。\r\n\r\n작성자는 GitHub 이외의 어떠한 경로로도 본 소프트웨어의 소스 코드 및 빌드 산출물을 배포하지 않습니다. 본 프로젝트는 프로그래밍 교류 및 학습 목적에 한하여 제공됩니다. 거주 지역의 관련 법률 및 규정을 준수하시기 바랍니다. 본 프로젝트의 소스 코드 또는 빌드 산출물을 다운로드, 사용, 배포하는 행위로 인해 발생하는 모든 행위 및 결과에 대해 작성자는 어떠한 책임도 지지 않으며, 이로 인해 발생하는 모든 법적 분쟁 및 책임은 전적으로 사용자 본인에게 있습니다.\r\n\r\nEl autor no publicará el código fuente ni los artefactos de compilación de este software por ningún canal distinto de GitHub. Este proyecto se proporciona únicamente con fines de comunicación y aprendizaje de programación. Cumpla las leyes y normativas aplicables en su jurisdicción. El autor no asume responsabilidad alguna por las acciones o consecuencias derivadas de la descarga, uso o distribución del código fuente o de los artefactos de compilación de este proyecto; cualquier disputa o responsabilidad legal resultante será asumida exclusivamente por usted.\r\n\r\nL’auteur ne publiera pas le code source ni les artefacts de compilation de ce logiciel par un autre canal que GitHub. Ce projet est fourni uniquement à des fins d’échange et d’apprentissage en programmation. Veuillez respecter les lois et réglementations applicables dans votre juridiction. L’auteur décline toute responsabilité quant aux actes ou conséquences résultant du téléchargement, de l’utilisation ou de la diffusion du code source ou des artefacts de compilation de ce projet ; tout litige ou toute responsabilité juridique en découlant sera entièrement à votre charge.\r\n\r\n-----\r\n\r\npk://start\r\n\r\nPlease enter the above content into the application. / 请输入以上内容进入应用程序 / アプリケーションに入るには、上記の内容を入力してください。 / 애플리케이션에 들어가려면 위 내용을 입력하세요. / Para entrar en la aplicación, introduzca el contenido anterior. / Pour accéder à l’application, veuillez saisir le contenu ci-dessus.\r\n\r\n点击版本号7次注册\r\n\r\n-----\r\n\r\nSupport & contribute / 支持和发电 / 支援と応援 / 지원 및 후원 / Apoyar y contribuir / Soutenir et contribuer\r\n\r\n- Method 2：PATREON\r\n  - SETP 1:  [Join / 入会 / 入会する / 가입 / Unirse / Adhérer](https://www.patreon.com/checkout/niuhuan?rid=9701586)\r\n  - STEP 2: [Link / 绑定 / 連携 / 연결 / Vincular / Lier](https://6ib4vimleel7ljjuf3o6ovevmi0hsekc.lambda-url.us-west-2.on.aws/gen_login_url?scheme=pikapika)\r\n  - TIPS: (There may be up to a 1-hour delay. If it shows that you haven't contributed, refresh after a while. After that, it will renew automatically.) If the app cannot be opened automatically, please find the entry at the very bottom of the lightning icon section inside the app. If you have any issues, please open an issue in time. / （可能有最多1小时延迟，如果显示没有发电过一会儿要刷一下，之后就是自动续期了）。若无法自动打开APP，请到软件内闪电图标最下方寻找入口。有问题及时提出issue。 / （最大で1時間程度の遅延が発生する場合があります。発電していないと表示される場合は、しばらくしてから更新してください。その後は自動更新になります。）自動的にアプリを開けない場合は、アプリ内の稲妻アイコンの一番下にある入口をご確認ください。問題があれば、早めに Issue を作成してください。 / (최대 1시간 정도 지연될 수 있습니다. 발전한 적이 없다고 표시되면 잠시 후 새로고침해 보세요. 이후에는 자동 갱신됩니다.) 앱이 자동으로 열리지 않으면, 앱 내 번개 아이콘 섹션의 맨 아래에서 입구를 찾아주세요. 문제가 있으면 즉시 이슈를 등록해 주세요. / (Puede haber un retraso de hasta 1 hora. Si aparece que no has contribuido, actualiza después de un rato. Después, se renovará automáticamente.) Si la app no se abre automáticamente, busca la entrada al final de la sección del icono de rayo dentro de la app. Si tienes algún problema, abre un issue a tiempo. / (Il peut y avoir jusqu’à 1 heure de délai. Si l’application indique que vous n’avez pas contribué, actualisez après un moment. Ensuite, le renouvellement sera automatique.) Si l’application ne peut pas s’ouvrir automatiquement, veuillez chercher l’entrée tout en bas de la section de l’icône éclair dans l’application. En cas de problème, veuillez ouvrir une issue rapidement.\r\n- METHOD 3：[Play chat games / 通过聊天游戏 / チャットゲームで遊ぶ / 채팅 게임으로 즐기기 / Jugar a juegos de chat / Jouer à des jeux de chat](https://t.me/+7EyAiARvtENkMTU1)",
+          "downloadURL": "https://github.com/ComicSparks/pikapika/releases/download/v1.8.31/pikapika-v1.8.31-ios_nosign-flutter_3.38.4.ipa",
+          "size": 22234580,
+          "minOSVersion": "13.0"
+        }
+      ]
+    },
+    {
       "name": "PiliPlus",
       "bundleIdentifier": "com.example.piliplus",
       "developerName": "bggRGjQaUbCoE",
@@ -2695,6 +2770,35 @@
           "downloadURL": "https://github.com/donbytyqi/scenebox/releases/download/v1.0.4/SceneBox-1.0.4.ipa",
           "size": 30593765,
           "minOSVersion": "18.0"
+        }
+      ]
+    },
+    {
+      "name": "ServerBox",
+      "bundleIdentifier": "com.lollipopkit.toolbox",
+      "developerName": "lollipopkit",
+      "subtitle": "Monitor and manage Linux, Unix, and Windows servers",
+      "localizedDescription": "A cross-platform toolbox for monitoring and managing Linux, Unix, and Windows servers. It brings live metrics, SSH/Mosh terminals, file management, containers, virtualization, remote desktop, and an AI Agent together in one app.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/agent.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/container.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/files.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/home.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/remote-desktop.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/terminal.webp"
+      ],
+      "tintColor": "#E06060",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.0.2129",
+          "buildVersion": "2129",
+          "date": "2026-12-16T15:39:08Z",
+          "localizedDescription": "### Added\n\n- **Unified connection routing and visual topology canvas:** manage reusable route nodes and credentials across servers, edit multi-hop and failover paths on a visual canvas in Advanced mode, and receive inline host route hints with opt-in Cloudflare Access probing in Simple mode.\n- **Native Cloudflare Access SSH node:** connect directly to SSH hosts behind Cloudflare Access using browser sign-in or Service Tokens without requiring an external `cloudflared` binary.\n- **Cross-platform userspace Tailscale and Tailcat transport:** built-in userspace Tailscale networking with per-server account selection across mobile and desktop, plus native Tailcat SSH transport.\n- **Native macOS widgets:** added macOS desktop widgets for server status readings and charts.\n- **Monitor tmux control mode, half-close streams and trusted proxies:** added tmux control mode window and pane switching on Monitor terminals, half-close support on Monitor stream relays, and `trusted_proxies` configuration for reverse-proxied Monitor instances.\n- **Unified terminal AppBar, OSC 7501 status and custom local shell:** unified the terminal AppBar with customizable title formats and OSC 7501 status indicators, and added custom local terminal shell selection on desktop.\n- **Unified in-app Linux permission setup:** replaced silent `sudo -n` calls with a unified in-app Linux permission setup flow.\n\n### Changed\n\n- **Encrypted-only backup exports:** backup exports are now always encrypted.\n- **Performance, UI and cryptography updates:** start the Agent runtime lazily on first use; optimized startup, status polling, high-core CPU bars, terminal, remote desktop and file transfers; unified UI controls onto shared `fl_lib` components; updated IronRDP and migrated Rust TLS cryptography from `ring` to `aws-lc-rs`.\n\n### Fixed\n\n- **macOS tray behavior and quit handling:** closing the main window now keeps ServerBox running in the menu bar tray, and tray Quit exits cleanly when started minimized or while the About window is open.\n- **Sudo passwords, OpenSSH `%n` host aliases and NVIDIA 575+ telemetry:** honored saved `sudo` passwords across power, disk health and privileged actions (including key remapping during backup restore), preserved OpenSSH `Host` aliases for `%n` expansion, and added support for NVIDIA 575+ power telemetry XML fields.\n- **Sync, backup restore and route data integrity:** resolved two-device sync ping-pong on disjoint tombstones and tied timestamps, preserved local shared node and credential names during LWW merges, atomically cascaded host key and Monitor device cleanup on deletion, and deferred store invalidation until transaction commit.\n- **Terminal dock, Monitor/Mosh gaps and tmux failover:** anchored the narrow-screen session switcher above virtual keys with inline close, fixed Monitor and Mosh terminal gaps along with tmux reconnect failover, and reported mid-stream tunnel truncation as errors.\n- **Stale status banners and local PTY leaks:** prevented false stale-data banners and \"Just now\" stale labels, and fixed PTY startup and Windows ConPTY handle leaks.\n\n中文更新日志：https://serverbox.lollipopkit.com/docs/zh/changelog/\n\n**Full Changelog**: https://github.com/lollipopkit/ServerBox/compare/v1.0.2072...v1.0.2129",
+          "downloadURL": "https://github.com/lollipopkit/ServerBox/releases/download/v1.0.2129/ServerBox_v1.0.2129_NoSign.ipa",
+          "size": 63395874,
+          "minOSVersion": "15.0"
         }
       ]
     },
@@ -3354,6 +3458,32 @@
       ]
     },
     {
+      "name": "小浣熊阅读",
+      "bundleIdentifier": "com.epiboly.legado",
+      "developerName": "Aminark",
+      "subtitle": "搜书快一点，读书舒服一点",
+      "localizedDescription": "一款优先兼容阅读书源的开源 iOS 阅读器，支持书架、搜索、阅读排版、本地 TXT、语音朗读和 RSS。应用不提供书源或在线书库，书源需自行导入。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/bookshelf.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/reader.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/search.webp"
+      ],
+      "tintColor": "#315C50",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.1.25",
+          "buildVersion": "40",
+          "date": "2026-12-15T16:46:16Z",
+          "localizedDescription": "小浣熊阅读 0.1.25（构建 40），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 阅读设置和外观面板在半屏时可直接滚动，改善快速下滑时的回弹和卡顿。修复章节标题上方间距设置不生效的问题。\n- 修复本地 EPUB 点击右边缘时误开菜单的问题。EPUB 阅读现可设置点击区域、翻页动画、外设和音量键翻页。\n- 优化横向滑动和仿真翻页的流畅度，改善高刷新率屏幕上的翻页体验。\n- 修复部分书源登录时提示消息挡住验证码或浏览器弹窗的问题。书源深度测试新增全选、选中失败项和批量删除功能。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。本版尚未在真机上验证安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+          "downloadURL": "https://github.com/Aminark/legado-ios/releases/download/v0.1.25/legado-ios-v0.1.25-build40-unsigned.ipa",
+          "size": 32118834,
+          "minOSVersion": "15.0"
+        }
+      ]
+    },
+    {
       "name": "红果独立版",
       "bundleIdentifier": "com.ooiua.hongguo.ios",
       "developerName": "OOIUa",
@@ -3380,6 +3510,28 @@
     }
   ],
   "news": [
+    {
+      "appID": "app.altriayu.jellume",
+      "title": "Jellume 1.25.2 · 17 Dec 2026",
+      "identifier": "Jellume-release-direct-v1.25.2+141-ga5e20df3b204",
+      "caption": "Jellume 1.25.2 is available.",
+      "date": "2026-12-17T13:29:21Z",
+      "tintColor": "#D0E0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.25.2+141-ga5e20df3b204"
+    },
+    {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.2.1 · 17 Dec 2026",
+      "identifier": "APP-release-3.2.1",
+      "caption": "APP 3.2.1 is available.",
+      "date": "2026-12-17T12:59:40Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.2.1"
+    },
     {
       "appID": "cz.kolbi.wqfiles",
       "title": "WQ Files 0.9.74 · 17 Dec 2026",
@@ -3436,6 +3588,17 @@
       "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.4"
     },
     {
+      "appID": "com.sngx.getipa",
+      "title": "Getipa 1.3.1 · 17 Dec 2026",
+      "identifier": "Getipa-release-v1.3.1",
+      "caption": "Getipa 1.3.1 is available.",
+      "date": "2026-12-17T05:09:58Z",
+      "tintColor": "#7030E0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.3.1"
+    },
+    {
       "appID": "com.mori.downloader",
       "title": "Mori 4.9.0 · 16 Dec 2026",
       "identifier": "Mori-release-v4.9.0",
@@ -3445,17 +3608,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mori/images/news.webp",
       "notify": true,
       "url": "https://github.com/coflyn/Mori/releases/tag/v4.9.0"
-    },
-    {
-      "appID": "com.pxx917144686.App",
-      "title": "APP 3.2.0 · 16 Dec 2026",
-      "identifier": "APP-release-3.2.0",
-      "caption": "APP 3.2.0 is available.",
-      "date": "2026-12-16T19:19:13Z",
-      "tintColor": "#50B080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pxx917144686/APP/releases/tag/3.2.0"
     },
     {
       "appID": "wiki.qaq.GhostRemote",
@@ -3469,17 +3621,6 @@
       "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.3-464"
     },
     {
-      "appID": "app.altriayu.jellume",
-      "title": "Jellume 1.23.0 · 16 Dec 2026",
-      "identifier": "Jellume-release-direct-v1.23.0+131-gd27e13a8f0e5",
-      "caption": "Jellume 1.23.0 is available.",
-      "date": "2026-12-16T17:30:10Z",
-      "tintColor": "#D0E0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.23.0+131-gd27e13a8f0e5"
-    },
-    {
       "appID": "com.rayc.cilicili",
       "title": "cilicili 2.2.2 · 16 Dec 2026",
       "identifier": "cilicili-release-v2.2.2",
@@ -3489,6 +3630,17 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
       "notify": true,
       "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2.2"
+    },
+    {
+      "appID": "com.lollipopkit.toolbox",
+      "title": "ServerBox 1.0.2129 · 16 Dec 2026",
+      "identifier": "ServerBox-release-v1.0.2129",
+      "caption": "ServerBox 1.0.2129 is available.",
+      "date": "2026-12-16T15:39:08Z",
+      "tintColor": "#E06060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/lollipopkit/ServerBox/releases/tag/v1.0.2129"
     },
     {
       "appID": "com.ooiua.hongguo.ios",
@@ -3667,6 +3819,17 @@
       "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.5.0"
     },
     {
+      "appID": "com.epiboly.legado",
+      "title": "小浣熊阅读 0.1.25 · 15 Dec 2026",
+      "identifier": "小浣熊阅读-release-v0.1.25",
+      "caption": "小浣熊阅读 0.1.25 is available.",
+      "date": "2026-12-15T16:46:16Z",
+      "tintColor": "#315C50",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.25"
+    },
+    {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
       "title": "CarWithin 1.2.0 · 15 Dec 2026",
       "identifier": "CarWithin-release-v1.2.0",
@@ -3731,6 +3894,17 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/news.webp",
       "notify": true,
       "url": "https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.3"
+    },
+    {
+      "appID": "opensource.pikapika",
+      "title": "Pikapika 1.8.31 · 14 Dec 2026",
+      "identifier": "Pikapika-release-v1.8.31",
+      "caption": "Pikapika 1.8.31 is available.",
+      "date": "2026-12-14T20:47:41Z",
+      "tintColor": "#F080A0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ComicSparks/pikapika/releases/tag/v1.8.31"
     },
     {
       "appID": "com.duke486.pixez.ipad",
@@ -4138,6 +4312,17 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilotLite/images/news.webp",
       "notify": true,
       "url": "https://github.com/singleton-altman/MoviePilotLite/releases/tag/release-v1.3.3-2026-12-04"
+    },
+    {
+      "appID": "com.weiranzhang.Hackers",
+      "title": "Hackers 5.6.4 · 02 Dec 2026",
+      "identifier": "Hackers-release-v5.6.4+175",
+      "caption": "Hackers 5.6.4 is available.",
+      "date": "2026-12-02T12:19:12Z",
+      "tintColor": "#1C1C1E",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Hackers/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/weiran/Hackers/releases/tag/v5.6.4+175"
     },
     {
       "appID": "com.wm0104.RepoPocket",
