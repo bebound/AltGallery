@@ -481,11 +481,11 @@
       "versions": [
         {
           "version": "1.3.3",
-          "buildVersion": "3",
-          "date": "2026-12-13T17:02:43Z",
-          "localizedDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\r\n>\r\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\r\n\r\n**BiliSail 1.3.3+3 · 追番时间表与影视筛选 ⛵**\r\n\r\n本次汇总自 1.3.3+2 以来的更新。番剧、国创和放映厅新增筛选与最近追看，番剧和国创可按日期查看更新。播放方面修复部分在线分轨视频缓冲后失声的问题，Windows 新增自动切换系统 HDR 的选项。\r\n\r\n**🎬 番剧、国创与放映厅**\r\n\r\n- **筛选与排序** 在推荐、索引及放映厅各分类中，可按页面提供的地区、风格、年份、付费类型等条件筛选。切换筛选或排序时保留当前位置，方便继续浏览。\r\n- **追番时间表** 番剧与国创各有独立排期，默认显示今天。有集号的排期可直达对应集。\r\n- **最近追看与海报角标** 登录后可在推荐页继续最近追番或追剧，点「查看全部」可按想看、在看、看过筛选。海报右上角显示服务端提供的角标。\r\n\r\n**🛠️ 播放与窗口**\r\n\r\n- **缓冲后失声恢复** 当在线 DASH 视频已经继续播放而音轨仍无数据时，确认音轨异常后自动尝试恢复，并保留当前倍速与播放位置。\r\n- **Windows 自动切换系统 HDR** 在「设置 → 播放 → 视频编解码 → 自动切换系统 HDR」可选「仅全屏」或「始终自动」，默认关闭。退出对应播放状态后，会还原本次由 BiliSail 开启的系统 HDR。\r\n- **独立播放窗口** Windows 和 macOS 的独立播放窗采用与主窗相同的最小尺寸。macOS 双标签页模式下，播放窗恢复按系统偏好与主窗合并为原生标签。\r\n\r\n**💬 动态、历史与界面**\r\n\r\n- **动态 UP 主列表** 动态和视频动态可在「最近更新」与「全部关注」之间切换，保留当前选中的 UP 主。\r\n- **观看历史与收藏刷新** 返回历史记录、稍后再看或我的收藏时，会刷新当前列表并保留筛选。历史卡片直接显示云端观看进度，省去逐条补查详情。影视和课程卡片可点击具体集名继续观看。\r\n- **稍后再看队列** 从稍后再看进入播放后，把相关推荐加入稍后再看会同步更新当前播放与投屏列表。按顺序浏览时，新加入的视频排在最前。\r\n- **导航与全文提示** 各平台默认使用单标签页，升级时保留已保存的导航模式。应用方向设置中标明「自动」为推荐选项。「设置 → 外观 → 显示全文提示」可控制悬停或长按时的全文提示，Android 和 iOS 默认关闭，其他平台默认开启。修复宽屏顶栏切换标签时短暂闪黑。\r\n\r\n**📦 下载与平台**\r\n\r\n- **桌面下载目录** Windows、macOS 和 Linux 可在「下载 → 下载设置 → 自定义下载目录」通过系统选择器选择文件夹。新目录用于后续任务，已有任务仍可从原位置继续下载和播放。\r\n- **应用图标** Android 8.0 及以上使用自适应桌面图标，减少不同形状的遮罩裁切。调整 iOS、iPadOS 和 macOS 图标留白。\r\n\r\n完整更新范围：[v1.3.3+2 → v1.3.3+3](https://github.com/CKopoer/BiliSail/compare/v1.3.3%2B2...1fdd181ef6ea8c2a0374151a9d9266790c727dea)\r\n\r\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\r\n\r\n**📦 构建与安装说明**\r\n\r\n- 源码提交：1fdd181ef6ea8c2a0374151a9d9266790c727dea\r\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/49137057761) 中所列的来源构建产物。\r\n- BiliSail-1.3.3+3-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\r\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\r\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\r\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\r\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\r\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.3+3-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\r\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
-          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.3%2B3/BiliSail-1.3.3%2B3-ios-arm64-unsigned.ipa",
-          "size": 48758536,
+          "buildVersion": "7",
+          "date": "2026-12-17T14:51:11Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\r\n>\r\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\r\n\r\n**BiliSail 1.3.3+7 · 移动端播放器、消息与下载 ⛵**\r\n\r\n本次汇总自 1.3.3+2 以来的更新。Android 和 iOS 播放器新增全屏锁定与视频截帧，番剧和国创新增追番时间表。消息中心调整了未读角标与已读操作，新下载按视频标题命名。\r\n\r\n**📱 移动端播放器**\r\n\r\n- **自适应播放控件** Android 和 iOS 的标准界面会按横竖屏和可用空间排布控件。全屏可显示标题、时间和电量，长标题可滚动查看。上下布局中的 4:3 和近方形视频也能下拉展开，直到画面铺满宽度或达到页面高度上限。\r\n- **全屏锁定与视频截帧** 全屏可用左侧按钮锁定播放控件。锁定后轻点画面可唤出解锁键，按一次返回也可解锁。支持的 SDR 视频可截取当前画面并保存到系统相册，自动排除弹幕、字幕和控件。紧凑布局的截帧入口在「更多」里。\r\n- **iOS 亮度与音量手势** 滑动亮度直接调节屏幕亮度，可在控制中心看到变化。修复冷启动后首次滑动调节系统音量可能失败的问题。\r\n\r\n**🎬 番剧、国创与放映厅**\r\n\r\n- **筛选与排序** 推荐、索引和放映厅各分类可按页面提供的地区、风格、年份、付费类型等条件筛选。切换筛选或排序时保留浏览位置。\r\n- **追番时间表** 番剧与国创各有独立排期，默认显示今天。有集号的排期可直达对应集。\r\n- **最近追看与海报角标** 登录后可在推荐页继续最近追番或追剧，点「查看全部」可按想看、在看、看过筛选。海报显示服务端提供的角标。\r\n\r\n**🛠️ 播放与窗口**\r\n\r\n- **播放失声恢复** 部分在线 DASH 视频缓冲后若画面已继续播放而音轨仍无数据，播放器会尝试恢复音频并保留位置与倍速。iOS 修复连续滑动精选视频时，旧播放器关闭可能打断当前声音的问题。\r\n- **Windows 自动切换系统 HDR** 在「设置 → 播放 → 视频编解码 → 自动切换系统 HDR」可选「仅全屏」或「始终自动」，默认关闭。离开相应播放状态后，会还原本次由 BiliSail 开启的系统 HDR。\r\n- **独立播放窗口** Windows 和 macOS 的独立播放窗采用与主窗相同的最小尺寸。macOS 双标签页模式下，播放窗恢复按系统偏好与主窗合并为原生标签。\r\n\r\n**💬 消息与私信**\r\n\r\n- **未读角标** 首页头像和账号菜单汇总私信、回复、提及、赞和系统通知。进入消息页会清除首页提示，页面内继续显示各类通知和会话自己的未读状态。\r\n- **会话与助手入口** App 会话可打开未关注人、陌生人、粉丝团、客服、AI 等折叠列表。创作助手和新增粉丝等受支持的官方页面可在应用内查看。\r\n- **已读与会话管理** 打开通知或会话后会按类型同步已读。可单独标记私聊为已读，支持整页已读的列表会在操作前确认。置顶、免打扰和移除会话的成功提示会自动消失。\r\n\r\n**🧭 动态、历史与界面**\r\n\r\n- **动态 UP 主列表** 动态和视频动态可在「最近更新」与「全部关注」间切换，并保留当前选中的 UP 主。\r\n- **观看历史、稍后再看与收藏** 返回列表时会刷新并保留筛选。历史卡片直接显示云端进度，影视和课程可点击集名继续观看。从稍后再看进入播放后，把相关推荐加入稍后再看会同步更新播放与投屏队列，顺序模式下新加入的视频排在最前。\r\n- **导航与全文提示** 各平台默认使用单标签页，升级时保留已选模式。应用方向设置将「自动」标为推荐选项。「设置 → 外观 → 显示全文提示」可控制悬停或长按时的全文提示，Android 和 iOS 默认关闭，其他平台默认开启。\r\n- **宽屏顶栏与推荐卡片** 修复宽屏顶栏切换标签时的短暂闪黑。推荐角标会利用 UP 主名称旁的空余宽度，减少文字截断。\r\n\r\n**📦 下载与平台**\r\n\r\n- **按标题保存下载** 新任务使用视频标题命名文件夹和媒体文件，多 P 与影视会带上对应分 P 或集名。同名任务会使用带编号的独立文件夹。已有任务沿用原路径，仍可续传和离线播放。\r\n- **桌面下载目录** Windows、macOS 和 Linux 可在「下载 → 下载设置 → 自定义下载目录」通过系统选择器指定后续任务的位置。\r\n- **Linux VA-API 兼容性** Flatpak 使用 Freedesktop Runtime 的 VA-API 库，DEB 使用系统库，AppImage 优先使用宿主库并带有备用库，以改善显卡驱动兼容性。[反馈 #237](https://github.com/CKopoer/BiliSail/issues/237)\r\n- **应用图标** Android 8.0 及以上使用自适应图标，减少不同形状的桌面遮罩裁切。iOS、iPadOS 和 macOS 调整了图标留白。\r\n\r\n完整更新范围见 [v1.3.3+2 → v1.3.3+7](https://github.com/CKopoer/BiliSail/compare/v1.3.3%2B2...cd73ba0de0b6057f980686686d16dbce45c432ae)\r\n\r\n国内下载见 [夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\r\n\r\n**📦 构建与安装说明**\r\n\r\n- 源码提交：cd73ba0de0b6057f980686686d16dbce45c432ae\r\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/50039906195) 中所列的来源构建产物。\r\n- BiliSail-1.3.3+7-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\r\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\r\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\r\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\r\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\r\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.3+7-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\r\n- 正式分发前仍需完成各平台签名、资源许可和设备验证。",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.3%2B7/BiliSail-1.3.3%2B7-ios-arm64-unsigned.ipa",
+          "size": 48892563,
           "minOSVersion": "15.0"
         }
       ]
@@ -1200,11 +1200,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.3.1",
-          "date": "2026-12-17T05:09:58Z",
-          "localizedDescription": "Getipa v1.3.1 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
-          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.3.1/Getipa-unsigned.ipa",
-          "size": 1805174,
+          "version": "1.3.3",
+          "date": "2026-12-17T16:28:16Z",
+          "localizedDescription": "Getipa v1.3.3 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
+          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.3.3/Getipa-unsigned.ipa",
+          "size": 2082516,
           "minOSVersion": "16.0"
         }
       ]
@@ -2187,11 +2187,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "12.51",
-          "date": "2026-12-10T22:04:15Z",
-          "localizedDescription": "# Version 7.4.2\r\n\r\n## Fixes\r\n- Fixed tweets and replies being unable to be sent\r\n- Fixed extremely slow loading times by @tristanpinto in https://github.com/NeoFreeBird/app/pull/369\r\n\r\n## New Contributors\r\n* @tristanpinto made their first contribution in https://github.com/NeoFreeBird/app/pull/369\r\n\r\n**Full Changelog**: https://github.com/NeoFreeBird/app/compare/v7.4.1...v7.4.2",
-          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.4.2/NeoFreeBird-sideloaded-Twitter_7.4.2_12.51.ipa",
-          "size": 295337284,
+          "version": "12.53",
+          "date": "2026-12-17T18:54:31Z",
+          "localizedDescription": "# Version 6.12.0\r\n\r\n## New Features\r\n- Updated X to 12.53\r\n- Updated the “Copy Profile Details” menu to use the newer menu design\r\n- Added an option to download only audio from a video\r\n- Added an option to change the format of the date and time a user joined by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/409\r\n- Added an option to open the app to the “Following” tab by default\r\n\r\n## Fixes\r\n- Fixed an Apple Account sign-in prompt showing up during some launches by @imkrin in https://github.com/NeoFreeBird/app/pull/384\r\n- Fixed share sheets showing up in the wrong places on iPads\r\n- Fixed the Tenor module not replacing GIPHY results\r\n- Fixed tracking params not being stripped from share sheet shares to other apps\r\n- Fixed the Twitter logo changing size when the startup zoom animation plays\r\n- Fixed Liquid Glass tab labels not hiding when the bar minimizes by @ph1leas-f0gg in https://github.com/NeoFreeBird/app/pull/403\r\n\r\n## Localizations\r\n* Update French translations [2026-12-12] by @jleroy in https://github.com/NeoFreeBird/app/pull/381\r\n* i18n(ar): translate custom refresh sound strings by @ipapplus in https://github.com/NeoFreeBird/app/pull/382\r\n* Update login title and add retry message in Japanese by @so-5699 in https://github.com/NeoFreeBird/app/pull/391\r\n* l10n(de): add missing German translations by @ph1leas-f0gg in https://github.com/NeoFreeBird/app/pull/407\r\n* Update Brazilian and European Portuguese localizations by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/410\r\n* L10n/ja cda435b v2 by @so-5699 in https://github.com/NeoFreeBird/app/pull/413\r\n* zh-Hant by @mumuisdog in https://github.com/NeoFreeBird/app/pull/415\r\n\r\n## New Contributors\r\n* @imkrin made their first contribution in https://github.com/NeoFreeBird/app/pull/384\r\n* @nonenoobgamer-lab made their first contribution in https://github.com/NeoFreeBird/app/pull/386\r\n* @ph1leas-f0gg made their first contribution in https://github.com/NeoFreeBird/app/pull/387\r\n\r\n**Full Changelog**: https://github.com/NeoFreeBird/app/compare/v6.11.1...v6.12.0",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v6.12.0/NeoFreeBird-sideloaded-Twitter_6.12.0_12.53.ipa",
+          "size": 307178053,
           "minOSVersion": "15.0"
         }
       ]
@@ -2258,11 +2258,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.12.0",
-          "date": "2026-09-10T02:02:27Z",
-          "localizedDescription": "**New**\n\n- Hold anywhere on the video to seek ([#116](https://github.com/verback2308/Opaline/issues/116)). Press and hold on the picture, then drag sideways. The seek bar follows your finger and the video jumps where you let go, so you no longer have to hit the thin bar at the bottom. The taps you already know still work: the sides seek, the middle pauses.\n- Search inside a channel ([#117](https://github.com/verback2308/Opaline/issues/117)). Channel pages have a magnifier now, and whatever you type there searches that channel only. YouTube serves no filters for this kind of search, so there are none in the app either.\n- Get a downloaded video out of the app ([#115](https://github.com/verback2308/Opaline/issues/115)). The menu on a downloaded video has a new \"Save to Files\" row that hands the file to the usual iOS share sheet, so it can go to Files, Photos, AirDrop or another app. It is named after the video, and only the video leaves: subtitles, comments and the saved page stay where they were.\n- Clear the whole search history at once ([#121](https://github.com/verback2308/Opaline/issues/121)). The last row under Recent searches wipes the list, and it asks first.\n\n**Fixes**\n\n- The mini player no longer sits on top of the tab bar ([#118](https://github.com/verback2308/Opaline/issues/118)). Tapping a tab behind the collapsed player switches to that tab instead of reopening the video.\n- Stereo no longer gets spatialized on AirPods ([#119](https://github.com/verback2308/Opaline/issues/119)). Ordinary two-channel sound was being turned into a fake surround field that moved when you turned your head. Video that really is multichannel still spatializes.\n- The \"...\" menu stops closing on its own ([#128](https://github.com/verback2308/Opaline/issues/128)). It was reacting to the device being tilted or put down, which made it look random when you held the phone in your hand.\n\n**Also**\n\n- If your device is older than Opaline supports, the README now points at [a downport for iOS 9](https://github.com/Joeviocoe/Opaline) by another developer, which runs on the iPad 2, iPad 3, iPad mini and iPhone 4S ([#125](https://github.com/verback2308/Opaline/issues/125)).",
-          "downloadURL": "https://github.com/verback2308/Opaline/releases/download/1.12.0/Opaline_1.12.0.ipa",
-          "size": 6685919,
+          "version": "1.13.0",
+          "date": "2026-12-17T15:44:58Z",
+          "localizedDescription": "**New**\n\n- Switch off the parts of the interface you don't use. Settings → Appearance → Interface has a switch each for the category chips on Home, the row of channels over Subscriptions, the new video dots, and the channel avatars next to videos. All of them cost extra requests, so on an older device turning them off makes the app noticeably lighter. Everything is on by default.\n- More room on the watch screen. The bar with the title is gone, since the title is right under the video anyway. The arrow that collapses the player sits on the video with the other controls now, and swiping down works as before.\n- Hide rows you don't want on Home ([#122](https://github.com/verback2308/Opaline/issues/122)). Hold a category at the top of Home and choose \"Hide this shelf\"; this works for the standard ones such as Sports and News too. To bring one back, open Settings → Appearance → Hidden shelves.\n- Downloads play one after another ([#120](https://github.com/verback2308/Opaline/issues/120)). Open one from the Downloads list and the rest queue up behind it in the same order, with or without a connection.\n- Choose the subtitle size ([#131](https://github.com/verback2308/Opaline/issues/131)). The default is in Settings → Playback, and the CC menu in the player changes it for the current video only.\n- Auto-translated subtitles ([#133](https://github.com/verback2308/Opaline/issues/133)). The CC menu has an \"Auto-translate\" row with the languages YouTube offers. YouTube does the translating and sometimes refuses; the app tells you when that happens.\n- Arabic, with the whole interface running right to left ([#132](https://github.com/verback2308/Opaline/issues/132)). If you speak it and something reads wrong, please open an issue.\n\n**Fixes**\n\n- The picture no longer freezes while the sound plays on ([#111](https://github.com/verback2308/Opaline/issues/111)). The player could be handed the same piece of video twice, and now it takes only the piece it asked for.\n- Fewer videos cut out after about a minute. YouTube limits some of the anonymous ids it gives the app, which showed up most often right after installing. The app now asks for a new id before it falls back to another video source.\n- Opening a video no longer freezes the screen for the first seconds ([#127](https://github.com/verback2308/Opaline/issues/127)). Playback goes first, and likes and comments load after it.\n- The speed you picked stays after a pause or an interruption ([#126](https://github.com/verback2308/Opaline/issues/126)). It used to drop back to normal.\n- Lists stay where you left them after fullscreen or rotation ([#129](https://github.com/verback2308/Opaline/issues/129)).\n- A channel leaves Subscriptions as soon as you unsubscribe ([#130](https://github.com/verback2308/Opaline/issues/130)).\n- The description opens as text again, not as the word \"...more\" ([#134](https://github.com/verback2308/Opaline/issues/134)).\n- Channel avatars, \"Not interested\" and \"Don't recommend channel\" are back on Home ([#135](https://github.com/verback2308/Opaline/issues/135)).\n- The clock and battery are readable on the launch screen on iOS 12 ([#142](https://github.com/verback2308/Opaline/issues/142)).\n- Subtitles from the previous video no longer show over the next one.\n- A video opened from a link without signing in shows its title, views and date.\n- Comments open wherever you tap the preview. Taps on the comment text itself used to do nothing.\n\n**Also**\n\n- The server that the TV video source relies on kept restarting from December 14 to 17, which made some videos slow to start or fail. That is fixed for every version, so there is nothing to update for it.",
+          "downloadURL": "https://github.com/verback2308/Opaline/releases/download/1.13.0/Opaline_1.13.0.ipa",
+          "size": 6760457,
           "minOSVersion": "12.0"
         }
       ]
@@ -3511,6 +3511,50 @@
   ],
   "news": [
     {
+      "appID": "com.atebits.Tweetie2",
+      "title": "NeoFreeBird 12.53 · 17 Dec 2026",
+      "identifier": "NeoFreeBird-release-v6.12.0",
+      "caption": "NeoFreeBird 12.53 is available.",
+      "date": "2026-12-17T18:54:31Z",
+      "tintColor": "#1DA1F2",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/NeoFreeBird/app/releases/tag/v6.12.0"
+    },
+    {
+      "appID": "com.sngx.getipa",
+      "title": "Getipa 1.3.3 · 17 Dec 2026",
+      "identifier": "Getipa-release-v1.3.3",
+      "caption": "Getipa 1.3.3 is available.",
+      "date": "2026-12-17T16:28:16Z",
+      "tintColor": "#7030E0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.3.3"
+    },
+    {
+      "appID": "com.verback.YTLite",
+      "title": "Opaline 1.13.0 · 17 Dec 2026",
+      "identifier": "Opaline-release-1.13.0",
+      "caption": "Opaline 1.13.0 is available.",
+      "date": "2026-12-17T15:44:58Z",
+      "tintColor": "#FF0000",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Opaline/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/verback2308/Opaline/releases/tag/1.13.0"
+    },
+    {
+      "appID": "dev.bilisail.bilisail",
+      "title": "BiliSail 1.3.3 · 17 Dec 2026",
+      "identifier": "BiliSail-release-v1.3.3+7",
+      "caption": "BiliSail 1.3.3 is available.",
+      "date": "2026-12-17T14:51:11Z",
+      "tintColor": "#F06080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.3+7"
+    },
+    {
       "appID": "app.altriayu.jellume",
       "title": "Jellume 1.25.2 · 17 Dec 2026",
       "identifier": "Jellume-release-direct-v1.25.2+141-ga5e20df3b204",
@@ -3586,17 +3630,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
       "notify": true,
       "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.4"
-    },
-    {
-      "appID": "com.sngx.getipa",
-      "title": "Getipa 1.3.1 · 17 Dec 2026",
-      "identifier": "Getipa-release-v1.3.1",
-      "caption": "Getipa 1.3.1 is available.",
-      "date": "2026-12-17T05:09:58Z",
-      "tintColor": "#7030E0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.3.1"
     },
     {
       "appID": "com.mori.downloader",
@@ -3995,17 +4028,6 @@
       "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa3"
     },
     {
-      "appID": "dev.bilisail.bilisail",
-      "title": "BiliSail 1.3.3 · 13 Dec 2026",
-      "identifier": "BiliSail-release-v1.3.3+3",
-      "caption": "BiliSail 1.3.3 is available.",
-      "date": "2026-12-13T17:02:43Z",
-      "tintColor": "#F06080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.3+3"
-    },
-    {
       "appID": "io.nekohasekai.screensharing",
       "title": "Open Screen Sharing 1.1.0 · 13 Dec 2026",
       "identifier": "Open Screen Sharing-release-v1.1.0",
@@ -4136,17 +4158,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AnimeFlow/images/news.webp",
       "notify": true,
       "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.0"
-    },
-    {
-      "appID": "com.atebits.Tweetie2",
-      "title": "NeoFreeBird 12.51 · 10 Dec 2026",
-      "identifier": "NeoFreeBird-release-v7.4.2",
-      "caption": "NeoFreeBird 12.51 is available.",
-      "date": "2026-12-10T22:04:15Z",
-      "tintColor": "#1DA1F2",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/NeoFreeBird/app/releases/tag/v7.4.2"
     },
     {
       "appID": "com.ireloc.ios",
@@ -4939,17 +4950,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Fathom/images/news.webp",
       "notify": true,
       "url": "https://github.com/Leviidev/Fathom/releases/tag/v1.0.0"
-    },
-    {
-      "appID": "com.verback.YTLite",
-      "title": "Opaline 1.12.0 · 10 Sep 2026",
-      "identifier": "Opaline-release-1.12.0",
-      "caption": "Opaline 1.12.0 is available.",
-      "date": "2026-09-10T02:02:27Z",
-      "tintColor": "#FF0000",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Opaline/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/verback2308/Opaline/releases/tag/1.12.0"
     },
     {
       "appID": "com.beans.app",
