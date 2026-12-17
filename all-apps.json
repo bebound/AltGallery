@@ -1252,11 +1252,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.3.0",
-          "date": "2026-12-10T19:03:26Z",
-          "localizedDescription": "# 果多 1.3.0 · 画中画连播 · 横屏按钮 · 缓存上限\n\n## 播放\n- 画中画小窗里切集不再弹出播放键，整季放完自己停。\n- 播放页「更多」里新增横屏 / 竖屏切换按钮，iPhone Duo 上点横屏会锁定，点竖屏恢复。\n- 边下边播缓冲见底后自动接着放，并提示「缓冲中」。\n- 从后台切回来不再整屏黑。\n- 只剩 ByteVC2 清晰度的剧，自动换官网片源，能正常播放。\n- 播放核心升级到绿果 1.2.4。\n\n## 追剧与设置\n- 首页「我的追剧」海报显示已看到第几集。\n- 缓存管理新增播放缓存上限，可以限制大小或关闭。\n- 我的页打开更快，缓存扫描不再卡。\n\n## 通知\n- 新增「通知」：新功能、使用教程会推送到 App 里，打开时弹一次；设置 →「反馈与通知」→「通知」可以随时看历史。\n\n## 关于\n- 「关注我们」「我们的其他 App」改从官网拉取，内容以后随时更新。\n\n## 验证\n作者在 iPhone Duo 上真机验证过：画中画连播切集、横屏锁定与恢复、绿果核心 1.2.4 起播。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.3.0/GuoDuo-1.3.0-unsigned.ipa",
-          "size": 11056223,
+          "version": "1.3.1",
+          "date": "2026-12-17T12:13:42Z",
+          "localizedDescription": "# 果多 1.3.1 · 灵动岛适配 · 投屏更稳 · 核心 1.4.1\n\n## 首页\n- 直板机首页的海报放大了，一屏能看到两张半。\n\n## 播放\n- 横屏播放页的菜单栏和剧名会自动避开灵动岛，不再被挡住。\n- 沉浸式播放的进度圈会围着灵动岛 / 外屏前摄显示。\n- 播放核心升级到绿果 1.4.1，取片更稳。\n\n## 详情\n- 选季更稳了，选不出季的情况大幅减少，失败时会自动再试一次。\n- 修复部分剧的点赞数、评论数不显示的问题。\n\n## 投屏\n- 投屏连接被电视中途关闭时，会自动换一条新连接继续投，不再提示「Socket is not connected」。\n- 投屏后跳转进度失败，不再被当成投屏失败。\n\n## 修复\n- 下载速度明显提升，电视安装包的下载也更快。\n- 更新后会优先使用新版本自带的播放核心，不再被旧的在线更新盖住。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.3.1/GuoDuo-1.3.1-unsigned.ipa",
+          "size": 11224717,
           "minOSVersion": "18.4"
         }
       ]
@@ -1349,11 +1349,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.2.4",
-          "date": "2026-12-16T18:35:44Z",
-          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n> [!IMPORTANT]\n> **0.2.4 fixes the app closing at launch on an iPhone.** If your 0.2.3 closes as soon as you open it, install 0.2.4 **over it, without deleting the app**: deleting it would also erase your games and saves.\n\n**The launch crash, in detail**\n- **What you saw**: on an iPhone, 0.2.3 closed less than half a second after it was opened, every time. Signing it again or installing it with another tool changed nothing.\n- **Cause**: the app prepares its Settings screen as soon as it opens. That screen had grown into one very large block of nested elements, and describing it needed more than 1.2 MB of working memory (the \"stack\"). An iPhone gives about 1 MB to the part of an app that draws the screen, so iOS closed the app.\n- **Why it was missed**: the simulator used to test the app gives 8 MB, so the same build opened normally there.\n- **Fix**: the sections of Settings and of the game page are now separate, smaller blocks (`AnyView` in SwiftUI). The app opens with less than 0.4 MB. Nothing changes on screen.\n- **Check**: the app is now also tested in the simulator with the iPhone's limit, and with half of it.\n\n**Also fixed**\n- A shader shared by two libraries could be compiled twice at the same time during a build. It cost a little time and never gave a wrong result.\n\n**Do I have to rebuild my games?**\n- **From 0.2.3**: no.\n- **From 0.2.2 or older**: yes, once (new engine and shader chain `802d58183c87`). Saves are kept.\n\n---\n\n**Coming from 0.2.2? This is what 0.2.3 brought**\n\n**Engine**\n- Engine moved to nxnative `c0c465fa` and NX2Apple `main` `65e00769`.\n- OpenGL and Vulkan games keep their compiled pipelines from one launch to the next.\n- Opt-in settings: sharper textures, display filters, frame pacing, MetalFX, GPU memory savers.\n\n**Games**\n- **32-bit games, experimental**: the app now tries them and tells you so. They may not start, or may stop while you play.\n- Built-in Oodle and LZ5 decoders: the shaders of games that use these formats are read without your signing certificate. The game's own decoder stays as a fallback.\n- More shader archive formats and more game profiles (677 bundled).\n- Shader packs over 16 GiB (#36).\n\n**App**\n- **Nine languages**: German, Italian, Japanese, Korean and Brazilian Portuguese join English, French, Spanish and Simplified Chinese.\n- Search in Settings.\n- Interface texts reviewed, and many fixes across the app, the pipeline and the shader tools (see #45).\n\n**Under the hood**\n- Updated libraries, among them the SFTP client used for a NAS (see #45 and #47).\n\n**Known limits**\n- The program in this IPA is byte for byte the one that was installed and opened on an iPhone as a corrected 0.2.3; only the version number and the files generated with it differ. No game was confirmed played on it before publishing.\n- The updated SFTP client was checked by its tests, not against a real NAS.\n- This IPA was built on the maintainer's Mac (Xcode 27): the GitHub build job does not compile the app with the runner's Xcode 26.6 yet.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
-          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.4/iBuilder-0.2.4.ipa",
-          "size": 112524031,
+          "version": "0.2.5",
+          "date": "2026-12-17T11:46:52Z",
+          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n**New**\n- **HDR on by default**: every game uses HDR on a screen that has it. You can turn it off for each game, and a game where you had already turned it off stays that way.\n- **iPad, the whole screen**: choose how the picture fits (fitted, filled or stretched), and a wide format that follows the shape of your screen.\n- **Updates and DLC on a NAS are found more often**: also when the file carries the id of the game itself, or an id without its first 0. They show as soon as the game is imported, without a refresh.\n\n**Fixed**\n- **Large games that stopped at their second launch**: after a first run, the app could wrongly limit a large game to 1 GB of address space, and the game then crashed at startup. Seen with Pokémon Violet on iOS 27. The app no longer does this, and removes the limit it had set by mistake.\n- **Build queue and resume**: many fixes for paused, resumed and deleted builds.\n- **Certificate import**: an invalid certificate is refused with a clear message.\n- Many fixes in export, NSZ and NAS reading, shader reading, and 32-bit games (still experimental).\n- Build buttons stay level on iPad.\n\n**Do I have to rebuild my games?**\n- **From 0.2.3 or 0.2.4**: no, a game already built should still start with the engine it was built with. Rebuild it to get HDR and the new iPad picture options. The shader chain is the same (`802d58183c87`).\n- **Games exported as their own app**: export and install them again to get the fixes. They carry their own copy of the code.\n- **From 0.2.2 or older**: yes, once. Saves are kept.\n\nInstall it **over the current app, without deleting it**: deleting the app would also erase your games and saves.\n\n**Known limits**\n- This build was opened in the simulator, also with the memory limit of an iPhone's main thread. It was not confirmed on a physical iPhone or iPad before publishing: HDR on a real screen, the iPad options in landscape and the Pokémon Violet fix still need that check.\n- NAS detection was tested on file names, not against a real NAS. An update whose file name has no game id at all is still not linked to its game.\n- This IPA was built on the maintainer's Mac (Xcode 27): the GitHub build job does not compile the app with the runner's Xcode 26.6 yet.\n\nAll the changes: #54.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
+          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.5/iBuilder-0.2.5.ipa",
+          "size": 112600837,
           "minOSVersion": "26.0"
         }
       ]
@@ -2062,11 +2062,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.1.3",
-          "date": "2026-12-07T22:46:34Z",
-          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.1.3`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **三端多分卷播放**：媒体服务器详情支持选择版本、音轨与字幕，按分卷顺序自动连播并累计显示进度；所选 `media_source_id` 完整透传至起播接口。\n- **iPad 与 iOS 播放体验修复**：修复 iPad 主导航构建时的栈溢出，补充系统菜单辅助功能标签及原生播放章节验收覆盖。\n- **Android 仪表盘与更新体验优化**：修复插件仪表盘图片显示，实时刷新可见 CPU/内存资源，并将手动检查更新置于自动检查和代理配置之前。\n- **HarmonyOS 与三端设置界面同步**：规范 Android/Harmony 设置与内联表单，补齐鸿蒙核心界面及媒体播放能力。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.1.3` | `MoviePilot-2.1.3-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.1.3` | `MoviePilot-2.1.3-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.3` | `MoviePilot-2.1.3-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.3` | `MoviePilot-2.1.3-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `49`（Android 版本代码 `2010349`，HarmonyOS 版本代码 `2010349`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[8d9072b0cf03dbfbba78e5534b77abda6eb8a3fc](https://github.com/jxxghp/MoviePilot-App/commit/8d9072b0cf03dbfbba78e5534b77abda6eb8a3fc)。",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.3/MoviePilot-2.1.3-ios-unsigned.ipa",
-          "size": 53865640,
+          "version": "2.1.4",
+          "date": "2026-12-17T05:52:12Z",
+          "localizedDescription": "MoviePilot **2.1.4** 同步更新 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端客户端。\n\n### 本版本核心亮点\n\n- **媒体库浏览**。名称排序时，可在右缘点按或拖动字母，直接跳到全库中符合当前筛选的首个条目。中文片名按拼音首字母归组，排序和筛选按媒体库保存。Jellyfin 合集识别需要后端 v3.3.4 或更新版本。全库索引需要包含索引接口改动的后端。 [后端索引改动](https://github.com/jxxghp/MoviePilot/pull/7951)\n- **订阅广场与搜索**。订阅广场触底自动加载下一页，Android 和鸿蒙修复多名称资源搜索提前超时。\n- **智能助手与音乐**。改进历史会话恢复和图片处理，插件音频断流后从当前曲目的播放位置继续读取。\n- **设置与界面**。设置首页新增独立的 GitHub 授权组件，发现、下载、文件、整理和设置首页支持随实例切换语言。移除手机端的通知模板、整理选项和分类策略维护入口。\n- **iOS 播放与鸿蒙通知**。iOS 提供标准及兼容安装包，优化后台播放。鸿蒙接入业务通知，实际推送需要支持 Push Kit 的签名安装。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.1.4` | `MoviePilot-2.1.4-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.1.4` | `MoviePilot-2.1.4-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Android（推荐）** | `2.1.4` | `MoviePilot-2.1.4-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.4` | `MoviePilot-2.1.4-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.4` | `MoviePilot-2.1.4-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `50`（Android 版本代码 `2010450`，HarmonyOS 版本代码 `2010450`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[648dd43ebfb7c5401820c78dd8df75884950afe0](https://github.com/jxxghp/MoviePilot-App/commit/648dd43ebfb7c5401820c78dd8df75884950afe0)。",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.4/MoviePilot-2.1.4-ios-legacy-unsigned.ipa",
+          "size": 30537621,
           "minOSVersion": "17.0"
         }
       ]
@@ -3094,12 +3094,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.20.0",
-          "buildVersion": "257",
-          "date": "2026-12-11T13:01:07Z",
-          "localizedDescription": "### 新增\n\n- 升级后新增「更新完成」提示，可查看本次更新、进入赞助页、打开 GitHub 或反馈问题。跳转返回后保留提示，主动关闭后本版本不再自动显示；首次安装和同版本重装不会提示。\n- 评论支持源定义的图文顺序、折叠剧透和图片放大，详情评论与阅读器章节评论使用相同的展示方式（#232）。\n- 漫画源可为缩略图提供加载失败恢复配置，在下载失败或空响应时切换地址进行有限重试（#220）。\n- 单源搜索结果支持多选已加载且未被屏蔽的漫画，并一次加入同一本地收藏夹。分页模式下可选择当前页的作品（#163）。\n- 应用、官网和项目说明同时提供爱发电、Ko-fi 赞助入口。\n- 单独鸣谢合并当前与历史记录，用分隔线区分置顶与普通名单；各组按最近赞助时间排序，续费后更新顺序，保留已有鸣谢权益。\n\n### 改进\n\n- 从升级提示打开更新日志时直接选中当前安装版本，离线也能查看；若该版本没有附带说明，会明确提示。\n- 安装包与分发信息中的作者统一显示为「Cyril Peng」；Windows 升级继续沿用原来的数据和缓存目录。\n- 支持源提供有序章节列表，保留章节与分组顺序（#232）。\n- 归档列表可先显示最近获取的名单并后台刷新，刷新失败时保留已有列表，减少反复进入大目录时的等待（#238）。\n- 探索和分类支持「下拉列表／横向标签」两种切换方式，分别记住本机选择；可按页面名或源名快速查找，切换后保留当前页面与滚动位置（#230）。\n- 「管理与排序」入口固定在搜索旁，可集中管理探索、分类、网络收藏和搜索源。长按排序手柄拖动，轻点可上移或下移，减少滑动时的误触（#230）。\n- 搜索范围改为可筛选的选择器，方便查找单个源，并保留聚合搜索（#230）。\n- 阅读菜单的小锁支持长按拖动并吸附到上下左右边缘，分别记住横竖屏位置；以锁形图标呈现，闲置时去掉底色、操作时增强反馈，也可在阅读器设置中快捷定位和恢复默认位置（#241）。\n- 赞助页优先展示单独鸣谢，集体鸣谢改为独立入口。App 移除昵称搜索与人数统计，网页保留全名单搜索，默认收起集体名单。\n- 改进 Android 自定义存储目录的本地漫画读取，减少翻页时反复扫描文件夹的开销（#239）。\n- 提高鸿蒙安装包的构建稳定性，减少依赖下载中断造成的构建失败。\n\n### 修复\n\n- 漫画资料与章节加载期间保留返回按钮，图片尚未就绪时也能点按唤出菜单；加载失败可重试或导出日志，避免 iOS 用户因请求卡住而无法退出阅读器（#254）。\n- 修复瀑布流和连续阅读从历史续读时可能跳回前一页的问题；读到较短的末页时，书尾也不会留下多余空白。\n- 修复 Android 平板侧栏的设置按钮被系统导航栏遮挡的问题；较矮窗口中的侧栏可滚动访问全部入口（#247）。\n- 修复 Android 自定义存储目录中删除本地漫画时，勾选「同时删除磁盘上的文件」后文件仍保留的问题（#240）。\n- 赞助者取消展示后，旧版兼容名单也会同步隐藏；赞助名单刷新失败时保留已加载的新版名单，避免回退后丢失 Ko-fi 记录。\n- 修复正式版发布后官网更新清单未及时刷新的问题，让无法连接 GitHub 的设备也能及时看到新版本。\n- 完善官网、AltStore 与 WinGet 的发布同步，减少安装渠道更新遗漏。",
-          "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.20.0/VeneraNext-ios-1.20.0%2B257.ipa",
-          "size": 22098051,
+          "version": "1.20.1",
+          "buildVersion": "258",
+          "date": "2026-12-17T07:20:16Z",
+          "localizedDescription": "### 新增\n\n- 桌面阅读器按空格或 Page Down 前进，按 Shift + 空格或 Page Up 返回上一页或上一屏。按 M 可开关阅读菜单，点击菜单里的键盘图标可查看当前模式的快捷键（#252）。\n- 瀑布流阅读新增「显示章节交界提示」开关，默认开启。关闭后仅保留小幅间距，继续跨章阅读（#267）。\n- 评论支持漫画源声明的默认折叠发布选项和自定义展开提示，详情评论、章节评论及回复均可使用；未支持的源保持原来的界面（#269）。\n- 漫画源可为单条评论提供「评论操作」菜单，例如删除自己的评论或举报；可用操作由源按实际权限提供，原有点赞、投票和回复入口继续保留（#270）。\n\n### 改进\n\n- 统一评论输入与操作体验，发送期间继续编辑的草稿会保留；较长的操作确认说明可滚动查看，适配手机横屏和大字号。\n\n### 修复\n\n- 修复 TV 版遥控器无法进入主界面左侧导航栏的问题。移到内容区左边缘后按左键即可进入侧栏，按右键可回到内容区上次选中的位置。窄屏下也会跳过已隐藏的收藏夹列表（#275）。\n- 修复同步备份中含有同标识的重复漫画源脚本时，可能提示「key(...) already exists」并无法导入新漫画及阅读进度的问题；优先沿用此前生效的脚本。\n- 修复纵向连续和瀑布流点按翻页可能跳过长图未读内容的问题。点按和音量键按可视区域推进并保留重叠，最后一张长图也能继续向下读完（#268）。\n- 修复源脚本在取消加载后报错时反复无法退出阅读器、Windows 应用也无法正常关闭的问题，已有阅读进度继续保存（#262）。\n- 启动更新提醒等待身份验证完成和主界面就绪后显示，避免弹窗被遮挡或在解锁时消失；未显示的提醒不计入每日次数（#263）。\n- 更新说明只展示版本变更，移除重复的鸿蒙安装指南链接，减少旧版应用更新预览中的长地址。",
+          "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.20.1/VeneraNext-ios-1.20.1%2B258.ipa",
+          "size": 22140462,
           "minOSVersion": "14.0"
         }
       ]
@@ -3167,11 +3167,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.9.73",
-          "date": "2026-12-16T11:50:24Z",
-          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.73\n\nFolders can be shown as icons, pictures and videos get thumbnails, and search results can be selected to move or delete several at once. Files that iOS won't let you save now open read-only instead of failing at Save.\n\n## New\n\n- **Icons view:** in any folder, ••• › **List** or **Icons**. Icons is a grid of tiles with the same tap, long-press menu and Select as the list.\n- **Thumbnails:** pictures and videos show a preview in the list, the grid and search results. On by default. Pictures over 40 MB keep their icon.\n- **File kinds:** the list shows each file's kind, such as \"JPEG image\", between its size and date.\n- **Select search results:** in **Search Inside Folders** and **Largest Files**, tap Select, then move or delete several results at once. Deleting works the same way as on a folder screen.\n\n## Changed\n\n- **Files iOS won't let you save open read-only (#101).** Before a viewer opens, WQ Files checks whether the file can be saved, without changing it. If it can't, the text, plist, hex and SQLite viewers open read-only, so an edit no longer fails only when you tap Save. The text and hex viewers say \"read only\" at the top.\n- **Apps during a scan (#109):** tapping an app while a scan runs opens its sheet with **Open Data Folder** and **Copy Bundle ID**, instead of doing nothing. Back up, restore and clear become available when the scan is done. During a backup, restore or clear, taps still wait.\n- **hotd0g setup comes to you (#107):** when hotd0g is the only route, other apps' folders fail and there is no carrier, the startup check opens **Set Up hotd0g Without iCloud** by itself, once per launch. Before, you had to find hotd0g Local Setup in Troubleshooting.\n- **System Data and System Groups (#103)** are hidden when the signature has no App Group. Without one only hotd0g runs, and it can't reach those areas, so on iOS 27 they were offered but failed to open. A note about hotd0g is shown instead.\n\n## Fixed\n\n- **Apps, Cache Cleaner:** while a scan runs, the \"Last scanned\" line no longer shows the previous scan's date, which read like the running one's. It comes back with the old results if you pause.\n- **Cache Cleaner:** with folders or files you added yourself in the list, the heading now says how many items there are, instead of counting them as apps and extensions.\n- **Flow Home:** fixed a memory error in drawing the wave lines on the Flow cards.\n\n## Translations\n\n- The new **List**, **Icons** and **Thumbnails** options and the Apps scan note are translated in every language.\n\n## Docs\n\n- README: on iOS 27.2.1, Library opens in part (#101). hotd0g grants Library and Logs/CrashReporter, but Caches and Preferences are refused by both routes.\n\n## Credit\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.73/WQFiles.ipa",
-          "size": 4009125,
+          "version": "0.9.74",
+          "date": "2026-12-17T12:20:40Z",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.74\n\nSearch results now work like a folder, with details, sorting and the Icons view, and a folder's search field can search its subfolders. Go to Path suggests folders as you type. Several items can be copied at once, and sizes count the space a file really takes. On the iPhone Duo, WQ Files fills the whole open screen.\n\n## New\n\n- **Search subfolders from the search field (#112):** tap a folder's search field and choose **This Folder** or **Subfolders**. With Subfolders, type a name and tap Search to search everything below. The choice is remembered.\n- **Search results like a folder (#112):** in **Search Inside Folders** and **Largest Files**:\n  - Each result shows its size, kind and date, with the folder it's in below.\n  - ••• › **List** or **Icons**, and **Thumbnails**, the same setting as in folders.\n  - ••• › **Sort By**, in the same order as folders. Largest Files stays largest first.\n- **Copy several items (#112):** in Select, **Copy** sits next to Move, in folders and in search results. Open the destination and tap **Copy Here**. Anything moved or changed after you selected it is skipped and named, and the rest is copied. A name that's taken gets \"Name 2\".\n- **Path suggestions in Go to Path (#108):** as you type, matching folders and files appear under the field. Tap a folder to continue into it, like Tab in a shell, or a file to complete the path. Hidden entries appear once you type a dot. Where iOS won't list a folder, such as /private or /private/var, the folders on the way to the places WQ Files knows are suggested instead.\n- **Share Names / Share Paths:** in Select, share the selected names (in a folder) or full paths (in search results) as text, through AirDrop, Messages or Copy.\n\n## Changed\n\n- **Sizes count the space on disk (#110):** folder sizes, Apps, the Cache Cleaner and Largest Files count what a file takes on disk, as iOS Settings does. A sparse file, such as a disk image, no longer counts at its full length: its row shows \"(… on disk)\", and **Get Info** has an **On Disk** line.\n- **Sort By:** the direction is a choice of its own, such as **A–Z / Z–A**, **Newest / Oldest first** or **Largest / Smallest first**, instead of tapping the selected sort again.\n- **iPhone Duo (#111):** WQ Files fills the whole open screen, without the black bars or the strip on the right. iOS 27 sizes an app by the SDK its binary names; the build now names SDK 27.1. Nothing changes on other devices or on iOS 15 to 18.\n\n## Fixed\n\n- **Media controls opened WQ Files:** after a video or song played in WQ Files, tapping the media controls in the Dynamic Island, on the Lock Screen or in Control Center could open WQ Files, even after it was quit. The player now gives the audio back to other apps when it closes.\n\n## Translations\n\n- Everything new is translated in every language.\n\n## Docs\n\n- README: users report hotd0g working on iOS 27.3 and 27.4 beta 1 (#105).\n- README, Build and signing: how the build names SDK 27.1 while built with Xcode 26.\n\n## Credit\n\nhhh2210 found why the iPhone Duo's open screen was letterboxed, worked out the SDK version that fixes it, and tested the fix on a real Duo ([#111](https://github.com/kolbicz/WQFiles/pull/111)).\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.74/WQFiles.ipa",
+          "size": 4032978,
           "minOSVersion": "26.0"
         }
       ]
@@ -3381,6 +3381,61 @@
   ],
   "news": [
     {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.74 · 17 Dec 2026",
+      "identifier": "WQ Files-release-v0.9.74",
+      "caption": "WQ Files 0.9.74 is available.",
+      "date": "2026-12-17T12:20:40Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.74"
+    },
+    {
+      "appID": "me.rrmm.hongguo",
+      "title": "GuoDuo 1.3.1 · 17 Dec 2026",
+      "identifier": "GuoDuo-release-v1.3.1",
+      "caption": "GuoDuo 1.3.1 is available.",
+      "date": "2026-12-17T12:13:42Z",
+      "tintColor": "#EE3B45",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.3.1"
+    },
+    {
+      "appID": "dev.ibuilder.app",
+      "title": "iBuilder 0.2.5 · 17 Dec 2026",
+      "identifier": "iBuilder-release-v0.2.5",
+      "caption": "iBuilder 0.2.5 is available.",
+      "date": "2026-12-17T11:46:52Z",
+      "tintColor": "#EFB15A",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.5"
+    },
+    {
+      "appID": "com.github.cyrilpeng.veneranext",
+      "title": "VeneraNext 1.20.1 · 17 Dec 2026",
+      "identifier": "VeneraNext-release-v1.20.1",
+      "caption": "VeneraNext 1.20.1 is available.",
+      "date": "2026-12-17T07:20:16Z",
+      "tintColor": "#2090E0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Venera-Next/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.20.1"
+    },
+    {
+      "appID": "org.moviepilot.app",
+      "title": "MoviePilot 2.1.4 · 17 Dec 2026",
+      "identifier": "MoviePilot-release-v2.1.4",
+      "caption": "MoviePilot 2.1.4 is available.",
+      "date": "2026-12-17T05:52:12Z",
+      "tintColor": "#8844F6",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.4"
+    },
+    {
       "appID": "com.mori.downloader",
       "title": "Mori 4.9.0 · 16 Dec 2026",
       "identifier": "Mori-release-v4.9.0",
@@ -3412,17 +3467,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
       "notify": true,
       "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.3-464"
-    },
-    {
-      "appID": "dev.ibuilder.app",
-      "title": "iBuilder 0.2.4 · 16 Dec 2026",
-      "identifier": "iBuilder-release-v0.2.4",
-      "caption": "iBuilder 0.2.4 is available.",
-      "date": "2026-12-16T18:35:44Z",
-      "tintColor": "#EFB15A",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.4"
     },
     {
       "appID": "app.altriayu.jellume",
@@ -3467,17 +3511,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZhihuMinusMinus/images/news.webp",
       "notify": true,
       "url": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.3"
-    },
-    {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.73 · 16 Dec 2026",
-      "identifier": "WQ Files-release-v0.9.73",
-      "caption": "WQ Files 0.9.73 is available.",
-      "date": "2026-12-16T11:50:24Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.73"
     },
     {
       "appID": "com.local.STV",
@@ -3931,17 +3964,6 @@
       "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.0"
     },
     {
-      "appID": "com.github.cyrilpeng.veneranext",
-      "title": "VeneraNext 1.20.0 · 11 Dec 2026",
-      "identifier": "VeneraNext-release-v1.20.0",
-      "caption": "VeneraNext 1.20.0 is available.",
-      "date": "2026-12-11T13:01:07Z",
-      "tintColor": "#2090E0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Venera-Next/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.20.0"
-    },
-    {
       "appID": "com.atebits.Tweetie2",
       "title": "NeoFreeBird 12.51 · 10 Dec 2026",
       "identifier": "NeoFreeBird-release-v7.4.2",
@@ -3951,17 +3973,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NeoFreeBird/images/news.webp",
       "notify": true,
       "url": "https://github.com/NeoFreeBird/app/releases/tag/v7.4.2"
-    },
-    {
-      "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.3.0 · 10 Dec 2026",
-      "identifier": "GuoDuo-release-v1.3.0",
-      "caption": "GuoDuo 1.3.0 is available.",
-      "date": "2026-12-10T19:03:26Z",
-      "tintColor": "#EE3B45",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.3.0"
     },
     {
       "appID": "com.ireloc.ios",
@@ -4061,17 +4072,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Spotube/images/news.webp",
       "notify": true,
       "url": "https://github.com/team-spotube/spotube/releases/tag/v6.2.0"
-    },
-    {
-      "appID": "org.moviepilot.app",
-      "title": "MoviePilot 2.1.3 · 07 Dec 2026",
-      "identifier": "MoviePilot-release-v2.1.3",
-      "caption": "MoviePilot 2.1.3 is available.",
-      "date": "2026-12-07T22:46:34Z",
-      "tintColor": "#8844F6",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.3"
     },
     {
       "appID": "com.kaichuan.bilifast",

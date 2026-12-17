@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.3.0",
-          "date": "2026-12-10T19:03:26Z",
-          "localizedDescription": "# 果多 1.3.0 · 画中画连播 · 横屏按钮 · 缓存上限\n\n## 播放\n- 画中画小窗里切集不再弹出播放键，整季放完自己停。\n- 播放页「更多」里新增横屏 / 竖屏切换按钮，iPhone Duo 上点横屏会锁定，点竖屏恢复。\n- 边下边播缓冲见底后自动接着放，并提示「缓冲中」。\n- 从后台切回来不再整屏黑。\n- 只剩 ByteVC2 清晰度的剧，自动换官网片源，能正常播放。\n- 播放核心升级到绿果 1.2.4。\n\n## 追剧与设置\n- 首页「我的追剧」海报显示已看到第几集。\n- 缓存管理新增播放缓存上限，可以限制大小或关闭。\n- 我的页打开更快，缓存扫描不再卡。\n\n## 通知\n- 新增「通知」：新功能、使用教程会推送到 App 里，打开时弹一次；设置 →「反馈与通知」→「通知」可以随时看历史。\n\n## 关于\n- 「关注我们」「我们的其他 App」改从官网拉取，内容以后随时更新。\n\n## 验证\n作者在 iPhone Duo 上真机验证过：画中画连播切集、横屏锁定与恢复、绿果核心 1.2.4 起播。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.3.0/GuoDuo-1.3.0-unsigned.ipa",
-          "size": 11056223,
+          "version": "1.3.1",
+          "date": "2026-12-17T12:13:42Z",
+          "localizedDescription": "# 果多 1.3.1 · 灵动岛适配 · 投屏更稳 · 核心 1.4.1\n\n## 首页\n- 直板机首页的海报放大了，一屏能看到两张半。\n\n## 播放\n- 横屏播放页的菜单栏和剧名会自动避开灵动岛，不再被挡住。\n- 沉浸式播放的进度圈会围着灵动岛 / 外屏前摄显示。\n- 播放核心升级到绿果 1.4.1，取片更稳。\n\n## 详情\n- 选季更稳了，选不出季的情况大幅减少，失败时会自动再试一次。\n- 修复部分剧的点赞数、评论数不显示的问题。\n\n## 投屏\n- 投屏连接被电视中途关闭时，会自动换一条新连接继续投，不再提示「Socket is not connected」。\n- 投屏后跳转进度失败，不再被当成投屏失败。\n\n## 修复\n- 下载速度明显提升，电视安装包的下载也更快。\n- 更新后会优先使用新版本自带的播放核心，不再被旧的在线更新盖住。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.3.1/GuoDuo-1.3.1-unsigned.ipa",
+          "size": 11224717,
           "minOSVersion": "18.4"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.3.0 · 10 Dec 2026",
-      "identifier": "GuoDuo-release-v1.3.0",
-      "caption": "GuoDuo 1.3.0 is available.",
-      "date": "2026-12-10T19:03:26Z",
+      "title": "GuoDuo 1.3.1 · 17 Dec 2026",
+      "identifier": "GuoDuo-release-v1.3.1",
+      "caption": "GuoDuo 1.3.1 is available.",
+      "date": "2026-12-17T12:13:42Z",
       "tintColor": "#EE3B45",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.3.0"
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.3.1"
     }
   ]
 }
