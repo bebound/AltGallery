@@ -1,0 +1,45 @@
+# altgen config for the qBitControl AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "Michael-128/qBitControl"
+
+[source]
+name = "qBitControl"
+subtitle = "qBitControl AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for qBitControl"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/icon.webp"
+website = "https://github.com/Michael-128/qBitControl"
+tint_color = "#449FFF"
+
+[app]
+name = "qBitControl"
+bundle_identifier = "MikeMichael225.qBitControl"
+category = "utilities"
+developer_name = "Michael-128"
+subtitle = "Remote client for qBittorrent"
+description = "qBitControl is the definitive remote client for managing your qBittorrent downloads on iOS devices. With qBitControl, you can effortlessly add torrents, browse files, monitor your download progress, and manage your torrents, all while enjoying real-time statistics and a native iOS user interface."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/images/sc1.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/images/sc2.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/images/sc3.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/images/sc4.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/images/sc5.webp",
+]
+tint_color = "#449FFF"
+min_os_version = "16.0"
+
+[versions]
+include_prereleases = false
+version_pattern = "^release-(\\d+\\.\\d+(?:\\.\\d+)?)$"
+# asset_pattern is a regex (not glob): match the qBitControl IPA release asset.
+asset_pattern = "^qBitControl\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# Shared promo image rendered by tools/render_news.py.
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/images/news.webp"
+
+[output]
+path = "apps.json"
