@@ -1598,11 +1598,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.26.4",
-          "date": "2026-12-18T06:37:37Z",
-          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.26.4+147-gdc2b52127c10",
-          "downloadURL": "https://gh-proxy.com/https://github.com/eater-altria/Jellume/releases/download/direct-v1.26.4%2B147-gdc2b52127c10/Jellume-1.26.4-ios-unsigned.ipa",
-          "size": 22529783,
+          "version": "1.27.2",
+          "date": "2026-12-18T12:48:55Z",
+          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n* @GQingL made their first contribution in https://github.com/eater-altria/Jellume/pull/6\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.27.2+149-g438b45ba95e6",
+          "downloadURL": "https://gh-proxy.com/https://github.com/eater-altria/Jellume/releases/download/direct-v1.27.2%2B149-g438b45ba95e6/Jellume-1.27.2-ios-unsigned.ipa",
+          "size": 22938118,
           "minOSVersion": "15.0"
         }
       ]
@@ -3538,6 +3538,17 @@
   ],
   "news": [
     {
+      "appID": "app.altriayu.jellume",
+      "title": "Jellume 1.27.2 · 18 Dec 2026",
+      "identifier": "Jellume-release-direct-v1.27.2+149-g438b45ba95e6",
+      "caption": "Jellume 1.27.2 is available.",
+      "date": "2026-12-18T12:48:55Z",
+      "tintColor": "#D0E0F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.27.2+149-g438b45ba95e6"
+    },
+    {
       "appID": "dev.ibuilder.app",
       "title": "iBuilder 0.2.6 · 18 Dec 2026",
       "identifier": "iBuilder-release-v0.2.6",
@@ -3580,17 +3591,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
       "notify": true,
       "url": "https://github.com/81199000/DouDuo/releases/tag/v3.0.5"
-    },
-    {
-      "appID": "app.altriayu.jellume",
-      "title": "Jellume 1.26.4 · 18 Dec 2026",
-      "identifier": "Jellume-release-direct-v1.26.4+147-gdc2b52127c10",
-      "caption": "Jellume 1.26.4 is available.",
-      "date": "2026-12-18T06:37:37Z",
-      "tintColor": "#D0E0F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.26.4+147-gdc2b52127c10"
     },
     {
       "appID": "me.rrmm.hongguo",
