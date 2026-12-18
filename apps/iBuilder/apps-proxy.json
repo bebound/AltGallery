@@ -22,11 +22,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.2.5",
-          "date": "2026-12-17T11:46:52Z",
-          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n**New**\n- **HDR on by default**: every game uses HDR on a screen that has it. You can turn it off for each game, and a game where you had already turned it off stays that way.\n- **iPad, the whole screen**: choose how the picture fits (fitted, filled or stretched), and a wide format that follows the shape of your screen.\n- **Updates and DLC on a NAS are found more often**: also when the file carries the id of the game itself, or an id without its first 0. They show as soon as the game is imported, without a refresh.\n\n**Fixed**\n- **Large games that stopped at their second launch**: after a first run, the app could wrongly limit a large game to 1 GB of address space, and the game then crashed at startup. Seen with Pokémon Violet on iOS 27. The app no longer does this, and removes the limit it had set by mistake.\n- **Build queue and resume**: many fixes for paused, resumed and deleted builds.\n- **Certificate import**: an invalid certificate is refused with a clear message.\n- Many fixes in export, NSZ and NAS reading, shader reading, and 32-bit games (still experimental).\n- Build buttons stay level on iPad.\n\n**Do I have to rebuild my games?**\n- **From 0.2.3 or 0.2.4**: no, a game already built should still start with the engine it was built with. Rebuild it to get HDR and the new iPad picture options. The shader chain is the same (`802d58183c87`).\n- **Games exported as their own app**: export and install them again to get the fixes. They carry their own copy of the code.\n- **From 0.2.2 or older**: yes, once. Saves are kept.\n\nInstall it **over the current app, without deleting it**: deleting the app would also erase your games and saves.\n\n**Known limits**\n- This build was opened in the simulator, also with the memory limit of an iPhone's main thread. It was not confirmed on a physical iPhone or iPad before publishing: HDR on a real screen, the iPad options in landscape and the Pokémon Violet fix still need that check.\n- NAS detection was tested on file names, not against a real NAS. An update whose file name has no game id at all is still not linked to its game.\n- This IPA was built on the maintainer's Mac (Xcode 27): the GitHub build job does not compile the app with the runner's Xcode 26.6 yet.\n\nAll the changes: #54.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Absenti/iBuilder/releases/download/v0.2.5/iBuilder-0.2.5.ipa",
-          "size": 112600837,
+          "version": "0.2.6",
+          "date": "2026-12-18T12:34:56Z",
+          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n**New**\n- **Every version of a game on your NAS**: when a NAS holds several files of the same game (for example v0 and v1.4.1), the Library shows each one with its version. Before, only the first was shown, and picking the game could silently download the older file.\n- **Logs for early game crashes**: during the first 60 seconds of a game, the engine writes more details to the logs, to find why a game stops at startup.\n\n**Fixed**\n- **Games short of memory space on iOS (#56)**: a game that runs out of addresses keeps the memory region it really uses, and a very large shader image (over 4 GB, seen with Resident Evil 4) leaves room for the game's own memory. Ordinary games load as before.\n- **Missing shapes in some games**: a kind of polygon drawing (NVN type 9, seen with Pokémon Scarlet) is now drawn, and a time zone call no longer fills the log.\n\n**Do I have to rebuild my games?**\n- **From 0.2.3, 0.2.4 or 0.2.5**: no, a game already built should still start. The shader chain is the same (`802d58183c87`).\n- **Games exported as their own app**: export and install them again to get the fixes. They carry their own copy of the code.\n- **From 0.2.2 or older**: yes, once. Saves are kept.\n\nInstall it **over the current app, without deleting it**: deleting the app would also erase your games and saves.\n\n**Known limits**\n- Super Mario Odyssey (v0 and v1.4.1) was confirmed on an iPhone 15 Pro with a test build of the same engine. The Resident Evil 4 and Pokémon Scarlet fixes were tested on the Mac, not yet confirmed on a physical iPhone or iPad.\n- The first launch right after building a large game can stop with a memory error when the app runs without extended memory (for example in LiveContainer): close and reopen the app, then play.\n- This IPA was built on the maintainer's Mac (Xcode 27): the GitHub build job does not compile the app with the runner's Xcode 26.6 yet.\n\nAll the changes: #57.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Absenti/iBuilder/releases/download/v0.2.6/iBuilder-0.2.6.ipa",
+          "size": 112614912,
           "minOSVersion": "26.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "dev.ibuilder.app",
-      "title": "iBuilder 0.2.5 · 17 Dec 2026",
-      "identifier": "iBuilder-release-v0.2.5",
-      "caption": "iBuilder 0.2.5 is available.",
-      "date": "2026-12-17T11:46:52Z",
+      "title": "iBuilder 0.2.6 · 18 Dec 2026",
+      "identifier": "iBuilder-release-v0.2.6",
+      "caption": "iBuilder 0.2.6 is available.",
+      "date": "2026-12-18T12:34:56Z",
       "tintColor": "#EFB15A",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.5"
+      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.6"
     }
   ]
 }
