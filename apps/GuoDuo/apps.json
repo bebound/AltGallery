@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.3.1",
-          "date": "2026-12-17T12:13:42Z",
-          "localizedDescription": "# 果多 1.3.1 · 灵动岛适配 · 投屏更稳 · 核心 1.4.1\n\n## 首页\n- 直板机首页的海报放大了，一屏能看到两张半。\n\n## 播放\n- 横屏播放页的菜单栏和剧名会自动避开灵动岛，不再被挡住。\n- 沉浸式播放的进度圈会围着灵动岛 / 外屏前摄显示。\n- 播放核心升级到绿果 1.4.1，取片更稳。\n\n## 详情\n- 选季更稳了，选不出季的情况大幅减少，失败时会自动再试一次。\n- 修复部分剧的点赞数、评论数不显示的问题。\n\n## 投屏\n- 投屏连接被电视中途关闭时，会自动换一条新连接继续投，不再提示「Socket is not connected」。\n- 投屏后跳转进度失败，不再被当成投屏失败。\n\n## 修复\n- 下载速度明显提升，电视安装包的下载也更快。\n- 更新后会优先使用新版本自带的播放核心，不再被旧的在线更新盖住。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.3.1/GuoDuo-1.3.1-unsigned.ipa",
-          "size": 11224717,
+          "version": "1.3.2",
+          "date": "2026-12-18T06:19:07Z",
+          "localizedDescription": "# 果多 1.3.2 · 发现页切换更快 · 锁屏卡片可关\n\n## 发现\n- 切回刚看过的频道或分类，直接显示上次的列表，不再转圈重新加载（下拉可刷新）。\n\n## 播放\n- 设置里新增「锁屏播放卡片」开关：关掉后播放时不再弹出灵动岛和锁屏 / 通知中心的播放卡片。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.3.2/GuoDuo-1.3.2-unsigned.ipa",
+          "size": 11228658,
           "minOSVersion": "18.4"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.3.1 · 17 Dec 2026",
-      "identifier": "GuoDuo-release-v1.3.1",
-      "caption": "GuoDuo 1.3.1 is available.",
-      "date": "2026-12-17T12:13:42Z",
+      "title": "GuoDuo 1.3.2 · 18 Dec 2026",
+      "identifier": "GuoDuo-release-v1.3.2",
+      "caption": "GuoDuo 1.3.2 is available.",
+      "date": "2026-12-18T06:19:07Z",
       "tintColor": "#EE3B45",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.3.1"
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.3.2"
     }
   ]
 }

@@ -25,11 +25,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.7.4",
-          "date": "2026-12-14T08:48:45Z",
-          "localizedDescription": "### 安装包瘦身与构建优化\n- **Android 正式版启用 R8 Full Mode 裁剪与资源压缩**：开启 `isMinifyEnabled = true`、`isShrinkResources = true` 并接入 `proguard-android-optimize.txt` 与精简应用侧规则 `composeApp/proguard-rules.pro`（复用各依赖库 Consumer Rules、保留可还原行号堆栈），Android Release APK 体积大幅缩减至约 **2.6 MB**，同时提升运行时性能。\n- **iOS 正式版启用符号剥离与死代码裁剪**：在 `iosApp/project.yml` Release 配置中显式开启 `DEAD_CODE_STRIPPING`、`DEPLOYMENT_POSTPROCESSING` 与 `STRIP_INSTALLED_PRODUCT`，进一步精简未签名 IPA 二进制体积。",
-          "downloadURL": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.7.4/DSMgr-1.7.4.ipa",
-          "size": 16075006,
+          "version": "1.8.3",
+          "date": "2026-12-18T11:18:07Z",
+          "localizedDescription": "### 问题修复与上传协议加固\n- **彻底修复文件上传、文本创建/编辑、AI `write_text_file` 与相册上传触发 `Server returned error (code 101)` 的问题**：\n  - 根因定位：Ktor 3.1.2 `MultiPartFormDataContent` 默认输出不带双引号的 `name=api` 且为每个子 part 注入非标 `Content-Length`，同时 multipart 上传请求 URL 缺少 `api`/`version`/`method` query 参数，导致 Synology DSM `entry.cgi` 无法解析路由参数并直接返回错误码 `101`；\n  - 在 `SynologyApiClient` 新增标准 RFC 7578 `buildMultipartFormBody`，使用纯字母数字 boundary（`DSMgrBoundary` + 24 位十六进制）、无 `charset` 外层 `Content-Type`、精确外层 `Content-Length`、全字段双引号 `name=\"...\"`（无子 part `Content-Length`）、保留键去重（`api`/`version`/`method`/`file`）且严格将 `file` 置于末尾，并在 `uploadAuthenticatedMultipart` URL query 显式携带 `api`/`version`/`method`，一次性修复 FileStation（本地上传、新建/编辑文本、AI 写入文件）与 Photos（时间线/文件夹/共享空间上传）全链路上传；\n  - 同步为大文件流式下载与 multipart 上传显式设置 `socketTimeoutMillis = 300_000L`，避免在长传输或服务端落盘期间误触全局 30 秒超时。\n- **路径规范化与文件名校验一致性加固**：\n  - 抽取公共 `normalizeDsmFolderPath` 统一供 `FileStationApi` 与 `TransferRepository` 复用，自动折叠连续斜杠 `//`、裁剪首尾空白并拦截空路径、根目录 `/`、空白路径段及 `.`/`..` 遍历段；\n  - 统一 `FilesScreen` 与 `DsmFileTools` 文件名规则（新增禁止双引号 `\"` 与 `0x7F` 控制字符），在「新建并上传文本文件」弹窗补齐非法文件名错误提示，并同步更新 5 种语言提示文案；\n  - 补齐 `FileStationApiTest` 与 `PhotosApiTest` 线级（wire-level）multipart 协议回归测试（覆盖普通文件、0 字节文件、UTF-8 中文文件名、鉴权头、`119` 会话过期及异常路径拦截）。",
+          "downloadURL": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.3/DSMgr-1.8.3.ipa",
+          "size": 16348359,
           "minOSVersion": "15.0"
         }
       ]
@@ -38,14 +38,14 @@
   "news": [
     {
       "appID": "com.iky.dsmgr",
-      "title": "DSMgr 1.7.4 · 14 Dec 2026",
-      "identifier": "DSMgr-release-v1.7.4",
-      "caption": "DSMgr 1.7.4 is available.",
-      "date": "2026-12-14T08:48:45Z",
+      "title": "DSMgr 1.8.3 · 18 Dec 2026",
+      "identifier": "DSMgr-release-v1.8.3",
+      "caption": "DSMgr 1.8.3 is available.",
+      "date": "2026-12-18T11:18:07Z",
       "tintColor": "#1264D1",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/news.webp",
       "notify": true,
-      "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.7.4"
+      "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.3"
     }
   ]
 }

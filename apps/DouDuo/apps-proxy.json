@@ -20,11 +20,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "3.0.4",
-          "date": "2026-12-16T05:03:28Z",
-          "localizedDescription": "# DouDuo 3.0.4\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新功能\n- 概念模式：「更多」里加「锁横屏」，竖屏时点一下转成横屏并锁住；横屏右下角常驻解锁按钮，解锁后跟系统自动横竖屏\n- 概念模式：导航胶囊中间三格可自定义（设置 → 导航胶囊图标），推荐和更多固定；默认改为 搜索 / 信息 / 我的，直播挪进「更多」\n- 搜索：点搜索时按正在看的视频猜一个词，灰字显示在搜索框里，直接点搜索就搜它，也可以自己输入；评论区不再显示相关搜索\n- 概念模式：横屏收起导航胶囊时，播放进度画到灵动岛一圈\n- 设置：新增「省电帧率」开关，划视频的收尾动画最多 60 帧，省电少发热\n\n## 优化\n- 播放：当前视频也走边下边播，下载跟着播放进度走，不再一口气拉满整条\n- 播放：当前视频缓冲快见底时，预加载的下一条先让路，长视频播几秒就卡的情况更少\n- 播放：弹幕降到 60 帧、文字图改后台预画；画面没放大时视频直接上屏，更省电\n- 启动：读剪贴板分享链接挪到后台，打开时不再卡一秒\n- 储存空间：缓存上限默认 1GB，超了先清网页缓存，再清已下好的视频\n\n## 修复\n- 我的：切换账号后，作品和喜欢按新账号重新拉取\n- 点灵动岛回顶时，不再跳到还没起播的黑视频\n- 概念模式：横屏时弹幕键自动避开灵动岛\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v3.0.4/DouDuo-3.0.4-unsigned.ipa",
-          "size": 22993980,
+          "version": "3.0.5",
+          "date": "2026-12-18T07:54:37Z",
+          "localizedDescription": "# DouDuo 3.0.5\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 优化\n- 启动：打开 App 拿到第一条能播的视频就开始播，不再等一整批推荐凑齐\n- 转发：刷视频时不再提前加载分享网页，点发送时才加载，更省流量和电量\n\n## 修复\n- 黑边填充：3.0.4 里横屏视频上下变回纯黑，现在恢复成画面模糊填充\n- 网页：切换页面时偶尔把上一页的加载状态当成新页面，导致页面迟迟不显示\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v3.0.5/DouDuo-3.0.5-unsigned.ipa",
+          "size": 22991448,
           "minOSVersion": "26.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "me.rrmm.douduo",
-      "title": "DouDuo 3.0.4 · 16 Dec 2026",
-      "identifier": "DouDuo-release-v3.0.4",
-      "caption": "DouDuo 3.0.4 is available.",
-      "date": "2026-12-16T05:03:28Z",
+      "title": "DouDuo 3.0.5 · 18 Dec 2026",
+      "identifier": "DouDuo-release-v3.0.5",
+      "caption": "DouDuo 3.0.5 is available.",
+      "date": "2026-12-18T07:54:37Z",
       "tintColor": "#FE2C55",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.0.4"
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.0.5"
     }
   ]
 }

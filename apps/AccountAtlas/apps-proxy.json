@@ -20,11 +20,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.9",
-          "date": "2026-12-07T08:20:35Z",
-          "localizedDescription": "## 更新内容\n\n- 2.9 更新说明\n- 启动画面改为 Telegram 式（iOS / 安卓）：只有居中的 Logo，系统启动屏与 App 内启动画面同尺寸同位置无缝衔接；去掉星轨 / 星图连线和星点\n- iOS 关系图：点选 / 只看它的移动改为按值动画（挂在整张图上），卡片、App、组名不再一帧跳到位；CI 截图改为手动勾选才跑\n- iOS: Sync.FILE 默认参数改为字面量（去掉 Swift 6 isolation 警告）\n- 同步：关闭后记住连接（令牌/应用密码+同步密码存本机钥匙串），设置页一键重新连接、长按/左滑忘记；网站密码随加密同步端到端加密同步（独立文件 atlas.pw.enc.json，网页版不碰），修改/删除也同步，旧密码可一键加入；iOS + Android，PwSyncTest\n- iOS 关系图：卡片和 App 的外观拆成 Equatable 小视图，点选时只改位置 / 透明度 / 缩放，不再每次重建 ~60 个卡面——之前主线程卡住让卡片直接跳到终点、只有连线在滑；宽度在滚动视图外量一次\n- iOS 关系图：宽度改在滚动视图外量一次，地图内容不再包在 GeometryReader 里——选中卡片 / App 时高度变化不再让整张图每帧重算，动画更稳\n- 安卓：从关系图切回卡包时顶部闪一下——关系图离开时更快淡出（120 ms，先快后慢），不再与进来的页面在顶部长时间叠在一起；其他切换不变\n- 关系图：单击右边 App 时，它排到右列最上方，连着的身份卡一起浮到左列最上方（同一组时上面显示组名），并自动滚到顶部；沿用单击卡片的同一套弹簧动画与连线过渡，减弱动态效果时直接跳；MapModel.left(List)/cardsOf + 单测；iOS + Android\n- 关系图：单击卡片时它也浮到左列最上方（上面显示它的分组名，其余卡片按原顺序变暗排在下面、各组标题跟着下移），并自动滚到顶部，卡片、连着的 App 和「详情」一屏看全、连线变短；再点 / 点空白恢复原顺序；减弱动态效果时直接跳；MapModel.left + 单测；iOS + Android\n- 关系图：单击卡片时连着的 App 一起排到右列最上方（其余变暗排在下面），顶部加「详情」按钮（单击选中 / 只看它都能直接打开卡片详情，只看它时在「✕ 关闭」左边）；iOS + Android\n- 关系图：单击卡片时连着的 App 排到它旁边（重排动画，连线跟着缩短），双击进入「只看它」聚焦（再双击 / 点空白 / 关闭返回）；三端同步；sw atlas-v42\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v2.8...v2.9",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Ckxkx/account-atlas/releases/download/v2.9/Atlas.ipa",
-          "size": 4960117,
+          "version": "3.0.1",
+          "date": "2026-12-18T08:16:07Z",
+          "localizedDescription": "## 更新内容\n\n- 3.0.1：iOS 切换深色/浅色不再黑屏（窗口底色只设在 App 自己的窗口，不再涂到系统的文字特效/键盘窗口；年报不再用 preferredColorScheme；截图失败时不再闪黑）；分享图与年报可直接保存到相册，iOS 分享的是图片本身（可存储图像），安卓年报分享图不再只有一个小点、分享带 ClipData；同步页可验证面容/指纹后查看并拷贝同步密码（iOS / 安卓）；安卓「我的」里外观、App 图标、重新锁定的菜单改在行右侧弹出。网页不变\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v3.0...v3.0.1",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Ckxkx/account-atlas/releases/download/v3.0.1/Atlas.ipa",
+          "size": 8885860,
           "minOSVersion": "17.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "dev.huichen.atlas",
-      "title": "Account Atlas 2.9 · 07 Dec 2026",
-      "identifier": "Account Atlas-release-v2.9",
-      "caption": "Account Atlas 2.9 is available.",
-      "date": "2026-12-07T08:20:35Z",
+      "title": "Account Atlas 3.0.1 · 18 Dec 2026",
+      "identifier": "Account Atlas-release-v3.0.1",
+      "caption": "Account Atlas 3.0.1 is available.",
+      "date": "2026-12-18T08:16:07Z",
       "tintColor": "#0A84FF",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.9"
+      "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v3.0.1"
     }
   ]
 }

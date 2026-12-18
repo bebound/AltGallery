@@ -2,7 +2,7 @@
   "name": "AltGallery",
   "subtitle": "Curated AltStore sources for open-source iOS apps on GitHub",
   "description": "AltStore sources generated from GitHub Releases by AltGallery",
-  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/assets/icon.png",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/assets/icon.webp",
   "website": "https://github.com/bebound/AltGallery",
   "tintColor": "#3B82F6",
   "apps": [
@@ -20,11 +20,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.9",
-          "date": "2026-12-07T08:20:35Z",
-          "localizedDescription": "## 更新内容\n\n- 2.9 更新说明\n- 启动画面改为 Telegram 式（iOS / 安卓）：只有居中的 Logo，系统启动屏与 App 内启动画面同尺寸同位置无缝衔接；去掉星轨 / 星图连线和星点\n- iOS 关系图：点选 / 只看它的移动改为按值动画（挂在整张图上），卡片、App、组名不再一帧跳到位；CI 截图改为手动勾选才跑\n- iOS: Sync.FILE 默认参数改为字面量（去掉 Swift 6 isolation 警告）\n- 同步：关闭后记住连接（令牌/应用密码+同步密码存本机钥匙串），设置页一键重新连接、长按/左滑忘记；网站密码随加密同步端到端加密同步（独立文件 atlas.pw.enc.json，网页版不碰），修改/删除也同步，旧密码可一键加入；iOS + Android，PwSyncTest\n- iOS 关系图：卡片和 App 的外观拆成 Equatable 小视图，点选时只改位置 / 透明度 / 缩放，不再每次重建 ~60 个卡面——之前主线程卡住让卡片直接跳到终点、只有连线在滑；宽度在滚动视图外量一次\n- iOS 关系图：宽度改在滚动视图外量一次，地图内容不再包在 GeometryReader 里——选中卡片 / App 时高度变化不再让整张图每帧重算，动画更稳\n- 安卓：从关系图切回卡包时顶部闪一下——关系图离开时更快淡出（120 ms，先快后慢），不再与进来的页面在顶部长时间叠在一起；其他切换不变\n- 关系图：单击右边 App 时，它排到右列最上方，连着的身份卡一起浮到左列最上方（同一组时上面显示组名），并自动滚到顶部；沿用单击卡片的同一套弹簧动画与连线过渡，减弱动态效果时直接跳；MapModel.left(List)/cardsOf + 单测；iOS + Android\n- 关系图：单击卡片时它也浮到左列最上方（上面显示它的分组名，其余卡片按原顺序变暗排在下面、各组标题跟着下移），并自动滚到顶部，卡片、连着的 App 和「详情」一屏看全、连线变短；再点 / 点空白恢复原顺序；减弱动态效果时直接跳；MapModel.left + 单测；iOS + Android\n- 关系图：单击卡片时连着的 App 一起排到右列最上方（其余变暗排在下面），顶部加「详情」按钮（单击选中 / 只看它都能直接打开卡片详情，只看它时在「✕ 关闭」左边）；iOS + Android\n- 关系图：单击卡片时连着的 App 排到它旁边（重排动画，连线跟着缩短），双击进入「只看它」聚焦（再双击 / 点空白 / 关闭返回）；三端同步；sw atlas-v42\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v2.8...v2.9",
-          "downloadURL": "https://github.com/Ckxkx/account-atlas/releases/download/v2.9/Atlas.ipa",
-          "size": 4960117,
+          "version": "3.0.1",
+          "date": "2026-12-18T08:16:07Z",
+          "localizedDescription": "## 更新内容\n\n- 3.0.1：iOS 切换深色/浅色不再黑屏（窗口底色只设在 App 自己的窗口，不再涂到系统的文字特效/键盘窗口；年报不再用 preferredColorScheme；截图失败时不再闪黑）；分享图与年报可直接保存到相册，iOS 分享的是图片本身（可存储图像），安卓年报分享图不再只有一个小点、分享带 ClipData；同步页可验证面容/指纹后查看并拷贝同步密码（iOS / 安卓）；安卓「我的」里外观、App 图标、重新锁定的菜单改在行右侧弹出。网页不变\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v3.0...v3.0.1",
+          "downloadURL": "https://github.com/Ckxkx/account-atlas/releases/download/v3.0.1/Atlas.ipa",
+          "size": 8885860,
           "minOSVersion": "17.0"
         }
       ]
@@ -853,11 +853,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "3.0.4",
-          "date": "2026-12-16T05:03:28Z",
-          "localizedDescription": "# DouDuo 3.0.4\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新功能\n- 概念模式：「更多」里加「锁横屏」，竖屏时点一下转成横屏并锁住；横屏右下角常驻解锁按钮，解锁后跟系统自动横竖屏\n- 概念模式：导航胶囊中间三格可自定义（设置 → 导航胶囊图标），推荐和更多固定；默认改为 搜索 / 信息 / 我的，直播挪进「更多」\n- 搜索：点搜索时按正在看的视频猜一个词，灰字显示在搜索框里，直接点搜索就搜它，也可以自己输入；评论区不再显示相关搜索\n- 概念模式：横屏收起导航胶囊时，播放进度画到灵动岛一圈\n- 设置：新增「省电帧率」开关，划视频的收尾动画最多 60 帧，省电少发热\n\n## 优化\n- 播放：当前视频也走边下边播，下载跟着播放进度走，不再一口气拉满整条\n- 播放：当前视频缓冲快见底时，预加载的下一条先让路，长视频播几秒就卡的情况更少\n- 播放：弹幕降到 60 帧、文字图改后台预画；画面没放大时视频直接上屏，更省电\n- 启动：读剪贴板分享链接挪到后台，打开时不再卡一秒\n- 储存空间：缓存上限默认 1GB，超了先清网页缓存，再清已下好的视频\n\n## 修复\n- 我的：切换账号后，作品和喜欢按新账号重新拉取\n- 点灵动岛回顶时，不再跳到还没起播的黑视频\n- 概念模式：横屏时弹幕键自动避开灵动岛\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.0.4/DouDuo-3.0.4-unsigned.ipa",
-          "size": 22993980,
+          "version": "3.0.5",
+          "date": "2026-12-18T07:54:37Z",
+          "localizedDescription": "# DouDuo 3.0.5\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 优化\n- 启动：打开 App 拿到第一条能播的视频就开始播，不再等一整批推荐凑齐\n- 转发：刷视频时不再提前加载分享网页，点发送时才加载，更省流量和电量\n\n## 修复\n- 黑边填充：3.0.4 里横屏视频上下变回纯黑，现在恢复成画面模糊填充\n- 网页：切换页面时偶尔把上一页的加载状态当成新页面，导致页面迟迟不显示\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.0.5/DouDuo-3.0.5-unsigned.ipa",
+          "size": 22991448,
           "minOSVersion": "26.0"
         }
       ]
@@ -881,11 +881,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.7.4",
-          "date": "2026-12-14T08:48:45Z",
-          "localizedDescription": "### 安装包瘦身与构建优化\n- **Android 正式版启用 R8 Full Mode 裁剪与资源压缩**：开启 `isMinifyEnabled = true`、`isShrinkResources = true` 并接入 `proguard-android-optimize.txt` 与精简应用侧规则 `composeApp/proguard-rules.pro`（复用各依赖库 Consumer Rules、保留可还原行号堆栈），Android Release APK 体积大幅缩减至约 **2.6 MB**，同时提升运行时性能。\n- **iOS 正式版启用符号剥离与死代码裁剪**：在 `iosApp/project.yml` Release 配置中显式开启 `DEAD_CODE_STRIPPING`、`DEPLOYMENT_POSTPROCESSING` 与 `STRIP_INSTALLED_PRODUCT`，进一步精简未签名 IPA 二进制体积。",
-          "downloadURL": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.7.4/DSMgr-1.7.4.ipa",
-          "size": 16075006,
+          "version": "1.8.3",
+          "date": "2026-12-18T11:18:07Z",
+          "localizedDescription": "### 问题修复与上传协议加固\n- **彻底修复文件上传、文本创建/编辑、AI `write_text_file` 与相册上传触发 `Server returned error (code 101)` 的问题**：\n  - 根因定位：Ktor 3.1.2 `MultiPartFormDataContent` 默认输出不带双引号的 `name=api` 且为每个子 part 注入非标 `Content-Length`，同时 multipart 上传请求 URL 缺少 `api`/`version`/`method` query 参数，导致 Synology DSM `entry.cgi` 无法解析路由参数并直接返回错误码 `101`；\n  - 在 `SynologyApiClient` 新增标准 RFC 7578 `buildMultipartFormBody`，使用纯字母数字 boundary（`DSMgrBoundary` + 24 位十六进制）、无 `charset` 外层 `Content-Type`、精确外层 `Content-Length`、全字段双引号 `name=\"...\"`（无子 part `Content-Length`）、保留键去重（`api`/`version`/`method`/`file`）且严格将 `file` 置于末尾，并在 `uploadAuthenticatedMultipart` URL query 显式携带 `api`/`version`/`method`，一次性修复 FileStation（本地上传、新建/编辑文本、AI 写入文件）与 Photos（时间线/文件夹/共享空间上传）全链路上传；\n  - 同步为大文件流式下载与 multipart 上传显式设置 `socketTimeoutMillis = 300_000L`，避免在长传输或服务端落盘期间误触全局 30 秒超时。\n- **路径规范化与文件名校验一致性加固**：\n  - 抽取公共 `normalizeDsmFolderPath` 统一供 `FileStationApi` 与 `TransferRepository` 复用，自动折叠连续斜杠 `//`、裁剪首尾空白并拦截空路径、根目录 `/`、空白路径段及 `.`/`..` 遍历段；\n  - 统一 `FilesScreen` 与 `DsmFileTools` 文件名规则（新增禁止双引号 `\"` 与 `0x7F` 控制字符），在「新建并上传文本文件」弹窗补齐非法文件名错误提示，并同步更新 5 种语言提示文案；\n  - 补齐 `FileStationApiTest` 与 `PhotosApiTest` 线级（wire-level）multipart 协议回归测试（覆盖普通文件、0 字节文件、UTF-8 中文文件名、鉴权头、`119` 会话过期及异常路径拦截）。",
+          "downloadURL": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.3/DSMgr-1.8.3.ipa",
+          "size": 16348359,
           "minOSVersion": "15.0"
         }
       ]
@@ -1200,11 +1200,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.3.3",
-          "date": "2026-12-17T16:28:16Z",
-          "localizedDescription": "Getipa v1.3.3 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
-          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.3.3/Getipa-unsigned.ipa",
-          "size": 2082516,
+          "version": "1.3.5",
+          "date": "2026-12-18T05:42:07Z",
+          "localizedDescription": "Getipa v1.3.5 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
+          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.3.5/Getipa-unsigned.ipa",
+          "size": 2216940,
           "minOSVersion": "16.0"
         }
       ]
@@ -1276,11 +1276,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.3.1",
-          "date": "2026-12-17T12:13:42Z",
-          "localizedDescription": "# 果多 1.3.1 · 灵动岛适配 · 投屏更稳 · 核心 1.4.1\n\n## 首页\n- 直板机首页的海报放大了，一屏能看到两张半。\n\n## 播放\n- 横屏播放页的菜单栏和剧名会自动避开灵动岛，不再被挡住。\n- 沉浸式播放的进度圈会围着灵动岛 / 外屏前摄显示。\n- 播放核心升级到绿果 1.4.1，取片更稳。\n\n## 详情\n- 选季更稳了，选不出季的情况大幅减少，失败时会自动再试一次。\n- 修复部分剧的点赞数、评论数不显示的问题。\n\n## 投屏\n- 投屏连接被电视中途关闭时，会自动换一条新连接继续投，不再提示「Socket is not connected」。\n- 投屏后跳转进度失败，不再被当成投屏失败。\n\n## 修复\n- 下载速度明显提升，电视安装包的下载也更快。\n- 更新后会优先使用新版本自带的播放核心，不再被旧的在线更新盖住。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.3.1/GuoDuo-1.3.1-unsigned.ipa",
-          "size": 11224717,
+          "version": "1.3.2",
+          "date": "2026-12-18T06:19:07Z",
+          "localizedDescription": "# 果多 1.3.2 · 发现页切换更快 · 锁屏卡片可关\n\n## 发现\n- 切回刚看过的频道或分类，直接显示上次的列表，不再转圈重新加载（下拉可刷新）。\n\n## 播放\n- 设置里新增「锁屏播放卡片」开关：关掉后播放时不再弹出灵动岛和锁屏 / 通知中心的播放卡片。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.3.2/GuoDuo-1.3.2-unsigned.ipa",
+          "size": 11228658,
           "minOSVersion": "18.4"
         }
       ]
@@ -1598,11 +1598,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.26.2",
-          "date": "2026-12-18T03:43:15Z",
-          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.26.2+145-geaad8c226276",
-          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.26.2%2B145-geaad8c226276/Jellume-1.26.2-ios-unsigned.ipa",
-          "size": 22552501,
+          "version": "1.26.4",
+          "date": "2026-12-18T06:37:37Z",
+          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.26.4+147-gdc2b52127c10",
+          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.26.4%2B147-gdc2b52127c10/Jellume-1.26.4-ios-unsigned.ipa",
+          "size": 22529783,
           "minOSVersion": "15.0"
         }
       ]
@@ -2567,6 +2567,33 @@
       ]
     },
     {
+      "name": "qBitControl",
+      "bundleIdentifier": "MikeMichael225.qBitControl",
+      "developerName": "Michael-128",
+      "subtitle": "Remote client for qBittorrent",
+      "localizedDescription": "qBitControl is the definitive remote client for managing your qBittorrent downloads on iOS devices. With qBitControl, you can effortlessly add torrents, browse files, monitor your download progress, and manage your torrents, all while enjoying real-time statistics and a native iOS user interface.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/images/sc1.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/images/sc2.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/images/sc3.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/images/sc4.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/images/sc5.webp"
+      ],
+      "tintColor": "#449FFF",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.4.1",
+          "date": "2026-07-23T18:28:15Z",
+          "localizedDescription": "## 📊 Performance & Efficiency\r\n\r\n- **Reduced Data Usage:** Network traffic reduced by **93%** thanks to optimized data syncing.\r\n- **Smooth Charts:** Statistics charts now scroll continuously and smoothly instead of updating every two seconds.\r\n- **Responsive Progress Bars:** Progress indicators now feature fluid animations for a more natural feel.\r\n\r\n## 🛠️ Interface & Usability\r\n\r\n- **Custom Headers:** Specify custom HTTP headers for server connections—offering seamless support for reverse proxies and zero-trust networks (e.g., Cloudflare Access, Authelia).\r\n- **Reworked Server Addition:** Redesigned server setup and edit screens with an updated *Advanced* settings page and deferred saving.\r\n- **Limit Configuration:** Configure precise speed limits, seeding time limits, and share ratios for individual torrents directly in-app.\r\n- **Cleaner Torrent List:** Torrent rows now adapt dynamically to show the most relevant details depending on whether a transfer is downloading, seeding, or paused.\r\n- **Repositioned Add Button:** Moved the \"Add Torrent\" button to the toolbar for cleaner, more intuitive access.\r\n- **Offline Banner:** A clear overlay banner now appears whenever your connection drops.\r\n- **In-App Logs:** Added a built-in log viewer to review and easily share system events directly inside the app.\r\n\r\n## 🐛 Fixes & Refinements\r\n\r\n- **Self-Signed Certificate Support:** Full support for untrusted and self-signed SSL certificates, making it easier to connect to home-hosted servers.\r\n- **Stable RSS Downloads:** Fixed an issue in the RSS view where tapping a row to download a torrent caused the confirmation sheet to glitch and reopen unexpectedly.\r\n- **Connection Timeouts:** Implemented strict network timeouts to prevent the app from hanging indefinitely on the launch screen if a server is unresponsive.\r\n- **Clearer Error Alerts:** If adding a `.torrent` file or magnet link fails, a clear error message now pops up explaining what went wrong.",
+          "downloadURL": "https://github.com/Michael-128/qBitControl/releases/download/release-1.4.1/qBitControl.ipa",
+          "size": 4777720,
+          "minOSVersion": "16.0"
+        }
+      ]
+    },
+    {
       "name": "Recon Bolt Revived",
       "bundleIdentifier": "com.dtl21.Recon-Bolt",
       "developerName": "TMaume",
@@ -3198,12 +3225,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.20.1",
-          "buildVersion": "258",
-          "date": "2026-12-17T07:20:16Z",
-          "localizedDescription": "### 新增\n\n- 桌面阅读器按空格或 Page Down 前进，按 Shift + 空格或 Page Up 返回上一页或上一屏。按 M 可开关阅读菜单，点击菜单里的键盘图标可查看当前模式的快捷键（#252）。\n- 瀑布流阅读新增「显示章节交界提示」开关，默认开启。关闭后仅保留小幅间距，继续跨章阅读（#267）。\n- 评论支持漫画源声明的默认折叠发布选项和自定义展开提示，详情评论、章节评论及回复均可使用；未支持的源保持原来的界面（#269）。\n- 漫画源可为单条评论提供「评论操作」菜单，例如删除自己的评论或举报；可用操作由源按实际权限提供，原有点赞、投票和回复入口继续保留（#270）。\n\n### 改进\n\n- 统一评论输入与操作体验，发送期间继续编辑的草稿会保留；较长的操作确认说明可滚动查看，适配手机横屏和大字号。\n\n### 修复\n\n- 修复 TV 版遥控器无法进入主界面左侧导航栏的问题。移到内容区左边缘后按左键即可进入侧栏，按右键可回到内容区上次选中的位置。窄屏下也会跳过已隐藏的收藏夹列表（#275）。\n- 修复同步备份中含有同标识的重复漫画源脚本时，可能提示「key(...) already exists」并无法导入新漫画及阅读进度的问题；优先沿用此前生效的脚本。\n- 修复纵向连续和瀑布流点按翻页可能跳过长图未读内容的问题。点按和音量键按可视区域推进并保留重叠，最后一张长图也能继续向下读完（#268）。\n- 修复源脚本在取消加载后报错时反复无法退出阅读器、Windows 应用也无法正常关闭的问题，已有阅读进度继续保存（#262）。\n- 启动更新提醒等待身份验证完成和主界面就绪后显示，避免弹窗被遮挡或在解锁时消失；未显示的提醒不计入每日次数（#263）。\n- 更新说明只展示版本变更，移除重复的鸿蒙安装指南链接，减少旧版应用更新预览中的长地址。",
-          "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.20.1/VeneraNext-ios-1.20.1%2B258.ipa",
-          "size": 22140462,
+          "version": "1.20.2",
+          "buildVersion": "259",
+          "date": "2026-12-18T04:50:27Z",
+          "localizedDescription": "### WebDAV 升级提醒\n\n- 旧版仍可能上传过期数据。请先分别备份本机和云端数据，**所有参与同步的设备都升级后再恢复同步**。\n- 升级后，请在首页确认一次同步方向。若某台设备的数据最全，先在该设备「上传」，成功后再用其他设备「下载」。若云端数据最全，各设备直接「下载」即可。下载会替换本机数据，不会自动合并。\n\n### 修复\n\n- 修复 WebDAV 自动同步可能用本机旧数据覆盖云端新备份的问题。两端都改过时会暂停同步，上传失败也会保留原备份。仅修改同步模式或间隔不再触发首次上传。\n- 修复新版本弹窗展开「更新内容」后，右侧滚动条遮住行末文字的问题。",
+          "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.20.2/VeneraNext-ios-1.20.2%2B259.ipa",
+          "size": 22168163,
           "minOSVersion": "14.0"
         }
       ]
@@ -3511,6 +3538,83 @@
   ],
   "news": [
     {
+      "appID": "com.iky.dsmgr",
+      "title": "DSMgr 1.8.3 · 18 Dec 2026",
+      "identifier": "DSMgr-release-v1.8.3",
+      "caption": "DSMgr 1.8.3 is available.",
+      "date": "2026-12-18T11:18:07Z",
+      "tintColor": "#1264D1",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.3"
+    },
+    {
+      "appID": "dev.huichen.atlas",
+      "title": "Account Atlas 3.0.1 · 18 Dec 2026",
+      "identifier": "Account Atlas-release-v3.0.1",
+      "caption": "Account Atlas 3.0.1 is available.",
+      "date": "2026-12-18T08:16:07Z",
+      "tintColor": "#0A84FF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v3.0.1"
+    },
+    {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 3.0.5 · 18 Dec 2026",
+      "identifier": "DouDuo-release-v3.0.5",
+      "caption": "DouDuo 3.0.5 is available.",
+      "date": "2026-12-18T07:54:37Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.0.5"
+    },
+    {
+      "appID": "app.altriayu.jellume",
+      "title": "Jellume 1.26.4 · 18 Dec 2026",
+      "identifier": "Jellume-release-direct-v1.26.4+147-gdc2b52127c10",
+      "caption": "Jellume 1.26.4 is available.",
+      "date": "2026-12-18T06:37:37Z",
+      "tintColor": "#D0E0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.26.4+147-gdc2b52127c10"
+    },
+    {
+      "appID": "me.rrmm.hongguo",
+      "title": "GuoDuo 1.3.2 · 18 Dec 2026",
+      "identifier": "GuoDuo-release-v1.3.2",
+      "caption": "GuoDuo 1.3.2 is available.",
+      "date": "2026-12-18T06:19:07Z",
+      "tintColor": "#EE3B45",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.3.2"
+    },
+    {
+      "appID": "com.sngx.getipa",
+      "title": "Getipa 1.3.5 · 18 Dec 2026",
+      "identifier": "Getipa-release-v1.3.5",
+      "caption": "Getipa 1.3.5 is available.",
+      "date": "2026-12-18T05:42:07Z",
+      "tintColor": "#7030E0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.3.5"
+    },
+    {
+      "appID": "com.github.cyrilpeng.veneranext",
+      "title": "VeneraNext 1.20.2 · 18 Dec 2026",
+      "identifier": "VeneraNext-release-v1.20.2",
+      "caption": "VeneraNext 1.20.2 is available.",
+      "date": "2026-12-18T04:50:27Z",
+      "tintColor": "#2090E0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Venera-Next/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.20.2"
+    },
+    {
       "appID": "com.ligg.animeflow",
       "title": "AnimeFlow 2.8.1 · 18 Dec 2026",
       "identifier": "AnimeFlow-release-v2.8.1",
@@ -3531,17 +3635,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/news.webp",
       "notify": true,
       "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.26"
-    },
-    {
-      "appID": "app.altriayu.jellume",
-      "title": "Jellume 1.26.2 · 18 Dec 2026",
-      "identifier": "Jellume-release-direct-v1.26.2+145-geaad8c226276",
-      "caption": "Jellume 1.26.2 is available.",
-      "date": "2026-12-18T03:43:15Z",
-      "tintColor": "#D0E0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.26.2+145-geaad8c226276"
     },
     {
       "appID": "com.pxx917144686.App",
@@ -3588,17 +3681,6 @@
       "url": "https://github.com/NeoFreeBird/app/releases/tag/v6.12.0"
     },
     {
-      "appID": "com.sngx.getipa",
-      "title": "Getipa 1.3.3 · 17 Dec 2026",
-      "identifier": "Getipa-release-v1.3.3",
-      "caption": "Getipa 1.3.3 is available.",
-      "date": "2026-12-17T16:28:16Z",
-      "tintColor": "#7030E0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.3.3"
-    },
-    {
       "appID": "com.verback.YTLite",
       "title": "Opaline 1.13.0 · 17 Dec 2026",
       "identifier": "Opaline-release-1.13.0",
@@ -3632,17 +3714,6 @@
       "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.74"
     },
     {
-      "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.3.1 · 17 Dec 2026",
-      "identifier": "GuoDuo-release-v1.3.1",
-      "caption": "GuoDuo 1.3.1 is available.",
-      "date": "2026-12-17T12:13:42Z",
-      "tintColor": "#EE3B45",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.3.1"
-    },
-    {
       "appID": "dev.ibuilder.app",
       "title": "iBuilder 0.2.5 · 17 Dec 2026",
       "identifier": "iBuilder-release-v0.2.5",
@@ -3652,17 +3723,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
       "notify": true,
       "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.5"
-    },
-    {
-      "appID": "com.github.cyrilpeng.veneranext",
-      "title": "VeneraNext 1.20.1 · 17 Dec 2026",
-      "identifier": "VeneraNext-release-v1.20.1",
-      "caption": "VeneraNext 1.20.1 is available.",
-      "date": "2026-12-17T07:20:16Z",
-      "tintColor": "#2090E0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Venera-Next/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.20.1"
     },
     {
       "appID": "org.moviepilot.app",
@@ -3830,17 +3890,6 @@
       "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.31"
     },
     {
-      "appID": "me.rrmm.douduo",
-      "title": "DouDuo 3.0.4 · 16 Dec 2026",
-      "identifier": "DouDuo-release-v3.0.4",
-      "caption": "DouDuo 3.0.4 is available.",
-      "date": "2026-12-16T05:03:28Z",
-      "tintColor": "#FE2C55",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.0.4"
-    },
-    {
       "appID": "com.mcxen.ZFeed",
       "title": "ZFeed 0.0.5 · 16 Dec 2026",
       "identifier": "ZFeed-release-v0.0.5",
@@ -3982,17 +4031,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
       "notify": true,
       "url": "https://github.com/Duke486/PixAP/releases/tag/v2.4.1"
-    },
-    {
-      "appID": "com.iky.dsmgr",
-      "title": "DSMgr 1.7.4 · 14 Dec 2026",
-      "identifier": "DSMgr-release-v1.7.4",
-      "caption": "DSMgr 1.7.4 is available.",
-      "date": "2026-12-14T08:48:45Z",
-      "tintColor": "#1264D1",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.7.4"
     },
     {
       "appID": "com.wqguard.app",
@@ -4290,17 +4328,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/news.webp",
       "notify": true,
       "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.1-1"
-    },
-    {
-      "appID": "dev.huichen.atlas",
-      "title": "Account Atlas 2.9 · 07 Dec 2026",
-      "identifier": "Account Atlas-release-v2.9",
-      "caption": "Account Atlas 2.9 is available.",
-      "date": "2026-12-07T08:20:35Z",
-      "tintColor": "#0A84FF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.9"
     },
     {
       "appID": "org.zhaohe.MiniWatts",
@@ -4994,6 +5021,17 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DLiPA/images/news.webp",
       "notify": true,
       "url": "https://github.com/AhmedBafkir/DLiPA/releases/tag/v1.4"
+    },
+    {
+      "appID": "MikeMichael225.qBitControl",
+      "title": "qBitControl 1.4.1 · 23 Jul 2026",
+      "identifier": "qBitControl-release-release-1.4.1",
+      "caption": "qBitControl 1.4.1 is available.",
+      "date": "2026-07-23T18:28:15Z",
+      "tintColor": "#449FFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/qBitControl/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Michael-128/qBitControl/releases/tag/release-1.4.1"
     },
     {
       "appID": "app.ehpanda",
