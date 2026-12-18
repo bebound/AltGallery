@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.png" alt="AltGallery" width="120">
+  <img src="assets/icon.webp" alt="AltGallery" width="120">
 </p>
 
 <h1 align="center">AltGallery</h1>
@@ -478,7 +478,7 @@ iOS 沙盒越权检测与侧载 IPA 审查工具——面向 iOS 26.2+ / iOS 27.
 ```
 AltGallery/
 ├── assets/               # 共享资源：应用图标、“Add AltSource” 按钮、README 截图
-│   ├── icon.svg / icon.png
+│   ├── icon.svg / icon.webp
 │   ├── add-alt-source.svg / add-alt-source.png
 │   └── *.jpg             # README 截图（SideStore、SideStore News、LiveContainer）
 ├── tools/                # 辅助脚本（uv script，用 `uv run tools/<name>.py` 运行）
@@ -490,7 +490,7 @@ AltGallery/
 │   └── <AppName>/
 │       ├── config.toml   # altgen 配置
 │       ├── news.toml     # 资讯图片配置（name、tagline，可选 colors）
-│       ├── icon.png      # 资源文件放在这里
+│       ├── icon.webp      # 资源文件放在这里
 │       ├── images/       # 截图 + news.webp 宣传图
 │       └── apps.json     # 生成的 AltStore 源
 └── ...

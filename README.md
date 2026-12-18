@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.png" alt="AltGallery" width="120">
+  <img src="assets/icon.webp" alt="AltGallery" width="120">
 </p>
 
 <h1 align="center">AltGallery</h1>
@@ -478,7 +478,7 @@ YouTube mod with customizable tweaks — YouPro, YTLite and other modules bundle
 ```
 AltGallery/
 ├── assets/               # shared assets: app icon, "Add AltSource" button, README screenshots
-│   ├── icon.svg / icon.png
+│   ├── icon.svg / icon.webp
 │   ├── add-alt-source.svg / add-alt-source.png
 │   └── *.jpg             # README screenshots (SideStore, SideStore News, LiveContainer)
 ├── tools/                # helper scripts (uv scripts; run with `uv run tools/<name>.py`)
@@ -490,7 +490,7 @@ AltGallery/
 │   └── <AppName>/
 │       ├── config.toml   # altgen configuration
 │       ├── news.toml     # news image config (name, tagline, optional colors)
-│       ├── icon.png      # resource files live here
+│       ├── icon.webp      # resource files live here
 │       ├── images/       # screenshots + news.webp promo image
 │       └── apps.json     # generated AltStore source
 └── ...
