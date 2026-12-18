@@ -80,7 +80,7 @@
       "apps.count": "{n} apps",
       "apps.empty": "No apps match your filters.",
       "load.loading": "Loading the catalog…",
-      "load.error": "Could not load the catalog. Check your connection and reload, or open",
+      "load.error": "Could not load the catalog. Check your connection and reload.",
       "card.add": "Add source",
       "card.addShort": "Add",
       "card.open": "View details for {name}",
@@ -140,7 +140,7 @@
       "apps.count": "{n} 个 App",
       "apps.empty": "没有匹配的 App。",
       "load.loading": "正在加载目录…",
-      "load.error": "无法加载目录，请检查网络后刷新，或直接打开",
+      "load.error": "无法加载目录，请检查网络后刷新。",
       "card.add": "添加源",
       "card.addShort": "添加",
       "card.open": "查看 {name} 详情",
@@ -237,39 +237,10 @@
     return url;
   }
 
-  // The build copies every displayed image into media/ under its repository
-  // path, and records in config.json's mediaFiles the path it actually staged
-  // (a WebP re-encode changes the extension). config.json lists both spellings
-  // of the raw prefix ("refs/heads/<branch>/" and "<branch>/"); derive them
-  // when absent.
-  function rawBasesFrom(rawBase) {
-    const match = String(rawBase || "").match(
-      /^(https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/)(?:(?:refs\/heads\/)?([^/]+)\/)$/
-    );
-    if (!match) return rawBase ? [rawBase] : [];
-    return [match[1] + "refs/heads/" + match[2] + "/", match[1] + match[2] + "/"];
-  }
-
-  function mediaURL(url) {
-    if (!url || !data) return url;
-    for (const base of data.rawBases) {
-      if (!url.startsWith(base)) continue;
-      let path = url.slice(base.length).split("?")[0];
-      try {
-        path = decodeURIComponent(path);
-      } catch (error) {
-        // A path that is not valid percent-encoding is used as written.
-      }
-      const staged = data.mediaFiles[path] || path;
-      return data.mediaBase + staged;
-    }
-    return url;
-  }
-
-  // Display images come from the site itself; links keep their GitHub URL
-  // (or its mirror).
+  // Generated catalog/detail records point directly at local media/ paths;
+  // non-local fallback images still follow the Direct/Mirror setting.
   function assetURL(url) {
-    return proxyURL(mediaURL(url));
+    return proxyURL(url);
   }
 
   function addSourceLink(url) {
@@ -1428,14 +1399,6 @@
 
   function prepare(source, config) {
     const rawBase = config.rawBase || deriveRawBase(source.iconURL);
-    const rawBases = Array.isArray(config.rawBases) && config.rawBases.length
-      ? config.rawBases.slice()
-      : rawBasesFrom(rawBase);
-    const mediaBase = config.mediaBase || "media/";
-    // Repository path -> staged file. Without it every image keeps its path.
-    const mediaFiles = config.mediaFiles && typeof config.mediaFiles === "object"
-      ? config.mediaFiles
-      : {};
     const proxyPrefixValue = config.proxyPrefix || DEFAULT_PROXY_PREFIX;
     const repoParts = rawBase ? rawBase.split("/") : [];
     const repo =
@@ -1460,12 +1423,14 @@
       const download = latest.downloadURL || "";
       const repoMatch = download.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\//);
       const bundleID = app.bundleIdentifier || app.name || "";
+      const detailURL = bundleID
+        ? "app-details/" + encodeURIComponent(bundleID) + ".json"
+        : "";
       const i18n = {};
       for (const [lang, table] of Object.entries(overlay)) {
         const entry = table && table[bundleID];
         if (entry && typeof entry === "object") i18n[lang] = entry;
       }
-      const detailURL = /^app-details\/[a-f0-9]{64}\.json$/.test(app.detailURL || "") ? app.detailURL : "";
       apps.push({
         bundleID,
         name: app.name || "",
@@ -1519,9 +1484,6 @@
       name: source.name || "AltGallery",
       icon: source.iconURL || "",
       tint: source.tintColor || "",
-      rawBases,
-      mediaBase,
-      mediaFiles,
       proxyPrefix: proxyPrefixValue,
       repo,
       allSource,
@@ -1620,10 +1582,7 @@
     grid.setAttribute("aria-busy", "false");
     $("#updates").hidden = true;
     const status = $("#status");
-    status.replaceChildren(
-      document.createTextNode(t("load.error") + " "),
-      h("a", { href: "all-apps.json", target: "_blank", rel: "noopener", text: "all-apps.json" })
-    );
+    status.textContent = t("load.error");
     status.hidden = false;
   }
 

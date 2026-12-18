@@ -221,12 +221,14 @@ built from the generated sources:
   `all-apps.json` (the proxy prefix is derived from the mirror), checks that
   every per-app source exists, stages every displayed image from the working
   tree into `_site/media/`, writes a compact `_site/catalog.json`, per-app
-  `_site/app-details/` files for screenshots and release notes, and a generated
-  `config.json` (the raw URL prefixes, `mediaBase` and `mediaFiles`, which the
-  page uses to map a raw URL to its local copy, plus the `i18n` overlays). The
-  complete `all-apps.json` and proxy source are still staged as subscription
-  links, but the page does not fetch them to render its catalog. Content hashes
-  are added to the CSS/JS references only.
+  `_site/app-details/<bundle-id>.json` files for screenshots and release notes
+  (the page constructs each detail URL from the bundle ID), and a generated
+  `config.json` (raw URL bases and `i18n` overlays; `catalog.json` and the
+  per-app detail files contain direct paths to the staged local images). The
+  root `all-apps.json` and `all-apps-proxy.json` are build inputs only and are
+  not copied to `_site`; the page renders from `catalog.json` and creates source
+  subscription links from the configured GitHub URLs. Content hashes are added
+  to the CSS/JS references only.
   `site/vendor/` is staged beside the page with the same content hashes, and
   the vendored scripts are inlined into `preview.html` ahead of `app.js`.
 
@@ -249,13 +251,14 @@ built from the generated sources:
   Staged images are optimized for the size they render at, which is where most
   of the page's weight went: app icons are resized to 128×128 (the largest CSS
   box is 84px, so 128 still covers a 2× display) and the site logo to 256×256,
-  screenshots are capped at 800px tall, and everything is re-encoded to WebP
-  and kept only when that is smaller than the original bytes — the constants
-  at the top of the script set each budget. An embedded ICC profile (most
+  screenshots are capped at 800px tall, and images are re-encoded to WebP
+  only when that is smaller than the original bytes; already-WebP images
+  within their display-size budget are copied unchanged. The constants at
+  the top of the script set each budget. An embedded ICC profile (most
   screenshots are Display P3) is carried into the WebP, so colours do not
-  shift. Because the extension usually changes, `config.json`'s `mediaFiles`
-  maps each repository path to the file actually staged; a file that stays in
-  its original format keeps its path. Needs Pillow and tqdm, which the script's
+  shift. Each app's local icon and screenshot paths are written directly into
+  `catalog.json` and its `app-details/` record, so no global image-path lookup
+  is needed. Needs Pillow and tqdm, which the script's
   inline PEP 723 metadata names, so `uv run` installs them — not stdlib only.
   Staging prints a tqdm bar on stderr (the re-encode is the slow part of a
   build); it turns itself off when stderr is not a terminal, so CI logs keep

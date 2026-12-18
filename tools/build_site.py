@@ -14,9 +14,8 @@ into _site/media/ beside the page, so the site serves its own artwork
 instead of pointing at raw.githubusercontent.com — a CDN in front of the site
 (Cloudflare Polish, for one) can then cache and convert it. Only images move:
 links the page merely points at (release pages, ipa downloads, AltStore
-sources) stay on GitHub. The copies keep the path the file has in the
-repository, so the page swaps the raw prefix for media/ (the prefixes are in
-config.json) and needs no per-file index.
+sources) stay on GitHub. The generated catalog and app-detail records name the
+local media file directly, including any changed extension.
 
 The build validates the generated sources against their gh-proxy mirror and
 stages everything the site needs:
@@ -33,11 +32,9 @@ stages everything the site needs:
   _site/maskable-512x512.png and Edge install from, and the opaque maskable
                              copy Android cuts its launcher shape out of
   _site/site.webmanifest     app name, colors and those icons
-  _site/media/<repo path>    every displayed image, path unchanged
+  _site/media/<repo path>    displayed images; catalog paths name each copy
   _site/catalog.json         compact catalog the page fetches at startup
   _site/app-details/         screenshots and release notes, fetched on demand
-  _site/all-apps.json        complete AltStore source, linked from the page
-  _site/all-apps-proxy.json  gh-proxy mirror (kept for download/compare)
   _site/config.json          repo, raw base and proxy prefix derived here,
                              plus the site/i18n/ text overlays
   _site/preview.html         local preview: CSS, JS and the catalog inlined,
@@ -65,8 +62,9 @@ PNG artwork that the page never draws at full size:
     still covers a 2x display) and the site's own logo to 256x256;
   * screenshots are capped at SCREENSHOT_MAX_HEIGHT, well above the tallest
     box they render in;
-  * every image is re-encoded to WebP and kept only if that is smaller than
-    the original bytes, otherwise the original format is served as before.
+  * images are resized as needed and re-encoded to WebP only when the result
+    is smaller; already-WebP images within their display-size budget are copied
+    unchanged.
 
 The site's own icons are rendered from the source logo (the same artwork the
 page shows in its header). They are static files linked from the HTML and the
@@ -90,9 +88,8 @@ maskable copy are composited onto the catalog's tint instead: iOS paints an
 alpha channel black on the home screen, and a maskable icon has to be opaque,
 or Android's launcher mask would leave its corners empty.
 
-Because the extension can change, the copies no longer keep the repository
-path verbatim in every case: config.json's "mediaFiles" maps a repository
-path to the file to serve, and the page resolves a display URL through it.
+The generated catalog and app-detail files record each app's local image
+paths directly; config.json does not need a per-image lookup table.
 
 Staging prints a progress bar: re-encoding every icon and screenshot is
 the slow part of a build, and it is the part that used to sit silent for a
@@ -371,18 +368,29 @@ def webp_bytes(image: Image.Image, quality: int | None, profile: bytes | None) -
     return buffer.getvalue()
 
 
-def optimized_bytes(kind: str, local: Path) -> bytes:
-    """The smallest WebP encoding worth serving for this image.
+def optimized_bytes(kind: str, local: Path) -> bytes | None:
+    """Return a smaller display-sized WebP, or None when no work is needed.
 
     Icons and the logo are small and flat, so lossless usually beats lossy;
     screenshots are photographic and only worth a lossy encode. An animated
     screenshot (the wallpaper previews are frame loops) is served verbatim:
-    it is already a tuned WebP, Pillow's re-encode of it comes out larger, and
-    a still frame of it would lose the point of the artwork.
+    re-encoding it could discard animation. A static WebP that already fits
+    its display box is served verbatim too: this avoids needless decode/encode
+    work and another lossy generation; a second pass for extra byte savings is
+    deliberately skipped.
     """
-    source = Image.open(local)
-    if getattr(source, "n_frames", 1) > 1:
-        return local.read_bytes()
+    with Image.open(local) as source:
+        if getattr(source, "n_frames", 1) > 1:
+            return None
+        if source.format == "WEBP":
+            if kind == "logo":
+                within_budget = source.width <= LOGO_PX and source.height <= LOGO_PX
+            elif kind == "icon":
+                within_budget = source.width <= ICON_PX and source.height <= ICON_PX
+            else:
+                within_budget = source.height <= SCREENSHOT_MAX_HEIGHT
+            if within_budget:
+                return None
     image, profile = open_image(local)
     if kind == "logo":
         image = fit_box(image, LOGO_PX)
@@ -401,9 +409,9 @@ def optimized_bytes(kind: str, local: Path) -> bytes:
 def optimize_one(task: tuple[str, str]) -> tuple[str, bytes | None, str | None]:
     """Re-encode one image in a worker process.
 
-    Returns the repository path, the WebP bytes (None when the image could not
-    be encoded) and the error message. An exception becomes a string, so one
-    unreadable image cannot take the pool down with it.
+    Returns the repository path, optional WebP bytes (None means copy the
+    original) and an optional error string. An exception becomes a string, so
+    one unreadable image cannot take the pool down with it.
     """
     relative, kind = task
     try:
@@ -417,7 +425,7 @@ def optimize_many(
 ) -> Iterator[tuple[str, bytes | None, str | None]]:
     """Re-encode every task, spread over worker processes, in task order.
 
-    Re-encoding is pure CPU work on independent files, so it scales with the
+    Encoding is pure CPU work on independent files, so it scales with the
     cores. Results still come back in the order they were submitted, which
     keeps the staging rule in stage_media deterministic: the first source to
     claim a .webp name is the one that keeps it.
@@ -581,8 +589,8 @@ def stage_media(
     By default, the logo, icons and screenshots are downscaled and re-encoded
     to WebP when that makes them smaller; anything else is copied verbatim. Set
     `optimize_images` to false to copy every image unchanged for a faster local
-    preview. Returns the served path for each repository path, which config.json
-    hands to the page — the two differ when an image became a .webp.
+    preview. Returns filename overrides for rewriting catalog and detail image
+    URLs, so generated records point directly at staged media files.
 
     Re-encoding runs across `jobs` worker processes; the decision about what to
     serve and the writes themselves stay here, in the parent.
@@ -650,14 +658,17 @@ def stage_media(
             webp_path = str(Path(relative).with_suffix(".webp"))
             # Two sources (home.png and home.jpg, say) can want the same name;
             # the first one keeps it and the rest stay in their own format.
-            if len(webp) < size and webp_path not in taken:
+            if webp is not None and len(webp) < size and webp_path not in taken:
                 data, target = webp, webp_path
         if data is None:
             data = local.read_bytes()
         path = media_root / target
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-        served[relative] = target
+        # The browser falls back to the original path, so only record an
+        # override when staging actually changed the filename.
+        if target != relative:
+            served[relative] = target
         taken.add(target)
         copied += 1
         before += size
@@ -906,6 +917,42 @@ def write_og_image(logo_path: Path | None, tint: str, out_dir: Path) -> str | No
     return "og.png"
 
 
+def local_media_url(url: str, raw_base: str, staged_paths: dict[str, str]) -> str:
+    """Return a local staged URL for a displayed image from this repository."""
+    if not isinstance(url, str) or not url:
+        return url
+    relative = repo_relative(url, raw_base)
+    if relative is None or not (REPO_ROOT / relative).is_file():
+        return url
+    return f"{MEDIA_DIR}/{staged_paths.get(relative, relative)}"
+
+
+def localize_display_images(
+    source: dict, raw_base: str, staged_paths: dict[str, str]
+) -> dict:
+    """Copy source metadata and replace staged display-image URLs with local paths."""
+    localized = dict(source)
+    if "iconURL" in source:
+        localized["iconURL"] = local_media_url(
+            source.get("iconURL") or "", raw_base, staged_paths
+        )
+    localized_apps = []
+    for app in source.get("apps", []):
+        localized_app = dict(app)
+        if localized_app.get("iconURL"):
+            localized_app["iconURL"] = local_media_url(
+                localized_app["iconURL"], raw_base, staged_paths
+            )
+        screenshots = localized_app.get("screenshots")
+        if isinstance(screenshots, list):
+            localized_app["screenshots"] = [
+                local_media_url(url, raw_base, staged_paths) for url in screenshots
+            ]
+        localized_apps.append(localized_app)
+    localized["apps"] = localized_apps
+    return localized
+
+
 def build_web_catalog(source: dict) -> tuple[dict, dict[str, dict]]:
     """Keep list/search data in one small file and move modal-only data out."""
     catalog = {
@@ -921,18 +968,18 @@ def build_web_catalog(source: dict) -> tuple[dict, dict[str, dict]]:
             continue
         latest = versions[0]
         bundle_id = str(app.get("bundleIdentifier") or app.get("name") or "")
+        if not re.fullmatch(r"[A-Za-z0-9.-]+", bundle_id):
+            raise SystemExit(
+                f"error: cannot use {bundle_id!r} as a detail filename for {app.get('name')!r}"
+            )
+        detail_url = f"app-details/{bundle_id}.json"
+        if detail_url in details:
+            raise SystemExit(f"error: duplicate bundle identifier {bundle_id!r}")
         screenshots = app.get("screenshots")
         detail = {
             "screenshots": screenshots if isinstance(screenshots, list) else [],
             "notes": latest.get("localizedDescription") or "",
         }
-        detail_fingerprint = json.dumps(
-            detail, ensure_ascii=False, sort_keys=True, separators=(",", ":")
-        )
-        detail_name = hashlib.sha256(
-            (bundle_id + "\0" + detail_fingerprint).encode("utf-8")
-        ).hexdigest() + ".json"
-        detail_url = f"app-details/{detail_name}"
         card = {
             key: app[key]
             for key in (
@@ -954,7 +1001,6 @@ def build_web_catalog(source: dict) -> tuple[dict, dict[str, dict]]:
                 if key in latest
             }
         ]
-        card["detailURL"] = detail_url
         apps.append(card)
         details[detail_url] = detail
 
@@ -1039,7 +1085,9 @@ def main() -> int:
         vendor[name] = path.read_bytes()
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    media_files = stage_media(
+    for stale_source in ("all-apps.json", "all-apps-proxy.json"):
+        (out_dir / stale_source).unlink(missing_ok=True)
+    staged_paths = stage_media(
         source,
         raw_base,
         out_dir,
@@ -1066,13 +1114,9 @@ def main() -> int:
     script = (site_dir / "app.js").read_bytes()
     html = (site_dir / "index.html").read_text(encoding="utf-8")
 
-    # The brand/hero icons are inlined in the HTML so the browser discovers
-    # them during parse instead of waiting for app.js to fetch config.json.
-    # Point them at the staged local logo; fall back to the raw URL only when
-    # the logo was not staged (the JS will correct it after config loads).
-    logo_relative = repo_relative(source.get("iconURL") or "", raw_base)
-    logo_staged = media_files.get(logo_relative) if logo_relative else None
-    logo_src = f"{MEDIA_DIR}/{logo_staged}" if logo_staged else (source.get("iconURL") or "")
+    # The brand/hero icons are inlined so the browser discovers them during
+    # parse instead of waiting for app.js to fetch config.json.
+    logo_src = local_media_url(source.get("iconURL") or "", raw_base, staged_paths)
     if logo_src:
         logo_src_attr = logo_src.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
         html = re.sub(
@@ -1119,11 +1163,6 @@ def main() -> int:
     config = {
         "repo": repo,
         "rawBase": raw_base,
-        "rawBases": ref_bases(raw_base),
-        "mediaBase": MEDIA_DIR + "/",
-        # Repository path -> file actually staged, e.g.
-        # "apps/X/images/home.png": "apps/X/images/home.webp".
-        "mediaFiles": media_files,
         "proxyPrefix": proxy_prefix,
         "allSource": raw_base + "all-apps.json",
         "allSourceProxy": raw_base + "all-apps-proxy.json",
@@ -1140,25 +1179,24 @@ def main() -> int:
     vendor_out.mkdir(parents=True, exist_ok=True)
     for name, data in vendor.items():
         (vendor_out / name).write_bytes(data)
-    web_catalog, app_details = build_web_catalog(source)
+    localized_source = localize_display_images(source, raw_base, staged_paths)
+    web_catalog, app_details = build_web_catalog(localized_source)
     (out_dir / "catalog.json").write_text(
-        json.dumps(web_catalog, ensure_ascii=False, separators=(",", ":")) + "\n",
+        json.dumps(web_catalog, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     for detail_url, detail in app_details.items():
         detail_path = out_dir / detail_url
         detail_path.parent.mkdir(parents=True, exist_ok=True)
         detail_path.write_text(
-            json.dumps(detail, ensure_ascii=False, separators=(",", ":")) + "\n",
+            json.dumps(detail, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
-    shutil.copyfile(source_path, out_dir / "all-apps.json")
-    shutil.copyfile(proxy_path, out_dir / "all-apps-proxy.json")
     (out_dir / "config.json").write_text(
         json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     preview = build_preview(
-        (out_dir / "index.html").read_text(encoding="utf-8"), style, script, vendor, vendor_tags, source, config, style_tag, script_tag
+        (out_dir / "index.html").read_text(encoding="utf-8"), style, script, vendor, vendor_tags, localized_source, config, style_tag, script_tag
     )
     (out_dir / "preview.html").write_text(preview, encoding="utf-8")
 
@@ -1181,8 +1219,6 @@ def main() -> int:
         "robots.txt",
         "sitemap.xml",
         "catalog.json",
-        "all-apps.json",
-        "all-apps-proxy.json",
         "config.json",
         "preview.html",
         *(f"{VENDOR_DIR}/{name}" for name in VENDOR_FILES),
