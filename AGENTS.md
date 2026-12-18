@@ -171,7 +171,10 @@ The public catalog at https://altgallery.fromkk.com/ is a static page
 built from the generated sources:
 
 - `site/index.html`, `site/style.css`, `site/app.js` — the page. It fetches
-  `all-apps.json` (served beside it) at runtime and renders every image —
+  the compact `catalog.json` and `config.json` at startup; screenshots and
+  release notes live in `app-details/` and load only when an app opens. The
+  page uses Cache Storage to show the last successful catalog immediately on
+  repeat visits while revalidating in the background. It renders every image —
   logos, icons, screenshots — from a copy under `media/`, so the
   site hosts its own artwork and only links (release pages, ipa downloads,
   AltStore sources) point at GitHub. The Direct/Mirror switch rewrites those
@@ -206,8 +209,8 @@ built from the generated sources:
   (`localizedDescription` is a plain string, with no per-locale variants), so
   the Chinese text cannot live in `apps.json` without taking the original away
   from English readers. `tools/build_site.py` folds every
-  `site/i18n/<lang>.json` into the generated `config.json`, so the page still
-  makes one data request. Both fields translate the matching `config.toml`
+  `site/i18n/<lang>.json` into the generated `config.json`, so the page needs
+  no per-language requests. Both fields translate the matching `config.toml`
   `[app]` field — the `subtitle` here is the short one-liner, **not** the
   longer `README_CN.md` line. **An app with no entry keeps its catalog text**
   — which is already Chinese for the Chinese-only projects — so the file only
@@ -217,10 +220,13 @@ built from the generated sources:
 - `tools/build_site.py` — validates `all-apps-proxy.json` against
   `all-apps.json` (the proxy prefix is derived from the mirror), checks that
   every per-app source exists, stages every displayed image from the working
-  tree into `_site/media/`, writes a generated `config.json` (the raw URL
-  prefixes, `mediaBase` and `mediaFiles`, which the page uses to map a raw URL
-  to its local copy, plus the `i18n` overlays), and stages the split site plus
-  both JSON files. Content hashes are added to the CSS/JS references only.
+  tree into `_site/media/`, writes a compact `_site/catalog.json`, per-app
+  `_site/app-details/` files for screenshots and release notes, and a generated
+  `config.json` (the raw URL prefixes, `mediaBase` and `mediaFiles`, which the
+  page uses to map a raw URL to its local copy, plus the `i18n` overlays). The
+  complete `all-apps.json` and proxy source are still staged as subscription
+  links, but the page does not fetch them to render its catalog. Content hashes
+  are added to the CSS/JS references only.
   `site/vendor/` is staged beside the page with the same content hashes, and
   the vendored scripts are inlined into `preview.html` ahead of `app.js`.
 
@@ -293,9 +299,9 @@ built from the generated sources:
   Git-connected project is built by Cloudflare itself instead, and cannot be
   deployed from here.
 
-The build also writes `_site/preview.html`, with CSS, JS and the catalog
-inlined; it draws images from `_site/media/`, so it opens straight from disk
-as long as it stays beside that directory:
+The build also writes `_site/preview.html`, with CSS, JS and the full
+catalog inlined; it draws images from `_site/media/`, so it opens straight from
+disk as long as it stays beside that directory:
 
 ```bash
 uv run tools/build_site.py
@@ -304,7 +310,8 @@ python3 -m http.server -d _site  # or serve the real split page
 ```
 
 `_site/` is gitignored and never committed. It is host-agnostic — the page
-fetches `all-apps.json` and `config.json` from its own directory and draws
+fetches `catalog.json` and `config.json` from its own directory, loads app
+sheets from `app-details/` on demand, and draws
 every image from `media/` beside it — so the identical build serves both the
 GitHub Pages and the Cloudflare Pages deployment. Serving its own images is
 what lets a CDN in front of the site (Cloudflare Polish, for one) cache and

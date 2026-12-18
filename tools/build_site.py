@@ -7,7 +7,8 @@
 
 The page source is three files — site/index.html, site/style.css and
 site/app.js — plus the site/i18n/ overlays that carry the page's non-English
-app text. The deployed page fetches all-apps.json (same origin) at runtime.
+app text. The deployed page fetches a compact catalog.json at startup and
+loads screenshots and release notes from app-details/ only when an app opens.
 Every image it renders (logos, icons, screenshots) is copied
 into _site/media/ beside the page, so the site serves its own artwork
 instead of pointing at raw.githubusercontent.com — a CDN in front of the site
@@ -33,7 +34,9 @@ stages everything the site needs:
                              copy Android cuts its launcher shape out of
   _site/site.webmanifest     app name, colors and those icons
   _site/media/<repo path>    every displayed image, path unchanged
-  _site/all-apps.json        catalog the page fetches (copy of the source)
+  _site/catalog.json         compact catalog the page fetches at startup
+  _site/app-details/         screenshots and release notes, fetched on demand
+  _site/all-apps.json        complete AltStore source, linked from the page
   _site/all-apps-proxy.json  gh-proxy mirror (kept for download/compare)
   _site/config.json          repo, raw base and proxy prefix derived here,
                              plus the site/i18n/ text overlays
@@ -903,6 +906,65 @@ def write_og_image(logo_path: Path | None, tint: str, out_dir: Path) -> str | No
     return "og.png"
 
 
+def build_web_catalog(source: dict) -> tuple[dict, dict[str, dict]]:
+    """Keep list/search data in one small file and move modal-only data out."""
+    catalog = {
+        key: source[key]
+        for key in ("name", "iconURL", "tintColor")
+        if key in source
+    }
+    apps = []
+    details: dict[str, dict] = {}
+    for app in source.get("apps", []):
+        versions = app.get("versions") or []
+        if not versions:
+            continue
+        latest = versions[0]
+        bundle_id = str(app.get("bundleIdentifier") or app.get("name") or "")
+        screenshots = app.get("screenshots")
+        detail = {
+            "screenshots": screenshots if isinstance(screenshots, list) else [],
+            "notes": latest.get("localizedDescription") or "",
+        }
+        detail_fingerprint = json.dumps(
+            detail, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        )
+        detail_name = hashlib.sha256(
+            (bundle_id + "\0" + detail_fingerprint).encode("utf-8")
+        ).hexdigest() + ".json"
+        detail_url = f"app-details/{detail_name}"
+        card = {
+            key: app[key]
+            for key in (
+                "bundleIdentifier",
+                "name",
+                "developerName",
+                "subtitle",
+                "localizedDescription",
+                "category",
+                "tintColor",
+                "iconURL",
+            )
+            if key in app
+        }
+        card["versions"] = [
+            {
+                key: latest[key]
+                for key in ("version", "date", "minOSVersion", "size", "downloadURL")
+                if key in latest
+            }
+        ]
+        card["detailURL"] = detail_url
+        apps.append(card)
+        details[detail_url] = detail
+
+    news_dates = [str(item.get("date") or "") for item in source.get("news", [])]
+    if news_dates:
+        catalog["latestNewsDate"] = max(news_dates)
+    catalog["apps"] = apps
+    return catalog, details
+
+
 def build_preview(index_html: str, style: bytes, script: bytes, vendor: dict[str, bytes],
                   vendor_tags: dict[str, str], source: dict, config: dict,
                   style_tag: str, script_tag: str) -> str:
@@ -1078,6 +1140,18 @@ def main() -> int:
     vendor_out.mkdir(parents=True, exist_ok=True)
     for name, data in vendor.items():
         (vendor_out / name).write_bytes(data)
+    web_catalog, app_details = build_web_catalog(source)
+    (out_dir / "catalog.json").write_text(
+        json.dumps(web_catalog, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    for detail_url, detail in app_details.items():
+        detail_path = out_dir / detail_url
+        detail_path.parent.mkdir(parents=True, exist_ok=True)
+        detail_path.write_text(
+            json.dumps(detail, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+        )
     shutil.copyfile(source_path, out_dir / "all-apps.json")
     shutil.copyfile(proxy_path, out_dir / "all-apps-proxy.json")
     (out_dir / "config.json").write_text(
@@ -1106,6 +1180,7 @@ def main() -> int:
         "site.webmanifest",
         "robots.txt",
         "sitemap.xml",
+        "catalog.json",
         "all-apps.json",
         "all-apps-proxy.json",
         "config.json",

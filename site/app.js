@@ -14,12 +14,15 @@
   const RECENT_RESTART_MS = 800;
   const RAIL_STEP_DURATION = 25; // Embla's duration unit; the docs recommend 20-60
 
-  // Filled by boot() from all-apps.json; null while the page is loading.
+  // Filled by boot() from catalog.json; null while the page is loading.
   let data = null;
   let appById = new Map();
 
-  // preview.html inlines the catalog; the deployed page fetches it instead.
+  // preview.html inlines the full source; the deployed page fetches a compact catalog.
   const EMBEDDED = window.__ALTGALLERY_DATA__ || null;
+  const DATA_CACHE = "altgallery-json-v1";
+  const appDetailsInFlight = new Map();
+  let catalogSnapshot = "";
 
   const state = {
     lang: "en",
@@ -1351,6 +1354,7 @@
     // The sheet covers the rail: park the drift while it is open.
     syncRailAuto();
     renderModalBody();
+    void ensureAppDetails(app);
     modal.hidden = false;
     modal.removeAttribute("inert");
     modal.classList.remove("closing");
@@ -1461,6 +1465,7 @@
         const entry = table && table[bundleID];
         if (entry && typeof entry === "object") i18n[lang] = entry;
       }
+      const detailURL = /^app-details\/[a-f0-9]{64}\.json$/.test(app.detailURL || "") ? app.detailURL : "";
       apps.push({
         bundleID,
         name: app.name || "",
@@ -1470,12 +1475,14 @@
         category: app.category || "",
         tint: app.tintColor || "",
         icon,
-        screenshots: Array.isArray(app.screenshots) ? app.screenshots.slice() : [],
+        detailURL,
+        screenshots: detailURL ? [] : (Array.isArray(app.screenshots) ? app.screenshots.slice() : []),
         version: latest.version || "",
         date: latest.date || "",
         minOS: latest.minOSVersion || "",
         size: latest.size || 0,
-        notes: latest.localizedDescription || "",
+        notes: detailURL ? "" : (latest.localizedDescription || ""),
+        detailsLoaded: !detailURL,
         download,
         repo: repoMatch ? "https://github.com/" + repoMatch[1] : "",
         source: folder ? rawBase + "apps/" + folder + "/apps.json" : "",
@@ -1506,6 +1513,7 @@
       .map((app) => app.date)
       .filter(Boolean)
       .concat(news.map((item) => (item.date || "").slice(0, 10)).filter(Boolean));
+    if (source.latestNewsDate) dates.push(String(source.latestNewsDate).slice(0, 10));
 
     return {
       name: source.name || "AltGallery",
@@ -1531,10 +1539,41 @@
     return match ? match[1] : "";
   }
 
+  async function readCachedJSON(url) {
+    if (!("caches" in window)) return null;
+    try {
+      const cache = await window.caches.open(DATA_CACHE);
+      const key = new URL(url, window.location.href).href;
+      const response = await cache.match(key);
+      return response ? await response.json() : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
   async function fetchJSON(url) {
     const response = await fetch(url, { cache: "no-cache" });
     if (!response.ok) throw new Error(url + ": HTTP " + response.status);
-    return response.json();
+    const cacheCopy = response.clone();
+    const value = await response.json();
+    if ("caches" in window) {
+      const key = new URL(url, window.location.href).href;
+      window.caches.open(DATA_CACHE)
+        .then((cache) => cache.put(key, cacheCopy))
+        .catch(() => {});
+    }
+    return value;
+  }
+
+  async function loadJSON(url, { revalidate = true } = {}) {
+    const cached = await readCachedJSON(url);
+    if (cached !== null) {
+      if (!revalidate) return { value: cached, refresh: null };
+      const refresh = fetchJSON(url);
+      refresh.catch(() => {});
+      return { value: cached, refresh };
+    }
+    return { value: await fetchJSON(url), refresh: null };
   }
 
   function skeletonCard() {
@@ -1682,23 +1721,92 @@
     });
   }
 
+  function installCatalog(source, config) {
+    const snapshot = JSON.stringify([source, config]);
+    if (snapshot === catalogSnapshot) return;
+    const previousApps = appById;
+    const nextData = prepare(source, config);
+    for (const app of nextData.apps) {
+      const previous = previousApps.get(app.bundleID);
+      if (previous && previous.detailsLoaded && previous.detailURL === app.detailURL) {
+        app.screenshots = previous.screenshots;
+        app.notes = previous.notes;
+        app.detailsLoaded = true;
+      }
+    }
+    data = nextData;
+    appById = new Map(data.apps.map((app) => [app.bundleID, app]));
+    render();
+    catalogSnapshot = snapshot;
+  }
+
+  function applyAppDetails(bundleID, detailURL, details) {
+    const app = appById.get(bundleID);
+    if (!app || app.detailURL !== detailURL) return;
+    app.screenshots = Array.isArray(details.screenshots) ? details.screenshots.slice() : [];
+    app.notes = typeof details.notes === "string" ? details.notes : "";
+    app.detailsLoaded = true;
+    if (state.modalId === bundleID) {
+      const scrollTop = modalBody.scrollTop;
+      renderModalBody();
+      modalBody.scrollTop = scrollTop;
+    }
+  }
+
+  async function ensureAppDetails(app) {
+    if (!app.detailURL || app.detailsLoaded) return;
+    if (appDetailsInFlight.has(app.bundleID)) return appDetailsInFlight.get(app.bundleID);
+    const detailURL = app.detailURL;
+    const task = (async () => {
+      try {
+        const result = await loadJSON(detailURL, { revalidate: false });
+        applyAppDetails(app.bundleID, detailURL, result.value);
+        if (result.refresh) {
+          result.refresh
+            .then((details) => applyAppDetails(app.bundleID, detailURL, details))
+            .catch(() => {});
+        }
+      } catch (error) {
+        console.warn("Could not load app details", error);
+      }
+    })();
+    appDetailsInFlight.set(app.bundleID, task);
+    try {
+      await task;
+    } finally {
+      if (appDetailsInFlight.get(app.bundleID) === task) appDetailsInFlight.delete(app.bundleID);
+    }
+  }
+
   async function boot() {
     applyLabels();
     renderSkeleton();
     try {
-      const [source, config] = EMBEDDED
-        ? [EMBEDDED.source, EMBEDDED.config || {}]
+      const [catalogLoad, configLoad] = EMBEDDED
+        ? [
+            { value: EMBEDDED.source, refresh: null },
+            { value: EMBEDDED.config || {}, refresh: null }
+          ]
         : await Promise.all([
-            fetchJSON("all-apps.json"),
-            fetchJSON("config.json").catch(() => ({}))
+            loadJSON("catalog.json"),
+            loadJSON("config.json").catch(() => ({ value: {}, refresh: null }))
           ]);
-      data = prepare(source, config);
-      appById = new Map(data.apps.map((app) => [app.bundleID, app]));
-      render();
+      const source = catalogLoad.value;
+      const config = configLoad.value;
+      installCatalog(source, config);
       realignToHash();
       // A deep link (#app=<bundle id>) opens straight onto that app.
       const deepLink = sheetIdFromHash();
       if (deepLink && appById.has(deepLink)) openModal(deepLink, null, true);
+
+      if (catalogLoad.refresh || configLoad.refresh) {
+        Promise.all([
+          catalogLoad.refresh ? catalogLoad.refresh.catch(() => null) : Promise.resolve(source),
+          configLoad.refresh ? configLoad.refresh.catch(() => null) : Promise.resolve(config)
+        ]).then(([freshSource, freshConfig]) => {
+          if (freshSource || freshConfig) installCatalog(freshSource || source, freshConfig || config);
+        }).catch((error) => console.warn("Could not refresh the cached catalog", error));
+      }
     } catch (error) {
       console.error(error);
       showError();
