@@ -25,11 +25,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.8.3",
-          "date": "2026-12-18T11:18:07Z",
-          "localizedDescription": "### 问题修复与上传协议加固\n- **彻底修复文件上传、文本创建/编辑、AI `write_text_file` 与相册上传触发 `Server returned error (code 101)` 的问题**：\n  - 根因定位：Ktor 3.1.2 `MultiPartFormDataContent` 默认输出不带双引号的 `name=api` 且为每个子 part 注入非标 `Content-Length`，同时 multipart 上传请求 URL 缺少 `api`/`version`/`method` query 参数，导致 Synology DSM `entry.cgi` 无法解析路由参数并直接返回错误码 `101`；\n  - 在 `SynologyApiClient` 新增标准 RFC 7578 `buildMultipartFormBody`，使用纯字母数字 boundary（`DSMgrBoundary` + 24 位十六进制）、无 `charset` 外层 `Content-Type`、精确外层 `Content-Length`、全字段双引号 `name=\"...\"`（无子 part `Content-Length`）、保留键去重（`api`/`version`/`method`/`file`）且严格将 `file` 置于末尾，并在 `uploadAuthenticatedMultipart` URL query 显式携带 `api`/`version`/`method`，一次性修复 FileStation（本地上传、新建/编辑文本、AI 写入文件）与 Photos（时间线/文件夹/共享空间上传）全链路上传；\n  - 同步为大文件流式下载与 multipart 上传显式设置 `socketTimeoutMillis = 300_000L`，避免在长传输或服务端落盘期间误触全局 30 秒超时。\n- **路径规范化与文件名校验一致性加固**：\n  - 抽取公共 `normalizeDsmFolderPath` 统一供 `FileStationApi` 与 `TransferRepository` 复用，自动折叠连续斜杠 `//`、裁剪首尾空白并拦截空路径、根目录 `/`、空白路径段及 `.`/`..` 遍历段；\n  - 统一 `FilesScreen` 与 `DsmFileTools` 文件名规则（新增禁止双引号 `\"` 与 `0x7F` 控制字符），在「新建并上传文本文件」弹窗补齐非法文件名错误提示，并同步更新 5 种语言提示文案；\n  - 补齐 `FileStationApiTest` 与 `PhotosApiTest` 线级（wire-level）multipart 协议回归测试（覆盖普通文件、0 字节文件、UTF-8 中文文件名、鉴权头、`119` 会话过期及异常路径拦截）。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.3/DSMgr-1.8.3.ipa",
-          "size": 16348359,
+          "version": "1.8.4",
+          "date": "2026-12-18T14:13:18Z",
+          "localizedDescription": "### 桌面端应用内更新下载与安装\n- **桌面端（macOS / Windows / Linux）全面支持应用内下载并直接唤起系统安装器**：\n  - 统一全平台安装包后缀判定（Android `.apk`、iOS `.ipa`、macOS `.dmg`、Windows `.msi`、Linux `.deb`），桌面端检测新版本后可直接在更新弹窗内流式下载安装包并展示实时进度条，下载完成后自动拉起对应系统安装程序（macOS `open` 挂载打开 `.dmg`、Windows `msiexec /i` 启动 `.msi` 向导、Linux `xdg-open` 唤起软件安装器并在无关联时打开所在目录提示路径）；\n  - 全链路安全与健壮性加固：强制 HTTPS 下载与合法 URL scheme 校验、`socketTimeoutMillis = 300_000L` 防大包超时、`Content-Length` 下载完整性防截断校验、`.part` 原子落盘与 Windows 文件锁退避重命名、所有子进程重定向 stdout/stderr 至 `DISCARD` 防管道阻塞；\n  - 将 `~/.dsmgr/cache/updates` 接入桌面端本地缓存大小统计与一键清理，全程不跟随符号链接安全删除（`LinkOption.NOFOLLOW_LINKS`），并对下载中与刚拉起安装器的安装包提供并发清理保护；\n  - 优化更新弹窗状态机：安装器拉起后（`ReadyToInstall`）确认按钮自动切换为「关闭」，杜绝误触二次重复下载；外部浏览器打开重试成功自动清除历史错误状态；\n  - 为 Windows `nativeDistributions` 补齐固定 `upgradeUuid`，支持后续 `.msi` 安装包原地覆盖升级；同步补齐全平台与桌面端更新单元测试。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.4/DSMgr-1.8.4.ipa",
+          "size": 16349084,
           "minOSVersion": "15.0"
         }
       ]
@@ -38,14 +38,14 @@
   "news": [
     {
       "appID": "com.iky.dsmgr",
-      "title": "DSMgr 1.8.3 · 18 Dec 2026",
-      "identifier": "DSMgr-release-v1.8.3",
-      "caption": "DSMgr 1.8.3 is available.",
-      "date": "2026-12-18T11:18:07Z",
+      "title": "DSMgr 1.8.4 · 18 Dec 2026",
+      "identifier": "DSMgr-release-v1.8.4",
+      "caption": "DSMgr 1.8.4 is available.",
+      "date": "2026-12-18T14:13:18Z",
       "tintColor": "#1264D1",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/news.webp",
       "notify": true,
-      "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.3"
+      "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.4"
     }
   ]
 }
