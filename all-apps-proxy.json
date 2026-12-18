@@ -223,11 +223,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.8.0",
-          "date": "2026-12-11T15:18:56Z",
-          "localizedDescription": "## 更新内容\r\n\r\n# 2.8.0 更新\r\n\r\n## 新增\r\n\r\n- 新增弹幕人物避让，通过ai识别人物位置实现避让(不支持mdk播放器内核)\r\n- android需要连续返回两次才会退出应用\r\n- 番剧详情页标题、简介、详情信息可以选择复制 #140\r\n- 社区页面在线人数变化时添加动画效果\r\n\r\n## 优化\r\n\r\n- 重构播放器的实时网速展示通过让dart直接调用原生平台api方式获取数据优化性能\r\n- 统一应用缓存文件存放位置，更新后自动迁移 #141\r\n- 移除android设备使用经典导航的背景色\r\n- 缩小壁纸页面局部刷新范围避免滑动加载更多时返回顶部按钮闪烁\r\n\r\n## 修复\r\n\r\n- 修复番剧详情页未登录时的收藏按钮样式问题\r\n- 修复多个页面安全边距问题，避免页面内容被刘海或导航遮挡\r\n\r\n---\r\n\r\n## 下载\r\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\r\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\r\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``",
-          "downloadURL": "https://gh-proxy.com/https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.8.0/AnimeFlow-ios-2.8.0.ipa",
-          "size": 40010764,
+          "version": "2.8.1",
+          "date": "2026-12-18T04:09:18Z",
+          "localizedDescription": "## 更新内容\n\n# 2.8.1 更新\n\n## 新增\n\n- Mpv、ExoPlayer(android)、AVPlayer(ios/macos)播放器新增更多挡位的超分辨率选择\n- 播放页数据源弹窗站点列表支持鼠标滚轮滑动 #148 #68\n- 弹幕显示区域调节支持更细挡位 #145\n- 优化数据源获取成功率 #145\n- 播放器添加屏幕锁定按钮 #145\n- 支持导入本地字体 #143\n- 新增制作人列表页面 #140\n- 播放页数据源弹窗支持别名搜索 #140\n\n## 优化\n\n- 播放页数据源弹窗支持鼠标滚轮横向滚动网站列表\n- 优化主页底部导航栏样式并支持拖动切换\n- 重新设计播放页剧集列表布局样式\n\n## 修复\n\n- 修复播放页简介区域部分设备滑动ui时的动画异常问题\n\n---\n\n## 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``",
+          "downloadURL": "https://gh-proxy.com/https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.8.1/AnimeFlow-ios-2.8.1.ipa",
+          "size": 40083240,
           "minOSVersion": "15.0"
         }
       ]
@@ -301,11 +301,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.2.1",
-          "date": "2026-12-17T12:59:40Z",
-          "localizedDescription": "```js\r\n\r\n1.修改：搜索页面“搜索历史”在玻璃模式中点击无效果问题\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1f67080f-f0ad-4303-af68-0e32430a76eb\" />",
-          "downloadURL": "https://gh-proxy.com/https://github.com/pxx917144686/APP/releases/download/3.2.1/APP_3.2.1.ipa",
-          "size": 75207197,
+          "version": "3.2.2",
+          "date": "2026-12-18T00:47:00Z",
+          "localizedDescription": "```js\r\n\r\n1.新增：新增一些交互动画\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/23a449da-3b7e-44e6-8611-aad485cc757d\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b8224b9c-e8ae-45c5-9c3a-128f7355f0b6\" />",
+          "downloadURL": "https://gh-proxy.com/https://github.com/pxx917144686/APP/releases/download/3.2.2/APP_3.2.2.ipa",
+          "size": 75436904,
           "minOSVersion": "16.4"
         }
       ]
@@ -531,11 +531,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.2",
-          "date": "2026-11-13T12:21:05Z",
-          "localizedDescription": "Improves playback on slow connections and resolves tester reported issues.\n\nNew\n- Send lyrics as a card, choose which lines to include.\n- Direct source streaming (new option that is disabled by default). \"Queue only\" starts upcoming songs in the queue on a higher priority source found ahead of time. \"Always\" waits up to 12 seconds for one on each track. YouTube will still be used as fallback.\n- Lockscreen animated covers.\n- App icon selector in Settings (5 icons).\n- Audio Quality shown in Discord card when hovering over the cover.\n- Sign-in and Scrobbling working with Last.fm.\n- Log file is stored on the device. This can be shared via the Settings (row) or disabled.\n\nFixed\n- Songs will now start playing on a slow connection and will no longer cut out or jump to the next song.\n- Crossfade will no longer lag.\n- Songs would cut out halfway through due to downloading in the background.\n- A song can no longer be replaced by a copy more than 5 seconds longer or shorter than it.\n- Lyrics would get ahead if you skip through the song. Now in sync again.\n- Offline Backup set to Always now plays from the device.\n- Cover is now shown with the player and if you skip it shows the next cover instantly.\n- Downloads will now restart the track if a partial file goes missing. Songs that have been duplicated are also counted once.\n- Long lists can be scrolled through without rebuilding each row.\n\nOverwrite the previous app. Downloads, Library & Settings are retained.\n\nInstall from the sideload source `https://bitchord.hero154.com/source.json`. The attached IPA is build 9, the same file as on the source. SHA-256: 96da0c1248ca33fee6e9bba4de369fc63c76caced3f6ec487f3a332e0196af42.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/maanya145/BitChord-iOS/releases/download/v1.0.2/BitChord-1.0.2-9.ipa",
-          "size": 55046727,
+          "version": "1.3",
+          "date": "2026-12-18T00:13:37Z",
+          "localizedDescription": "BitChord has relocated. Add this new source (to AltStore, SideStore etc) and then delete the old source:\nhttps://bitchord.zolsia.com/source.json\n\nThis update adds amongst other things – access to your Spotify playlists, a re-designed lyrics display, touch and hold to open menus, Best Part functionality, new widgets and numerous music related improvements.\n\nSpotify\n- Log in to Spotify to access both your playlists and Liked Songs in BitChord (see under account settings). Once logged in, these will appear in your Library.\n- Open and play any playlist – BitChord locates songs on YouTube Music. Those songs which cannot be found are greyed out.\n- Import (from a public playlist) without needing to log in to Spotify. Long playlists are imported in one go.\n- Imports are added to your YouTube Music account. Whilst not logged into YouTube Music, imports are stored locally on your device. Here you can edit, delete and/or remove tracks from imported playlists.\n- Select the language for songs when importing.\n- Logging out of Spotify also logs you out of Spotify Canvas – as both use the same login facility.\n\nLyrics\n- A new design provides for notes to enlarge and illuminate, one character at a time. As each line of lyrics is sung, the relevant line rises gently. The page then automatically scrolls between lines.\n- The currently sung line is slightly lower than the others. This ensures that preceding lines remain visible.\n- Just prior to singing a line, the page scrolls onto that line – so that you are already on the correct line when singing begins.\n- Words continue to synchronise correctly when fast forwarding, adjusting playing speed and using Automix.\n- Specify which lyrics service to use for particular songs (this is remembered even when not connected to the internet).\n- Lyrics timing (offset) can now be set for just one song.\n- With menus hidden, simply tap on a line of lyrics to go to that line.\n- Hebrew, Arabic and Persian lyrics appear on the right hand side.\n- Lyrics are now displayed for MP3s that you have imported.\n- Added support for lrc.red. Support for Musixmatch, PaxSenix, SimpMusic and Megalobiz has been removed.\n\nNew\n- Touch and hold a song, album, playlist or Library item to open its menu, with the item shown as a small card above it. On Home, a card grows slightly as you hold it, then its menu opens.\n- Lines in Search and on Home light up beneath your finger.\n- Best Part allows you to quickly move to the most re-played section (or to the chorus) of a song – simply tap Best Part on the music player. Best Part can be disabled via Settings.\n- Lock Screen and bigger Home Screen widgets providing music controls.\n- Within song menus, details such as album, release date, and number of views/likes are provided.\n- Dolby Atmos and lossless songs carry the same marks as on Android, and the marks grow with larger text.\n- An ‘Unlimited’ option is available for setting the size of the song storage area. Prior to emptying this area BitChord prompts you to confirm.\n- Offline Backup displays information about where songs were imported from and how much storage space they take up.\n- Signing in to Last.fm now opens Last.fm’s website. If already logged into Last.fm, you remain logged in.\n- Failed scrobbles are stored and resent when you reconnect to the internet.\n- Genres for Replay are sourced from MusicBrainz. Only artist names are transmitted.\n- When a new version of BitChord is released, you are notified once each time you open the app. An arrow on the Home Screen allows you to re-view these notifications.\n- A start-up screen for newly installed BitChord.\n- Enable to send crash data – details of both the crash and your device (but not of the music you listen to).\n\nFixed\n- Closing BitChord’s music player (with animated front cover), or changing the lyrics timing, could cause BitChord to crash.\n- Sometimes, lists of songs did not scroll well when rapidly swiped.\n- With crossfade and/or Automix activated, the ending song could cut out for a moment as the next one came in.\n- If YouTube restricts access to your network BitChord attempts to play music using alternative services (where possible). It will also pause and then try again to play music. If a VPN or DNS filter appears to be causing issues with accessing YouTube, BitChord notifies you of this.\n- Songs from alternative services now start playing more quickly.\n- Songs identified by YouTube as not being available are skipped – allowing music playback to continue.\n- Previously, a higher quality version of a song (which failed to load) would interrupt music playback. This has now been resolved.\n- With Prefer Dolby Atmos activated BitChord continues to search for Atmos versions of songs even if a lossless version starts playing first.\n- Songs from alternative services which pre-load are fully stored once they start playing.\n- Low and High quality no longer pick a lossless copy from an alternative service when there's another choice.\n- Better results are achieved for searching songs with special characters and/or non-English titles.\n- Occasionally songs received cover and/or alternate version lyrics.\n- The final word(s) on a line of lyrics no longer illuminate all at once.\n- Chinese translation of lyrics is supported.\n- Deleting downloaded albums and/or playlists does not delete songs which you have also stored in other locations.\n- Widgets function correctly for sideloaded BitChord (those previously stuck with the message ‘Nothing played yet’).\n- Listen Together again uses the same server as Android.\n- Your Discord online status continues to display the correct time after skipping forwards or changing playback speed.\n- Alternating between a song and its video no longer registers as a new play instance.\n- Links to open BitChord still function whilst menus are open.\n- Albums, playlists and artists’ pages now scroll easily. Pulling down causes the music cover to stretch.\n- The notification ‘Song added to queue’ reappears when adding songs to your queue.\n- When opening an album, the album name – not song name – is displayed.\n- Scrolling in Search hides the on-screen keyboard.\n- On iPads, following a Search operation the music player expands to fill the screen (in landscape orientation). The speaker is referred to as ‘iPad’ (rather than ‘Phone’).\n- On iPads, the small music player no longer shows through the bottom of menus.\n- Menu icons line up with their labels.\n- Text that isn't translated yet shows in English.\n\nInstall over the previous app. Downloads, Library & Settings are kept.\n\nInstall from the sideload source `https://bitchord.zolsia.com/source.json`. The attached IPA is build 10, the same file as on the source. SHA-256: a675bb59a970fa2c55e170d0f09dbccb819f0460a9c615f33bc305cb088448b4.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/maanya145/BitChord-iOS/releases/download/v1.3/BitChord-1.3-10.ipa",
+          "size": 58283576,
           "minOSVersion": "17.0"
         }
       ]
@@ -930,11 +930,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.0.3",
-          "date": "2026-09-30T07:06:44Z",
-          "localizedDescription": "**What's new:**\r\n\r\n* **Added:** New InterpService: Provides interpolation for custom model rendering. ([#2636](https://github.com/TwilitRealm/dusklight/pull/2636))\r\n* **Added:** GfxService v1.4: Provides backing textures for resolved framebuffers. ([#2643](https://github.com/TwilitRealm/dusklight/pull/2643), [Aurora #260](https://github.com/encounter/aurora/pull/260))\r\n* **Fixed:** Vulkan startup crash on Android devices with Adreno GPUs, including the Galaxy S23 and Odin 2. ([Aurora `bded88e95d`](https://github.com/encounter/aurora/commit/bded88e95d5a1a7c8b2d747843cb8cde17b39838), [#2563](https://github.com/TwilitRealm/dusklight/issues/2563))\r\n* **Fixed:** HTTPS requests failing in Linux AppImage builds because system CA certificates weren't found. ([Borealis `4ac5e7052a`](https://github.com/encounter/borealis/commit/4ac5e7052a8c49a122f8d57f626b5c75c5ca6968))\r\n* **Fixed:** WebSocket service being unavailable in Linux AppImage builds. ([`40457c6adb`](https://github.com/TwilitRealm/dusklight/commit/40457c6adb381928e4b5fef6ed459ed291edd5e2), [Borealis `4ac5e7052a`](https://github.com/encounter/borealis/commit/4ac5e7052a8c49a122f8d57f626b5c75c5ca6968))\r\n* **Fixed:** False memory card corruption errors after resetting and switching game modes. ([`7b60dc8f24`](https://github.com/TwilitRealm/dusklight/commit/7b60dc8f24c03656ca69d51cacec84832df9e227))\r\n* **Fixed:** Incorrect camera framing in the cutscene before Goron Mines. ([#2648](https://github.com/TwilitRealm/dusklight/pull/2648), [#956](https://github.com/TwilitRealm/dusklight/issues/956))\r\n* **Fixed:** Crashes and missing fire when retrying the burning house sequence in Kakariko Village after dying. ([#2649](https://github.com/TwilitRealm/dusklight/pull/2649), [#1441](https://github.com/TwilitRealm/dusklight/issues/1441))\r\n* **Changed:** Significantly improved Mod Manager performance, especially with a large number of mods. ([`ceda410434`](https://github.com/TwilitRealm/dusklight/commit/ceda410434286107741eb43c7e3ade914c5f1751), [`eb5ad19dbc`](https://github.com/TwilitRealm/dusklight/commit/eb5ad19dbc488345163f0c076911fb38368cf115))\r\n* **Changed:** Significantly improved Logs window performance. ([`55e2904ce0`](https://github.com/TwilitRealm/dusklight/commit/55e2904ce03548348021ec0137616e5d65683982))\r\n* **Changed:** Updated bundled Dusklight Randomizer to v1.0.6. ([`b9c370d5d1`](https://github.com/TwilitRealm/dusklight/commit/b9c370d5d1851b83040e8c767cbbbce8e580185b))\r\n  * Fixed entrance randomizer logic incorrectly treating human and wolf abilities as interchangeable in Twilight. ([Randomizer `cfa99c1944`](https://github.com/TwilitRealm/dusklight-randomizer/commit/cfa99c1944f36c4285923be65cbda6916a31ff15))\r\n  * Fixed some logical areas not taking into account that you could change time of day with Midna. ([Randomizer `cfa99c1944`](https://github.com/TwilitRealm/dusklight-randomizer/commit/cfa99c1944f36c4285923be65cbda6916a31ff15))\r\n  * Fixed boss exits when dungeon entrances are shuffled but boss entrances are not. ([Randomizer `6f650ca077`](https://github.com/TwilitRealm/dusklight-randomizer/commit/6f650ca0771375ca3a09679d99d9e60c48b5a59a))\r\n  * Fixed inaccessible doors in Kakariko Twilight before obtaining the village's warp portal, which could cause entrance randomizer softlocks. ([Randomizer `12d7cf807a`](https://github.com/TwilitRealm/dusklight-randomizer/commit/12d7cf807a325da71e264d9e2dd36d4ff09103b7))\r\n  * Fixed music staying muted after entering a shuffled boss room through the Forest Temple boss door. ([Randomizer `ee58b04d21`](https://github.com/TwilitRealm/dusklight-randomizer/commit/ee58b04d21cd413da2607e8fc79e2521d7bc6764), [Randomizer #85](https://github.com/TwilitRealm/dusklight-randomizer/issues/85))\r\n  * Fixed the map not appearing after howling at the Snowpeak Howling Stone. ([Randomizer `2d97aa9a6c`](https://github.com/TwilitRealm/dusklight-randomizer/commit/2d97aa9a6c68e85a51b2a80aabce26d6228a1fbc))\r\n  * Prevented starting the broken goat-catching sequence with Bo in Ordon Village. ([Randomizer `4f5bb4e14d`](https://github.com/TwilitRealm/dusklight-randomizer/commit/4f5bb4e14d76037981ea83fad384d98545f9c337))\r\n  * Fixed some item checks in Ordon Village and south of Castle Town in alternate story states. ([Randomizer `4f5bb4e14d`](https://github.com/TwilitRealm/dusklight-randomizer/commit/4f5bb4e14d76037981ea83fad384d98545f9c337), [`e8d2c020c2`](https://github.com/TwilitRealm/dusklight-randomizer/commit/e8d2c020c27cdbd754a0a5aea8ea4b27335b9d1d))\r\n  * Corrected the logic connection between Snowpeak Ruins' double Freezard room and the west courtyard balcony. ([Randomizer `325fcf9358`](https://github.com/TwilitRealm/dusklight-randomizer/commit/325fcf9358adc41ab56f65b27be79e8eb5721442))\r\n\r\nThanks to all contributors:\r\n@dbalatoni13\r\n@encounter\r\n@gymnast86\r\n@PJB3005\r\n\r\n**Full Changelog**: https://github.com/TwilitRealm/dusklight/compare/v2.0.2...v2.0.3",
-          "downloadURL": "https://gh-proxy.com/https://github.com/TwilitRealm/dusklight/releases/download/v2.0.3/Dusklight-v2.0.3-ios-arm64.ipa",
-          "size": 37056541,
+          "version": "2.0.4",
+          "date": "2026-12-18T00:11:13Z",
+          "localizedDescription": "**Player-facing**:\r\n\r\n* **Added**: Infinite Epona stamina cheat. ([PR](https://github.com/TwilitRealm/dusklight/pull/2644))\r\n* **Added**: Setting to disable hit stun freeze frames ([PR](https://github.com/TwilitRealm/dusklight/pull/2697))\r\n* **Added**: Setting to disable culling objects by distance ([Commit](https://github.com/TwilitRealm/dusklight/commit/cc279a3f3098c91caedced0031e3462bdfa2373b))\r\n* **Fixed**: Crash when entering Malo Mart after completing the side-quest ([PR](https://github.com/TwilitRealm/dusklight/pull/2867))\r\n* **Fixed**: Crash for people in certain time zones. ([PR](https://github.com/TwilitRealm/dusklight/pull/2868), [Aurora PR](https://github.com/encounter/aurora/pull/292))\r\n\r\n**Developers/mod API**:\r\n\r\n* **Fixed**: `audio_res` music sample wave replacements not working. ([PR](https://github.com/TwilitRealm/dusklight/pull/2671))\r\n* **Changed**: We now compile against C++23. ([PR](https://github.com/TwilitRealm/dusklight/pull/2705))\r\n* **Fixed**: Compile warning from lacking `delete` overload for placement new ([PR](https://github.com/TwilitRealm/dusklight/pull/2724))\r\n* **Fixed**: Random spelling fix ([PR](https://github.com/TwilitRealm/dusklight/pull/2764))\r\n* **Fixed**: Fix Apple builds due to SDK version issues ([PR](https://github.com/TwilitRealm/dusklight/pull/2755))\r\n* **Fixed**: Skip `LOAD_COPYDATE` as it produced a warning on some discs ([PR](https://github.com/TwilitRealm/dusklight/pull/2741))\r\n* **Changed**: Disable Sentry crash reporting in release builds ([PR](https://github.com/TwilitRealm/dusklight/pull/2838))\r\n* **Changed**: Modding documentation now lives at a [new site](https://docs.twilitrealm.dev) ([PR](https://github.com/TwilitRealm/dusklight/pull/2859))\r\n* **Fixed**: Android build ([PR](https://github.com/TwilitRealm/dusklight/pull/2870))\r\n* **Changed**: Endian helpers now rely on C++23 `std::byteswap` ([PR](https://github.com/TwilitRealm/dusklight/pull/2706))\r\n\r\nThanks to all contributors:\r\n\r\n* @GiorgioMendieta\r\n* @PJB3005\r\n* @SuperDude88\r\n* @TakaRikka\r\n\r\nFull history: https://github.com/TwilitRealm/dusklight/compare/v2.0.3...v2.0.4",
+          "downloadURL": "https://gh-proxy.com/https://github.com/TwilitRealm/dusklight/releases/download/v2.0.4/Dusklight-v2.0.4-ios-arm64.ipa",
+          "size": 37094188,
           "minOSVersion": "14.0"
         }
       ]
@@ -1598,11 +1598,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.25.2",
-          "date": "2026-12-17T13:29:21Z",
-          "localizedDescription": "## 用手机配置电视\n\n* 在 Android TV 或 Apple TV 上打开「设置 → 远程配置」。手机和电视连到同一个可信的局域网后，用手机扫码，核对六位配对码并在电视上确认。\n* 在手机上添加、测试和排序 Jellyfin 或 Emby 服务器，调整播放、字幕、弹幕等设置，保存后同步到电视。Apple TV 上的二维码、配对码和按钮也放大了。\n\n## 更新与播放\n\n* Android Direct 版可在「关于 → 检查更新」下载适合设备的安装包，校验通过后由系统提示安装。\n* 修复 Emby 缺少片长时无法从 Trakt 续播，以及起播时可能跳回服务器旧进度的问题。\n* 修复拖动进度条后仍重复请求旧视频片段的问题。正常播放时，如果服务器提前断开，播放器仍会尝试从断点续传。\n\n## 下载说明\n\nAndroid 设备通常选择 ARM64，仅支持 32 位 ARM 的设备请选择 ARMv7。iOS 的 IPA 未签名，安装前需自行签名。本页不含 tvOS 安装包。\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/compare/direct-v1.23.0%2B131-gd27e13a8f0e5...direct-v1.25.2%2B141-ga5e20df3b204",
-          "downloadURL": "https://gh-proxy.com/https://github.com/eater-altria/Jellume/releases/download/direct-v1.25.2%2B141-ga5e20df3b204/Jellume-1.25.2-ios-unsigned.ipa",
-          "size": 22515473,
+          "version": "1.26.2",
+          "date": "2026-12-18T03:43:15Z",
+          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.26.2+145-geaad8c226276",
+          "downloadURL": "https://gh-proxy.com/https://github.com/eater-altria/Jellume/releases/download/direct-v1.26.2%2B145-geaad8c226276/Jellume-1.26.2-ios-unsigned.ipa",
+          "size": 22552501,
           "minOSVersion": "15.0"
         }
       ]
@@ -3473,12 +3473,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.1.25",
-          "buildVersion": "40",
-          "date": "2026-12-15T16:46:16Z",
-          "localizedDescription": "小浣熊阅读 0.1.25（构建 40），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 阅读设置和外观面板在半屏时可直接滚动，改善快速下滑时的回弹和卡顿。修复章节标题上方间距设置不生效的问题。\n- 修复本地 EPUB 点击右边缘时误开菜单的问题。EPUB 阅读现可设置点击区域、翻页动画、外设和音量键翻页。\n- 优化横向滑动和仿真翻页的流畅度，改善高刷新率屏幕上的翻页体验。\n- 修复部分书源登录时提示消息挡住验证码或浏览器弹窗的问题。书源深度测试新增全选、选中失败项和批量删除功能。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。本版尚未在真机上验证安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Aminark/legado-ios/releases/download/v0.1.25/legado-ios-v0.1.25-build40-unsigned.ipa",
-          "size": 32118834,
+          "version": "0.1.26",
+          "buildVersion": "41",
+          "date": "2026-12-18T03:51:55Z",
+          "localizedDescription": "小浣熊阅读 0.1.26（构建 41），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 修复朗读定时停止超时仍继续播放的问题：朗读中修改按时间/按章节定时立即生效，改用墙钟截止时间防止后台与锁屏倒计时漂移，并在阅读器朗读工具栏新增定时状态显示与快捷设置。\n- 快速连续点击或使用外设翻页时平滑加速翻页动画（覆盖、滑动、仿真模式），不再丢弃动画期间的后续点击。\n- 强化 iOS / iPadOS 15 兼容层对弹窗退出阶段的防护，避免外观与设置面板点击「完成」时退出动画被打断。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。本版尚未在真机上验证安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Aminark/legado-ios/releases/download/v0.1.26/legado-ios-v0.1.26-build41-unsigned.ipa",
+          "size": 32155485,
           "minOSVersion": "15.0"
         }
       ]
@@ -3510,6 +3510,72 @@
     }
   ],
   "news": [
+    {
+      "appID": "com.ligg.animeflow",
+      "title": "AnimeFlow 2.8.1 · 18 Dec 2026",
+      "identifier": "AnimeFlow-release-v2.8.1",
+      "caption": "AnimeFlow 2.8.1 is available.",
+      "date": "2026-12-18T04:09:18Z",
+      "tintColor": "#50A0F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AnimeFlow/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.1"
+    },
+    {
+      "appID": "com.epiboly.legado",
+      "title": "小浣熊阅读 0.1.26 · 18 Dec 2026",
+      "identifier": "小浣熊阅读-release-v0.1.26",
+      "caption": "小浣熊阅读 0.1.26 is available.",
+      "date": "2026-12-18T03:51:55Z",
+      "tintColor": "#315C50",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.26"
+    },
+    {
+      "appID": "app.altriayu.jellume",
+      "title": "Jellume 1.26.2 · 18 Dec 2026",
+      "identifier": "Jellume-release-direct-v1.26.2+145-geaad8c226276",
+      "caption": "Jellume 1.26.2 is available.",
+      "date": "2026-12-18T03:43:15Z",
+      "tintColor": "#D0E0F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.26.2+145-geaad8c226276"
+    },
+    {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.2.2 · 18 Dec 2026",
+      "identifier": "APP-release-3.2.2",
+      "caption": "APP 3.2.2 is available.",
+      "date": "2026-12-18T00:47:00Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.2.2"
+    },
+    {
+      "appID": "com.music.bitchord",
+      "title": "BitChord 1.3 · 18 Dec 2026",
+      "identifier": "BitChord-release-v1.3",
+      "caption": "BitChord 1.3 is available.",
+      "date": "2026-12-18T00:13:37Z",
+      "tintColor": "#E05060",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BitChord/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/maanya145/BitChord-iOS/releases/tag/v1.3"
+    },
+    {
+      "appID": "dev.twilitrealm.dusk",
+      "title": "Dusklight 2.0.4 · 18 Dec 2026",
+      "identifier": "Dusklight-release-v2.0.4",
+      "caption": "Dusklight 2.0.4 is available.",
+      "date": "2026-12-18T00:11:13Z",
+      "tintColor": "#C4901E",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Dusklight/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.4"
+    },
     {
       "appID": "com.atebits.Tweetie2",
       "title": "NeoFreeBird 12.53 · 17 Dec 2026",
@@ -3553,28 +3619,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
       "notify": true,
       "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.3+7"
-    },
-    {
-      "appID": "app.altriayu.jellume",
-      "title": "Jellume 1.25.2 · 17 Dec 2026",
-      "identifier": "Jellume-release-direct-v1.25.2+141-ga5e20df3b204",
-      "caption": "Jellume 1.25.2 is available.",
-      "date": "2026-12-17T13:29:21Z",
-      "tintColor": "#D0E0F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.25.2+141-ga5e20df3b204"
-    },
-    {
-      "appID": "com.pxx917144686.App",
-      "title": "APP 3.2.1 · 17 Dec 2026",
-      "identifier": "APP-release-3.2.1",
-      "caption": "APP 3.2.1 is available.",
-      "date": "2026-12-17T12:59:40Z",
-      "tintColor": "#50B080",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pxx917144686/APP/releases/tag/3.2.1"
     },
     {
       "appID": "cz.kolbi.wqfiles",
@@ -3850,17 +3894,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
       "notify": true,
       "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.5.0"
-    },
-    {
-      "appID": "com.epiboly.legado",
-      "title": "小浣熊阅读 0.1.25 · 15 Dec 2026",
-      "identifier": "小浣熊阅读-release-v0.1.25",
-      "caption": "小浣熊阅读 0.1.25 is available.",
-      "date": "2026-12-15T16:46:16Z",
-      "tintColor": "#315C50",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.25"
     },
     {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
@@ -4147,17 +4180,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
       "notify": true,
       "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.8.2"
-    },
-    {
-      "appID": "com.ligg.animeflow",
-      "title": "AnimeFlow 2.8.0 · 11 Dec 2026",
-      "identifier": "AnimeFlow-release-v2.8.0",
-      "caption": "AnimeFlow 2.8.0 is available.",
-      "date": "2026-12-11T15:18:56Z",
-      "tintColor": "#50A0F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AnimeFlow/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.0"
     },
     {
       "appID": "com.ireloc.ios",
@@ -4611,17 +4633,6 @@
       "url": "https://github.com/huamidev/GestaltX/releases/tag/v1.1.1"
     },
     {
-      "appID": "com.music.bitchord",
-      "title": "BitChord 1.0.2 · 13 Nov 2026",
-      "identifier": "BitChord-release-v1.0.2",
-      "caption": "BitChord 1.0.2 is available.",
-      "date": "2026-11-13T12:21:05Z",
-      "tintColor": "#E05060",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BitChord/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/maanya145/BitChord-iOS/releases/tag/v1.0.2"
-    },
-    {
       "appID": "com.aigch.OpenParsec",
       "title": "OpenParsec 2.0.0 · 13 Nov 2026",
       "identifier": "OpenParsec-release-2.0.0",
@@ -4906,17 +4917,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AltStore/images/news.webp",
       "notify": true,
       "url": "https://github.com/altstoreio/AltStore/releases/tag/v2.3"
-    },
-    {
-      "appID": "dev.twilitrealm.dusk",
-      "title": "Dusklight 2.0.3 · 30 Sep 2026",
-      "identifier": "Dusklight-release-v2.0.3",
-      "caption": "Dusklight 2.0.3 is available.",
-      "date": "2026-09-30T07:06:44Z",
-      "tintColor": "#C4901E",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Dusklight/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.3"
     },
     {
       "appID": "com.makr.orchard",

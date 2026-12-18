@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.8.0",
-          "date": "2026-12-11T15:18:56Z",
-          "localizedDescription": "## 更新内容\r\n\r\n# 2.8.0 更新\r\n\r\n## 新增\r\n\r\n- 新增弹幕人物避让，通过ai识别人物位置实现避让(不支持mdk播放器内核)\r\n- android需要连续返回两次才会退出应用\r\n- 番剧详情页标题、简介、详情信息可以选择复制 #140\r\n- 社区页面在线人数变化时添加动画效果\r\n\r\n## 优化\r\n\r\n- 重构播放器的实时网速展示通过让dart直接调用原生平台api方式获取数据优化性能\r\n- 统一应用缓存文件存放位置，更新后自动迁移 #141\r\n- 移除android设备使用经典导航的背景色\r\n- 缩小壁纸页面局部刷新范围避免滑动加载更多时返回顶部按钮闪烁\r\n\r\n## 修复\r\n\r\n- 修复番剧详情页未登录时的收藏按钮样式问题\r\n- 修复多个页面安全边距问题，避免页面内容被刘海或导航遮挡\r\n\r\n---\r\n\r\n## 下载\r\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\r\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\r\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``",
-          "downloadURL": "https://gh-proxy.com/https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.8.0/AnimeFlow-ios-2.8.0.ipa",
-          "size": 40010764,
+          "version": "2.8.1",
+          "date": "2026-12-18T04:09:18Z",
+          "localizedDescription": "## 更新内容\n\n# 2.8.1 更新\n\n## 新增\n\n- Mpv、ExoPlayer(android)、AVPlayer(ios/macos)播放器新增更多挡位的超分辨率选择\n- 播放页数据源弹窗站点列表支持鼠标滚轮滑动 #148 #68\n- 弹幕显示区域调节支持更细挡位 #145\n- 优化数据源获取成功率 #145\n- 播放器添加屏幕锁定按钮 #145\n- 支持导入本地字体 #143\n- 新增制作人列表页面 #140\n- 播放页数据源弹窗支持别名搜索 #140\n\n## 优化\n\n- 播放页数据源弹窗支持鼠标滚轮横向滚动网站列表\n- 优化主页底部导航栏样式并支持拖动切换\n- 重新设计播放页剧集列表布局样式\n\n## 修复\n\n- 修复播放页简介区域部分设备滑动ui时的动画异常问题\n\n---\n\n## 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``",
+          "downloadURL": "https://gh-proxy.com/https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.8.1/AnimeFlow-ios-2.8.1.ipa",
+          "size": 40083240,
           "minOSVersion": "15.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.ligg.animeflow",
-      "title": "AnimeFlow 2.8.0 · 11 Dec 2026",
-      "identifier": "AnimeFlow-release-v2.8.0",
-      "caption": "AnimeFlow 2.8.0 is available.",
-      "date": "2026-12-11T15:18:56Z",
+      "title": "AnimeFlow 2.8.1 · 18 Dec 2026",
+      "identifier": "AnimeFlow-release-v2.8.1",
+      "caption": "AnimeFlow 2.8.1 is available.",
+      "date": "2026-12-18T04:09:18Z",
       "tintColor": "#50A0F0",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AnimeFlow/images/news.webp",
       "notify": true,
-      "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.0"
+      "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.1"
     }
   ]
 }

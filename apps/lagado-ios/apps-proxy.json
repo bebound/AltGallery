@@ -22,12 +22,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.1.25",
-          "buildVersion": "40",
-          "date": "2026-12-15T16:46:16Z",
-          "localizedDescription": "小浣熊阅读 0.1.25（构建 40），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 阅读设置和外观面板在半屏时可直接滚动，改善快速下滑时的回弹和卡顿。修复章节标题上方间距设置不生效的问题。\n- 修复本地 EPUB 点击右边缘时误开菜单的问题。EPUB 阅读现可设置点击区域、翻页动画、外设和音量键翻页。\n- 优化横向滑动和仿真翻页的流畅度，改善高刷新率屏幕上的翻页体验。\n- 修复部分书源登录时提示消息挡住验证码或浏览器弹窗的问题。书源深度测试新增全选、选中失败项和批量删除功能。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。本版尚未在真机上验证安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Aminark/legado-ios/releases/download/v0.1.25/legado-ios-v0.1.25-build40-unsigned.ipa",
-          "size": 32118834,
+          "version": "0.1.26",
+          "buildVersion": "41",
+          "date": "2026-12-18T03:51:55Z",
+          "localizedDescription": "小浣熊阅读 0.1.26（构建 41），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 修复朗读定时停止超时仍继续播放的问题：朗读中修改按时间/按章节定时立即生效，改用墙钟截止时间防止后台与锁屏倒计时漂移，并在阅读器朗读工具栏新增定时状态显示与快捷设置。\n- 快速连续点击或使用外设翻页时平滑加速翻页动画（覆盖、滑动、仿真模式），不再丢弃动画期间的后续点击。\n- 强化 iOS / iPadOS 15 兼容层对弹窗退出阶段的防护，避免外观与设置面板点击「完成」时退出动画被打断。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。本版尚未在真机上验证安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Aminark/legado-ios/releases/download/v0.1.26/legado-ios-v0.1.26-build41-unsigned.ipa",
+          "size": 32155485,
           "minOSVersion": "15.0"
         }
       ]
@@ -36,14 +36,14 @@
   "news": [
     {
       "appID": "com.epiboly.legado",
-      "title": "小浣熊阅读 0.1.25 · 15 Dec 2026",
-      "identifier": "小浣熊阅读-release-v0.1.25",
-      "caption": "小浣熊阅读 0.1.25 is available.",
-      "date": "2026-12-15T16:46:16Z",
+      "title": "小浣熊阅读 0.1.26 · 18 Dec 2026",
+      "identifier": "小浣熊阅读-release-v0.1.26",
+      "caption": "小浣熊阅读 0.1.26 is available.",
+      "date": "2026-12-18T03:51:55Z",
       "tintColor": "#315C50",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.25"
+      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.26"
     }
   ]
 }
