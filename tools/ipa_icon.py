@@ -647,6 +647,32 @@ def read_icon(path: Path, app_name: str, candidate: Candidate) -> bytes:
     return decode_cgbi(data) if _is_cgbi(data) else data
 
 
+def _collapse_identical_candidates(
+    ipa: Path, app_name: str, candidates: list[Candidate]
+) -> tuple[list[Candidate], list[Candidate]]:
+    """Collapse tied candidates whose decoded image bytes are identical.
+
+    A catalog may contain duplicate block-table entries for the same image. Keep
+    unreadable candidates in the result so decoding failures never become an
+    implicit selection.
+    """
+    unique: list[Candidate] = []
+    duplicates: list[Candidate] = []
+    seen_images: set[bytes] = set()
+    for candidate in candidates:
+        try:
+            image_data = read_icon(ipa, app_name, candidate)
+        except IpaError:
+            unique.append(candidate)
+            continue
+        if image_data in seen_images:
+            duplicates.append(candidate)
+        else:
+            seen_images.add(image_data)
+            unique.append(candidate)
+    return unique, duplicates
+
+
 class RepositoryError(Exception):
     """An upstream repository has no usable icon source or could not be read."""
 
@@ -991,14 +1017,20 @@ def _candidate_review_dir(out: Path) -> Path:
 
 def _export_candidates(
     ipa: Path, app_name: str, candidates: list[Candidate], out: Path
-) -> Path:
-    """Extract every candidate into a new sibling directory for manual review."""
+) -> tuple[Path, list[Candidate]]:
+    """Export readable candidates for manual review and report failures."""
     out.parent.mkdir(parents=True, exist_ok=True)
+    skipped: list[Candidate] = []
     with tempfile.TemporaryDirectory(prefix=".ipa-icon-review-", dir=out.parent) as temp:
         staging = Path(temp) / "candidates"
         staging.mkdir()
         for index, candidate in enumerate(candidates, start=1):
-            data = read_icon(ipa, app_name, candidate)
+            try:
+                data = read_icon(ipa, app_name, candidate)
+            except IpaError as exc:
+                skipped.append(candidate)
+                print(f"  skipped {candidate.label}: {exc}", file=sys.stderr)
+                continue
             name = PurePosixPath(candidate.name).name
             stem = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(name).stem).strip("._-")
             stem = (stem or "icon")[:100]
@@ -1016,9 +1048,11 @@ def _export_candidates(
                 f"\t{candidate.appearance}\t{candidate.label}",
                 file=sys.stderr,
             )
+        if not any(staging.iterdir()):
+            raise IconError("none of the icon candidates could be decoded for review")
         review_dir = _candidate_review_dir(out)
         staging.rename(review_dir)
-    return review_dir
+    return review_dir, skipped
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1056,17 +1090,47 @@ def main(argv: list[str] | None = None) -> int:
         top_candidates = top_icon_candidates(candidates, args.appearance)
         best = top_candidates[0] if len(top_candidates) == 1 else None
         ambiguous = top_candidates if best is None else []
+        if args.list:
+            _report_candidates(candidates, best, args.appearance, ambiguous)
+            if has_icon_stack:
+                print("note: will try the matching repo .icon source when repo details are available", file=sys.stderr)
+            return 0
+
+        if best is None:
+            top_candidates, duplicates = _collapse_identical_candidates(
+                args.ipa, app_name, top_candidates
+            )
+            if duplicates:
+                duplicate_ids = {id(candidate) for candidate in duplicates}
+                candidates = [candidate for candidate in candidates if id(candidate) not in duplicate_ids]
+                print(
+                    f"note: collapsed {len(duplicates)} byte-identical top candidate(s)",
+                    file=sys.stderr,
+                )
+                best = top_candidates[0] if len(top_candidates) == 1 else None
+                ambiguous = top_candidates if best is None else []
+
         _report_candidates(candidates, best, args.appearance, ambiguous)
         if has_icon_stack:
             print("note: will try the matching repo .icon source when repo details are available", file=sys.stderr)
-        if args.list:
-            return 0
 
         out: Path = args.out
         if best is None:
-            review_dir = _export_candidates(args.ipa, app_name, candidates, out)
+            review_dir, skipped = _export_candidates(args.ipa, app_name, candidates, out)
+            skipped_top = {id(candidate) for candidate in skipped} & {
+                id(candidate) for candidate in ambiguous
+            }
+            if skipped_top:
+                print(
+                    f"error: {len(skipped_top)} top-ranked candidate(s) could not be decoded; "
+                    "manual review is incomplete",
+                    file=sys.stderr,
+                )
+                print(review_dir)
+                return 1
+            readable = len(candidates) - len(skipped)
             print(
-                f"note: extracted all {len(candidates)} candidates to {review_dir}; "
+                f"note: extracted {readable} readable candidate(s) to {review_dir}; "
                 "choose the default icon manually",
                 file=sys.stderr,
             )

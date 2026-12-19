@@ -1,12 +1,18 @@
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from ipa_icon import (
     Candidate,
+    IconError,
+    PNG_SIGNATURE,
     _car_appearance,
+    _collapse_identical_candidates,
+    _export_candidates,
     _matches_primary_icon_name,
     select_icon,
     top_icon_candidates,
@@ -72,6 +78,52 @@ class AppearanceSelectionTests(unittest.TestCase):
         self.assertEqual(_car_appearance("App1024_UIAppearanceDark_id.png"), "dark")
         self.assertEqual(_car_appearance("App1024_ISAppearanceTintable_id.png"), "tinted")
         self.assertEqual(_car_appearance("AppIcon-1024.png"), "neutral")
+
+
+class CandidateExportTests(unittest.TestCase):
+    def test_identical_tied_candidates_collapse_but_unreadable_candidate_remains(self):
+        first = Candidate("FirstIcon.png", 1024, 1024, 1, "car", offset=10)
+        duplicate = Candidate("DuplicateIcon.png", 1024, 1024, 1, "car", offset=20)
+        unreadable = Candidate("UnreadableIcon.png", 1024, 1024, 1, "car", offset=30)
+        with patch(
+            "ipa_icon.read_icon",
+            side_effect=[b"same-image", b"same-image", IconError("bad rendition")],
+        ):
+            unique, duplicates = _collapse_identical_candidates(
+                Path("fake.ipa"), "App", [first, duplicate, unreadable]
+            )
+        self.assertEqual(unique, [first, unreadable])
+        self.assertEqual(duplicates, [duplicate])
+
+    def test_distinct_tied_candidates_remain_ambiguous(self):
+        first = Candidate("FirstIcon.png", 1024, 1024, 1, "car", offset=10)
+        second = Candidate("SecondIcon.png", 1024, 1024, 1, "car", offset=20)
+        with patch("ipa_icon.read_icon", side_effect=[b"image-one", b"image-two"]):
+            unique, duplicates = _collapse_identical_candidates(
+                Path("fake.ipa"), "App", [first, second]
+            )
+        self.assertEqual(unique, [first, second])
+        self.assertEqual(duplicates, [])
+
+    def test_review_export_skips_an_unreadable_lower_ranked_candidate(self):
+        broken = Candidate("AboutIcon.png", 512, 512, 1, "car", offset=10)
+        readable = Candidate("AppIcon.png", 1024, 1024, 1, "car", offset=20)
+
+        def read_candidate(_ipa, _app_name, candidate):
+            if candidate is broken:
+                raise IconError("bad rendition")
+            return PNG_SIGNATURE + b"valid test bytes"
+
+        with tempfile.TemporaryDirectory() as temporary:
+            with patch("ipa_icon.read_icon", side_effect=read_candidate):
+                review_dir, skipped = _export_candidates(
+                    Path("fake.ipa"), "App", [broken, readable], Path(temporary) / "icon.png"
+                )
+            self.assertEqual(skipped, [broken])
+            self.assertEqual(
+                [path.name for path in review_dir.iterdir()],
+                ["02-AppIcon-assets-car.png"],
+            )
 
 
 if __name__ == "__main__":
