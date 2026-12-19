@@ -37,15 +37,15 @@
 <table align="center" style="border: none; margin-left: auto; margin-right: auto;">
   <tr>
     <td align="center" style="border: none; padding: 6px;">
-      <img src="assets/sidestore.jpg" alt="AltGallery in SideStore" width="200" style="border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+      <img src="assets/sidestore.webp" alt="AltGallery in SideStore" width="200" style="border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
       <br><b>SideStore</b>
     </td>
     <td align="center" style="border: none; padding: 6px;">
-      <img src="assets/sidestore_news.jpg" alt="AltGallery news in SideStore" width="200" style="border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+      <img src="assets/sidestore_news.webp" alt="AltGallery news in SideStore" width="200" style="border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
       <br><b>SideStore News</b>
     </td>
     <td align="center" style="border: none; padding: 6px;">
-      <img src="assets/livecontainer.jpg" alt="AltGallery in LiveContainer" width="200" style="border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+      <img src="assets/livecontainer.webp" alt="AltGallery in LiveContainer" width="200" style="border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
       <br><b>LiveContainer</b>
     </td>
   </tr>
@@ -489,7 +489,7 @@ AltGallery/
 ├── assets/               # 共享资源：应用图标、“Add AltSource” 按钮、README 截图
 │   ├── icon.svg / icon.webp
 │   ├── add-alt-source.svg / add-alt-source.png
-│   └── *.jpg             # README 截图（SideStore、SideStore News、LiveContainer）
+│   └── *.webp           # README 截图（SideStore、SideStore News、LiveContainer）
 ├── tools/                # 辅助脚本（uv script，用 `uv run tools/<name>.py` 运行）
 │   ├── render_news.py    # 共享资讯图片渲染器
 │   ├── ipa_icon.py       # 从 Release .ipa 中提取应用图标

@@ -37,15 +37,15 @@ Please note that AltGallery is curated: submitting an issue or PR does not guara
 <table align="center" style="border: none; margin-left: auto; margin-right: auto;">
   <tr>
     <td align="center" style="border: none; padding: 6px;">
-      <img src="assets/sidestore.jpg" alt="AltGallery in SideStore" width="200" style="border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+      <img src="assets/sidestore.webp" alt="AltGallery in SideStore" width="200" style="border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
       <br><b>SideStore</b>
     </td>
     <td align="center" style="border: none; padding: 6px;">
-      <img src="assets/sidestore_news.jpg" alt="AltGallery news in SideStore" width="200" style="border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+      <img src="assets/sidestore_news.webp" alt="AltGallery news in SideStore" width="200" style="border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
       <br><b>SideStore News</b>
     </td>
     <td align="center" style="border: none; padding: 6px;">
-      <img src="assets/livecontainer.jpg" alt="AltGallery in LiveContainer" width="200" style="border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+      <img src="assets/livecontainer.webp" alt="AltGallery in LiveContainer" width="200" style="border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
       <br><b>LiveContainer</b>
     </td>
   </tr>
@@ -489,7 +489,7 @@ AltGallery/
 ├── assets/               # shared assets: app icon, "Add AltSource" button, README screenshots
 │   ├── icon.svg / icon.webp
 │   ├── add-alt-source.svg / add-alt-source.png
-│   └── *.jpg             # README screenshots (SideStore, SideStore News, LiveContainer)
+│   └── *.webp           # README screenshots (SideStore, SideStore News, LiveContainer)
 ├── tools/                # helper scripts (uv scripts; run with `uv run tools/<name>.py`)
 │   ├── render_news.py    # shared news-image renderer
 │   ├── ipa_icon.py       # extract the app icon from a release .ipa
