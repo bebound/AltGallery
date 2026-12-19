@@ -20,7 +20,7 @@ name: Build and deploy Cloudflare Pages
 
 on:
   workflow_run:
-    workflows: ["Update apps.json and all-apps.json"]
+    workflows: ["Update app sources and deploy GitHub Pages"]
     types: [completed]
   workflow_dispatch:
 
