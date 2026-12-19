@@ -1754,7 +1754,7 @@
     const detailURL = app.detailURL;
     const task = (async () => {
       try {
-        const result = await loadJSON(detailURL, { revalidate: false });
+        const result = await loadJSON(detailURL);
         applyAppDetails(app.bundleID, detailURL, result.value);
         if (result.refresh) {
           result.refresh
