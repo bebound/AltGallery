@@ -22,18 +22,22 @@ subtitle = "An unofficial E-Hentai App for iOS built with SwiftUI & TCA"
 description = "EhPanda is an unofficial E-Hentai app for iOS & iPadOS built with SwiftUI & TCA. It supports almost all E-Hentai gallery categories, gallery browsing with filters, gallery details with tags & related galleries, posting / editing / replying to comments, H@H archiving, torrent listing, E-Hentai settings, and SNI-bypass (domain fronting) for restricted networks. Localization is built in and the app icon and accent color are customizable."
 icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EhPanda/icon.webp"
 screenshots = [
-  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EhPanda/images/home.webp",
-  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EhPanda/images/detail.webp",
-  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EhPanda/images/comment.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EhPanda/images/01-home.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EhPanda/images/02-detail.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EhPanda/images/03-reading.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EhPanda/images/04-comments.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EhPanda/images/05-downloads.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EhPanda/images/06-filters.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EhPanda/images/07-more.webp",
 ]
 tint_color = "#0f766e"
-min_os_version = "26.0"
+min_os_version = "27.0"
 
 [versions]
 strip_v_prefix = true
 include_prereleases = false
-# Each release contains a single ipa: EhPanda.ipa
-asset_pattern = "EhPanda\\.ipa$"
+# Select the AltStore build from releases with multiple IPA variants: EhPanda-AltStore.ipa
+asset_pattern = "EhPanda-AltStore\\.ipa$"
 
 [news]
 title_template = "{name} {version} · {date}"
