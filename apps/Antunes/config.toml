@@ -1,0 +1,44 @@
+# altgen config for the Antunes AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "Anyu1014/Antunes"
+
+[source]
+name = "Antunes"
+subtitle = "Antunes AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Antunes"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/icon.webp"
+website = "https://github.com/Anyu1014/Antunes"
+tint_color = "#222222"
+
+[app]
+name = "Antunes"
+bundle_identifier = "com.antunes.app"
+category = "entertainment"
+developer_name = "Anyu1014"
+subtitle = "聚合网易云、QQ、酷狗、汽水与波点音乐的 iOS / Android 客户端"
+description = "Antunes 将网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐聚合到同一个客户端，并以统一界面支持 iOS 和 Android。它提供跨平台搜索、收藏与歌单、离线播放、歌词和自定义音源等功能。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/explore.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/home.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/radio.webp",
+]
+tint_color = "#222222"
+min_os_version = "16.0"
+
+[versions]
+include_prereleases = false
+version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+# Matches the Antunes versioned IPA release assets.
+asset_pattern = "Antunes-.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp"
+
+[output]
+path = "apps.json"

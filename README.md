@@ -83,6 +83,9 @@ Android on iPhone and iPad — runs a full Android system natively on iOS, power
 ### <img src="apps/Animeko/icon.webp" alt="Animeko icon" width="24" align="top"> <a href="https://github.com/open-ani/animeko">Animeko</a>
 一站式弹幕追番平台，支持 Bangumi 云同步、多视频数据源聚合、离线缓存与弹幕云过滤。
 
+### <img src="apps/Antunes/icon.webp" alt="Antunes icon" width="24" align="top"> <a href="https://github.com/Anyu1014/Antunes">Antunes</a>
+聚合网易云、QQ、酷狗、汽水与波点音乐的 iOS / Android 客户端
+
 ### <img src="apps/Apollo-Reborn/icon.webp" alt="Apollo Reborn icon" width="24" align="top"> <a href="https://github.com/Apollo-Reborn/Apollo-Reborn">Apollo Reborn</a>
 Apollo-Reborn build with Liquid Glass patch — keeps Apollo for Reddit working with your own API keys after its June 2023 shutdown.
 

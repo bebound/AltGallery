@@ -83,6 +83,9 @@ Apple 钱包卡面、锁屏密码键盘主题与 PosterBoard 壁纸——在设�
 ### <img src="apps/Animeko/icon.webp" alt="Animeko icon" width="24" align="top"> <a href="https://github.com/open-ani/animeko">Animeko</a>
 一站式弹幕追番平台，支持 Bangumi 云同步、多视频数据源聚合、离线缓存与弹幕云过滤。
 
+### <img src="apps/Antunes/icon.webp" alt="Antunes icon" width="24" align="top"> <a href="https://github.com/Anyu1014/Antunes">Antunes</a>
+聚合网易云、QQ、酷狗、汽水与波点音乐的 iOS / Android 客户端
+
 ### <img src="apps/Apollo-Reborn/icon.webp" alt="Apollo Reborn icon" width="24" align="top"> <a href="https://github.com/Apollo-Reborn/Apollo-Reborn">Apollo Reborn</a>
 带液态玻璃补丁的 Apollo-Reborn 版本——用你自己的 API Key，让 Apollo for Reddit 在 2023 年 6 月关停后继续可用。
 
