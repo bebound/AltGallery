@@ -2,15 +2,11 @@ name: Build and deploy GitHub Pages
 
 # The page is a static build of all-apps.json (see tools/build_site.py); the
 # images it displays are copied beside it into _site/media/.
-# It deploys only after the update workflow finishes, so a push to master
-# produces one Pages deployment record instead of two: the push triggers the
-# update workflow, and its completion triggers this one. Pushes made by the
-# update workflow itself use GITHUB_TOKEN and never trigger `push` workflows,
-# which is why the trigger has to go through `workflow_run` rather than `push`.
+# The update workflow calls this as a reusable workflow, so its commit check
+# stays pending until the page has been built and deployed. It can also be run
+# manually when a standalone Pages deployment is needed.
 on:
-  workflow_run:
-    workflows: ["Update apps.json and all-apps.json"]
-    types: [completed]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -24,10 +20,12 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The update job may have pushed generated sources after this run started.
+          ref: ${{ github.ref_name }}
 
       # build_site.py is a uv script: its inline PEP 723 metadata names Pillow,
       # so uv installs it into a cached environment on the first run.

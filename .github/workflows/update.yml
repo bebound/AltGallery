@@ -14,7 +14,7 @@ on:
       - master
 
 permissions:
-  contents: write
+  contents: read
 
 # One run at a time
 concurrency:
@@ -23,6 +23,8 @@ concurrency:
 
 jobs:
   update:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     outputs:
       failed_app: ${{ steps.update.outputs.failed_app }}
@@ -87,6 +89,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: update app sources and proxy mirrors"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  # Keep the commit check pending until the generated catalog is deployed.
+  pages:
+    name: Build and deploy GitHub Pages
+    needs: update
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
 
   notify:
     needs: update
