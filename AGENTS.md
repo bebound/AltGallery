@@ -303,8 +303,9 @@ built from the generated sources:
   deployed from here.
 
 The build also writes `_site/preview.html`, with CSS, JS and the full
-catalog inlined; it draws images from `_site/media/`, so it opens straight from
-disk as long as it stays beside that directory:
+catalog inlined, including screenshots and release notes (so it does not fetch
+per-app JSON over `file://`); it draws images from `_site/media/`, so it opens
+straight from disk as long as it stays beside that directory:
 
 ```bash
 uv run tools/build_site.py

@@ -1455,7 +1455,8 @@
       const download = latest.downloadURL || "";
       const repoMatch = download.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\//);
       const bundleID = app.bundleIdentifier || app.name || "";
-      const detailURL = bundleID
+      // The file:// preview embeds the full source, including screenshots and release notes.
+      const detailURL = !EMBEDDED && bundleID
         ? "app-details/" + encodeURIComponent(bundleID) + ".json"
         : "";
       const i18n = {};

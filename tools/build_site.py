@@ -37,9 +37,9 @@ stages everything the site needs:
   _site/app-details/         screenshots and release notes, fetched on demand
   _site/config.json          repo, raw base and proxy prefix derived here,
                              plus the site/i18n/ text overlays
-  _site/preview.html         local preview: CSS, JS and the catalog inlined,
-                             so it opens from file://; it draws media/ from
-                             the same directory
+  _site/preview.html         local preview: CSS, JS and the full source inlined,
+                             including app details, so it opens from file://;
+                             it draws media/ from the same directory
 
 The page also loads a page-view analytics script from its own host, inline in
 site/index.html; it is the one external script the deployed page needs.
