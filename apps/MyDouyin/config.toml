@@ -1,0 +1,42 @@
+# altgen config for the MyDouyin AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "margbug01/MyDouyin"
+
+[source]
+name = "MyDouyin"
+subtitle = "MyDouyin AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for MyDouyin"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/icon.webp"
+website = "https://github.com/margbug01/MyDouyin"
+tint_color = "#25F4EE"
+
+[app]
+name = "MyDouyin"
+bundle_identifier = "dev.margbug.mydouyin.ios"
+category = "entertainment"
+developer_name = "margbug01"
+subtitle = "开源原生十合一视频、直播、小说与有声书客户端"
+description = "MyDouyin 是开源原生十合一视频、直播、小说与有声书客户端。iOS 版使用 UIKit 与 AVFoundation 硬件解码，并共享 Go 内核。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/1.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/2.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/3.webp",
+]
+tint_color = "#25F4EE"
+min_os_version = "17.0"
+
+[versions]
+include_prereleases = false
+version_pattern = "^mobile-v(\\d+\\.\\d+(?:\\.\\d+)?)$"
+asset_pattern = "mydouyin-ios-.*-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp"
+
+[output]
+path = "apps.json"

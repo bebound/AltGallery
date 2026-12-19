@@ -314,6 +314,9 @@ MoviePilot 移动端，基于 Flutter 实现。
 ### <img src="apps/Mornye/icon.webp" alt="Mornye icon" width="24" align="top"> <a href="https://github.com/mornyeapp/Mornye">Mornye</a>
 支持下载的高解析音乐播放器——Flutter 与 Rust 打造，位完美输出、滚动歌词，还可从 SMB、WebDAV 或 Subsonic 串流。
 
+### <img src="apps/MyDouyin/icon.webp" alt="MyDouyin icon" width="24" align="top"> <a href="https://github.com/margbug01/MyDouyin">MyDouyin</a>
+开源原生十合一视频、直播、小说与有声书客户端 — iOS 版使用 UIKit 与 AVFoundation 硬件解码，并共享 Go 内核。
+
 ### <img src="apps/NeoFreeBird/icon.webp" alt="NeoFreeBird icon" width="24" align="top"> <a href="https://github.com/NeoFreeBird/app">NeoFreeBird</a>
 带经典品牌与实用改进的修改版 Twitter——恢复经典 Twitter 品牌，集成 BHTwitter 与多项体验优化。
 

@@ -314,6 +314,9 @@ Client-side media downloader for 16 platforms — watermark-free videos, photos 
 ### <img src="apps/Mornye/icon.webp" alt="Mornye icon" width="24" align="top"> <a href="https://github.com/mornyeapp/Mornye">Mornye</a>
 Hi-res music player with downloads — a Flutter and Rust player with bit-perfect output, synced lyrics and streaming from SMB, WebDAV or Subsonic.
 
+### <img src="apps/MyDouyin/icon.webp" alt="MyDouyin icon" width="24" align="top"> <a href="https://github.com/margbug01/MyDouyin">MyDouyin</a>
+开源原生十合一视频、直播、小说与有声书客户端 — iOS 版使用 UIKit 与 AVFoundation 硬件解码，并共享 Go 内核。
+
 ### <img src="apps/NeoFreeBird/icon.webp" alt="NeoFreeBird icon" width="24" align="top"> <a href="https://github.com/NeoFreeBird/app">NeoFreeBird</a>
 Modified Twitter with classic branding and QoL tweaks — a classic-branded Twitter client with BHTwitter and other quality-of-life modifications.
 
