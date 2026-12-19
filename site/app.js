@@ -1476,6 +1476,7 @@
         screenshotCount: detailURL
           ? Math.max(0, Number(app.screenshotCount) || 0)
           : (Array.isArray(app.screenshots) ? app.screenshots.length : 0),
+        notesLength: detailURL ? Math.max(0, Number(app.notesLength) || 0) : 0,
         screenshots: detailURL ? [] : (Array.isArray(app.screenshots) ? app.screenshots.slice() : []),
         version: latest.version || "",
         date: latest.date || "",

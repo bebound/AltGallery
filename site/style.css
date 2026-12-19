@@ -999,6 +999,8 @@
        and reads as "smaller" once the page is scrolled. `dvh` follows the room
        that is really there, and still never overflows it; the `svh` line stays
        first as the fallback for browsers without dynamic units. */
+    height: min(88svh, 940px);
+    height: min(88dvh, 940px);
     max-height: min(88svh, 940px);
     max-height: min(88dvh, 940px);
     display: flex;
@@ -1025,6 +1027,8 @@
   }
   .modal-scroll {
     --scrollbar-thumb: color-mix(in srgb, var(--fg) 50%, var(--surface));
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
@@ -1219,9 +1223,30 @@
     }
   }
   .notes-skeleton {
+    position: relative;
     display: grid;
     gap: 0.95em;
     width: min(100%, 68ch);
+    padding: 15px 17px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--surface-2);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .notes-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in srgb, var(--fg) 7%, transparent) 50%,
+      transparent 70%
+    );
+    background-size: 220% 100%;
+    animation: shot-shimmer 1.5s ease-in-out infinite;
+    pointer-events: none;
   }
   .notes-skeleton span {
     height: 0.65em;
@@ -1387,6 +1412,8 @@
       width: 100%;
       /* Same reason as the base rule: the sheet slides up from the bottom edge
          of the real viewport, not of the smallest possible one. */
+      height: 92svh;
+      height: 92dvh;
       max-height: 92svh;
       max-height: 92dvh;
       border-radius: 24px 24px 0 0;
@@ -1516,7 +1543,8 @@
     .icon-tile img { opacity: 1; transform: none; filter: none; animation: none; }
     .icon-tile:has(img):not(.has-icon)::before { display: none; }
     .shots .shot.ready img { opacity: 1; transform: none; filter: none; animation: none; }
-    .shots .shot::after { display: none; }
+    .shots .shot::after,
+    .notes-skeleton::after { display: none; }
     [data-reveal] { opacity: 1; transform: none; }
     .recent-card:hover .recent-media,
     .recent-card:active .recent-media { transform: none; }
