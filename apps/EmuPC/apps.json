@@ -21,11 +21,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.1",
-          "date": "2026-12-15T01:09:46Z",
-          "localizedDescription": "## EmuPC 2.1\n\nA round of game fixes, from Ubisoft Connect to Vortex, plus StikDebug inside LiveContainer.\n\n### Game fixes\n- **Ubisoft Connect games no longer stop with a Visual C++ \"Runtime Error!\"** after syncing achievements. Ubisoft Connect looks for Windows' `icu.dll` to read time zones. EmuPC now has one, which passes the calls to the ICU library built into iOS (#36).\n- **Rayman Legends** keeps its saved screen size in step with EmuPC's **Resolution**, so it no longer draws in a small top-left corner. It also runs windowed, so it no longer hides itself when Ubisoft Connect opens a window. Its recommended settings include an Xbox 360 controller that's there from the start (#36).\n- **Persona 3 Reload**: the touch controller is there from the moment the game starts, so the game sees it (#39).\n- **Stardew Valley**: its recommended settings keep .NET's code memory protected, which fixes a hang at startup (#25).\n- **Vortex and other Electron apps**: with **Large memory reservations** on and `env.MADEIRA_SC_PA_POOLS = 1` in the app's config, Chromium gets all of the memory it uses from its 32 GB pool, instead of half of it (#43).\n- **Unreal Engine games** are no longer mistaken for OpenGL games. A wrong OpenGL line an older EmuPC added to a Direct3D game's settings is removed (#39).\n\n### JIT\n- **StikDebug inside LiveContainer**: EmuPC recognises LiveContainer more reliably, so **Enable JIT with StikDebug** is offered there again instead of showing *Not detected*. Older StikDebug versions are detected too (#12).\n\n### For contributors\n- The public repository matches the code this build comes from, and a clean build from source works: the patch scripts, the OpenGL layer, the Windows runtime pieces and `tools/build/package-ipa.sh` (#45).\n\nPlease report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `fda798ab53a7d0dded3d0938ad7b164e2f313adb8bafde9f4538a36ea0f8579d`",
-          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1/EmuPC-2.1.ipa",
-          "size": 183854742,
+          "version": "2.1.1",
+          "date": "2026-12-19T01:12:46Z",
+          "localizedDescription": "## EmuPC 2.1.1\n\nYour year in play as a story, plus fixes for Vortex, Ubisoft Connect, Unreal Engine games and StikDebug.\n\n### New: Replay\n- **Your year in play.** In December, the top of the Library shows **Replay**: a tap-through story of your year in EmuPC. It covers your hours, your top game and top five, a calendar of the days you played, your play clock and play style, and what EmuPC did under the hood. It ends with a card you can share. Your #1 game stays a secret until you watch it.\n- It uses your real play history, including sessions from before this version, read from the game logs EmuPC keeps.\n- Don't want it? Turn it off in **Settings › Appearance › Replay**, or long-press the banner › **Hide for this year**.\n\n### Game fixes\n- **Vortex and other Electron apps**: a new setting, `env.MADEIRA_V8_WIDE_HIGHEST = 1`, lets Chromium's JavaScript engine (V8) pass its 1 TB sandbox check. Before, it stopped on purpose right after the memory pools (#43).\n- **Rayman Legends and other Ubisoft Connect games**: EmuPC turns on OpenGL through gl4es by itself for any game that starts Ubisoft Connect, and for Ubisoft Connect itself, so its window draws instead of a white box that took the game with it (#36).\n- **Unreal Engine games that reserve 48 GB at startup**: **Large memory reservations** now also covers requests between 32 and 64 GB, which Unreal Engine 5's memory allocator makes. Before, such a game (PUKEY GODDESS SHOT TRICK) waited forever at 0 frames (#48).\n\n### JIT\n- **StikDebug inside LiveContainer**: EmuPC tries both of StikDebug's link types, and when LiveContainer blocks it, it tells you to use LiveContainer's own **Launch with JIT** (#12).\n\nInstall over your current EmuPC; your games and settings stay. Please report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `1825823b9c8f07c698e3e6ddd3db04eef9ef9e6b5e29bb3902a4fb61ad51fc3a`",
+          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.1/EmuPC-2.1.1.ipa",
+          "size": 184092606,
           "minOSVersion": "17.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "io.github.emupc.EmuPC",
-      "title": "EmuPC 2.1 · 15 Dec 2026",
-      "identifier": "EmuPC-release-v2.1",
-      "caption": "EmuPC 2.1 is available.",
-      "date": "2026-12-15T01:09:46Z",
+      "title": "EmuPC 2.1.1 · 19 Dec 2026",
+      "identifier": "EmuPC-release-v2.1.1",
+      "caption": "EmuPC 2.1.1 is available.",
+      "date": "2026-12-19T01:12:46Z",
       "tintColor": "#AF52DE",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
       "notify": true,
-      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1"
+      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.1"
     }
   ]
 }

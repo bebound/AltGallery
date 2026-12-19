@@ -301,11 +301,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.2.3",
-          "date": "2026-12-18T14:55:37Z",
-          "localizedDescription": "```js\r\n\r\n1.调整：改动几处UI元素的细节\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f7e009df-4677-4798-8328-ef7fbfae2181\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7a55f5ad-b356-4164-8cb2-26be72517fcc\" />",
-          "downloadURL": "https://gh-proxy.com/https://github.com/pxx917144686/APP/releases/download/3.2.3/APP_3.2.3.ipa",
-          "size": 75418082,
+          "version": "3.2.4",
+          "date": "2026-12-19T03:56:37Z",
+          "localizedDescription": "```js\r\n\r\n1.调整：改动几处UI元素的细节\r\n\r\n```\r\n<img width=\"1320\" height=\"2156\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ceaa396f-4161-4d97-b5b1-c121e4098883\" />",
+          "downloadURL": "https://gh-proxy.com/https://github.com/pxx917144686/APP/releases/download/3.2.4/APP_3.2.4.ipa",
+          "size": 70320106,
           "minOSVersion": "16.4"
         }
       ]
@@ -853,11 +853,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "3.0.5",
-          "date": "2026-12-18T07:54:37Z",
-          "localizedDescription": "# DouDuo 3.0.5\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 优化\n- 启动：打开 App 拿到第一条能播的视频就开始播，不再等一整批推荐凑齐\n- 转发：刷视频时不再提前加载分享网页，点发送时才加载，更省流量和电量\n\n## 修复\n- 黑边填充：3.0.4 里横屏视频上下变回纯黑，现在恢复成画面模糊填充\n- 网页：切换页面时偶尔把上一页的加载状态当成新页面，导致页面迟迟不显示\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v3.0.5/DouDuo-3.0.5-unsigned.ipa",
-          "size": 22991448,
+          "version": "3.0.6",
+          "date": "2026-12-19T04:20:14Z",
+          "localizedDescription": "# DouDuo 3.0.6\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 修复\n- 卡死：长时间连续刷视频后越来越卡、最后卡住不动，现在划走的视频会及时释放\n- 卡顿：刷到视频自动出声时偶尔整屏卡住两秒左右\n- 自动续火花：3.0.3 起一直提示「消息发送失败，今日不再尝试」，现在能正常续上\n- 剪贴板：复制了抖音链接回到 App 会直接开播，现在先弹框问要不要播放，同一条只问一次\n- 私信：概念模式下返回键不再挡住右侧状态栏\n\n## 优化\n- 兜底播放器升级到官方 VLCKit 3.7.5\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v3.0.6/DouDuo-3.0.6-unsigned.ipa",
+          "size": 24494370,
           "minOSVersion": "26.0"
         }
       ]
@@ -1008,11 +1008,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.1",
-          "date": "2026-12-15T01:09:46Z",
-          "localizedDescription": "## EmuPC 2.1\n\nA round of game fixes, from Ubisoft Connect to Vortex, plus StikDebug inside LiveContainer.\n\n### Game fixes\n- **Ubisoft Connect games no longer stop with a Visual C++ \"Runtime Error!\"** after syncing achievements. Ubisoft Connect looks for Windows' `icu.dll` to read time zones. EmuPC now has one, which passes the calls to the ICU library built into iOS (#36).\n- **Rayman Legends** keeps its saved screen size in step with EmuPC's **Resolution**, so it no longer draws in a small top-left corner. It also runs windowed, so it no longer hides itself when Ubisoft Connect opens a window. Its recommended settings include an Xbox 360 controller that's there from the start (#36).\n- **Persona 3 Reload**: the touch controller is there from the moment the game starts, so the game sees it (#39).\n- **Stardew Valley**: its recommended settings keep .NET's code memory protected, which fixes a hang at startup (#25).\n- **Vortex and other Electron apps**: with **Large memory reservations** on and `env.MADEIRA_SC_PA_POOLS = 1` in the app's config, Chromium gets all of the memory it uses from its 32 GB pool, instead of half of it (#43).\n- **Unreal Engine games** are no longer mistaken for OpenGL games. A wrong OpenGL line an older EmuPC added to a Direct3D game's settings is removed (#39).\n\n### JIT\n- **StikDebug inside LiveContainer**: EmuPC recognises LiveContainer more reliably, so **Enable JIT with StikDebug** is offered there again instead of showing *Not detected*. Older StikDebug versions are detected too (#12).\n\n### For contributors\n- The public repository matches the code this build comes from, and a clean build from source works: the patch scripts, the OpenGL layer, the Windows runtime pieces and `tools/build/package-ipa.sh` (#45).\n\nPlease report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `fda798ab53a7d0dded3d0938ad7b164e2f313adb8bafde9f4538a36ea0f8579d`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1/EmuPC-2.1.ipa",
-          "size": 183854742,
+          "version": "2.1.1",
+          "date": "2026-12-19T01:12:46Z",
+          "localizedDescription": "## EmuPC 2.1.1\n\nYour year in play as a story, plus fixes for Vortex, Ubisoft Connect, Unreal Engine games and StikDebug.\n\n### New: Replay\n- **Your year in play.** In December, the top of the Library shows **Replay**: a tap-through story of your year in EmuPC. It covers your hours, your top game and top five, a calendar of the days you played, your play clock and play style, and what EmuPC did under the hood. It ends with a card you can share. Your #1 game stays a secret until you watch it.\n- It uses your real play history, including sessions from before this version, read from the game logs EmuPC keeps.\n- Don't want it? Turn it off in **Settings › Appearance › Replay**, or long-press the banner › **Hide for this year**.\n\n### Game fixes\n- **Vortex and other Electron apps**: a new setting, `env.MADEIRA_V8_WIDE_HIGHEST = 1`, lets Chromium's JavaScript engine (V8) pass its 1 TB sandbox check. Before, it stopped on purpose right after the memory pools (#43).\n- **Rayman Legends and other Ubisoft Connect games**: EmuPC turns on OpenGL through gl4es by itself for any game that starts Ubisoft Connect, and for Ubisoft Connect itself, so its window draws instead of a white box that took the game with it (#36).\n- **Unreal Engine games that reserve 48 GB at startup**: **Large memory reservations** now also covers requests between 32 and 64 GB, which Unreal Engine 5's memory allocator makes. Before, such a game (PUKEY GODDESS SHOT TRICK) waited forever at 0 frames (#48).\n\n### JIT\n- **StikDebug inside LiveContainer**: EmuPC tries both of StikDebug's link types, and when LiveContainer blocks it, it tells you to use LiveContainer's own **Launch with JIT** (#12).\n\nInstall over your current EmuPC; your games and settings stay. Please report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `1825823b9c8f07c698e3e6ddd3db04eef9ef9e6b5e29bb3902a4fb61ad51fc3a`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.1/EmuPC-2.1.1.ipa",
+          "size": 184092606,
           "minOSVersion": "17.0"
         }
       ]
@@ -1200,11 +1200,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.3.5",
-          "date": "2026-12-18T05:42:07Z",
-          "localizedDescription": "Getipa v1.3.5 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
-          "downloadURL": "https://gh-proxy.com/https://github.com/sngxpro3/Getipa/releases/download/v1.3.5/Getipa-unsigned.ipa",
-          "size": 2216940,
+          "version": "1.4.4",
+          "date": "2026-12-19T04:22:26Z",
+          "localizedDescription": "Getipa v1.4.4 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
+          "downloadURL": "https://gh-proxy.com/https://github.com/sngxpro3/Getipa/releases/download/v1.4.4/Getipa-unsigned.ipa",
+          "size": 2478727,
           "minOSVersion": "16.0"
         }
       ]
@@ -3538,6 +3538,50 @@
   ],
   "news": [
     {
+      "appID": "com.sngx.getipa",
+      "title": "Getipa 1.4.4 · 19 Dec 2026",
+      "identifier": "Getipa-release-v1.4.4",
+      "caption": "Getipa 1.4.4 is available.",
+      "date": "2026-12-19T04:22:26Z",
+      "tintColor": "#7030E0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.4.4"
+    },
+    {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 3.0.6 · 19 Dec 2026",
+      "identifier": "DouDuo-release-v3.0.6",
+      "caption": "DouDuo 3.0.6 is available.",
+      "date": "2026-12-19T04:20:14Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.0.6"
+    },
+    {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.2.4 · 19 Dec 2026",
+      "identifier": "APP-release-3.2.4",
+      "caption": "APP 3.2.4 is available.",
+      "date": "2026-12-19T03:56:37Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.2.4"
+    },
+    {
+      "appID": "io.github.emupc.EmuPC",
+      "title": "EmuPC 2.1.1 · 19 Dec 2026",
+      "identifier": "EmuPC-release-v2.1.1",
+      "caption": "EmuPC 2.1.1 is available.",
+      "date": "2026-12-19T01:12:46Z",
+      "tintColor": "#AF52DE",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.1"
+    },
+    {
       "appID": "com.zarz.mornye",
       "title": "Mornye 5.5.5 · 18 Dec 2026",
       "identifier": "Mornye-release-v5.5.5",
@@ -3593,17 +3637,6 @@
       "url": "https://github.com/LiveContainer/LiveContainer/releases/tag/nightly"
     },
     {
-      "appID": "com.pxx917144686.App",
-      "title": "APP 3.2.3 · 18 Dec 2026",
-      "identifier": "APP-release-3.2.3",
-      "caption": "APP 3.2.3 is available.",
-      "date": "2026-12-18T14:55:37Z",
-      "tintColor": "#50B080",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pxx917144686/APP/releases/tag/3.2.3"
-    },
-    {
       "appID": "com.iky.dsmgr",
       "title": "DSMgr 1.8.4 · 18 Dec 2026",
       "identifier": "DSMgr-release-v1.8.4",
@@ -3648,17 +3681,6 @@
       "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v3.0.1"
     },
     {
-      "appID": "me.rrmm.douduo",
-      "title": "DouDuo 3.0.5 · 18 Dec 2026",
-      "identifier": "DouDuo-release-v3.0.5",
-      "caption": "DouDuo 3.0.5 is available.",
-      "date": "2026-12-18T07:54:37Z",
-      "tintColor": "#FE2C55",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.0.5"
-    },
-    {
       "appID": "me.rrmm.hongguo",
       "title": "GuoDuo 1.3.2 · 18 Dec 2026",
       "identifier": "GuoDuo-release-v1.3.2",
@@ -3668,17 +3690,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
       "notify": true,
       "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.3.2"
-    },
-    {
-      "appID": "com.sngx.getipa",
-      "title": "Getipa 1.3.5 · 18 Dec 2026",
-      "identifier": "Getipa-release-v1.3.5",
-      "caption": "Getipa 1.3.5 is available.",
-      "date": "2026-12-18T05:42:07Z",
-      "tintColor": "#7030E0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.3.5"
     },
     {
       "appID": "com.github.cyrilpeng.veneranext",
@@ -3998,17 +4009,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AirBeep/images/news.webp",
       "notify": true,
       "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.8"
-    },
-    {
-      "appID": "io.github.emupc.EmuPC",
-      "title": "EmuPC 2.1 · 15 Dec 2026",
-      "identifier": "EmuPC-release-v2.1",
-      "caption": "EmuPC 2.1 is available.",
-      "date": "2026-12-15T01:09:46Z",
-      "tintColor": "#AF52DE",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1"
     },
     {
       "appID": "com.dtl21.Recon-Bolt",
