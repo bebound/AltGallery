@@ -1,0 +1,48 @@
+{
+  "name": "Antunes",
+  "subtitle": "Antunes AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for Antunes",
+  "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/icon.webp",
+  "website": "https://github.com/Anyu1014/Antunes",
+  "tintColor": "#222222",
+  "apps": [
+    {
+      "name": "Antunes",
+      "bundleIdentifier": "com.antunes.app",
+      "developerName": "Anyu1014",
+      "subtitle": "聚合网易云、QQ、酷狗、汽水与波点音乐的 iOS / Android 客户端",
+      "localizedDescription": "Antunes 将网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐聚合到同一个客户端，并以统一界面支持 iOS 和 Android。它提供跨平台搜索、收藏与歌单、离线播放、歌词和自定义音源等功能。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/explore.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/home.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/radio.webp"
+      ],
+      "tintColor": "#222222",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "4.3",
+          "date": "2026-12-18T08:12:56Z",
+          "localizedDescription": "Antunes 4.3 双端同步更新。这一版让曲库真正跟着你走：断网也能查看已登录账号的资料、喜欢与歌单，打开已缓存的歌单，已下载的歌曲可以直接离线播放，恢复联网后自动刷新。点歌也更快：热搜里能匹配到同名歌曲的关键词可以直接播放，横屏每日推荐可选 Cover Flow 封面流；iOS 新增可展开、收起的竖式底栏，长按即可切换账号，Apple Music 风格播放页支持播放时自动收起操控栏。同时优化了高档音源下载、离线播放状态与歌单内搜索，修复滚动歌名点击热区和存储统计等问题。\n\n## 一、新增功能\n\n1. **离线曲库（iOS / Android）**：断网也能查看已登录账号的资料、喜欢和创建或收藏的歌单，并打开已缓存的歌单；已下载的歌曲可在离线歌单中直接查看和播放，恢复联网后自动刷新。\n2. **竖式底栏（iOS）**：在「底栏风格」中选择竖式底栏。轻点右下角圆钮可展开或收起竖排板块，长按圆钮可快速切换账号；板块较多时可滚动查看。\n3. **热搜榜单直接点歌（iOS / Android）**：能匹配到同名歌曲的热搜关键词会显示播放按钮，点一下即可播放；歌手、话题类热搜仍进入搜索，也可长按或通过菜单选择「搜索关键词」。\n4. **每日推荐横屏封面流（iOS / Android）**：封面样式选择 Cover Flow 后，横屏查看每日推荐会显示可滑动的封面流，支持点封面播放、随机播放和刷新。\n5. **Apple Music 风格播放页支持自动收起操控栏（iOS）**：开启「播放时收起操控栏」后，播放中会自动隐藏操控栏；轻点原操控区域即可唤回，不会误触歌词。\n\n## 二、优化与修复\n\n6. **离线播放更可靠**：断网时可自动使用已下载或已缓存版本，并按实际音质显示；修复 Android 离线播放已下载歌曲时状态识别异常，以及切换音质时显示短暂丢失的问题。\n7. **高档音源下载更稳定**：优化网易云超清母带、沉浸声等音源的下载与回退；QQ 音乐 Hi-Res、臻品母带等无损以上音源遇到失效地址会自动刷新，下载列表如实显示实际档位。\n8. **iOS 26 过渡更顺滑**：自定义底栏下打开或收起正在播放页时也使用原生封面缩放转场；优化 Safari 底栏迷你播放条在展开、折叠时的布局稳定性。\n9. **Safari 底栏跟随板块排序**：播放键右侧的独立圆形入口会显示最右侧板块，调整板块顺序后同步生效。\n10. **iOS 歌单内查找更方便**：渐变或封面流样式下也能直接搜索歌单；本地聚合歌单支持按专辑名筛选。\n11. **修复播放页滚动文字点击不准**：长歌名、歌手信息滚动时，点击歌手或专辑仍能准确跳转。\n12. **修复存储占用重复计算**：已下载歌曲与离线镜像共用同一文件时，不再重复计入占用空间。\n13. **底栏设置更简洁**：将相关底栏选项整合为「底栏风格」选择；板块管理中锁定「我的」不可关闭时，仍可自由调整排序。\n14. **账号与热搜体验优化**：账号较多时，快速切换账号的列表可滚动查看；连续点击热搜或切换平台、账号时，不会出现结果错乱或显示上一个账号的数据。\n\n## 下载\n\n| 平台 | 文件 | 版本 | 系统要求 |\n| --- | --- | --- | --- |\n| iOS | `Antunes-4.3.ipa` | 4.3（构建号 60） | iOS 17 及以上 |\n| Android | `Antunes-4.3.apk` | 4.3（versionCode 43） | Android 10（API 29）及以上 |\n\n源码与安装包同在本仓库的 `4.3` 分支：`Sources/`、`android/`、`ios/`、`Scripts/package.sh`，`dist/` 里是上面两个包。上一个发布分支是 `4.2`。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Anyu1014/Antunes/releases/download/4.3/Antunes-4.3.ipa",
+          "size": 12277299,
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.antunes.app",
+      "title": "Antunes 4.3 · 18 Dec 2026",
+      "identifier": "Antunes-release-4.3",
+      "caption": "Antunes 4.3 is available.",
+      "date": "2026-12-18T08:12:56Z",
+      "tintColor": "#222222",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.3"
+    }
+  ]
+}

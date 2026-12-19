@@ -258,6 +258,31 @@
       ]
     },
     {
+      "name": "Antunes",
+      "bundleIdentifier": "com.antunes.app",
+      "developerName": "Anyu1014",
+      "subtitle": "聚合网易云、QQ、酷狗、汽水与波点音乐的 iOS / Android 客户端",
+      "localizedDescription": "Antunes 将网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐聚合到同一个客户端，并以统一界面支持 iOS 和 Android。它提供跨平台搜索、收藏与歌单、离线播放、歌词和自定义音源等功能。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/explore.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/home.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/radio.webp"
+      ],
+      "tintColor": "#222222",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "4.3",
+          "date": "2026-12-18T08:12:56Z",
+          "localizedDescription": "Antunes 4.3 双端同步更新。这一版让曲库真正跟着你走：断网也能查看已登录账号的资料、喜欢与歌单，打开已缓存的歌单，已下载的歌曲可以直接离线播放，恢复联网后自动刷新。点歌也更快：热搜里能匹配到同名歌曲的关键词可以直接播放，横屏每日推荐可选 Cover Flow 封面流；iOS 新增可展开、收起的竖式底栏，长按即可切换账号，Apple Music 风格播放页支持播放时自动收起操控栏。同时优化了高档音源下载、离线播放状态与歌单内搜索，修复滚动歌名点击热区和存储统计等问题。\n\n## 一、新增功能\n\n1. **离线曲库（iOS / Android）**：断网也能查看已登录账号的资料、喜欢和创建或收藏的歌单，并打开已缓存的歌单；已下载的歌曲可在离线歌单中直接查看和播放，恢复联网后自动刷新。\n2. **竖式底栏（iOS）**：在「底栏风格」中选择竖式底栏。轻点右下角圆钮可展开或收起竖排板块，长按圆钮可快速切换账号；板块较多时可滚动查看。\n3. **热搜榜单直接点歌（iOS / Android）**：能匹配到同名歌曲的热搜关键词会显示播放按钮，点一下即可播放；歌手、话题类热搜仍进入搜索，也可长按或通过菜单选择「搜索关键词」。\n4. **每日推荐横屏封面流（iOS / Android）**：封面样式选择 Cover Flow 后，横屏查看每日推荐会显示可滑动的封面流，支持点封面播放、随机播放和刷新。\n5. **Apple Music 风格播放页支持自动收起操控栏（iOS）**：开启「播放时收起操控栏」后，播放中会自动隐藏操控栏；轻点原操控区域即可唤回，不会误触歌词。\n\n## 二、优化与修复\n\n6. **离线播放更可靠**：断网时可自动使用已下载或已缓存版本，并按实际音质显示；修复 Android 离线播放已下载歌曲时状态识别异常，以及切换音质时显示短暂丢失的问题。\n7. **高档音源下载更稳定**：优化网易云超清母带、沉浸声等音源的下载与回退；QQ 音乐 Hi-Res、臻品母带等无损以上音源遇到失效地址会自动刷新，下载列表如实显示实际档位。\n8. **iOS 26 过渡更顺滑**：自定义底栏下打开或收起正在播放页时也使用原生封面缩放转场；优化 Safari 底栏迷你播放条在展开、折叠时的布局稳定性。\n9. **Safari 底栏跟随板块排序**：播放键右侧的独立圆形入口会显示最右侧板块，调整板块顺序后同步生效。\n10. **iOS 歌单内查找更方便**：渐变或封面流样式下也能直接搜索歌单；本地聚合歌单支持按专辑名筛选。\n11. **修复播放页滚动文字点击不准**：长歌名、歌手信息滚动时，点击歌手或专辑仍能准确跳转。\n12. **修复存储占用重复计算**：已下载歌曲与离线镜像共用同一文件时，不再重复计入占用空间。\n13. **底栏设置更简洁**：将相关底栏选项整合为「底栏风格」选择；板块管理中锁定「我的」不可关闭时，仍可自由调整排序。\n14. **账号与热搜体验优化**：账号较多时，快速切换账号的列表可滚动查看；连续点击热搜或切换平台、账号时，不会出现结果错乱或显示上一个账号的数据。\n\n## 下载\n\n| 平台 | 文件 | 版本 | 系统要求 |\n| --- | --- | --- | --- |\n| iOS | `Antunes-4.3.ipa` | 4.3（构建号 60） | iOS 17 及以上 |\n| Android | `Antunes-4.3.apk` | 4.3（versionCode 43） | Android 10（API 29）及以上 |\n\n源码与安装包同在本仓库的 `4.3` 分支：`Sources/`、`android/`、`ios/`、`Scripts/package.sh`，`dist/` 里是上面两个包。上一个发布分支是 `4.2`。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Anyu1014/Antunes/releases/download/4.3/Antunes-4.3.ipa",
+          "size": 12277299,
+          "minOSVersion": "16.0"
+        }
+      ]
+    },
+    {
       "name": "Apollo for Reddit",
       "bundleIdentifier": "com.christianselig.Apollo",
       "developerName": "Christian Selig (& Apollo-Reborn contributors)",
@@ -1200,11 +1225,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.4.4",
-          "date": "2026-12-19T04:22:26Z",
-          "localizedDescription": "Getipa v1.4.4 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
-          "downloadURL": "https://gh-proxy.com/https://github.com/sngxpro3/Getipa/releases/download/v1.4.4/Getipa-unsigned.ipa",
-          "size": 2478727,
+          "version": "1.4.7",
+          "date": "2026-12-19T07:23:27Z",
+          "localizedDescription": "Getipa v1.4.7 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
+          "downloadURL": "https://gh-proxy.com/https://github.com/sngxpro3/Getipa/releases/download/v1.4.7/Getipa-unsigned.ipa",
+          "size": 2513867,
           "minOSVersion": "16.0"
         }
       ]
@@ -1598,11 +1623,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.29.0",
-          "date": "2026-12-18T16:55:44Z",
-          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n* @GQingL made their first contribution in https://github.com/eater-altria/Jellume/pull/6\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.29.0+151-g214e5e9854d6",
-          "downloadURL": "https://gh-proxy.com/https://github.com/eater-altria/Jellume/releases/download/direct-v1.29.0%2B151-g214e5e9854d6/Jellume-1.29.0-ios-unsigned.ipa",
-          "size": 23230950,
+          "version": "1.29.2",
+          "date": "2026-12-19T07:14:02Z",
+          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n* Android TV 使用 libdovi 在本地将杜比视界 Profile 7 转为 8.1 by @eater-altria in https://github.com/eater-altria/Jellume/pull/8\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @GQingL made their first contribution in https://github.com/eater-altria/Jellume/pull/6\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.29.2+153-g471720fb8cb0",
+          "downloadURL": "https://gh-proxy.com/https://github.com/eater-altria/Jellume/releases/download/direct-v1.29.2%2B153-g471720fb8cb0/Jellume-1.29.2-ios-unsigned.ipa",
+          "size": 23249019,
           "minOSVersion": "15.0"
         }
       ]
@@ -2167,6 +2192,31 @@
           "downloadURL": "https://gh-proxy.com/https://github.com/dddevid/Musly/releases/download/v2.1.0/musly-ios.ipa",
           "size": 14410784,
           "minOSVersion": "15.0"
+        }
+      ]
+    },
+    {
+      "name": "MyDouyin",
+      "bundleIdentifier": "dev.margbug.mydouyin.ios",
+      "developerName": "margbug01",
+      "subtitle": "开源原生十合一视频、直播、小说与有声书客户端",
+      "localizedDescription": "MyDouyin 是开源原生十合一视频、直播、小说与有声书客户端。iOS 版使用 UIKit 与 AVFoundation 硬件解码，并共享 Go 内核。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/1.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/2.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/3.webp"
+      ],
+      "tintColor": "#25F4EE",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "0.4.4",
+          "date": "2026-12-18T12:24:58Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.4-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.4-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **YouTube 全套进阶体验、直播 SABR 切流与 Twitch 去广告提速** Android 手机与 TV 端 YouTube 全面落地：媒体库个人播放列表支持横滑分页与队列播放、搜索按上传时间/排序/类型筛选、订阅页「隐藏 Shorts」（跨重启保留）与单频道筛选、手机与 TV 拖动进度条实时雪碧图预览、YouTube **空降助手（SponsorBlock）** 自动跳过赞助/片头/片尾与进度条标色（支持 5 秒内一键/OK 撤销）、推荐「不感兴趣 / 不看此频道」及观看记录单条删除与清空（#758）；同步修复 YouTube 评论区 `HTTP 403`（#1027）与 YouTube 直播 403 改走签名 SABR。Twitch 直播同步切换 `popout` 令牌消除开屏广告并预连接 Usher 提速进房（#1025）。\n- **Android 手机抖音横屏观看、浅色主题修复与红果 / 番茄 / 电台美化** Android 手机抖音「推荐」单列流新增「横屏 / 竖屏」按钮、横屏态「锁定横屏」与设置项「横屏视频自动横屏播放」（兼容多窗口与固定方向，#1021）；修复浅色主题下 `PhoneText` 覆掉黑色视频舞台白字导致作者名与右侧计数深灰糊底的问题，并将浅色评论/更多/选集面板底色改为不透明（#1022）。Android 红果短剧底栏「画质倍速」改名「播放设置」并补齐弹幕开关与样式设置，评论面板新增「弹幕」查看标签（支持点击跳转时间点，#1019）；红果多端进度同步改为最靠前进度优先防倒退（#1026）。修复 Android 番茄小说预取第 2 章原位替换因 Compose 记忆局部函数引用 `::turn` 导致跨章翻页跳过第 2 章的 Bug（#1012）；Android 网络收音机新增仿 PC 风格的 `PhoneRadioStage` 氛围渐变与呼吸光环卡片舞台告别纯黑底（#1011）。\n- **Android TV 红果题材筛选、MTK 竖屏防分裂、换集提速与 B 站刷新修复** Android TV 红果「推荐」页新增 PC 同源横排可滚动题材分类筛选栏并完整适配遥控器方向键焦点（#1052）；红果自动换集改为提前将下一集排入 ExoPlayer 列表预缓冲减少 3–7 秒起播卡顿并防闪封面（#1028）。新增 `DecoderSizeWatch` 按视频真实方向校验解码器 `isSizeSupported(w, h)`，修复旧款 Sony MTK 电视硬解被 Media3 倒转放行 `1080×1920` 竖屏导致画面横向分裂双屏的问题（#1030）。修复 Android TV 误切「触屏模式」后二级选择弹窗遥控器焦点卡死在底层列表无法切回 TV 模式的 Bug（#1029）。修复 B 站首页空 cursor 刷新重置 `fresh_idx` 导致反复刷出重复视频的问题（#1034）。同步隔离 `mp4_opus` 构建标签保持 iOS / Android 内核零桌面依赖，并内置小红书 `v0.2.5` 与微信读书 `v0.2.5` 最新修复（#1023 #1051）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.4/mydouyin-ios-0.4.4-unsigned.ipa",
+          "size": 19406503,
+          "minOSVersion": "17.0"
         }
       ]
     },
@@ -3539,14 +3589,25 @@
   "news": [
     {
       "appID": "com.sngx.getipa",
-      "title": "Getipa 1.4.4 · 19 Dec 2026",
-      "identifier": "Getipa-release-v1.4.4",
-      "caption": "Getipa 1.4.4 is available.",
-      "date": "2026-12-19T04:22:26Z",
+      "title": "Getipa 1.4.7 · 19 Dec 2026",
+      "identifier": "Getipa-release-v1.4.7",
+      "caption": "Getipa 1.4.7 is available.",
+      "date": "2026-12-19T07:23:27Z",
       "tintColor": "#7030E0",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp",
       "notify": true,
-      "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.4.4"
+      "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.4.7"
+    },
+    {
+      "appID": "app.altriayu.jellume",
+      "title": "Jellume 1.29.2 · 19 Dec 2026",
+      "identifier": "Jellume-release-direct-v1.29.2+153-g471720fb8cb0",
+      "caption": "Jellume 1.29.2 is available.",
+      "date": "2026-12-19T07:14:02Z",
+      "tintColor": "#D0E0F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.29.2+153-g471720fb8cb0"
     },
     {
       "appID": "me.rrmm.douduo",
@@ -3615,17 +3676,6 @@
       "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.75"
     },
     {
-      "appID": "app.altriayu.jellume",
-      "title": "Jellume 1.29.0 · 18 Dec 2026",
-      "identifier": "Jellume-release-direct-v1.29.0+151-g214e5e9854d6",
-      "caption": "Jellume 1.29.0 is available.",
-      "date": "2026-12-18T16:55:44Z",
-      "tintColor": "#D0E0F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.29.0+151-g214e5e9854d6"
-    },
-    {
       "appID": "com.kdt.livecontainer",
       "title": "LiveContainer+SideStore 3.8.16 · 18 Dec 2026",
       "identifier": "LiveContainer+SideStore-release-nightly",
@@ -3670,6 +3720,17 @@
       "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.6"
     },
     {
+      "appID": "dev.margbug.mydouyin.ios",
+      "title": "MyDouyin 0.4.4 · 18 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.4",
+      "caption": "MyDouyin 0.4.4 is available.",
+      "date": "2026-12-18T12:24:58Z",
+      "tintColor": "#25F4EE",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.4"
+    },
+    {
       "appID": "dev.huichen.atlas",
       "title": "Account Atlas 3.0.1 · 18 Dec 2026",
       "identifier": "Account Atlas-release-v3.0.1",
@@ -3679,6 +3740,17 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
       "notify": true,
       "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v3.0.1"
+    },
+    {
+      "appID": "com.antunes.app",
+      "title": "Antunes 4.3 · 18 Dec 2026",
+      "identifier": "Antunes-release-4.3",
+      "caption": "Antunes 4.3 is available.",
+      "date": "2026-12-18T08:12:56Z",
+      "tintColor": "#222222",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.3"
     },
     {
       "appID": "me.rrmm.hongguo",
