@@ -347,11 +347,11 @@ Orca（智能体开发环境）的 iPhone 客户端——与智能体对话、�
 ### <img src="apps/Pikapika/icon.webp" alt="Pikapika icon" width="24" align="top"> <a href="https://github.com/ComicSparks/pikapika">Pikapika</a>
 适用于 iOS 等多平台的无广告哔咔漫画客户端 — 支持跨平台浏览、下载哔咔漫画，并在设备间导入和导出下载内容。
 
-### <img src="apps/PiliPlus/icon.webp" alt="PiliPlus icon" width="24" align="top"> <a href="https://github.com/bggRGjQaUbCoE/PiliPlus">PiliPlus</a>
-使用Flutter开发的BiliBili第三方客户端。
-
 ### <img src="apps/PiliNara/icon.webp" alt="PiliNara icon" width="24" align="top"> <a href="https://github.com/Starfallan/PiliNara">PiliNara</a>
 基于 PiliPlus 的第三方 Fork，加入个人定制改动 — 支持导入和导出 PiliPlus 的设置与数据。
+
+### <img src="apps/PiliPlus/icon.webp" alt="PiliPlus icon" width="24" align="top"> <a href="https://github.com/bggRGjQaUbCoE/PiliPlus">PiliPlus</a>
+使用Flutter开发的BiliBili第三方客户端。
 
 ### <img src="apps/PhotosBackup/icon.webp" alt="Photos Backup icon" width="24" align="top"> <a href="https://github.com/g8row/PhotosBackup">Photos Backup</a>
 设备端 Google Photos 备份——无需电脑伴侣，直接从 iPhone 备份选定的照片、视频和相册到 Google Photos。
