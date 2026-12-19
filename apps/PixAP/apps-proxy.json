@@ -26,11 +26,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.4.1",
-          "date": "2026-12-14T13:43:36Z",
-          "localizedDescription": "## 简体中文\n\n> 如需订阅 SideStore / AltStore 等软件源，可在[项目首页](https://github.com/Duke486/PixAP)一键订阅。\n\n小版本修复与流畅度优化。\n\n- 修复历史记录收藏状态在重启或刷新后可能不同步的问题，并完善多账号切换隔离。\n- 修复从历史记录等入口进入作品详情页时偶尔不在页顶的问题。\n- 优化网络请求、动图播放与图片加载的稳定性及整体流畅度。\n\n### 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n\n---\n\n## English\n\n> Want to subscribe via SideStore, AltStore, or other sources? One-click subscribe from the [project homepage](https://github.com/Duke486/PixAP).\n\nSmall bug fixes and smoothness improvements.\n\n- Fixed history bookmark states occasionally going out of sync after restarts or refreshes, with stricter multi-account isolation.\n- Fixed artwork detail pages occasionally not starting at the top when opened from History and other feeds.\n- Improved stability and overall responsiveness across networking, animated artwork playback, and image loading.\n\n### Installation\n\n`PixAP-iOS.ipa` works on iPhone and iPad (requires iOS / iPadOS 26.0+). Sign and sideload with your preferred tool, and verify with `PixAP-iOS.sha256`.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Duke486/PixAP/releases/download/v2.4.1/PixAP-iOS.ipa",
-          "size": 16942510,
+          "version": "2.4.3",
+          "date": "2026-12-19T17:08:53Z",
+          "localizedDescription": "## 简体中文\n\n> 如需订阅 SideStore / AltStore 等软件源，可在[项目首页](https://github.com/Duke486/PixAP)一键订阅。\n\n体验优化与问题修复。\n\n- 优化收藏状态同步，详情页与各列表之间即时更新。\n- 首页顶部新增状态栏渐进模糊，偏好设置新增「图片避让状态栏」开关。\n- 支持长按作品爱心直接私密收藏，并新增「长按作品直接下载」开关。\n- 速览、画师主页、漫画、历史、小说与排行榜支持左右滑动切换子页。\n- 保存图片默认写入作品信息（可在偏好设置自定义并拖动排序），并重新梳理了偏好设置分组。\n- 修复任务进度页文字对比度偏低的问题。\n\n### 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n\n---\n\n## English\n\n> Want to subscribe via SideStore, AltStore, or other sources? One-click subscribe from the [project homepage](https://github.com/Duke486/PixAP).\n\nUsability refinements and bug fixes.\n\n- Improved bookmark sync so changes stay consistent across detail views and all feeds.\n- Added a subtle top status-bar blur on Home and a new \"Avoid Status Bar\" layout toggle.\n- Added long-press heart for private bookmarking and an optional \"Long-Press to Download\" toggle.\n- Added horizontal swipe switching across primary sub-tabs (Quick View, Artist, Manga, History, Novels, and Ranking).\n- Saving images now embeds artwork info by default (customizable with drag-to-reorder tags) alongside a cleaner Preferences layout.\n- Improved text contrast on the Download Jobs screen.\n\n### Installation\n\n`PixAP-iOS.ipa` works on iPhone and iPad (requires iOS / iPadOS 26.0+). Sign and sideload with your preferred tool, and verify with `PixAP-iOS.sha256`.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Duke486/PixAP/releases/download/v2.4.3/PixAP-iOS.ipa",
+          "size": 17129605,
           "minOSVersion": "26.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 2.4.1 · 14 Dec 2026",
-      "identifier": "PixAP-release-v2.4.1",
-      "caption": "PixAP 2.4.1 is available.",
-      "date": "2026-12-14T13:43:36Z",
+      "title": "PixAP 2.4.3 · 19 Dec 2026",
+      "identifier": "PixAP-release-v2.4.3",
+      "caption": "PixAP 2.4.3 is available.",
+      "date": "2026-12-19T17:08:53Z",
       "tintColor": "#42A5F5",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.4.1"
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.4.3"
     }
   ]
 }
