@@ -350,6 +350,9 @@ Ad-free Bika manga client for iOS and other platforms — browse, download and t
 ### <img src="apps/PiliPlus/icon.webp" alt="PiliPlus icon" width="24" align="top"> <a href="https://github.com/bggRGjQaUbCoE/PiliPlus">PiliPlus</a>
 使用Flutter开发的BiliBili第三方客户端。
 
+### <img src="apps/PiliNara/icon.webp" alt="PiliNara icon" width="24" align="top"> <a href="https://github.com/Starfallan/PiliNara">PiliNara</a>
+基于 PiliPlus 的第三方 Fork，加入个人定制改动 — 支持导入和导出 PiliPlus 的设置与数据。
+
 ### <img src="apps/PhotosBackup/icon.webp" alt="Photos Backup icon" width="24" align="top"> <a href="https://github.com/g8row/PhotosBackup">Photos Backup</a>
 On-device Google Photos backup — back up selected photos, videos, and albums from your iPhone without a desktop companion.
 
