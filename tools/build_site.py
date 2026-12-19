@@ -976,9 +976,10 @@ def build_web_catalog(source: dict) -> tuple[dict, dict[str, dict]]:
         if detail_url in details:
             raise SystemExit(f"error: duplicate bundle identifier {bundle_id!r}")
         screenshots = app.get("screenshots")
+        notes = latest.get("localizedDescription") or ""
         detail = {
             "screenshots": screenshots if isinstance(screenshots, list) else [],
-            "notes": latest.get("localizedDescription") or "",
+            "notes": notes,
         }
         card = {
             key: app[key]
@@ -994,6 +995,12 @@ def build_web_catalog(source: dict) -> tuple[dict, dict[str, dict]]:
             )
             if key in app
         }
+        card["screenshotCount"] = len(screenshots) if isinstance(screenshots, list) else 0
+        card["notesLength"] = (
+            len(notes)
+            if notes and notes not in (app.get("localizedDescription"), app.get("subtitle"))
+            else 0
+        )
         card["versions"] = [
             {
                 key: latest[key]

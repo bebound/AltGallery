@@ -990,9 +990,29 @@
   // loading: the strip's overflow is not known until the shots have laid out.
   let shotsSync = null;
 
+  function notesPlaceholder(app) {
+    const length = Math.max(0, Number(app.notesLength) || 0);
+    if (!length) return null;
+    // The sheet is hidden when this skeleton is first built, so estimate the
+    // text width from the viewport rather than measuring its zero-width box.
+    const padding = Math.max(22, Math.min(36, window.innerWidth * 0.032));
+    const contentWidth = Math.max(0, window.innerWidth - padding * 2);
+    const charsPerLine = Math.max(28, Math.min(68, Math.floor(contentWidth / 7.25)));
+    const lineCount = Math.max(2, Math.min(12, Math.ceil(length / charsPerLine)));
+    const lines = Array.from({ length: lineCount }, () => h("span"));
+    return h(
+      "section",
+      { class: "m-section m-notes m-notes-placeholder" },
+      h("h3", null, t("card.notes"), app.version ? h("span", { text: " · v" + app.version }) : null),
+      h("div", { class: "notes-skeleton", "aria-hidden": "true" }, ...lines)
+    );
+  }
+
   function screenshotsBlock(app) {
     const list = (app.screenshots || []).slice(0, 20);
-    if (!list.length) return null;
+    const pendingCount = app.detailsLoaded ? 0 : Number(app.screenshotCount) || 0;
+    const count = Math.min(20, Math.max(list.length, pendingCount));
+    if (!count) return null;
     // A mouse wheel does not scroll a horizontal box, and macOS draws its
     // overlay scrollbar only once something is already moving, so the strip
     // carries the same arrow pair as the recently-updated rail.
@@ -1025,7 +1045,16 @@
     next.addEventListener("click", () => step(1));
     strip.addEventListener("scroll", sync, { passive: true });
 
-    list.forEach((url, index) => {
+    for (let index = 0; index < count; index += 1) {
+      const url = list[index];
+      if (!url) {
+        // Reserve the screenshot row from catalog metadata while its URLs are
+        // still in the deferred detail JSON.
+        strip.append(
+          h("div", { class: "shot", style: "--shot-i:" + index, "aria-hidden": "true" })
+        );
+        continue;
+      }
       const image = h("img", {
         src: assetURL(url),
         alt: t("card.screenshotAlt", { n: index + 1 }),
@@ -1056,7 +1085,7 @@
       // start.
       if (image.complete && image.naturalWidth) reveal();
       strip.append(shot);
-    });
+    }
 
     sync();
     shotsSync = sync;
@@ -1259,6 +1288,9 @@
           markdown(app.notes)
         )
       );
+    } else if (!app.detailsLoaded) {
+      const placeholder = notesPlaceholder(app);
+      if (placeholder) sections.push(placeholder);
     }
 
     modalBody.replaceChildren(head, modalActions(app), ...sections);
@@ -1441,6 +1473,9 @@
         tint: app.tintColor || "",
         icon,
         detailURL,
+        screenshotCount: detailURL
+          ? Math.max(0, Number(app.screenshotCount) || 0)
+          : (Array.isArray(app.screenshots) ? app.screenshots.length : 0),
         screenshots: detailURL ? [] : (Array.isArray(app.screenshots) ? app.screenshots.slice() : []),
         version: latest.version || "",
         date: latest.date || "",

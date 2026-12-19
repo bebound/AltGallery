@@ -1218,6 +1218,21 @@
       filter: none;
     }
   }
+  .notes-skeleton {
+    display: grid;
+    gap: 0.95em;
+    width: min(100%, 68ch);
+  }
+  .notes-skeleton span {
+    height: 0.65em;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--fg) 10%, var(--surface-2));
+  }
+  .notes-skeleton span:nth-child(4n + 1) { width: 100%; }
+  .notes-skeleton span:nth-child(4n + 2) { width: 88%; }
+  .notes-skeleton span:nth-child(4n + 3) { width: 94%; }
+  .notes-skeleton span:nth-child(4n) { width: 76%; }
+  .notes-skeleton span:last-child { width: 58%; }
   .md { max-width: 68ch; color: var(--soft); font-size: 14.5px; line-height: 1.6; overflow-wrap: anywhere; }
   .md p { margin: 0 0 9px; }
   .md p:last-child { margin-bottom: 0; }
