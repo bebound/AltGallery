@@ -273,11 +273,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "4.4",
-          "date": "2026-12-19T10:54:04Z",
-          "localizedDescription": "Antunes 4.4 主要更新：iOS 新增可全局启用的 Anyu 自建玻璃与磨砂强度调节，搜索栏、长按菜单、弹层和关闭按钮统一玻璃质感；双端横屏播放页焕新为双栏布局，封面边框即可查看并拖动播放进度。iOS 同时支持管理其他已保存账号的歌单、按账号保存搜索历史、关闭系统播放器歌词，自定义音源列表也会在数量较多时折叠收纳。搜索封面匹配、QQ 音乐封面补全、锁屏动态封面准备、竖式底栏识别、触控反馈覆盖、设置记忆与多账号歌单稳定性同步改进。\n\n## 一、新增功能\n\n1. **自建玻璃外观（iOS）**：支持全局启用 Anyu 风格磨砂玻璃并调节磨砂强度；搜索栏、长按操作菜单、弹层和关闭按钮统一适配自建玻璃。\n2. **横屏播放页焕新（iOS / Android）**：采用全新双栏布局，封面边框进度条可直接拖动或点按跳转；支持歌词、评论、待播清单切换、星标收藏及自定义底部按钮，旋转屏幕时保持竖屏面板状态，并支持横屏下滑关闭。\n3. **多账号歌单管理（iOS）**：可直接打开并管理其他已保存账号创建的歌单，支持移除歌单及「我喜欢的音乐」中的歌曲。\n4. **搜索历史（iOS）**：按账号独立保存最近搜索，自动记录并支持单条删除、清空。\n5. **系统播放器歌词开关（iOS）**：可在「设置 → 播放器」关闭锁屏和控制中心歌词，改为显示歌名与歌手。\n6. **自定义音源收纳**：导入 3 个及以上音源时默认折叠，按需展开列表。\n\n## 二、优化与修复\n\n7. **搜索与封面更准确**：优化热搜、歌手、专辑封面的匹配；热搜中的歌手条目改为头像展示且不会误触发播放；QQ 音乐封面缺失时自动补全。\n8. **锁屏动态封面（iOS）**：提前准备 iOS 26 锁屏动态封面预览，减少切歌时封面闪烁。\n9. **竖式底栏（iOS）**：触发按钮显示当前板块图标，支持点按展开、长按切换账号，并修复部分机型横屏误判。\n10. **触控反馈（iOS）**：扩大反馈覆盖范围，横屏控制、歌词点按、封面流、迷你播放条及下载/歌单操作均有触感反馈。\n11. **设置体验（iOS）**：记住设置分组的展开状态与浏览位置。\n12. **多账号歌单稳定性**：修复其他账号歌单缓存、喜欢状态及移除歌曲异常，移除前校验来源与曲目，避免误删或删错。\n\n## 下载\n\n| 平台 | 文件 | 版本 | 系统要求 |\n| --- | --- | --- | --- |\n| Android | `Antunes-4.4.apk` | 4.4（versionCode 44） | Android 10（API 29）及以上 |\n| iOS | `Antunes-4.4.ipa` | 4.4（build 61） | iOS 17 及以上，需自签名安装 |\n\n源码与安装包同在 `4.4` 分支，上一个发布分支是 `4.3`。",
-          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/4.4/Antunes-4.4.ipa",
-          "size": 12488536,
+          "version": "4.5",
+          "date": "2026-12-20T14:45:52Z",
+          "localizedDescription": "Antunes 4.5 主要更新：新增双播放器底栏，主副播放器各自拥有独立歌单，支持同时播放、统一播放与暂停、独立音量调节、音量平衡及主副播放器互换；新增支持原画质导入、静音循环播放和横竖屏分别设置的视频壁纸；Android Auto 车载浏览与播放控制上线，Android 端还新增 Safari 底栏与竖式底栏，五种底栏风格可自由切换；iOS 新增 CarPlay 独立开关，授权版本可开启车载功能。同步优化全局滚动流畅度及设置页、搜索和长歌单的性能，完善横屏播放器的歌词布局、下拉退出与按钮配色，并修复 iOS 自建玻璃与 Android 锁屏播放器的多项问题。\n\n## 一、新增功能\n\n1. **双播放器底栏**：支持独立歌单、同时播放、统一播放与暂停、独立音量调节、音量平衡及主副播放器互换。\n2. **视频壁纸**：支持原画质导入、静音循环播放，横屏与竖屏可分别设置。\n3. **Android Auto**：支持在车载端浏览歌单及播放控制。\n4. **五种底栏风格（Android）**：新增 Safari 底栏与竖式底栏，支持五种底栏风格自由切换。\n5. **本地聚合长按删除**：支持长按删除自建歌单。\n6. **CarPlay 独立开关（iOS）**：新增 CarPlay 独立开关，授权版本可开启车载功能。\n\n## 二、优化与修复\n\n7. **滚动流畅度**：优化全局滚动体验，减少页面切换卡顿、掉帧及动画丢失。\n8. **页面加载与滚动性能**：优化设置页、搜索页及长歌单的加载与滚动性能。\n9. **横屏歌词布局**：横屏播放器歌词固定居左并上下铺满，竖屏歌词设置保持独立、不受影响。\n10. **横屏下拉退出**：恢复横屏播放器顶部下拉退出功能。\n11. **横屏按钮配色**：横屏播放器右上角按钮的选中背景及图标颜色随封面自适应。\n12. **竖式底栏交互**：切换板块后保持展开状态。\n13. **锁屏全屏封面（iOS）**：优化缓存与切歌过渡，减少空白占位。\n14. **锁屏播放器兼容性（Android）**：改善部分设备进度条及播放控制按钮缺失的问题。\n15. **自建玻璃播放器配色（iOS）**：修正播放器底部控件的深浅配色。\n16. **评论区闪烁修复（iOS）**：修复自建玻璃模式下长按评论出现闪烁的问题。\n\n## 下载\n\n| 平台 | 安装包 | 版本 | 要求 |\n| --- | --- | --- | --- |\n| Android | `Antunes-4.5.apk` | 4.5（versionCode 45） | Android 10（API 29）及以上 |\n| iOS | `Antunes-4.5.ipa` | 4.5（build 62） | iOS 17 及以上，需自签名安装 |\n\n源码与安装包同在 `4.5` 分支，上一个发布分支是 `4.4`。",
+          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/4.5/Antunes-4.5.ipa",
+          "size": 12599017,
           "minOSVersion": "16.0"
         }
       ]
@@ -326,11 +326,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.2.5",
-          "date": "2026-12-19T23:44:18Z",
-          "localizedDescription": "```js\r\n\r\n1.解决：解决几处已知问题\r\n\r\n```",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.5/APP_3.2.5.ipa",
-          "size": 70327636,
+          "version": "3.2.6",
+          "date": "2026-12-20T14:50:23Z",
+          "localizedDescription": "```js\r\n\r\n1.解决：解决几处已知问题\r\n2.新增：TF页-更多“历史版本” 【使用IDA pro 分析了一下 Mac版的TestFlight，找了找需要的东西。初步实现功能，功能还需要完善】\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/efc2dad1-3986-40ce-b1fd-9ab0003da886\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/5c67a4a2-b625-4d68-9eb5-cfbb3db4c90e\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/19937666-849c-4aa1-9013-e626bd7941a8\" />",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.6/APP_3.2.6.ipa",
+          "size": 70396121,
           "minOSVersion": "16.4"
         }
       ]
@@ -633,7 +633,7 @@
         {
           "version": "1.2.0",
           "date": "2026-12-15T07:00:37Z",
-          "localizedDescription": "## CarWithin iOS 1.2.0（28）\n\n- 新增副屏纯地图。停止投屏后，在「设置 → CarPlay → 画面」下方打开开关。手机保留完整 CarPlay，外接屏优先显示导航地图。等待地图或副屏断开时显示主屏，触控请在手机上操作。\n- BMS 悬浮窗新增竖版和「九号右下角」快捷布局。浏览器纯地图和原本支持电池卡片的仪表也能显示电池数据。\n- 改善九号 4.3 寸、5 寸和 7 寸的画面恢复与传输稳定性，优化极核 AE6 Pro 内存管理。本田 NS125LA 出画后可手动恢复仪表投屏页。\n- 新增达锂、天邦达只读实验档，改善陆行电量计断线重连。调整 iOS 16 本机 CarPlay 对时。\n\n### 使用提示\n\n- 所有外接投屏预设共用一个开关，默认关闭。只在手机上使用 CarPlay 时仍显示完整主屏。\n- 浏览器测试版已用苹果地图和高德地图验证。仪表能否出画取决于车机和导航应用，尚未逐车型实测。\n- 需要电池数据时，在「设置 → 电池与 BMS」开启读取和悬浮窗，再进入「BMS 卡片显示」调整布局。仅开启实时活动不会把电池卡片投到地图上。\n\n适用 iOS / iPadOS 16.0 及以上。下载 `CarWithin-1.2.0-unsigned.ipa` 后自行签名。覆盖安装请沿用原 Bundle ID 和兼容签名。\n\n## English\n\n- To show the navigation map on the external screen, stop projection and turn on Map only on secondary display below Display in CarPlay settings. The phone keeps the full touch interface. The main screen appears while waiting for the map or after the secondary stream disconnects.\n- BMS adds a vertical layout and a Ninebot bottom-right shortcut. The map can show battery data in the browser and on dashboards that already support the overlay.\n- Improved video recovery and streaming on 4.3, 5 and 7 inch Ninebot displays and memory use on ZEEHO AE6 Pro. Honda NS125LA users can restore the projection page manually.\n- Added experimental read-only Daly / 100Balance and TianPower profiles, improved LuXing reconnection and adjusted local CarPlay clock sync on iOS 16.\n\nApple Maps and Amap were tested in the browser. Individual dashboard models still need testing. Enable both BMS and its overlay to see battery data. Requires iOS or iPadOS 16.0 or later. Sign the IPA before installing, keeping the previous bundle ID and compatible signing credentials when updating.",
+          "localizedDescription": "## CarWithin iOS 1.2.0（28）\r\n\r\n- 新增副屏纯地图。停止投屏后，在「设置 → CarPlay → 画面」下方打开开关。手机保留完整 CarPlay，外接屏优先显示导航地图。等待地图或副屏断开时显示主屏，触控请在手机上操作。\r\n- BMS 悬浮窗新增竖版和「九号右下角」快捷布局。浏览器纯地图和原本支持电池卡片的仪表也能显示电池数据。\r\n- 改善九号 4.3 寸、5 寸和 7 寸的画面恢复与传输稳定性，优化极核 AE6 Pro 内存管理。本田 NS125LA 出画后可手动恢复仪表投屏页。\r\n- 新增达锂、天邦达只读实验档，改善陆行电量计断线重连。调整 iOS 16 本机 CarPlay 对时。\r\n\r\n### 使用提示\r\n\r\n- 所有外接投屏预设共用一个开关，默认关闭。只在手机上使用 CarPlay 时仍显示完整主屏。\r\n- 浏览器测试版已用苹果地图和高德地图验证。仪表能否出画取决于车机和导航应用，尚未逐车型实测。\r\n- 需要电池数据时，在「设置 → 电池与 BMS」开启读取和悬浮窗，再进入「BMS 卡片显示」调整布局。仅开启实时活动不会把电池卡片投到地图上。\r\n\r\n适用 iOS / iPadOS 16.0 及以上。下载 `CarWithin-1.2.0-unsigned.ipa` 后自行签名。覆盖安装请沿用原 Bundle ID 和兼容签名。\r\n\r\n## English\r\n\r\n- To show the navigation map on the external screen, stop projection and turn on Map only on secondary display below Display in CarPlay settings. The phone keeps the full touch interface. The main screen appears while waiting for the map or after the secondary stream disconnects.\r\n- BMS adds a vertical layout and a Ninebot bottom-right shortcut. The map can show battery data in the browser and on dashboards that already support the overlay.\r\n- Improved video recovery and streaming on 4.3, 5 and 7 inch Ninebot displays and memory use on ZEEHO AE6 Pro. Honda NS125LA users can restore the projection page manually.\r\n- Added experimental read-only Daly / 100Balance and TianPower profiles, improved LuXing reconnection and adjusted local CarPlay clock sync on iOS 16.\r\n\r\nApple Maps and Amap were tested in the browser. Individual dashboard models still need testing. Enable both BMS and its overlay to see battery data. Requires iOS or iPadOS 16.0 or later. Sign the IPA before installing, keeping the previous bundle ID and compatible signing credentials when updating.",
           "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.2.0/CarWithin-1.2.0-unsigned.ipa",
           "size": 6662811,
           "minOSVersion": "16.0"
@@ -1228,11 +1228,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.5.6",
-          "date": "2026-12-19T16:45:41Z",
-          "localizedDescription": "Getipa v1.5.6 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
-          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.5.6/Getipa-unsigned.ipa",
-          "size": 3195803,
+          "version": "1.5.7",
+          "date": "2026-12-20T16:22:45Z",
+          "localizedDescription": "Getipa v1.5.7 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
+          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.5.7/Getipa-unsigned.ipa",
+          "size": 3251108,
           "minOSVersion": "16.0"
         }
       ]
@@ -2214,11 +2214,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.6",
-          "date": "2026-12-19T17:53:46Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.6-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.6-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android 0.4.5 紧急修复与红果 / 抖音播放体验大升级** 紧急修复 Android 0.4.5「检查更新 / 内核桥接状态 / 重置内核连接」漏带本机内核 token 导致报错异常的问题（#1103 #1123）。**红果短剧** 自动连播、选集切换与按键切集恢复原地无缝切换（仅手动上下拖动触发跟手滑页动画，不再闪封面，#1121）；「设置 → 界面显隐与防烧屏」新增播放页隐藏系统状态栏、按钮/时间/进度条透明度调节与进度条配色自定义（#1120）；新增红果控制栏 2.5 秒无操作自动隐藏开关（#1118）；抬高短视频/红果进度条与时间同行避开系统底部手势区、隐藏控制栏时收窄为细进度条（#1124）；短视频流、喜马拉雅音频页及长视频播放页新增触屏「锁屏防误触」（含返回键拦截，#1119）；平板红果刷剧新增 `第 N/M 季` / 评分 / 追剧胶囊，详情页并行提速并降低已看短剧推荐权重（#1122）。**抖音** 在「暂停手势」下独立拆出「双击点赞」开关，关闭后恢复「双击暂停」行为（#1095）；抖音推荐页新增「推荐画幅」筛选（不限 / 仅竖屏 / 仅横屏，带 30 条连续跳过熔断，#1101）。\n- **观看记录增强、小红书 / 微信读书 / B 站与夸克直链续播修复** 手机端「观看记录」展示上限由 60 条提升至 **500 条**，并新增按平台芯片筛选（#1116 #1117）。修复 Android **小红书** 点击图文笔记误走 `/api/v1/play` 报 502（改为直入图文笔记浏览页）及「视频」页为空的问题（#1100）；修复 **微信读书** 目录章节 ID 含 `token|` 前缀导致随意点章跳转失败，并补齐带图章节正文的等比图片渲染（#1104）。修复 Android 手机/平板 **B 站** 从合集切集后分 P 选集丢失的问题（合集与分 P 现独立保留切换，#1128 #1129）。修复 Android TV / 手机播放 **夸克等影视（MyTV / TVBox）** 源快进快退后本机代理透传空 206 触发 `ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED` 及长播中途直链过期报 `ERROR_CODE_IO_BAD_HTTP_STATUS` 的问题：本机代理拦截异常空响应并返回 502，已起播中途失效自动按原进度重解析一次直链续播，手动重试亦重新解析新直链（#1127）。\n- **iOS 默认启动页、聚合直播强化、跨端文件同步与系统版本说明** **iOS / iPadOS** 新增默认启动平台与各模式默认启动标签页设置并修复旧版忽略已选默认平台的问题（#1112）；iOS **聚合直播（MyLive）** 默认改为 1×1 单路画面、补齐空态引导并支持直接粘贴链接添加主播关注（#1111）；支持桌面端与 iOS 端通过文件导出/导入同步 MyLive 关注列表与红果匿名追剧列表/进度（#1110）；文档明确标注 iOS 侧载包最低系统要求为 **iOS 17.0+**（含 TrollStore，#1099）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.6/mydouyin-ios-0.4.6-unsigned.ipa",
-          "size": 19490253,
+          "version": "0.4.7",
+          "date": "2026-12-20T12:33:54Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.7-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.7-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android TV 搜索中文输入法、空降助手、老电视图标与夸克源断流修复** **TV 版搜索** 升级为支持系统输入法（IME）的真实输入框，可直接使用电视输入法、语音或蓝牙键盘输入中文（方向键聚焦不自动弹软键盘遮挡页面，按确认键、飞鼠点击或键盘直输进入编辑态，返回键先收起输入法，兼容原有 T9 / 全键盘 / 手机推送及 API 22 老电视，#1203）。**B 站空降助手（SponsorBlock）** 正式登陆 Android TV 与手机端（#1140）。修复 **Android TV 夸克等网盘源** 快进快退报 `ERROR_CODE_IO_NETWORK_CONNECTION_FAILED（ProtocolException: unexpected end of stream）`：Go 代理断流自动按断点续发 Range（最多 3 次），TV 播放器对已起播中途断流自动按当前进度重解析续播（每 2 分钟最多 3 次防循环，#1198）。全面排查 Android 6.0 老电视字形表，将右上角搜索图标 `⌕` 及全量 40+ 个老电视缺失符号替换为应用内矢量图标（`Glyph`）或纯文字，根治小米电视等机型豆腐块问题（#1200）。修复 RK3128 等盒子硬解误拦竖屏 1080P 降级 360P（#1150）；新增 TV 抖音清屏隐藏底部进度条开关（#1157）；修复影视片库切换分类侧栏抢焦点（#1162）与展开筛选遥控器焦点跳走（#1166）。\n- **Android 手机 / 平板体验增强与 B 站 / 红果 / WebDAV 修复** 修复手机短视频流「自动连播下一集」不自动切下一条的回归（#1144）；手机 **B 站** 恢复简介自由复制（#1133）、图文动态新增查看评论区（#1134）、双击发现与右上角刷新保留原内容并回到顶部（#1135 #1136）。离线下载页支持一键删除整部剧集文件（#1145）；红果短剧新增关闭切集「第 N 集」提示开关（#1155）；WebDAV 备份同步正式带上影视订阅源（#1143）；同步上线「无痕模式」（#1151）、「进入时刷新」（#1154）及影视隐藏「网盘」页设置（#1152）。\n- **iOS / iPadOS 起播提速与跨端内核修复** **iOS / iPadOS 红果短剧** 点击卡片立即展示播放页并并行化选集与详情拉取，实测起播耗时大幅缩短（Android 同步受益，#1148）；修复 iOS / Android 重启后已安装插件（如央视直播）从首页与聚合直播入口消失的问题（#1149）；修复跨端同步红果进度播放仍走本地旧进度（#1156）；内置 **小红书插件** 升级至 `v0.2.8`（修复微信/App 二合一扫码登录并新增 Cookie 导入，#1153）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.7/mydouyin-ios-0.4.7-unsigned.ipa",
+          "size": 19513768,
           "minOSVersion": "17.0"
         }
       ]
@@ -3380,11 +3380,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.9.75",
-          "date": "2026-12-18T17:00:09Z",
-          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.75\n\nApp names and icons now work on the iOS 27.3 release. You can choose how far a search goes, including No Limit, and jump from a result to its folder. Deleting works in folders where only Rename did before. TrollStore users can update straight from the update banner.\n\n## New\n\n- **Search Limit (#114):** the search screen's ••• menu offers **1,000** (as before), **10,000**, **100,000** or **No Limit**. Picking a new limit runs the search again. Largest Files still lists the top 100 but looks through more files. When a search stops at the limit, its message points to this menu.\n- **Show in Folder (#114):** long-press a search result, in List or Icons, and choose **Show in Folder**. Its folder opens, scrolled to the item, with the item highlighted. The menu also offers Share and Copy Path.\n- **Update with TrollStore:** if you installed WQFiles-trollstore.tipa with TrollStore, tapping the update banner asks how to get the new version:\n  - **Install with TrollStore** hands the release's .tipa to TrollStore. This needs **URL Scheme** turned on in TrollStore's settings; otherwise iOS opens the Magnifier app.\n  - **Download in Browser** saves the .tipa so you can open it in TrollStore.\n  \n  On TrollStore Lite, the banner downloads the .tipa. Other installs still open the release page; SideStore and AltStore users who added the source get the update there.\n- **Tap a tab again to scroll up:** on a tab's start screen, tapping its tab again scrolls to the top, as in Apple's apps.\n\n## Fixed\n\n- **iOS 27.3 release:** iOS 27.3 (24C69) stores app records in a new layout. Apps showed no names, install state or icons, and folders under Data showed only their UUIDs. WQ Files now reads the new layout.\n- **Delete failed where Rename worked:** on iOS 27, deleting some files, for example under /private/var/mobile/Library, failed with \"Operation not permitted\" even though hotd0g could open the folder. Delete now requests access to the folder and tries again, as Rename and Move already did. This includes files inside a folder that is being deleted.\n- **App icons missing in the app switcher:** after WQ Files went to the background, its preview in the app switcher showed gray tiles, and the icons in Apps took a moment to reappear. Icons now stay loaded until iOS runs low on memory.\n- **Apps menu jumped during a scan (#114):** while Apps measured sizes, an app's menu could jump as rows were re-sorted. It now stays at the row you tapped.\n- **Gap above the Apps list:** on iOS 26 and 27, the line above the list was drawn as a band that covered the device line and left a blank gap, with no app count after a scan. It now sits right below the device line and scrolls with the list, as in the Cache Cleaner.\n- **Quick Check jumped at launch:** during the access check at launch, the Quick Check card briefly took two lines and resized. Its title now stays the same, and the arrow turns while it checks (iOS 18+).\n\n## Translations\n\n- Everything new is translated in every language.\n\n## Credit\n\njasonhe54 found why Delete failed where Rename worked and sent the fix ([#117](https://github.com/kolbicz/WQFiles/pull/117)). Bionicblood asked for the Search Limit and tested it ([#114](https://github.com/kolbicz/WQFiles/issues/114)).\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.75/WQFiles.ipa",
-          "size": 4056626,
+          "version": "0.9.80",
+          "date": "2026-12-20T15:32:46Z",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.80\n\nWindows let you keep several folders open and switch between them. Thumbnails load more reliably. SQLite databases now keep their -wal when you copy, delete, import or restore them, so rows don't go missing. Counts read correctly in every language. This version also has many smaller fixes from a full code review.\n\n## New\n\n- **Windows (#121):** keep several places open at once, like windows in Filza or tabs in Safari.\n  - **Opening:** touch and hold a folder, a container on Home, a Favorite or an app's container in Apps, and choose **Open in New Window**. Or tap **+** in the switcher to copy the window you're in, with all its tabs.\n  - **Switching:** the **Windows** button, always at the top left, shows how many windows are open. Tap it on any tab to see a card for each window, with a preview of where you left it, then tap one to switch.\n  - **Each window has its own tabs:** Home, Apps, Clean and Backups. A window remembers the tab you were on and what you opened in each one, so one window can be in Cache Cleaner while another is in an app's folder.\n  - **Closing:** use **×** on a card, or **Close Other Windows** in the ••• menu. Closing the last window takes you back to Home.\n  - **Limit:** up to 12 windows.\n  - **Restore Windows:** turn it on in Settings to get every window back after a relaunch. If a folder is gone, its window opens at the nearest folder that's still there. When it's off, only the window in front comes back, if **Reopen Last Folder** is on. After the update, the folder **Reopen Last Folder** remembered opens in the first window.\n  - **Language and text size:** places like App Data and App Backups are named in the language you use now, even in windows saved before you changed it. The window cards follow your text size.\n  - **Unsaved changes:** a window with unsaved changes asks before it closes.\n  - **Availability:** windows are in the new design only.\n- **Favorites order (#123):** tap **Edit** in the Favorites list, or **Edit Order…** in the Favorites ••• menu on Home, and drag a Favorite to its place.\n- **Plural forms:** item counts, selections, Delete, Move and Copy questions and app counts use the correct plural in 32 languages, following the language picked in WQ Files. English no longer says \"1 keys\".\n\n## Improved\n\n- **Thumbnails (#118):**\n  - Pictures just below the first screen often stayed blank although their thumbnail was ready; they now appear as they scroll in.\n  - A file that couldn't be read once is tried again instead of staying without a thumbnail.\n  - A video whose frame can't be made gives up after 8 seconds.\n- **Search:** Stop and the Search Limit take effect inside very large folders. A new search cancels the one under way, and results are sorted without freezing the screen.\n- **SQLite viewer:**\n  - Large tables and long text values open faster and use less memory. **Show Whole Value** reads a long value in full.\n  - **Stop** and leaving the screen end a slow query, and a stopped page keeps the rows already shown.\n- **Faster in large folders:** sorting, filters, thumbnails and App Store icon caches all do less work.\n- **App Store requests:** they no longer wait forever and are cancelled when you change your search in the icon picker.\n\n## Fixed\n\n- **Minimal theme:** Favorites are rows like Containers and Tools, not orange pills.\n- **SQLite databases and their -wal:** a database's newest rows can still be in its -wal file. These actions now keep them together:\n  - **Copy and Duplicate** copy the rows still in the -wal, or refuse with a reason.\n  - **Delete** puts the database and its -wal, -journal and -shm into Recently Deleted together, and restores them together. If any of them can't be saved there, nothing is deleted.\n  - **Import** won't place a database beside a -wal left from another one. Importing a single file picks a free name instead; other ways of importing refuse with the reason.\n  - **Replace** and **File Backups restore** keep a database and its -wal in one backup, so undoing brings back the rows that were only in the -wal.\n  - **Restore** checks the whole set first and puts everything back if a step fails.\n- **Crash in hotd0g Local Setup (#122):** some signing tools force folder pickers to make a copy. iOS then refused the folder picker and WQ Files crashed. It now explains what to change instead.\n- **Unsaved edits:** these used to throw away unsaved changes. Now they ask first, as Back and Home do:\n  - swiping the Settings sheet down\n  - the full-screen back swipe on iOS 26\n  - switching design\n- **Cache Cleaner:**\n  - A custom folder inside Library/Caches, tmp or another custom folder is refused, with the reason. Overlapping folders added before are counted once.\n  - A removed target is no longer cleaned.\n  - Apps in **Excluded Apps** are skipped by the **Clean All App Caches** shortcut.\n  - Turning **Select Automatically** off also unselects the target, in every Cache Cleaner window.\n- **Backups and restores:**\n  - Saved to disk in a way that survives a sudden restart.\n  - A backup that fails its check no longer marks the app as backed up.\n  - A backup path too long to be opened again is refused.\n  - An empty backup is shown as not valid, with the reason, and doesn't mark the app as backed up.\n  - **Compare** stops right away when you tap Stop, even on large files.\n  - **App restore:** a restore that finished is no longer undone when saving its recovery note to disk could not be confirmed. The data from before stays in Backups until the next launch.\n- **Access Route:** where hotd0g is the only route (iOS 15 to 18, iOS 27.3+, or no App Group), Troubleshooting just says \"hotd0g\" instead of offering a choice that does nothing.\n- **iOS 15 to 17:** Settings and the startup check no longer ask for a hotd0g carrier folder, which those versions don't need.\n- **hotd0g:**\n  - Checks, listings and access requests share one connection attempt instead of each starting their own.\n  - Requests no longer stall behind a slow one.\n  - Settings shows \"Not checked yet\" until the carrier search has run.\n- **Themes:** importing a theme whose name matches another theme's file no longer overwrites it.\n- **File viewer:** text that only looks like a plist stays editable text.\n- **Wi-Fi sharing:** the password lockout counts each address separately.\n- **Shortcuts:**\n  - **Get File** and **List Folder** stay out of WQ Files' own Library.\n  - **Back Up App Data** and **Back Up App Group** also need the Read switch.\n- **SQLite viewer:** leaving the viewer just as a slow query started could crash WQ Files.\n- **Preparing stuck on screen:** opening media from a folder with an active search no longer leaves \"Preparing\" up for good.\n- **Delete during a search:** deleting a folder from search results asks its question instead of doing nothing.\n- **Smaller fixes:** many other small fixes to the file core, ZIP export, the Inspector, the update check, App names and the icon picker.\n\n## Translations\n\n- Everything new is translated in every language.\n- Serbian is in Latin script throughout.\n- Croatian and Serbian list iOS 15 again.\n- German grammar and terms are corrected.\n- Some messages that were still in English are now translated: Restore, Cache Cleaner and file viewer.\n\n## Credit\n\n001-001haha asked to reorder Favorites ([#123](https://github.com/kolbicz/WQFiles/issues/123)). Bionicblood asked for windows ([#121](https://github.com/kolbicz/WQFiles/issues/121)) and reported the thumbnail problems ([#118](https://github.com/kolbicz/WQFiles/issues/118)). godlyshart reported the hotd0g Local Setup crash ([#122](https://github.com/kolbicz/WQFiles/issues/122)).\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.80/WQFiles.ipa",
+          "size": 4250537,
           "minOSVersion": "26.0"
         }
       ]
@@ -3620,6 +3620,61 @@
   ],
   "news": [
     {
+      "appID": "com.sngx.getipa",
+      "title": "Getipa 1.5.7 · 20 Dec 2026",
+      "identifier": "Getipa-release-v1.5.7",
+      "caption": "Getipa 1.5.7 is available.",
+      "date": "2026-12-20T16:22:45Z",
+      "tintColor": "#7030E0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.5.7"
+    },
+    {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.80 · 20 Dec 2026",
+      "identifier": "WQ Files-release-v0.9.80",
+      "caption": "WQ Files 0.9.80 is available.",
+      "date": "2026-12-20T15:32:46Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.80"
+    },
+    {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.2.6 · 20 Dec 2026",
+      "identifier": "APP-release-3.2.6",
+      "caption": "APP 3.2.6 is available.",
+      "date": "2026-12-20T14:50:23Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.2.6"
+    },
+    {
+      "appID": "com.antunes.app",
+      "title": "Antunes 4.5 · 20 Dec 2026",
+      "identifier": "Antunes-release-4.5",
+      "caption": "Antunes 4.5 is available.",
+      "date": "2026-12-20T14:45:52Z",
+      "tintColor": "#222222",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.5"
+    },
+    {
+      "appID": "dev.margbug.mydouyin.ios",
+      "title": "MyDouyin 0.4.7 · 20 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.7",
+      "caption": "MyDouyin 0.4.7 is available.",
+      "date": "2026-12-20T12:33:54Z",
+      "tintColor": "#25F4EE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.7"
+    },
+    {
       "appID": "com.armsx2.ios",
       "title": "ARMSX2 2.7.0-nightly.20261220.1041 · 20 Dec 2026",
       "identifier": "ARMSX2-release-nightly-20261220",
@@ -3686,28 +3741,6 @@
       "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4+0"
     },
     {
-      "appID": "com.pxx917144686.App",
-      "title": "APP 3.2.5 · 19 Dec 2026",
-      "identifier": "APP-release-3.2.5",
-      "caption": "APP 3.2.5 is available.",
-      "date": "2026-12-19T23:44:18Z",
-      "tintColor": "#50B080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pxx917144686/APP/releases/tag/3.2.5"
-    },
-    {
-      "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.6 · 19 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.6",
-      "caption": "MyDouyin 0.4.6 is available.",
-      "date": "2026-12-19T17:53:46Z",
-      "tintColor": "#25F4EE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.6"
-    },
-    {
       "appID": "com.duke486.pixez.ipad",
       "title": "PixAP 2.4.3 · 19 Dec 2026",
       "identifier": "PixAP-release-v2.4.3",
@@ -3717,17 +3750,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
       "notify": true,
       "url": "https://github.com/Duke486/PixAP/releases/tag/v2.4.3"
-    },
-    {
-      "appID": "com.sngx.getipa",
-      "title": "Getipa 1.5.6 · 19 Dec 2026",
-      "identifier": "Getipa-release-v1.5.6",
-      "caption": "Getipa 1.5.6 is available.",
-      "date": "2026-12-19T16:45:41Z",
-      "tintColor": "#7030E0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.5.6"
     },
     {
       "appID": "app.anich",
@@ -3774,17 +3796,6 @@
       "url": "https://github.com/ComicSparks/pikapika/releases/tag/v1.8.32"
     },
     {
-      "appID": "com.antunes.app",
-      "title": "Antunes 4.4 · 19 Dec 2026",
-      "identifier": "Antunes-release-4.4",
-      "caption": "Antunes 4.4 is available.",
-      "date": "2026-12-19T10:54:04Z",
-      "tintColor": "#222222",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.4"
-    },
-    {
       "appID": "io.github.emupc.EmuPC",
       "title": "EmuPC 2.1.1 · 19 Dec 2026",
       "identifier": "EmuPC-release-v2.1.1",
@@ -3805,17 +3816,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mornye/images/news.webp",
       "notify": true,
       "url": "https://github.com/mornyeapp/Mornye/releases/tag/v5.5.5"
-    },
-    {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.75 · 18 Dec 2026",
-      "identifier": "WQ Files-release-v0.9.75",
-      "caption": "WQ Files 0.9.75 is available.",
-      "date": "2026-12-18T17:00:09Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.75"
     },
     {
       "appID": "com.kdt.livecontainer",

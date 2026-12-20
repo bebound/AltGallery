@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.6",
-          "date": "2026-12-19T17:53:46Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.6-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.6-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android 0.4.5 紧急修复与红果 / 抖音播放体验大升级** 紧急修复 Android 0.4.5「检查更新 / 内核桥接状态 / 重置内核连接」漏带本机内核 token 导致报错异常的问题（#1103 #1123）。**红果短剧** 自动连播、选集切换与按键切集恢复原地无缝切换（仅手动上下拖动触发跟手滑页动画，不再闪封面，#1121）；「设置 → 界面显隐与防烧屏」新增播放页隐藏系统状态栏、按钮/时间/进度条透明度调节与进度条配色自定义（#1120）；新增红果控制栏 2.5 秒无操作自动隐藏开关（#1118）；抬高短视频/红果进度条与时间同行避开系统底部手势区、隐藏控制栏时收窄为细进度条（#1124）；短视频流、喜马拉雅音频页及长视频播放页新增触屏「锁屏防误触」（含返回键拦截，#1119）；平板红果刷剧新增 `第 N/M 季` / 评分 / 追剧胶囊，详情页并行提速并降低已看短剧推荐权重（#1122）。**抖音** 在「暂停手势」下独立拆出「双击点赞」开关，关闭后恢复「双击暂停」行为（#1095）；抖音推荐页新增「推荐画幅」筛选（不限 / 仅竖屏 / 仅横屏，带 30 条连续跳过熔断，#1101）。\n- **观看记录增强、小红书 / 微信读书 / B 站与夸克直链续播修复** 手机端「观看记录」展示上限由 60 条提升至 **500 条**，并新增按平台芯片筛选（#1116 #1117）。修复 Android **小红书** 点击图文笔记误走 `/api/v1/play` 报 502（改为直入图文笔记浏览页）及「视频」页为空的问题（#1100）；修复 **微信读书** 目录章节 ID 含 `token|` 前缀导致随意点章跳转失败，并补齐带图章节正文的等比图片渲染（#1104）。修复 Android 手机/平板 **B 站** 从合集切集后分 P 选集丢失的问题（合集与分 P 现独立保留切换，#1128 #1129）。修复 Android TV / 手机播放 **夸克等影视（MyTV / TVBox）** 源快进快退后本机代理透传空 206 触发 `ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED` 及长播中途直链过期报 `ERROR_CODE_IO_BAD_HTTP_STATUS` 的问题：本机代理拦截异常空响应并返回 502，已起播中途失效自动按原进度重解析一次直链续播，手动重试亦重新解析新直链（#1127）。\n- **iOS 默认启动页、聚合直播强化、跨端文件同步与系统版本说明** **iOS / iPadOS** 新增默认启动平台与各模式默认启动标签页设置并修复旧版忽略已选默认平台的问题（#1112）；iOS **聚合直播（MyLive）** 默认改为 1×1 单路画面、补齐空态引导并支持直接粘贴链接添加主播关注（#1111）；支持桌面端与 iOS 端通过文件导出/导入同步 MyLive 关注列表与红果匿名追剧列表/进度（#1110）；文档明确标注 iOS 侧载包最低系统要求为 **iOS 17.0+**（含 TrollStore，#1099）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.6/mydouyin-ios-0.4.6-unsigned.ipa",
-          "size": 19490253,
+          "version": "0.4.7",
+          "date": "2026-12-20T12:33:54Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.7-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.7-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android TV 搜索中文输入法、空降助手、老电视图标与夸克源断流修复** **TV 版搜索** 升级为支持系统输入法（IME）的真实输入框，可直接使用电视输入法、语音或蓝牙键盘输入中文（方向键聚焦不自动弹软键盘遮挡页面，按确认键、飞鼠点击或键盘直输进入编辑态，返回键先收起输入法，兼容原有 T9 / 全键盘 / 手机推送及 API 22 老电视，#1203）。**B 站空降助手（SponsorBlock）** 正式登陆 Android TV 与手机端（#1140）。修复 **Android TV 夸克等网盘源** 快进快退报 `ERROR_CODE_IO_NETWORK_CONNECTION_FAILED（ProtocolException: unexpected end of stream）`：Go 代理断流自动按断点续发 Range（最多 3 次），TV 播放器对已起播中途断流自动按当前进度重解析续播（每 2 分钟最多 3 次防循环，#1198）。全面排查 Android 6.0 老电视字形表，将右上角搜索图标 `⌕` 及全量 40+ 个老电视缺失符号替换为应用内矢量图标（`Glyph`）或纯文字，根治小米电视等机型豆腐块问题（#1200）。修复 RK3128 等盒子硬解误拦竖屏 1080P 降级 360P（#1150）；新增 TV 抖音清屏隐藏底部进度条开关（#1157）；修复影视片库切换分类侧栏抢焦点（#1162）与展开筛选遥控器焦点跳走（#1166）。\n- **Android 手机 / 平板体验增强与 B 站 / 红果 / WebDAV 修复** 修复手机短视频流「自动连播下一集」不自动切下一条的回归（#1144）；手机 **B 站** 恢复简介自由复制（#1133）、图文动态新增查看评论区（#1134）、双击发现与右上角刷新保留原内容并回到顶部（#1135 #1136）。离线下载页支持一键删除整部剧集文件（#1145）；红果短剧新增关闭切集「第 N 集」提示开关（#1155）；WebDAV 备份同步正式带上影视订阅源（#1143）；同步上线「无痕模式」（#1151）、「进入时刷新」（#1154）及影视隐藏「网盘」页设置（#1152）。\n- **iOS / iPadOS 起播提速与跨端内核修复** **iOS / iPadOS 红果短剧** 点击卡片立即展示播放页并并行化选集与详情拉取，实测起播耗时大幅缩短（Android 同步受益，#1148）；修复 iOS / Android 重启后已安装插件（如央视直播）从首页与聚合直播入口消失的问题（#1149）；修复跨端同步红果进度播放仍走本地旧进度（#1156）；内置 **小红书插件** 升级至 `v0.2.8`（修复微信/App 二合一扫码登录并新增 Cookie 导入，#1153）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.7/mydouyin-ios-0.4.7-unsigned.ipa",
+          "size": 19513768,
           "minOSVersion": "17.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.6 · 19 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.6",
-      "caption": "MyDouyin 0.4.6 is available.",
-      "date": "2026-12-19T17:53:46Z",
+      "title": "MyDouyin 0.4.7 · 20 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.7",
+      "caption": "MyDouyin 0.4.7 is available.",
+      "date": "2026-12-20T12:33:54Z",
       "tintColor": "#25F4EE",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
       "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.6"
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.7"
     }
   ]
 }
