@@ -22,12 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.6.1",
-          "buildVersion": "1",
-          "date": "2026-12-07T09:18:13Z",
-          "localizedDescription": "## 更新内容\n\n- 空降助手：可跳过恰饭、片头等社区标记的片段（在 设置 → 播放设置 开启）\n- 动态详情：可以查看赞和转发\n- 竖屏视频在简介和评论之间切换时，播放器不再忽大忽小\n- 修复历史记录、关注和直播的几处问题\n\n感谢 @checkpoint1112 的反馈（#21）\n\n安装方法见 [README](https://github.com/KaiC5504/BiliFast#-%E5%AE%89%E8%A3%85)",
-          "downloadURL": "https://gh-proxy.com/https://github.com/KaiC5504/BiliFast/releases/download/v1.6.1-1/BiliFast-1.6.1-1.ipa",
-          "size": 19772825,
+          "version": "1.6.2",
+          "date": "2026-12-20T10:01:04Z",
+          "localizedDescription": "## 更新内容\n\n- 播放视频时屏幕不再自动变暗熄灭\n- 修复竖屏视频偶尔进入横屏全屏的问题\n- 横屏全屏的锁屏按钮现在会锁住所有操作，不只是锁定方向\n\n感谢 @checkpoint1112 的反馈（#24）\n\n安装方法见 [README](https://github.com/KaiC5504/BiliFast#-%E5%AE%89%E8%A3%85)",
+          "downloadURL": "https://gh-proxy.com/https://github.com/KaiC5504/BiliFast/releases/download/v1.6.2-1/BiliFast-1.6.2.ipa",
+          "size": 19785700,
           "minOSVersion": "26.0"
         }
       ]
@@ -36,14 +35,14 @@
   "news": [
     {
       "appID": "com.kaichuan.bilifast",
-      "title": "BiliFast 1.6.1 · 07 Dec 2026",
-      "identifier": "BiliFast-release-v1.6.1-1",
-      "caption": "BiliFast 1.6.1 is available.",
-      "date": "2026-12-07T09:18:13Z",
+      "title": "BiliFast 1.6.2 · 20 Dec 2026",
+      "identifier": "BiliFast-release-v1.6.2-1",
+      "caption": "BiliFast 1.6.2 is available.",
+      "date": "2026-12-20T10:01:04Z",
       "tintColor": "#FB7299",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/news.webp",
       "notify": true,
-      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.1-1"
+      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.2-1"
     }
   ]
 }

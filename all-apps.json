@@ -149,7 +149,7 @@
           "version": "1.3",
           "buildVersion": "20",
           "date": "2026-12-15T00:13:32Z",
-          "localizedDescription": "### What's new\r\n- **Profiles**: keep several Androids on one device, each with its own apps, accounts, files and snapshots. Home's Snapshots row is now Profiles. A choice applies at the next start, so Andarium asks to be closed and reopened. Home Screen icons, Shortcuts and Search open apps only in the profile they belong to.\r\n- **Display**: Resolution, Screen area and 120 Hz now sit together under Display on Home (120 Hz moves out of Performance and shows on a ProMotion iPhone or iPad only for resolutions that support it).\r\n- **Performance**: apps open up to 20% faster than in 1.2. With JIT, apps open up to 51% faster than in 1.2, and 32-bit apps run up to 91% faster.\r\n- **Security patch**: Android's security patch level is now November 1, 2026 (1.2: October 1, 2026).\r\n- **Clipboard**: send text you copy on this device to Android's clipboard with one tap.\r\n- **Port forwarding**: reach a server running in Android from this device, or from other devices if you allow it, under Settings > Developer > Port forwarding. Up to 16 TCP or UDP forwards per profile; no Local Network permission is needed.\r\n- **Text to speech**: Android can now speak with this device's voices. Choose \"iOS voices\" in Android's text-to-speech settings (it is not chosen automatically); languages this device has no voice for fall back to Android's built-in engine (eSpeak NG).\r\n- **Apple Pencil**: on iPad, Apple Pencil works in Android as a stylus, with touch, hover, pressure, tilt, squeeze as the barrel button and double tap as the eraser.\r\n- **Spanish (Spain)**: Andarium is now also in Spanish.\r\n- **Screen readers**: Andarium follows the screen reader Android used last, not only TalkBack, and Settings switches it on and off.\r\n- **Text messages**: \"Send text message…\" accepts sender names that use the GSM 7-bit alphabet, up to 11 characters (some symbols, such as €, count as two).\r\n- **JIT** (builds with JIT only): Stats shows whether Android runs on JIT. If you turned JIT on and it is not ready, Andarium asks before it starts without JIT.\r\n- Fixes and improvements:\r\n  - Fixed apps and files added just before iOS closed Andarium sometimes being lost; Android now saves changes within about two seconds, and installs and imports wait for the save to finish\r\n  - Sound no longer restarts after a short stall\r\n  - With JIT: if StikDebug disconnects while JIT is being prepared, Andarium no longer gets stuck, and you can turn JIT on again from Home without relaunching\r\n  - A start that fails for lack of the Increased Memory Limit capability now says so, and \"How to fix\" is its main button\r\n  - Setting up a virtual machine no longer overwrites a folder that already holds virtual machine data; Andarium offers Repair or Erase Virtual Machine instead\r\n\r\nThanks to @jodansi90 for the Spanish translation and to @sahib453 for the first work on switching between Android profiles.\r\n\r\n### Sideloading\r\nYou can sideload the app with [AltStore](https://altstore.io) or [SideStore](https://sidestore.io). Add this source there to get updates:\r\n\r\n```\r\nhttps://raw.githubusercontent.com/imxieyi/Kernarium/main/sideload/source.json\r\n```\r\n\r\nSee the [Sideloading](https://github.com/imxieyi/Kernarium/wiki/Sideloading) page for the steps, the requirements and the memory capabilities.\r\n\r\n### Prebuilt artifacts\r\n- **android-6.18-arm64-4k-20261213-k61867r2-android-arm64.tar.gz**: the accepted Android kernel bundle. Extract it into `.build/kernel/artifacts/`.\r\n- **lineage24-mainline6.18-4k-20261214-los24-r39.tar.gz**: the accepted Android system release.\r\n- **lineage24-mainline6.18-4k-20261214-los24-r39-aot.tar.gz**: the AOT artifact of that release. Extract both anywhere, then run `android/lineage-24/tools/install-release.py --source <dir>/lineage24-mainline6.18-4k-20261214-los24-r39 --aot-artifact <dir>/lineage24-mainline6.18-4k-20261214-los24-r39-aot`.",
+          "localizedDescription": "### What's new\r\n- **Profiles**: keep several Androids on one device, each with its own apps, accounts, files and snapshots. Home's Snapshots row is now Profiles. A choice applies at the next start, so Andarium asks to be closed and reopened. Home Screen icons, Shortcuts and Search open apps only in the profile they belong to.\r\n- **Display**: Resolution, Screen area and 120 Hz now sit together under Display on Home (120 Hz moves out of Performance and shows on a ProMotion iPhone or iPad only for resolutions that support it).\r\n- **Performance**: apps open up to 20% faster than in 1.2. With JIT, apps open up to 51% faster than in 1.2, and 32-bit apps run up to 91% faster.\r\n- **Security patch**: Android's security patch level is now November 1, 2026 (1.2: October 1, 2026).\r\n- **Clipboard**: send text you copy on this device to Android's clipboard with one tap.\r\n- **Port forwarding**: reach a server running in Android from this device, or from other devices if you allow it, under Settings > Developer > Port forwarding. Up to 16 TCP or UDP forwards per profile; no Local Network permission is needed.\r\n- **Text to speech**: Android can now speak with this device's voices. Choose \"iOS voices\" in Android's text-to-speech settings (it is not chosen automatically); languages this device has no voice for fall back to Android's built-in engine (eSpeak NG).\r\n- **Apple Pencil**: on iPad, Apple Pencil works in Android as a stylus, with touch, hover, pressure, tilt, squeeze as the barrel button and double tap as the eraser.\r\n- **Spanish (Spain)**: Andarium is now also in Spanish.\r\n- **Screen readers**: Andarium follows the screen reader Android used last, not only TalkBack, and Settings switches it on and off.\r\n- **Text messages**: \"Send text message…\" accepts sender names that use the GSM 7-bit alphabet, up to 11 characters (some symbols, such as €, count as two).\r\n- **JIT** (builds with JIT only): Stats shows whether Android runs on JIT. If you turned JIT on and it is not ready, Andarium asks before it starts without JIT.\r\n- Fixes and improvements:\r\n  - Fixed apps and files added just before iOS closed Andarium sometimes being lost; Android now saves changes within about two seconds, and installs and imports wait for the save to finish\r\n  - Sound no longer restarts after a short stall\r\n  - With JIT: if StikDebug disconnects while JIT is being prepared, Andarium no longer gets stuck, and you can turn JIT on again from Home without relaunching\r\n  - A start that fails for lack of the Increased Memory Limit capability now says so, and \"How to fix\" is its main button\r\n  - Setting up a virtual machine no longer overwrites a folder that already holds virtual machine data; Andarium offers Repair or Erase Virtual Machine instead\r\n\r\nThanks to @jodansi90 for the Spanish translation and to @sahib453 for the first work on switching between Android profiles.\r\n\r\n### Sideloading\r\nSee [Andarium's official site](https://kernarium.com/andarium/#install) for the AltStore or SideStore source, install steps and requirements. If you install by hand, the IPA is attached below.\r\n\r\n### Prebuilt artifacts\r\n- **android-6.18-arm64-4k-20261213-k61867r2-android-arm64.tar.gz**: the accepted Android kernel bundle. Extract it into `.build/kernel/artifacts/`.\r\n- **lineage24-mainline6.18-4k-20261214-los24-r39.tar.gz**: the accepted Android system release.\r\n- **lineage24-mainline6.18-4k-20261214-los24-r39-aot.tar.gz**: the AOT artifact of that release. Extract both anywhere, then run `android/lineage-24/tools/install-release.py --source <dir>/lineage24-mainline6.18-4k-20261214-los24-r39 --aot-artifact <dir>/lineage24-mainline6.18-4k-20261214-los24-r39-aot`.",
           "downloadURL": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.3/Andarium-1.3-20.ipa",
           "size": 1274099672,
           "minOSVersion": "26.0"
@@ -376,11 +376,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.6.1-nightly.20261214.0451",
-          "date": "2026-12-14T05:15:01Z",
-          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Android: regenerate the PGO profile on the texture memo, line piece and readback kick spacing\n- GS/VK: price the readback kick's spacing from the kick's cost and the wait per unfinished draw\n- GS/VK: space the readback kick by the last frame's draws, drop its time budget\n- Android: give the Gradle daemon a 6 GB heap\n- GS/TC: a source takes a target's texture only when it shares it\n- GS: a target updated from its dirt leaves the target generation\n- GS: a source joining a page list leaves the page's version\n- Tests: a target moved to the front of its list ends a remembered invalidation by type\n- Tests: the memo's random sequences make two targets of one type at one block\n- GS: texture memo check mode compares every target, not only the remembered one\n- Tests: random sequences of texture cache work find nothing the memo missed\n- Tests: the texture memo's state is written only through its helpers\n- GS: a remembered texture lookup stands only while its source has dropped no blocks\n- GS: the texture cache's writes that a remembered lookup reads go through helpers that move its counters\n- GS: remember a draw's texture lookup and the invalidations after it that find nothing\n- GS/TC: removing a target's sources keeps the draw's own and detaches it\n- GS/TC: a 24-bit target uploaded whole without its alpha keeps its alpha range\n- GS/HW: a new target's preload keeps the target the draw's source was made from\n- GS/HW: the double-buffering invalidation removes the old target, not the draw's\n- GS/Vulkan: set VMA's frame index once a frame, not once a command buffer\n- GS: line-rule quads are no twin base; name LineRule in config dumps\n- GS: AA1 line coverage from the float quotient and one residual\n- GS: carry the line-rule quad's depth unclamped, and clamp it in the pipeline\n- GS: no line-rule quads under a colour ROV\n- GS: keep a line's 2x2 blocks alive for automatic-LOD texture samples\n- GS: give the alpha test's second pass the line rule\n- GS: lines at native resolution as one quad each, lit by the line rule in the pixel program\n- GS: split the line walk's setup from its steps\n- GS: run-program groups in a render pass that has a feedback loop declared\n- GS: the split front refuses AA1 coverage from its own registers before it drains\n- GS/HW: a draw bigger than the target height cache holds for its frame is not a row\n- GS/HW: a draw after a readback, or the first to write depth into an unused depth target, is not a row\n- GS/HW: a freed target leaves the row run\n- GS/HW: the row check counts six things a row skips, each on its own\n- Placement: a state load restarts the full-speed count\n- Placement: nothing moves the prime once the game holds full speed\n- Placement: the prime stays with its standing owner at full speed and goes where the frame waits\n- Placement: the prime's standing owner wins every close call\n- Placement: with the GS split, the prime is given wherever the big class holds the frame threads\n- GS/Metal: port Vulkan's self-priced readback-frame mid-frame kick\n- Counters: a state load keeps the hsync carry of the scanline in progress\n- SPU2: a loaded state keeps each voice's decoded ADPCM block\n- Tests: native scaling's copy of a strip lands where the draw reads it\n- GS/HW: a fractional-scale downscale copy lands where the region is\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261213...2eb73a345576e3519f635f24359491541f23b4e3",
-          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261214/ARMSX2-nightly-20261214-2eb73a3455-iOS-arm64.ipa",
-          "size": 42483616,
+          "version": "2.7.0-nightly.20261220.1041",
+          "date": "2026-12-20T11:08:54Z",
+          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Achievements: fix a crash when a game closes after its last unlock\n- ARM64: Cancel equal VU0 lanes across distinct VSUB operands\n- GameDB: Count new pictures in Budokai Tenkaichi 3 battles\n- GIF: Reclaim path 1 wrap padding once previous programs drain\n- RGB theme: stop rebuilding the whole app every frame\n- Keep the overload decision through retraining and suspend display callbacks\n- Use sustained guest speed to leave FIFO under heavy load\n- Frame generation: Half Precision says it only applies to older DLLs\n- Keep the Android presentation queue while panel timing retrains\n- Frame generation strings in every language\n- Frame generation in the Play build\n- Frame generation: shade generated frames at the real frame's Shader Resolution size\n- Frame generation: LSFG 4's cost without the PC figure\n- Frame generation: say what LSFG 4 is better at and what it costs\n- Licences: DXVK's shader translator, used by frame generation\n- Frame generation: no false half-precision warning on Lossless Scaling 3.3\n- Frame generation: the game's own frame on a turned screen\n- Frame generation: keep the overlay out of the frames it interpolates\n- Frame generation: read every shader at import and say what the file has\n- Frame generation: half precision on by default, as in ARMSX3\n- Frame generation: say under the model row when the DLL has no LSFG 4\n- PerformanceMetrics: Include the floating-point abs declaration\n- Core: Align temporary 128-bit memory operands\n- VMManager: Close the save selector when the fullscreen UI keeps the GS open\n- GameDB: Restore the SCPS-15097 card filter and correct the Meiro King title\n- Qt: Keep the original memory card suffix on rename\n- Memcard: Preserve compact card data across file and folder conversion\n- GS: Validate replacement texture storage and clean up PNG failures\n- GS: Bound row table offsets on wide four-bit uploads\n- Updater: keep the offer's buttons on short screens\n- VIF: Reserve both tail words when gathering split UNPACK data\n- CDVD: Bound byte reads and DMA by the active CD sector\n- Common: Require complete image extensions when selecting a codec\n- CDVD: Discard buffered sectors on backward seeks\n- ARM64: Keep link and coprocessor hazards in the branch delay slot\n- Frame generation: give the release core the DXBC translator\n- Frame generation: LSFG 4\n- GS: frame generation runs before the RetroArch shader chain (#1191)\n- Implemented a number of improvements from EmuCoreX.  Thanks to Sashkinbro for the ideas.\n- GS/HW: Floor TFX output color/alpha\n- GS: Keep the completed movie buffer through temporary display changes\n- iOS: add the settings Android has that iOS was missing\n- iOS: add the Custom aspect ratio and its Custom Ratio slider\n- iOS: add the 21:9, 20:9 and 19.5:9 aspect ratios Android has\n- Run Android and Linux fast-forward at 1x without display pacing\n- iOS: Graphics Capture row in the pause menu\n- iOS: attach a graphics capture and a save state to Report a Problem\n- GS: quiet dump requests, and unpack a dump bundle\n- GameDB: Enable dynamic pacing for Bully, Silent Hill 3, Need for Speed and Ratchet & Clank\n- GameDB: Sakigake Otokojuku fixes\n- GS:HW: Remove the assertion for dual source blend and SW blending flags being used simultaneously.\n- GS:HW: Use feedback for alpha discard for AFAIL_RGB_ONLY even without FB fetch if barriers are already enabled.\n- GS:HW: Fix some debug logging.\n- Qt: Update Base Translation.\n- Android: TV mode moves only to a real TV or monitor, and the handheld's TV screen has Play on this screen\n- Android: PS2 Mode offers an update before its boot, which plays once it is answered\n- Android: the update offer shows the notes' pictures in the regular UI too, and the launch check logs its steps\n- Android: the update check on launch survives TV mode's move to the TV\n- Android: Recently Played's Clear All is on the library selector, and shows an outline only when selected\n- Android: the update prompts are ARMSX2's own overlays, which a controller works\n- Android: PS2 Mode offers an update on a page of its own, with the notes' pictures, as ARMSX3's XMB does\n- Android: PS2 Mode's update offer waits for the boot, and long notices scroll\n- Android: TV mode's switch moves to Settings > App, beside the second-screen panel\n- Android: the quick menu leaves underclocking out where the device cannot do it\n- Android: the quick menu's underclocking moves to Performance, above frame generation; update check once per start\n- Android: Up from anywhere on the library's top row reaches Recently Played, and one outline shows\n- Android: update notes read as text, and PS2 Mode's notices fit the screen\n- Android: Square opens the highlighted setting's full description on a controller\n- Android: Underclocking gets a page of its own, as in ARMSX3\n- Android: TV mode gives a dialog on the TV keyboard focus, so the D-pad moves between its buttons\n- Android: TV mode moves through a dialog on the TV with the D-pad and the left stick\n- Android: TV mode passes the pad to a dialog shown on the TV, Cross to select and Circle to close\n- Android: TV mode, Auto underclocking and the PS button quick menu, from ARMSX3\n- MTVU: Fix deadlock where ring buffer loops before data is read\n- VU: Increase max run cycles for dev builds\n- GameDB: Remove Transformers MTVU disable\n- MTVU: Flush partial packet when filling MTGS buffer\n- GameDB: Removed no longer needed patches\n- IPU: Add proper I/P picture mode handling to VDEC\n- IPU: Correct VDEC DATA output length and negative handling\n- IPU: Handle invalid macroblock modes from misaligned slices\n- Qt: Update Base Translation.\n- GameDB: fixup some game names\n- Qt: Make scroll wheel behavior configurable\n- Qt: Fix missing PS1 Analog Controller icon\n- Qt: Update Base Translation.\n- GS:VK: Add environment variable to disable extensions\n- GS:VK: Disable push descriptor on MoltenVK\n- GS:VK: Make VK_KHR_push_descriptor optional\n- VK: Clean up extension checking\n- GS:HW: With FB fetch do RGB_ONLY 2 pass with color feedback.\n- GS:HW: Refactor pixel shader dual source blend setup.\n- GS/DX12: Make sure debug layer and agility core versions match.\n- Interpreter: Use sqrtf\n- Interpreter: Don't pxFail on unknown ops\n- Core: Fix some UB\n- GameDB: Fix a few misspelled game titles\n- EE-JIT: JALR case where Store/Load COP1-2 instructions could use link reg\n- EE-JIT: Correct pre-sign extended DIV quotient giving bad result\n- VU-INT: RNEXT should advance even if the write is dummy\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261217...30f990c113a763b4582468be832161604edb57e8",
+          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261220/ARMSX2-nightly-20261220-30f990c113-iOS-arm64.ipa",
+          "size": 43185569,
           "minOSVersion": "17.0"
         }
       ]
@@ -480,12 +480,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.6.1",
-          "buildVersion": "1",
-          "date": "2026-12-07T09:18:13Z",
-          "localizedDescription": "## 更新内容\n\n- 空降助手：可跳过恰饭、片头等社区标记的片段（在 设置 → 播放设置 开启）\n- 动态详情：可以查看赞和转发\n- 竖屏视频在简介和评论之间切换时，播放器不再忽大忽小\n- 修复历史记录、关注和直播的几处问题\n\n感谢 @checkpoint1112 的反馈（#21）\n\n安装方法见 [README](https://github.com/KaiC5504/BiliFast#-%E5%AE%89%E8%A3%85)",
-          "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.6.1-1/BiliFast-1.6.1-1.ipa",
-          "size": 19772825,
+          "version": "1.6.2",
+          "date": "2026-12-20T10:01:04Z",
+          "localizedDescription": "## 更新内容\n\n- 播放视频时屏幕不再自动变暗熄灭\n- 修复竖屏视频偶尔进入横屏全屏的问题\n- 横屏全屏的锁屏按钮现在会锁住所有操作，不只是锁定方向\n\n感谢 @checkpoint1112 的反馈（#24）\n\n安装方法见 [README](https://github.com/KaiC5504/BiliFast#-%E5%AE%89%E8%A3%85)",
+          "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.6.2-1/BiliFast-1.6.2.ipa",
+          "size": 19785700,
           "minOSVersion": "26.0"
         }
       ]
@@ -505,12 +504,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.3.3",
-          "buildVersion": "9",
-          "date": "2026-12-18T17:49:28Z",
-          "localizedDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\r\n>\r\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\r\n\r\n**BiliSail 1.3.3+9 · 批量下载、楼中楼排序与多标签播放 ⛵**\r\n\r\n本次汇总自 1.3.3+7 以来的更新。批量下载时，其他分集可自动匹配可用画质和编码。iOS 支持自选下载目录，楼中楼回复可按「最新」或「最热」查看。多标签模式下，播放页现在铺满标签栏下方的空间。\r\n\r\n**📥 下载与离线播放**\r\n\r\n- **批量下载画质与编码** 批量下载投稿、分 P 或剧集时，除了当前选定画质的那一项，其余各项会自动匹配不高于所选画质的最高可用档位，同档优先使用所选编码。例如选了 4K HEVC，另一集只有 4K AV1 和 1080P HEVC 时，会下载 4K AV1。单项下载和当前分集仍按所选画质与编码下载，已有任务沿用原设置。\r\n- **iOS 自定义下载目录** 在「下载 → 下载设置 → 自定义下载目录」中，可通过系统「文件」选取文件夹。更改只对新任务生效。若授权失效，重新选择原文件夹并保存，再刷新列表或重试下载即可。\r\n- **iOS 相册导入提示** 授权后，兼容的合并视频会自动另存到「照片」。如果权限不足、格式不兼容或导入失败，可在「已完成」中查看提示，原文件仍可离线播放。需要保存到相册时，建议选择 H.264 视频和 AAC 音频，合并为 MP4。\r\n\r\n**💬 评论与收藏**\r\n\r\n- **楼中楼排序** 打开评论详情时默认显示最新回复，也可切换到「最热」。切换只刷新当前楼的回复，保留主评论区的排序和阅读位置，也会保留正在回复的对象和草稿。\r\n- **默认收藏夹** 视频还未收藏时，「收藏到」弹窗会预选默认收藏夹，点击「保存」才会提交。已收藏的视频只勾选实际所在的收藏夹。\r\n\r\n**🎬 播放与弹幕**\r\n\r\n- **在线点播** 播放器会根据码率分段加载视频和音频，两条轨道各自从上次读到的位置继续加载，以减少部分线路返回 403 导致的播放失败。直播和本地播放保持原有方式。[反馈 #244](https://github.com/CKopoer/BiliSail/issues/244)\r\n- **Android 小窗弹幕** 修复全屏播放切到系统小窗后，状态栏黑底可能遮住画面顶部和首行弹幕的问题。[反馈 #240](https://github.com/CKopoer/BiliSail/issues/240)\r\n\r\n**🧭 多标签与桌面操作**\r\n\r\n- **多标签播放布局** 打开视频、影视、直播或离线播放等标签时，播放页会隐藏侧栏和页面顶栏，去掉外边距，标题只在标签栏显示。切回首页等浏览标签时，立即恢复原来的侧栏状态和页面尺寸，避免页面短暂缩放。\r\n- **触控板翻页** 在精选和上下滑模式中，双指纵向滑动达到翻页距离就会切换视频，无需等到松手。每次手势最多切换一条，中断惯性滚动时也会停在选中的视频上。\r\n- **macOS 应用图标** 恢复默认哔帆图标的原有大小，备用的粉红小电视 Dock 图标保留原有留白。\r\n\r\n完整更新范围见 [v1.3.3+7 → v1.3.3+9](https://github.com/CKopoer/BiliSail/compare/v1.3.3%2B7...caf24ef7e9081b5eba1c141c6008bf8af8420828)\r\n\r\n国内下载见 [夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\r\n\r\n**📦 构建与安装说明**\r\n\r\n- 源码提交 caf24ef7e9081b5eba1c141c6008bf8af8420828\r\n- 本版使用 Flutter stable。各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/50349720154) 中所列的来源构建产物。\r\n- `BiliSail-1.3.3+9-release-bundle.zip` 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\r\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包，任选一种安装。EXE 内嵌同一 MSI。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任随包提供的 `.cer` 证书。\r\n- Android 复用仓库配置的固定 release keystore。macOS 仅 ad-hoc 签名，未 notarize。\r\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择。打开后将 BiliSail.app 拖到 Applications 安装。\r\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\r\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 `sudo apt install ./BiliSail-1.3.3+9-linux-x64.deb` 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\r\n- 各平台的播放效果仍需实机验收。正式分发前仍需完成签名、资源许可和设备验证。",
-          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.3%2B9/BiliSail-1.3.3%2B9-ios-arm64-unsigned.ipa",
-          "size": 48960715,
+          "version": "1.3.4",
+          "buildVersion": "0",
+          "date": "2026-12-20T03:23:21Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观与显示 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\r\n>\r\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐与过滤 → 推荐来源」选择 **App 推荐**。\r\n\r\n**BiliSail 1.3.4+0 · 设置改版、游客推荐与移动端播放 ⛵**\r\n\r\n本次汇总自 1.3.3+9 以来的更新。设置页新增分类目录，首页、热门、精选和直播可独立启用游客推荐。Android 和 iOS 支持通话中手动静音续播，并可选择与其他应用同时播放。\r\n\r\n**⚙️ 设置与宽屏布局**\r\n\r\n- **设置页改版** 设置按「界面与浏览」「视频与直播」「系统与工具」分组。宽屏并排显示目录和详情，窄屏点开分类后可返回目录。画质与声音、播放界面与手势各有独立入口，原有偏好继续生效。\r\n- **宽屏标签对齐** 首页、动态、直播、搜索结果等页面的分类标签默认靠左，可在「设置 → 导航与布局 → 宽屏顶部标签栏布局」切换为「居中」。「我的」页面将历史记录、稍后再看、收藏和下载标签放在个人资料下方，紧接对应内容。\r\n\r\n**🧭 推荐、直播与消息**\r\n\r\n- **游客推荐** 在「设置 → 推荐与过滤 → 使用游客身份获取推荐」中，可分别切换「首页推荐」「综合热门」「精选与上下滑」和「直播推荐」。四项默认关闭，切换后对应列表从首批重新加载。已登录账号仍可正常互动，综合热门的开关只作用于主列表。\r\n- **直播分区** 宽屏展开直播推荐的分区后，可直接从分组列表选择子分区。展开前后，首行标签与右侧按钮保持对齐。\r\n- **消息未读提醒** 切回已打开的消息页时，会同步头像入口查到的新未读角标。私信列表可更新新会话及未读状态，同时保留已加载的会话和草稿，避免重复发送旧聊天的已读回执。\r\n\r\n**🎬 播放与小窗**\r\n\r\n- **通话中继续观看** Android 和 iOS 上，通话暂停视频或直播后，可以在播放器或支持的媒体控件上手动继续。音频仍被占用时，可静音观看，通话结束后在播放器里点「恢复声音」。直播若暂停较久或已经断流，会先确认房间仍在播，再按原画质和线路偏好重连。[反馈 #250](https://github.com/CKopoer/BiliSail/issues/250)\r\n- **与其他应用同时播放** Android 和 iOS 可在「设置 → 播放与进度」开启「允许与其他应用同时播放」，默认关闭。能否同时出声取决于系统和其他应用，来电时仍会暂停。\r\n- **桌面迷你窗** 沿用普通播放器的「点击」或「动态」控件交互设置，进入和还原迷你窗时保留控件的显示状态。鼠标悬停在控件上时，控件保持可见。\r\n- **iOS 全屏状态栏** 修复进入全屏、旋转或回到前台时，系统时间、电量和信号可能盖住播放器顶部控件的问题。\r\n\r\n完整更新范围：[v1.3.3+9 → v1.3.4+0](https://github.com/CKopoer/BiliSail/compare/v1.3.3%2B9...03442fa662f846993c4dfa1b5a350dc88ea411e5)\r\n\r\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\r\n\r\n**📦 构建与安装说明**\r\n\r\n- 源码提交：03442fa662f846993c4dfa1b5a350dc88ea411e5\r\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/50574040328) 中所列的来源构建产物。\r\n- BiliSail-1.3.4+0-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\r\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\r\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\r\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\r\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\r\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.4+0-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\r\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4%2B0/BiliSail-1.3.4%2B0-ios-arm64-unsigned.ipa",
+          "size": 49005560,
           "minOSVersion": "15.0"
         }
       ]
@@ -878,11 +877,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "3.0.6",
-          "date": "2026-12-19T04:20:14Z",
-          "localizedDescription": "# DouDuo 3.0.6\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 修复\n- 卡死：长时间连续刷视频后越来越卡、最后卡住不动，现在划走的视频会及时释放\n- 卡顿：刷到视频自动出声时偶尔整屏卡住两秒左右\n- 自动续火花：3.0.3 起一直提示「消息发送失败，今日不再尝试」，现在能正常续上\n- 剪贴板：复制了抖音链接回到 App 会直接开播，现在先弹框问要不要播放，同一条只问一次\n- 私信：概念模式下返回键不再挡住右侧状态栏\n\n## 优化\n- 兜底播放器升级到官方 VLCKit 3.7.5\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.0.6/DouDuo-3.0.6-unsigned.ipa",
-          "size": 24494370,
+          "version": "3.1.0",
+          "date": "2026-12-20T07:19:57Z",
+          "localizedDescription": "# DouDuo 3.1.0\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新增功能\n\n### 界面模式\n- 新增「TikTok 概念版」：互动按钮横排到文案下方，四格等宽；直播频道的按钮也排到底部，界面更接近抖音\n- 新增「胶囊靠左」：设置 → 界面打开后，互动按钮列和导航胶囊整列贴到屏幕左缘，标题跟着让位；简洁、极简、默认、概念、TikTok 概念版都支持（经典模式的按钮由系统竖栏绘制，位置不变）\n- 通知 / 我的页、直播间、信息页的按钮列和留白同样跟着换边\n\n### 胶囊与按钮\n- 导航胶囊颜色可选：设置 → 胶囊 → 导航胶囊颜色\n- 默认 / 简洁 / 极简的按钮列：原来的全屏键换成「转发」，铺满收进「更多」\n- 「更多」弹层全模式统一成概念模式同款对话框，尖角指着点的那颗按钮\n- 标题宽度自适应：长标题不再挤掉右侧按钮\n- 导航胶囊上的播放进度条更明显（加粗一半，保留底轨）\n- 上下两根胶囊的玻璃质感统一，深色下轮廓更清楚\n\n### 弹幕\n- 「弹」按钮在所有界面模式都会显示（博主名上方），设置里可关掉，改回从「更多」发弹幕\n- 弹幕设置单独成一组\n\n### 设置\n- 设置项按当前界面模式和机型显示，不再列出用不到的开关\n\n## 修复\n- 评论：打开 / 关闭评论面板时，右侧按钮列不再压在面板上\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.1.0/DouDuo-3.1.0-unsigned.ipa",
+          "size": 24535315,
           "minOSVersion": "26.0"
         }
       ]
@@ -2565,11 +2564,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "0.16.3",
-          "date": "2026-10-19T14:07:18Z",
-          "localizedDescription": "pixiv-tags-data commit: 541521c99539d08d1aec7a5e01dbf15068eadca0\r\n\r\n**Full Changelog**: https://github.com/Eslzzyl/Pixiv-SwiftUI/compare/v0.16.2...v0.16.3\r\n\r\n这是一个专为 iPad 优化的版本，iOS 和 macOS 用户可以直接跳过此版本。\r\n\r\n## 问题修复\r\n\r\n- 修复 iPad 竖屏插画详情页宽度未随布局更新的问题。\r\n- 修复 iPad 网格列数设置未生效的问题。\r\n- 优化 iPad 新手引导页面的底部安全区域适配。\r\n- 修复 iPad 新手引导底部背景宽度显示异常的问题。",
-          "downloadURL": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/download/v0.16.3/Pixiv-SwiftUI.ipa",
-          "size": 10379203,
+          "version": "0.17.0",
+          "date": "2026-12-20T05:46:45Z",
+          "localizedDescription": "> 已修正安装包中的版本号。此前安装 v0.17.0 的用户请重新下载安装，以消除重复更新提醒。\n\n此版本用 6.3 Astra 重构了多项基础设施，大幅改善了性能和能耗，推荐升级。更多优化正在规划中\r\n\r\n## 新功能\r\n\r\n- 新增诊断日志保存与导出功能。\r\n- 新增图片目标画质不可用时的备选画质设置，并调整默认图片画质。\r\n- 账号切换时显示进度。\r\n\r\n## 优化\r\n\r\n- 优化动图加载、循环播放和帧缓存，改善详情页滚动体验。\r\n- 优化图片加载、缩略图处理和原图预加载，减少浏览时的重复计算与网络请求。\r\n- 改进 iOS 插画全屏转场、缩放手势和多页瀑布流布局。\r\n- 优化响应式网格列数、插画卡片宽度及浏览历史页面的导航体验。\r\n\r\n## 问题修复\r\n\r\n- 修复 iOS 搜索框在冷启动及输入首个字符时失焦的问题。(@ZimingADR)\r\n- 修复应用长时间挂起后登录状态丢失，以及重新登录后设置重置的问题。(@ZimingADR)\r\n- 修复小说阅读器无法打开、阅读设置保存与关闭异常，以及详情封面拉伸的问题。(@ZimingADR)\r\n- 修复插画详情页横向滑动时意外返回、切换插画时闪烁，以及放大后拖动视口迟滞的问题。\r\n- 修复收藏列表状态同步及收藏、动态页面下拉刷新异常。\r\n- 修复图片缓存清理与动图帧缓存统计问题。\r\n- 修复直连重试和分段下载问题。\r\n- 修正帮助菜单及关于页面的链接。\r\n\r\n\r\npixiv-tags-data commit: 541521c99539d08d1aec7a5e01dbf15068eadca0\r\n\r\n**Full Changelog**: https://github.com/Eslzzyl/Pixiv-SwiftUI/compare/v0.16.3...v0.17.0",
+          "downloadURL": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/download/v0.17.0/Pixiv-SwiftUI.ipa",
+          "size": 10578078,
           "minOSVersion": "17.0"
         }
       ]
@@ -2902,12 +2901,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.0.2129",
-          "buildVersion": "2129",
-          "date": "2026-12-16T15:39:08Z",
-          "localizedDescription": "### Added\n\n- **Unified connection routing and visual topology canvas:** manage reusable route nodes and credentials across servers, edit multi-hop and failover paths on a visual canvas in Advanced mode, and receive inline host route hints with opt-in Cloudflare Access probing in Simple mode.\n- **Native Cloudflare Access SSH node:** connect directly to SSH hosts behind Cloudflare Access using browser sign-in or Service Tokens without requiring an external `cloudflared` binary.\n- **Cross-platform userspace Tailscale and Tailcat transport:** built-in userspace Tailscale networking with per-server account selection across mobile and desktop, plus native Tailcat SSH transport.\n- **Native macOS widgets:** added macOS desktop widgets for server status readings and charts.\n- **Monitor tmux control mode, half-close streams and trusted proxies:** added tmux control mode window and pane switching on Monitor terminals, half-close support on Monitor stream relays, and `trusted_proxies` configuration for reverse-proxied Monitor instances.\n- **Unified terminal AppBar, OSC 7501 status and custom local shell:** unified the terminal AppBar with customizable title formats and OSC 7501 status indicators, and added custom local terminal shell selection on desktop.\n- **Unified in-app Linux permission setup:** replaced silent `sudo -n` calls with a unified in-app Linux permission setup flow.\n\n### Changed\n\n- **Encrypted-only backup exports:** backup exports are now always encrypted.\n- **Performance, UI and cryptography updates:** start the Agent runtime lazily on first use; optimized startup, status polling, high-core CPU bars, terminal, remote desktop and file transfers; unified UI controls onto shared `fl_lib` components; updated IronRDP and migrated Rust TLS cryptography from `ring` to `aws-lc-rs`.\n\n### Fixed\n\n- **macOS tray behavior and quit handling:** closing the main window now keeps ServerBox running in the menu bar tray, and tray Quit exits cleanly when started minimized or while the About window is open.\n- **Sudo passwords, OpenSSH `%n` host aliases and NVIDIA 575+ telemetry:** honored saved `sudo` passwords across power, disk health and privileged actions (including key remapping during backup restore), preserved OpenSSH `Host` aliases for `%n` expansion, and added support for NVIDIA 575+ power telemetry XML fields.\n- **Sync, backup restore and route data integrity:** resolved two-device sync ping-pong on disjoint tombstones and tied timestamps, preserved local shared node and credential names during LWW merges, atomically cascaded host key and Monitor device cleanup on deletion, and deferred store invalidation until transaction commit.\n- **Terminal dock, Monitor/Mosh gaps and tmux failover:** anchored the narrow-screen session switcher above virtual keys with inline close, fixed Monitor and Mosh terminal gaps along with tmux reconnect failover, and reported mid-stream tunnel truncation as errors.\n- **Stale status banners and local PTY leaks:** prevented false stale-data banners and \"Just now\" stale labels, and fixed PTY startup and Windows ConPTY handle leaks.\n\n中文更新日志：https://serverbox.lollipopkit.com/docs/zh/changelog/\n\n**Full Changelog**: https://github.com/lollipopkit/ServerBox/compare/v1.0.2072...v1.0.2129",
-          "downloadURL": "https://github.com/lollipopkit/ServerBox/releases/download/v1.0.2129/ServerBox_v1.0.2129_NoSign.ipa",
-          "size": 63395874,
+          "version": "1.0.2155",
+          "buildVersion": "2155",
+          "date": "2026-12-20T09:27:01Z",
+          "localizedDescription": "### Added\n\n- **Updated app icons and in-app icon switcher:** refreshed the default app icon (with a vertical charcoal dark-mode background gradient matching iOS home screen icons), added Berry and borderless Pride alternate icons, and added an icon switcher in settings for iOS and Android.\n- **macOS Dock icon mode:** added a three-state Dock icon setting (`Show`, `When closed`, `Hide`) on macOS, ensuring the menu bar tray icon is active before hiding the Dock icon.\n- **Connection trace and visual trace sheet:** added connection tracing with redacted export for bug reports and a graphical connection trace sheet opened from the route overview.\n- **Onboarding LAN discovery:** folded credential discovery sources in onboarding and added mobile LAN discovery with improved Tailscale onboarding handling.\n- **Release build provenance attestations:** added build provenance attestations for release artifacts.\n\n### Changed\n\n- **Snippet run flow, container ports, About page and status layout:** refined snippet execution into a single Pick, Confirm and Run sheet with password masking and countdown guards; pinned container port pills to the right with overflow handling; updated the About page with an unread X badge, centered hero layout and a fixed random sample of contributors and participants with a \"Show all\" sheet; restored snippet card spacing and tightened disconnected narrow status rows; removed the default Terminal highlight in the server function bar.\n- **Monitor Agent v0.5.1:** includes the MCP container action restriction, `trusted_proxies` support, stream relay half-close, tmux control mode, ServerChan Max/ServerChan3 notifications, and the migration to `aws-lc-rs`.\n\n### Fixed\n\n- **MCP container action restriction:** restricted MCP `container_action` to container lifecycle and image actions.\n- **SSH ed25519 and modern pubkey fallback:** updated `dartssh2` so unlisted non-SHA-1 algorithms (such as `ssh-ed25519`) are still tried as deferred fallbacks when `server-sig-algs` omits them (fixing RouterOS 7 ed25519 authentication), and reported tried authentication methods more accurately.\n- **Android hardening, compatibility and Impeller fallback:** migrated `ForegroundService` to `specialUse` with timeout handling, disabled Impeller automatically when EGL context, PBuffer or `makeCurrent` initialization fails, hardened core lifecycle/notifications, home widgets, incoming share/drop handling and `LinuxDocumentsProvider`, and aligned release signing on v1+v2.\n- **Hidden route focus stealing:** centralized route visibility checks so hidden pages do not steal focus or raise the soft keyboard on other tabs.\n- **Windows SSH status timeouts and CPU readings:** prevented Windows SSH status timeouts and improved CPU usage readings.\n- **Linux Wayland tray restore:** restored Wayland window rendering after hiding to the system tray.\n- **Server detail IP display and secret scrolling:** removed the duplicate public IP from the server detail header strip and enabled horizontal scrolling on revealed secret text fields.\n- **UI overflow, Russian localization and socket errors:** fixed loose-constraint expansion and trailing overflow, corrected Russian translation issues, and included target ports in async `SocketException` connection errors.\n\n中文更新日志：https://serverbox.lollipopkit.com/docs/zh/changelog/\n\n**Full Changelog**: https://github.com/lollipopkit/ServerBox/compare/v1.0.2129...v1.0.2155",
+          "downloadURL": "https://github.com/lollipopkit/ServerBox/releases/download/v1.0.2155/ServerBox_v1.0.2155_NoSign.ipa",
+          "size": 67842051,
           "minOSVersion": "15.0"
         }
       ]
@@ -3621,6 +3620,72 @@
   ],
   "news": [
     {
+      "appID": "com.armsx2.ios",
+      "title": "ARMSX2 2.7.0-nightly.20261220.1041 · 20 Dec 2026",
+      "identifier": "ARMSX2-release-nightly-20261220",
+      "caption": "ARMSX2 2.7.0-nightly.20261220.1041 is available.",
+      "date": "2026-12-20T11:08:54Z",
+      "tintColor": "#20B0E0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261220"
+    },
+    {
+      "appID": "com.kaichuan.bilifast",
+      "title": "BiliFast 1.6.2 · 20 Dec 2026",
+      "identifier": "BiliFast-release-v1.6.2-1",
+      "caption": "BiliFast 1.6.2 is available.",
+      "date": "2026-12-20T10:01:04Z",
+      "tintColor": "#FB7299",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.2-1"
+    },
+    {
+      "appID": "com.lollipopkit.toolbox",
+      "title": "ServerBox 1.0.2155 · 20 Dec 2026",
+      "identifier": "ServerBox-release-v1.0.2155",
+      "caption": "ServerBox 1.0.2155 is available.",
+      "date": "2026-12-20T09:27:01Z",
+      "tintColor": "#E06060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/lollipopkit/ServerBox/releases/tag/v1.0.2155"
+    },
+    {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 3.1.0 · 20 Dec 2026",
+      "identifier": "DouDuo-release-v3.1.0",
+      "caption": "DouDuo 3.1.0 is available.",
+      "date": "2026-12-20T07:19:57Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.1.0"
+    },
+    {
+      "appID": "org.eu.eslzzyl.Pixiv-SwiftUI",
+      "title": "Pixiv-SwiftUI 0.17.0 · 20 Dec 2026",
+      "identifier": "Pixiv-SwiftUI-release-v0.17.0",
+      "caption": "Pixiv-SwiftUI 0.17.0 is available.",
+      "date": "2026-12-20T05:46:45Z",
+      "tintColor": "#13A1FD",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pixiv-SwiftUI/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/tag/v0.17.0"
+    },
+    {
+      "appID": "dev.bilisail.bilisail",
+      "title": "BiliSail 1.3.4 · 20 Dec 2026",
+      "identifier": "BiliSail-release-v1.3.4+0",
+      "caption": "BiliSail 1.3.4 is available.",
+      "date": "2026-12-20T03:23:21Z",
+      "tintColor": "#F06080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4+0"
+    },
+    {
       "appID": "com.pxx917144686.App",
       "title": "APP 3.2.5 · 19 Dec 2026",
       "identifier": "APP-release-3.2.5",
@@ -3720,17 +3785,6 @@
       "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.4"
     },
     {
-      "appID": "me.rrmm.douduo",
-      "title": "DouDuo 3.0.6 · 19 Dec 2026",
-      "identifier": "DouDuo-release-v3.0.6",
-      "caption": "DouDuo 3.0.6 is available.",
-      "date": "2026-12-19T04:20:14Z",
-      "tintColor": "#FE2C55",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.0.6"
-    },
-    {
       "appID": "io.github.emupc.EmuPC",
       "title": "EmuPC 2.1.1 · 19 Dec 2026",
       "identifier": "EmuPC-release-v2.1.1",
@@ -3751,17 +3805,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mornye/images/news.webp",
       "notify": true,
       "url": "https://github.com/mornyeapp/Mornye/releases/tag/v5.5.5"
-    },
-    {
-      "appID": "dev.bilisail.bilisail",
-      "title": "BiliSail 1.3.3 · 18 Dec 2026",
-      "identifier": "BiliSail-release-v1.3.3+9",
-      "caption": "BiliSail 1.3.3 is available.",
-      "date": "2026-12-18T17:49:28Z",
-      "tintColor": "#F06080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.3+9"
     },
     {
       "appID": "cz.kolbi.wqfiles",
@@ -3949,17 +3992,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
       "notify": true,
       "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.3-464"
-    },
-    {
-      "appID": "com.lollipopkit.toolbox",
-      "title": "ServerBox 1.0.2129 · 16 Dec 2026",
-      "identifier": "ServerBox-release-v1.0.2129",
-      "caption": "ServerBox 1.0.2129 is available.",
-      "date": "2026-12-16T15:39:08Z",
-      "tintColor": "#E06060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/lollipopkit/ServerBox/releases/tag/v1.0.2129"
     },
     {
       "appID": "com.ooiua.hongguo.ios",
@@ -4169,17 +4201,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQGuard/images/news.webp",
       "notify": true,
       "url": "https://github.com/Kianuni/WQGuard/releases/tag/v1.3.7"
-    },
-    {
-      "appID": "com.armsx2.ios",
-      "title": "ARMSX2 2.6.1-nightly.20261214.0451 · 14 Dec 2026",
-      "identifier": "ARMSX2-release-nightly-20261214",
-      "caption": "ARMSX2 2.6.1-nightly.20261214.0451 is available.",
-      "date": "2026-12-14T05:15:01Z",
-      "tintColor": "#20B0E0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261214"
     },
     {
       "appID": "com.zephyr.breeze",
@@ -4444,17 +4465,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Spotube/images/news.webp",
       "notify": true,
       "url": "https://github.com/team-spotube/spotube/releases/tag/v6.2.0"
-    },
-    {
-      "appID": "com.kaichuan.bilifast",
-      "title": "BiliFast 1.6.1 · 07 Dec 2026",
-      "identifier": "BiliFast-release-v1.6.1-1",
-      "caption": "BiliFast 1.6.1 is available.",
-      "date": "2026-12-07T09:18:13Z",
-      "tintColor": "#FB7299",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.1-1"
     },
     {
       "appID": "org.zhaohe.MiniWatts",
@@ -4972,17 +4982,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Asspp/images/news.webp",
       "notify": true,
       "url": "https://github.com/Lakr233/Asspp/releases/tag/4.2.2"
-    },
-    {
-      "appID": "org.eu.eslzzyl.Pixiv-SwiftUI",
-      "title": "Pixiv-SwiftUI 0.16.3 · 19 Oct 2026",
-      "identifier": "Pixiv-SwiftUI-release-v0.16.3",
-      "caption": "Pixiv-SwiftUI 0.16.3 is available.",
-      "date": "2026-10-19T14:07:18Z",
-      "tintColor": "#13A1FD",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pixiv-SwiftUI/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/tag/v0.16.3"
     },
     {
       "appID": "tv.danmaku.bilianime",
