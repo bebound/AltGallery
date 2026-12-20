@@ -25,12 +25,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.36",
-          "buildVersion": "37",
-          "date": "2026-12-16T11:47:10Z",
-          "localizedDescription": "### 更新内容\n\n- **全三端插件 Cloudflare 显式人机验证修复（iOS / Android 含 TV / Desktop）**：\n  - iOS：补齐插件请求遇到 Cloudflare 挑战后的显式验证协调与可视化验证弹窗，并在首页、详情、播放页及通用错误态接入「立即验证」入口；验证完成后同步更新 `User-Agent` 与 Cookie 自动重试，取消时返回结构化验证目标以便手动再试。\n  - Android（含 TV）：新增共享 Cloudflare 挑战识别逻辑，支持插件授权域名自动唤起系统 WebView 验证页（并为 Android TV 挂载独立验证浮层），修复重试计数重置与 15 秒冷却防重复弹窗，补齐错误态手动触发验证入口。\n  - Desktop（Rust）：在插件运行时 `http.fetch` 中补齐 Cloudflare 挑战页检测与 `E_CF_REQUIRED` 结构化错误透传，统一三端验证触发行为。\n- **修复 PC 与 Android 自动连播重复播放同一集的问题**：\n  - PC 端恢复 `mpv` `keep-open=yes` 确保 `stream.completed` 播完回调稳定触发，移除易导致曲目错位重复的播放列表原地增删与并发重复预缓冲，改用本地预缓冲缓存 + 确定性单集切换，同时保留自动连播时的连续虚拟弹幕舞台。\n  - Android 端移除 `PlayerSession` 中不稳定的 ExoPlayer 播放列表原地追加/移除逻辑，改为播完回调中结合 `EpisodeCache` 预加载缓存确定性切换至下一集，彻底修复“集数往下走但画面重复播上一集”的问题，并保持流畅无黑屏衔接与连续虚拟弹幕。\n- **修复 iOS 切集时进度条与屏幕「第 X 集」闪烁**：\n  - 移除 iOS 18+ 自动连播时多余的「第 X 集」居中提示及随带触发的 `flashChrome()` 控件显隐闪烁，限制被动提示不再自动拉起底栏控件，并移除进度条 `PlayerTimelineV3` 的 `.id(i)` 强制重建，改为按集数变化平滑重置拖动态，切集画面干净无闪动。\n- **修复 iOS 键盘弹出误判小屏导致整页缩小的问题**：\n  - 在 `RootTabView` 引入忽略键盘安全区的稳定视口高度测量，当软件键盘弹出导致可用高度跌破 `740pt` 但屏幕宽度未变时锁定原有高度，不再误触紧凑小屏模式引起标题、卡片与间距整页缩小；横竖屏旋转、分屏及台前调度等宽度变化仍即时适配。\n\n---\n- **iOS**：包内版本 1.0.36 build 37（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.36-android（versionCode 136）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：a4f1ff38c399e797d0c2fbda51858aa1fbfc7455\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49782198045",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.36-release/STV-1.0.36b37-unsigned.ipa",
-          "size": 55789135,
+          "version": "1.0.37",
+          "buildVersion": "38",
+          "date": "2026-12-20T19:11:12Z",
+          "localizedDescription": "### 更新内容\n\n- **新增 RSS 阅读与工具平台能力（Android / PC Desktop）**：\n  - 支持订阅 RSS / Atom 源、导入导出 OPML 及 `idj1` 阅读插件，提供分组筛选、未读/星标/稍后阅读状态管理、全文正文提取与跨端同步。\n  - 新增工具库、工具市场与结构化组件引擎，支持 JSON/HTML Recipe 配方工具、原生多步工具、流式输出与受控网页工具，并补齐桌面端 Atom 自闭合标签解析、全量标记已读及跳转深度/超时网络安全策略。\n- **Android 核心能力与体验升级**：\n  - 新增外观三档主题（跟随系统 / 浅色 / 深色）、成人频道/漫画/黄果细粒度门控与片源设备鉴权锁、漫画双指缩放与离线缓存、小说 TTS 朗读与自定义字体下载、长视频下集预取、插件权限变更提示与完整性校验、无障碍标签支持。\n  - 完整保留 Telegram / TDLib 频道能力，修复「继续观看 · 全部」入口失效、7 标签底栏间距、封面加载失败兜底占位与 WebDAV 副标题换行等细节问题。\n- **iOS 体验与稳定性修复**：\n  - 支持本地批量多选导入 `.idjplugin` / `.m3u` 插件（自动按插件 ID 去重取新版本并隔离坏文件）（#152）。\n  - 修复红果云端收藏在本地清空后手动同步无法恢复的问题，并在收藏页补齐自动同步与下拉强制刷新（#131）。\n  - 优化 Telegram 频道编辑排序模式并新增一键置顶，解决长列表拖动卡顿（#141）。\n  - 包含此前合入的 iOS 外挂字幕挂载（#148）、HLS 内嵌 `data:` 子清单与快进取消上游下载（#149）以及搜索栏失焦与转场修复（#144 / #146）。\n- **桌面端播放体验升级**：\n  - 新增「桌面全屏（保留系统任务栏）」模式（快捷键 `W` / `Esc` 或工具栏按钮切换，退出自动恢复原最大化状态）（#142），并在沉浸全屏顶栏补齐切季入口（#133）。\n\n---\n- **iOS**：包内版本 1.0.37 build 38（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.37-android（versionCode 137）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：f5ebe115758bd78c87caee4da7492dc759cf4ab9\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/50663515291",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.37-release/STV-1.0.37b38-unsigned.ipa",
+          "size": 55802529,
           "minOSVersion": "16.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.local.STV",
-      "title": "i短剧 1.0.36 · 16 Dec 2026",
-      "identifier": "i短剧-release-v1.0.36-release",
-      "caption": "i短剧 1.0.36 is available.",
-      "date": "2026-12-16T11:47:10Z",
+      "title": "i短剧 1.0.37 · 20 Dec 2026",
+      "identifier": "i短剧-release-v1.0.37-release",
+      "caption": "i短剧 1.0.37 is available.",
+      "date": "2026-12-20T19:11:12Z",
       "tintColor": "#F05060",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.36-release"
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.37-release"
     }
   ]
 }

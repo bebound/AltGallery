@@ -21,11 +21,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.1.1",
-          "date": "2026-12-19T01:12:46Z",
-          "localizedDescription": "## EmuPC 2.1.1\n\nYour year in play as a story, plus fixes for Vortex, Ubisoft Connect, Unreal Engine games and StikDebug.\n\n### New: Replay\n- **Your year in play.** In December, the top of the Library shows **Replay**: a tap-through story of your year in EmuPC. It covers your hours, your top game and top five, a calendar of the days you played, your play clock and play style, and what EmuPC did under the hood. It ends with a card you can share. Your #1 game stays a secret until you watch it.\n- It uses your real play history, including sessions from before this version, read from the game logs EmuPC keeps.\n- Don't want it? Turn it off in **Settings › Appearance › Replay**, or long-press the banner › **Hide for this year**.\n\n### Game fixes\n- **Vortex and other Electron apps**: a new setting, `env.MADEIRA_V8_WIDE_HIGHEST = 1`, lets Chromium's JavaScript engine (V8) pass its 1 TB sandbox check. Before, it stopped on purpose right after the memory pools (#43).\n- **Rayman Legends and other Ubisoft Connect games**: EmuPC turns on OpenGL through gl4es by itself for any game that starts Ubisoft Connect, and for Ubisoft Connect itself, so its window draws instead of a white box that took the game with it (#36).\n- **Unreal Engine games that reserve 48 GB at startup**: **Large memory reservations** now also covers requests between 32 and 64 GB, which Unreal Engine 5's memory allocator makes. Before, such a game (PUKEY GODDESS SHOT TRICK) waited forever at 0 frames (#48).\n\n### JIT\n- **StikDebug inside LiveContainer**: EmuPC tries both of StikDebug's link types, and when LiveContainer blocks it, it tells you to use LiveContainer's own **Launch with JIT** (#12).\n\nInstall over your current EmuPC; your games and settings stay. Please report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `1825823b9c8f07c698e3e6ddd3db04eef9ef9e6b5e29bb3902a4fb61ad51fc3a`",
-          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.1/EmuPC-2.1.1.ipa",
-          "size": 184092606,
+          "version": "2.1.2",
+          "date": "2026-12-20T20:21:27Z",
+          "localizedDescription": "## EmuPC 2.1.2\n\nFixes for A Plague Tale: Innocence and Spider-Man, and a cleaner Replay banner.\n\n### Game fixes\n- **A Plague Tale: Innocence** no longer stops about 35 seconds in. The game changes an encryption key's mode after using it, and Wine kept the old cipher, which crashed on the next decrypt. EmuPC now rebuilds the cipher for the new mode (#53).\n- **Marvel's Spider-Man Remastered, Miles Morales and Spider-Man 2**: clicking both sticks (the suit power) no longer opens EmuPC's controller keyboard. Their recommended settings include the new `env.MADEIRA_PAD_KEYBOARD_CHORD = 0`, and any game can use it. The keyboard is still in the in-game menu (#54).\n\n### Replay\n- The banner's cover mosaic shows only games that have art, with no grey placeholder tiles.\n\nInstall over your current EmuPC; your games and settings stay. Please report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `8364120a5907d83ed360f889ae98dc3c4a05f5f03a4370de0c5a4d5eb47d0c7f`",
+          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.2/EmuPC-2.1.2.ipa",
+          "size": 184094880,
           "minOSVersion": "17.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "io.github.emupc.EmuPC",
-      "title": "EmuPC 2.1.1 · 19 Dec 2026",
-      "identifier": "EmuPC-release-v2.1.1",
-      "caption": "EmuPC 2.1.1 is available.",
-      "date": "2026-12-19T01:12:46Z",
+      "title": "EmuPC 2.1.2 · 20 Dec 2026",
+      "identifier": "EmuPC-release-v2.1.2",
+      "caption": "EmuPC 2.1.2 is available.",
+      "date": "2026-12-20T20:21:27Z",
       "tintColor": "#AF52DE",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
       "notify": true,
-      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.1"
+      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.2"
     }
   ]
 }

@@ -1036,11 +1036,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.1.1",
-          "date": "2026-12-19T01:12:46Z",
-          "localizedDescription": "## EmuPC 2.1.1\n\nYour year in play as a story, plus fixes for Vortex, Ubisoft Connect, Unreal Engine games and StikDebug.\n\n### New: Replay\n- **Your year in play.** In December, the top of the Library shows **Replay**: a tap-through story of your year in EmuPC. It covers your hours, your top game and top five, a calendar of the days you played, your play clock and play style, and what EmuPC did under the hood. It ends with a card you can share. Your #1 game stays a secret until you watch it.\n- It uses your real play history, including sessions from before this version, read from the game logs EmuPC keeps.\n- Don't want it? Turn it off in **Settings › Appearance › Replay**, or long-press the banner › **Hide for this year**.\n\n### Game fixes\n- **Vortex and other Electron apps**: a new setting, `env.MADEIRA_V8_WIDE_HIGHEST = 1`, lets Chromium's JavaScript engine (V8) pass its 1 TB sandbox check. Before, it stopped on purpose right after the memory pools (#43).\n- **Rayman Legends and other Ubisoft Connect games**: EmuPC turns on OpenGL through gl4es by itself for any game that starts Ubisoft Connect, and for Ubisoft Connect itself, so its window draws instead of a white box that took the game with it (#36).\n- **Unreal Engine games that reserve 48 GB at startup**: **Large memory reservations** now also covers requests between 32 and 64 GB, which Unreal Engine 5's memory allocator makes. Before, such a game (PUKEY GODDESS SHOT TRICK) waited forever at 0 frames (#48).\n\n### JIT\n- **StikDebug inside LiveContainer**: EmuPC tries both of StikDebug's link types, and when LiveContainer blocks it, it tells you to use LiveContainer's own **Launch with JIT** (#12).\n\nInstall over your current EmuPC; your games and settings stay. Please report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `1825823b9c8f07c698e3e6ddd3db04eef9ef9e6b5e29bb3902a4fb61ad51fc3a`",
-          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.1/EmuPC-2.1.1.ipa",
-          "size": 184092606,
+          "version": "2.1.2",
+          "date": "2026-12-20T20:21:27Z",
+          "localizedDescription": "## EmuPC 2.1.2\n\nFixes for A Plague Tale: Innocence and Spider-Man, and a cleaner Replay banner.\n\n### Game fixes\n- **A Plague Tale: Innocence** no longer stops about 35 seconds in. The game changes an encryption key's mode after using it, and Wine kept the old cipher, which crashed on the next decrypt. EmuPC now rebuilds the cipher for the new mode (#53).\n- **Marvel's Spider-Man Remastered, Miles Morales and Spider-Man 2**: clicking both sticks (the suit power) no longer opens EmuPC's controller keyboard. Their recommended settings include the new `env.MADEIRA_PAD_KEYBOARD_CHORD = 0`, and any game can use it. The keyboard is still in the in-game menu (#54).\n\n### Replay\n- The banner's cover mosaic shows only games that have art, with no grey placeholder tiles.\n\nInstall over your current EmuPC; your games and settings stay. Please report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `8364120a5907d83ed360f889ae98dc3c4a05f5f03a4370de0c5a4d5eb47d0c7f`",
+          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.2/EmuPC-2.1.2.ipa",
+          "size": 184094880,
           "minOSVersion": "17.0"
         }
       ]
@@ -1105,11 +1105,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.2.5",
-          "date": "2026-12-16T08:44:08Z",
-          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.2.5/CHANGELOG_ZH-CN.md)\n\n### Improved\n\n- **Auto-activate Sandbox Token**: Opening **About → Sandbox Token (blobswap)** now automatically activates and refreshes the transferable sandbox-extension token in the background once per session (without overwriting your clipboard or showing a popup), so you don't need to tap Activate every time you revisit the page.",
-          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.5/Facet_0.2.5.ipa",
-          "size": 1621341,
+          "version": "0.2.6",
+          "date": "2026-12-20T17:15:54Z",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/main/CHANGELOG_ZH-CN.md)\n\n### Switch Operation & Verification Guide (PDF)\n\n- **English**: [`Facet_Switches_Verification_Guide_EN.pdf`](https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_Switches_Verification_Guide_EN.pdf)\n- **简体中文**: [`Facet_Switches_Verification_Guide_ZH.pdf`](https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_Switches_Verification_Guide_ZH.pdf)\n\n### Added\n\n- **AirDrop Permanent “Everyone” Mode** (Tools → AirDrop): removes the 10-minute automatic revert back to “Contacts Only” across all regions (including Mainland China models). Applies immediately without rebooting or respringing, with optional direct “Everyone” switch and one-tap restore.\n- **Apple Watch Cross-Version Pairing** (Tools → Watch Pairing): unlocks `NanoRegistry` compatibility bounds and retired chip-ID restrictions so lower-iOS iPhones can pair newer watchOS watches without updating iOS, and newer iOS can pair older Apple Watch models (existing paired Watch data is preserved).\n- **Liquid Glass Customization** (Tools → Liquid Glass): live preview card; applies on Refresh SpringBoard:\n  - **Hide iOS 27 black drop shadows under clear Liquid Glass**: removes the dark shadows beneath transparent Liquid Glass controls and bars for a cleaner appearance (verify with Home Screen icons set to **Clear** mode).\n  - **Per-surface rim highlight removal**: strip bright specular borders independently on the Dock, folders, widgets, or across all surfaces while keeping glass refraction.\n  - **Surface & app controls**: revert Dock to classic blur, enable flat Home Screen icons, enable Liquid Glass on older-SDK native UIKit/SwiftUI apps, override developer `Info.plist` Liquid Glass opt-outs, and adjust highlight/border opacity.\n- **CarPlay Wallpaper Replacement** (Tools → CarPlay Wallpaper): preview Dark and Light CarPlay wallpapers, replace single or batch slots at native dimensions with automatic backups and restore; reconnect CarPlay to apply.\n- **New System Tweaks** (apply on Refresh SpringBoard): **numeric Wi-Fi / signal RSSI (`dBm`) in status bar**, **single-tap status bar to open Control Center** (tap left time or right signal/battery area outside the Dynamic Island pill), **suppress “No SIM Card Installed” alerts**, **allow window resizing for all apps**, skip unlock icon fly-in animation, disable App Switcher snapshots, disable wallpaper parallax, allow notification banners during screen sharing, haptic tap on Raise to Wake, and show internal diagnostic widgets.\n- **Lock Screen Passcode Theme** (#23): import `.passthm` or ZIP archives containing `0–9` key artwork, preview all ten keys, apply at native dimensions with verified backups, save themes locally, and restore original artwork.\n- **Wallet Card Face gallery, text overlay, bulk apply & skin packs** (#41): 50+ built-in card designs across 8 categories, custom text overlay in the crop sheet, bulk apply across all Wallet cards, and `.json` skin pack import/export.\n- **Batch PNG icon import, Status Bar SIM badges & presets, Settings transfer & AI Organizer options** (#5, #30, #76, #82): batch-import `bundleID.png` icon folders, customize or hide primary/secondary SIM badge labels (#68), named status bar presets, full settings/presets JSON export & import, advanced AI Home Organizer API parameters, and backup card artwork thumbnails & full-size preview.\n\n### Improved & Fixed\n\n- **System file write safety hardening**: added strict per-key `SystemStatus.framework` subclass validation and live `STStatusBarData` unarchive verification before writing `StatusBarOverrides.archive`, removed premature file truncation, and added byte-for-byte readback verification with automatic rollback.\n- **Refined per-module activation & `cfprefsd` cache synchronization**: flushes `cfprefsd` before and after preference file writes so Refresh SpringBoard immediately loads updated `.GlobalPreferences` / domain keys without reverting them, posts Darwin reload notifications (AirDrop applies immediately, Camera and Safari apply on app relaunch), and shows a floating Apply bar whenever changes are pending.\n- **Fixed iOS 17 / 18 `NSFileProviderErrorDomain -1005` on Library grants** (#66, #69, #81).\n- **Fixed custom icons opening `facet.local` in browsers / in-app browsers** (#64, #70, #78).\n- **Fixed iOS 16 Wallet photo picker crop sheet (#73), AI Home Organizer folder app retention, and Backups tab reload loop (#50, #72)**, and updated compatibility docs to iOS 27.3 (#55, #59).",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_0.2.6.ipa",
+          "size": 2621336,
           "minOSVersion": "16.0"
         }
       ]
@@ -1599,12 +1599,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.36",
-          "buildVersion": "37",
-          "date": "2026-12-16T11:47:10Z",
-          "localizedDescription": "### 更新内容\n\n- **全三端插件 Cloudflare 显式人机验证修复（iOS / Android 含 TV / Desktop）**：\n  - iOS：补齐插件请求遇到 Cloudflare 挑战后的显式验证协调与可视化验证弹窗，并在首页、详情、播放页及通用错误态接入「立即验证」入口；验证完成后同步更新 `User-Agent` 与 Cookie 自动重试，取消时返回结构化验证目标以便手动再试。\n  - Android（含 TV）：新增共享 Cloudflare 挑战识别逻辑，支持插件授权域名自动唤起系统 WebView 验证页（并为 Android TV 挂载独立验证浮层），修复重试计数重置与 15 秒冷却防重复弹窗，补齐错误态手动触发验证入口。\n  - Desktop（Rust）：在插件运行时 `http.fetch` 中补齐 Cloudflare 挑战页检测与 `E_CF_REQUIRED` 结构化错误透传，统一三端验证触发行为。\n- **修复 PC 与 Android 自动连播重复播放同一集的问题**：\n  - PC 端恢复 `mpv` `keep-open=yes` 确保 `stream.completed` 播完回调稳定触发，移除易导致曲目错位重复的播放列表原地增删与并发重复预缓冲，改用本地预缓冲缓存 + 确定性单集切换，同时保留自动连播时的连续虚拟弹幕舞台。\n  - Android 端移除 `PlayerSession` 中不稳定的 ExoPlayer 播放列表原地追加/移除逻辑，改为播完回调中结合 `EpisodeCache` 预加载缓存确定性切换至下一集，彻底修复“集数往下走但画面重复播上一集”的问题，并保持流畅无黑屏衔接与连续虚拟弹幕。\n- **修复 iOS 切集时进度条与屏幕「第 X 集」闪烁**：\n  - 移除 iOS 18+ 自动连播时多余的「第 X 集」居中提示及随带触发的 `flashChrome()` 控件显隐闪烁，限制被动提示不再自动拉起底栏控件，并移除进度条 `PlayerTimelineV3` 的 `.id(i)` 强制重建，改为按集数变化平滑重置拖动态，切集画面干净无闪动。\n- **修复 iOS 键盘弹出误判小屏导致整页缩小的问题**：\n  - 在 `RootTabView` 引入忽略键盘安全区的稳定视口高度测量，当软件键盘弹出导致可用高度跌破 `740pt` 但屏幕宽度未变时锁定原有高度，不再误触紧凑小屏模式引起标题、卡片与间距整页缩小；横竖屏旋转、分屏及台前调度等宽度变化仍即时适配。\n\n---\n- **iOS**：包内版本 1.0.36 build 37（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.36-android（versionCode 136）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：a4f1ff38c399e797d0c2fbda51858aa1fbfc7455\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49782198045",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.36-release/STV-1.0.36b37-unsigned.ipa",
-          "size": 55789135,
+          "version": "1.0.37",
+          "buildVersion": "38",
+          "date": "2026-12-20T19:11:12Z",
+          "localizedDescription": "### 更新内容\n\n- **新增 RSS 阅读与工具平台能力（Android / PC Desktop）**：\n  - 支持订阅 RSS / Atom 源、导入导出 OPML 及 `idj1` 阅读插件，提供分组筛选、未读/星标/稍后阅读状态管理、全文正文提取与跨端同步。\n  - 新增工具库、工具市场与结构化组件引擎，支持 JSON/HTML Recipe 配方工具、原生多步工具、流式输出与受控网页工具，并补齐桌面端 Atom 自闭合标签解析、全量标记已读及跳转深度/超时网络安全策略。\n- **Android 核心能力与体验升级**：\n  - 新增外观三档主题（跟随系统 / 浅色 / 深色）、成人频道/漫画/黄果细粒度门控与片源设备鉴权锁、漫画双指缩放与离线缓存、小说 TTS 朗读与自定义字体下载、长视频下集预取、插件权限变更提示与完整性校验、无障碍标签支持。\n  - 完整保留 Telegram / TDLib 频道能力，修复「继续观看 · 全部」入口失效、7 标签底栏间距、封面加载失败兜底占位与 WebDAV 副标题换行等细节问题。\n- **iOS 体验与稳定性修复**：\n  - 支持本地批量多选导入 `.idjplugin` / `.m3u` 插件（自动按插件 ID 去重取新版本并隔离坏文件）（#152）。\n  - 修复红果云端收藏在本地清空后手动同步无法恢复的问题，并在收藏页补齐自动同步与下拉强制刷新（#131）。\n  - 优化 Telegram 频道编辑排序模式并新增一键置顶，解决长列表拖动卡顿（#141）。\n  - 包含此前合入的 iOS 外挂字幕挂载（#148）、HLS 内嵌 `data:` 子清单与快进取消上游下载（#149）以及搜索栏失焦与转场修复（#144 / #146）。\n- **桌面端播放体验升级**：\n  - 新增「桌面全屏（保留系统任务栏）」模式（快捷键 `W` / `Esc` 或工具栏按钮切换，退出自动恢复原最大化状态）（#142），并在沉浸全屏顶栏补齐切季入口（#133）。\n\n---\n- **iOS**：包内版本 1.0.37 build 38（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.37-android（versionCode 137）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：f5ebe115758bd78c87caee4da7492dc759cf4ab9\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/50663515291",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.37-release/STV-1.0.37b38-unsigned.ipa",
+          "size": 55802529,
           "minOSVersion": "16.0"
         }
       ]
@@ -2539,11 +2539,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.4.3",
-          "date": "2026-12-19T17:08:53Z",
-          "localizedDescription": "## 简体中文\n\n> 如需订阅 SideStore / AltStore 等软件源，可在[项目首页](https://github.com/Duke486/PixAP)一键订阅。\n\n体验优化与问题修复。\n\n- 优化收藏状态同步，详情页与各列表之间即时更新。\n- 首页顶部新增状态栏渐进模糊，偏好设置新增「图片避让状态栏」开关。\n- 支持长按作品爱心直接私密收藏，并新增「长按作品直接下载」开关。\n- 速览、画师主页、漫画、历史、小说与排行榜支持左右滑动切换子页。\n- 保存图片默认写入作品信息（可在偏好设置自定义并拖动排序），并重新梳理了偏好设置分组。\n- 修复任务进度页文字对比度偏低的问题。\n\n### 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n\n---\n\n## English\n\n> Want to subscribe via SideStore, AltStore, or other sources? One-click subscribe from the [project homepage](https://github.com/Duke486/PixAP).\n\nUsability refinements and bug fixes.\n\n- Improved bookmark sync so changes stay consistent across detail views and all feeds.\n- Added a subtle top status-bar blur on Home and a new \"Avoid Status Bar\" layout toggle.\n- Added long-press heart for private bookmarking and an optional \"Long-Press to Download\" toggle.\n- Added horizontal swipe switching across primary sub-tabs (Quick View, Artist, Manga, History, Novels, and Ranking).\n- Saving images now embeds artwork info by default (customizable with drag-to-reorder tags) alongside a cleaner Preferences layout.\n- Improved text contrast on the Download Jobs screen.\n\n### Installation\n\n`PixAP-iOS.ipa` works on iPhone and iPad (requires iOS / iPadOS 26.0+). Sign and sideload with your preferred tool, and verify with `PixAP-iOS.sha256`.",
-          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.4.3/PixAP-iOS.ipa",
-          "size": 17129605,
+          "version": "2.4.4",
+          "date": "2026-12-20T17:30:08Z",
+          "localizedDescription": "## 简体中文\n\n- 优化水平滑动切换分栏时的手势隔离，避免误触底层卡片与按钮\n- 改进大屏与折叠屏展开态的自适应排版与页面切换体验\n- 优化特辑文章阅读排版，自动过滤页脚推广区块\n- 升级多端检查更新逻辑，按设备类型精准匹配对应安装包与更新记录\n\n### macOS（有限支持）\n- 正式发布 Mac 版（`PixAP-macOS.dmg`），目前处于实验性测试阶段，仅提供有限支持\n- 适配桌面端窗口缩放、菜单栏、键鼠看图/小说翻页与访达目录保存，后续将持续完善体验\n\n## English\n\n- Improved horizontal sub-tab swipe gesture isolation to prevent accidental touches on underlying cards and buttons\n- Refined adaptive layouts and transitions for wide screens and unfolded foldable displays\n- Improved Pixivision article formatting and automatically filtered promotional footer blocks\n- Upgraded multi-platform update checking to match device-specific packages and release history cleanly\n\n### macOS (Limited Support)\n- Officially introducing the Mac edition (`PixAP-macOS.dmg`), currently experimental in beta with limited support\n- Includes desktop window resizing, menu bar integration, keyboard/mouse viewing and novel paging, and Finder folder saving, with ongoing improvements ahead",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.4.4/PixAP-iOS.ipa",
+          "size": 17240268,
           "minOSVersion": "26.0"
         }
       ]
@@ -3620,6 +3620,50 @@
   ],
   "news": [
     {
+      "appID": "io.github.emupc.EmuPC",
+      "title": "EmuPC 2.1.2 · 20 Dec 2026",
+      "identifier": "EmuPC-release-v2.1.2",
+      "caption": "EmuPC 2.1.2 is available.",
+      "date": "2026-12-20T20:21:27Z",
+      "tintColor": "#AF52DE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.2"
+    },
+    {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.0.37 · 20 Dec 2026",
+      "identifier": "i短剧-release-v1.0.37-release",
+      "caption": "i短剧 1.0.37 is available.",
+      "date": "2026-12-20T19:11:12Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.37-release"
+    },
+    {
+      "appID": "com.duke486.pixez.ipad",
+      "title": "PixAP 2.4.4 · 20 Dec 2026",
+      "identifier": "PixAP-release-v2.4.4",
+      "caption": "PixAP 2.4.4 is available.",
+      "date": "2026-12-20T17:30:08Z",
+      "tintColor": "#42A5F5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.4.4"
+    },
+    {
+      "appID": "com.huami.facet",
+      "title": "Facet 0.2.6 · 20 Dec 2026",
+      "identifier": "Facet-release-v0.2.6",
+      "caption": "Facet 0.2.6 is available.",
+      "date": "2026-12-20T17:15:54Z",
+      "tintColor": "#1C1C1E",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.6"
+    },
+    {
       "appID": "com.sngx.getipa",
       "title": "Getipa 1.5.7 · 20 Dec 2026",
       "identifier": "Getipa-release-v1.5.7",
@@ -3741,17 +3785,6 @@
       "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4+0"
     },
     {
-      "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 2.4.3 · 19 Dec 2026",
-      "identifier": "PixAP-release-v2.4.3",
-      "caption": "PixAP 2.4.3 is available.",
-      "date": "2026-12-19T17:08:53Z",
-      "tintColor": "#42A5F5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.4.3"
-    },
-    {
       "appID": "app.anich",
       "title": "AniCh 1.5.32 · 19 Dec 2026",
       "identifier": "AniCh-release-1.5.32",
@@ -3794,17 +3827,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/images/news.webp",
       "notify": true,
       "url": "https://github.com/ComicSparks/pikapika/releases/tag/v1.8.32"
-    },
-    {
-      "appID": "io.github.emupc.EmuPC",
-      "title": "EmuPC 2.1.1 · 19 Dec 2026",
-      "identifier": "EmuPC-release-v2.1.1",
-      "caption": "EmuPC 2.1.1 is available.",
-      "date": "2026-12-19T01:12:46Z",
-      "tintColor": "#AF52DE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.1"
     },
     {
       "appID": "com.zarz.mornye",
@@ -4016,17 +4038,6 @@
       "url": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.3"
     },
     {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.0.36 · 16 Dec 2026",
-      "identifier": "i短剧-release-v1.0.36-release",
-      "caption": "i短剧 1.0.36 is available.",
-      "date": "2026-12-16T11:47:10Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.36-release"
-    },
-    {
       "appID": "com.linkpass.kazumi",
       "title": "Kazumi-Swift 3.2.0 · 16 Dec 2026",
       "identifier": "Kazumi-Swift-release-v3.2.0",
@@ -4047,17 +4058,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
       "notify": true,
       "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.80"
-    },
-    {
-      "appID": "com.huami.facet",
-      "title": "Facet 0.2.5 · 16 Dec 2026",
-      "identifier": "Facet-release-v0.2.5",
-      "caption": "Facet 0.2.5 is available.",
-      "date": "2026-12-16T08:44:08Z",
-      "tintColor": "#1C1C1E",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.5"
     },
     {
       "appID": "com.huami.wclab",

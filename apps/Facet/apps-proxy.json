@@ -17,11 +17,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.2.5",
-          "date": "2026-12-16T08:44:08Z",
-          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.2.5/CHANGELOG_ZH-CN.md)\n\n### Improved\n\n- **Auto-activate Sandbox Token**: Opening **About → Sandbox Token (blobswap)** now automatically activates and refreshes the transferable sandbox-extension token in the background once per session (without overwriting your clipboard or showing a popup), so you don't need to tap Activate every time you revisit the page.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/Facet/releases/download/v0.2.5/Facet_0.2.5.ipa",
-          "size": 1621341,
+          "version": "0.2.6",
+          "date": "2026-12-20T17:15:54Z",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/main/CHANGELOG_ZH-CN.md)\n\n### Switch Operation & Verification Guide (PDF)\n\n- **English**: [`Facet_Switches_Verification_Guide_EN.pdf`](https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_Switches_Verification_Guide_EN.pdf)\n- **简体中文**: [`Facet_Switches_Verification_Guide_ZH.pdf`](https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_Switches_Verification_Guide_ZH.pdf)\n\n### Added\n\n- **AirDrop Permanent “Everyone” Mode** (Tools → AirDrop): removes the 10-minute automatic revert back to “Contacts Only” across all regions (including Mainland China models). Applies immediately without rebooting or respringing, with optional direct “Everyone” switch and one-tap restore.\n- **Apple Watch Cross-Version Pairing** (Tools → Watch Pairing): unlocks `NanoRegistry` compatibility bounds and retired chip-ID restrictions so lower-iOS iPhones can pair newer watchOS watches without updating iOS, and newer iOS can pair older Apple Watch models (existing paired Watch data is preserved).\n- **Liquid Glass Customization** (Tools → Liquid Glass): live preview card; applies on Refresh SpringBoard:\n  - **Hide iOS 27 black drop shadows under clear Liquid Glass**: removes the dark shadows beneath transparent Liquid Glass controls and bars for a cleaner appearance (verify with Home Screen icons set to **Clear** mode).\n  - **Per-surface rim highlight removal**: strip bright specular borders independently on the Dock, folders, widgets, or across all surfaces while keeping glass refraction.\n  - **Surface & app controls**: revert Dock to classic blur, enable flat Home Screen icons, enable Liquid Glass on older-SDK native UIKit/SwiftUI apps, override developer `Info.plist` Liquid Glass opt-outs, and adjust highlight/border opacity.\n- **CarPlay Wallpaper Replacement** (Tools → CarPlay Wallpaper): preview Dark and Light CarPlay wallpapers, replace single or batch slots at native dimensions with automatic backups and restore; reconnect CarPlay to apply.\n- **New System Tweaks** (apply on Refresh SpringBoard): **numeric Wi-Fi / signal RSSI (`dBm`) in status bar**, **single-tap status bar to open Control Center** (tap left time or right signal/battery area outside the Dynamic Island pill), **suppress “No SIM Card Installed” alerts**, **allow window resizing for all apps**, skip unlock icon fly-in animation, disable App Switcher snapshots, disable wallpaper parallax, allow notification banners during screen sharing, haptic tap on Raise to Wake, and show internal diagnostic widgets.\n- **Lock Screen Passcode Theme** (#23): import `.passthm` or ZIP archives containing `0–9` key artwork, preview all ten keys, apply at native dimensions with verified backups, save themes locally, and restore original artwork.\n- **Wallet Card Face gallery, text overlay, bulk apply & skin packs** (#41): 50+ built-in card designs across 8 categories, custom text overlay in the crop sheet, bulk apply across all Wallet cards, and `.json` skin pack import/export.\n- **Batch PNG icon import, Status Bar SIM badges & presets, Settings transfer & AI Organizer options** (#5, #30, #76, #82): batch-import `bundleID.png` icon folders, customize or hide primary/secondary SIM badge labels (#68), named status bar presets, full settings/presets JSON export & import, advanced AI Home Organizer API parameters, and backup card artwork thumbnails & full-size preview.\n\n### Improved & Fixed\n\n- **System file write safety hardening**: added strict per-key `SystemStatus.framework` subclass validation and live `STStatusBarData` unarchive verification before writing `StatusBarOverrides.archive`, removed premature file truncation, and added byte-for-byte readback verification with automatic rollback.\n- **Refined per-module activation & `cfprefsd` cache synchronization**: flushes `cfprefsd` before and after preference file writes so Refresh SpringBoard immediately loads updated `.GlobalPreferences` / domain keys without reverting them, posts Darwin reload notifications (AirDrop applies immediately, Camera and Safari apply on app relaunch), and shows a floating Apply bar whenever changes are pending.\n- **Fixed iOS 17 / 18 `NSFileProviderErrorDomain -1005` on Library grants** (#66, #69, #81).\n- **Fixed custom icons opening `facet.local` in browsers / in-app browsers** (#64, #70, #78).\n- **Fixed iOS 16 Wallet photo picker crop sheet (#73), AI Home Organizer folder app retention, and Backups tab reload loop (#50, #72)**, and updated compatibility docs to iOS 27.3 (#55, #59).",
+          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_0.2.6.ipa",
+          "size": 2621336,
           "minOSVersion": "16.0"
         }
       ]
@@ -30,14 +30,14 @@
   "news": [
     {
       "appID": "com.huami.facet",
-      "title": "Facet 0.2.5 · 16 Dec 2026",
-      "identifier": "Facet-release-v0.2.5",
-      "caption": "Facet 0.2.5 is available.",
-      "date": "2026-12-16T08:44:08Z",
+      "title": "Facet 0.2.6 · 20 Dec 2026",
+      "identifier": "Facet-release-v0.2.6",
+      "caption": "Facet 0.2.6 is available.",
+      "date": "2026-12-20T17:15:54Z",
       "tintColor": "#1C1C1E",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp",
       "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.5"
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.6"
     }
   ]
 }
