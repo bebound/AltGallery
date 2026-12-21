@@ -617,6 +617,30 @@
       ]
     },
     {
+      "name": "CarCanvas",
+      "bundleIdentifier": "com.carcanvas.wq",
+      "developerName": "LinkPass",
+      "subtitle": "Custom CarPlay wallpapers",
+      "localizedDescription": "Replace CarPlay wallpapers with your own photos, with original-cache backup and restore. Requires iOS 16.0–27.3 RC; later versions are not blocked.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarCanvas/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarCanvas/images/guide.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarCanvas/images/home.webp"
+      ],
+      "tintColor": "#5B8DEF",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "3.0.4",
+          "date": "2026-12-20T06:20:23Z",
+          "localizedDescription": "### 简体中文\n\n#### 新增\n- **漏洞利用切换。** 设置里可选 worse_query（默认，支持 iOS/iPadOS 26.0–27.2.1）或 hotd0g（15.0–27.3）。\n\n### English\n\n#### Added\n- **Exploit switch.** Settings now offers worse_query (default, iOS/iPadOS 26.0–27.2.1) or hotd0g (15.0–27.3).\n\n### 日本語\n\n#### 追加\n- **脆弱性の切り替え。** 設定で worse_query（デフォルト、iOS/iPadOS 26.0–27.2.1）または hotd0g（15.0–27.3）を選べます。",
+          "downloadURL": "https://github.com/LinkPass888/CarCanvas/releases/download/v3.0.4/CarCanvas-v3.0.4-unsigned.ipa",
+          "size": 890438,
+          "minOSVersion": "16.0"
+        }
+      ]
+    },
+    {
       "name": "CarWithin",
       "bundleIdentifier": "com.hanlinzhou.SameDeviceCarPlayPoC",
       "developerName": "xmz28",
@@ -1814,6 +1838,30 @@
       ]
     },
     {
+      "name": "LiquidGlassHelper",
+      "bundleIdentifier": "com.zhosix.glass",
+      "developerName": "zhosix",
+      "subtitle": "为多款 iPhone 应用开启液态玻璃界面",
+      "localizedDescription": "在非 iPhone Duo 的直板 iPhone 上，以数据层方式为微信、QQ、X、微博、淘宝、小红书、哔哩哔哩、大众点评和 TikTok 开启液态玻璃界面。仅修改应用本地的实验/灰度配置，不注入、不重签、不越狱；需 iOS 26 或更新版本。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiquidGlassHelper/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiquidGlassHelper/images/guide.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiquidGlassHelper/images/main.webp"
+      ],
+      "tintColor": "#A0C0F0",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.0.5",
+          "date": "2026-12-19T18:29:14Z",
+          "localizedDescription": "SideKite / AltStore / SideStore / Sideloadly / LiveContainer 用 IPA。首次启动如提示选择访问文件夹，按引导选一次即可。",
+          "downloadURL": "https://github.com/zhosix/LiquidGlassHelper/releases/download/v1.0.5/LiquidGlassHelper-1.0.5.ipa",
+          "size": 1938883,
+          "minOSVersion": "17.0"
+        }
+      ]
+    },
+    {
       "name": "LiveContainer+SideStore",
       "bundleIdentifier": "com.kdt.livecontainer",
       "developerName": "LiveContainer Team",
@@ -2214,11 +2262,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.7",
-          "date": "2026-12-20T12:33:54Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.7-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.7-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android TV 搜索中文输入法、空降助手、老电视图标与夸克源断流修复** **TV 版搜索** 升级为支持系统输入法（IME）的真实输入框，可直接使用电视输入法、语音或蓝牙键盘输入中文（方向键聚焦不自动弹软键盘遮挡页面，按确认键、飞鼠点击或键盘直输进入编辑态，返回键先收起输入法，兼容原有 T9 / 全键盘 / 手机推送及 API 22 老电视，#1203）。**B 站空降助手（SponsorBlock）** 正式登陆 Android TV 与手机端（#1140）。修复 **Android TV 夸克等网盘源** 快进快退报 `ERROR_CODE_IO_NETWORK_CONNECTION_FAILED（ProtocolException: unexpected end of stream）`：Go 代理断流自动按断点续发 Range（最多 3 次），TV 播放器对已起播中途断流自动按当前进度重解析续播（每 2 分钟最多 3 次防循环，#1198）。全面排查 Android 6.0 老电视字形表，将右上角搜索图标 `⌕` 及全量 40+ 个老电视缺失符号替换为应用内矢量图标（`Glyph`）或纯文字，根治小米电视等机型豆腐块问题（#1200）。修复 RK3128 等盒子硬解误拦竖屏 1080P 降级 360P（#1150）；新增 TV 抖音清屏隐藏底部进度条开关（#1157）；修复影视片库切换分类侧栏抢焦点（#1162）与展开筛选遥控器焦点跳走（#1166）。\n- **Android 手机 / 平板体验增强与 B 站 / 红果 / WebDAV 修复** 修复手机短视频流「自动连播下一集」不自动切下一条的回归（#1144）；手机 **B 站** 恢复简介自由复制（#1133）、图文动态新增查看评论区（#1134）、双击发现与右上角刷新保留原内容并回到顶部（#1135 #1136）。离线下载页支持一键删除整部剧集文件（#1145）；红果短剧新增关闭切集「第 N 集」提示开关（#1155）；WebDAV 备份同步正式带上影视订阅源（#1143）；同步上线「无痕模式」（#1151）、「进入时刷新」（#1154）及影视隐藏「网盘」页设置（#1152）。\n- **iOS / iPadOS 起播提速与跨端内核修复** **iOS / iPadOS 红果短剧** 点击卡片立即展示播放页并并行化选集与详情拉取，实测起播耗时大幅缩短（Android 同步受益，#1148）；修复 iOS / Android 重启后已安装插件（如央视直播）从首页与聚合直播入口消失的问题（#1149）；修复跨端同步红果进度播放仍走本地旧进度（#1156）；内置 **小红书插件** 升级至 `v0.2.8`（修复微信/App 二合一扫码登录并新增 Cookie 导入，#1153）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.7/mydouyin-ios-0.4.7-unsigned.ipa",
-          "size": 19513768,
+          "version": "0.4.8",
+          "date": "2026-12-21T05:43:33Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.8-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.8-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android 手机 / 平板手势、B 站与红果播放升级** **抖音** 横屏短视频流拆出独立手势分区（左 25% 亮度、中间 50% 上下滑切视频、右 25% 音量），解决横屏难以滑切的问题（#1240）；评论区左右滑改为整张面板跟手滑出，消除先闪空白页再收起的落差（#1212）。**B 站与长视频** 新增「双击快进/后退」开关（默认开启，关闭后画面两侧按「暂停手势」即时响应，#1231）；全屏底栏为带章节视频新增「章节」按钮，在画质/选集面板内高亮当前章节并一键跳转，无需退出全屏（#1232）。**红果短剧** 修复「铺满裁切」切集首帧先按原比例闪烁再裁切（#1204），并统一完结剧「已看完」状态（#1216 #1237）。\n- **Android TV 听书定时停止、PK 直播间与 MStar 硬解修复** **番茄小说** TV 阅读菜单与手机阅读 HUD 新增「定时停止」（关闭 / 读完本章 / 15–120 分钟），读完本章停读不翻页（覆盖云端听书与手机本地朗读），退出阅读器自动清除单次定时（#1217）。**抖音推荐流** 混排直播间改走推荐队列播放（TV 与手机同步），修复直播 PK / 连麦时按遥控器下键困在两个直播间来回循环的问题（#1239）。合入 **MStar 电视芯片 HEVC** 切集与恢复播放节奏修复（PR #1205），并修复取消播放请求时的内核会话泄漏。\n- **跨端新插件与共享内核加固（Android / iOS）** 同步内置 **MyZhihu（知乎）**、**MyTwitter（X）** 与 **MyIns（Instagram）** 插件，补齐 Android / iOS 端 Instagram 与 X 应用内网页登录；共享 Go 内核同步获得 **虎牙直播断流无缝续接**（#1092）、**抖音长视频 `moov` 预取与头部缓存加速**（#1201）及 **MyTV 失败片库站源回退**（#1234）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.8/mydouyin-ios-0.4.8-unsigned.ipa",
+          "size": 19708526,
           "minOSVersion": "17.0"
         }
       ]
@@ -3620,6 +3668,17 @@
   ],
   "news": [
     {
+      "appID": "dev.margbug.mydouyin.ios",
+      "title": "MyDouyin 0.4.8 · 21 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.8",
+      "caption": "MyDouyin 0.4.8 is available.",
+      "date": "2026-12-21T05:43:33Z",
+      "tintColor": "#25F4EE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.8"
+    },
+    {
       "appID": "com.pxx917144686.App",
       "title": "APP 3.2.7 · 21 Dec 2026",
       "identifier": "APP-release-3.2.7",
@@ -3730,17 +3789,6 @@
       "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.5"
     },
     {
-      "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.7 · 20 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.7",
-      "caption": "MyDouyin 0.4.7 is available.",
-      "date": "2026-12-20T12:33:54Z",
-      "tintColor": "#25F4EE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.7"
-    },
-    {
       "appID": "com.armsx2.ios",
       "title": "ARMSX2 2.7.0-nightly.20261220.1041 · 20 Dec 2026",
       "identifier": "ARMSX2-release-nightly-20261220",
@@ -3785,6 +3833,17 @@
       "url": "https://github.com/81199000/DouDuo/releases/tag/v3.1.0"
     },
     {
+      "appID": "com.carcanvas.wq",
+      "title": "CarCanvas 3.0.4 · 20 Dec 2026",
+      "identifier": "CarCanvas-release-v3.0.4",
+      "caption": "CarCanvas 3.0.4 is available.",
+      "date": "2026-12-20T06:20:23Z",
+      "tintColor": "#5B8DEF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarCanvas/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/LinkPass888/CarCanvas/releases/tag/v3.0.4"
+    },
+    {
       "appID": "dev.bilisail.bilisail",
       "title": "BiliSail 1.3.4 · 20 Dec 2026",
       "identifier": "BiliSail-release-v1.3.4+0",
@@ -3794,6 +3853,17 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
       "notify": true,
       "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4+0"
+    },
+    {
+      "appID": "com.zhosix.glass",
+      "title": "LiquidGlassHelper 1.0.5 · 19 Dec 2026",
+      "identifier": "LiquidGlassHelper-release-v1.0.5",
+      "caption": "LiquidGlassHelper 1.0.5 is available.",
+      "date": "2026-12-19T18:29:14Z",
+      "tintColor": "#A0C0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiquidGlassHelper/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/zhosix/LiquidGlassHelper/releases/tag/v1.0.5"
     },
     {
       "appID": "app.anich",
