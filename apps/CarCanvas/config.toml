@@ -1,0 +1,43 @@
+# altgen config for the CarCanvas AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "LinkPass888/CarCanvas"
+
+[source]
+name = "CarCanvas"
+subtitle = "CarCanvas AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for CarCanvas"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarCanvas/icon.webp"
+website = "https://github.com/LinkPass888/CarCanvas"
+tint_color = "#5B8DEF"
+
+[app]
+name = "CarCanvas"
+bundle_identifier = "com.carcanvas.wq"
+category = "utilities"
+developer_name = "LinkPass"
+subtitle = "Custom CarPlay wallpapers"
+description = "Replace CarPlay wallpapers with your own photos, with original-cache backup and restore. Requires iOS 16.0–27.3 RC; later versions are not blocked."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarCanvas/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarCanvas/images/guide.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarCanvas/images/home.webp",
+]
+tint_color = "#5B8DEF"
+min_os_version = "16.0"
+
+[versions]
+include_prereleases = false
+version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+# CarCanvas release assets are named CarCanvas-v*-unsigned.ipa.
+asset_pattern = "CarCanvas-v\\d+\\.\\d+(?:\\.\\d+)?-unsigned\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarCanvas/images/news.webp"
+
+[output]
+path = "apps.json"

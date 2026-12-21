@@ -1,0 +1,17 @@
+# render_news.py config: uv run tools/render_news.py --out apps/CarCanvas
+# Colors left unset are auto-derived: tint from config.toml, background as
+# a light shade of the icon's dominant color.
+
+name = "CarCanvas"
+tagline = "CarPlay wallpaper\ncustomizer"
+
+[colors]
+# BEGIN GENERATED DEFAULT COLORS (render_news.py)
+# tint = "#5B8DEF"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#5B8DEF"  # bottom-right glow (default: [source] tint_color)
+# background = "#D6E2EB"  # gradient base (derived from the icon's dominant color)
+# bg_mid = "#E7EEF3"  # gradient mid stop (derived from background)
+# bg_dark = "#BBCFDE"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#518FBD"  # tagline text (derived from background)
+# END GENERATED DEFAULT COLORS
