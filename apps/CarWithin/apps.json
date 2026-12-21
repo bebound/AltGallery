@@ -21,11 +21,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.2.0",
-          "date": "2026-12-15T07:00:37Z",
-          "localizedDescription": "## CarWithin iOS 1.2.0（28）\r\n\r\n- 新增副屏纯地图。停止投屏后，在「设置 → CarPlay → 画面」下方打开开关。手机保留完整 CarPlay，外接屏优先显示导航地图。等待地图或副屏断开时显示主屏，触控请在手机上操作。\r\n- BMS 悬浮窗新增竖版和「九号右下角」快捷布局。浏览器纯地图和原本支持电池卡片的仪表也能显示电池数据。\r\n- 改善九号 4.3 寸、5 寸和 7 寸的画面恢复与传输稳定性，优化极核 AE6 Pro 内存管理。本田 NS125LA 出画后可手动恢复仪表投屏页。\r\n- 新增达锂、天邦达只读实验档，改善陆行电量计断线重连。调整 iOS 16 本机 CarPlay 对时。\r\n\r\n### 使用提示\r\n\r\n- 所有外接投屏预设共用一个开关，默认关闭。只在手机上使用 CarPlay 时仍显示完整主屏。\r\n- 浏览器测试版已用苹果地图和高德地图验证。仪表能否出画取决于车机和导航应用，尚未逐车型实测。\r\n- 需要电池数据时，在「设置 → 电池与 BMS」开启读取和悬浮窗，再进入「BMS 卡片显示」调整布局。仅开启实时活动不会把电池卡片投到地图上。\r\n\r\n适用 iOS / iPadOS 16.0 及以上。下载 `CarWithin-1.2.0-unsigned.ipa` 后自行签名。覆盖安装请沿用原 Bundle ID 和兼容签名。\r\n\r\n## English\r\n\r\n- To show the navigation map on the external screen, stop projection and turn on Map only on secondary display below Display in CarPlay settings. The phone keeps the full touch interface. The main screen appears while waiting for the map or after the secondary stream disconnects.\r\n- BMS adds a vertical layout and a Ninebot bottom-right shortcut. The map can show battery data in the browser and on dashboards that already support the overlay.\r\n- Improved video recovery and streaming on 4.3, 5 and 7 inch Ninebot displays and memory use on ZEEHO AE6 Pro. Honda NS125LA users can restore the projection page manually.\r\n- Added experimental read-only Daly / 100Balance and TianPower profiles, improved LuXing reconnection and adjusted local CarPlay clock sync on iOS 16.\r\n\r\nApple Maps and Amap were tested in the browser. Individual dashboard models still need testing. Enable both BMS and its overlay to see battery data. Requires iOS or iPadOS 16.0 or later. Sign the IPA before installing, keeping the previous bundle ID and compatible signing credentials when updating.",
-          "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.2.0/CarWithin-1.2.0-unsigned.ipa",
-          "size": 6662811,
+          "version": "1.2.2",
+          "date": "2026-12-21T02:36:20Z",
+          "localizedDescription": "## iOS 1.2.2（30）\n\n本次为 iOS 稳定版更新，重点改善 Wi-Fi 切换后首次启动、连接恢复和仪表兼容性。\n\n- 优化本机 CarPlay 的 Wi-Fi 等待、地址切换恢复和控制连接重试。取消后不会自动重新启动投屏。\n- 自动识别兼容仪表并推荐车型预设，确认后切换，每次打开 App 最多提示一次。\n- 支持从相册读取车型预设二维码、根据仪表协商尺寸调整源画布，优化锁屏、主屏及副屏纯地图恢复。\n- 优化凯越 450RR 曼岛Ⅱ、凯越 800X 旅行版和五羊本田 NWT150 Pro，增加 NWZ150 实验档及可选仪表触控回传。\n- CarLink 新增原厂车机实验连接。通过蓝牙获取网络参数，自动新建或更新 Wi-Fi 预设。实车出画、触控及回连仍待验证。\n\n### 安装与验证\n\n- iOS/iPadOS 16.0+，下载 IPA 后自行签名，覆盖安装时沿用原 Bundle ID 和兼容签名。\n- 已在 iPhone 验证浏览器投屏、声音、触控、锁屏恢复、自动推荐及 Wi-Fi 恢复。切换 Wi-Fi 后首次启动仍有失败轮次，可按日志提示重试。CarLink 已验证扫描、取得网络参数和安卓模拟接收的触控回传，部分连接仍存在黑屏，暂作为实验功能。\n- 1.2.1（29）保留为预发布记录。本次正式版本使用新的版本号和构建号。\n\n## English\n\n- Improves Wi-Fi startup and recovery, including bounded control-connection retry and cancellation handling.\n- Automatically suggests compatible dashboard presets once per app launch and requires confirmation to switch.\n- Adds preset QR import from Photos, negotiated canvas selection and display recovery improvements.\n- Improves selected Kove and Wuyang-Honda dashboards, and adds experimental NWZ150 support and optional PXC touch return.\n- Adds experimental factory-head-unit CarLink setup, BLE network negotiation and automatic Wi-Fi preset selection. Vehicle video and reconnection remain unverified. Initial startup after switching Wi-Fi can still fail in some cases.",
+          "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.2.2/CarWithin-1.2.2-unsigned.ipa",
+          "size": 7233955,
           "minOSVersion": "16.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
-      "title": "CarWithin 1.2.0 · 15 Dec 2026",
-      "identifier": "CarWithin-release-v1.2.0",
-      "caption": "CarWithin 1.2.0 is available.",
-      "date": "2026-12-15T07:00:37Z",
+      "title": "CarWithin 1.2.2 · 21 Dec 2026",
+      "identifier": "CarWithin-release-v1.2.2",
+      "caption": "CarWithin 1.2.2 is available.",
+      "date": "2026-12-21T02:36:20Z",
       "tintColor": "#03E4BD",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
       "notify": true,
-      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.2.0"
+      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.2.2"
     }
   ]
 }

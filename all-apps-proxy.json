@@ -326,11 +326,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.2.6",
-          "date": "2026-12-20T14:50:23Z",
-          "localizedDescription": "```js\r\n\r\n1.解决：解决几处已知问题\r\n2.新增：TF页-更多“历史版本” 【使用IDA pro 分析了一下 Mac版的TestFlight，找了找需要的东西。初步实现功能，功能还需要完善】\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/efc2dad1-3986-40ce-b1fd-9ab0003da886\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/5c67a4a2-b625-4d68-9eb5-cfbb3db4c90e\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/19937666-849c-4aa1-9013-e626bd7941a8\" />",
-          "downloadURL": "https://gh-proxy.com/https://github.com/pxx917144686/APP/releases/download/3.2.6/APP_3.2.6.ipa",
-          "size": 70396121,
+          "version": "3.2.7",
+          "date": "2026-12-21T03:26:03Z",
+          "localizedDescription": "```js\r\n\r\n1.修改：改动一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/67fc2085-ddc3-4c2c-b2a0-f20bea0d2e6b\" />",
+          "downloadURL": "https://gh-proxy.com/https://github.com/pxx917144686/APP/releases/download/3.2.7/APP_3.2.7.ipa",
+          "size": 70386762,
           "minOSVersion": "16.4"
         }
       ]
@@ -631,11 +631,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.2.0",
-          "date": "2026-12-15T07:00:37Z",
-          "localizedDescription": "## CarWithin iOS 1.2.0（28）\r\n\r\n- 新增副屏纯地图。停止投屏后，在「设置 → CarPlay → 画面」下方打开开关。手机保留完整 CarPlay，外接屏优先显示导航地图。等待地图或副屏断开时显示主屏，触控请在手机上操作。\r\n- BMS 悬浮窗新增竖版和「九号右下角」快捷布局。浏览器纯地图和原本支持电池卡片的仪表也能显示电池数据。\r\n- 改善九号 4.3 寸、5 寸和 7 寸的画面恢复与传输稳定性，优化极核 AE6 Pro 内存管理。本田 NS125LA 出画后可手动恢复仪表投屏页。\r\n- 新增达锂、天邦达只读实验档，改善陆行电量计断线重连。调整 iOS 16 本机 CarPlay 对时。\r\n\r\n### 使用提示\r\n\r\n- 所有外接投屏预设共用一个开关，默认关闭。只在手机上使用 CarPlay 时仍显示完整主屏。\r\n- 浏览器测试版已用苹果地图和高德地图验证。仪表能否出画取决于车机和导航应用，尚未逐车型实测。\r\n- 需要电池数据时，在「设置 → 电池与 BMS」开启读取和悬浮窗，再进入「BMS 卡片显示」调整布局。仅开启实时活动不会把电池卡片投到地图上。\r\n\r\n适用 iOS / iPadOS 16.0 及以上。下载 `CarWithin-1.2.0-unsigned.ipa` 后自行签名。覆盖安装请沿用原 Bundle ID 和兼容签名。\r\n\r\n## English\r\n\r\n- To show the navigation map on the external screen, stop projection and turn on Map only on secondary display below Display in CarPlay settings. The phone keeps the full touch interface. The main screen appears while waiting for the map or after the secondary stream disconnects.\r\n- BMS adds a vertical layout and a Ninebot bottom-right shortcut. The map can show battery data in the browser and on dashboards that already support the overlay.\r\n- Improved video recovery and streaming on 4.3, 5 and 7 inch Ninebot displays and memory use on ZEEHO AE6 Pro. Honda NS125LA users can restore the projection page manually.\r\n- Added experimental read-only Daly / 100Balance and TianPower profiles, improved LuXing reconnection and adjusted local CarPlay clock sync on iOS 16.\r\n\r\nApple Maps and Amap were tested in the browser. Individual dashboard models still need testing. Enable both BMS and its overlay to see battery data. Requires iOS or iPadOS 16.0 or later. Sign the IPA before installing, keeping the previous bundle ID and compatible signing credentials when updating.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/xmz28/CarWithin/releases/download/v1.2.0/CarWithin-1.2.0-unsigned.ipa",
-          "size": 6662811,
+          "version": "1.2.2",
+          "date": "2026-12-21T02:36:20Z",
+          "localizedDescription": "## iOS 1.2.2（30）\n\n本次为 iOS 稳定版更新，重点改善 Wi-Fi 切换后首次启动、连接恢复和仪表兼容性。\n\n- 优化本机 CarPlay 的 Wi-Fi 等待、地址切换恢复和控制连接重试。取消后不会自动重新启动投屏。\n- 自动识别兼容仪表并推荐车型预设，确认后切换，每次打开 App 最多提示一次。\n- 支持从相册读取车型预设二维码、根据仪表协商尺寸调整源画布，优化锁屏、主屏及副屏纯地图恢复。\n- 优化凯越 450RR 曼岛Ⅱ、凯越 800X 旅行版和五羊本田 NWT150 Pro，增加 NWZ150 实验档及可选仪表触控回传。\n- CarLink 新增原厂车机实验连接。通过蓝牙获取网络参数，自动新建或更新 Wi-Fi 预设。实车出画、触控及回连仍待验证。\n\n### 安装与验证\n\n- iOS/iPadOS 16.0+，下载 IPA 后自行签名，覆盖安装时沿用原 Bundle ID 和兼容签名。\n- 已在 iPhone 验证浏览器投屏、声音、触控、锁屏恢复、自动推荐及 Wi-Fi 恢复。切换 Wi-Fi 后首次启动仍有失败轮次，可按日志提示重试。CarLink 已验证扫描、取得网络参数和安卓模拟接收的触控回传，部分连接仍存在黑屏，暂作为实验功能。\n- 1.2.1（29）保留为预发布记录。本次正式版本使用新的版本号和构建号。\n\n## English\n\n- Improves Wi-Fi startup and recovery, including bounded control-connection retry and cancellation handling.\n- Automatically suggests compatible dashboard presets once per app launch and requires confirmation to switch.\n- Adds preset QR import from Photos, negotiated canvas selection and display recovery improvements.\n- Improves selected Kove and Wuyang-Honda dashboards, and adds experimental NWZ150 support and optional PXC touch return.\n- Adds experimental factory-head-unit CarLink setup, BLE network negotiation and automatic Wi-Fi preset selection. Vehicle video and reconnection remain unverified. Initial startup after switching Wi-Fi can still fail in some cases.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/xmz28/CarWithin/releases/download/v1.2.2/CarWithin-1.2.2-unsigned.ipa",
+          "size": 7233955,
           "minOSVersion": "16.0"
         }
       ]
@@ -1281,7 +1281,7 @@
         {
           "version": "1.1.2",
           "date": "2026-11-20T10:21:33Z",
-          "localizedDescription": "# 全局高刷 1.1.2（26.11.20）\n\n本版本提供正式版通用未签名 IPA，可通过牛蛙助手、AltStore、Sideloadly 等工具自行签名安装。\n\n构建号：`2026112101`\n\nIPA 文件：`GlobalRefresh_1.1.2_2026112101_unsigned.ipa`\n\nSHA-256：`776b590301dc70314323d8f5b0d3055d6d04e7b093b184d8c8d05eb363537e74`\n\n## 重新打包说明（26.11.21）\n\n构建号更新为 `2026112101`，恢复 iPhone 和 iPad 的图标文件索引，解决部分签名工具导入 IPA 后不显示应用图标的问题。主包 `Info.plist` 仍为 XML；程序、悬浮窗逻辑及图标资源均未改动。\n\n遇到签名工具内图标空白的用户，请下载新版附件后重新导入。已正常安装使用的用户无需仅为此重新安装。\n\n## 更新内容\n\n- \\* 修复 iOS 16 及以上悬浮窗关闭按钮偶尔重新出现的问题（即屏幕中间的水滴图标）\n- \\* 修复部分 iOS 15 设备无法启动悬浮窗的问题，恢复原生启动流程\n- 优化画中画并存，增加当前会话内的检查和有限补试；系统暂时挂起悬浮窗时，不再误判为关闭\n- 默认 VideoCall 与仅 PiP 保活组合的内容更新由 60fps 调整为 30fps，减少后台刷新开销\n- 优化小屏首页布局，避免启动按钮被底栏遮挡\n- 新增当前 App 的运存和线程数显示\n- 修复线程统计资源未释放、离开帧率演示页后刷新驱动未清理的问题；PlayerLayer 兼容方案改为在后台准备视频素材，避免阻塞界面\n- 支持导出和分享诊断日志；减少日志重复写盘，覆盖更新后保留已有退出记录和系统诊断\n- 优化快捷指令链接识别，保留原有入口；修复切换更新渠道时可能显示旧结果的问题，支持检测同版本的新构建\n\n## 来源与署名\n\n感谢 CaiWanFeng 提供原始 PiP 示例。本项目由 Yoroin 在此基础上继续开发和维护。\n\n原 Demo 项目：[CaiWanFeng/PiP](https://github.com/CaiWanFeng/PiP)\n\n当前项目：[Yoroin/GlobalRefresh-PiP](https://github.com/Yoroin/GlobalRefresh-PiP)\n\n基于本项目继续开发或分发时，请保留原作者、后续维护者及对应项目地址，并注明代码来源。\n\n## 自签说明\n\n此 IPA 不绑定个人证书，主程序和内嵌框架均未签名，也不含 `embedded.mobileprovision` 或 `_CodeSignature`。安装前请使用自己的 Apple ID 或证书签名。",
+          "localizedDescription": "# 全局高刷 1.1.2（26.11.20）\n\n本版本提供正式版通用未签名 IPA，可通过牛蛙助手、AltStore、Sideloadly 等工具自行签名安装。\n\n构建号：`2026112101`\n\nIPA 文件：`GlobalRefresh_1.1.2_2026112101_unsigned.ipa`\n\nSHA-256：`776b590301dc70314323d8f5b0d3055d6d04e7b093b184d8c8d05eb363537e74`\n\n## 重新打包说明（26.11.21）\n\n构建号更新为 `2026112101`，恢复 iPhone 和 iPad 的图标文件索引，解决部分签名工具导入 IPA 后不显示应用图标的问题。主包 `Info.plist` 仍为 XML；程序、悬浮窗逻辑及图标资源均未改动。\n\n遇到签名工具内图标空白的用户，请下载新版附件后重新导入。已正常安装使用的用户无需仅为此重新安装。\n\n## 更新内容\n\n- \\* 修复 iOS 16 及以上悬浮窗关闭按钮偶尔重新出现的问题（即屏幕中间的水滴图标）\n- \\* 修复部分 iOS 15 设备无法启动悬浮窗的问题，恢复原生启动流程\n- 优化画中画并存，增加当前会话内的检查和有限补试；系统暂时挂起悬浮窗时，不再误判为关闭\n- 默认 VideoCall 与仅 PiP 保活组合的内容更新由 60fps 调整为 30fps，减少后台刷新开销\n- 优化小屏首页布局，避免启动按钮被底栏遮挡\n- 新增当前 App 的运存和线程数显示\n- 修复线程统计资源未释放、离开帧率演示页后刷新驱动未清理的问题；PlayerLayer 兼容方案改为在后台准备视频素材，避免阻塞界面\n- 支持导出和分享诊断日志；减少日志重复写盘，覆盖更新后保留已有退出记录和系统诊断\n- 优化快捷指令链接识别，保留原有入口；修复切换更新渠道时可能显示旧结果的问题，支持检测同版本的新构建\n\n## 来源与署名\n\n感谢 CaiWanFeng 提供原始 PiP 示例。本项目由 Yoroin 在此基础上继续开发和维护。\n\n原 Demo 项目：[CaiWanFeng/PiP](https://github.com/CaiWanFeng/PiP)\n\n当前项目：[Yoroin/GlobalRefresh-PiP](https://github.com/Yoroin/GlobalRefresh-PiP)\n\n基于本项目继续开发或分发时，请保留原作者、后续维护者及对应项目地址，并注明代码来源。\n\n## 自签说明\n\n此 IPA 不绑定个人证书，主程序和内嵌框架均未签名，也不含 `embedded.mobileprovision` 或 `_CodeSignature`。安装前请使用自己的 Apple ID 或证书签名。\n\n---\n\n> <a href=\"https://apps.apple.com/app/id6847932147\"><img src=\"https://raw.githubusercontent.com/Yoroin/GlobalRefresh-PiP/9f22f72ad0efc6dbc742d60795b79c1ee9aec391/assets/app-icon-rounded.png\" width=\"28\" height=\"28\" align=\"absmiddle\" alt=\"GlobalRefresh\"></a>&nbsp;**GlobalRefresh 已上架 App Store**\n>\n> 无需自签，支持自动更新，还能使用小组件、控制中心和监测报告。\n>\n> [前往 App Store 下载](https://apps.apple.com/app/id6847932147)",
           "downloadURL": "https://gh-proxy.com/https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.2/GlobalRefresh_1.1.2_2026112101_unsigned.ipa",
           "size": 7878284,
           "minOSVersion": "15.0"
@@ -2541,7 +2541,7 @@
         {
           "version": "2.4.4",
           "date": "2026-12-20T17:30:08Z",
-          "localizedDescription": "## 简体中文\n\n- 优化水平滑动切换分栏时的手势隔离，避免误触底层卡片与按钮\n- 改进大屏与折叠屏展开态的自适应排版与页面切换体验\n- 优化特辑文章阅读排版，自动过滤页脚推广区块\n- 升级多端检查更新逻辑，按设备类型精准匹配对应安装包与更新记录\n\n### macOS（有限支持）\n- 正式发布 Mac 版（`PixAP-macOS.dmg`），目前处于实验性测试阶段，仅提供有限支持\n- 适配桌面端窗口缩放、菜单栏、键鼠看图/小说翻页与访达目录保存，后续将持续完善体验\n\n## English\n\n- Improved horizontal sub-tab swipe gesture isolation to prevent accidental touches on underlying cards and buttons\n- Refined adaptive layouts and transitions for wide screens and unfolded foldable displays\n- Improved Pixivision article formatting and automatically filtered promotional footer blocks\n- Upgraded multi-platform update checking to match device-specific packages and release history cleanly\n\n### macOS (Limited Support)\n- Officially introducing the Mac edition (`PixAP-macOS.dmg`), currently experimental in beta with limited support\n- Includes desktop window resizing, menu bar integration, keyboard/mouse viewing and novel paging, and Finder folder saving, with ongoing improvements ahead",
+          "localizedDescription": "## 简体中文\n\n- 正式发布 Mac 测试版（实验性功能，可前往 GitHub Release 下载 DMG 安装包）\n- 优化水平滑动切换分栏时的手势隔离，避免误触底层卡片与按钮\n- 改进大屏与折叠屏展开态的自适应排版与页面切换体验\n- 优化特辑文章阅读排版，自动过滤页脚推广区块\n- 升级多端检查更新逻辑，按设备类型精准匹配对应安装包与更新记录\n\n### macOS（有限支持）\n- `PixAP-macOS.dmg` 目前处于实验性测试阶段，仅提供有限支持\n- 适配桌面端窗口缩放、菜单栏、键鼠看图/小说翻页与访达目录保存，后续将持续完善体验\n\n## English\n\n- Official Mac beta release (experimental — download the DMG from GitHub Releases)\n- Improved horizontal sub-tab swipe gesture isolation to prevent accidental touches on underlying cards and buttons\n- Refined adaptive layouts and transitions for wide screens and unfolded foldable displays\n- Improved Pixivision article formatting and automatically filtered promotional footer blocks\n- Upgraded multi-platform update checking to match device-specific packages and release history cleanly\n\n### macOS (Limited Support)\n- `PixAP-macOS.dmg` is currently in experimental beta with limited support\n- Includes desktop window resizing, menu bar integration, keyboard/mouse viewing and novel paging, and Finder folder saving, with ongoing improvements ahead",
           "downloadURL": "https://gh-proxy.com/https://github.com/Duke486/PixAP/releases/download/v2.4.4/PixAP-iOS.ipa",
           "size": 17240268,
           "minOSVersion": "26.0"
@@ -2564,11 +2564,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "0.17.0",
-          "date": "2026-12-20T05:46:45Z",
-          "localizedDescription": "> 已修正安装包中的版本号。此前安装 v0.17.0 的用户请重新下载安装，以消除重复更新提醒。\n\n此版本用 6.3 Astra 重构了多项基础设施，大幅改善了性能和能耗，推荐升级。更多优化正在规划中\r\n\r\n## 新功能\r\n\r\n- 新增诊断日志保存与导出功能。\r\n- 新增图片目标画质不可用时的备选画质设置，并调整默认图片画质。\r\n- 账号切换时显示进度。\r\n\r\n## 优化\r\n\r\n- 优化动图加载、循环播放和帧缓存，改善详情页滚动体验。\r\n- 优化图片加载、缩略图处理和原图预加载，减少浏览时的重复计算与网络请求。\r\n- 改进 iOS 插画全屏转场、缩放手势和多页瀑布流布局。\r\n- 优化响应式网格列数、插画卡片宽度及浏览历史页面的导航体验。\r\n\r\n## 问题修复\r\n\r\n- 修复 iOS 搜索框在冷启动及输入首个字符时失焦的问题。(@ZimingADR)\r\n- 修复应用长时间挂起后登录状态丢失，以及重新登录后设置重置的问题。(@ZimingADR)\r\n- 修复小说阅读器无法打开、阅读设置保存与关闭异常，以及详情封面拉伸的问题。(@ZimingADR)\r\n- 修复插画详情页横向滑动时意外返回、切换插画时闪烁，以及放大后拖动视口迟滞的问题。\r\n- 修复收藏列表状态同步及收藏、动态页面下拉刷新异常。\r\n- 修复图片缓存清理与动图帧缓存统计问题。\r\n- 修复直连重试和分段下载问题。\r\n- 修正帮助菜单及关于页面的链接。\r\n\r\n\r\npixiv-tags-data commit: 541521c99539d08d1aec7a5e01dbf15068eadca0\r\n\r\n**Full Changelog**: https://github.com/Eslzzyl/Pixiv-SwiftUI/compare/v0.16.3...v0.17.0",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/download/v0.17.0/Pixiv-SwiftUI.ipa",
-          "size": 10578078,
+          "version": "0.17.1",
+          "date": "2026-12-21T02:55:32Z",
+          "localizedDescription": "## 新功能\r\n\r\n- 更新弹窗支持渲染 Markdown 格式的更新日志，并可复制当前设备对应的安装包链接\r\n\r\n## 优化\r\n\r\n- 用原生库替代了手写的直连实现，HTTP/3 直连模式更稳定，性能更好。包体积有小幅增加。\r\n- 重构了 App 中以图片瀑布流为主的内容流组件，修正了多处遗留问题\r\n\r\n## 问题修复\r\n\r\n- 修复切换账号后，推荐画师和推荐标签停留在加载状态的问题。(@ZimingADR)\r\n- 修复多账号切换条目部分区域无法点击及缺少按下反馈的问题。(@ZimingADR)\r\n- 修复手动检查更新时弹窗样式不一致的问题。\r\n\r\npixiv-tags-data commit: 541521c99539d08d1aec7a5e01dbf15068eadca0\r\n\r\n**Full Changelog**: https://github.com/Eslzzyl/Pixiv-SwiftUI/compare/v0.17.0...v0.17.1",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/download/v0.17.1/Pixiv-SwiftUI.ipa",
+          "size": 13400842,
           "minOSVersion": "17.0"
         }
       ]
@@ -3620,6 +3620,39 @@
   ],
   "news": [
     {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.2.7 · 21 Dec 2026",
+      "identifier": "APP-release-3.2.7",
+      "caption": "APP 3.2.7 is available.",
+      "date": "2026-12-21T03:26:03Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.2.7"
+    },
+    {
+      "appID": "org.eu.eslzzyl.Pixiv-SwiftUI",
+      "title": "Pixiv-SwiftUI 0.17.1 · 21 Dec 2026",
+      "identifier": "Pixiv-SwiftUI-release-v0.17.1",
+      "caption": "Pixiv-SwiftUI 0.17.1 is available.",
+      "date": "2026-12-21T02:55:32Z",
+      "tintColor": "#13A1FD",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pixiv-SwiftUI/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/tag/v0.17.1"
+    },
+    {
+      "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
+      "title": "CarWithin 1.2.2 · 21 Dec 2026",
+      "identifier": "CarWithin-release-v1.2.2",
+      "caption": "CarWithin 1.2.2 is available.",
+      "date": "2026-12-21T02:36:20Z",
+      "tintColor": "#03E4BD",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.2.2"
+    },
+    {
       "appID": "io.github.emupc.EmuPC",
       "title": "EmuPC 2.1.2 · 20 Dec 2026",
       "identifier": "EmuPC-release-v2.1.2",
@@ -3686,17 +3719,6 @@
       "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.80"
     },
     {
-      "appID": "com.pxx917144686.App",
-      "title": "APP 3.2.6 · 20 Dec 2026",
-      "identifier": "APP-release-3.2.6",
-      "caption": "APP 3.2.6 is available.",
-      "date": "2026-12-20T14:50:23Z",
-      "tintColor": "#50B080",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pxx917144686/APP/releases/tag/3.2.6"
-    },
-    {
       "appID": "com.antunes.app",
       "title": "Antunes 4.5 · 20 Dec 2026",
       "identifier": "Antunes-release-4.5",
@@ -3761,17 +3783,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
       "notify": true,
       "url": "https://github.com/81199000/DouDuo/releases/tag/v3.1.0"
-    },
-    {
-      "appID": "org.eu.eslzzyl.Pixiv-SwiftUI",
-      "title": "Pixiv-SwiftUI 0.17.0 · 20 Dec 2026",
-      "identifier": "Pixiv-SwiftUI-release-v0.17.0",
-      "caption": "Pixiv-SwiftUI 0.17.0 is available.",
-      "date": "2026-12-20T05:46:45Z",
-      "tintColor": "#13A1FD",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pixiv-SwiftUI/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/tag/v0.17.0"
     },
     {
       "appID": "dev.bilisail.bilisail",
@@ -4135,17 +4146,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
       "notify": true,
       "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.5.0"
-    },
-    {
-      "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
-      "title": "CarWithin 1.2.0 · 15 Dec 2026",
-      "identifier": "CarWithin-release-v1.2.0",
-      "caption": "CarWithin 1.2.0 is available.",
-      "date": "2026-12-15T07:00:37Z",
-      "tintColor": "#03E4BD",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.2.0"
     },
     {
       "appID": "com.twindesk.ios",
