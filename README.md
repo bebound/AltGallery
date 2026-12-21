@@ -277,6 +277,9 @@ Run ARM64 Linux apps and desktops on iOS — no jailbreak, no virtual machine, n
 ### <img src="apps/LiveContainer+SideStore/icon.webp" alt="LiveContainer+SideStore icon" width="24" align="top"> <a href="https://github.com/LiveContainer/LiveContainer">LiveContainer+SideStore</a>
 Run iOS apps without actually installing them! This build bundles SideStore for refreshing your apps.
 
+### <img src="apps/LiquidGlassHelper/icon.webp" alt="LiquidGlassHelper icon" width="24" align="top"> <a href="https://github.com/zhosix/LiquidGlassHelper">LiquidGlassHelper</a>
+为多款 iPhone 应用开启液态玻璃界面 — 通过本地实验配置实现，不注入、不重签、不越狱。
+
 ### <img src="apps/Locus/icon.webp" alt="Locus icon" width="24" align="top"> <a href="https://github.com/ChrisMack32/Locus">Locus</a>
 Free and open-source iPhone location teleport — tap the map, search a place, or drive a route to spoof GPS for other apps.
 

@@ -277,6 +277,9 @@ Jellyfin 和 Emby 媒体库客户端 — 支持 iOS 和 Android，通过 media_k
 ### <img src="apps/LiveContainer+SideStore/icon.webp" alt="LiveContainer+SideStore icon" width="24" align="top"> <a href="https://github.com/LiveContainer/LiveContainer">LiveContainer+SideStore</a>
 无需真正安装即可运行 iOS 应用！此版本内置 SideStore，用于续签你的应用。
 
+### <img src="apps/LiquidGlassHelper/icon.webp" alt="LiquidGlassHelper icon" width="24" align="top"> <a href="https://github.com/zhosix/LiquidGlassHelper">LiquidGlassHelper</a>
+为多款 iPhone 应用开启液态玻璃界面 — 通过本地实验配置实现，不注入、不重签、不越狱。
+
 ### <img src="apps/Locus/icon.webp" alt="Locus icon" width="24" align="top"> <a href="https://github.com/ChrisMack32/Locus">Locus</a>
 免费开源的 iPhone 虚拟定位工具——点按地图、搜索地点或沿路线行驶，为其他应用伪造 GPS 位置。
 

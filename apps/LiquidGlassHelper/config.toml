@@ -1,0 +1,42 @@
+# altgen config for the LiquidGlassHelper AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "zhosix/LiquidGlassHelper"
+
+[source]
+name = "LiquidGlassHelper"
+subtitle = "LiquidGlassHelper AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for LiquidGlassHelper"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiquidGlassHelper/icon.webp"
+website = "https://github.com/zhosix/LiquidGlassHelper"
+tint_color = "#A0C0F0"
+
+[app]
+name = "LiquidGlassHelper"
+bundle_identifier = "com.zhosix.glass"
+category = "utilities"
+developer_name = "zhosix"
+subtitle = "为多款 iPhone 应用开启液态玻璃界面"
+description = "在非 iPhone Duo 的直板 iPhone 上，以数据层方式为微信、QQ、X、微博、淘宝、小红书、哔哩哔哩、大众点评和 TikTok 开启液态玻璃界面。仅修改应用本地的实验/灰度配置，不注入、不重签、不越狱；需 iOS 26 或更新版本。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiquidGlassHelper/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiquidGlassHelper/images/guide.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiquidGlassHelper/images/main.webp",
+]
+tint_color = "#A0C0F0"
+min_os_version = "17.0"
+
+[versions]
+include_prereleases = false
+version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+asset_pattern = "^LiquidGlassHelper-.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiquidGlassHelper/images/news.webp"
+
+[output]
+path = "apps.json"
