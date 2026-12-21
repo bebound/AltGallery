@@ -20,11 +20,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "3.1.0",
-          "date": "2026-12-20T07:19:57Z",
-          "localizedDescription": "# DouDuo 3.1.0\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新增功能\n\n### 界面模式\n- 新增「TikTok 概念版」：互动按钮横排到文案下方，四格等宽；直播频道的按钮也排到底部，界面更接近抖音\n- 新增「胶囊靠左」：设置 → 界面打开后，互动按钮列和导航胶囊整列贴到屏幕左缘，标题跟着让位；简洁、极简、默认、概念、TikTok 概念版都支持（经典模式的按钮由系统竖栏绘制，位置不变）\n- 通知 / 我的页、直播间、信息页的按钮列和留白同样跟着换边\n\n### 胶囊与按钮\n- 导航胶囊颜色可选：设置 → 胶囊 → 导航胶囊颜色\n- 默认 / 简洁 / 极简的按钮列：原来的全屏键换成「转发」，铺满收进「更多」\n- 「更多」弹层全模式统一成概念模式同款对话框，尖角指着点的那颗按钮\n- 标题宽度自适应：长标题不再挤掉右侧按钮\n- 导航胶囊上的播放进度条更明显（加粗一半，保留底轨）\n- 上下两根胶囊的玻璃质感统一，深色下轮廓更清楚\n\n### 弹幕\n- 「弹」按钮在所有界面模式都会显示（博主名上方），设置里可关掉，改回从「更多」发弹幕\n- 弹幕设置单独成一组\n\n### 设置\n- 设置项按当前界面模式和机型显示，不再列出用不到的开关\n\n## 修复\n- 评论：打开 / 关闭评论面板时，右侧按钮列不再压在面板上\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v3.1.0/DouDuo-3.1.0-unsigned.ipa",
-          "size": 24535315,
+          "version": "3.1.1",
+          "date": "2026-12-21T13:07:22Z",
+          "localizedDescription": "# DouDuo 3.1.1\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新增功能\n- 胶囊大小可调：设置 → 胶囊 → 胶囊大小，点进去回到首页，屏幕中间出滑块，拖动时右侧按钮列和导航胶囊实时变大变小；没调过时折叠屏展开会自动放大一些\n- 私信：进聊天马上就能打字，点发送后消息立刻上屏，后台等私信连上再发出，不用再盯着「输入框连接中」干等\n\n## 修复\n- 秒开：打开 App 时偶尔又要转圈加载，现在 Wi-Fi 下会提前留好几条短视频，冷启动直接开播（省流量模式下也保留）\n- 私信：发送一条后键盘不再自动收起，可以连续发\n- 关注：在视频页点关注成功后，头像旁的加号立刻变成对勾\n- 「我的」：从菜单点「我的」不再跳到信息页\n- 转发面板：窄屏上分享按钮不再被截断，放不下时自动缩小\n- 概念模式：从作者主页点开的视频，右侧按钮不再压住时间和电量\n- 评论：在作者主页、搜索等列表里打开的视频，评论里点头像能进作者主页\n- 灵动岛：偶尔出现横跨整屏的空胶囊圈\n\n## 优化\n- 清理了一批用不到的旧代码，安装包更精简\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v3.1.1/DouDuo-3.1.1-unsigned.ipa",
+          "size": 24542189,
           "minOSVersion": "26.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "me.rrmm.douduo",
-      "title": "DouDuo 3.1.0 · 20 Dec 2026",
-      "identifier": "DouDuo-release-v3.1.0",
-      "caption": "DouDuo 3.1.0 is available.",
-      "date": "2026-12-20T07:19:57Z",
+      "title": "DouDuo 3.1.1 · 21 Dec 2026",
+      "identifier": "DouDuo-release-v3.1.1",
+      "caption": "DouDuo 3.1.1 is available.",
+      "date": "2026-12-21T13:07:22Z",
       "tintColor": "#FE2C55",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.1.0"
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.1.1"
     }
   ]
 }

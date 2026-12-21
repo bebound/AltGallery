@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "4.5",
-          "date": "2026-12-20T14:45:52Z",
-          "localizedDescription": "Antunes 4.5 主要更新：新增双播放器底栏，主副播放器各自拥有独立歌单，支持同时播放、统一播放与暂停、独立音量调节、音量平衡及主副播放器互换；新增支持原画质导入、静音循环播放和横竖屏分别设置的视频壁纸；Android Auto 车载浏览与播放控制上线，Android 端还新增 Safari 底栏与竖式底栏，五种底栏风格可自由切换；iOS 新增 CarPlay 独立开关，授权版本可开启车载功能。同步优化全局滚动流畅度及设置页、搜索和长歌单的性能，完善横屏播放器的歌词布局、下拉退出与按钮配色，并修复 iOS 自建玻璃与 Android 锁屏播放器的多项问题。\n\n## 一、新增功能\n\n1. **双播放器底栏**：支持独立歌单、同时播放、统一播放与暂停、独立音量调节、音量平衡及主副播放器互换。\n2. **视频壁纸**：支持原画质导入、静音循环播放，横屏与竖屏可分别设置。\n3. **Android Auto**：支持在车载端浏览歌单及播放控制。\n4. **五种底栏风格（Android）**：新增 Safari 底栏与竖式底栏，支持五种底栏风格自由切换。\n5. **本地聚合长按删除**：支持长按删除自建歌单。\n6. **CarPlay 独立开关（iOS）**：新增 CarPlay 独立开关，授权版本可开启车载功能。\n\n## 二、优化与修复\n\n7. **滚动流畅度**：优化全局滚动体验，减少页面切换卡顿、掉帧及动画丢失。\n8. **页面加载与滚动性能**：优化设置页、搜索页及长歌单的加载与滚动性能。\n9. **横屏歌词布局**：横屏播放器歌词固定居左并上下铺满，竖屏歌词设置保持独立、不受影响。\n10. **横屏下拉退出**：恢复横屏播放器顶部下拉退出功能。\n11. **横屏按钮配色**：横屏播放器右上角按钮的选中背景及图标颜色随封面自适应。\n12. **竖式底栏交互**：切换板块后保持展开状态。\n13. **锁屏全屏封面（iOS）**：优化缓存与切歌过渡，减少空白占位。\n14. **锁屏播放器兼容性（Android）**：改善部分设备进度条及播放控制按钮缺失的问题。\n15. **自建玻璃播放器配色（iOS）**：修正播放器底部控件的深浅配色。\n16. **评论区闪烁修复（iOS）**：修复自建玻璃模式下长按评论出现闪烁的问题。\n\n## 下载\n\n| 平台 | 安装包 | 版本 | 要求 |\n| --- | --- | --- | --- |\n| Android | `Antunes-4.5.apk` | 4.5（versionCode 45） | Android 10（API 29）及以上 |\n| iOS | `Antunes-4.5.ipa` | 4.5（build 62） | iOS 17 及以上，需自签名安装 |\n\n源码与安装包同在 `4.5` 分支，上一个发布分支是 `4.4`。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Anyu1014/Antunes/releases/download/4.5/Antunes-4.5.ipa",
-          "size": 12599017,
+          "version": "4.6",
+          "date": "2026-12-21T08:00:52Z",
+          "localizedDescription": "Antunes 4.6 主要更新：全新设置页布局，优化功能分类与层级，设置搜索支持直接跳转并定位对应选项；推荐页新增单曲长按操作菜单，本地聚合自建歌单支持长按移除单曲并保留本地下载；自建玻璃样式统一覆盖单曲操作菜单、评论区及播放列表，播放器右上角操作菜单去除多余的原生玻璃背景。同步优化全屏右滑退出跟手动画、动态视频壁纸显示效果和设置页加载与滚动性能，并修复歌词字体重复导入、iOS 26 以下退出播放器局部黑屏等问题。\n\n## 一、新增功能\n\n1. **推荐页单曲长按菜单**：推荐页单曲支持长按呼出操作菜单。\n2. **本地聚合自建歌单移除单曲**：支持长按移除单曲，本地下载文件保留。\n\n## 二、优化与修复\n\n3. **全新设置页布局**：优化功能分类与层级，界面更加简洁。\n4. **设置搜索**：支持直接跳转并定位对应选项。\n5. **自建玻璃样式**：统一单曲操作菜单、评论区及播放列表的磨砂效果，提升文字可读性。\n6. **播放器右上角操作菜单**：适配自建玻璃，去除多余的原生玻璃背景。\n7. **全屏右滑退出**：优化退出播放器的跟手动画。\n8. **动态视频壁纸**：移除白色遮罩，保留视频原色。\n9. **设置页性能**：优化加载效率及滚动流畅度。\n10. **歌词字体**：修复重复导入歌词字体可能失败的问题。\n11. **退出播放器显示（iOS 26 以下）**：修复退出播放器时主页局部黑屏的问题。\n12. **日文歌词读音**：移除相关设置项。\n\n## 下载\n\n| 平台 | 安装包 | 版本 | 要求 |\n| --- | --- | --- | --- |\n| Android | `Antunes-4.6.apk` | 4.6（versionCode 46） | Android 10（API 29）及以上 |\n| iOS | `Antunes-4.6.ipa` | 4.6（Build 63） | iOS 17 及以上，需自签名安装 |\n\n源码与安装包同在 `4.6` 分支，上一个发布分支是 `4.5`。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Anyu1014/Antunes/releases/download/4.6/Antunes-4.6.ipa",
+          "size": 12673417,
           "minOSVersion": "16.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.antunes.app",
-      "title": "Antunes 4.5 · 20 Dec 2026",
-      "identifier": "Antunes-release-4.5",
-      "caption": "Antunes 4.5 is available.",
-      "date": "2026-12-20T14:45:52Z",
+      "title": "Antunes 4.6 · 21 Dec 2026",
+      "identifier": "Antunes-release-4.6",
+      "caption": "Antunes 4.6 is available.",
+      "date": "2026-12-21T08:00:52Z",
       "tintColor": "#222222",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.5"
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.6"
     }
   ]
 }

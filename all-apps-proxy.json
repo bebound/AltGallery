@@ -273,11 +273,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "4.5",
-          "date": "2026-12-20T14:45:52Z",
-          "localizedDescription": "Antunes 4.5 主要更新：新增双播放器底栏，主副播放器各自拥有独立歌单，支持同时播放、统一播放与暂停、独立音量调节、音量平衡及主副播放器互换；新增支持原画质导入、静音循环播放和横竖屏分别设置的视频壁纸；Android Auto 车载浏览与播放控制上线，Android 端还新增 Safari 底栏与竖式底栏，五种底栏风格可自由切换；iOS 新增 CarPlay 独立开关，授权版本可开启车载功能。同步优化全局滚动流畅度及设置页、搜索和长歌单的性能，完善横屏播放器的歌词布局、下拉退出与按钮配色，并修复 iOS 自建玻璃与 Android 锁屏播放器的多项问题。\n\n## 一、新增功能\n\n1. **双播放器底栏**：支持独立歌单、同时播放、统一播放与暂停、独立音量调节、音量平衡及主副播放器互换。\n2. **视频壁纸**：支持原画质导入、静音循环播放，横屏与竖屏可分别设置。\n3. **Android Auto**：支持在车载端浏览歌单及播放控制。\n4. **五种底栏风格（Android）**：新增 Safari 底栏与竖式底栏，支持五种底栏风格自由切换。\n5. **本地聚合长按删除**：支持长按删除自建歌单。\n6. **CarPlay 独立开关（iOS）**：新增 CarPlay 独立开关，授权版本可开启车载功能。\n\n## 二、优化与修复\n\n7. **滚动流畅度**：优化全局滚动体验，减少页面切换卡顿、掉帧及动画丢失。\n8. **页面加载与滚动性能**：优化设置页、搜索页及长歌单的加载与滚动性能。\n9. **横屏歌词布局**：横屏播放器歌词固定居左并上下铺满，竖屏歌词设置保持独立、不受影响。\n10. **横屏下拉退出**：恢复横屏播放器顶部下拉退出功能。\n11. **横屏按钮配色**：横屏播放器右上角按钮的选中背景及图标颜色随封面自适应。\n12. **竖式底栏交互**：切换板块后保持展开状态。\n13. **锁屏全屏封面（iOS）**：优化缓存与切歌过渡，减少空白占位。\n14. **锁屏播放器兼容性（Android）**：改善部分设备进度条及播放控制按钮缺失的问题。\n15. **自建玻璃播放器配色（iOS）**：修正播放器底部控件的深浅配色。\n16. **评论区闪烁修复（iOS）**：修复自建玻璃模式下长按评论出现闪烁的问题。\n\n## 下载\n\n| 平台 | 安装包 | 版本 | 要求 |\n| --- | --- | --- | --- |\n| Android | `Antunes-4.5.apk` | 4.5（versionCode 45） | Android 10（API 29）及以上 |\n| iOS | `Antunes-4.5.ipa` | 4.5（build 62） | iOS 17 及以上，需自签名安装 |\n\n源码与安装包同在 `4.5` 分支，上一个发布分支是 `4.4`。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Anyu1014/Antunes/releases/download/4.5/Antunes-4.5.ipa",
-          "size": 12599017,
+          "version": "4.6",
+          "date": "2026-12-21T08:00:52Z",
+          "localizedDescription": "Antunes 4.6 主要更新：全新设置页布局，优化功能分类与层级，设置搜索支持直接跳转并定位对应选项；推荐页新增单曲长按操作菜单，本地聚合自建歌单支持长按移除单曲并保留本地下载；自建玻璃样式统一覆盖单曲操作菜单、评论区及播放列表，播放器右上角操作菜单去除多余的原生玻璃背景。同步优化全屏右滑退出跟手动画、动态视频壁纸显示效果和设置页加载与滚动性能，并修复歌词字体重复导入、iOS 26 以下退出播放器局部黑屏等问题。\n\n## 一、新增功能\n\n1. **推荐页单曲长按菜单**：推荐页单曲支持长按呼出操作菜单。\n2. **本地聚合自建歌单移除单曲**：支持长按移除单曲，本地下载文件保留。\n\n## 二、优化与修复\n\n3. **全新设置页布局**：优化功能分类与层级，界面更加简洁。\n4. **设置搜索**：支持直接跳转并定位对应选项。\n5. **自建玻璃样式**：统一单曲操作菜单、评论区及播放列表的磨砂效果，提升文字可读性。\n6. **播放器右上角操作菜单**：适配自建玻璃，去除多余的原生玻璃背景。\n7. **全屏右滑退出**：优化退出播放器的跟手动画。\n8. **动态视频壁纸**：移除白色遮罩，保留视频原色。\n9. **设置页性能**：优化加载效率及滚动流畅度。\n10. **歌词字体**：修复重复导入歌词字体可能失败的问题。\n11. **退出播放器显示（iOS 26 以下）**：修复退出播放器时主页局部黑屏的问题。\n12. **日文歌词读音**：移除相关设置项。\n\n## 下载\n\n| 平台 | 安装包 | 版本 | 要求 |\n| --- | --- | --- | --- |\n| Android | `Antunes-4.6.apk` | 4.6（versionCode 46） | Android 10（API 29）及以上 |\n| iOS | `Antunes-4.6.ipa` | 4.6（Build 63） | iOS 17 及以上，需自签名安装 |\n\n源码与安装包同在 `4.6` 分支，上一个发布分支是 `4.5`。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Anyu1014/Antunes/releases/download/4.6/Antunes-4.6.ipa",
+          "size": 12673417,
           "minOSVersion": "16.0"
         }
       ]
@@ -901,11 +901,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "3.1.0",
-          "date": "2026-12-20T07:19:57Z",
-          "localizedDescription": "# DouDuo 3.1.0\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新增功能\n\n### 界面模式\n- 新增「TikTok 概念版」：互动按钮横排到文案下方，四格等宽；直播频道的按钮也排到底部，界面更接近抖音\n- 新增「胶囊靠左」：设置 → 界面打开后，互动按钮列和导航胶囊整列贴到屏幕左缘，标题跟着让位；简洁、极简、默认、概念、TikTok 概念版都支持（经典模式的按钮由系统竖栏绘制，位置不变）\n- 通知 / 我的页、直播间、信息页的按钮列和留白同样跟着换边\n\n### 胶囊与按钮\n- 导航胶囊颜色可选：设置 → 胶囊 → 导航胶囊颜色\n- 默认 / 简洁 / 极简的按钮列：原来的全屏键换成「转发」，铺满收进「更多」\n- 「更多」弹层全模式统一成概念模式同款对话框，尖角指着点的那颗按钮\n- 标题宽度自适应：长标题不再挤掉右侧按钮\n- 导航胶囊上的播放进度条更明显（加粗一半，保留底轨）\n- 上下两根胶囊的玻璃质感统一，深色下轮廓更清楚\n\n### 弹幕\n- 「弹」按钮在所有界面模式都会显示（博主名上方），设置里可关掉，改回从「更多」发弹幕\n- 弹幕设置单独成一组\n\n### 设置\n- 设置项按当前界面模式和机型显示，不再列出用不到的开关\n\n## 修复\n- 评论：打开 / 关闭评论面板时，右侧按钮列不再压在面板上\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v3.1.0/DouDuo-3.1.0-unsigned.ipa",
-          "size": 24535315,
+          "version": "3.1.1",
+          "date": "2026-12-21T13:07:22Z",
+          "localizedDescription": "# DouDuo 3.1.1\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新增功能\n- 胶囊大小可调：设置 → 胶囊 → 胶囊大小，点进去回到首页，屏幕中间出滑块，拖动时右侧按钮列和导航胶囊实时变大变小；没调过时折叠屏展开会自动放大一些\n- 私信：进聊天马上就能打字，点发送后消息立刻上屏，后台等私信连上再发出，不用再盯着「输入框连接中」干等\n\n## 修复\n- 秒开：打开 App 时偶尔又要转圈加载，现在 Wi-Fi 下会提前留好几条短视频，冷启动直接开播（省流量模式下也保留）\n- 私信：发送一条后键盘不再自动收起，可以连续发\n- 关注：在视频页点关注成功后，头像旁的加号立刻变成对勾\n- 「我的」：从菜单点「我的」不再跳到信息页\n- 转发面板：窄屏上分享按钮不再被截断，放不下时自动缩小\n- 概念模式：从作者主页点开的视频，右侧按钮不再压住时间和电量\n- 评论：在作者主页、搜索等列表里打开的视频，评论里点头像能进作者主页\n- 灵动岛：偶尔出现横跨整屏的空胶囊圈\n\n## 优化\n- 清理了一批用不到的旧代码，安装包更精简\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v3.1.1/DouDuo-3.1.1-unsigned.ipa",
+          "size": 24542189,
           "minOSVersion": "26.0"
         }
       ]
@@ -1401,11 +1401,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.8.2",
-          "date": "2026-12-11T17:11:25Z",
-          "localizedDescription": "# HGhubX v3.8.2\n\n本次更新适用于标准版（Windows、macOS、Linux、Android、iOS 和 HarmonyOS），提升长剧集视频源单次抓取节点上限，并修复诊断日志已用空间统计偏高问题。\n\n## 新增与优化\n1. **长剧集视频源单次查询上限提升至 5000（#685）**：提升视频源运行时单次页面节点匹配数量上限，数百至上千集的短剧或长剧视频源可直接完整加载全集目录，不再被截断在 200 集。\n\n## 修复\n1. **诊断日志已用空间统计超限（#686）**：日志容量统计不再重复计入临时私有导出副本，设置页已用空间与设定上限保持一致；启动、调整上限与清空日志时自动清理历史滞留导出，仅保留最新一份。\n\n## 安装与兼容提示\n- Windows 安装包支持覆盖升级，也可使用便携包；macOS 使用 Universal DMG；Linux 按发行版选择 amd64 DEB 或 x86_64 RPM。\n- Android 请按处理器架构选择签名 APK（`versionCode=3008002`），以相同签名覆盖安装可保留应用数据；iOS IPA 与 HarmonyOS HAP 如有提供，均需自行签名安装。\n- Android TV 同步独立发布为 `tv-v3.8.1`，不与标准版混装。\n\n## 验证\n- 主干最新代码已通过[标准版 CI #48824229958](https://github.com/zxsos/HGhubX/actions/runs/48824229958)与[TV CI #48824230145](https://github.com/zxsos/HGhubX/actions/runs/48824230145)。\n- 发布前已完成本地版本字段同步、文档链接、壳净度、i18n、体积预算与 Apple 工作流核验。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/zxsos/HGhubX/releases/download/v3.8.2/HGhubX_3.8.2_ios.ipa",
-          "size": 8061957,
+          "version": "3.9.2",
+          "date": "2026-12-21T13:01:23Z",
+          "localizedDescription": "# HGhubX v3.9.2\n\n标准版支持在播放时调整画面尺寸，也包含上一版未正式发布的图文浏览与搜索改进。\n\n## 新增与优化\n1. **画面尺寸**：手机在「更多 → 播放设置 → 画面尺寸」选择，桌面和图文内嵌播放器点控制栏中的「适应」切换。「适应」保留完整画面，「铺满」保持比例并裁掉边缘，「拉伸」填满屏幕、不裁边，但画面比例会改变。\n2. **连续观看**：同一作品切集、切换清晰度和进出全屏时沿用所选模式。换一部作品时恢复「适应」。\n3. **图文与视频混排（#723）**：列表与搜索结果可同时展示图文和视频，点击图文直接看详情。纯图文源默认搜索帖子。\n\n## 安装与兼容提示\n- Windows 可选安装包或便携包，Linux 可选 deb 或 rpm。macOS 请按 Apple 芯片或 Intel 芯片选择对应的 dmg。\n- Android 按处理器架构选择签名 APK（`versionCode=3009002`）。iOS 的 IPA、HarmonyOS 的 HAP 需要自行签名安装。\n- Android TV 请使用独立的 `tv-v3.9.2` 安装包。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/zxsos/HGhubX/releases/download/v3.9.2/HGhubX_3.9.2_ios.ipa",
+          "size": 8202814,
           "minOSVersion": "15.0"
         }
       ]
@@ -1650,11 +1650,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.30.1",
-          "date": "2026-12-19T13:23:40Z",
-          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n* Android TV 使用 libdovi 在本地将杜比视界 Profile 7 转为 8.1 by @eater-altria in https://github.com/eater-altria/Jellume/pull/8\n* 统一各端网络设置入口，将 HTTP 连接提醒与电视代理放在同一页 by @eater-altria in https://github.com/eater-altria/Jellume/pull/9\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n* @GQingL made their first contribution in https://github.com/eater-altria/Jellume/pull/6\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.30.1+157-gcb0ba2691577",
-          "downloadURL": "https://gh-proxy.com/https://github.com/eater-altria/Jellume/releases/download/direct-v1.30.1%2B157-gcb0ba2691577/Jellume-1.30.1-ios-unsigned.ipa",
-          "size": 21904389,
+          "version": "1.30.2",
+          "date": "2026-12-21T12:05:26Z",
+          "localizedDescription": "## Android 应用内更新修复\n\n* 修复 Android 9 上读取更新包签名失败，导致无法启动安装程序的问题。此修复适用于 Direct 版手机、平板和电视。\n* Android 电视缺少单独的应用授权页时，Jellume 会检查全局安装开关，并尝试打开安装来源列表、电视安全设置或系统设置首页。可用入口取决于电视固件。\n\n如果旧版无法启动安装程序，请下载与设备架构匹配的 Direct APK，直接覆盖安装，无需卸载旧版。安装时仍需在系统界面确认。\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/compare/direct-v1.30.1+157-gcb0ba2691577...direct-v1.30.2+158-gbb724577137e",
+          "downloadURL": "https://gh-proxy.com/https://github.com/eater-altria/Jellume/releases/download/direct-v1.30.2%2B158-gbb724577137e/Jellume-1.30.2-ios-unsigned.ipa",
+          "size": 21904553,
           "minOSVersion": "15.0"
         }
       ]
@@ -1678,11 +1678,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.5.0",
-          "date": "2026-12-13T11:51:25Z",
-          "localizedDescription": "- 现在追番页优先显示个人评分 (#2928) (@mority398)\r\n- 现在 windows 便携版支持自动更新 (#2437 #2744 #2881) (@liaman-li)\r\n- 新增 brotli 与 zstd 压缩流支持 (@Predidit)\r\n- 修复 Linux 平台的托盘功能 (@Predidit)\r\n- 修复倍速播放时弹幕缺失或重复的问题 (@Predidit)\r\n- 修复 Linux 平台部分视频源解析超时的问题 (@Predidit)\r\n- 修复部分使用站内代理地址的视频源无法播放的问题 (@koolcandy)",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Predidit/Kazumi/releases/download/2.5.0/Kazumi_ios_2.5.0_no_sign.ipa",
-          "size": 30666036,
+          "version": "2.5.1",
+          "date": "2026-12-21T12:39:03Z",
+          "localizedDescription": "- 为低功耗设备新增仅锐化超分辨率支持 (@StevenKxy)\r\n- 新增超分辨率着色器缓存支持 (@Predidit)\r\n- 改善 webdav 兼容性 (#2952) (@billet-doux-j)\r\n- 修复部分 Linux 设备上视频解析器可能导致主线程冻结的问题 (#2964) (@lhfchym)\r\n- 优化 macOS/iOS 播放器性能 (@tanyaoting)",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Predidit/Kazumi/releases/download/2.5.1/Kazumi_ios_2.5.1_no_sign.ipa",
+          "size": 31561544,
           "minOSVersion": "13.0"
         }
       ]
@@ -2262,11 +2262,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.8",
-          "date": "2026-12-21T05:43:33Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.8-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.8-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android 手机 / 平板手势、B 站与红果播放升级** **抖音** 横屏短视频流拆出独立手势分区（左 25% 亮度、中间 50% 上下滑切视频、右 25% 音量），解决横屏难以滑切的问题（#1240）；评论区左右滑改为整张面板跟手滑出，消除先闪空白页再收起的落差（#1212）。**B 站与长视频** 新增「双击快进/后退」开关（默认开启，关闭后画面两侧按「暂停手势」即时响应，#1231）；全屏底栏为带章节视频新增「章节」按钮，在画质/选集面板内高亮当前章节并一键跳转，无需退出全屏（#1232）。**红果短剧** 修复「铺满裁切」切集首帧先按原比例闪烁再裁切（#1204），并统一完结剧「已看完」状态（#1216 #1237）。\n- **Android TV 听书定时停止、PK 直播间与 MStar 硬解修复** **番茄小说** TV 阅读菜单与手机阅读 HUD 新增「定时停止」（关闭 / 读完本章 / 15–120 分钟），读完本章停读不翻页（覆盖云端听书与手机本地朗读），退出阅读器自动清除单次定时（#1217）。**抖音推荐流** 混排直播间改走推荐队列播放（TV 与手机同步），修复直播 PK / 连麦时按遥控器下键困在两个直播间来回循环的问题（#1239）。合入 **MStar 电视芯片 HEVC** 切集与恢复播放节奏修复（PR #1205），并修复取消播放请求时的内核会话泄漏。\n- **跨端新插件与共享内核加固（Android / iOS）** 同步内置 **MyZhihu（知乎）**、**MyTwitter（X）** 与 **MyIns（Instagram）** 插件，补齐 Android / iOS 端 Instagram 与 X 应用内网页登录；共享 Go 内核同步获得 **虎牙直播断流无缝续接**（#1092）、**抖音长视频 `moov` 预取与头部缓存加速**（#1201）及 **MyTV 失败片库站源回退**（#1234）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`",
-          "downloadURL": "https://gh-proxy.com/https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.8/mydouyin-ios-0.4.8-unsigned.ipa",
-          "size": 19708526,
+          "version": "0.4.9",
+          "date": "2026-12-21T10:41:26Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.9-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.9-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android 手机 / 平板直播分屏、红果快进快退、海外代理与端内更新加固** **抖音直播** 支持发送直播间弹幕评论（打通伴侣在线链路、WebView 签名与明确错误诊断，#864），竖屏直播支持上下拖动调节画面与聊天区分屏比例，横屏新增仿 PC 左右并排弹幕聊天栏开关（#1247）。**红果短剧** 按住倍速快进在自动换集后持续保持无需松手重按，进度位于片头附近继续快退自动切回上一集末尾，并在「我的追剧 → 全部」将未看完剧集置顶排列（#1258 #1251）。**海外代理与应用内更新**：Android 海外登录/验证 WebView 流量统一桥接至已配置的 HTTPS 或带鉴权代理，解决配置 HTTPS/账密代理时 TikTok WebView 无法连通的问题（#1250）；加固 Android 14 与小米澎湃 HyperOS 2 应用内下载 APK 后的安装拉起与未知来源权限引导（#1260）。\n- **iOS / iPadOS 抖音沉浸手势与底栏、聚合直播网格及红果多季追剧升级** **iOS 抖音** 紧凑竖屏推荐页恢复深色底部导航栏常驻（#1245），修复从作者主页返回后沉浸流整体向下偏移错位的问题（#1244）；顶部频道标签改为左对齐，播放页横滑拆分为中左区切换顶部频道标签、右侧区域左滑进作者主页，并在根「发现」页支持再次轻点底栏当前页签直接呼出平台切换面板（#1269）。**iOS 聚合直播与红果短剧**：聚合直播「关注」页升级为双列/自适应网格卡片并准确区分「直播中 / 轮播 / 未开播」状态角标（#1263）；修复红果短剧取消追剧重启后反弹失效的问题，「我的追剧」将同系列多季漫剧归组展示，并在选集面板顶部新增季切换入口（#1267）。\n- **跨端漫画模式（MyComic）与共享内核修复（Android / iOS）** 共享内核同步上线 **MyComic** 漫画插件运行时与核心接口、插件声明式 `manifest.auth` / 频道视图 / `settings` 架构、**知乎插件 `v0.1.2`** 图集与动图支持、**MyIns `v0.1.8`** 瀑布流快速解析与预取，以及 **小红书插件 `v0.2.9`** 1080P 视频档位识别修复（#1271）；**聚合直播（MyLive）** 跨端同步纳入抖音关注开播直播间与虎牙/斗鱼列表（#1229）；**影视（MyTV）** 多站搜索在超时边界保留已返回站点结果并支持按站点过滤（#1233）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.9/mydouyin-ios-0.4.9-unsigned.ipa",
+          "size": 20554617,
           "minOSVersion": "17.0"
         }
       ]
@@ -3668,15 +3668,70 @@
   ],
   "news": [
     {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 3.1.1 · 21 Dec 2026",
+      "identifier": "DouDuo-release-v3.1.1",
+      "caption": "DouDuo 3.1.1 is available.",
+      "date": "2026-12-21T13:07:22Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.1.1"
+    },
+    {
+      "appID": "com.hghubx.app",
+      "title": "HGhubX 3.9.2 · 21 Dec 2026",
+      "identifier": "HGhubX-release-v3.9.2",
+      "caption": "HGhubX 3.9.2 is available.",
+      "date": "2026-12-21T13:01:23Z",
+      "tintColor": "#60CDFF",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.9.2"
+    },
+    {
+      "appID": "com.example.kazumi",
+      "title": "Kazumi 2.5.1 · 21 Dec 2026",
+      "identifier": "Kazumi-release-2.5.1",
+      "caption": "Kazumi 2.5.1 is available.",
+      "date": "2026-12-21T12:39:03Z",
+      "tintColor": "#4CAF50",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Predidit/Kazumi/releases/tag/2.5.1"
+    },
+    {
+      "appID": "app.altriayu.jellume",
+      "title": "Jellume 1.30.2 · 21 Dec 2026",
+      "identifier": "Jellume-release-direct-v1.30.2+158-gbb724577137e",
+      "caption": "Jellume 1.30.2 is available.",
+      "date": "2026-12-21T12:05:26Z",
+      "tintColor": "#D0E0F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.30.2+158-gbb724577137e"
+    },
+    {
       "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.8 · 21 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.8",
-      "caption": "MyDouyin 0.4.8 is available.",
-      "date": "2026-12-21T05:43:33Z",
+      "title": "MyDouyin 0.4.9 · 21 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.9",
+      "caption": "MyDouyin 0.4.9 is available.",
+      "date": "2026-12-21T10:41:26Z",
       "tintColor": "#25F4EE",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
       "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.8"
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.9"
+    },
+    {
+      "appID": "com.antunes.app",
+      "title": "Antunes 4.6 · 21 Dec 2026",
+      "identifier": "Antunes-release-4.6",
+      "caption": "Antunes 4.6 is available.",
+      "date": "2026-12-21T08:00:52Z",
+      "tintColor": "#222222",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.6"
     },
     {
       "appID": "com.pxx917144686.App",
@@ -3778,17 +3833,6 @@
       "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.80"
     },
     {
-      "appID": "com.antunes.app",
-      "title": "Antunes 4.5 · 20 Dec 2026",
-      "identifier": "Antunes-release-4.5",
-      "caption": "Antunes 4.5 is available.",
-      "date": "2026-12-20T14:45:52Z",
-      "tintColor": "#222222",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.5"
-    },
-    {
       "appID": "com.armsx2.ios",
       "title": "ARMSX2 2.7.0-nightly.20261220.1041 · 20 Dec 2026",
       "identifier": "ARMSX2-release-nightly-20261220",
@@ -3820,17 +3864,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/news.webp",
       "notify": true,
       "url": "https://github.com/lollipopkit/ServerBox/releases/tag/v1.0.2155"
-    },
-    {
-      "appID": "me.rrmm.douduo",
-      "title": "DouDuo 3.1.0 · 20 Dec 2026",
-      "identifier": "DouDuo-release-v3.1.0",
-      "caption": "DouDuo 3.1.0 is available.",
-      "date": "2026-12-20T07:19:57Z",
-      "tintColor": "#FE2C55",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.1.0"
     },
     {
       "appID": "com.carcanvas.wq",
@@ -3875,17 +3908,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/news.webp",
       "notify": true,
       "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.32"
-    },
-    {
-      "appID": "app.altriayu.jellume",
-      "title": "Jellume 1.30.1 · 19 Dec 2026",
-      "identifier": "Jellume-release-direct-v1.30.1+157-gcb0ba2691577",
-      "caption": "Jellume 1.30.1 is available.",
-      "date": "2026-12-19T13:23:40Z",
-      "tintColor": "#D0E0F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.30.1+157-gcb0ba2691577"
     },
     {
       "appID": "com.thebcd69.bcd",
@@ -4317,17 +4339,6 @@
       "url": "https://github.com/nekohasekai/open-screen-sharing/releases/tag/v1.1.0"
     },
     {
-      "appID": "com.example.kazumi",
-      "title": "Kazumi 2.5.0 · 13 Dec 2026",
-      "identifier": "Kazumi-release-2.5.0",
-      "caption": "Kazumi 2.5.0 is available.",
-      "date": "2026-12-13T11:51:25Z",
-      "tintColor": "#4CAF50",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Predidit/Kazumi/releases/tag/2.5.0"
-    },
-    {
       "appID": "com.nusanx.studio",
       "title": "NusaNX NusaNX-0.4 · 13 Dec 2026",
       "identifier": "NusaNX-release-NusaNX-0.4",
@@ -4414,17 +4425,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/news.webp",
       "notify": true,
       "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.51.2"
-    },
-    {
-      "appID": "com.hghubx.app",
-      "title": "HGhubX 3.8.2 · 11 Dec 2026",
-      "identifier": "HGhubX-release-v3.8.2",
-      "caption": "HGhubX 3.8.2 is available.",
-      "date": "2026-12-11T17:11:25Z",
-      "tintColor": "#60CDFF",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.8.2"
     },
     {
       "appID": "com.ireloc.ios",
