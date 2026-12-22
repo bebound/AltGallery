@@ -21,11 +21,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.2.3",
-          "date": "2026-12-18T13:23:52Z",
-          "localizedDescription": "## v2.2.3 更新说明（Build 1040）\n\n本版本在 `v2.2.2`（Build `1023`）基础上聚焦 **点播与直播全链路加载提速**、**合集/分P/番剧选集 Apple HIG 升级与观看记录番剧链路修复**、**个人空间「投稿」分类查看** 以及 **每日必看性能与体验精修**，累计合入 Build `1024`–`1040` 共 17 个迭代构建。\n\n---\n\n### 一、点播与直播全链路加载提速\n\n- **直播间首帧加速（核心提速三件套 + fMP4 本地预取代理）**：\n  - 新增 `LiveHLSLocalPrefetchProxy` 本地回环 fMP4 预取代理与多节点熔断追踪（`LiveHLSNodeHealthTracker`）。\n  - 探活（`LiveStreamCandidateFastProber`）与本地预取代理共享持久化 `URLSession` 连接池（`URLSessionLiveHLSFetcher.shared`），消除重复 DNS + TCP + TLS 冷握手。\n  - 探活胜出后**零丢弃复用 `.m3u8` 播放列表**，并在点击进入直播间的过渡动画期提前并发预取 `EXT-X-MAP`（`init.mp4`）与末尾 3 个 `.m4s` 分片；`AVPlayer` 首帧请求直接从内存 `<1ms` 秒回。\n  - 直播取流 `fetchLiveStreamInfo` 升级为 `web` -> `android` 错峰对冲策略，保留 HEVC 线路并降低弱网并发竞争。\n- **点播代理与多阶段调度升级**：\n  - 新增代理层中途假死断点续传、全周期 Deadline 对冲、三级优先级调度队列与按需多节点分块并行下载，明显改善拖动与弱网起播体验。\n\n---\n\n### 二、选集体验升级与观看记录番剧链路修复\n\n- **合集 / 分P / 番剧选集 Apple HIG 重构**：\n  - 详情页选集入口卡升级为双行卡片：首行展示真实合集名与 WCAG 达标进度徽章，次行支持「上一集 / 下一集」快捷切换。\n  - 选集弹窗新增多章节横向切换胶囊、顶部单行无标题 Liquid Glass 搜索栏（与关闭、`定位当前`、`正/倒序` 同行排布）、单色「定位当前」按钮以及封面底部 3pt 本机已看进度条。\n- **观看记录打开番剧完整修复**：\n  - 通过 `/x/web-interface/view` 返回的 `redirect_url`（`/bangumi/play/ep...`）自动还原 PGC 身份，并避免将普通合集顶层 `season_id` 误判为番剧；详情升级为 PGC 后即时取消无效推荐加载并切换为番剧分集区。\n  - 番剧进度上报升级为 `type=4` 并附带 `epid` / `sid`；同时引入老观看记录标签/官方账号预判与本机 `bvid -> PGC` 持久缓存，实现从观看记录打开已看番剧 **0ms 首帧即展示紧凑「分集」占位卡片**，消除普通投稿相关推荐闪烁与「暂无相关推荐」。\n\n---\n\n### 三、个人空间与每日必看优化\n\n- **个人空间「投稿」分类查看与底栏修复**：\n  - 支持在 UP 主空间「投稿」Tab 下按 **视频 / 充电专属 / 图文 / 合集 / 系列** 分类筛选浏览，支持充电专属角标叠加、独立分页排序与直达原生图文阅读页。\n  - 修复个人空间底部工具栏分段切换器溢出折叠为更多按钮的问题。\n- **每日必看性能根治与双页重构**：\n  - 根治「我的标签画像」与「每周观看周报」因高频同步磁盘 JSON 解码导致的卡顿（引入内存缓存 + 后台防抖落盘 + 异步快照），并完成 Apple HIG 双页布局重构。\n  - 移除每日必看定时提醒功能及历史提醒配置。\n\n---\n\n### 四、播放器交互与设置备份修复\n\n- **长按一键三连同步**：长按点赞触发一键三连后，再点击收藏按钮拉起收藏夹弹窗可正确同步最新收藏状态。\n- **横屏全屏隐藏系统音量条**：将未裁剪的 `MPVolumeView` 锚定到窗口，彻底隐藏横屏全屏上下滑调节音量时弹出的系统音量 HUD。\n- **设置备份导入导出修复**：修复导出 JSON 备份文件在 iOS 系统文件管理器中无法选中的问题，新增 UIKit `asCopy` 选择器、本地备份目录管理与剪贴板恢复支持。\n\n---\n\n### 五、产物校验信息\n\n- **对应提交**：`3c0907b2`（`main` 分支，标签 `v2.2.3`）\n- **应用版本**：`2.2.3`（Build `1040`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**：`bili-release-unsigned.ipa`（`24.15 MiB` / `25,320,689` bytes；Bundle ID：`com.rayc.cilicili`，已校验无 `_CodeSignature` 与 `embedded.mobileprovision`，可供自签工具重签安装）\n- **完整源码归档**：`cilicili-v2.2.3-source.zip`（`18.11 MiB` / `18,987,194` bytes；基于标签 `v2.2.3` / `3c0907b2` 由 `git archive` 生成，不含签名凭据、构建缓存与 `.git`）\n- **SHA-256 校验值**：\n\n```text\n482b62ebe6569c1cba7b6ac7633729d641bce306ae8a77e8f9dbd914ea6cff86  bili-release-unsigned.ipa\nd20c619833b5bf7e1200612d7f7d4ef6a39d68167b229757936fe2ed04ea65db  cilicili-v2.2.3-source.zip\n```",
-          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.3/bili-release-unsigned.ipa",
-          "size": 25320689,
+          "version": "2.2.4",
+          "date": "2026-12-22T12:01:28Z",
+          "localizedDescription": "## v2.2.4 更新说明（Build 1127）\n\n本版本在 `v2.2.3`（Build `1040`）基础上，全面聚焦 **蜂窝与弱网视频起播全链路极速优化**、**iPad 与折叠屏（iPhone Duo）大屏交互升级**、**动态页 UP 主动态中心重构** 以及 **iPad 网格列数三档自定义调节**，累计合入 Build `1041`–`1127` 共 87 个迭代构建。\n\n---\n\n### 一、视频与直播起播全链路极速优化\n\n- **预解码池与零 `await` 同步 HLS 建桥**：\n  - 新增 `VideoPlaybackStandbyPool` 单槽预解码池与 `HLSBridgeRoutePlanCache` 同步建桥缓存；支持按压即预解码、滑屏误触 `260ms` 自动回收，以及跨视频残留立即停播回收。\n  - `HLSBridgeRoutePlanCache` 缓存键去序化并支持命中时实时重绑优选 CDN 节点；DASH 流 `standbyIdentity` 改为不可变流身份，免疫 `upos`/`mcdn` 节点重排失配。\n  - 在正常蜂窝网络下放开极轻量 `.routePlanOnly`（仅 ~6–10 KB `init+sidx`，零媒体分片），激活蜂窝零 `await` 同步建桥；低数据/省电/高温模式维持零预热门控。\n  - 真机蜂窝网络实测（`n=24`）：`播放器 Prepare` P50 降至 **`6ms`**，`VideoPlaybackStandbyPool` 启动后 **`15/15` 100% 命中（0 失配、0 驱逐）**，`总首帧` P50 **`408ms`** / P90 **`720ms`**。\n- **路由预热、首片推测预取与智能对冲**：\n  - 路由打开瞬间预热并复用 `VideoDetailViewModel`，消除页面过渡与详情拉取之间的空隙；支持 `seg-0` 流式推测预取、共享单端口本地 HLS 代理自愈、T0–T4 优先级调度、WBI `-352` 自动刷新与正常蜂窝 `220ms` 延迟对冲。\n  - 新增直播 HLS-TS 本地代理、分片快速故障转移与按压预热。\n- **SWR 本地快照与诊断仪表盘**：\n  - 首页、动态、观看记录等页面引入感知零等待 SWR 磁盘快照与预加载准入控制；观看记录新增分类筛选、按日期分组与单条左滑删除。\n  - 新增「起播各阶段耗时（P50/P90）与预解码池/SWR 命中率」诊断汇总报告，按构建号自动隔离统计口径。\n\n---\n\n### 二、iPad 与折叠屏（iPhone Duo）大屏体验升级\n\n- **iPad 网格列数三档自定义调节**（响应 #92）：\n  - 在 **我的 → 设置 → 首页、动态与搜索** 中（紧邻「视频封面比例」，仅 iPad 显示）新增 **iPad 网格列数** 设置，提供 **宽松（竖 2 横 3）**、**标准（竖 3 横 4，默认）**、**紧凑（竖 4 横 5）** 三档；统一生效于首页、每日必看、直播、动态、搜索发现与 UP 主空间，窄分屏仍自动按宽度退化，且自动纳入设置备份与恢复。\n- **大屏顶栏与视频详情页 Apple HIG 精修**：\n  - 首页与动态页在 iPad 和 Duo 内屏统一采用原生居中 Liquid Glass 分段切换器与左上头像/右上隐藏页入口，支持底部 Tab 自由排序（允许将首页移出首位）并修复 `TabBar` 显隐与搜索 Tab 切换同步。\n  - 视频详情页在 iPad / Duo 分栏模式下优化 UP 主信息与圆形互动操作条（默认展示互动数量并支持设置切换）、左下角返回与全宽评论输入条，并放开全屏播控栏最大宽度限制。\n  - 弹幕智能防挡改由 `CAKeyframeAnimation` 驱动并加固字形光栅化；全屏大屏页面默认隐藏状态栏。\n\n---\n\n### 三、动态页「UP 主动态中心」重构\n\n- 在动态页「UP 主」Tab 新增 **UP 主动态中心**（`DynamicUPHubContainer`）：大屏横屏采用左右双栏分栏工作台，竖屏与手机端采用分组卡片工作台，统一横竖屏已选 UP 主顶部卡片样式，滚屏自动隐藏冗余标题并完善可见视频卡片的详情预热。\n\n---\n\n### 四、产物校验信息\n\n- **对应提交**：`7a61f0b3`（`main` 分支，标签 `v2.2.4`）\n- **应用版本**：`2.2.4`（Build `1127`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**（`bili-release-unsigned.ipa`，`25.10 MiB`，Bundle ID：`com.rayc.cilicili`）\n  - SHA-256：`b1ec0f44052968781d659041951e242ebdf2eeca7156ee4f241a0b4a6428747e`\n- **源码归档包**（`cilicili-v2.2.4-source.zip`，`19.91 MiB`）\n  - SHA-256：`0c01571cb3bbbf4de80668435f93735739af18bd7bb3477641d1fc0ea9830587`",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.4/bili-release-unsigned.ipa",
+          "size": 26321235,
           "minOSVersion": "26.1"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.rayc.cilicili",
-      "title": "cilicili 2.2.3 · 18 Dec 2026",
-      "identifier": "cilicili-release-v2.2.3",
-      "caption": "cilicili 2.2.3 is available.",
-      "date": "2026-12-18T13:23:52Z",
+      "title": "cilicili 2.2.4 · 22 Dec 2026",
+      "identifier": "cilicili-release-v2.2.4",
+      "caption": "cilicili 2.2.4 is available.",
+      "date": "2026-12-22T12:01:28Z",
       "tintColor": "#F06090",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2.3"
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2.4"
     }
   ]
 }
