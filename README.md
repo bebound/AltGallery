@@ -100,9 +100,6 @@ PlayStation 2 emulator for ARM64 — a free, open-source fork of PCSX2 with nati
 ### <img src="apps/Asspp/icon.webp" alt="Asspp icon" width="24" align="top"> <a href="https://github.com/Lakr233/Asspp">Asspp</a>
 The ultimate multi-region App Store manager — switch storefronts instantly and keep an IPA library from any region without signing out.
 
-### <img src="apps/BCD/icon.webp" alt="BCD icon" width="24" align="top"> <a href="https://github.com/thebcd69/bcd-games">BCD</a>
-Windows games on iPhone and iPad — a fast, controller-friendly launcher with Steam and GOG built in, powered by Wine, FEX and Metal.
-
 ### <img src="apps/Beans-Music/icon.webp" alt="Beans Music icon" width="24" align="top"> <a href="https://github.com/XIaodou0416/Beans-Music">Beans Music</a>
 使用 SwiftUI 开发的多平台音乐播放器——内置网易云、QQ 与酷狗音乐源，支持本地歌单、离线下载与逐字歌词。
 
