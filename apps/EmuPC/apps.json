@@ -21,11 +21,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.1.2",
-          "date": "2026-12-20T20:21:27Z",
-          "localizedDescription": "## EmuPC 2.1.2\n\nFixes for A Plague Tale: Innocence and Spider-Man, and a cleaner Replay banner.\n\n### Game fixes\n- **A Plague Tale: Innocence** no longer stops about 35 seconds in. The game changes an encryption key's mode after using it, and Wine kept the old cipher, which crashed on the next decrypt. EmuPC now rebuilds the cipher for the new mode (#53).\n- **Marvel's Spider-Man Remastered, Miles Morales and Spider-Man 2**: clicking both sticks (the suit power) no longer opens EmuPC's controller keyboard. Their recommended settings include the new `env.MADEIRA_PAD_KEYBOARD_CHORD = 0`, and any game can use it. The keyboard is still in the in-game menu (#54).\n\n### Replay\n- The banner's cover mosaic shows only games that have art, with no grey placeholder tiles.\n\nInstall over your current EmuPC; your games and settings stay. Please report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `8364120a5907d83ed360f889ae98dc3c4a05f5f03a4370de0c5a4d5eb47d0c7f`",
-          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.2/EmuPC-2.1.2.ipa",
-          "size": 184094880,
+          "version": "2.1.3",
+          "date": "2026-12-21T22:14:05Z",
+          "localizedDescription": "## EmuPC 2.1.3\n\nSteam chat comes to EmuPC, plus fixes for games that wouldn't start after switching phones and for controllers in Persona 3 Reload.\n\n### New: Steam chat\n- **Message your Steam friends from EmuPC.** Tap the new friends button at the top of the Library, or a friend in Steam Friends. You get your past messages, typing dots, unread counts, Steam avatars and the name of the game each friend is playing.\n- **Notifications**: a banner inside EmuPC, or an iOS notification, when a message arrives while EmuPC is running. iOS pauses EmuPC a little while after you leave it, so messages sent after that wait until you come back.\n- **Chat while playing** is off by default. Turn it on in Steam Friends to keep getting messages during a game. It is a second Steam sign-in beside the game's own, so turn it off if a game's Steam features act up.\n\n### Fixes\n- **\"The session could not start\" on every game** after moving to a new phone or restoring a backup: EmuPC now repairs the permissions of the folder that stopped it (#59).\n- **Persona 3 Reload**: the game now finds your controller. Its recommended settings keep Steam's overlay out of the game, because with it only Steam read the controller (#55).\n- **`env.MADEIRA_PAD_MODE = xbox360` works again.** The Xbox 360 controller it adds was missing from 2.1.1 and 2.1.2. Rayman Legends and Far Cry 4 use it (#36).\n\n### Help with crashes\n- When a game crashes because it asked for a huge block of memory space, the log summary now tells you to turn on **Large memory reservations** (#60).\n- The summary no longer warns about a small JIT pool when the pool is bigger than it asked for.\n\nInstall over your current EmuPC; your games and settings stay. Please report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `a8ad579b32be5e5dd0bb70bfad4ba1034aa15c7c601e72cdd30e7bc7a7900abd`",
+          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.3/EmuPC-2.1.3.ipa",
+          "size": 184254322,
           "minOSVersion": "17.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "io.github.emupc.EmuPC",
-      "title": "EmuPC 2.1.2 · 20 Dec 2026",
-      "identifier": "EmuPC-release-v2.1.2",
-      "caption": "EmuPC 2.1.2 is available.",
-      "date": "2026-12-20T20:21:27Z",
+      "title": "EmuPC 2.1.3 · 21 Dec 2026",
+      "identifier": "EmuPC-release-v2.1.3",
+      "caption": "EmuPC 2.1.3 is available.",
+      "date": "2026-12-21T22:14:05Z",
       "tintColor": "#AF52DE",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
       "notify": true,
-      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.2"
+      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.3"
     }
   ]
 }

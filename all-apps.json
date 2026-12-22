@@ -273,11 +273,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "4.6",
-          "date": "2026-12-21T08:00:52Z",
-          "localizedDescription": "Antunes 4.6 主要更新：全新设置页布局，优化功能分类与层级，设置搜索支持直接跳转并定位对应选项；推荐页新增单曲长按操作菜单，本地聚合自建歌单支持长按移除单曲并保留本地下载；自建玻璃样式统一覆盖单曲操作菜单、评论区及播放列表，播放器右上角操作菜单去除多余的原生玻璃背景。同步优化全屏右滑退出跟手动画、动态视频壁纸显示效果和设置页加载与滚动性能，并修复歌词字体重复导入、iOS 26 以下退出播放器局部黑屏等问题。\n\n## 一、新增功能\n\n1. **推荐页单曲长按菜单**：推荐页单曲支持长按呼出操作菜单。\n2. **本地聚合自建歌单移除单曲**：支持长按移除单曲，本地下载文件保留。\n\n## 二、优化与修复\n\n3. **全新设置页布局**：优化功能分类与层级，界面更加简洁。\n4. **设置搜索**：支持直接跳转并定位对应选项。\n5. **自建玻璃样式**：统一单曲操作菜单、评论区及播放列表的磨砂效果，提升文字可读性。\n6. **播放器右上角操作菜单**：适配自建玻璃，去除多余的原生玻璃背景。\n7. **全屏右滑退出**：优化退出播放器的跟手动画。\n8. **动态视频壁纸**：移除白色遮罩，保留视频原色。\n9. **设置页性能**：优化加载效率及滚动流畅度。\n10. **歌词字体**：修复重复导入歌词字体可能失败的问题。\n11. **退出播放器显示（iOS 26 以下）**：修复退出播放器时主页局部黑屏的问题。\n12. **日文歌词读音**：移除相关设置项。\n\n## 下载\n\n| 平台 | 安装包 | 版本 | 要求 |\n| --- | --- | --- | --- |\n| Android | `Antunes-4.6.apk` | 4.6（versionCode 46） | Android 10（API 29）及以上 |\n| iOS | `Antunes-4.6.ipa` | 4.6（Build 63） | iOS 17 及以上，需自签名安装 |\n\n源码与安装包同在 `4.6` 分支，上一个发布分支是 `4.5`。",
-          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/4.6/Antunes-4.6.ipa",
-          "size": 12673417,
+          "version": "4.7",
+          "date": "2026-12-21T20:16:06Z",
+          "localizedDescription": "Antunes 4.7 正式发布。本次更新如下：\n\n## 一、新增与升级\n\n1. **推荐页单曲长按菜单**：支持长按呼出操作菜单。\n2. **本地聚合歌单移除单曲**：支持长按移除单曲并保留本地下载文件。\n3. **歌手与专辑统一入口**：双端两套播放器的歌手与专辑合并为整体点击区，展开分段列表（上方按顺序列出「前往歌手」，下方「专辑」）。\n4. **无损 / Hi-Res 实时音效**：iOS 端 FLAC 现已支持全部音效预设与 10 段自定义均衡器。\n5. **全新设置页**：重构分类层级并优化滚动性能；支持搜索直达定位；将「播放器与歌单风格」移至「底栏与板块」下方；「“我的”页玻璃」更名为「全局玻璃以及壁纸」；完善「板块管理」与「播放与音质」说明。\n\n## 二、优化与修复\n\n6. **双播放器横屏单排**：横屏宽屏下改为单排对称排列（左共同播放、右板块按钮、中间主副均分）并收窄底部避让。\n7. **竖式底栏穿透收起**：展开时移除一次保护，点击或滑动外部直接收起并执行底层操作。\n8. **横屏播放器优化**：右上角选中高亮改为同心圆形；歌词居右时右侧两排胶囊移至右半屏左侧；胶囊新增液态玻璃按压放大；顶部下拉退出热区扩至两栏歌词高度且不遮挡点击。\n9. **自建玻璃统一**：统一单曲菜单、评论区、待播清单及播放器右上角菜单磨砂样式，提升可读性。\n10. **底栏深浅色同步**：原生底栏外观随主题实时同步。\n11. **混音与音效修复**：修复自动混音与音效同开卡死，以及无损歌曲音效页一直显示“正在准备”的问题。\n12. **歌词滚动闪烁修复**：修复 Apple Music 歌词手动浏览时控制栏与遮罩反复闪现。\n13. **低系统显示修复（iOS 26 以下）**：修复退出播放器主页局部黑屏及冷启动左上角展开异常。\n14. **歌词字体修复**：修复重复导入歌词字体可能失败的问题。\n15. **功能精简**：iOS 端下线视频壁纸（图片壁纸与 Android 端保留）；移除日文歌词读音设置项。\n\n## 致歉\n\n抱歉，本次4.7版本因稳定性考量对 4.6 的部分内容做了调整：\n\n1. **iOS 视频壁纸**：转场与切页存在缩放露边及稳定性问题，暂先下线（图片壁纸与 Android 端保留）。\n2. **全屏右滑退出改版**：部分系统存在手势冲突与边缘异常，已回退至更稳妥方案。\n3. **日文歌词读音**：为精简设置项已移除。\n\n待有更稳定方案后会再考虑带回，感谢理解与支持！\n\n## 下载\n\n| 平台 | 安装包 | 版本 | 要求 |\n| --- | --- | --- | --- |\n| Android | `Antunes-4.7.apk` | 4.7（versionCode 47） | Android 10（API 29）及以上 |\n| iOS | `Antunes-4.7.ipa` | 4.7（Build 64） | iOS 17 及以上，需自签名安装 |\n\n源码与安装包同在 `4.7` 分支，上一个发布分支是 `4.6`。",
+          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/4.7/Antunes-4.7.ipa",
+          "size": 12647776,
           "minOSVersion": "16.0"
         }
       ]
@@ -326,11 +326,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.2.7",
-          "date": "2026-12-21T03:26:03Z",
-          "localizedDescription": "```js\r\n\r\n1.修改：改动一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/67fc2085-ddc3-4c2c-b2a0-f20bea0d2e6b\" />",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.7/APP_3.2.7.ipa",
-          "size": 70386762,
+          "version": "3.2.9",
+          "date": "2026-12-22T04:48:11Z",
+          "localizedDescription": "```js\r\n\r\n1.新增：搜索页- APP ID查询 + 可以使用ID搜索\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"457\" alt=\"image\" src=\"https://github.com/user-attachments/assets/14874c37-b66f-4591-8fd4-38a5c8a12a70\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/afd33fa0-4600-4332-9022-55db93f2d3b2\" />",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.2.9/APP_3.2.9.ipa",
+          "size": 70114894,
           "minOSVersion": "16.4"
         }
       ]
@@ -407,32 +407,6 @@
           "downloadURL": "https://github.com/Lakr233/Asspp/releases/download/4.2.2/Asspp.ipa",
           "size": 16458246,
           "minOSVersion": "17.0"
-        }
-      ]
-    },
-    {
-      "name": "BCD",
-      "bundleIdentifier": "com.thebcd69.bcd",
-      "developerName": "thebcd69",
-      "subtitle": "Windows games on iPhone and iPad",
-      "localizedDescription": "A fast, controller-friendly launcher that runs Windows games on iOS and iPadOS with Steam and GOG built in, powered by Wine, FEX and Metal via DXMT.",
-      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/icon.webp",
-      "screenshots": [
-        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/images/library.webp",
-        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/images/settings.webp",
-        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/images/accounts.webp",
-        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/images/controllers.webp"
-      ],
-      "tintColor": "#90D0F0",
-      "category": "games",
-      "versions": [
-        {
-          "version": "0.1.1023",
-          "date": "2026-12-19T12:40:38Z",
-          "localizedDescription": "# BCD 0.1.1023 (Beta)\n\n> **Updating from an earlier build:** Your installed games (local, Steam, Epic, GOG, itch.io, EA), `Documents`, saves, and per-game settings carry over automatically—no reinstall or prefix reset is required. If you previously added manual tweaks for a game that failed on an older build, try **Reset to Recommended** with **Auto-tune** enabled. **LocalDevVPN** remains the primary JIT method; WireGuard stays available if you do not have LocalDevVPN.\n\nThis update covers the changes since **0.1.1014**. It upgrades BCD's runtime to **Wine 12.0-rc2**, **FEX 2612.1**, and **Metal Shader Converter 4.0 beta 4** as a single unified engine, adds Direct3D 12 and ARM64EC stability fixes, and improves Steam local network transfers.\n\n## Runtime upgrade (Wine 12.0-rc2, FEX 2612.1, Metal Shader Converter 4.0 beta 4)\n\n- **Wine 12.0-rc2** replaces Wine 11.4 as BCD's sole runtime, bringing updated Windows system libraries, networking/TLS (`winhttp` / `schannel` / `crypt32`), and broader API coverage. Online services that previously failed TLS handshakes, such as **Fallout 4** Creation Club, can now connect normally.\n- **FEX 2612.1** replaces FEX 2607 across ARM64EC and WoW64 (`xtajit64` / `xtajit`), adding JIT generation race guards, accurate iOS host core count reporting, and translation/locking improvements that improve frame rates in CPU-heavy titles.\n- **Metal Shader Converter 4.0 beta 4** replaces 4.0 beta 2 for Direct3D 12 shader translation on iOS ARM64.\n- **Automatic prefix upgrade.** On first launch after updating from Wine 11.4, BCD refreshes the Windows system files and registry automatically while keeping your existing games, saves, `Documents`, and per-game settings intact.\n\n## Direct3D 12, Metal, and graphics\n\n- **Cross-queue Direct3D 12 fence ordering.** Fixed a race where a queue waiting on another queue and signaling a fence without its own command buffer could advance the fence early. This resolved a Metal argument-validation crash (`0x80000101`) observed during gameplay in **Ghost of Tsushima DIRECTOR'S CUT**.\n- **Thread-safe Metal residency sets.** Serialized concurrent `MTLResidencySet` updates in `winemetal` to prevent `AGXMetal` crashes under multi-threaded resource streaming.\n- **Shader and Vulkan updates.** Updated Wine 12 Shader Model 1.4 (`ps_1_4`), Shader Model 3 loop bytecode, and Shader Model 4 translation compatibility. Patched MoltenVK no longer requires a Metal 4 gate in the per-game Vulkan selector; only KosmicKrisp requires Metal 4 (iOS 26 or newer).\n\n## ARM64EC, Wine 12 core, and compatibility fixes\n\n- **ARM64EC exception stack layout.** Moved `ec_state()` past Wine 12's full `struct xcontext` so C++ / SEH exception unwinding no longer overwrites stack bounds. This resolved a startup crash in **Ghost of Tsushima DIRECTOR'S CUT** (`DStorageCore.dll`).\n- **`RtlPcToFileHeader` trampoline protection.** Preserved BCD's trampoline on the final 16 KB `.text` page of Wine 12 `ntdll.dll` when `VirtualProtect` is called on nearby functions. This resolved an illegal-instruction startup crash (`0xc000001d`) seen in **Marvel's Spider-Man 2** and other games or modules that hook `ntdll.dll`.\n- **Launch handoff and system fixes.** Fixed Wine 12 Dock `systemDrive` paths so the launch progress screen transitions into the game automatically, shipped the missing 64-bit OLE Automation type library (`stdole2.tlb`), added a WoW64 NULL-SID guard in `security.c`, and batched Wine 12 registry writes with write-error checking before replacing saved hives.\n- **Optional Wine 12 features.** Added an opt-in **GameInput v0** bridge backed by XInput (add `gameinput` to `env.MADEIRA_OPTIN_DLLS`), improved 32-bit WMV/ASF and WoW64 `winedmo` media dispatch, and added optional 64-bit embedded HTML (Gecko) setup.\n\n## Steam local network transfers, Arcade, and diagnostics\n\n- **Steam local network transfers.** Deduplicated fixed-IP, Steam-relayed, and client-ID peer probes so the same PC is not queried twice, and clarified session logs when a PC on the network only holds a different-OS or different-branch depot (for example, a native Linux build instead of the Windows depot).\n- **Arcade and prefix tools.** Resolved Steam Workshop App IDs consistently from the game page, refined the Windows session controls layout on narrow screens (including iPhone Duo), and validated prefix backup ZIP archives before importing.\n- **AutoTune.** Added Wine 12, FEX, Vulkan WoW64, and ARM64EC diagnostic rules covering the new runtime signatures.\n\nCompatibility and AutoTune suggestions depend on the device, launch route, and settings. If a game still fails, use **Send Log** and include the game, device, iOS version, and what happened right before it stopped.\n\n## Downloads\n\n- **BCD.ipa** is the sideload package for AltStore Classic, SideStore, or LiveContainer. BCD requires iOS or iPadOS 18 or newer.\n- **BCD-source.tar.xz** contains the corresponding source archive with all build submodules pinned to this release, including the updated Wine 12.0-rc2 and FEX 2612.1 trees.\n\nInstall help, game reports, and ideas are welcome in [BCD-Games on Discord](https://discord.gg/43TmupTVug).",
-          "downloadURL": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.1023/BCD.ipa",
-          "size": 266956739,
-          "minOSVersion": "18.0"
         }
       ]
     },
@@ -1060,11 +1034,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.1.2",
-          "date": "2026-12-20T20:21:27Z",
-          "localizedDescription": "## EmuPC 2.1.2\n\nFixes for A Plague Tale: Innocence and Spider-Man, and a cleaner Replay banner.\n\n### Game fixes\n- **A Plague Tale: Innocence** no longer stops about 35 seconds in. The game changes an encryption key's mode after using it, and Wine kept the old cipher, which crashed on the next decrypt. EmuPC now rebuilds the cipher for the new mode (#53).\n- **Marvel's Spider-Man Remastered, Miles Morales and Spider-Man 2**: clicking both sticks (the suit power) no longer opens EmuPC's controller keyboard. Their recommended settings include the new `env.MADEIRA_PAD_KEYBOARD_CHORD = 0`, and any game can use it. The keyboard is still in the in-game menu (#54).\n\n### Replay\n- The banner's cover mosaic shows only games that have art, with no grey placeholder tiles.\n\nInstall over your current EmuPC; your games and settings stay. Please report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `8364120a5907d83ed360f889ae98dc3c4a05f5f03a4370de0c5a4d5eb47d0c7f`",
-          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.2/EmuPC-2.1.2.ipa",
-          "size": 184094880,
+          "version": "2.1.3",
+          "date": "2026-12-21T22:14:05Z",
+          "localizedDescription": "## EmuPC 2.1.3\n\nSteam chat comes to EmuPC, plus fixes for games that wouldn't start after switching phones and for controllers in Persona 3 Reload.\n\n### New: Steam chat\n- **Message your Steam friends from EmuPC.** Tap the new friends button at the top of the Library, or a friend in Steam Friends. You get your past messages, typing dots, unread counts, Steam avatars and the name of the game each friend is playing.\n- **Notifications**: a banner inside EmuPC, or an iOS notification, when a message arrives while EmuPC is running. iOS pauses EmuPC a little while after you leave it, so messages sent after that wait until you come back.\n- **Chat while playing** is off by default. Turn it on in Steam Friends to keep getting messages during a game. It is a second Steam sign-in beside the game's own, so turn it off if a game's Steam features act up.\n\n### Fixes\n- **\"The session could not start\" on every game** after moving to a new phone or restoring a backup: EmuPC now repairs the permissions of the folder that stopped it (#59).\n- **Persona 3 Reload**: the game now finds your controller. Its recommended settings keep Steam's overlay out of the game, because with it only Steam read the controller (#55).\n- **`env.MADEIRA_PAD_MODE = xbox360` works again.** The Xbox 360 controller it adds was missing from 2.1.1 and 2.1.2. Rayman Legends and Far Cry 4 use it (#36).\n\n### Help with crashes\n- When a game crashes because it asked for a huge block of memory space, the log summary now tells you to turn on **Large memory reservations** (#60).\n- The summary no longer warns about a small JIT pool when the pool is bigger than it asked for.\n\nInstall over your current EmuPC; your games and settings stay. Please report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `a8ad579b32be5e5dd0bb70bfad4ba1034aa15c7c601e72cdd30e7bc7a7900abd`",
+          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.3/EmuPC-2.1.3.ipa",
+          "size": 184254322,
           "minOSVersion": "17.0"
         }
       ]
@@ -1276,12 +1250,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.7.3",
-          "buildVersion": "464",
-          "date": "2026-12-16T19:00:49Z",
-          "localizedDescription": "iGhostVT 1.7.3-464 keeps running terminals alive across updates on Mac and jailbroken iOS/iPadOS; it connects to devices on any 1.7 release.\n\n- Updating iGhostVT no longer ends open terminals: the helpers hand off live shells, scrollback, and terminal state across an in-place binary reload, and the app reattaches each tab when it comes back. The first update that preserves sessions is the next update from 1.7.3 onward.\n- On Mac, the relaunched app asks the running helper to reload into the verified, notarized update instead of re-registering the LaunchAgent, waiting for the helper to settle before opening tabs so no stray launch tab appears and background update launches do not steal remotely held sessions.\n- On jailbroken iOS and iPadOS, package upgrades keep running shells alive — including upgrades run from inside an iGhostVT terminal — and fall back to a full daemon restart whenever no sessions are open, the launchd plist changes, or the helper cannot reload cleanly.\n- Update confirmations, CLI messages, and remote batch update dialogs reflect when a host keeps its terminals running across an update instead of warning that every session will end.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.3-464-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.3-464.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.3-464/GhostRemote-1.7.3-464.ipa",
-          "size": 7457780,
+          "version": "1.7.4",
+          "buildVersion": "465",
+          "date": "2026-12-22T01:39:55Z",
+          "localizedDescription": "iGhostVT 1.7.4-465 completes iDroid adaptation across `ighostvtd` peer authentication, PTY session startup, and package architecture detection; it connects to devices on any 1.7 release.\n\n- **iDroid adaptation (`ighostvtd` peer authentication).** Adds a generic, zero-regression whole-bundle container-mirror fallback in `PeerAuthenticator` for environments where `/var/jb/Applications/iGhostVT.app` is mirrored verbatim into `/private/var/containers/Bundle/Application/<UUID>/iGhostVT.app`: after verifying audit-token credentials and the client entitlement, `ighostvtd` requires the container bundle to be root-owned, non-group/world-writable, and an exact file-tree and SHA-256 mirror of `<installRoot>/Applications/iGhostVT.app`. Standard rootless, RootHide, and macOS Catalyst installs stay on their original paths unchanged.\n- **PTY exec-report resilience.** Updates `PTYSession` exec-report waiting to poll both the report pipe and PTY master alongside child image-path checks, preventing terminal connection hangs on kernel shims (such as iDroid's `ikernel`) where guest `execve` does not close `FD_CLOEXEC` descriptors while preserving immediate `POLLHUP` behavior on XNU.\n- **Package architecture detection.** Recognizes root-owned container mirrors of `/var/jb/Applications/iGhostVT.app` as `iphoneos-arm64` in `UpdateCheck` without affecting sideloaded or TrollStore installs.\n\nVerified on iDroid (iOS 27.2.1 rootless, live zsh terminal sessions) and RootHide virtual iPhones (iOS 26.4 and iOS 26.5), alongside the full PTY, container-mirror, and relay harnesses.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.4-465-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.4-465.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.4-465/GhostRemote-1.7.4-465.ipa",
+          "size": 7459039,
           "minOSVersion": "15.0"
         }
       ]
@@ -1328,11 +1302,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.3.2",
-          "date": "2026-12-18T06:19:07Z",
-          "localizedDescription": "# 果多 1.3.2 · 发现页切换更快 · 锁屏卡片可关\n\n## 发现\n- 切回刚看过的频道或分类，直接显示上次的列表，不再转圈重新加载（下拉可刷新）。\n\n## 播放\n- 设置里新增「锁屏播放卡片」开关：关掉后播放时不再弹出灵动岛和锁屏 / 通知中心的播放卡片。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.3.2/GuoDuo-1.3.2-unsigned.ipa",
-          "size": 11228658,
+          "version": "2.0",
+          "date": "2026-12-21T16:10:10Z",
+          "localizedDescription": "# 果多 2.0 · 专辑架成为首页 · 看到哪接着放\n\n## 首页\n- 首页默认换成「专辑」：一排影碟盒左右翻，停下就在盒面上放片段；底部胶囊切换继续观看 / 我的追剧 / 各榜单。想换回来在「我的 → 设置 → 首页主题」。\n- 盒面放到哪，点进去就从那一集那一秒接着播；退出播放页，盒面从刚才停下的地方接着放，不跳回开头。\n- 在「继续观看」里看完退回来，还停在原来那部，不会跳到别的剧；下次进来再按最近观看重新排。\n\n## 离线\n- 详情页可批量下载（全集 / 没看的 / 自选），封面一起存本机。\n- 「我的」切到离线模式，首页换成离线影片专辑架；新增离线管理页，可一键清理看过的或按剧删除。\n\n## 播放页\n- 菜单改成底部胶囊 + 气泡「更多」面板，点赞 / 评论 / 收藏移到底排；胶囊里点「首页」可直接退出视频。\n- 新增手势说明卡（首次进入弹出，设置里可重看）；双指下滑沉浸、上滑打开更多。\n- 环境光改为封面模糊铺底，更省电。\n\n## 适配\n- Duo 外屏竖屏视频靠左完整显示；直板机支持横屏（左专辑右信息）；半折叠时上专辑下信息。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v2.0/GuoDuo-2.0-unsigned.ipa",
+          "size": 15618057,
           "minOSVersion": "18.4"
         }
       ]
@@ -1703,11 +1677,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.2.0",
-          "date": "2026-12-16T09:38:22Z",
-          "localizedDescription": "### 新增\n\n- Bangumi 加速拆成三项独立选线路：番剧条目（直连 / kazumi.fyi / agm.lat / chii.sarl）、时间表与榜单（直连 / kazumi.fyi）、搜索（直连 / agm.lat / chii.sarl），展开菜单显示各线路延迟。搜索、收藏榜与综合排名现在可以走公益镜像，默认 agm.lat；评论、开启 NSFW 后的搜索、受限条目与收藏同步仍直连官方\n- 强调色新增 11 种 iOS 系统配色（系统蓝、系统绿、系统靛蓝等）\n\n### 优化\n\n- 推荐页缓存跨线路兜底：换镜像或镜像拉不到时先用已有缓存顶上，不再整行消失；拉取失败时顶部横幅报错并可重新加载，提示更换镜像或检查网络\n- 加速菜单 60 秒内重复展开复用上次延迟结果，不再每次都发探测请求\n- 引导的欢迎与完成两屏重排为 iOS 原生欢迎页样式\n- 配色卡片三块改成实际在用的颜色：深色外观强调色、强调色淡底、浅色外观强调色\n\n### 修复\n\n- 修复菜单式按钮（如应用主题）切深浅色不实时变色、要退出重进才变\n- 修复深色模式下多处按钮白字盖浅色背景看不清\n- Bangumi 返回 403 时显示服务端给出的具体原因（如邮箱未验证），不再一律提示令牌被拒绝\n- 弹幕时钟硬对齐阈值随播放倍速缩放，倍速播放时弹幕不再频繁跳变对齐\n- 远程 m3u8 清单预取兼容 brotli / zstd 压缩，清单被压缩的站点也能正常起播\n- 规则站点的 Set-Cookie 正确回存，cookie 过期与删除按响应处理，登录态不再莫名丢失\n- 离线播放进度条的缓冲段直接画满\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n- 评论仍直连官方，官方域名不可达时评论加载不了\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n**交流群：** <https://t.me/kazumiswift>",
-          "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.2.0/Kazumi_ios_v3.2.0_no_sign.ipa",
-          "size": 20629713,
+          "version": "3.2.1",
+          "date": "2026-12-21T16:04:47Z",
+          "localizedDescription": "### 优化\n\n- 播放内核 MPVKit 升到 1.1.1（mpv 0.42 / FFmpeg n9.1）\n- 控制层隐藏时双击快进、横拖进度、长按倍速直接生效，不用先点一下唤出控制层\n- 详情页滚动、播放缓冲、搜索与热门列表、推荐轮播等多处性能优化，减少整页重算\n- 以图搜番请求改走标准数据通道，搜索时旧请求及时取消\n- 历史记录里「清空」与「选择」互换位置，清空确认弹窗锚定清空按钮\n\n### 修复\n\n- 修复冷启动闪退：动态强调色在后台线程解析时触发隔离断言\n- 时间表触感双触发、横幅关闭按钮命中区太小\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n- 评论仍直连官方，官方域名不可达时评论加载不了",
+          "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.2.1/Kazumi_ios_v3.2.1_no_sign.ipa",
+          "size": 21056800,
           "minOSVersion": "26.0"
         }
       ]
@@ -1852,11 +1826,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.0.5",
-          "date": "2026-12-19T18:29:14Z",
-          "localizedDescription": "SideKite / AltStore / SideStore / Sideloadly / LiveContainer 用 IPA。首次启动如提示选择访问文件夹，按引导选一次即可。",
-          "downloadURL": "https://github.com/zhosix/LiquidGlassHelper/releases/download/v1.0.5/LiquidGlassHelper-1.0.5.ipa",
-          "size": 1938883,
+          "version": "1.0.6",
+          "date": "2026-12-22T03:49:57Z",
+          "localizedDescription": "增强微博和小红书稳定性",
+          "downloadURL": "https://github.com/zhosix/LiquidGlassHelper/releases/download/v1.0.6/LiquidGlassHelper-1.0.6.ipa",
+          "size": 1959221,
           "minOSVersion": "17.0"
         }
       ]
@@ -2031,11 +2005,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.4.2",
-          "date": "2026-10-21T00:08:51Z",
-          "localizedDescription": "**Beta, for testing only.** Expect crashes and missing features.\n\nYou need your own Super Smash Bros. Melee disc image. **No game data ships in\nthese artifacts** — the port reads everything, including its font atlases, from\nthe image you supply at runtime.\n\n**USA revision 2 (NTSC-U 1.02, GALE01)** is the supported disc. A Europe (PAL,\nGALP01) image boots experimentally, running the USA game code on PAL data with\nEnglish (UK) text.\n\n<!-- Published verbatim by the release job (gh release create --notes-file).\n     Per release: replace Highlights and Fixes, refresh Known issues and\n     Requirements, link earlier releases, and update the feature status table\n     in README.md (it is the single source\n     of truth for what works; nothing here may contradict it). -->\n\n## Highlights\n\n- Fixed the Adventure mode Mushroom Kingdom crash when blocks are hit (#144).\n- Fixed macOS bundles missing transitive `@rpath` libraries, including\n  `libbrotlicommon.1.dylib`, which could prevent the app from launching (#145).\n- Fixed coloured bars at the top left of widescreen fights when off-screen\n  fighter magnifiers are drawn. Verified on Linux/Vulkan in Kongo Jungle and\n  Onett; Windows/Direct3D hardware verification is still pending.\n\n## Fixes\n\n- Replaced GameCube byte-offset overlays with native field access for\n  Mushroom Kingdom block objects, Multi-Man Melee record initialization, and\n  Super Scope charge resets. This avoids invalid pointers, missing records,\n  and writes into unrelated CPU state on 64-bit hosts (#144).\n- macOS packaging now resolves and bundles transitive `@rpath` dependencies\n  and rejects bundles with missing libraries before publishing (#145).\n- Magnifier capture cameras now copy and clear their whole temporary viewport,\n  preserving fighter proportions and preventing leftover depth from hiding\n  parts of the stage. Added a regression test for original, widescreen and\n  ultrawide framebuffer aspects.\n\n## Known issues\n\nOpen reports are tracked on the [issue tracker](https://github.com/999sian/melee-pc/issues);\nthe numbers below link there.\n\n**All platforms**\n\n- Rendering artifacts and Kirby grab/throw behaviour remain under investigation (#130).\n- Online play is a prototype. LAN Play, Direct Connect, Unranked and Ranked are\n  implemented and rendezvous through the public DHT, but pairing across two\n  NATs in general and live ranked acceptance are unproven, and cross-platform simulation\n  determinism is not claimed. Ratings are community-computed and unverified.\n  Every datagram is authenticated (protocol 9), and the LAN lobby\n  only pairs identical builds, so both players should use the same release. A\n  connect code is 8 characters after the `#`.\n- Widescreen applies to fights (VS, Sudden Death, Training); menus, results and\n  cutscenes stay at the original aspect. The wide HUD is a separate toggle and\n  only moves the timer and the 2-4 player HUD groups.\n- A move, stage or effect whose shader is still compiling is missing from the\n  picture for a few frames (previously a freeze, #46). The bundled seed is\n  queued for compilation on worker threads when the game starts, and the\n  launcher waits for that queue when you press Play -- press Play again to skip\n  the wait. `MELEE_PIPELINE_SYNC=1` restores the old wait-for-compile\n  behaviour, and `MELEE_PIPELINE_JOBS=<n>` sets the compile thread count.\n  On Android, shaders compile inline to avoid driver failures seen when\n  pipelines are created on a second thread, so expect first-use stutter.\n- Only Vulkan, Direct3D 12/11 and Metal backends are shipped; OpenGL and\n  OpenGL ES-only GPUs and drivers do not run the game (#64, #66).\n- Gamepad buttons, sticks and triggers can be remapped; dash sensitivity,\n  tap-jump disable and input buffer settings are not available (#3).\n- Some users cannot get past the launcher; if the launcher shows but the game\n  never starts, run with the log enabled and attach it (#40).\n\n**Browser**\n\n- Tested in Chrome only; Firefox and Safari WebGPU support is incomplete.\n- Only a raw, uncompressed USA revision 2 (GALE01) image loads: no `.ciso`,\n  `.rvz` or PAL.\n- No online play, and no gamepad remapping (the default mapping is used; the\n  keys are listed under the canvas).\n\n**Windows**\n\n- Classic mode startup crashes remain under investigation (#128).\n- v0.1.6-beta and later can close immediately when starting the game from the\n  launcher on machines where v0.1.5-beta worked (#62, #63). Attach\n  `melee-pc.log` (or run `RUN-AND-LOG.bat`).\n- Intel Gen7 iGPUs (HD 4000/4400/4600, Ivy Bridge/Haswell, e.g. i5-4200U) are\n  refused by D3D12, and the Direct3D 11 path they are meant to fall back to has\n  not been verified on that hardware. A `DXGI_ERROR_DEVICE_HUNG` mid-match\n  there (#67) is the 2020-era Intel driver timing out on the GPU; there is no\n  further API to fall back to on it. The log names the adapter, backend and\n  driver version.\n\n**Android**\n\n- Battle rendering is reported blank unless paused on Pixel 9 Pro (#129).\n  This release does not yet have a verified fix for that device.\n- Startup or Play-button crashes remain reported on Retroid Pocket 6 and\n  AYN Odin 2 (#136, #137); device logs and hardware verification are outstanding.\n- Some devices close the app at launch before the launcher appears, reported\n  on an Honor 200 (Snapdragon 7 Gen 3) and an AYN Odin 2 (#59, #23).\n- Android 9 and devices without Vulkan are not supported (#66).\n\n**macOS**\n\n- The macOS builds are experimental; the Intel one is untested on hardware.\n  The game's C is compiled with Homebrew GCC (`scalar_storage_order`), the\n  C++ with Apple clang.\n\n## Config / save compatibility\n\n- `launcher.cfg` (key/value text in the `melee-pc` preference directory:\n  `~/.local/share/melee-pc`, `%APPDATA%\\melee-pc`, or\n  `~/Library/Application Support/melee-pc`) loads across versions: unknown\n  keys are ignored and missing keys take their defaults.\n- Memory cards are Dolphin-compatible `.gci` files and are unchanged by this\n  release.\n- Gamepad bindings live in aurora's per-device `.controller` files next to\n  `launcher.cfg`.\n- The pipeline cache (`pipeline_cache.db` in the same directory) is rebuilt as\n  needed; deleting it only costs first-use shader stutter.\n\n## Requirements\n\n- Windows 10/11 (x86-64 or ARM64): Direct3D 12 feature level 11_0 or Vulkan\n  1.1; a Direct3D 11 fallback exists but is unverified.\n  Linux (x86-64 or aarch64): Vulkan 1.1. macOS: Metal (Apple Silicon tested).\n  Android: arm64 with Vulkan 1.1. iOS 14+: arm64, Metal. Browser: Chrome or\n  Edge with WebGPU.\n- Keep `resources/` (and on Windows the DLLs) beside the executable.\n- A Melee USA 1.02 (GALE01) disc image (`.iso`, `.gcm`, `.ciso` or `.rvz`).\n\n## Downloads\n\n| Platform | File | Notes |\n|---|---|---|\n| Linux x86-64 | `Melee-x86_64.AppImage` | Needs a Vulkan driver. `chmod +x`, then run. |\n| Linux x86-64 | `melee-linux-x86_64.tar.gz` | Portable directory; run `run.sh`. |\n| Linux aarch64 (ARM64) | `Melee-aarch64.AppImage` | For 64-bit ARM Linux (Raspberry Pi 5, Asahi Linux, Orange Pi). |\n| Linux aarch64 (ARM64) | `melee-linux-aarch64.tar.gz` | Portable directory for 64-bit ARM Linux; run `run.sh`. |\n| Windows x86-64 | `Melee-Windows-x86_64.zip` | Extract and run `melee.exe`. Keep the DLLs and `resources/` beside it. |\n| Windows ARM64 | `Melee-Windows-arm64.zip` | Native 64-bit ARM build for Windows on ARM (Snapdragon X Elite, Surface Pro). |\n| Android arm64 | `Melee-Android-arm64.apk` | Release build, signed. Allow install from unknown sources. |\n| iOS arm64 | `Melee-iOS-arm64.ipa` | Sideloadable IPA (AltStore, Sideloadly, TrollStore) with Metal backend. |\n| macOS arm64 | `Melee-macOS-arm64.zip` | Apple Silicon. Ad-hoc signed: right-click > Open on first launch. |\n| macOS x86_64 | `Melee-macOS-x86_64.zip` | Intel. Same notes; built but not yet tested on Intel hardware. |\n| Browser | [999sian.github.io/melee-pc/play](https://999sian.github.io/melee-pc/play/) | Chrome or Edge with WebGPU. Raw `.iso`/`.gcm` only; no online play. |\n\nLaunch with no arguments to open the launcher and pick a disc, or pass the\nimage path directly:\n\n```sh\n./Melee-x86_64.AppImage /path/to/melee.iso\n```\n\n## Previous releases\n\nSee [earlier releases](https://github.com/999sian/melee-pc/releases) for prior changelogs.\n\n## What works\n\nEvery game mode runs. The per-feature list, including what is only partly\ndone, is the status table in\n[README.md](https://github.com/999sian/melee-pc#status); it is the single\nsource of truth and these notes defer to it.\n\n## Controls\n\nArrows or WASD = stick, IJKL = C-stick, X = A, Z = B, C = X, V = Y, Q/E = L/R,\nTab = Z, Enter = Start, TFGH = D-pad. Gamepads work through SDL and can be\nremapped; an official GameCube adapter is read directly. **F1** opens the\nsettings overlay.\n\n## Contributors\n\n### Project Contributors\n- **@forkyfoo** — Mushroom Kingdom, Multi-Man Melee and Super Scope 64-bit fixes (#144), and macOS library bundling fix (#145).\n- **@999sian** — Project Lead, Phase 1 features, multi-core optimizations, file cache, Android & Windows porting, and stability fixes.\n- **@theofficialgman** — Linux aarch64 (ARM64) support, Nod aarch64 prebuilts, 4-core & ARM scheduling optimizations (#44, #47).\n- **@alexscott2718-gif** — Graphics backend selection, command line overrides, and engine logging.\n- **@r-burns** — Melee decompilation and 64-bit portability foundations.\n- **@MarkMcCaskey** — Decompilation and core engine maintenance.\n- **@ribbanya** (Robin Avery) — Decompilation and memory card subsystem.\n- **@PsiLupan** (Will Carter) — Decompilation and subsystem typing.\n- **@itsgrimetime** (Mike Grimes) — Decompilation foundations.\n- **@Joyastick** — Real two-machine netplay testing and fixes (#91, #92, #93).\n\n### Community Testers & Issue Reporters\nSpecial thanks to our community members whose detailed bug reports and reproduction steps directly helped diagnose and resolve issues in these releases:\n- **@jennywakeman-xj9** (#30, #31, #32, #33, #34, #35, #36, #38, #39, #51, #53, #54, #55, #56, #57, #58)\n- **@omega-tuna** (#48)\n- **@VTuberSkye** (#45)\n- **@4zy1** (#49, #50)\n- **@stevenstallone** (#52)\n- **@mmedeiro1-a11y** (#43)\n- **@Keithmccloud** (#59)\n- **@Smashhacker** (#41, #60)\n- **@whirlwindpedro** (#40)\n- **@zamiba** (#42)\n- **@nitrostemp** (#37)\n\n### Upstream Projects & Foundations\n- **[doldecomp/melee](https://github.com/doldecomp/melee)** — The Super Smash Bros. Melee decompilation team and contributors.\n- **[encounter/aurora](https://github.com/encounter/aurora)** — Luke Street (@encounter) and contributors for the GameCube hardware emulation layer and WebGPU backend.\n- **[TwilitRealm/dusklight](https://github.com/TwilitRealm/dusklight)** — Architectural inspiration for GameCube PC ports.\n- **SDL3, RmlUi, stb_vorbis, and Dawn teams** for the runtime engine libraries.",
-          "downloadURL": "https://github.com/999sian/melee-pc/releases/download/v0.4.2/Melee-iOS-arm64.ipa",
-          "size": 10181174,
+          "version": "0.5.0",
+          "date": "2026-12-21T22:39:21Z",
+          "localizedDescription": "**Beta, for testing only.** Expect crashes and missing features.\n\nYou need your own Super Smash Bros. Melee disc image. **No game data ships in\nthese artifacts** — the port reads everything, including its font atlases, from\nthe image you supply at runtime.\n\n**USA revision 2 (NTSC-U 1.02, GALE01)** is the supported disc. A Europe (PAL,\nGALP01) image boots experimentally, running the USA game code on PAL data with\nEnglish (UK) text.\n\n<!-- Published verbatim by the release job (gh release create --notes-file).\n     Per release: replace Highlights and Fixes, refresh Known issues and\n     Requirements, link earlier releases, and update the feature status table\n     in README.md (it is the single source\n     of truth for what works; nothing here may contradict it). -->\n\n## Highlights\n\n- **Kirby crash fixed.** Kirby wearing the Donkey Kong, Jigglypuff, Mewtwo or\n  Falco copy ability crashed as soon as he took knockback (#147). This was the\n  cause of most v0.4.2 access-violation crash reports (#178, #179, #180, #184,\n  #190, #191, #193).\n- **Adventure mode:** Ice Climbers now appear on Icicle Mountain (#150, #181),\n  and an enemy dropping a trophy no longer crashes the game (#149).\n- **Crash fixes:** Stamina Mode when a stage is picked (#169), Link's bow and\n  arrow (#195), Kirby's Chef sausages (#158), Kirby's up and back throws\n  freezing mid-air (#151), and saving on iOS (#161).\n- **New settings:** C-stick attacks in single-player modes (Gameplay, off by\n  default, #167); a DSU (Cemuhook) client for NSO GC Driver, DS4Windows and\n  other DSU servers (Controls, off by default, #139); Interface size up to\n  200%, and the launcher now sizes correctly on HiDPI displays (#154, #146).\n- **Upstream sync:** the decompilation is synced to doldecomp/melee\n  `cf1955f4c` (31 commits), aurora to `f77492f` (43 commits: a new present\n  path, controller profiles and GX fixes), and SDL to its 3.5 development\n  head.\n\n## Fixes\n\n- Graphics: textures drawn from a stale EFB copy, such as Jigglypuff's eyes on\n  Big Blue (#157, #156); the line behind the winner on the results screen (#153, #130);\n  Ganondorf's Warlock Punch glow turning green (#160); Kirby's Falcon and\n  Ganondorf hats untextured during the punch (#159).\n- Gameplay: Coin Battle and the Spare Change event's coins can be collected\n  again (#168, #162); a fighter's move ID was byte-swapped on little-endian\n  hosts, so, e.g., Samus's bomb could hit her while shielding (#152).\n- Input: each game tick now reads the GameCube adapter's and DSU's newest\n  report. Before, they reached the game on the frame boundary's clock, so a\n  one-frame input such as a pivot could be read twice or skipped (#174).\n  Keyboard input is unchanged.\n- Menus: the Name Entry screen animates out and disappears after B (#148); in\n  the F1 menu, Up and Down wrap within a settings page instead of leaving it\n  (#143).\n- Browser: no hang leaving stage select (#166); audio through an AudioWorklet\n  and the browser's preferred canvas format (#165); controllers read after the\n  frame's pacing sleep, about a frame less input lag (#164); a microsecond\n  clock for SDL and a fixed ARQ in-flight count (#163).\n- iOS: the game code's `printf`-style calls no longer cross the GCC/Clang\n  calling-convention boundary, which crashed creating a save (#161). A\n  link-time check keeps new ones from slipping back.\n- A failed assert or panic is now written to `melee-pc.log`; before, the game\n  exited with code 3 and nothing in the log (#189).\n- The Stamina stage test, which would have caught #169, is back in the test\n  suite; new regression tests cover #151, #152 and #195.\n\n## Known issues\n\nOpen reports are tracked on the [issue tracker](https://github.com/999sian/melee-pc/issues);\nthe numbers below link there.\n\n**All platforms**\n\n- A crash on the results screen with four Mr. Game & Watch is under\n  investigation (#188).\n- Two bars drawn at the top left in battle (#130) remain under investigation;\n  the results-screen line and Kirby's throws from that report are fixed.\n- Online play is a prototype. LAN Play, Direct Connect, Unranked and Ranked are\n  implemented and rendezvous through the public DHT, but pairing across two\n  NATs in general and live ranked acceptance are unproven, and cross-platform simulation\n  determinism is not claimed. Ratings are community-computed and unverified.\n  Every datagram is authenticated (protocol 9), and the LAN lobby\n  only pairs identical builds, so both players should use the same release. A\n  connect code is 8 characters after the `#`.\n- Widescreen applies to fights (VS, Sudden Death, Training); menus, results and\n  cutscenes stay at the original aspect. The wide HUD is a separate toggle and\n  only moves the timer and the 2-4 player HUD groups.\n- A move, stage or effect whose shader is still compiling is missing from the\n  picture for a few frames (previously a freeze, #46). The bundled seed is\n  queued for compilation on worker threads when the game starts, and the\n  launcher waits for that queue when you press Play -- press Play again to skip\n  the wait. `MELEE_PIPELINE_SYNC=1` restores the old wait-for-compile\n  behaviour, and `MELEE_PIPELINE_JOBS=<n>` sets the compile thread count.\n  On Android, shaders compile inline to avoid driver failures seen when\n  pipelines are created on a second thread, so expect first-use stutter.\n- Only Vulkan, Direct3D 12/11 and Metal backends are shipped; OpenGL and\n  OpenGL ES-only GPUs and drivers do not run the game (#64, #66).\n- Gamepad buttons, sticks and triggers can be remapped; dash sensitivity,\n  tap-jump disable and input buffer settings are not available (#3).\n- Some users cannot get past the launcher; if the launcher shows but the game\n  never starts, run with the log enabled and attach it (#40).\n\n**Browser**\n\n- Tested in Chrome only; Firefox and Safari WebGPU support is incomplete.\n- Only a raw, uncompressed USA revision 2 (GALE01) image loads: no `.ciso`,\n  `.rvz` or PAL.\n- No online play, and no gamepad remapping (the default mapping is used; the\n  keys are listed under the canvas).\n\n**Windows**\n\n- Classic mode startup crashes remain under investigation (#128).\n- v0.1.6-beta and later can close immediately when starting the game from the\n  launcher on machines where v0.1.5-beta worked (#62, #63). Attach\n  `melee-pc.log` (or run `RUN-AND-LOG.bat`).\n- Intel Gen7 iGPUs (HD 4000/4400/4600, Ivy Bridge/Haswell, e.g. i5-4200U) are\n  refused by D3D12, and the Direct3D 11 path they are meant to fall back to has\n  not been verified on that hardware. A `DXGI_ERROR_DEVICE_HUNG` mid-match\n  there (#67) is the 2020-era Intel driver timing out on the GPU; there is no\n  further API to fall back to on it. The log names the adapter, backend and\n  driver version.\n- A `DXGI_ERROR_DEVICE_HUNG` on a GTX 1050 Ti (#177) is the driver resetting the\n  GPU; updating the NVIDIA driver is the first thing to try.\n- The ARM64 build's game C is cross-compiled with a Linux GCC, like iOS, and\n  has not yet been audited for the variadic-call mismatch fixed there (#161).\n\n**Android**\n\n- Battle rendering is reported blank unless paused on Pixel 9 Pro (#129) and\n  on Snapdragon 8 Gen 1 / Adreno 730-740 phones (#172). This release does not\n  yet have a verified fix for those devices.\n- Startup or Play-button crashes remain reported on Retroid Pocket 6 and\n  AYN Odin 2 (#136, #137); device logs and hardware verification are outstanding.\n- Some devices close the app at launch before the launcher appears, reported\n  on an Honor 200 (Snapdragon 7 Gen 3) and an AYN Odin 2 (#59, #23).\n- Android 9 and devices without Vulkan are not supported (#66).\n- SDL's Android layer moves to SDL 3.5.3 with this release, including its\n  controller and HID handling. It has not been tested on a device yet; report\n  controller or file-picker regressions on the issue tracker.\n\n**macOS**\n\n- The macOS builds are experimental; the Intel one is untested on hardware.\n  The game's C is compiled with Homebrew GCC (`scalar_storage_order`), the\n  C++ with Apple clang.\n\n**iOS**\n\n- The save-creation crash (#161) is fixed in the build and checked at link\n  time, but not yet confirmed on a device. Please report back on #161.\n\n## Config / save compatibility\n\n- `launcher.cfg` (key/value text in the `melee-pc` preference directory:\n  `~/.local/share/melee-pc`, `%APPDATA%\\melee-pc`, or\n  `~/Library/Application Support/melee-pc`) loads across versions: unknown\n  keys are ignored and missing keys take their defaults.\n- Memory cards are Dolphin-compatible `.gci` files and are unchanged by this\n  release.\n- Gamepad bindings now live in aurora's `input.json` next to `launcher.cfg`.\n  On first launch, v0.4.x per-device `.controller` files are imported into it\n  and then deleted, so going back to v0.4.x resets custom bindings; copy the\n  `.controller` files somewhere first if you may downgrade.\n- New `launcher.cfg` keys: `cstick_1p` and `dsu` (both default off); the\n  Interface size (`scale`) range is now 75% to 200%.\n- The pipeline cache (`pipeline_cache.db` in the same directory) is rebuilt as\n  needed; deleting it only costs first-use shader stutter.\n\n## Requirements\n\n- Windows 10/11 (x86-64 or ARM64): Direct3D 12 feature level 11_0 or Vulkan\n  1.1; a Direct3D 11 fallback exists but is unverified.\n  Linux (x86-64 or aarch64): Vulkan 1.1. macOS: Metal (Apple Silicon tested).\n  Android: arm64 with Vulkan 1.1. iOS 14+: arm64, Metal. Browser: Chrome or\n  Edge with WebGPU.\n- Keep `resources/` (and on Windows the DLLs) beside the executable.\n- A Melee USA 1.02 (GALE01) disc image (`.iso`, `.gcm`, `.ciso` or `.rvz`).\n\n## Downloads\n\n| Platform | File | Notes |\n|---|---|---|\n| Linux x86-64 | `Melee-x86_64.AppImage` | Needs a Vulkan driver. `chmod +x`, then run. |\n| Linux x86-64 | `melee-linux-x86_64.tar.gz` | Portable directory; run `run.sh`. |\n| Linux aarch64 (ARM64) | `Melee-aarch64.AppImage` | For 64-bit ARM Linux (Raspberry Pi 5, Asahi Linux, Orange Pi). |\n| Linux aarch64 (ARM64) | `melee-linux-aarch64.tar.gz` | Portable directory for 64-bit ARM Linux; run `run.sh`. |\n| Windows x86-64 | `Melee-Windows-x86_64.zip` | Extract and run `melee.exe`. Keep the DLLs and `resources/` beside it. |\n| Windows ARM64 | `Melee-Windows-arm64.zip` | Native 64-bit ARM build for Windows on ARM (Snapdragon X Elite, Surface Pro). |\n| Android arm64 | `Melee-Android-arm64.apk` | Release build, signed. Allow install from unknown sources. |\n| iOS arm64 | `Melee-iOS-arm64.ipa` | Sideloadable IPA (AltStore, Sideloadly, TrollStore) with Metal backend. |\n| macOS arm64 | `Melee-macOS-arm64.zip` | Apple Silicon. Ad-hoc signed: right-click > Open on first launch. |\n| macOS x86_64 | `Melee-macOS-x86_64.zip` | Intel. Same notes; built but not yet tested on Intel hardware. |\n| Browser | [999sian.github.io/melee-pc/play](https://999sian.github.io/melee-pc/play/) | Chrome or Edge with WebGPU. Raw `.iso`/`.gcm` only; no online play. |\n\nLaunch with no arguments to open the launcher and pick a disc, or pass the\nimage path directly:\n\n```sh\n./Melee-x86_64.AppImage /path/to/melee.iso\n```\n\n## Previous releases\n\nSee [earlier releases](https://github.com/999sian/melee-pc/releases) for prior changelogs.\n\n## What works\n\nEvery game mode runs. The per-feature list, including what is only partly\ndone, is the status table in\n[README.md](https://github.com/999sian/melee-pc#status); it is the single\nsource of truth and these notes defer to it.\n\n## Controls\n\nArrows or WASD = stick, IJKL = C-stick, X = A, Z = B, C = X, V = Y, Q/E = L/R,\nTab = Z, Enter = Start, TFGH = D-pad. Gamepads work through SDL and can be\nremapped; an official GameCube adapter is read directly. **F1** opens the\nsettings overlay.\n\n## Contributors\n\n### Project Contributors\n- **@dankt0** — v0.5.0: the Kirby copy-ability crash, Adventure mode, Coin Battle, move-ID, Name Entry, EFB-copy, lighting and browser hang fixes, and the C-stick and HiDPI launcher options (#147-#160, #166-#168).\n- **@AviKndr** — v0.5.0 browser fixes: SDL clock, ARQ, input latency, AudioWorklet audio and canvas format (#163, #164, #165).\n- **@NitrosGits** — DSU (Cemuhook) client (#139).\n- **@forkyfoo** — Mushroom Kingdom, Multi-Man Melee and Super Scope 64-bit fixes (#144), and macOS library bundling fix (#145).\n- **@999sian** — Project Lead, Phase 1 features, multi-core optimizations, file cache, Android & Windows porting, and stability fixes.\n- **@theofficialgman** — Linux aarch64 (ARM64) support, Nod aarch64 prebuilts, 4-core & ARM scheduling optimizations (#44, #47).\n- **@alexscott2718-gif** — Graphics backend selection, command line overrides, and engine logging.\n- **@r-burns** — Melee decompilation and 64-bit portability foundations.\n- **@MarkMcCaskey** — Decompilation and core engine maintenance.\n- **@ribbanya** (Robin Avery) — Decompilation and memory card subsystem.\n- **@PsiLupan** (Will Carter) — Decompilation and subsystem typing.\n- **@itsgrimetime** (Mike Grimes) — Decompilation foundations.\n- **@Joyastick** — Real two-machine netplay testing and fixes (#91, #92, #93).\n\n### Community Testers & Issue Reporters\nSpecial thanks to our community members whose detailed bug reports and reproduction steps directly helped diagnose and resolve issues in these releases:\n- **@somekindawizard** (root cause of the iOS save crash, #161)\n- **@Mwrnk** (GC adapter timing analysis, #174)\n- **@ohylli** (#143, #169)\n- **@TheOGNavi** (#180, #181)\n- **@vertanom** (#195)\n- v0.5.0 reports: @Twilo511 (#130), @1HitKilobyte (#146), @clintosfan and @cl00st (#161), @RafaelTrepaUnCarballo (#162), @juanpalz191-jpg (#178), @Nensan90 (#179), @masnuelol (#184), @frostyice929-glitch (#189), @LegendLine (#190), @theguycanfly (#191), @DavidRM281 (#193)\n- **@jennywakeman-xj9** (#30, #31, #32, #33, #34, #35, #36, #38, #39, #51, #53, #54, #55, #56, #57, #58)\n- **@omega-tuna** (#48)\n- **@VTuberSkye** (#45)\n- **@4zy1** (#49, #50)\n- **@stevenstallone** (#52)\n- **@mmedeiro1-a11y** (#43)\n- **@Keithmccloud** (#59)\n- **@Smashhacker** (#41, #60)\n- **@whirlwindpedro** (#40)\n- **@zamiba** (#42)\n- **@nitrostemp** (#37)\n\n### Upstream Projects & Foundations\n- **[doldecomp/melee](https://github.com/doldecomp/melee)** — The Super Smash Bros. Melee decompilation team and contributors.\n- **[encounter/aurora](https://github.com/encounter/aurora)** — Luke Street (@encounter) and contributors for the GameCube hardware emulation layer and WebGPU backend.\n- **[TwilitRealm/dusklight](https://github.com/TwilitRealm/dusklight)** — Architectural inspiration for GameCube PC ports.\n- **SDL3, RmlUi, stb_vorbis, and Dawn teams** for the runtime engine libraries.",
+          "downloadURL": "https://github.com/999sian/melee-pc/releases/download/v0.5.0/Melee-iOS-arm64.ipa",
+          "size": 10361784,
           "minOSVersion": "14.0"
         }
       ]
@@ -2187,11 +2161,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.1.4",
-          "date": "2026-12-17T05:52:12Z",
-          "localizedDescription": "MoviePilot **2.1.4** 同步更新 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端客户端。\n\n### 本版本核心亮点\n\n- **媒体库浏览**。名称排序时，可在右缘点按或拖动字母，直接跳到全库中符合当前筛选的首个条目。中文片名按拼音首字母归组，排序和筛选按媒体库保存。Jellyfin 合集识别需要后端 v3.3.4 或更新版本。全库索引需要包含索引接口改动的后端。 [后端索引改动](https://github.com/jxxghp/MoviePilot/pull/7951)\n- **订阅广场与搜索**。订阅广场触底自动加载下一页，Android 和鸿蒙修复多名称资源搜索提前超时。\n- **智能助手与音乐**。改进历史会话恢复和图片处理，插件音频断流后从当前曲目的播放位置继续读取。\n- **设置与界面**。设置首页新增独立的 GitHub 授权组件，发现、下载、文件、整理和设置首页支持随实例切换语言。移除手机端的通知模板、整理选项和分类策略维护入口。\n- **iOS 播放与鸿蒙通知**。iOS 提供标准及兼容安装包，优化后台播放。鸿蒙接入业务通知，实际推送需要支持 Push Kit 的签名安装。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.1.4` | `MoviePilot-2.1.4-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.1.4` | `MoviePilot-2.1.4-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Android（推荐）** | `2.1.4` | `MoviePilot-2.1.4-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.4` | `MoviePilot-2.1.4-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.4` | `MoviePilot-2.1.4-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `50`（Android 版本代码 `2010450`，HarmonyOS 版本代码 `2010450`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[648dd43ebfb7c5401820c78dd8df75884950afe0](https://github.com/jxxghp/MoviePilot-App/commit/648dd43ebfb7c5401820c78dd8df75884950afe0)。",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.4/MoviePilot-2.1.4-ios-legacy-unsigned.ipa",
-          "size": 30537621,
+          "version": "2.1.5",
+          "date": "2026-12-22T02:16:07Z",
+          "localizedDescription": "MoviePilot **2.1.5** 同步更新 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端客户端。\n\n### 本版本核心亮点\n\n- **更多与设置界面重构**。三端重构「更多」与设置首页，按五组聚焦分类对齐 Web 菜单结构；精简外观设置与插件详情入口，移除订阅页右上角重复的默认订阅规则入口，并统一 Android 与鸿蒙的下拉刷新交互。\n- **智能助手设置对齐 Web**。三端补齐供应商预设、字典、OAuth 授权、连接测试与 MCP 设置；改进历史会话恢复与提示卡片样式，支持撤回未发出的消息，并优化 iOS 输入栏按钮对比度与图片/文件原生选择器。\n- **插件市场与插件渲染**。原生插件市场支持刷新上游仓库并统一状态机；三端统一已安装插件的来源绑定与「关于与来源绑定」面板；优化插件卡片通透渐变，补齐动态 JSON 页面原生渲染、安全 CSS 解析与响应式栅格。\n- **搜索、发现与登录**。站点资源搜索支持流式实时展示结果；Android 发现页刷新补齐继续观看与最新入库，iOS 优化发现页顶部软边缘过渡；三端登录页重设计为一屏紧凑布局并统一连接页视觉。\n- **iOS 字幕与弹幕修复**。字幕改为先描边后填充，弹幕改为单图层先描边后填充，消除字形内部黑线污染；统一字幕字体、文件管理与蓝光光盘导入为 UIKit 原生选择器。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.1.5` | `MoviePilot-2.1.5-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.1.5` | `MoviePilot-2.1.5-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Android（推荐）** | `2.1.5` | `MoviePilot-2.1.5-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.5` | `MoviePilot-2.1.5-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.5` | `MoviePilot-2.1.5-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `51`（Android 版本代码 `2010551`，HarmonyOS 版本代码 `2010551`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[21ff8b31fe3a2f9fc7ed36406aa7d91405807aab](https://github.com/jxxghp/MoviePilot-App/commit/21ff8b31fe3a2f9fc7ed36406aa7d91405807aab)。",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.5/MoviePilot-2.1.5-ios-legacy-unsigned.ipa",
+          "size": 31067285,
           "minOSVersion": "17.0"
         }
       ]
@@ -2262,11 +2236,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.9",
-          "date": "2026-12-21T10:41:26Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.9-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.9-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android 手机 / 平板直播分屏、红果快进快退、海外代理与端内更新加固** **抖音直播** 支持发送直播间弹幕评论（打通伴侣在线链路、WebView 签名与明确错误诊断，#864），竖屏直播支持上下拖动调节画面与聊天区分屏比例，横屏新增仿 PC 左右并排弹幕聊天栏开关（#1247）。**红果短剧** 按住倍速快进在自动换集后持续保持无需松手重按，进度位于片头附近继续快退自动切回上一集末尾，并在「我的追剧 → 全部」将未看完剧集置顶排列（#1258 #1251）。**海外代理与应用内更新**：Android 海外登录/验证 WebView 流量统一桥接至已配置的 HTTPS 或带鉴权代理，解决配置 HTTPS/账密代理时 TikTok WebView 无法连通的问题（#1250）；加固 Android 14 与小米澎湃 HyperOS 2 应用内下载 APK 后的安装拉起与未知来源权限引导（#1260）。\n- **iOS / iPadOS 抖音沉浸手势与底栏、聚合直播网格及红果多季追剧升级** **iOS 抖音** 紧凑竖屏推荐页恢复深色底部导航栏常驻（#1245），修复从作者主页返回后沉浸流整体向下偏移错位的问题（#1244）；顶部频道标签改为左对齐，播放页横滑拆分为中左区切换顶部频道标签、右侧区域左滑进作者主页，并在根「发现」页支持再次轻点底栏当前页签直接呼出平台切换面板（#1269）。**iOS 聚合直播与红果短剧**：聚合直播「关注」页升级为双列/自适应网格卡片并准确区分「直播中 / 轮播 / 未开播」状态角标（#1263）；修复红果短剧取消追剧重启后反弹失效的问题，「我的追剧」将同系列多季漫剧归组展示，并在选集面板顶部新增季切换入口（#1267）。\n- **跨端漫画模式（MyComic）与共享内核修复（Android / iOS）** 共享内核同步上线 **MyComic** 漫画插件运行时与核心接口、插件声明式 `manifest.auth` / 频道视图 / `settings` 架构、**知乎插件 `v0.1.2`** 图集与动图支持、**MyIns `v0.1.8`** 瀑布流快速解析与预取，以及 **小红书插件 `v0.2.9`** 1080P 视频档位识别修复（#1271）；**聚合直播（MyLive）** 跨端同步纳入抖音关注开播直播间与虎牙/斗鱼列表（#1229）；**影视（MyTV）** 多站搜索在超时边界保留已返回站点结果并支持按站点过滤（#1233）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.9/mydouyin-ios-0.4.9-unsigned.ipa",
-          "size": 20554617,
+          "version": "0.4.11",
+          "date": "2026-12-21T18:13:14Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.11-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.11-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **iOS / iPadOS 最低系统版本下探支持 15.0+（含 TrollStore 与 iPadOS 16）及全端冷启动提速** 将 iOS 端与 Go 核心静态库的最低部署目标从 iOS 17.0 全面下探至 **iOS / iPadOS 15.0+**，补齐 `UnfairLock`、动态深浅色特征监听与弹窗高度等系统兼容垫片并消除全部高版本硬符号依赖，解决 iOS 15.6 TrollStore 与 iPadOS 16.1 / 16.5 设备无法安装或打开即 `dyld` 秒退的问题（#1312 #1230 #1099）。消除沉浸模式冷启动闪白屏，并行化核心模式枚举、鉴权读取与本地快照首屏直出，大幅缩短启动与切模式等待；统一红果短剧在刷剧流与推荐网格下的左上角顶栏胶囊名称为「红果」；彻底移除移动端 10 张默认风景占位图，顶部切换面板与 iPad 侧栏将扩展插件独立拆分为与桌面端一致的「插件」四列图标网格。\n- **移动端知乎与 X（Twitter）官方像素级重制、全平台竖屏视频上滑收起舞台与 YouTube 加速** **知乎（MyZhihu `v0.1.3`）**：修正 `feed` 布局误入小说书架与翻页阅读器的问题，按知乎官方移动端重构白底单列问答流与回答详情页（补齐父问题回答总数、可展开问题描述与附图），并同步启用五层问答硬广与带货卖课软广屏蔽。**X（MyTwitter）与深色评论**：按官方移动端复刻推文时间线、四宫格媒体、引用推文与帖子详情回复流，合并转帖/喜欢统计行精简多余横线；修复深色模式下评论区黑底黑字不可读与顶栏重叠。**全平台竖屏长视频与 YouTube**：iOS 与 Android 手机端长视频播放器（B 站、YouTube、竖屏直播等）全面支持在竖屏/高比例画面下向上滑动「简介 / 评论」面板将视频舞台平滑收起至 `16:9` 以展开评论区阅读；修复 YouTube TVHTML5 首页与订阅流缺失频道真实头像的问题并扩大代理连接池提速封面加载。\n- **内置 Emby 四端闭环、微读书/番茄移动端插图修复与跨端高频遗留收口** **Emby（MyEmby `v0.1.0`）**：iOS、Android 手机与 Android TV 同步上线声明式插件设置面板、多音轨/外挂字幕切换与 Emby 自建媒体库直连播放（#1002）。**阅读器与 Android / TV 修复**：修复手机端微信读书（`v0.2.7`）长章节教程书翻页后半程插图被误判为行内小图丢弃的问题，修复番茄小说带图书籍因 `image/heic` 未向安卓 6–10 转码 JPEG 及图文混排剥图导致的无图问题（#1104）；Android TV 番茄阅读推荐页从正文返回不再自动刷走原列表，新增手动刷新按钮及发现/搜索页题材与评分筛选（#1308）；修复 Android 手机端 B 站图文动态点击打不开详情与评论（#1134）及左下角弹幕/横屏胶囊与右下角进度条未跟随叠加层透明度变暗的问题（#1032）。**iOS 细节收口**：补齐红果短剧单击显隐播控与底栏快捷操作（#1304）、聚合直播关注页真实开播/轮播/未开播状态与分组清理（#1111），以及红果多季追剧卡片折叠、观看状态与选集切季（#1110）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.11/mydouyin-ios-0.4.11-unsigned.ipa",
+          "size": 17107106,
           "minOSVersion": "17.0"
         }
       ]
@@ -2612,11 +2586,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "0.17.1",
-          "date": "2026-12-21T02:55:32Z",
-          "localizedDescription": "## 新功能\r\n\r\n- 更新弹窗支持渲染 Markdown 格式的更新日志，并可复制当前设备对应的安装包链接\r\n\r\n## 优化\r\n\r\n- 用原生库替代了手写的直连实现，HTTP/3 直连模式更稳定，性能更好。包体积有小幅增加。\r\n- 重构了 App 中以图片瀑布流为主的内容流组件，修正了多处遗留问题\r\n\r\n## 问题修复\r\n\r\n- 修复切换账号后，推荐画师和推荐标签停留在加载状态的问题。(@ZimingADR)\r\n- 修复多账号切换条目部分区域无法点击及缺少按下反馈的问题。(@ZimingADR)\r\n- 修复手动检查更新时弹窗样式不一致的问题。\r\n\r\npixiv-tags-data commit: 541521c99539d08d1aec7a5e01dbf15068eadca0\r\n\r\n**Full Changelog**: https://github.com/Eslzzyl/Pixiv-SwiftUI/compare/v0.17.0...v0.17.1",
-          "downloadURL": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/download/v0.17.1/Pixiv-SwiftUI.ipa",
-          "size": 13400842,
+          "version": "0.17.2",
+          "date": "2026-12-22T03:33:47Z",
+          "localizedDescription": "此版本仅涉及 macOS 的两个问题修正，iOS 用户可以跳过。\r\n\r\n修复：\r\n- 插画详情页和预览窗口画质不一致时的崩溃\r\n- 预览窗口加载进度圆环和图片信息重叠的问题\r\n\r\npixiv-tags-data commit: 541521c99539d08d1aec7a5e01dbf15068eadca0\r\n\r\n**Full Changelog**: https://github.com/Eslzzyl/Pixiv-SwiftUI/compare/v0.17.1...v0.17.2",
+          "downloadURL": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/download/v0.17.2/Pixiv-SwiftUI.ipa",
+          "size": 13402745,
           "minOSVersion": "17.0"
         }
       ]
@@ -2741,11 +2715,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.6",
-          "date": "2026-12-15T00:56:58Z",
-          "localizedDescription": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.6-Widgets.ipa`** *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and **AltStore / SideStore / iloader** on free Apple IDs (`ALTAppGroups` remapping supported) if you have 2 App IDs available. **Sideloadly cannot remap `ALTAppGroups` on free Apple IDs, so widgets will not work with Sideloadly.**\n> - **`Recon_Bolt-v2.6-NoWidgets.ipa`** *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for **Sideloadly** on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor feature, UI, and performance update introducing the **9-chapter Act Wrapped**, per-map **Heat Maps**, **Interactive Line-Ups Map**, **Landscape Desk Companion**, preloaded **Stats**, and the **Tactical** app icon suite.\n\n### Highlights\n\n* **Act Wrapped Overhaul (9 Chapters):**\n  * Rebuilt **Act Wrapped** into 9 interactive chapters covering Chronotype & stamina curves, gunplay mechanics & Body Map, spatial kill/cemetery heatmaps, economy & clutches, annotated RR timeline, squad & nemesis social stats, Store & Recon Bolt Archive, and interactive quizzes.\n  * Added **Hype / Roast** editorial tone switching, **Multi-Account Merge**, and customizable **9:16 Share Cards** (4 card types, 4 visual themes, and optional username hiding).\n* **Per-Map Heat Maps & Preloaded Stats:**\n  * Added a dedicated **Heat Maps** subview in Stats showing kill hotspots and death cemetery callout zones for every played map (excluding Skirmish).\n  * Added background preloading (`StatisticsPreloadCache`) for instant Stats tab rendering without UI pop-in.\n* **Interactive Line-Ups Map:**\n  * Added zoomable tactical minimaps with dynamic screen-space spot clustering and direct video previews.\n* **Landscape Desk Companion:**\n  * Added 2nd-screen landscape Desk Mode for live matches and Agent Select with team Scout switcher, quick agent lock, and Awake screen lock.\n* **App Icons & Release Cards:**\n  * Added the **Tactical** app icon suite (**Tactical Heatmap** as the new default, **Wrapped Gold**, and **Radar Emerald**), moved **Blueprint Blue** into the Blueprint category, and added the `v2.6` Release Share Card.\n\n### How to Install\n\nDownload one of the `.ipa` files below and sideload it onto your iOS device using:\n\n* Windows / macOS: **AltStore / SideStore** (supports Widgets) or [Sideloadly](https://sideloadly.io/) (use `NoWidgets` on free Apple IDs)\n* Linux: [iloader](https://github.com/nab138/iloader) (supports Widgets) or `xtool install --usb <file>.ipa`",
-          "downloadURL": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.6/Recon_Bolt-v2.6-Widgets.ipa",
-          "size": 242034478,
+          "version": "2.6.1",
+          "date": "2026-12-21T18:52:53Z",
+          "localizedDescription": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.6.1-Widgets.ipa`** *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and **AltStore / SideStore / iloader** on free Apple IDs (`ALTAppGroups` remapping supported) if you have 2 App IDs available. **Sideloadly cannot remap `ALTAppGroups` on free Apple IDs, so widgets will not work with Sideloadly.**\n> - **`Recon_Bolt-v2.6.1-NoWidgets.ipa`** *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for **Sideloadly** on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor polish, stability, and performance update introducing **pregame enemy loadouts**, **Night Market** in Multi-Account Store Radar, a **redesigned Hub**, smooth **OKLCH agent gradients**, loading skeletons, and full **FR/EN translation parity**.\n\n### Highlights\n\n* **Pregame Enemies & Incognito Badges:**\n  * Live Agent Select now displays enemy team loadouts directly during pregame.\n  * Added **Incognito** badges for players using hidden names.\n* **Hub Overhaul & OKLCH Agent Gradients:**\n  * Reorganized the **Hub** into clearer sections (Encyclopedia, Stats & Career, Store & Collection, Tools, and Archives) with sharper semantic contrast and clip-free gradients.\n  * Added perceptually smooth **OKLCH** gradient interpolation for agent backgrounds and cards.\n  * Moved the **Act Wrapped** tile to the end of Career and cleaned up the tile badge.\n* **Performance, Skeletons & Account Switching:**\n  * Added redacted **skeleton loading placeholders** across Live Match, Line-Ups, Crosshairs, Leaderboard, and Multi-Account Store Radar.\n  * Added search **debouncing** across heavy searchable lists and weapon skin search.\n  * Parallelized missing match detail fetches for widgets and isolated tab state to prevent stale reloads when switching accounts.\n* **Store, Widgets & Stability Fixes:**\n  * Included **Night Market** offers inside **Multi-Account Store Radar**.\n  * Fixed duplicate Kingdom Credits display in the accessory store footer.\n  * Fixed teammate name resolution in the **Squad Synergy** widget.\n  * Eliminated production crash paths and hardened concurrency and error handling across the app.\n  * Achieved full **512 / 512 FR & EN** localization parity.\n* **Website & Settings:**\n  * Launched the new GitHub Pages landing page and expanded install guides (`iloader`, SideStore, LiveContainer, TrollStore, and Sideloadly+Widgets workflow).\n  * Added direct **Website** and **Star on GitHub** links inside Settings.\n\n### How to Install\n\nDownload one of the `.ipa` files below and sideload it onto your iOS device using:\n\n* Windows / macOS: **AltStore / SideStore** (supports Widgets) or [Sideloadly](https://sideloadly.io/) (use `NoWidgets` on free Apple IDs)\n* Linux: [iloader](https://github.com/nab138/iloader) (supports Widgets) or `xtool install --usb <file>.ipa`",
+          "downloadURL": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.6.1/Recon_Bolt-v2.6.1-Widgets.ipa",
+          "size": 245448702,
           "minOSVersion": "16.0"
         }
       ]
@@ -3153,11 +3127,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "2.5.2",
-          "date": "2026-12-12T09:51:33Z",
-          "localizedDescription": "## Swift C001APK（S001）v2.5.2\n\n> **iOS 端最好的酷安第三方客户端，没有之一**\n\n### 🏷️ 版本与提交信息\n- **Tag 版本**：`v2.5.2`\n- **Commit**：`2b3dc9a` — 问题修复/UI调整 - 顶栏横向滚动列表加入长按展开菜单 - 个人主页/话题/数码设备等详情页顶栏下方的分类栏改为竖向滚轮样式，并放入右下角，可左滑/右滑/长按/上下滑动（收起后的提示条也有相同的手势） - 用户空间长按签名可拷贝内容 - 可删除自己发布的评论/动态（长按/右上角菜单中） - 评论区/楼中楼的可跳转内容现在也可使用长按菜单，可双击复制文本 - 修复：拥有HDR的Live图，保存后丢失HDR - 修复：Live图播放的时候缩放异常 - 修复：全屏查看Gif无法单击隐藏菜单 - 修复：被删除/不存在的帖子跳转/链接复制异常 - 修复：动态详情页的堆叠图片被意外展开 - 修复：数码设备详情页切换分类后退出再进入无限加载 - 修复：部分元素间距过大 - 修复：发图片/表情异常、表情显示异常、表情分类错误，删除多余已失效表情 - 修复：评论置顶/删除评论/删除动态等功能 - 修复：评论置顶/取消置顶反复重排序/状态更新不及时 - 其他bug修复 - 更多无缝动画\n\n\n### 📦 安装包下载与加速镜像\n- **直接下载（指定版本）**：[`Swift-C001APK-v2.5.2-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.5.2/Swift-C001APK-v2.5.2-unsigned.ipa)\n- **直接下载（固定文件名）**：[`Swift-C001APK-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.5.2/Swift-C001APK-unsigned.ipa)\n- **🚀 GitHub 代理加速下载（ghproxy）**：[`Swift-C001APK-unsigned.ipa`](https://gh-proxy.org/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.5.2/Swift-C001APK-unsigned.ipa)\n\n### 🔧 安装方式\n- **AltStore / SideStore / Sideloadly / 轻松签（ESign）**：导入 `.ipa` 并使用个人 Apple ID 或企业证书签名安装。\n- **导入[自定义源](https://gh-proxy.org/https://raw.githubusercontent.com/AsrielXuwu/swift-c001apk/main/apps.json)**\n\n\n**Full Changelog**: https://github.com/AsrielXuwu/swift-c001apk/compare/v2.3.1...v2.5.2",
-          "downloadURL": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.5.2/Swift-C001APK-v2.5.2-unsigned.ipa",
-          "size": 10450528,
+          "version": "3.0.0",
+          "date": "2026-12-22T02:08:57Z",
+          "localizedDescription": "## Swift C001APK（S001）v3.0.0\n\n> **iOS 端最好的酷安第三方客户端，没有之一**\n\n### 🏷️ 版本与提交信息\n- **Tag 版本**：`v3.0.0`\n- **Commit**：`821b06f` — v3.0.0 - 现已可发布几乎所有类型的动态 - 话题/数码设备/应用/看看号等详情页可直接发布动态 - 调整分类滚轮/提示线的触控范围，增加分类滚轮/提示线默认收起不自动展开的选项，可调节提示线上下高度 - 优化发布动态按钮，新增收起/展开键盘按钮 - 优化动态中可跳转内容触发范围 - 修复应用详情页评论不加载的问题 - 优化发动态/评论/转发等弹窗中按钮的强调色\n\n\n### 📦 安装包下载与加速镜像\n- **直接下载（指定版本）**：[`Swift-C001APK-v3.0.0-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v3.0.0/Swift-C001APK-v3.0.0-unsigned.ipa)\n- **直接下载（固定文件名）**：[`Swift-C001APK-unsigned.ipa`](https://github.com/AsrielXuwu/swift-c001apk/releases/download/v3.0.0/Swift-C001APK-unsigned.ipa)\n- **🚀 GitHub 代理加速下载（ghproxy）**：[`Swift-C001APK-unsigned.ipa`](https://gh-proxy.org/https://github.com/AsrielXuwu/swift-c001apk/releases/download/v3.0.0/Swift-C001APK-unsigned.ipa)\n\n### 🔧 安装方式\n- **AltStore / SideStore / Sideloadly / 轻松签（ESign）**：导入 `.ipa` 并使用个人 Apple ID 或企业证书签名安装。\n- **导入[自定义源](https://gh-proxy.org/https://raw.githubusercontent.com/AsrielXuwu/swift-c001apk/main/apps.json)**\n\n\n**Full Changelog**: https://github.com/AsrielXuwu/swift-c001apk/compare/v2.5.2...v3.0.0",
+          "downloadURL": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v3.0.0/Swift-C001APK-v3.0.0-unsigned.ipa",
+          "size": 11329022,
           "minOSVersion": "26.0"
         }
       ]
@@ -3479,11 +3453,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.7.1",
-          "date": "2026-12-10T10:02:06Z",
-          "localizedDescription": "**备份加密，扫描提速，界面体验升级**\n\n- 备份默认加密，支持恢复密码、带密码导出和加密 Wi-Fi 迁移。\n- 优化应用扫描、大文件浏览与文件搜索速度。\n- 设置页重新分组，更新备份时间线、详情页及备份恢复进度界面，修复多处问题。\n\n感谢伙伴 @JoiHouse（钟意小屋）对本次功能开发、界面优化与问题修复的贡献！\n\n**升级提示**\n\n升级后请勿降回 0.7.0；Wi-Fi 迁移需要两台设备均为 0.7.1 或更高版本。请妥善保存恢复密码和导出密码，删除 App 会同时删除本机备份。\n\n**安装**\n\n0.7.1（构建 10），ldid 签名。重签安装时，请为主 App 和分享扩展保留 App Group `group.mumu.wqmanager`。\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.7.1.ipa` | 0.7.1 (build 10)，ldid 签名，`mumu.pduola.WQManager` |\n| `WQManager-0.7.1.ipa.sha256` | SHA-256 |\n| `WQManager-0.7.1-dSYM.zip` | 调试符号 |\n\n```\n30d7df06d6ed6f0270fd9fda59fc52395df2d73ecaa62aa88926066d9b374e63  WQManager-0.7.1.ipa\n```",
-          "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.7.1/WQManager-0.7.1.ipa",
-          "size": 1725248,
+          "version": "0.7.2",
+          "date": "2026-12-22T04:30:47Z",
+          "localizedDescription": "**空间透镜移动与复制、崩溃记录、备份变化提示，HDManager 支持 LiveContainer 访客环境**\n\n- WQManager 与 HDManager 同步升级到 0.7.2：新增「移动到…」「复制到…」、意外退出后的崩溃报告、备份期间文件持续变化提示。\n- 修复扫描失败、项目受限和保留旧索引时的原因说明；开启「减弱动态效果」时进度提示不再被灵动岛遮挡。\n- HDManager 修复 LiveContainer 访客环境下的访问与 App 枚举：hotd0g 连接失败时在未修补系统上回落到 worse_query，解析真实 App Group 目录；直接列 App 容器失败后继续标准枚举，并在扫描诊断中记录失败原因。\n\n**安装**\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.7.2.ipa` | WQManager 0.7.2（构建 11），ldid 签名，`mumu.pduola.WQManager`，App Group `group.mumu.wqmanager` |\n| `WQManager-0.7.2.ipa.sha256` | WQManager SHA-256 |\n| `WQManager-0.7.2-dSYM.zip` | WQManager 调试符号 |\n| `HDmanager-0.7.2.ipa` | HDManager 0.7.2（构建 13），ldid 签名（Team `7CWD652HZ9`），`mumu.pduola.HDManager`，App Group `group.mumu.wqmanager.hotd0g` |\n| `HDmanager-0.7.2.ipa.sha256` | HDManager SHA-256 |\n| `HDmanager-0.7.2-dSYM.zip` | HDManager 调试符号 |\n\n```\ndf15fd5bbc556e5c44e2f772e489532a4fd4675150a6d1abebdc7d2e273e8eb7  WQManager-0.7.2.ipa\n7ba8e79392afe786cddc45843f6172e45da3f2d1f065f3c15bcf7e7afe0afa81  HDmanager-0.7.2.ipa\n```\n\n**升级提示**\n\n本次不更改备份格式或历史存储目录。升级前请另存重要备份，并确保能找到加密备份的恢复密码。HDManager 与 WQManager 共享备份格式，但保留各自的存储与发布记录。",
+          "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.7.2/HDmanager-0.7.2.ipa",
+          "size": 1852373,
           "minOSVersion": "26.0"
         }
       ]
@@ -3554,12 +3528,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "21.50.4",
-          "buildVersion": "21.50.4",
-          "date": "2026-12-13T21:42:38Z",
-          "localizedDescription": "### Latest Release, ENJOY!!\r\n> [!NOTE]\r\n> - 📺Full 4KHDR support.\r\n> - 📦Downloads working partially. depending on hardware codecs. \r\n> - 🫧 Liquid Glass and iPhone Duo support.\r\n> \r\n> - - -\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTweaks` `YouSpeed` `YouMute` `YouLoop` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTLowContrastMode` \r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)`\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.\r\n> - Live videos do not work.",
-          "downloadURL": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youproextra-ipa3/YouProExtra_21.50.4_1.3.4.ipa",
-          "size": 138099901,
+          "version": "21.51.1",
+          "buildVersion": "21.51.1",
+          "date": "2026-12-21T19:25:11Z",
+          "localizedDescription": "### Latest Release, ENJOY!!\r\n> [!NOTE]\r\n> - 📺Full 4KHDR support.\r\n> - 📦Downloads working partially. depending on hardware codecs. \r\n> - 🫧 Liquid Glass and iPhone Duo support.\r\n> \r\n> - - -\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTUHD` `YTweaks` `YouSpeed` `YouMute` `YouLoop` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTLowContrastMode` \r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)`\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.\r\n> - Live videos do not work.",
+          "downloadURL": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youproextra-ipa3/YouProExtra_21.51.1_1.3.4.ipa",
+          "size": 139324719,
           "minOSVersion": "16.0"
         }
       ]
@@ -3668,6 +3642,171 @@
   ],
   "news": [
     {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.2.9 · 22 Dec 2026",
+      "identifier": "APP-release-3.2.9",
+      "caption": "APP 3.2.9 is available.",
+      "date": "2026-12-22T04:48:11Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.2.9"
+    },
+    {
+      "appID": "mumu.pduola.WQManager",
+      "title": "WQManager 0.7.2 · 22 Dec 2026",
+      "identifier": "WQManager-release-v0.7.2",
+      "caption": "WQManager 0.7.2 is available.",
+      "date": "2026-12-22T04:30:47Z",
+      "tintColor": "#242529",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQManager/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/hseons/WQManager/releases/tag/v0.7.2"
+    },
+    {
+      "appID": "com.zhosix.glass",
+      "title": "LiquidGlassHelper 1.0.6 · 22 Dec 2026",
+      "identifier": "LiquidGlassHelper-release-v1.0.6",
+      "caption": "LiquidGlassHelper 1.0.6 is available.",
+      "date": "2026-12-22T03:49:57Z",
+      "tintColor": "#A0C0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiquidGlassHelper/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/zhosix/LiquidGlassHelper/releases/tag/v1.0.6"
+    },
+    {
+      "appID": "org.eu.eslzzyl.Pixiv-SwiftUI",
+      "title": "Pixiv-SwiftUI 0.17.2 · 22 Dec 2026",
+      "identifier": "Pixiv-SwiftUI-release-v0.17.2",
+      "caption": "Pixiv-SwiftUI 0.17.2 is available.",
+      "date": "2026-12-22T03:33:47Z",
+      "tintColor": "#13A1FD",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pixiv-SwiftUI/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/tag/v0.17.2"
+    },
+    {
+      "appID": "org.moviepilot.app",
+      "title": "MoviePilot 2.1.5 · 22 Dec 2026",
+      "identifier": "MoviePilot-release-v2.1.5",
+      "caption": "MoviePilot 2.1.5 is available.",
+      "date": "2026-12-22T02:16:07Z",
+      "tintColor": "#8844F6",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.5"
+    },
+    {
+      "appID": "app.asxw.s001.ios",
+      "title": "Swift C001APK 3.0.0 · 22 Dec 2026",
+      "identifier": "Swift C001APK-release-v3.0.0",
+      "caption": "Swift C001APK 3.0.0 is available.",
+      "date": "2026-12-22T02:08:57Z",
+      "tintColor": "#0FC060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v3.0.0"
+    },
+    {
+      "appID": "wiki.qaq.GhostRemote",
+      "title": "Ghost Remote 1.7.4 · 22 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.7.4-465",
+      "caption": "Ghost Remote 1.7.4 is available.",
+      "date": "2026-12-22T01:39:55Z",
+      "tintColor": "#009051",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.4-465"
+    },
+    {
+      "appID": "dev.melee.melee-pc.KMT3995P5V",
+      "title": "Melee-PC 0.5.0 · 21 Dec 2026",
+      "identifier": "Melee-PC-release-v0.5.0",
+      "caption": "Melee-PC 0.5.0 is available.",
+      "date": "2026-12-21T22:39:21Z",
+      "tintColor": "#F08040",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Melee-PC/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/999sian/melee-pc/releases/tag/v0.5.0"
+    },
+    {
+      "appID": "io.github.emupc.EmuPC",
+      "title": "EmuPC 2.1.3 · 21 Dec 2026",
+      "identifier": "EmuPC-release-v2.1.3",
+      "caption": "EmuPC 2.1.3 is available.",
+      "date": "2026-12-21T22:14:05Z",
+      "tintColor": "#AF52DE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.3"
+    },
+    {
+      "appID": "com.antunes.app",
+      "title": "Antunes 4.7 · 21 Dec 2026",
+      "identifier": "Antunes-release-4.7",
+      "caption": "Antunes 4.7 is available.",
+      "date": "2026-12-21T20:16:06Z",
+      "tintColor": "#222222",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.7"
+    },
+    {
+      "appID": "com.google.ios.youtube",
+      "title": "YouProEXTRA 21.51.1 · 21 Dec 2026",
+      "identifier": "YouProEXTRA-release-youproextra-ipa3",
+      "caption": "YouProEXTRA 21.51.1 is available.",
+      "date": "2026-12-21T19:25:11Z",
+      "tintColor": "#F02030",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/YouProEXTRA/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa3"
+    },
+    {
+      "appID": "com.dtl21.Recon-Bolt",
+      "title": "Recon Bolt Revived 2.6.1 · 21 Dec 2026",
+      "identifier": "Recon Bolt Revived-release-v2.6.1",
+      "caption": "Recon Bolt Revived 2.6.1 is available.",
+      "date": "2026-12-21T18:52:53Z",
+      "tintColor": "#1D8BFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.6.1"
+    },
+    {
+      "appID": "dev.margbug.mydouyin.ios",
+      "title": "MyDouyin 0.4.11 · 21 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.11",
+      "caption": "MyDouyin 0.4.11 is available.",
+      "date": "2026-12-21T18:13:14Z",
+      "tintColor": "#25F4EE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.11"
+    },
+    {
+      "appID": "me.rrmm.hongguo",
+      "title": "GuoDuo 2.0 · 21 Dec 2026",
+      "identifier": "GuoDuo-release-v2.0",
+      "caption": "GuoDuo 2.0 is available.",
+      "date": "2026-12-21T16:10:10Z",
+      "tintColor": "#EE3B45",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v2.0"
+    },
+    {
+      "appID": "com.linkpass.kazumi",
+      "title": "Kazumi-Swift 3.2.1 · 21 Dec 2026",
+      "identifier": "Kazumi-Swift-release-v3.2.1",
+      "caption": "Kazumi-Swift 3.2.1 is available.",
+      "date": "2026-12-21T16:04:47Z",
+      "tintColor": "#45A992",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi-Swift/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.2.1"
+    },
+    {
       "appID": "me.rrmm.douduo",
       "title": "DouDuo 3.1.1 · 21 Dec 2026",
       "identifier": "DouDuo-release-v3.1.1",
@@ -3712,50 +3851,6 @@
       "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.30.2+158-gbb724577137e"
     },
     {
-      "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.9 · 21 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.9",
-      "caption": "MyDouyin 0.4.9 is available.",
-      "date": "2026-12-21T10:41:26Z",
-      "tintColor": "#25F4EE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.9"
-    },
-    {
-      "appID": "com.antunes.app",
-      "title": "Antunes 4.6 · 21 Dec 2026",
-      "identifier": "Antunes-release-4.6",
-      "caption": "Antunes 4.6 is available.",
-      "date": "2026-12-21T08:00:52Z",
-      "tintColor": "#222222",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.6"
-    },
-    {
-      "appID": "com.pxx917144686.App",
-      "title": "APP 3.2.7 · 21 Dec 2026",
-      "identifier": "APP-release-3.2.7",
-      "caption": "APP 3.2.7 is available.",
-      "date": "2026-12-21T03:26:03Z",
-      "tintColor": "#50B080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pxx917144686/APP/releases/tag/3.2.7"
-    },
-    {
-      "appID": "org.eu.eslzzyl.Pixiv-SwiftUI",
-      "title": "Pixiv-SwiftUI 0.17.1 · 21 Dec 2026",
-      "identifier": "Pixiv-SwiftUI-release-v0.17.1",
-      "caption": "Pixiv-SwiftUI 0.17.1 is available.",
-      "date": "2026-12-21T02:55:32Z",
-      "tintColor": "#13A1FD",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pixiv-SwiftUI/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/tag/v0.17.1"
-    },
-    {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
       "title": "CarWithin 1.2.2 · 21 Dec 2026",
       "identifier": "CarWithin-release-v1.2.2",
@@ -3765,17 +3860,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
       "notify": true,
       "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.2.2"
-    },
-    {
-      "appID": "io.github.emupc.EmuPC",
-      "title": "EmuPC 2.1.2 · 20 Dec 2026",
-      "identifier": "EmuPC-release-v2.1.2",
-      "caption": "EmuPC 2.1.2 is available.",
-      "date": "2026-12-20T20:21:27Z",
-      "tintColor": "#AF52DE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.2"
     },
     {
       "appID": "com.local.STV",
@@ -3888,17 +3972,6 @@
       "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4+0"
     },
     {
-      "appID": "com.zhosix.glass",
-      "title": "LiquidGlassHelper 1.0.5 · 19 Dec 2026",
-      "identifier": "LiquidGlassHelper-release-v1.0.5",
-      "caption": "LiquidGlassHelper 1.0.5 is available.",
-      "date": "2026-12-19T18:29:14Z",
-      "tintColor": "#A0C0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiquidGlassHelper/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/zhosix/LiquidGlassHelper/releases/tag/v1.0.5"
-    },
-    {
       "appID": "app.anich",
       "title": "AniCh 1.5.32 · 19 Dec 2026",
       "identifier": "AniCh-release-1.5.32",
@@ -3908,17 +3981,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/news.webp",
       "notify": true,
       "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.32"
-    },
-    {
-      "appID": "com.thebcd69.bcd",
-      "title": "BCD 0.1.1023 · 19 Dec 2026",
-      "identifier": "BCD-release-v0.1.1023",
-      "caption": "BCD 0.1.1023 is available.",
-      "date": "2026-12-19T12:40:38Z",
-      "tintColor": "#90D0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1023"
     },
     {
       "appID": "opensource.pikapika",
@@ -3998,17 +4060,6 @@
       "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v3.0.1"
     },
     {
-      "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 1.3.2 · 18 Dec 2026",
-      "identifier": "GuoDuo-release-v1.3.2",
-      "caption": "GuoDuo 1.3.2 is available.",
-      "date": "2026-12-18T06:19:07Z",
-      "tintColor": "#EE3B45",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.3.2"
-    },
-    {
       "appID": "com.github.cyrilpeng.veneranext",
       "title": "VeneraNext 1.20.2 · 18 Dec 2026",
       "identifier": "VeneraNext-release-v1.20.2",
@@ -4086,17 +4137,6 @@
       "url": "https://github.com/verback2308/Opaline/releases/tag/1.13.0"
     },
     {
-      "appID": "org.moviepilot.app",
-      "title": "MoviePilot 2.1.4 · 17 Dec 2026",
-      "identifier": "MoviePilot-release-v2.1.4",
-      "caption": "MoviePilot 2.1.4 is available.",
-      "date": "2026-12-17T05:52:12Z",
-      "tintColor": "#8844F6",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.4"
-    },
-    {
       "appID": "com.mori.downloader",
       "title": "Mori 4.9.0 · 16 Dec 2026",
       "identifier": "Mori-release-v4.9.0",
@@ -4106,17 +4146,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mori/images/news.webp",
       "notify": true,
       "url": "https://github.com/coflyn/Mori/releases/tag/v4.9.0"
-    },
-    {
-      "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.7.3 · 16 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.3-464",
-      "caption": "Ghost Remote 1.7.3 is available.",
-      "date": "2026-12-16T19:00:49Z",
-      "tintColor": "#009051",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.3-464"
     },
     {
       "appID": "com.ooiua.hongguo.ios",
@@ -4139,17 +4168,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZhihuMinusMinus/images/news.webp",
       "notify": true,
       "url": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.3"
-    },
-    {
-      "appID": "com.linkpass.kazumi",
-      "title": "Kazumi-Swift 3.2.0 · 16 Dec 2026",
-      "identifier": "Kazumi-Swift-release-v3.2.0",
-      "caption": "Kazumi-Swift 3.2.0 is available.",
-      "date": "2026-12-16T09:38:22Z",
-      "tintColor": "#45A992",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi-Swift/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.2.0"
     },
     {
       "appID": "com.liuliuya.PiliNative",
@@ -4262,17 +4280,6 @@
       "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.8"
     },
     {
-      "appID": "com.dtl21.Recon-Bolt",
-      "title": "Recon Bolt Revived 2.6 · 15 Dec 2026",
-      "identifier": "Recon Bolt Revived-release-v2.6",
-      "caption": "Recon Bolt Revived 2.6 is available.",
-      "date": "2026-12-15T00:56:58Z",
-      "tintColor": "#1D8BFF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.6"
-    },
-    {
       "appID": "com.imxieyi.andarium",
       "title": "Andarium 1.3 · 15 Dec 2026",
       "identifier": "Andarium-release-andarium-1.3",
@@ -4315,17 +4322,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Apollo-Reborn/images/news.webp",
       "notify": true,
       "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.1"
-    },
-    {
-      "appID": "com.google.ios.youtube",
-      "title": "YouProEXTRA 21.50.4 · 13 Dec 2026",
-      "identifier": "YouProEXTRA-release-youproextra-ipa3",
-      "caption": "YouProEXTRA 21.50.4 is available.",
-      "date": "2026-12-13T21:42:38Z",
-      "tintColor": "#F02030",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/YouProEXTRA/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa3"
     },
     {
       "appID": "io.nekohasekai.screensharing",
@@ -4383,17 +4379,6 @@
       "url": "https://github.com/AniBakaBaka/AniBaka/releases/tag/5.3.0+261211"
     },
     {
-      "appID": "app.asxw.s001.ios",
-      "title": "Swift C001APK 2.5.2 · 12 Dec 2026",
-      "identifier": "Swift C001APK-release-v2.5.2",
-      "caption": "Swift C001APK 2.5.2 is available.",
-      "date": "2026-12-12T09:51:33Z",
-      "tintColor": "#0FC060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swift-C001APK/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v2.5.2"
-    },
-    {
       "appID": "sb.moe.kumone-ios",
       "title": "Kumone 0.4.2 · 12 Dec 2026",
       "identifier": "Kumone-release-v0.4.2",
@@ -4436,17 +4421,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iReloc/images/news.webp",
       "notify": true,
       "url": "https://github.com/copymuse/iReloc/releases/tag/1.1.0"
-    },
-    {
-      "appID": "mumu.pduola.WQManager",
-      "title": "WQManager 0.7.1 · 10 Dec 2026",
-      "identifier": "WQManager-release-v0.7.1",
-      "caption": "WQManager 0.7.1 is available.",
-      "date": "2026-12-10T10:02:06Z",
-      "tintColor": "#242529",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQManager/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/hseons/WQManager/releases/tag/v0.7.1"
     },
     {
       "appID": "com.llayerlinux.LSX4RuntimeProbe",
@@ -5019,17 +4993,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/SideStore/images/news.webp",
       "notify": true,
       "url": "https://github.com/SideStore/SideStore/releases/tag/nightly"
-    },
-    {
-      "appID": "dev.melee.melee-pc.KMT3995P5V",
-      "title": "Melee-PC 0.4.2 · 21 Oct 2026",
-      "identifier": "Melee-PC-release-v0.4.2",
-      "caption": "Melee-PC 0.4.2 is available.",
-      "date": "2026-10-21T00:08:51Z",
-      "tintColor": "#F08040",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Melee-PC/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/999sian/melee-pc/releases/tag/v0.4.2"
     },
     {
       "appID": "com.sean.roamcontrol",
