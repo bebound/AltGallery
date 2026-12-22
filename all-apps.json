@@ -273,11 +273,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "4.7",
-          "date": "2026-12-21T20:16:06Z",
-          "localizedDescription": "Antunes 4.7 正式发布。本次更新如下：\n\n## 一、新增与升级\n\n1. **推荐页单曲长按菜单**：支持长按呼出操作菜单。\n2. **本地聚合歌单移除单曲**：支持长按移除单曲并保留本地下载文件。\n3. **歌手与专辑统一入口**：双端两套播放器的歌手与专辑合并为整体点击区，展开分段列表（上方按顺序列出「前往歌手」，下方「专辑」）。\n4. **无损 / Hi-Res 实时音效**：iOS 端 FLAC 现已支持全部音效预设与 10 段自定义均衡器。\n5. **全新设置页**：重构分类层级并优化滚动性能；支持搜索直达定位；将「播放器与歌单风格」移至「底栏与板块」下方；「“我的”页玻璃」更名为「全局玻璃以及壁纸」；完善「板块管理」与「播放与音质」说明。\n\n## 二、优化与修复\n\n6. **双播放器横屏单排**：横屏宽屏下改为单排对称排列（左共同播放、右板块按钮、中间主副均分）并收窄底部避让。\n7. **竖式底栏穿透收起**：展开时移除一次保护，点击或滑动外部直接收起并执行底层操作。\n8. **横屏播放器优化**：右上角选中高亮改为同心圆形；歌词居右时右侧两排胶囊移至右半屏左侧；胶囊新增液态玻璃按压放大；顶部下拉退出热区扩至两栏歌词高度且不遮挡点击。\n9. **自建玻璃统一**：统一单曲菜单、评论区、待播清单及播放器右上角菜单磨砂样式，提升可读性。\n10. **底栏深浅色同步**：原生底栏外观随主题实时同步。\n11. **混音与音效修复**：修复自动混音与音效同开卡死，以及无损歌曲音效页一直显示“正在准备”的问题。\n12. **歌词滚动闪烁修复**：修复 Apple Music 歌词手动浏览时控制栏与遮罩反复闪现。\n13. **低系统显示修复（iOS 26 以下）**：修复退出播放器主页局部黑屏及冷启动左上角展开异常。\n14. **歌词字体修复**：修复重复导入歌词字体可能失败的问题。\n15. **功能精简**：iOS 端下线视频壁纸（图片壁纸与 Android 端保留）；移除日文歌词读音设置项。\n\n## 致歉\n\n抱歉，本次4.7版本因稳定性考量对 4.6 的部分内容做了调整：\n\n1. **iOS 视频壁纸**：转场与切页存在缩放露边及稳定性问题，暂先下线（图片壁纸与 Android 端保留）。\n2. **全屏右滑退出改版**：部分系统存在手势冲突与边缘异常，已回退至更稳妥方案。\n3. **日文歌词读音**：为精简设置项已移除。\n\n待有更稳定方案后会再考虑带回，感谢理解与支持！\n\n## 下载\n\n| 平台 | 安装包 | 版本 | 要求 |\n| --- | --- | --- | --- |\n| Android | `Antunes-4.7.apk` | 4.7（versionCode 47） | Android 10（API 29）及以上 |\n| iOS | `Antunes-4.7.ipa` | 4.7（Build 64） | iOS 17 及以上，需自签名安装 |\n\n源码与安装包同在 `4.7` 分支，上一个发布分支是 `4.6`。",
-          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/4.7/Antunes-4.7.ipa",
-          "size": 12647776,
+          "version": "4.8",
+          "date": "2026-12-22T16:18:33Z",
+          "localizedDescription": "Antunes 4.8 正式发布。本次更新如下：\n\n## 一、新增\n\n1. **分主题、分方向图片壁纸**：支持分别设置竖屏浅色、竖屏深色、横屏浅色、横屏深色壁纸；未设置时自动沿用同方向另一主题或通用壁纸。\n2. **本地壁纸库**：最多可保存 20 张图片，支持缩略图管理、一键应用到指定主题 / 方向壁纸及删除；Android 端支持相册多选导入。\n3. **精选与搜索平台联动**：精选页、搜索平台切换、热门搜索标签及聚合搜索范围，均跟随「推荐页板块」的平台开关与排序。\n4. **酷狗音乐收藏专辑**：支持收藏专辑，并将收藏专辑与歌单正确分离，修复自建与收藏歌单归属错位问题。\n\n## 二、优化与修复\n\n5. **QQ 音乐搜索**：未登录时也可使用公开搜索，并自动补全单曲缺失的时长与专辑信息。\n6. **横屏播放器退出体验**：下拉退出时，顶部平滑呈现与屏幕贴合的圆角过渡。\n7. **iOS 26 主题同步**：优化深浅色主题同步与自建玻璃配色，修复底栏及播放器按钮在深浅色切换下配色不一致的问题。\n8. **设置页修复**：修复 iOS 设置页导航转场闪烁，以及 iOS 16 下自动混音设置页排版异常的问题。\n\n## 下载\n\n| 平台 | 安装包 | 版本 | 要求 |\n| --- | --- | --- | --- |\n| Android | `Antunes-4.8.apk` | 4.8（versionCode 48） | Android 10（API 29）及以上 |\n| iOS | `Antunes-4.8.ipa` | 4.8（Build 65） | iOS 17 及以上，需自签名安装 |\n\n源码与安装包同在 `4.8` 分支，上一个发布分支是 `4.7`。",
+          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/4.8/Antunes-4.8.ipa",
+          "size": 12722291,
           "minOSVersion": "16.0"
         }
       ]
@@ -479,11 +479,11 @@
       "versions": [
         {
           "version": "1.3.4",
-          "buildVersion": "0",
-          "date": "2026-12-20T03:23:21Z",
-          "localizedDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观与显示 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\r\n>\r\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐与过滤 → 推荐来源」选择 **App 推荐**。\r\n\r\n**BiliSail 1.3.4+0 · 设置改版、游客推荐与移动端播放 ⛵**\r\n\r\n本次汇总自 1.3.3+9 以来的更新。设置页新增分类目录，首页、热门、精选和直播可独立启用游客推荐。Android 和 iOS 支持通话中手动静音续播，并可选择与其他应用同时播放。\r\n\r\n**⚙️ 设置与宽屏布局**\r\n\r\n- **设置页改版** 设置按「界面与浏览」「视频与直播」「系统与工具」分组。宽屏并排显示目录和详情，窄屏点开分类后可返回目录。画质与声音、播放界面与手势各有独立入口，原有偏好继续生效。\r\n- **宽屏标签对齐** 首页、动态、直播、搜索结果等页面的分类标签默认靠左，可在「设置 → 导航与布局 → 宽屏顶部标签栏布局」切换为「居中」。「我的」页面将历史记录、稍后再看、收藏和下载标签放在个人资料下方，紧接对应内容。\r\n\r\n**🧭 推荐、直播与消息**\r\n\r\n- **游客推荐** 在「设置 → 推荐与过滤 → 使用游客身份获取推荐」中，可分别切换「首页推荐」「综合热门」「精选与上下滑」和「直播推荐」。四项默认关闭，切换后对应列表从首批重新加载。已登录账号仍可正常互动，综合热门的开关只作用于主列表。\r\n- **直播分区** 宽屏展开直播推荐的分区后，可直接从分组列表选择子分区。展开前后，首行标签与右侧按钮保持对齐。\r\n- **消息未读提醒** 切回已打开的消息页时，会同步头像入口查到的新未读角标。私信列表可更新新会话及未读状态，同时保留已加载的会话和草稿，避免重复发送旧聊天的已读回执。\r\n\r\n**🎬 播放与小窗**\r\n\r\n- **通话中继续观看** Android 和 iOS 上，通话暂停视频或直播后，可以在播放器或支持的媒体控件上手动继续。音频仍被占用时，可静音观看，通话结束后在播放器里点「恢复声音」。直播若暂停较久或已经断流，会先确认房间仍在播，再按原画质和线路偏好重连。[反馈 #250](https://github.com/CKopoer/BiliSail/issues/250)\r\n- **与其他应用同时播放** Android 和 iOS 可在「设置 → 播放与进度」开启「允许与其他应用同时播放」，默认关闭。能否同时出声取决于系统和其他应用，来电时仍会暂停。\r\n- **桌面迷你窗** 沿用普通播放器的「点击」或「动态」控件交互设置，进入和还原迷你窗时保留控件的显示状态。鼠标悬停在控件上时，控件保持可见。\r\n- **iOS 全屏状态栏** 修复进入全屏、旋转或回到前台时，系统时间、电量和信号可能盖住播放器顶部控件的问题。\r\n\r\n完整更新范围：[v1.3.3+9 → v1.3.4+0](https://github.com/CKopoer/BiliSail/compare/v1.3.3%2B9...03442fa662f846993c4dfa1b5a350dc88ea411e5)\r\n\r\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\r\n\r\n**📦 构建与安装说明**\r\n\r\n- 源码提交：03442fa662f846993c4dfa1b5a350dc88ea411e5\r\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/50574040328) 中所列的来源构建产物。\r\n- BiliSail-1.3.4+0-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\r\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\r\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\r\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\r\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\r\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.4+0-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\r\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
-          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4%2B0/BiliSail-1.3.4%2B0-ios-arm64-unsigned.ipa",
-          "size": 49005560,
+          "buildVersion": "1",
+          "date": "2026-12-22T14:19:33Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观与显示 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐与过滤 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.4+1 · 一键三连、推荐反馈与播放手势 ⛵**\n\n本次汇总自 1.3.4+0 以来的更新。普通视频和精选新增一键三连与「不感兴趣」，播放器支持自定义双击动作。精选预加载、桌面标签切换和消息未读提醒也有改进。\n\n**✨ 视频互动与推荐**\n\n- **一键三连** 在普通视频和精选中，长按点赞按钮或点赞快捷键（默认 `Q`），等进度环走完即可提交点赞、投币和收藏。提前松开可以取消，也可在「更多 → 一键三连」中确认操作。若只完成其中几项，会提示尚未完成的项目。\n- **不感兴趣** 在普通视频、精选和上下滑播放中，可从「更多 → 不感兴趣」选择反馈原因。精选和上下滑会在反馈成功后移除当前视频，优先播放下一条。普通视频详情会继续播放，可在同一菜单中撤销本次反馈。\n- **楼中楼排序** 从评论区打开回复详情时默认按「最热」显示，可在详情内切换到「最新」。主评论区保留自己的排序。\n\n**🎬 播放与手势**\n\n- **双击画面可自定义** 在「设置 → 播放界面与手势 → 画面控件」或「播放器设置 → 播放」中，可选择「播放／暂停」或「切换全屏」。Windows、macOS 和 Linux 默认切换全屏，Android 和 iOS 默认播放／暂停。鼠标、触屏和触控笔共用该设置。双击设为播放／暂停时，单击画面负责显示或隐藏控件。\n- **精选预加载换线** 相邻视频因网络错误打不开首选线路时，有可用备线便尝试一次。备线预加载成功且播放设置仍匹配时，滑到该视频可直接接续已经准备好的画面。\n- **精选菜单与移动端全屏** 打开精选互动栏的「更多」菜单时，已显示的播放控件会保持可见。移动端全屏倍速提示会避开刘海和系统状态栏，显示控件时排在顶部控件下方。\n\n**💬 消息与桌面标签**\n\n- **助手会话与未读提醒** 私信列表现在显示创作助手、社区中心等助手会话，并支持查看消息。仅使用 Web 登录凭据时，私信列表和助手菜单也会按消息类型显示未读红点或数字。\n- **桌面标签切换** 开启鼠标双击关闭标签后，第一次点击就能切到该页，双击仍可关闭标签。\n\n完整更新范围：[v1.3.4+0 → v1.3.4+1](https://github.com/CKopoer/BiliSail/compare/v1.3.4%2B0...623a830c6431ffec4f0975f117ee402a044cc69a)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：623a830c6431ffec4f0975f117ee402a044cc69a\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/51073535488) 中所列的来源构建产物。\n- BiliSail-1.3.4+1-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.4+1-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4%2B1/BiliSail-1.3.4%2B1-ios-arm64-unsigned.ipa",
+          "size": 49021933,
           "minOSVersion": "15.0"
         }
       ]
@@ -1202,11 +1202,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.2.0",
-          "date": "2026-12-22T13:32:33Z",
-          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.0/CHANGELOG_ZH-CN.md)\n\nBuild `12222100`.\n\n### Added\n\n- Device support extended to iOS 26.0 – 27.4 beta.\n- Sandbox Token (blobswap) support: import external tokens, or use the activation helper to grant and copy transferable tokens for other Bundle IDs.\n\n### Changed\n\n- MobileGestalt token route rebuilt on top of splork (a fork of hotd0g),\n  using an ordinary signed App Group — no private entitlements required.",
-          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.0/GestaltX_1.2.0.ipa",
-          "size": 7135513,
+          "version": "1.2.4",
+          "date": "2026-12-22T17:32:00Z",
+          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.4/CHANGELOG_ZH-CN.md)\n\nBuild `12230121`.\n\n### Fixed\n\n- Fixed MobileGestalt token acquisition failing on iOS 27.3.1 after the App Group container path switches to another UUID.\n- Improved LiveContainer handling: safely supports an additional empty App Group on iOS 27.3+ while active and protected containers remain blocked.\n- Removed the ineffective legacy fallback after iOS 27.3+ race failures.",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa",
+          "size": 7142403,
           "minOSVersion": "26.0"
         }
       ]
@@ -2236,11 +2236,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.11",
-          "date": "2026-12-21T18:13:14Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.11-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.11-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **iOS / iPadOS 最低系统版本下探支持 15.0+（含 TrollStore 与 iPadOS 16）及全端冷启动提速** 将 iOS 端与 Go 核心静态库的最低部署目标从 iOS 17.0 全面下探至 **iOS / iPadOS 15.0+**，补齐 `UnfairLock`、动态深浅色特征监听与弹窗高度等系统兼容垫片并消除全部高版本硬符号依赖，解决 iOS 15.6 TrollStore 与 iPadOS 16.1 / 16.5 设备无法安装或打开即 `dyld` 秒退的问题（#1312 #1230 #1099）。消除沉浸模式冷启动闪白屏，并行化核心模式枚举、鉴权读取与本地快照首屏直出，大幅缩短启动与切模式等待；统一红果短剧在刷剧流与推荐网格下的左上角顶栏胶囊名称为「红果」；彻底移除移动端 10 张默认风景占位图，顶部切换面板与 iPad 侧栏将扩展插件独立拆分为与桌面端一致的「插件」四列图标网格。\n- **移动端知乎与 X（Twitter）官方像素级重制、全平台竖屏视频上滑收起舞台与 YouTube 加速** **知乎（MyZhihu `v0.1.3`）**：修正 `feed` 布局误入小说书架与翻页阅读器的问题，按知乎官方移动端重构白底单列问答流与回答详情页（补齐父问题回答总数、可展开问题描述与附图），并同步启用五层问答硬广与带货卖课软广屏蔽。**X（MyTwitter）与深色评论**：按官方移动端复刻推文时间线、四宫格媒体、引用推文与帖子详情回复流，合并转帖/喜欢统计行精简多余横线；修复深色模式下评论区黑底黑字不可读与顶栏重叠。**全平台竖屏长视频与 YouTube**：iOS 与 Android 手机端长视频播放器（B 站、YouTube、竖屏直播等）全面支持在竖屏/高比例画面下向上滑动「简介 / 评论」面板将视频舞台平滑收起至 `16:9` 以展开评论区阅读；修复 YouTube TVHTML5 首页与订阅流缺失频道真实头像的问题并扩大代理连接池提速封面加载。\n- **内置 Emby 四端闭环、微读书/番茄移动端插图修复与跨端高频遗留收口** **Emby（MyEmby `v0.1.0`）**：iOS、Android 手机与 Android TV 同步上线声明式插件设置面板、多音轨/外挂字幕切换与 Emby 自建媒体库直连播放（#1002）。**阅读器与 Android / TV 修复**：修复手机端微信读书（`v0.2.7`）长章节教程书翻页后半程插图被误判为行内小图丢弃的问题，修复番茄小说带图书籍因 `image/heic` 未向安卓 6–10 转码 JPEG 及图文混排剥图导致的无图问题（#1104）；Android TV 番茄阅读推荐页从正文返回不再自动刷走原列表，新增手动刷新按钮及发现/搜索页题材与评分筛选（#1308）；修复 Android 手机端 B 站图文动态点击打不开详情与评论（#1134）及左下角弹幕/横屏胶囊与右下角进度条未跟随叠加层透明度变暗的问题（#1032）。**iOS 细节收口**：补齐红果短剧单击显隐播控与底栏快捷操作（#1304）、聚合直播关注页真实开播/轮播/未开播状态与分组清理（#1111），以及红果多季追剧卡片折叠、观看状态与选集切季（#1110）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.11/mydouyin-ios-0.4.11-unsigned.ipa",
-          "size": 17107106,
+          "version": "0.4.12",
+          "date": "2026-12-22T17:15:35Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.12-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.12-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **安卓更新更稳：连不上 GitHub 也能下** 安卓手机和 TV 检查更新、下载会在 GitHub 与多个国内镜像之间自动切换，太慢或断开就换线路并从断点接着下。设置里可以选「更新线路」，手机失败时能打开下载页，电视会显示下载页二维码（#1200 #1317）；修复小米手机下载后无法安装更新（#1320）。**0.4.11 及更早的版本**请到官网下载页选国内线路覆盖安装一次，登录和设置都会保留。\n- **安卓离线下载重做** 一部剧一张卡，点开看每一集，可以按状态筛选、按时间、占用空间或剧名排序（#1383）。支持多选后一起取消、重试、删除或导出（#1382）。影视和红果的详情页、播放器选集里都能多选下载，已下载的会自动跳过（#1380）；修复备用线路集数不够时下成别的一集。\n- **安卓与 TV：收藏、收听和备份** 不用登录的「本地收藏」来到手机和 TV，影视、直播、短剧、各平台视频和电台都能收藏（#1195）。网络电台新增收听历史和收藏（#1321），B 站可以只听声音（#1357），X 推荐改成双列瀑布流、点开上下滑动（#1344），「继续观看」支持多选删除（#1344）。设置可以导出、导入，和电脑通用；登录会话单独加密导出；WebDAV 支持只同步设置（#758）。抖音可以在 App 内分享给好友。TV 直播新增可开关的弹幕侧栏（#1339），播放时上下键的作用可以自己选（#1316）。知乎信息流和问答详情重新设计（#1318）。\n- **iOS：抖音合集、私信与发现页** 评论面板新增「合集」标签，直接选集并连续播放（#1389）。抖音页可以看私信、回复文字、打开图片和分享的视频，有未读提示（#1386）。从视频进作者主页会定位到正在看的视频（#1390）。分享面板可以直接选抖音好友（#1340），搜索页和发现页腾出了更多空间（#1341 #1342），评论的回复加载更稳定，遇到验证也能在 App 内完成（#1325 #1328）。\n- **推荐、无痕与共同修复** 抖音新增「App 推荐」频道，用的是抖音 App 自己的推荐流，网页版推荐总是重复时可以换着刷（#1373）。无痕模式会隐藏影视和各平台页面里的观看记录，看小说也不再留下进度（#1151）。修复 B 站收藏混入观看历史（#1366）、私信里的视频无法播放（#1324）、番茄小说章节不更新（#1319）、播放进度偶尔倒退，以及多账号同步遗漏（#758）。MyEmby `v0.1.2` 的集数、类型和线路名称更清楚（#1351 #1352 #1353）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.12-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.12/mydouyin-ios-0.4.12-unsigned.ipa",
+          "size": 17582469,
           "minOSVersion": "17.0"
         }
       ]
@@ -2561,11 +2561,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.4.4",
-          "date": "2026-12-20T17:30:08Z",
-          "localizedDescription": "## 简体中文\n\n- 正式发布 Mac 测试版（实验性功能，可前往 GitHub Release 下载 DMG 安装包）\n- 优化水平滑动切换分栏时的手势隔离，避免误触底层卡片与按钮\n- 改进大屏与折叠屏展开态的自适应排版与页面切换体验\n- 优化特辑文章阅读排版，自动过滤页脚推广区块\n- 升级多端检查更新逻辑，按设备类型精准匹配对应安装包与更新记录\n\n### macOS（有限支持）\n- `PixAP-macOS.dmg` 目前处于实验性测试阶段，仅提供有限支持\n- 适配桌面端窗口缩放、菜单栏、键鼠看图/小说翻页与访达目录保存，后续将持续完善体验\n\n## English\n\n- Official Mac beta release (experimental — download the DMG from GitHub Releases)\n- Improved horizontal sub-tab swipe gesture isolation to prevent accidental touches on underlying cards and buttons\n- Refined adaptive layouts and transitions for wide screens and unfolded foldable displays\n- Improved Pixivision article formatting and automatically filtered promotional footer blocks\n- Upgraded multi-platform update checking to match device-specific packages and release history cleanly\n\n### macOS (Limited Support)\n- `PixAP-macOS.dmg` is currently in experimental beta with limited support\n- Includes desktop window resizing, menu bar integration, keyboard/mouse viewing and novel paging, and Finder folder saving, with ongoing improvements ahead",
-          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.4.4/PixAP-iOS.ipa",
-          "size": 17240268,
+          "version": "3.0.0",
+          "date": "2026-12-22T17:13:12Z",
+          "localizedDescription": "## 简体中文\n\n### 浏览体验的下一步\n\n- 全新导航结构，将插画、漫画、小说与画师整合至首页、榜单、动态、我的与搜索\n- 全站接入一镜到底缩放转场，支持左右边缘滑动与触顶下拉返回\n- 首页新增画师推荐，漫画与小说顶部新增「继续阅读」\n- 榜单支持按类型自定义显示项并拖拽排序\n- 动态整合关注新作与追更，顶部画师头像支持快速筛选\n- 收藏分为插画·漫画、小说与追更，支持本地标签筛选与排除，并可独立导入导出\n- 搜索页可直接切换作品类型，新增热搜标签与悬浮历史联想\n- 重整 AI 翻译设置，内置 20 个常见服务商，支持单独配置特定内容翻译\n- 统计页新增外置「显示特定内容」开关；原屏蔽评论功能暂时下线，后续重制回归\n\n### macOS 原生桌面端\n- 专为 macOS 26 原生重写，正式结束测试阶段\n- 支持瀑布流浏览、鼠标拖拽横滑、漫画气泡翻译与全屏看图\n- 新增桌面端小说阅读器，支持单栏、双栏、双语对照与自动翻译\n- 支持新窗口看图，两次点击侧边栏可回到对应首页\n\n## English\n\n### The Next Step in Browsing\n\n- Redesigned navigation uniting Illustrations, Manga, Novels, and Artists across Home, Rankings, Feed, Me, and Search\n- Added smooth zoom transitions across the app with edge-swipe and pull-down dismissal\n- Added Recommended Artists in Home and Continue Reading shelves for Manga and Novels\n- Added per-category Ranking customization with drag-to-reorder\n- Unified Feed across followed works and Watchlist with quick filtering via the top artist bar\n- Reorganized Bookmarks into Illustrations·Manga, Novels, and Watchlist with local tag filtering, exclusion, and standalone import/export\n- Added inline media-type switching, trending tags, and floating history/suggestions in Search\n- Streamlined AI translation settings with 20 built-in providers and optional separate routing for restricted content\n- Added a direct \"Show Restricted Content\" switch in Stats; legacy comment blocking is temporarily retired for a future redesign\n\n### macOS Native Desktop App\n- Rebuilt natively for macOS 26 as a full desktop release\n- Supports waterfall browsing, mouse drag-scrolling, comic bubble translation, and fullscreen viewing\n- Added a desktop novel reader with single-column, two-column, bilingual, and auto-translation modes\n- Supports opening artworks in new windows and double-clicking sidebar tabs to return home",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.0/PixAP-iOS.ipa",
+          "size": 18336024,
           "minOSVersion": "26.0"
         }
       ]
@@ -3355,11 +3355,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "1.1.6",
-          "date": "2026-11-16T13:50:14Z",
-          "localizedDescription": "## 新增\n\n- Android 和 iOS 支持通过相机或相册扫描 VRChat 链接，图片包含多个二维码时可选择识别结果。\n- 支持扫码审批 VRChat 设备登录，展示请求时间和来源地区；Android 新增扫一扫桌面快捷方式。\n- 新增独立“我的二维码”页面，支持个人主页码、样式切换和分享卡片。\n- 统计数据支持 SQLite 导入导出，可导入 VRCM 或 VRCX 数据库，预览导入内容并去重合并。\n- 设置按账号安全、外观、通知、隐私与数据等分类，集中管理已保存账号的切换和登出。\n- 好友动态新增名字和模型变更记录，并提供独立的模型筛选分类。\n\n## 优化\n\n- 群组房间支持邀请自己，世界详情加载来源房间，展开的房间卡片可打开房主主页。\n- 资料编辑适配 VRChat 新接口，保存简介、社交链接和语言后同步刷新状态。\n\n## 修复\n\n- 后台登录会话失效时自动恢复，避免好友与动态更新长期中断。\n- 修复玩家批量清理在列表刚加载完时点击无响应，以及登录续期后剩余请求中断的问题；避免迟到的续期通知覆盖已成功的语音开关状态。\n- 修复 Android 大型统计快照读取、系统文件选择器导入和导出文件句柄释放问题。\n- 应用内更新遇到包名或签名不匹配的 APK 时停止更新，避免继续换源重试。\n- 修复 Windows 渐进背景模糊导致的卡死、群组代表状态跨资料页不同步，以及模型列表的平台支持标记错误。\n\n****************\n\n## New Features\n\n- Scan VRChat links with the camera or from photos on Android and iOS, and choose a result when an image contains multiple QR codes.\n- Approve VRChat device sign-ins by scanning a code, with the request time and source region shown; Android also adds a launcher shortcut to the scanner.\n- Added a separate My QR Code page with a profile code, appearance options, and a shareable card.\n- Import and export statistics as SQLite files, with support for VRCM and VRCX databases, an import preview, and duplicate merging.\n- Settings are organized into account security, appearance, notifications, privacy and data, and other categories, with saved-account switching and sign-out in one place.\n- Friend activity now includes display-name and avatar changes, with a dedicated avatar filter.\n\n## Optimizations\n\n- Invite yourself to group instances, load the source instance in world details, and open the owner's profile from an expanded instance card.\n- Profile editing follows VRChat's updated API and refreshes the saved bio, social links, and languages consistently.\n\n## Bug Fixes\n\n- Automatically restore expired background sessions to resume friend and activity updates.\n- Fixed bulk player cleanup ignoring clicks just after loading or interrupting remaining requests after session renewal; delayed renewal notifications no longer overwrite successful mute or unmute actions.\n- Fixed large statistics snapshots, imports through Android document providers, and file-handle cleanup after exports.\n- In-app updates stop when an APK has a mismatched package name or signature instead of retrying other mirrors.\n- Fixed Windows freezes caused by progressive backdrop blur, group representation falling out of sync across profiles, and incorrect platform-support indicators in avatar lists.\n\n详情 / Details: <https://github.com/vrcm-team/VRCM/tree/main/docs/releases/1.1.6.md>",
-          "downloadURL": "https://github.com/vrcm-team/VRCM/releases/download/1.1.6/VRCM-v1.1.6.ipa",
-          "size": 23232985,
+          "version": "1.1.7",
+          "date": "2026-12-22T22:26:39Z",
+          "localizedDescription": "## 新增\n\n- 支持通过 Steam、Meta、Google、Apple 或 Discord 登录，也可以在另一台已登录的设备上扫码确认。\n- 首页新增群组房间标签，好友动态可以同时筛选多种活动。\n- 支持展示和编辑 VRChat 勋章，发送或回复戳一戳时可选择库存表情和自定义表情。\n- 可检查并选择领取商店免费道具和 VRC+ 礼包。\n\n## 优化\n\n- 大屏搜索支持并排查看结果和详情，剪贴板可以识别分享文案中的 VRChat 链接和内容 ID。\n- 世界标签按类别编辑，世界详情显示 AI 使用声明。收藏分组支持横向切换和长按管理。\n- Windows 启动更快，macOS 使用原生窗口控件。Android 选图支持系统照片选择器。\n- Android 和 iOS 新增用户体验改进计划。使用统计可在“隐私与数据”中关闭，崩溃和错误报告仍会发送。\n\n## 修复\n\n- 修复取消添加账号时退出当前会话，以及部分模型切换记录缺失的问题。\n- 修复 VRC+ 额外世界收藏夹未显示，以及收藏列表与编辑结果不同步的问题。\n- 修复桌面端首页滚动回跳和 macOS 窗口最小化后 Dock 缩略图缺失的问题。\n\n****************\n\n## New Features\n\n- Sign in with Steam, Meta, Google, Apple, or Discord, or scan a QR code with a device where you’re already signed in.\n- Find group instances in a dedicated Home tab and combine multiple filters in the friend activity feed.\n- Display and edit VRChat badges, and choose inventory or custom emoji when sending or replying to a Boop.\n- Check for free store items and VRC+ bundles and choose which ones to claim.\n\n## Optimizations\n\n- View search results and details side by side on large screens. Clipboard detection recognizes VRChat links and content IDs embedded in shared text.\n- Edit world tags by category, see AI usage disclosures on world pages, and long-press a favorite group in the horizontal list to manage it.\n- Windows starts faster, macOS uses native window controls, and Android supports the system photo picker.\n- Android and iOS now include a User Experience Improvement Program. You can turn off usage analytics in Privacy & Data. Crash and error reporting stays on.\n\n## Bug Fixes\n\n- Canceling an account addition keeps the current session active. Avatar changes that went missing now appear in the activity feed.\n- Fixed missing extra VRC+ world favorite groups and lists that did not reflect saved changes.\n- Fixed scrolling jumps on the desktop Home page and missing Dock thumbnails for minimized windows on macOS.\n\n详情 / Details: <https://github.com/vrcm-team/VRCM/tree/main/docs/releases/1.1.7.md>",
+          "downloadURL": "https://github.com/vrcm-team/VRCM/releases/download/1.1.7/VRCM-v1.1.7.ipa",
+          "size": 27135355,
           "minOSVersion": "15.3"
         }
       ]
@@ -3427,11 +3427,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.3.7",
-          "date": "2026-12-14T06:27:38Z",
-          "localizedDescription": "## WQGuard v1.3.7 (Build 28)\n\n### Highlights / 更新摘要\n\n#### 1. Fix Preinstalled Official Apple `iTunes Store` & Stock App Registry False Positive (Issue #3)\nResolved a false positive reported in [Issue #3](https://github.com/Kianuni/WQGuard/issues/3) on unmodified HK iPhone 17 `pymobiledevice3 apps list` JSON exports where Apple's preinstalled removable **iTunes Store** (`com.apple.MobileStore`) was flagged as high risk, while further strengthening spoofing defenses against third-party `com.apple.*` impersonation:\n- **Canonical Removable Apple Stock Inventory Expansion**: Added `com.apple.MobileStore` (`\"iTunes Store\"`) and 14 additional official Apple iOS/iPadOS first-party apps from Apple's Deployment Guide (`com.apple.rsvp` + internal group prefix `group.rsvp.`, `com.apple.music.classical`, `com.apple.visionproapp`, `com.apple.musicapps.remote`, `com.apple.FinalCutApp`, `com.apple.FinalCutApp.companion`, `com.apple.mobilelogic`, `com.apple.AppStoreConnect`, `com.apple.Research`, `com.apple.classroom`, `com.apple.schoolwork.ClassKitApp`, `com.apple.business-essentials`, `com.apple.ios.configurator`, `com.apple.iCloudDriveApp`) to `InstalledAppRegistryScanner.canonicalRemovableAppleStockBundleIds` and `CSStore2Parser.builtInChineseNames`.\n- **Anti-Spoofing Hardening in `InstalledAppRegistryScanner.isAppleSystemOrFirstPartyApp`**:\n  - Moved third-party App Group, sideload-infrastructure, wallet/messenger impersonation, bare `*` keychain wildcard, and explicit non-Apple/wildcard `application-identifier` checks ahead of early Apple signer (`Apple iPhone OS Application Signing` / `Software Signing`) and non-`com.apple.` first-party checks.\n  - Required any unlisted explicit `Entitlements[\"com.apple.developer.team-identifier\"]` on staged canonical removable stock bundles to carry a matching dot-qualified `<TEAM>.com.apple.<BundleID>` identifier even when `no-sandbox` is absent — ensuring personal/enterprise/ad-hoc/TrollStore `com.apple.MobileStore` imitations continue to trigger `HIGH_RISK`.\n\n---\n\n### Verification & Checksums / 验证与校验\n\n- **XCTest Suite (`-strict-concurrency=complete`)**: **50 suites / 1,022 tests passed**, 0 failures, 0 skipped, **0 warnings in `Sources/WQGuardCore`**\n- **CLI Self-Audit**: `wqguard-cli --ipa WQGuard_v1.3.7.ipa --format json` → `\"riskTier\" : \"KNOWN_TOOL\"`, exit code `0`\n- **`WQGuard_v1.3.7.ipa`** (`2,790,172` bytes / `2.7M`)\n  - **SHA-256**: `6c06e737535171ab0ae7d6c5ff18bfd814bf01db9d28cf4c3e097c086a8a1e20`\n\n### Release Assets / 发布附件\n\n1. `WQGuard_v1.3.7.ipa` — Unsigned/ad-hoc sideloadable iOS IPA (`Build 28`)\n2. `WQGuard-Brotli-Shield.sgmodule` — Surge Shield Module (`#!version=1.3.7`)\n3. `WQGuard-Brotli-Shield.module` — Shadowrocket Shield Module (`#!version=1.3.7`)\n4. `WQGuard-Brotli-Shield.conf` — Quantumult X Shield Config (`#!version=1.3.7`)\n5. `WQGuard-Brotli-Shield.plugin` — Loon Shield Plugin (`#!version=1.3.7`)\n6. `WQGuard-Brotli-Shield.stoverride` — Stash Shield Override (`#!version=1.3.7`)",
-          "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.3.7/WQGuard_v1.3.7.ipa",
-          "size": 2790172,
+          "version": "1.4.0",
+          "date": "2026-12-22T18:52:31Z",
+          "localizedDescription": "## WQGuard v1.4.0 (Build 29)\n\n### 🇨🇳 核心更新与新增检测能力\n\n1. **SQLite B-Tree / WAL 漏洞载荷与 `MobileBackup` 备份逃逸深度扫描（`CVE-2026-145459` / `BookRestore:WeaponizedSQLiteSeed`）**\n   - 内置纯 Swift 零外部依赖的 **SQLite 3 B-Tree 叶子页、索引页、多页溢出链（Overflow Chain）与 `-wal` / `-journal` 叠加页重组器**（支持 UTF-8、UTF-16LE、UTF-16BE 全编码与最高 `1 GB` 分页对齐流式扫描，全程严守 `O_RDONLY | O_NOFOLLOW` 物理只读不变量）。\n   - 精准检出二进制双参数 `fts3_tokenizer(...)` 指针劫持、`load_extension(...)` 动态扩展加载、跨沙盒 `ATTACH DATABASE` 越界挂载、篡改 `MobileGestalt` 或 `CloudConfigurationDetails.plist` 的恶意 SQL 触发器、包内/容器内伪装 `Manifest.db` 越界域与路径穿越载荷，以及 `<BackupDir>/<2-hex>/<40-hex>` SHA-1 哈希备份目录中的 `BookRestore`（`ZBLDOWNLOADINFO` / `ZBKLIBRARYASSET`）越界覆写种子，对正常 Finder / iTunes 整机备份保持零误报。\n   - 新增私有 `MobileBackup.framework`、`MBManager`、`com.apple.backupd` / `com.apple.mobilebackupd` XPC 服务及 `com.apple.private.mobilebackup*` / `com.apple.private.backupd*` 越权权限静态与注册表审计。\n2. **私有 `TCC.framework` 篡改接口与 `tccd` 竞态绕过检测（`CVE-2026-132413`）**\n   - 覆盖 `PrivateFrameworks/TCC.framework` 静态链接与 `dlopen` / `NSBundle` 动态加载、私有授权写入 SPI（`TCCAccessSetForBundleId`、`TCCAccessSetForPath`、`TCCAccessOverride`、`TCCAccessReset`，含 `dlsym` 运行时解析提取）、`com.apple.tccd` / `com.apple.tccd.system` Mach 服务引用及非官方应用持有的 `com.apple.private.tcc.*` 越权签名声明。\n3. **2026 固件 CVE 暴露评估雷达扩展至 19 项（覆盖至 iOS 27.3 / 27.3.1、26.7.4 / 26.7.5 与 18.7.13）**\n   - 新增 **`CVE-2026-145459`**（SQLite 内存破坏与备份逃逸）、**`CVE-2026-114015`**（WebKit 零点击内存破坏 0day）、**`CVE-2026-145443`**（内核 `IOMobileFrameBuffer` 提权）、**`CVE-2026-132413`**（`tccd` 竞态隐私绕过）、**`CVE-2026-132466`**（ImageIO EXR/TIFF 越界写）与 **`CVE-2026-113928`**（CFNetwork HTTP/3 `Alt-Svc` 内存破坏）多分支精确版本判定与免升级缓解建议。\n4. **双槽 `CSBlob` 跨类型防遮蔽、容器 `O_NOFOLLOW` 遍历与全量回归验证**\n   - 强化 Slot 5 XML 与 Slot 7 CoreEntitlements DER 跨类型占位符防遮蔽合并、`devicectl` 注册表快照签名身份核验、`.ipa` 内隐藏扩展与纯资源 `.bundle` 审计，以及 `ScanSession` 固件态势报告序列化一致性。\n   - 全仓 **51 个 XCTest 测试套件、共计 1,028 项自动化单元与安全回归测试**在严格并发检查下 100% 通过。\n\n---\n\n### 🇺🇸 Highlights & Detection Coverage\n\n1. **SQLite B-Tree / WAL Exploit Scanner & `MobileBackup` Escape Forensics (`CVE-2026-145459` / `BookRestore:WeaponizedSQLiteSeed`)**\n   - Pure-Swift, zero-dependency SQLite 3 B-Tree table/index leaf, multi-page overflow chain, WAL frame, and multi-section rollback journal reconstructor (UTF-8, UTF-16LE, UTF-16BE, and page-aligned streaming up to `1 GB` under strict `O_RDONLY | O_NOFOLLOW` descriptors).\n   - Detects binary 2-argument `fts3_tokenizer(...)` pointer overrides, `load_extension(...)`, out-of-sandbox `ATTACH DATABASE` escapes, `MobileGestalt` / supervision SQL triggers, embedded `Manifest.db` domain/traversal hijacks, weaponized `BookRestore` (`ZBLDOWNLOADINFO` / `ZBKLIBRARYASSET`) seeds across `.ipa`, `.app`, containers, and hashed `<BackupDir>/<2-hex>/<40-hex>` MobileBackup directories (with zero false positives on untampered Finder/iTunes iOS backups), plus `MobileBackup.framework`, `MBManager`, `com.apple.mobilebackupd`, and `com.apple.private.mobilebackup*` entitlements.\n2. **Private `TCC.framework` Mutation SPI & `tccd` Race Bypass Detection (`CVE-2026-132413`)**\n   - Flags static linkage and `dlopen`/`NSBundle`/`dlsym` dynamic resolution of `PrivateFrameworks/TCC.framework`, `TCCAccessSetForBundleId`, `TCCAccessSetForPath`, `TCCAccessOverride`, `TCCAccessReset`, `com.apple.tccd` / `com.apple.tccd.system`, and unauthorized `com.apple.private.tcc.*` entitlements across Mach-O binaries and installed-app registries.\n3. **19-CVE Firmware Posture Radar (Updated Through iOS 27.3 / 27.3.1, 26.7.4 / 26.7.5 & 18.7.13)**\n   - Adds multi-branch version matrices and non-upgrade mitigations for **`CVE-2026-145459`**, **`CVE-2026-114015`**, **`CVE-2026-145443`**, **`CVE-2026-132413`**, **`CVE-2026-132466`**, and **`CVE-2026-113928`**.\n4. **Hardened Dual-Slot `CSBlob` Merging, Container `O_NOFOLLOW` Traversal & Verification**\n   - Hardens cross-type XML/DER entitlement merging, `devicectl` snapshot signer verification, pure-resource `.bundle` and dot-prefixed `.appex` inspection, and `ScanSession` firmware posture report serialization, verified across **1,028 automated unit and security regression tests in 51 XCTest suites**.\n\n---\n\n### 📦 Release Assets & SHA-256 Checksums\n\n| File | Size | SHA-256 |\n| --- | ---: | --- |\n| `WQGuard_v1.4.0.ipa` | `2,952,060 bytes` | `d690adafc19aab24b450c11d53c49d027344b9c25089366055a2f0c013835e4d` |\n| `WQGuard-Brotli-Shield.sgmodule` | `1,930 bytes` | `3934012f522276536f0d82a72241317721adaaea128871b618e04cc62ccd063f` |\n| `WQGuard-Brotli-Shield.module` | `1,370 bytes` | `95655bc7f36f6ae7a41b467242e3d37761223f2534ee92d62984b35724ac8b4a` |\n| `WQGuard-Brotli-Shield.conf` | `1,374 bytes` | `66291fe88ef0ddee0fa43f0998426484e71222ec6cc9cf26be3520d26bf93768` |\n| `WQGuard-Brotli-Shield.plugin` | `1,494 bytes` | `ece43b4af81344e8ae000b27b4f000002c840f7eaae15d5a85233cbf52ead554` |\n| `WQGuard-Brotli-Shield.stoverride` | `3,086 bytes` | `6114d6e3ce1c7dca2cf9014f0a531e8a7c69d6f03b32cc09e81db1aca861e40f` |",
+          "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.0/WQGuard_v1.4.0.ipa",
+          "size": 2952060,
           "minOSVersion": "16.0"
         }
       ]
@@ -3642,15 +3642,81 @@
   ],
   "news": [
     {
+      "appID": "io.github.vrcmteam.vrcm",
+      "title": "VRCM 1.1.7 · 22 Dec 2026",
+      "identifier": "VRCM-release-1.1.7",
+      "caption": "VRCM 1.1.7 is available.",
+      "date": "2026-12-22T22:26:39Z",
+      "tintColor": "#70B0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/VRCM/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/vrcm-team/VRCM/releases/tag/1.1.7"
+    },
+    {
+      "appID": "com.wqguard.app",
+      "title": "WQGuard 1.4.0 · 22 Dec 2026",
+      "identifier": "WQGuard-release-v1.4.0",
+      "caption": "WQGuard 1.4.0 is available.",
+      "date": "2026-12-22T18:52:31Z",
+      "tintColor": "#00C7A5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQGuard/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Kianuni/WQGuard/releases/tag/v1.4.0"
+    },
+    {
       "appID": "com.huami.gestultx",
-      "title": "GestaltX 1.2.0 · 22 Dec 2026",
-      "identifier": "GestaltX-release-v1.2.0",
-      "caption": "GestaltX 1.2.0 is available.",
-      "date": "2026-12-22T13:32:33Z",
+      "title": "GestaltX 1.2.4 · 22 Dec 2026",
+      "identifier": "GestaltX-release-v1.2.4",
+      "caption": "GestaltX 1.2.4 is available.",
+      "date": "2026-12-22T17:32:00Z",
       "tintColor": "#007AFF",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GestaltX/images/news.webp",
       "notify": true,
-      "url": "https://github.com/huamidev/GestaltX/releases/tag/v1.2.0"
+      "url": "https://github.com/huamidev/GestaltX/releases/tag/v1.2.4"
+    },
+    {
+      "appID": "dev.margbug.mydouyin.ios",
+      "title": "MyDouyin 0.4.12 · 22 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.12",
+      "caption": "MyDouyin 0.4.12 is available.",
+      "date": "2026-12-22T17:15:35Z",
+      "tintColor": "#25F4EE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.12"
+    },
+    {
+      "appID": "com.duke486.pixez.ipad",
+      "title": "PixAP 3.0.0 · 22 Dec 2026",
+      "identifier": "PixAP-release-v3.0.0",
+      "caption": "PixAP 3.0.0 is available.",
+      "date": "2026-12-22T17:13:12Z",
+      "tintColor": "#42A5F5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.0"
+    },
+    {
+      "appID": "com.antunes.app",
+      "title": "Antunes 4.8 · 22 Dec 2026",
+      "identifier": "Antunes-release-4.8",
+      "caption": "Antunes 4.8 is available.",
+      "date": "2026-12-22T16:18:33Z",
+      "tintColor": "#222222",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.8"
+    },
+    {
+      "appID": "dev.bilisail.bilisail",
+      "title": "BiliSail 1.3.4 · 22 Dec 2026",
+      "identifier": "BiliSail-release-v1.3.4+1",
+      "caption": "BiliSail 1.3.4 is available.",
+      "date": "2026-12-22T14:19:33Z",
+      "tintColor": "#F06080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4+1"
     },
     {
       "appID": "cz.kolbi.wqfiles",
@@ -3807,17 +3873,6 @@
       "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.3"
     },
     {
-      "appID": "com.antunes.app",
-      "title": "Antunes 4.7 · 21 Dec 2026",
-      "identifier": "Antunes-release-4.7",
-      "caption": "Antunes 4.7 is available.",
-      "date": "2026-12-21T20:16:06Z",
-      "tintColor": "#222222",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.7"
-    },
-    {
       "appID": "com.google.ios.youtube",
       "title": "YouProEXTRA 21.51.1 · 21 Dec 2026",
       "identifier": "YouProEXTRA-release-youproextra-ipa3",
@@ -3838,17 +3893,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/news.webp",
       "notify": true,
       "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.6.1"
-    },
-    {
-      "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.11 · 21 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.11",
-      "caption": "MyDouyin 0.4.11 is available.",
-      "date": "2026-12-21T18:13:14Z",
-      "tintColor": "#25F4EE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.11"
     },
     {
       "appID": "me.rrmm.hongguo",
@@ -3928,17 +3972,6 @@
       "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.37-release"
     },
     {
-      "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 2.4.4 · 20 Dec 2026",
-      "identifier": "PixAP-release-v2.4.4",
-      "caption": "PixAP 2.4.4 is available.",
-      "date": "2026-12-20T17:30:08Z",
-      "tintColor": "#42A5F5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v2.4.4"
-    },
-    {
       "appID": "com.huami.facet",
       "title": "Facet 0.2.6 · 20 Dec 2026",
       "identifier": "Facet-release-v0.2.6",
@@ -4003,17 +4036,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarCanvas/images/news.webp",
       "notify": true,
       "url": "https://github.com/LinkPass888/CarCanvas/releases/tag/v3.0.4"
-    },
-    {
-      "appID": "dev.bilisail.bilisail",
-      "title": "BiliSail 1.3.4 · 20 Dec 2026",
-      "identifier": "BiliSail-release-v1.3.4+0",
-      "caption": "BiliSail 1.3.4 is available.",
-      "date": "2026-12-20T03:23:21Z",
-      "tintColor": "#F06080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4+0"
     },
     {
       "appID": "app.anich",
@@ -4300,17 +4322,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/news.webp",
       "notify": true,
       "url": "https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.3"
-    },
-    {
-      "appID": "com.wqguard.app",
-      "title": "WQGuard 1.3.7 · 14 Dec 2026",
-      "identifier": "WQGuard-release-v1.3.7",
-      "caption": "WQGuard 1.3.7 is available.",
-      "date": "2026-12-14T06:27:38Z",
-      "tintColor": "#00C7A5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQGuard/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Kianuni/WQGuard/releases/tag/v1.3.7"
     },
     {
       "appID": "com.zephyr.breeze",
@@ -4806,17 +4817,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Doer/images/news.webp",
       "notify": true,
       "url": "https://github.com/moliango/doer/releases/tag/v1.8.8.1"
-    },
-    {
-      "appID": "io.github.vrcmteam.vrcm",
-      "title": "VRCM 1.1.6 · 16 Nov 2026",
-      "identifier": "VRCM-release-1.1.6",
-      "caption": "VRCM 1.1.6 is available.",
-      "date": "2026-11-16T13:50:14Z",
-      "tintColor": "#70B0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/VRCM/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/vrcm-team/VRCM/releases/tag/1.1.6"
     },
     {
       "appID": "com.example.piliplus",

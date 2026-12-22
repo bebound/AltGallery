@@ -22,11 +22,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "1.1.6",
-          "date": "2026-11-16T13:50:14Z",
-          "localizedDescription": "## 新增\n\n- Android 和 iOS 支持通过相机或相册扫描 VRChat 链接，图片包含多个二维码时可选择识别结果。\n- 支持扫码审批 VRChat 设备登录，展示请求时间和来源地区；Android 新增扫一扫桌面快捷方式。\n- 新增独立“我的二维码”页面，支持个人主页码、样式切换和分享卡片。\n- 统计数据支持 SQLite 导入导出，可导入 VRCM 或 VRCX 数据库，预览导入内容并去重合并。\n- 设置按账号安全、外观、通知、隐私与数据等分类，集中管理已保存账号的切换和登出。\n- 好友动态新增名字和模型变更记录，并提供独立的模型筛选分类。\n\n## 优化\n\n- 群组房间支持邀请自己，世界详情加载来源房间，展开的房间卡片可打开房主主页。\n- 资料编辑适配 VRChat 新接口，保存简介、社交链接和语言后同步刷新状态。\n\n## 修复\n\n- 后台登录会话失效时自动恢复，避免好友与动态更新长期中断。\n- 修复玩家批量清理在列表刚加载完时点击无响应，以及登录续期后剩余请求中断的问题；避免迟到的续期通知覆盖已成功的语音开关状态。\n- 修复 Android 大型统计快照读取、系统文件选择器导入和导出文件句柄释放问题。\n- 应用内更新遇到包名或签名不匹配的 APK 时停止更新，避免继续换源重试。\n- 修复 Windows 渐进背景模糊导致的卡死、群组代表状态跨资料页不同步，以及模型列表的平台支持标记错误。\n\n****************\n\n## New Features\n\n- Scan VRChat links with the camera or from photos on Android and iOS, and choose a result when an image contains multiple QR codes.\n- Approve VRChat device sign-ins by scanning a code, with the request time and source region shown; Android also adds a launcher shortcut to the scanner.\n- Added a separate My QR Code page with a profile code, appearance options, and a shareable card.\n- Import and export statistics as SQLite files, with support for VRCM and VRCX databases, an import preview, and duplicate merging.\n- Settings are organized into account security, appearance, notifications, privacy and data, and other categories, with saved-account switching and sign-out in one place.\n- Friend activity now includes display-name and avatar changes, with a dedicated avatar filter.\n\n## Optimizations\n\n- Invite yourself to group instances, load the source instance in world details, and open the owner's profile from an expanded instance card.\n- Profile editing follows VRChat's updated API and refreshes the saved bio, social links, and languages consistently.\n\n## Bug Fixes\n\n- Automatically restore expired background sessions to resume friend and activity updates.\n- Fixed bulk player cleanup ignoring clicks just after loading or interrupting remaining requests after session renewal; delayed renewal notifications no longer overwrite successful mute or unmute actions.\n- Fixed large statistics snapshots, imports through Android document providers, and file-handle cleanup after exports.\n- In-app updates stop when an APK has a mismatched package name or signature instead of retrying other mirrors.\n- Fixed Windows freezes caused by progressive backdrop blur, group representation falling out of sync across profiles, and incorrect platform-support indicators in avatar lists.\n\n详情 / Details: <https://github.com/vrcm-team/VRCM/tree/main/docs/releases/1.1.6.md>",
-          "downloadURL": "https://gh-proxy.com/https://github.com/vrcm-team/VRCM/releases/download/1.1.6/VRCM-v1.1.6.ipa",
-          "size": 23232985,
+          "version": "1.1.7",
+          "date": "2026-12-22T22:26:39Z",
+          "localizedDescription": "## 新增\n\n- 支持通过 Steam、Meta、Google、Apple 或 Discord 登录，也可以在另一台已登录的设备上扫码确认。\n- 首页新增群组房间标签，好友动态可以同时筛选多种活动。\n- 支持展示和编辑 VRChat 勋章，发送或回复戳一戳时可选择库存表情和自定义表情。\n- 可检查并选择领取商店免费道具和 VRC+ 礼包。\n\n## 优化\n\n- 大屏搜索支持并排查看结果和详情，剪贴板可以识别分享文案中的 VRChat 链接和内容 ID。\n- 世界标签按类别编辑，世界详情显示 AI 使用声明。收藏分组支持横向切换和长按管理。\n- Windows 启动更快，macOS 使用原生窗口控件。Android 选图支持系统照片选择器。\n- Android 和 iOS 新增用户体验改进计划。使用统计可在“隐私与数据”中关闭，崩溃和错误报告仍会发送。\n\n## 修复\n\n- 修复取消添加账号时退出当前会话，以及部分模型切换记录缺失的问题。\n- 修复 VRC+ 额外世界收藏夹未显示，以及收藏列表与编辑结果不同步的问题。\n- 修复桌面端首页滚动回跳和 macOS 窗口最小化后 Dock 缩略图缺失的问题。\n\n****************\n\n## New Features\n\n- Sign in with Steam, Meta, Google, Apple, or Discord, or scan a QR code with a device where you’re already signed in.\n- Find group instances in a dedicated Home tab and combine multiple filters in the friend activity feed.\n- Display and edit VRChat badges, and choose inventory or custom emoji when sending or replying to a Boop.\n- Check for free store items and VRC+ bundles and choose which ones to claim.\n\n## Optimizations\n\n- View search results and details side by side on large screens. Clipboard detection recognizes VRChat links and content IDs embedded in shared text.\n- Edit world tags by category, see AI usage disclosures on world pages, and long-press a favorite group in the horizontal list to manage it.\n- Windows starts faster, macOS uses native window controls, and Android supports the system photo picker.\n- Android and iOS now include a User Experience Improvement Program. You can turn off usage analytics in Privacy & Data. Crash and error reporting stays on.\n\n## Bug Fixes\n\n- Canceling an account addition keeps the current session active. Avatar changes that went missing now appear in the activity feed.\n- Fixed missing extra VRC+ world favorite groups and lists that did not reflect saved changes.\n- Fixed scrolling jumps on the desktop Home page and missing Dock thumbnails for minimized windows on macOS.\n\n详情 / Details: <https://github.com/vrcm-team/VRCM/tree/main/docs/releases/1.1.7.md>",
+          "downloadURL": "https://gh-proxy.com/https://github.com/vrcm-team/VRCM/releases/download/1.1.7/VRCM-v1.1.7.ipa",
+          "size": 27135355,
           "minOSVersion": "15.3"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "io.github.vrcmteam.vrcm",
-      "title": "VRCM 1.1.6 · 16 Nov 2026",
-      "identifier": "VRCM-release-1.1.6",
-      "caption": "VRCM 1.1.6 is available.",
-      "date": "2026-11-16T13:50:14Z",
+      "title": "VRCM 1.1.7 · 22 Dec 2026",
+      "identifier": "VRCM-release-1.1.7",
+      "caption": "VRCM 1.1.7 is available.",
+      "date": "2026-12-22T22:26:39Z",
       "tintColor": "#70B0F0",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/VRCM/images/news.webp",
       "notify": true,
-      "url": "https://github.com/vrcm-team/VRCM/releases/tag/1.1.6"
+      "url": "https://github.com/vrcm-team/VRCM/releases/tag/1.1.7"
     }
   ]
 }
