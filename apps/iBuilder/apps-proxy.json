@@ -22,11 +22,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.2.6",
-          "date": "2026-12-18T12:34:56Z",
-          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n**New**\n- **Every version of a game on your NAS**: when a NAS holds several files of the same game (for example v0 and v1.4.1), the Library shows each one with its version. Before, only the first was shown, and picking the game could silently download the older file.\n- **Logs for early game crashes**: during the first 60 seconds of a game, the engine writes more details to the logs, to find why a game stops at startup.\n\n**Fixed**\n- **Games short of memory space on iOS (#56)**: a game that runs out of addresses keeps the memory region it really uses, and a very large shader image (over 4 GB, seen with Resident Evil 4) leaves room for the game's own memory. Ordinary games load as before.\n- **Missing shapes in some games**: a kind of polygon drawing (NVN type 9, seen with Pokémon Scarlet) is now drawn, and a time zone call no longer fills the log.\n\n**Do I have to rebuild my games?**\n- **From 0.2.3, 0.2.4 or 0.2.5**: no, a game already built should still start. The shader chain is the same (`802d58183c87`).\n- **Games exported as their own app**: export and install them again to get the fixes. They carry their own copy of the code.\n- **From 0.2.2 or older**: yes, once. Saves are kept.\n\nInstall it **over the current app, without deleting it**: deleting the app would also erase your games and saves.\n\n**Known limits**\n- Super Mario Odyssey (v0 and v1.4.1) was confirmed on an iPhone 15 Pro with a test build of the same engine. The Resident Evil 4 and Pokémon Scarlet fixes were tested on the Mac, not yet confirmed on a physical iPhone or iPad.\n- The first launch right after building a large game can stop with a memory error when the app runs without extended memory (for example in LiveContainer): close and reopen the app, then play.\n- This IPA was built on the maintainer's Mac (Xcode 27): the GitHub build job does not compile the app with the runner's Xcode 26.6 yet.\n\nAll the changes: #57.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Absenti/iBuilder/releases/download/v0.2.6/iBuilder-0.2.6.ipa",
-          "size": 112614912,
+          "version": "0.2.7",
+          "date": "2026-12-23T18:20:36Z",
+          "localizedDescription": "> [!WARNING]\r\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\r\n\r\n**Rebuild every game once.** The engine and its shaders changed. Your saves are kept. Install over the current app, **without deleting it**: deleting it would also erase your games and saves.\r\n\r\n**New**\r\n- **Newer engine**, with more shader formats and game rules.\r\n- **Collections**: choose which game to start. Super Mario 64 runs without JIT.\r\n- **Every shader is built before the first launch** by default. For a huge game, \"Essentials\" in Settings is faster and takes far less space. A shader still missing is translated while you play, then kept.\r\n- **Exported apps**: controls editor, captures, your settings profiles, and missing shaders translated in play.\r\n- **Unpacked dump folders**, several accounts, 120 fps mode, 2x Eco frame generation.\r\n\r\n**Fixed**\r\n- Touch controls work up to the edges of the screen, and games vibrate.\r\n- A build that is cancelled or fails leaves the playable game as it was.\r\n- NAS: choose the updates and DLC, pause and resume the downloads.\r\n- More than 300 other fixes, and better texts in the nine languages.\r\n\r\n**Games exported as their own app**: rebuild, export and install them again over the old one. Saves and settings stay.\r\n\r\n**Known limits**\r\n- A control placed under the Dynamic Island does not respond: iOS keeps those touches.\r\n- Building every shader of a very large game can take hours and tens of GB.\r\n- This IPA was built on the maintainer's Mac (Xcode 27).\r\n\r\nAll the changes: #67.\r\n\r\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Absenti/iBuilder/releases/download/v0.2.7/iBuilder-0.2.7.ipa",
+          "size": 113509728,
           "minOSVersion": "26.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "dev.ibuilder.app",
-      "title": "iBuilder 0.2.6 · 18 Dec 2026",
-      "identifier": "iBuilder-release-v0.2.6",
-      "caption": "iBuilder 0.2.6 is available.",
-      "date": "2026-12-18T12:34:56Z",
+      "title": "iBuilder 0.2.7 · 23 Dec 2026",
+      "identifier": "iBuilder-release-v0.2.7",
+      "caption": "iBuilder 0.2.7 is available.",
+      "date": "2026-12-23T18:20:36Z",
       "tintColor": "#EFB15A",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.6"
+      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.7"
     }
   ]
 }
