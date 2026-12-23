@@ -273,11 +273,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "4.8",
-          "date": "2026-12-22T16:18:33Z",
-          "localizedDescription": "Antunes 4.8 正式发布。本次更新如下：\n\n## 一、新增\n\n1. **分主题、分方向图片壁纸**：支持分别设置竖屏浅色、竖屏深色、横屏浅色、横屏深色壁纸；未设置时自动沿用同方向另一主题或通用壁纸。\n2. **本地壁纸库**：最多可保存 20 张图片，支持缩略图管理、一键应用到指定主题 / 方向壁纸及删除；Android 端支持相册多选导入。\n3. **精选与搜索平台联动**：精选页、搜索平台切换、热门搜索标签及聚合搜索范围，均跟随「推荐页板块」的平台开关与排序。\n4. **酷狗音乐收藏专辑**：支持收藏专辑，并将收藏专辑与歌单正确分离，修复自建与收藏歌单归属错位问题。\n\n## 二、优化与修复\n\n5. **QQ 音乐搜索**：未登录时也可使用公开搜索，并自动补全单曲缺失的时长与专辑信息。\n6. **横屏播放器退出体验**：下拉退出时，顶部平滑呈现与屏幕贴合的圆角过渡。\n7. **iOS 26 主题同步**：优化深浅色主题同步与自建玻璃配色，修复底栏及播放器按钮在深浅色切换下配色不一致的问题。\n8. **设置页修复**：修复 iOS 设置页导航转场闪烁，以及 iOS 16 下自动混音设置页排版异常的问题。\n\n## 下载\n\n| 平台 | 安装包 | 版本 | 要求 |\n| --- | --- | --- | --- |\n| Android | `Antunes-4.8.apk` | 4.8（versionCode 48） | Android 10（API 29）及以上 |\n| iOS | `Antunes-4.8.ipa` | 4.8（Build 65） | iOS 17 及以上，需自签名安装 |\n\n源码与安装包同在 `4.8` 分支，上一个发布分支是 `4.7`。",
-          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/4.8/Antunes-4.8.ipa",
-          "size": 12722291,
+          "version": "4.9",
+          "date": "2026-12-23T11:37:47Z",
+          "localizedDescription": "Antunes 4.9 正式发布。本次更新如下：\n\n## 双端\n\n1. **修复 QQ 音乐歌单**：修复添加 QQ 音乐歌单失败的问题。\n2. **每日静默自动刷新**：推荐页、精选页、每日推荐支持每日 0 点与当天首次冷启动时静默自动刷新。\n3. **页面过渡更顺滑**：优化歌单、专辑、歌手页进入过渡动画，减少闪烁。\n4. **自建玻璃弹窗**：去除弹窗上方与周围的半透明黑色全屏遮罩。\n5. **全平台收藏**：记住上次选中的已登录账号。\n6. **板块与壁纸默认项**：开启全局玻璃或壁纸时默认开启「壁纸作用于其他板块」；推荐页板块默认开启已登录平台，新增账号时自动开启对应平台，以上开关均可手动关闭。\n7. **播放器「美化」菜单**：将「歌词显示 / 背景流光 / 播放时收起操作栏」合并为「美化」二级菜单。\n8. **底栏歌词设置**：「底栏歌词对齐」移至「底栏风格」下方，仅选择「歌词底栏」时显示。\n9. **关于页**：新增「联系我 · QQ」跳转入口。\n\n## iOS\n\n10. **主题配色**：修复 iOS 26.x 底栏与迷你播放器随背景翻色，严格跟随主题深浅。\n11. **低版本流畅度**：修复 iOS 26 以下系统进出播放器卡顿。\n12. **竖式底栏**：优化竖式底栏展开时背景玻璃同步渲染。\n13. **播放进度**：修复音频中断后进度条静默走动。\n14. **横屏显示**：修复横屏播放器静止截屏顶部出现圆角裁切。\n15. **壁纸显示**：修复进出歌单时壁纸偏移露白边。\n\n## Android\n\n16. **推荐页搜索**：修复推荐页右上角搜索按钮无效。\n17. **歌手搜索**：修复搜索歌手无内容问题，默认搜索改为「综合」。\n18. **歌手页专辑**：补全「专辑」切换按钮与全平台专辑加载。\n19. **本地缓存**：补齐本地持久化缓存，冷启动与切换板块不再空白重载。\n\n## 下载\n\n| 平台 | 安装包 | 版本 | 要求 |\n| --- | --- | --- | --- |\n| Android | `Antunes-4.9.apk` | 4.9（versionCode 49） | Android 10（API 29）及以上 |\n| iOS | `Antunes-4.9.ipa` | 4.9（Build 66） | iOS 17 及以上，需自签名安装 |\n\n源码与安装包同在 `4.9` 分支，上一个发布分支是 `4.8`。",
+          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/4.9/Antunes-4.9.ipa",
+          "size": 12777305,
           "minOSVersion": "16.0"
         }
       ]
@@ -553,11 +553,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.1.4",
-          "date": "2026-12-14T03:13:46Z",
-          "localizedDescription": "## 📝 更新日志\n## [v3.1.4]\n\n### 功能更新\n\n- 新增「搜索订阅」功能：可在搜索结果页右下角菜单中点击「订阅此搜索」，并在追更页的「搜索订阅」标签页中统一管理与检测更新，支持更新通知与云同步；也可在外观设置中通过「显示搜索订阅」开关随时隐藏或开启\n- 追更、搜索订阅、下载任务与搜索书签页新增列表内搜索功能，方便快速查找条目 by [wCSnDb](https://github.com/wCSnDb)\n- 下载任务页新增已完成记录保留、按漫画分组查看、排序与清理功能，并可在内容与网络设置中通过「保留下载历史」开关控制是否在下载完成后自动清理记录 by [wCSnDb](https://github.com/wCSnDb)\n- 阅读设置新增「图片解码模式」，提供「智能高清」「屏幕像素」「原图分辨率」三种选择；默认的「智能高清」会在放大图片时自动切换为原图分辨率，兼顾清晰度与内存占用\n- 阅读设置新增「条漫滑动」限速选项，支持开启「限制条漫滑动速度」并调节滑动惯性强度（仅本机生效）\n- 外观设置新增「使用旧版底部导航栏」开关，开启后可恢复原有的贴底导航栏样式\n- 漫画编辑（本地与已下载漫画）支持从系统相册选取图片、删除章节以及弹窗编辑标题 by [wCSnDb](https://github.com/wCSnDb)\n- 鸿蒙端新增后台持续下载支持（支持在实况窗显示下载进度），并适配平板设备\n- 安卓端首次开始下载时新增电池优化设置引导，减少后台下载被系统中断的概率；同时新增适配系统主题图标的桌面图标 by [wCSnDb](https://github.com/wCSnDb)\n- iOS 端在应用行为设置中新增「iOS 后台保活（实验性）」开关，用于尽量维持后台下载不被系统挂起\n- 关于页面新增 Matrix 交流群组入口（与 Telegram 群组消息互通）\n\n### 修复\n\n- 修复进出漫画详情页时封面转场动画闪烁、遮挡、列表滚动后位置错位、多层连续跳转返回异常及 iOS 侧滑返回显示异常的问题 by [wCSnDb](https://github.com/wCSnDb)\n- 修复书架多选操作栏在移动端被悬浮底部导航栏遮挡的问题\n- 修复桌面端搜索框文字位置与字距显示异常的问题\n- 修复鼠标悬停与透明色过渡动画中界面短暂发灰的问题 by [wCSnDb](https://github.com/wCSnDb)\n\n### 优化\n\n- 切换条漫/翻页阅读模式及单双页时保持当前阅读进度，并优化条漫列模式定位与放大切换原图时的画面衔接\n- 优化漫画编辑流程，操作即时保存并改善选图体验\n- 为 Windows、macOS、Linux 桌面端列表与弹窗添加鼠标滚轮平滑滚动，并改善无极滚轮的滚动流畅度 by [wCSnDb](https://github.com/wCSnDb)\n- 优化追更页在大量记录下的加载流畅度，减少打开和刷新时的界面卡顿\n\n### ui调整\n\n- 移动端底部导航栏升级为悬浮胶囊样式，优化跨页切换动画与墨水屏适配，并为底栏与桌面端侧栏添加图标动效及按压反馈 by [wCSnDb](https://github.com/wCSnDb)\n\n---\n\n### 📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| **Windows** | [windows-installer-v3.1.4.exe](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/windows-installer-v3.1.4.exe) |\n| **macOS** | [Breeze-macOS-v3.1.4.dmg](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/Breeze-macOS-v3.1.4.dmg) |\n| **Android** | [app-arm64-v8a-release-v3.1.4.apk](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/app-arm64-v8a-release-v3.1.4.apk) |\n| **iOS** | [Breeze-iOS-v3.1.4.ipa](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/Breeze-iOS-v3.1.4.ipa) |\n| **Linux** | [breeze-v3.1.4.flatpak](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/breeze-v3.1.4.flatpak) |\n| **Linux (DEB)** | [breeze_3.1.4_amd64-v3.1.4.deb](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/breeze_3.1.4_amd64-v3.1.4.deb) |\n| **HarmonyOS** | [Breeze-ohos-arm64-v3.1.4.hap](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/Breeze-ohos-arm64-v3.1.4.hap) |\n\n> 💡 **不知道该下载哪个文件？**\n> 请查看 [详细安装指南](https://github.com/breeze-project-org/Breeze#-%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85)。",
-          "downloadURL": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/Breeze-iOS-v3.1.4.ipa",
-          "size": 29177806,
+          "version": "3.1.5",
+          "date": "2026-12-23T10:23:15Z",
+          "localizedDescription": "## 📝 更新日志\n## [v3.1.5]\n\n### 功能更新\n\n- 书架新增滑动多选与批量整理功能：多选模式下支持从卡片右上角拖拽滑动连续选择，也可通过长按或右键菜单直接起手拖选；新建文件夹时支持实时预览效果并从当前目录挑选内容直接加入；同时支持「解散文件夹」功能，解散后保留内部漫画与子文件夹并移回上级目录 by [wCSnDb](https://github.com/wCSnDb)\n- 收藏与下载书架新增「文件夹排序」功能，支持拖动或置顶手动调整当前目录的文件夹顺序，也可一键恢复默认排序（支持云同步）\n- 书架目标文件夹选择弹窗支持搜索文件夹并展示文件夹封面\n- 书架筛选新增「隐藏文件夹及内部漫画」开关，开启后可同时隐藏文件夹及其内部的漫画条目\n- 新增批量取消下载功能：下载任务页顶栏新增「取消全部」按钮，漫画分组卡片新增「取消该漫画的全部任务」按钮，漫画详情页多选底栏新增「取消下载」按钮，可批量取消下载中或排队中的章节 by [StarGazer114](https://github.com/StarGazer114)\n- 漫画详情页长按收藏按钮添加未收藏漫画时，默认勾选根目录，可直接确认收藏\n\n### 修复\n\n- 修复从第一话连续阅读至最后一话（或到达首末话边界）时列表意外跳回第一页的问题\n- 修复本地导入的漫画从收藏和历史记录中无法正常打开的问题，并在收藏页隐藏本地漫画不支持的下载入口\n- 修复云同步后空书架未自动刷新、部分情况下同步异常跳过，以及云端暂无漫画数据时手动同步误报成功的问题\n- 修复快速退出或切换漫画时阅读进度偶发未保存，以及下载状态与队列调度异常的问题\n- 修复首章尚未记录时取消下载无效、取消指定任务时误取消正在下载任务，以及取消后进度回写导致任务重新出现的问题 by [StarGazer114](https://github.com/StarGazer114)\n\n### 优化\n\n- 优化下载期间的阅读性能，提升流畅度 by [StarGazer114](https://github.com/StarGazer114)\n- 优化部分界面性能与列表滑动流畅度\n- 优化书架增删与整理时的列表交互，原地更新封面与数量并伴随补位过渡动画 by [wCSnDb](https://github.com/wCSnDb)\n- 为书架进入与退出文件夹添加双向过渡动画\n\n### ui调整\n\n- 调整目标文件夹选择弹窗中「新建文件夹」入口位置，移至根目录行右侧，与子文件夹行的新建按钮样式保持一致\n\n---\n\n### 📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| **Windows** | [windows-installer-v3.1.5.exe](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.5/windows-installer-v3.1.5.exe) |\n| **macOS** | [Breeze-macOS-v3.1.5.dmg](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.5/Breeze-macOS-v3.1.5.dmg) |\n| **Android** | [app-arm64-v8a-release-v3.1.5.apk](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.5/app-arm64-v8a-release-v3.1.5.apk) |\n| **iOS** | [Breeze-iOS-v3.1.5.ipa](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.5/Breeze-iOS-v3.1.5.ipa) |\n| **Linux** | [breeze-v3.1.5.flatpak](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.5/breeze-v3.1.5.flatpak) |\n| **Linux (DEB)** | [breeze_3.1.5_amd64-v3.1.5.deb](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.5/breeze_3.1.5_amd64-v3.1.5.deb) |\n| **HarmonyOS** | [Breeze-ohos-arm64-v3.1.5.hap](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.5/Breeze-ohos-arm64-v3.1.5.hap) |\n\n> 💡 **不知道该下载哪个文件？**\n> 请查看 [详细安装指南](https://github.com/breeze-project-org/Breeze#-%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85)。",
+          "downloadURL": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.5/Breeze-iOS-v3.1.5.ipa",
+          "size": 29619872,
           "minOSVersion": "15.0"
         }
       ]
@@ -1597,12 +1597,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.37",
-          "buildVersion": "38",
-          "date": "2026-12-20T19:11:12Z",
-          "localizedDescription": "### 更新内容\n\n- **新增 RSS 阅读与工具平台能力（Android / PC Desktop）**：\n  - 支持订阅 RSS / Atom 源、导入导出 OPML 及 `idj1` 阅读插件，提供分组筛选、未读/星标/稍后阅读状态管理、全文正文提取与跨端同步。\n  - 新增工具库、工具市场与结构化组件引擎，支持 JSON/HTML Recipe 配方工具、原生多步工具、流式输出与受控网页工具，并补齐桌面端 Atom 自闭合标签解析、全量标记已读及跳转深度/超时网络安全策略。\n- **Android 核心能力与体验升级**：\n  - 新增外观三档主题（跟随系统 / 浅色 / 深色）、成人频道/漫画/黄果细粒度门控与片源设备鉴权锁、漫画双指缩放与离线缓存、小说 TTS 朗读与自定义字体下载、长视频下集预取、插件权限变更提示与完整性校验、无障碍标签支持。\n  - 完整保留 Telegram / TDLib 频道能力，修复「继续观看 · 全部」入口失效、7 标签底栏间距、封面加载失败兜底占位与 WebDAV 副标题换行等细节问题。\n- **iOS 体验与稳定性修复**：\n  - 支持本地批量多选导入 `.idjplugin` / `.m3u` 插件（自动按插件 ID 去重取新版本并隔离坏文件）（#152）。\n  - 修复红果云端收藏在本地清空后手动同步无法恢复的问题，并在收藏页补齐自动同步与下拉强制刷新（#131）。\n  - 优化 Telegram 频道编辑排序模式并新增一键置顶，解决长列表拖动卡顿（#141）。\n  - 包含此前合入的 iOS 外挂字幕挂载（#148）、HLS 内嵌 `data:` 子清单与快进取消上游下载（#149）以及搜索栏失焦与转场修复（#144 / #146）。\n- **桌面端播放体验升级**：\n  - 新增「桌面全屏（保留系统任务栏）」模式（快捷键 `W` / `Esc` 或工具栏按钮切换，退出自动恢复原最大化状态）（#142），并在沉浸全屏顶栏补齐切季入口（#133）。\n\n---\n- **iOS**：包内版本 1.0.37 build 38（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.37-android（versionCode 137）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：f5ebe115758bd78c87caee4da7492dc759cf4ab9\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/50663515291",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.37-release/STV-1.0.37b38-unsigned.ipa",
-          "size": 55802529,
+          "version": "1.0.38",
+          "buildVersion": "39",
+          "date": "2026-12-23T06:35:37Z",
+          "localizedDescription": "### 更新内容\n\n- **iOS 播放与弹幕稳定性修复**：\n  - 修复播放及自动连播过程中弹幕偶尔消失的问题：引入弹幕加载版本号防止预加载命中时漏触发重排，统一正片排版与渲染偏移基准，防护切集加载期旧帧时间轴污染与首帧回绕，并合并保留截断提示与上屏条数统计（#157）。\n  - 修复从后台切回前台或画中画小窗回归时偶尔出现「页面显示暂停态，但视频/TV 仍在播放」的状态分裂问题：保留自动后台暂停恢复标记交由前台激活消费，移除 `didBecomeActive` 非后台早退与 400ms 过早清理 `restoringPiP`，修复音频中断与 MPV 后台恢复竞态，并补充前后台与轮询状态对账。\n- **Android 播放预缓冲稳定性修复**：\n  - 修复长视频预缓冲在 IO 子线程读取 ExoPlayer 播放位置导致的错线程闪退（#153）。\n  - 加固长视频预缓冲启停与并发防护：补齐首次位置读取异常捕获与 `stop()` 竞态锁，将缓存初始化、磁盘空间检查与可中断写入全部移至 IO 线程，并跳过非 HTTP 地址的无效预取。\n- **桌面端验证与体验优化**：\n  - 开放非登录态 / Cloudflare 插件的 Cookie 导入入口并优化验证引导（#156）。\n\n---\n- **iOS**：包内版本 1.0.38 build 39（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.38-android（versionCode 138）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：769037e411f09bbd00229f9a297fd39a60b58408\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/51259456862",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.38-release/STV-1.0.38b39-unsigned.ipa",
+          "size": 55813536,
           "minOSVersion": "16.0"
         }
       ]
@@ -2236,11 +2236,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.12",
-          "date": "2026-12-22T17:15:35Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.12-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.12-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **安卓更新更稳：连不上 GitHub 也能下** 安卓手机和 TV 检查更新、下载会在 GitHub 与多个国内镜像之间自动切换，太慢或断开就换线路并从断点接着下。设置里可以选「更新线路」，手机失败时能打开下载页，电视会显示下载页二维码（#1200 #1317）；修复小米手机下载后无法安装更新（#1320）。**0.4.11 及更早的版本**请到官网下载页选国内线路覆盖安装一次，登录和设置都会保留。\n- **安卓离线下载重做** 一部剧一张卡，点开看每一集，可以按状态筛选、按时间、占用空间或剧名排序（#1383）。支持多选后一起取消、重试、删除或导出（#1382）。影视和红果的详情页、播放器选集里都能多选下载，已下载的会自动跳过（#1380）；修复备用线路集数不够时下成别的一集。\n- **安卓与 TV：收藏、收听和备份** 不用登录的「本地收藏」来到手机和 TV，影视、直播、短剧、各平台视频和电台都能收藏（#1195）。网络电台新增收听历史和收藏（#1321），B 站可以只听声音（#1357），X 推荐改成双列瀑布流、点开上下滑动（#1344），「继续观看」支持多选删除（#1344）。设置可以导出、导入，和电脑通用；登录会话单独加密导出；WebDAV 支持只同步设置（#758）。抖音可以在 App 内分享给好友。TV 直播新增可开关的弹幕侧栏（#1339），播放时上下键的作用可以自己选（#1316）。知乎信息流和问答详情重新设计（#1318）。\n- **iOS：抖音合集、私信与发现页** 评论面板新增「合集」标签，直接选集并连续播放（#1389）。抖音页可以看私信、回复文字、打开图片和分享的视频，有未读提示（#1386）。从视频进作者主页会定位到正在看的视频（#1390）。分享面板可以直接选抖音好友（#1340），搜索页和发现页腾出了更多空间（#1341 #1342），评论的回复加载更稳定，遇到验证也能在 App 内完成（#1325 #1328）。\n- **推荐、无痕与共同修复** 抖音新增「App 推荐」频道，用的是抖音 App 自己的推荐流，网页版推荐总是重复时可以换着刷（#1373）。无痕模式会隐藏影视和各平台页面里的观看记录，看小说也不再留下进度（#1151）。修复 B 站收藏混入观看历史（#1366）、私信里的视频无法播放（#1324）、番茄小说章节不更新（#1319）、播放进度偶尔倒退，以及多账号同步遗漏（#758）。MyEmby `v0.1.2` 的集数、类型和线路名称更清楚（#1351 #1352 #1353）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.12-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.12/mydouyin-ios-0.4.12-unsigned.ipa",
-          "size": 17582469,
+          "version": "0.4.13",
+          "date": "2026-12-23T09:22:50Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.13-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.13-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **抖音：图集、屏蔽作者和跳过广告（安卓 / iOS）** 推荐、关注、作者主页、搜索和收藏里都能看图集，手动翻到哪张就停在哪张（#1388）。新增「屏蔽作者」，屏蔽后两个推荐流里不再出现他的作品，在设置里可以取消；设置里可以打开「跳过广告带货」，默认关闭，电视也有（#1373）。\n- **安卓抖音** 从视频进作者主页会停在正在看的视频，上下都能接着看（#1399）。横屏播放时按钮几秒后自动隐藏，轻点画面就回来（#1410）。\n- **iOS 抖音** 私信成了普通标签，从推荐页左滑就能到，从屏幕右侧起手左滑仍是进作者主页。切换频道再回来会停在原来的位置，视频接着放（#1418）。\n- **影视：网盘扫码和搜索** 播放需要登录网盘的线路时，二维码直接显示在安卓电视或手机上，扫码后自动继续播放，需要同时更新伴侣。修复部分源搜索后打不开影片，搜索结果会标出来自哪个源（#1411）。配合新版伴侣，Docker 上的加密影视源可以正常加载（#1413）。\n- **番茄小说** 滚动阅读到章末，再往上滑一下松手就进下一章（#1408）。「最近在读」里可以移除一本书，书架和进度都保留（#1409）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.13-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.13/mydouyin-ios-0.4.13-unsigned.ipa",
+          "size": 17674596,
           "minOSVersion": "17.0"
         }
       ]
@@ -2285,11 +2285,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "NusaNX-0.4",
-          "date": "2026-12-13T03:28:35Z",
-          "localizedDescription": "On-device Nintendo Switch (`.nsp` / `.xci` / `.nup`) to native iOS/iPadOS ARM64 & Apple Metal Studio — **Public Release v0.4 (Build 40)**.\r\n\r\n## What's New in v0.4\r\n\r\n- **Multi-Program & Double-Launch Fix:** Extracts all Program NCAs in multi-game collections (e.g. *Assassin's Creed: The Rebel Collection*) with seamless `ExecuteProgram` / relaunch handoff, an in-app Sub-Game launcher, and fixed SSD digest validation.\r\n- **30 / 60 FPS Pacing & Frame Regulator:** Always-accessible **Frame rate (30 / 60 fps)** toggle in Game Settings with display pacing, plus dynamic frame regulator discovery (`hle_fpslock`) for *EA SPORTS FC 27*.\r\n- **Controls & Co-op:** Added an on-screen **Touchscreen Right Analog (R) Stick** with in-game toggle, customizable gamepad skins, and dual-controller co-op fixes.\r\n- **Display Aspect Options:** Fixed Fill edge cropping and added **Fill Screen (No Crop)** and **Zoom Crop** modes.\r\n- **Compatibility & Telemetry:** Tracks **300+ verified playable titles** and adds automatic playable frame thumbnail verification on-device (`nonblack > 0`) for compatibility tracking.\r\n\r\n## Supporter Features (Optional)\r\n\r\n- **3 Console Home Layouts:** Switch Home, PS5 Home, and Xbox Dashboard with responsive iPhone/iPad scaling and ambient soundtracks.\r\n- **OTA Themes Store:** Download new themes (*Switch OLED Frost*, *Night City Cyber*, *PS5 Astro Cobalt*, *Xbox Emerald Halo*, *Sakura Tokyo Pastel*) directly in-app without reinstalling.\r\n- **Rich Game Media:** Auto-fetches eShop boxart and 10s gameplay video previews during porting (automatically skipped when offline).\r\n- **Cloud Save Sync & Discord Badge:** Sync saves across devices, unlock `@Supporter` + `#supporter` on Discord, and activate instantly via Key or Ko-fi email.\r\n- *100% of Supporter contributions fund dedicated testing storage for game fixes and purchasing & maintaining **Online Multiplayer** servers for the next update.*\r\n\r\n---\r\n\r\n## Requirements\r\n\r\n| Component | Requirement |\r\n| :--- | :--- |\r\n| **iPhone** | Apple A14 Bionic or later · **iOS 26.0+** *(all A-series GPUs use ASTC 4x4 / software no-BC fallback)* |\r\n| **iPad** | Apple A14 Bionic / M1 or later · **iPadOS 26.0+** *(Apple M-series supports hardware BC textures)* |\r\n| **Graphics / Arch** | Apple Silicon `arm64` · Apple **Metal** |\r\n| **Game Files & Keys** | Your own legally dumped games + `prod.keys` *(not required for `.nup`)* |\r\n| **Sideloading** | **AltStore**, **SideStore**, **LiveContainer**, or personal `.p12` *(enable **Increased Memory Limit** for heavier titles)* |\r\n\r\n---\r\n\r\n## Installation\r\n\r\n1. Download **`NusaNX-0.4-public.ipa`** from the **Assets** section below.\r\n2. Sign and sideload using **AltStore**, **SideStore**, **LiveContainer**, or your preferred signing tool *(enable **Increased Memory Limit**)*.\r\n3. Import your `prod.keys` and select a legally dumped game (`.nsp`, `.xci` or `.nup`).\r\n4. Port and install the generated game IPA, or launch directly via Direct Play / LiveContainer.\r\n\r\n## Community & Support\r\n\r\n- **Discord:** https://discord.gg/a4eFRuzCH\r\n- **Support on Ko-fi:** https://ko-fi.com/nusanx\r\n\r\n## Legal Notice\r\n\r\nNo Nintendo firmware, decryption keys, or copyrighted game assets are included. Use only game dumps and keys you are legally authorized to use. This project is not affiliated with or endorsed by Nintendo.",
-          "downloadURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.4/NusaNX.0.4.ipa",
-          "size": 12293158,
+          "version": "NusaNX-0.5",
+          "date": "2026-12-23T13:15:07Z",
+          "localizedDescription": "# NusaNX v0.5\r\n\r\n## Highlights\r\n\r\n### Standalone & Split IPA Export Is Back\r\nWe have brought back the **Export to IPA** feature—offering both **Standalone IPA** and **Split IPA + Game Data**—especially to help users who run into `.p12` signing issues on **FlareStore** or other sideloading tools, so you can still play games ported with NusaNX.\r\n\r\n- Available directly from the `+` menu (**Import Game** / **Export to IPA** → choose Full or Split).\r\n- Output files (IPA and game data for Split mode) are saved together in one folder under `Exported/<Game>/`, with an English completion popup.\r\n- Exported IPAs require a **one-time online activation** and then work **offline** on authorized devices.\r\n\r\n> **Anti-Piracy Policy:** NusaNX strictly does **not** support piracy or sharing exported IPAs. Every exported IPA is locked to the device that exported it:\r\n> - **Standard users:** 1 device\r\n> - **Supporters:** up to **3 personal devices**\r\n> These limits exist to keep exported builds strictly for personal use and to protect the project from potential takedowns by Nintendo. Please only export games you legally own, and do not share or redistribute exported IPAs.\r\n\r\n### Performance & Compatibility\r\n- **Zelda: Breath of the Wild:** Fixed severe stuttering by keeping asynchronous shader handling enabled by default and preventing launcher overrides.\r\n- **Crash Team Racing Nitro-Fueled:** Improved frame pacing and stability.\r\n- **Live Compatibility Registry:** Expanded to **534 verified playable games** (including newly promoted v0.5 candidates).\r\n- **Cross-Region Matching:** Compatibility profiles and patch lookups now include normalized game-name fallbacks instead of relying strictly on a single Title ID.\r\n\r\n### New UI, Setup & Controls\r\n- **First-Run Setup Wizard:** Flexible iPad & iPhone layout with required `prod.keys` check, real device analysis (CPU, RAM, GPU, and increased-memory entitlement), and a live auto-updating list of popular compatible games.\r\n- **Revamped Compatibility Browser:** Faster, smoother grid UI with real game icons and device-based game recommendations.\r\n- **Per-Game Custom Touch Controller:** Customize each button individually with an expanded icon & symbol library (available in-game and under **Options → Game Settings**). Removed in-game cheats/mods, AI auto-layout, and gamepad input test for a cleaner experience.\r\n- **FPS Counter Pill & Performance Overlay:**\r\n  - Drag the FPS Counter Pill anywhere on screen (position is saved automatically).\r\n  - Tap the pill or overlay to open the native in-game Settings menu.\r\n  - Both overlays now display **`NusaNX v0.5`**, with responsive sizing for iPhone and iPad.\r\n- **Cleaner General Build:** Hidden developer-only entries from Settings and Game \r\n\r\n## Requirements & Notes\r\n- **OS:** iOS / iPadOS **26.0+** (ARM64)\r\n- **File:** `NusaNX 0.5.ipa`\r\n- You must supply your own legally dumped game files (`.nsp` / `.xci` / `.nup`) and `prod.keys`. **No games, ROMs, or keys are included.**\r\n- Compatible with `.p12` signing, SideStore/AltStore, and FlareStore sideloading (re-signing preserves export integrity).",
+          "downloadURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.5/NusaNX.0.5.ipa",
+          "size": 12739643,
           "minOSVersion": "15.0"
         }
       ]
@@ -2768,7 +2768,7 @@
         {
           "version": "0.0.12",
           "date": "2026-12-23T00:07:43Z",
-          "localizedDescription": "# RewindBox 0.0.12 — Build 968\n\n> [!CAUTION]\n> **IMPORTANT — BACK UP YOUR SAVES FIRST!**\n> Before updating, please copy your save files outside the RewindBox app (via the Apple **Files** app → `On My iPhone` → `RewindBox`). Recent sideloading/certificate refresh issues can reset the iOS app container and wipe in-app saves or save states.\n\nEverything since RewindBox 0.0.11 (Build 721), brought together in one major update.\n\n## ✨ New Consoles & Native Apple Metal Engines\n\n- **Switch 2 (S2Arm+) *(experimental)*:** Embedded Switch 2 engine (iPhone 16 Pro Max and newer) with `.nup` import, automatic GPU shader precompilation on import, and MetalFX Frame Interpolation.\n- **Xbox 360 (XeniOS):** Embedded Xbox 360 core (`2.4.1`) with its own playlist, JIT helper, touch controls, and in-game menu.\n- **3DS (Azahar+), PS1 (Beetle+) & DS (DeSmuME+):** Brand-new standalone native Apple Metal engines with MetalFX Spatial, Frame Interpolation (up to 120 Hz on ProMotion), cheats, HD textures, live skins, AirPlay/dual-screen layouts, and RetroAchievements.\n\n## 🎮 Major Engine Upgrades\n\n- **Switch (MeloNX+):** New native Metal renderer *(experimental)* alongside MoltenVK, major RAM/GC optimizations, and redesigned Mods / Cheats menus.\n- **GameCube & Wii (Dolphin+):** Updated core, new fast **CIR+** cached interpreter, Dual Core enabled by default, Metal 4 shader upgrades, visual controller mapper, and RetroAchievements.\n- **PS3 (RPCS3+):** Core 984 with native Metal 4 renderer *(experimental)*, crash & stability fixes, and Artemis cheats.\n- **PS2 (ARMSX2+):** Full Metal graphics settings, Vulkan (MoltenVK) backend switcher, and PS2 patch catalog.\n- **GBA & 2D (Libretro):** Built-in **HD 2D Mode** (directional xBRZ on Metal, no external packs needed), GBA MetalFX resolution selector, Libretro JIT helper, and PSP right-stick camera profiles.\n\n## 🛠️ App & Features\n\n- **RewindTranslation:** Offline real-time on-device translation across all engines.\n- **iPhone Duo Support:** Compiled with Xcode 27.1 / iOS 27.1 SDK (`UIRequiresFullScreen = false`) + hinge-aware dual-screen layouts.\n- **100% Gamepad Menus:** Full controller navigation across all 10 pause menus, customizable controller shortcut, and screen wake-lock while playing with a controller.\n- **Unified Perf HUD & RetroAchievements:** Shared HUD with live thermal load + in-game achievements, live progress, and active challenges across engines.\n- **New Auto-Synced Catalogues & QoL:** Expanded Cheats, Enhancements, HD Textures & Metal-verified Slang shaders, automatic `.m3u` multi-disc grouping, sharper 3D boxes, batch duplicate cleaner, lower-latency Chromecast receiver, and updated RewindBox Discord link in About.\n\n## Testing and known limits\n\nThe Build 968 IPA (`RewindBox-0.0.12.ipa`, CI run `51195054559`, trigger commit `2b4ce1f45`) passed offline verification (`passed-offline-checks`, `SHA256SUMS` and signer receipt matched, 4/4 offline validators `melonx`, `neoplay`, `shaders`, and `legal` exited `0`) and was compiled with Xcode 27.1 / iOS 27.1 SDK (`UIRequiresFullScreen = false`). The uploaded file matches the verified private Build 968 delivery byte for byte.\n\nFlutter and native CI test suites were marked `not-run` under the current delivery recipe. Automated and offline checks do not establish physical iPhone or iPhone Duo FPS, thermal, audio, or full-screen display behavior; this complete Build 968 package has not been gameplay-validated on a physical iPhone or iPhone Duo yet.\n\nSwitch 2 (`S2Arm+`), the MeloNX+ native Metal renderer, and the RPCS3+ native Metal 4 renderer remain **experimental** (Vulkan/MoltenVK remains available where supported). First-use shader compilation and game-specific issues may occur. Cheats and RetroAchievements depend on the game, region/revision, and engine.\n\n## Download and installation\n\n**IPA:** [RewindBox-0.0.12.ipa](https://github.com/TarbleFR/RewindBox/releases/download/0.0.12/RewindBox-0.0.12.ipa)\n\n**SideStore / AltStore Classic source:** [source.json](https://raw.githubusercontent.com/TarbleFR/RewindBox/main/source.json) (also attached to this release)\n\n- Requires **iOS 18.0 or later** (Switch 2 / S2Arm+ targets iPhone 16 Pro Max and newer).\n- Re-sign with SideStore, AltStore Classic, or your usual compatible sideloading tool. This is not a notarized AltStore PAL package or a directly installable Apple distribution build.\n- Public release: **0.0.12** (IPA metadata: **0.0.12, Build 968**).\n- Size: **373,145,082 bytes**.\n- SHA-256: `64651bde7006b63d50312f549a23354c343b9bfb99b18d5e140525f4bfd7f11c`.\n\nNo firmware, keys, BIOS, or game files are bundled.",
+          "localizedDescription": "# RewindBox 0.0.12 — Build 968\n\n> [!CAUTION]\n> **IMPORTANT — BACK UP YOUR SAVES FIRST!**\n> Before updating, please copy your save files outside the RewindBox app (via the Apple **Files** app → `On My iPhone` → `RewindBox`). Recent sideloading/certificate refresh issues can reset the iOS app container and wipe in-app saves or save states.\n\nEverything since RewindBox 0.0.11 (Build 721), brought together in one major update.\n\n## ✨ New Consoles & Native Apple Metal Engines\n\n- **Switch 2 (S2Arm+) *(experimental)*:** Embedded Switch 2 engine (iPhone 16 Pro Max and newer) with `.nup` import, automatic GPU shader precompilation on import, and MetalFX Frame Interpolation.\n- **Xbox 360 (XeniOS):** Embedded Xbox 360 core (`2.4.1`) with its own playlist, JIT helper, touch controls, and in-game menu.\n- **3DS (Azahar+), PS1 (Beetle+) & DS (DeSmuME+):** Brand-new standalone native Apple Metal engines with MetalFX Spatial, Frame Interpolation (up to 120 Hz on ProMotion), cheats, HD textures, live skins, AirPlay/dual-screen layouts, and RetroAchievements.\n\n## 🎮 Major Engine Upgrades\n\n- **Switch (MeloNX+):** New native Metal renderer *(experimental)* alongside MoltenVK, major RAM/GC optimizations, and redesigned Mods / Cheats menus.\n- **GameCube & Wii (Dolphin+):** Updated core, new fast **CIR+** cached interpreter, Dual Core enabled by default, Metal 4 shader upgrades, visual controller mapper, and RetroAchievements.\n- **PS3 (RPCS3+):** Core 984 with native Metal 4 renderer *(experimental)*, crash & stability fixes, and Artemis cheats.\n- **PS2 (ARMSX2+):** Full Metal graphics settings, Vulkan (MoltenVK) backend switcher, and PS2 patch catalog.\n- **GBA & All 2D Consoles (Libretro):** Unified **Apple Metal 4** presentation pipeline (with Metal 3 fallback) across **all 2D Libretro emulators**, unlocking **MetalFX Spatial**, **Frame Interpolation** (MetalFX optical flow / VideoToolbox up to 120 Hz ProMotion with 2D sprite flicker & cut guard on iOS 26+), **16-bit OLED HDR/EDR**, built-in **HD 2D Mode** (directional xBRZ on Metal, no external packs needed), GBA MetalFX resolution selector, Libretro JIT helper, and PSP right-stick camera profiles.\n\n## 🛠️ App & Features\n\n- **RewindTranslation:** Offline real-time on-device translation across all engines.\n- **iPhone Duo Support:** Compiled with Xcode 27.1 / iOS 27.1 SDK (`UIRequiresFullScreen = false`) + hinge-aware dual-screen layouts.\n- **100% Gamepad Menus:** Full controller navigation across all 10 pause menus, customizable controller shortcut, and screen wake-lock while playing with a controller.\n- **Unified Perf HUD & RetroAchievements:** Shared HUD with live thermal load + in-game achievements, live progress, and active challenges across engines.\n- **New Auto-Synced Catalogues & QoL:** Expanded Cheats, Enhancements, HD Textures & Metal-verified Slang shaders, automatic `.m3u` multi-disc grouping, sharper 3D boxes, batch duplicate cleaner, lower-latency Chromecast receiver, and updated RewindBox Discord link in About.\n\n## Testing and known limits\n\nThe Build 968 IPA (`RewindBox-0.0.12.ipa`, CI run `51195054559`, trigger commit `2b4ce1f45`) passed offline verification (`passed-offline-checks`, `SHA256SUMS` and signer receipt matched, 4/4 offline validators `melonx`, `neoplay`, `shaders`, and `legal` exited `0`) and was compiled with Xcode 27.1 / iOS 27.1 SDK (`UIRequiresFullScreen = false`). The uploaded file matches the verified private Build 968 delivery byte for byte.\n\nFlutter and native CI test suites were marked `not-run` under the current delivery recipe. Automated and offline checks do not establish physical iPhone or iPhone Duo FPS, thermal, audio, or full-screen display behavior; this complete Build 968 package has not been gameplay-validated on a physical iPhone or iPhone Duo yet.\n\nSwitch 2 (`S2Arm+`), the MeloNX+ native Metal renderer, and the RPCS3+ native Metal 4 renderer remain **experimental** (Vulkan/MoltenVK remains available where supported). First-use shader compilation and game-specific issues may occur. Cheats and RetroAchievements depend on the game, region/revision, and engine.\n\n## Download and installation\n\n**IPA:** [RewindBox-0.0.12.ipa](https://github.com/TarbleFR/RewindBox/releases/download/0.0.12/RewindBox-0.0.12.ipa)\n\n**SideStore / AltStore Classic source:** [source.json](https://raw.githubusercontent.com/TarbleFR/RewindBox/main/source.json) (also attached to this release)\n\n- Requires **iOS 18.0 or later** (Switch 2 / S2Arm+ targets iPhone 16 Pro Max and newer).\n- Re-sign with SideStore, AltStore Classic, or your usual compatible sideloading tool. This is not a notarized AltStore PAL package or a directly installable Apple distribution build.\n- Public release: **0.0.12** (IPA metadata: **0.0.12, Build 968**).\n- Size: **373,145,082 bytes**.\n- SHA-256: `64651bde7006b63d50312f549a23354c343b9bfb99b18d5e140525f4bfd7f11c`.\n\nNo firmware, keys, BIOS, or game files are bundled.",
           "downloadURL": "https://github.com/TarbleFR/RewindBox/releases/download/0.0.12/RewindBox-0.0.12.ipa",
           "size": 373145082,
           "minOSVersion": "18.0"
@@ -3427,11 +3427,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.4.0",
-          "date": "2026-12-22T18:52:31Z",
-          "localizedDescription": "## WQGuard v1.4.0 (Build 29)\n\n### 🇨🇳 核心更新与新增检测能力\n\n1. **SQLite B-Tree / WAL 漏洞载荷与 `MobileBackup` 备份逃逸深度扫描（`CVE-2026-145459` / `BookRestore:WeaponizedSQLiteSeed`）**\n   - 内置纯 Swift 零外部依赖的 **SQLite 3 B-Tree 叶子页、索引页、多页溢出链（Overflow Chain）与 `-wal` / `-journal` 叠加页重组器**（支持 UTF-8、UTF-16LE、UTF-16BE 全编码与最高 `1 GB` 分页对齐流式扫描，全程严守 `O_RDONLY | O_NOFOLLOW` 物理只读不变量）。\n   - 精准检出二进制双参数 `fts3_tokenizer(...)` 指针劫持、`load_extension(...)` 动态扩展加载、跨沙盒 `ATTACH DATABASE` 越界挂载、篡改 `MobileGestalt` 或 `CloudConfigurationDetails.plist` 的恶意 SQL 触发器、包内/容器内伪装 `Manifest.db` 越界域与路径穿越载荷，以及 `<BackupDir>/<2-hex>/<40-hex>` SHA-1 哈希备份目录中的 `BookRestore`（`ZBLDOWNLOADINFO` / `ZBKLIBRARYASSET`）越界覆写种子，对正常 Finder / iTunes 整机备份保持零误报。\n   - 新增私有 `MobileBackup.framework`、`MBManager`、`com.apple.backupd` / `com.apple.mobilebackupd` XPC 服务及 `com.apple.private.mobilebackup*` / `com.apple.private.backupd*` 越权权限静态与注册表审计。\n2. **私有 `TCC.framework` 篡改接口与 `tccd` 竞态绕过检测（`CVE-2026-132413`）**\n   - 覆盖 `PrivateFrameworks/TCC.framework` 静态链接与 `dlopen` / `NSBundle` 动态加载、私有授权写入 SPI（`TCCAccessSetForBundleId`、`TCCAccessSetForPath`、`TCCAccessOverride`、`TCCAccessReset`，含 `dlsym` 运行时解析提取）、`com.apple.tccd` / `com.apple.tccd.system` Mach 服务引用及非官方应用持有的 `com.apple.private.tcc.*` 越权签名声明。\n3. **2026 固件 CVE 暴露评估雷达扩展至 19 项（覆盖至 iOS 27.3 / 27.3.1、26.7.4 / 26.7.5 与 18.7.13）**\n   - 新增 **`CVE-2026-145459`**（SQLite 内存破坏与备份逃逸）、**`CVE-2026-114015`**（WebKit 零点击内存破坏 0day）、**`CVE-2026-145443`**（内核 `IOMobileFrameBuffer` 提权）、**`CVE-2026-132413`**（`tccd` 竞态隐私绕过）、**`CVE-2026-132466`**（ImageIO EXR/TIFF 越界写）与 **`CVE-2026-113928`**（CFNetwork HTTP/3 `Alt-Svc` 内存破坏）多分支精确版本判定与免升级缓解建议。\n4. **双槽 `CSBlob` 跨类型防遮蔽、容器 `O_NOFOLLOW` 遍历与全量回归验证**\n   - 强化 Slot 5 XML 与 Slot 7 CoreEntitlements DER 跨类型占位符防遮蔽合并、`devicectl` 注册表快照签名身份核验、`.ipa` 内隐藏扩展与纯资源 `.bundle` 审计，以及 `ScanSession` 固件态势报告序列化一致性。\n   - 全仓 **51 个 XCTest 测试套件、共计 1,028 项自动化单元与安全回归测试**在严格并发检查下 100% 通过。\n\n---\n\n### 🇺🇸 Highlights & Detection Coverage\n\n1. **SQLite B-Tree / WAL Exploit Scanner & `MobileBackup` Escape Forensics (`CVE-2026-145459` / `BookRestore:WeaponizedSQLiteSeed`)**\n   - Pure-Swift, zero-dependency SQLite 3 B-Tree table/index leaf, multi-page overflow chain, WAL frame, and multi-section rollback journal reconstructor (UTF-8, UTF-16LE, UTF-16BE, and page-aligned streaming up to `1 GB` under strict `O_RDONLY | O_NOFOLLOW` descriptors).\n   - Detects binary 2-argument `fts3_tokenizer(...)` pointer overrides, `load_extension(...)`, out-of-sandbox `ATTACH DATABASE` escapes, `MobileGestalt` / supervision SQL triggers, embedded `Manifest.db` domain/traversal hijacks, weaponized `BookRestore` (`ZBLDOWNLOADINFO` / `ZBKLIBRARYASSET`) seeds across `.ipa`, `.app`, containers, and hashed `<BackupDir>/<2-hex>/<40-hex>` MobileBackup directories (with zero false positives on untampered Finder/iTunes iOS backups), plus `MobileBackup.framework`, `MBManager`, `com.apple.mobilebackupd`, and `com.apple.private.mobilebackup*` entitlements.\n2. **Private `TCC.framework` Mutation SPI & `tccd` Race Bypass Detection (`CVE-2026-132413`)**\n   - Flags static linkage and `dlopen`/`NSBundle`/`dlsym` dynamic resolution of `PrivateFrameworks/TCC.framework`, `TCCAccessSetForBundleId`, `TCCAccessSetForPath`, `TCCAccessOverride`, `TCCAccessReset`, `com.apple.tccd` / `com.apple.tccd.system`, and unauthorized `com.apple.private.tcc.*` entitlements across Mach-O binaries and installed-app registries.\n3. **19-CVE Firmware Posture Radar (Updated Through iOS 27.3 / 27.3.1, 26.7.4 / 26.7.5 & 18.7.13)**\n   - Adds multi-branch version matrices and non-upgrade mitigations for **`CVE-2026-145459`**, **`CVE-2026-114015`**, **`CVE-2026-145443`**, **`CVE-2026-132413`**, **`CVE-2026-132466`**, and **`CVE-2026-113928`**.\n4. **Hardened Dual-Slot `CSBlob` Merging, Container `O_NOFOLLOW` Traversal & Verification**\n   - Hardens cross-type XML/DER entitlement merging, `devicectl` snapshot signer verification, pure-resource `.bundle` and dot-prefixed `.appex` inspection, and `ScanSession` firmware posture report serialization, verified across **1,028 automated unit and security regression tests in 51 XCTest suites**.\n\n---\n\n### 📦 Release Assets & SHA-256 Checksums\n\n| File | Size | SHA-256 |\n| --- | ---: | --- |\n| `WQGuard_v1.4.0.ipa` | `2,952,060 bytes` | `d690adafc19aab24b450c11d53c49d027344b9c25089366055a2f0c013835e4d` |\n| `WQGuard-Brotli-Shield.sgmodule` | `1,930 bytes` | `3934012f522276536f0d82a72241317721adaaea128871b618e04cc62ccd063f` |\n| `WQGuard-Brotli-Shield.module` | `1,370 bytes` | `95655bc7f36f6ae7a41b467242e3d37761223f2534ee92d62984b35724ac8b4a` |\n| `WQGuard-Brotli-Shield.conf` | `1,374 bytes` | `66291fe88ef0ddee0fa43f0998426484e71222ec6cc9cf26be3520d26bf93768` |\n| `WQGuard-Brotli-Shield.plugin` | `1,494 bytes` | `ece43b4af81344e8ae000b27b4f000002c840f7eaae15d5a85233cbf52ead554` |\n| `WQGuard-Brotli-Shield.stoverride` | `3,086 bytes` | `6114d6e3ce1c7dca2cf9014f0a531e8a7c69d6f03b32cc09e81db1aca861e40f` |",
-          "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.0/WQGuard_v1.4.0.ipa",
-          "size": 2952060,
+          "version": "1.4.1",
+          "date": "2026-12-23T08:51:39Z",
+          "localizedDescription": "## 🇨🇳 更新说明 (v1.4.1 / Build 30)\n\n- 新增 `0day:hotd0g`（`siriactionsd` / `VoiceShortcuts` 与 `PhotosFileProvider` 跨沙盒任意读写 0day，截至 iOS 27.3.1+ 仍未修复）免 App Group 前置检测，覆盖 `VoiceShortcuts.framework`、`com.apple.siri.VoiceShortcuts.xpc`、`resolveBookmarkData:completion:`、Swift/ObjC 修饰协议符号与剥离符号表 `__objc_classname`、伪造 `fp:/` `PhotosFileProvider` / `FileProvider.LocalStorage` 书签记录、私有权限及跨二进制 `XPC + Bookmark/syscall + sandbox_extension_consume` 行为元组，并对 Apple 原生快捷指令、TestFlight 空数组占位符及合规 `AppIntents` / `FileProvider` / `PhotosUI` 应用保持零误报。\n- 调整固件雷达规则库至 20 项 2026 iOS 漏洞，补齐 `0day:hotd0g` 跨分支未修复状态评估（覆盖 iOS 15.0 至 27.3.1+ 及 26.x / 18.x）。\n- 调整 `CVE-2026-114015`（BoringSSL 与 `Security.framework` 首位畸形叶子证书解析差异）威胁说明与首要处置项，明确提示未升级至 iOS 27.3.1 / 26.7.5 / 18.7.13 的设备将隔空投送（AirDrop）设为「接收关闭」，防止近场攻击者伪造本人 Apple ID 绕过「仅限联系人」免弹窗接收并自动打开 PDF。\n- 修复侧载环境下点击 `App-Prefs:` 系统设置跳转被沙盒拦截时无响应的问题，自动回退打开系统设置，并补齐 Surge 护盾一键导入 URL 参数。\n- 修复 iOS 端导出审计报告时未附带当前固件雷达评估结果的问题，并在 CLI 与 Markdown / 纯文本报告中补充各漏洞已修复版本字段与固件暴露提示。\n- 同步五端防 Brotli 护盾规则版本号至 `1.4.1`，扩充自动化回归测试至 52 个 XCTest 套件共 1,031 项用例。\n\n## 🇺🇸 What's Changed (v1.4.1 / Build 30)\n\n- Added App-Group-independent pre-gate detection for `0day:hotd0g` (`siriactionsd` / `VoiceShortcuts` & `PhotosFileProvider` cross-sandbox escape, unpatched through iOS 27.3.1+), covering `VoiceShortcuts.framework`, `com.apple.siri.VoiceShortcuts.xpc`, `resolveBookmarkData:completion:`, Swift/ObjC mangled protocol symbols and stripped `__objc_classname` entries, forged `fp:/` `PhotosFileProvider` / `FileProvider.LocalStorage` bookmark targets, restricted VoiceShortcuts entitlements, and cross-binary `XPC + Bookmark/syscall + sandbox_extension_consume` tuples with zero false positives on Apple Shortcuts, TestFlight empty entitlement placeholders, and public `AppIntents` / `FileProvider` / `PhotosUI` apps.\n- Expanded `FirmwarePostureEngine` to 20 cataloged 2026 iOS vulnerabilities, tracking `0day:hotd0g` as exposed through iOS 27.3.1+ and all iOS 26.x / 18.x releases.\n- Updated `CVE-2026-114015` (BoringSSL vs. `Security.framework` index-0 malformed-leaf certificate validation mismatch) details and primary mitigation to instruct devices prior to iOS 27.3.1 / 26.7.5 / 18.7.13 to set AirDrop to `Receiving Off`, blocking spoofed self-AirDrop auto-accept and PDF auto-open chains that bypass `Contacts Only`.\n- Fixed silent no-op behavior in `MitigationRowView` when stock sideloaded iOS blocks `App-Prefs:` deep links by falling back to `UIApplication.openSettingsURLString`, and populated the Surge shield one-tap install URL parameter.\n- Attached `firmwarePosture` across all `ScanViewModel` report export paths and added `patchedVersionDescription` and combined firmware exposure alerts to CLI, Markdown, and PlainText reports.\n- Bumped all 5 proxy shield profiles to `#!version=1.4.1` and expanded automated test coverage to 1,031 XCTests across 52 suites.\n\n## 📦 Release Assets & SHA-256 Checksums\n\n| File | Size (Bytes) | SHA-256 |\n|---|---|---|\n| `WQGuard_v1.4.1.ipa` | `2,983,702` | `bfd24075b99285a0b10c2e9bf9e72c5f09ea8c3d0a748e376594d55c73c240e7` |\n| `WQGuard-Brotli-Shield.sgmodule` | `1,930` | `c7ffdd9435d27417876b2c8e5bd9d34d22071dc1ea55f7dbc178417e660cbd40` |\n| `WQGuard-Brotli-Shield.module` | `1,370` | `4c7cea5ca3de7a722665446ef01119f39a3a499738bf4f8970f78ecb38e94475` |\n| `WQGuard-Brotli-Shield.conf` | `1,374` | `bb30448eb511a214918cc890476079f9c61902406c0f0e8051d1065347c12609` |\n| `WQGuard-Brotli-Shield.plugin` | `1,494` | `4a1a697375df3f2fec4415d8a4eefbb6d8bc79a89d8ccf25c1c681f926aab4c4` |\n| `WQGuard-Brotli-Shield.stoverride` | `3,086` | `517af0d9ffae1f574bbc23c951a22c44b03f3e1ffd017eebeeb433217af5b549` |",
+          "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.1/WQGuard_v1.4.1.ipa",
+          "size": 2983702,
           "minOSVersion": "16.0"
         }
       ]
@@ -3453,11 +3453,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.7.2",
-          "date": "2026-12-22T04:30:47Z",
-          "localizedDescription": "**空间透镜移动与复制、崩溃记录、备份变化提示，HDManager 支持 LiveContainer 访客环境，并修复 iOS 27.3.1 名称解析**\n\n- WQManager 与 HDManager 同步升级到 0.7.2：新增「移动到…」「复制到…」、意外退出后的崩溃报告、备份期间文件持续变化提示。\n- 修复扫描失败、项目受限和保留旧索引时的原因说明；开启「减弱动态效果」时进度提示不再被灵动岛遮挡。\n- HDManager 修复 LiveContainer 访客环境下的访问与 App 枚举：hotd0g 连接失败时在未修补系统上回落到 worse_query，解析真实 App Group 目录；直接列 App 容器失败后继续标准枚举，并在扫描诊断中记录失败原因。\n- iOS 27.3.1 上按最新 LaunchServices 名称库布局读取 App 名称，直接列 App 容器时同样生效；扫描诊断新增名称库信息，工具菜单可复制诊断。\n\n**安装**\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.7.2.ipa` | WQManager 0.7.2（构建 12），ldid 签名，`mumu.pduola.WQManager`，App Group `group.mumu.wqmanager` |\n| `WQManager-0.7.2.ipa.sha256` | WQManager SHA-256 |\n| `WQManager-0.7.2-dSYM.zip` | WQManager 调试符号 |\n| `HDmanager-0.7.2.ipa` | HDManager 0.7.2（构建 14），ldid 签名（Team `7CWD652HZ9`），`mumu.pduola.HDManager`，App Group `group.mumu.wqmanager.hotd0g` |\n| `HDmanager-0.7.2.ipa.sha256` | HDManager SHA-256 |\n| `HDmanager-0.7.2-dSYM.zip` | HDManager 调试符号 |\n\n```\nf4c16c60ef6d396490592632603fa78d377f1b661e6f5f3ac313f627c0ada6af  WQManager-0.7.2.ipa\n48fbf1ef3426a0114d0883d4b492c12cf6441d27c0545258b13ea112b9fae6fb  HDmanager-0.7.2.ipa\n```\n\n**升级提示**\n\n本次不更改备份格式或历史存储目录。升级前请另存重要备份，并确保能找到加密备份的恢复密码。HDManager 与 WQManager 共享备份格式，但保留各自的存储与发布记录。",
-          "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.7.2/HDmanager-0.7.2.ipa",
-          "size": 1878423,
+          "version": "0.7.3",
+          "date": "2026-12-23T08:08:16Z",
+          "localizedDescription": "**WQManager 0.7.3 与 HDManager 0.7.3**\n\n- 备份和恢复校验无法创建目录枚举器时返回错误，不再把枚举失败当成空目录。\n- 恢复写入失败后，自动回滚前再次核对目标容器和 App 运行状态；若目标正在运行，或状态未知且用户未确认关闭，保留恢复日志和安全备份，待关闭 App 后再修复。\n- 读取目录和校验文件遇到权限错误时重试授权。\n- 完整查找后未找到名称库的结果缓存一天，手动刷新可立即重试；共享容器列表在后台解析名称，滚动时不再同步查库。\n\n**安装**\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.7.3.ipa` | WQManager 0.7.3（构建 13），ldid 签名，`mumu.pduola.WQManager`，App Group `group.mumu.wqmanager` |\n| `WQManager-0.7.3.ipa.sha256` | WQManager SHA-256 |\n| `WQManager-0.7.3-dSYM.zip` | WQManager 调试符号 |\n| `HDmanager-0.7.3.ipa` | HDManager 0.7.3（构建 15），ldid 签名（Team `7CWD652HZ9`），`mumu.pduola.HDManager`，App Group `group.mumu.wqmanager.hotd0g` |\n| `HDmanager-0.7.3.ipa.sha256` | HDManager SHA-256 |\n| `HDmanager-0.7.3-dSYM.zip` | HDManager 调试符号 |\n\n```\n4680d544a44b66a7a9eb721210d0915427673c71d76ab2c574d162ed4979331b  WQManager-0.7.3.ipa\n128e28e571e720069c0923f981f14e29a7a55b89c49b66806fb8858f394a867f  HDmanager-0.7.3.ipa\n```\n\n本次不更改备份格式或历史存储目录。升级前请另存重要备份，并确保能找到加密备份的恢复密码。",
+          "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.7.3/HDmanager-0.7.3.ipa",
+          "size": 1885247,
           "minOSVersion": "26.0"
         }
       ]
@@ -3642,6 +3642,83 @@
   ],
   "news": [
     {
+      "appID": "com.nusanx.studio",
+      "title": "NusaNX NusaNX-0.5 · 23 Dec 2026",
+      "identifier": "NusaNX-release-NusaNX-0.5",
+      "caption": "NusaNX NusaNX-0.5 is available.",
+      "date": "2026-12-23T13:15:07Z",
+      "tintColor": "#00C2FF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NusaNX/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/optimalabsistem/NusaNX/releases/tag/NusaNX-0.5"
+    },
+    {
+      "appID": "com.antunes.app",
+      "title": "Antunes 4.9 · 23 Dec 2026",
+      "identifier": "Antunes-release-4.9",
+      "caption": "Antunes 4.9 is available.",
+      "date": "2026-12-23T11:37:47Z",
+      "tintColor": "#222222",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.9"
+    },
+    {
+      "appID": "com.zephyr.breeze",
+      "title": "Breeze 3.1.5 · 23 Dec 2026",
+      "identifier": "Breeze-release-v3.1.5",
+      "caption": "Breeze 3.1.5 is available.",
+      "date": "2026-12-23T10:23:15Z",
+      "tintColor": "#E03030",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Breeze/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.5"
+    },
+    {
+      "appID": "dev.margbug.mydouyin.ios",
+      "title": "MyDouyin 0.4.13 · 23 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.13",
+      "caption": "MyDouyin 0.4.13 is available.",
+      "date": "2026-12-23T09:22:50Z",
+      "tintColor": "#25F4EE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.13"
+    },
+    {
+      "appID": "com.wqguard.app",
+      "title": "WQGuard 1.4.1 · 23 Dec 2026",
+      "identifier": "WQGuard-release-v1.4.1",
+      "caption": "WQGuard 1.4.1 is available.",
+      "date": "2026-12-23T08:51:39Z",
+      "tintColor": "#00C7A5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQGuard/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Kianuni/WQGuard/releases/tag/v1.4.1"
+    },
+    {
+      "appID": "mumu.pduola.WQManager",
+      "title": "WQManager 0.7.3 · 23 Dec 2026",
+      "identifier": "WQManager-release-v0.7.3",
+      "caption": "WQManager 0.7.3 is available.",
+      "date": "2026-12-23T08:08:16Z",
+      "tintColor": "#242529",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQManager/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/hseons/WQManager/releases/tag/v0.7.3"
+    },
+    {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.0.38 · 23 Dec 2026",
+      "identifier": "i短剧-release-v1.0.38-release",
+      "caption": "i短剧 1.0.38 is available.",
+      "date": "2026-12-23T06:35:37Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.38-release"
+    },
+    {
       "appID": "com.jbdotparty.Erosion",
       "title": "Erosion-CN 1.0.12 · 23 Dec 2026",
       "identifier": "Erosion-CN-release-v1.0.12",
@@ -3708,17 +3785,6 @@
       "url": "https://github.com/vrcm-team/VRCM/releases/tag/1.1.7"
     },
     {
-      "appID": "com.wqguard.app",
-      "title": "WQGuard 1.4.0 · 22 Dec 2026",
-      "identifier": "WQGuard-release-v1.4.0",
-      "caption": "WQGuard 1.4.0 is available.",
-      "date": "2026-12-22T18:52:31Z",
-      "tintColor": "#00C7A5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQGuard/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Kianuni/WQGuard/releases/tag/v1.4.0"
-    },
-    {
       "appID": "com.huami.gestultx",
       "title": "GestaltX 1.2.4 · 22 Dec 2026",
       "identifier": "GestaltX-release-v1.2.4",
@@ -3730,17 +3796,6 @@
       "url": "https://github.com/huamidev/GestaltX/releases/tag/v1.2.4"
     },
     {
-      "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.12 · 22 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.12",
-      "caption": "MyDouyin 0.4.12 is available.",
-      "date": "2026-12-22T17:15:35Z",
-      "tintColor": "#25F4EE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.12"
-    },
-    {
       "appID": "com.duke486.pixez.ipad",
       "title": "PixAP 3.0.0 · 22 Dec 2026",
       "identifier": "PixAP-release-v3.0.0",
@@ -3750,17 +3805,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
       "notify": true,
       "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.0"
-    },
-    {
-      "appID": "com.antunes.app",
-      "title": "Antunes 4.8 · 22 Dec 2026",
-      "identifier": "Antunes-release-4.8",
-      "caption": "Antunes 4.8 is available.",
-      "date": "2026-12-22T16:18:33Z",
-      "tintColor": "#222222",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.8"
     },
     {
       "appID": "dev.bilisail.bilisail",
@@ -3838,17 +3882,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/news.webp",
       "notify": true,
       "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.7"
-    },
-    {
-      "appID": "mumu.pduola.WQManager",
-      "title": "WQManager 0.7.2 · 22 Dec 2026",
-      "identifier": "WQManager-release-v0.7.2",
-      "caption": "WQManager 0.7.2 is available.",
-      "date": "2026-12-22T04:30:47Z",
-      "tintColor": "#242529",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQManager/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/hseons/WQManager/releases/tag/v0.7.2"
     },
     {
       "appID": "com.zhosix.glass",
@@ -3981,17 +4014,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
       "notify": true,
       "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.2.2"
-    },
-    {
-      "appID": "com.local.STV",
-      "title": "i短剧 1.0.37 · 20 Dec 2026",
-      "identifier": "i短剧-release-v1.0.37-release",
-      "caption": "i短剧 1.0.37 is available.",
-      "date": "2026-12-20T19:11:12Z",
-      "tintColor": "#F05060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.37-release"
     },
     {
       "appID": "com.huami.facet",
@@ -4335,17 +4357,6 @@
       "url": "https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.3"
     },
     {
-      "appID": "com.zephyr.breeze",
-      "title": "Breeze 3.1.4 · 14 Dec 2026",
-      "identifier": "Breeze-release-v3.1.4",
-      "caption": "Breeze 3.1.4 is available.",
-      "date": "2026-12-14T03:13:46Z",
-      "tintColor": "#E03030",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Breeze/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.4"
-    },
-    {
       "appID": "com.christianselig.Apollo",
       "title": "Apollo for Reddit 4.2.1 · 14 Dec 2026",
       "identifier": "Apollo for Reddit-release-v1.15.11_4.2.1",
@@ -4366,17 +4377,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/OpenScreenSharing/images/news.webp",
       "notify": true,
       "url": "https://github.com/nekohasekai/open-screen-sharing/releases/tag/v1.1.0"
-    },
-    {
-      "appID": "com.nusanx.studio",
-      "title": "NusaNX NusaNX-0.4 · 13 Dec 2026",
-      "identifier": "NusaNX-release-NusaNX-0.4",
-      "caption": "NusaNX NusaNX-0.4 is available.",
-      "date": "2026-12-13T03:28:35Z",
-      "tintColor": "#00C2FF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/NusaNX/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/optimalabsistem/NusaNX/releases/tag/NusaNX-0.4"
     },
     {
       "appID": "io.nekohasekai.swipt",

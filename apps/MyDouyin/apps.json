@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.12",
-          "date": "2026-12-22T17:15:35Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.12-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.12-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **安卓更新更稳：连不上 GitHub 也能下** 安卓手机和 TV 检查更新、下载会在 GitHub 与多个国内镜像之间自动切换，太慢或断开就换线路并从断点接着下。设置里可以选「更新线路」，手机失败时能打开下载页，电视会显示下载页二维码（#1200 #1317）；修复小米手机下载后无法安装更新（#1320）。**0.4.11 及更早的版本**请到官网下载页选国内线路覆盖安装一次，登录和设置都会保留。\n- **安卓离线下载重做** 一部剧一张卡，点开看每一集，可以按状态筛选、按时间、占用空间或剧名排序（#1383）。支持多选后一起取消、重试、删除或导出（#1382）。影视和红果的详情页、播放器选集里都能多选下载，已下载的会自动跳过（#1380）；修复备用线路集数不够时下成别的一集。\n- **安卓与 TV：收藏、收听和备份** 不用登录的「本地收藏」来到手机和 TV，影视、直播、短剧、各平台视频和电台都能收藏（#1195）。网络电台新增收听历史和收藏（#1321），B 站可以只听声音（#1357），X 推荐改成双列瀑布流、点开上下滑动（#1344），「继续观看」支持多选删除（#1344）。设置可以导出、导入，和电脑通用；登录会话单独加密导出；WebDAV 支持只同步设置（#758）。抖音可以在 App 内分享给好友。TV 直播新增可开关的弹幕侧栏（#1339），播放时上下键的作用可以自己选（#1316）。知乎信息流和问答详情重新设计（#1318）。\n- **iOS：抖音合集、私信与发现页** 评论面板新增「合集」标签，直接选集并连续播放（#1389）。抖音页可以看私信、回复文字、打开图片和分享的视频，有未读提示（#1386）。从视频进作者主页会定位到正在看的视频（#1390）。分享面板可以直接选抖音好友（#1340），搜索页和发现页腾出了更多空间（#1341 #1342），评论的回复加载更稳定，遇到验证也能在 App 内完成（#1325 #1328）。\n- **推荐、无痕与共同修复** 抖音新增「App 推荐」频道，用的是抖音 App 自己的推荐流，网页版推荐总是重复时可以换着刷（#1373）。无痕模式会隐藏影视和各平台页面里的观看记录，看小说也不再留下进度（#1151）。修复 B 站收藏混入观看历史（#1366）、私信里的视频无法播放（#1324）、番茄小说章节不更新（#1319）、播放进度偶尔倒退，以及多账号同步遗漏（#758）。MyEmby `v0.1.2` 的集数、类型和线路名称更清楚（#1351 #1352 #1353）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.12-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.12/mydouyin-ios-0.4.12-unsigned.ipa",
-          "size": 17582469,
+          "version": "0.4.13",
+          "date": "2026-12-23T09:22:50Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.13-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.13-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **抖音：图集、屏蔽作者和跳过广告（安卓 / iOS）** 推荐、关注、作者主页、搜索和收藏里都能看图集，手动翻到哪张就停在哪张（#1388）。新增「屏蔽作者」，屏蔽后两个推荐流里不再出现他的作品，在设置里可以取消；设置里可以打开「跳过广告带货」，默认关闭，电视也有（#1373）。\n- **安卓抖音** 从视频进作者主页会停在正在看的视频，上下都能接着看（#1399）。横屏播放时按钮几秒后自动隐藏，轻点画面就回来（#1410）。\n- **iOS 抖音** 私信成了普通标签，从推荐页左滑就能到，从屏幕右侧起手左滑仍是进作者主页。切换频道再回来会停在原来的位置，视频接着放（#1418）。\n- **影视：网盘扫码和搜索** 播放需要登录网盘的线路时，二维码直接显示在安卓电视或手机上，扫码后自动继续播放，需要同时更新伴侣。修复部分源搜索后打不开影片，搜索结果会标出来自哪个源（#1411）。配合新版伴侣，Docker 上的加密影视源可以正常加载（#1413）。\n- **番茄小说** 滚动阅读到章末，再往上滑一下松手就进下一章（#1408）。「最近在读」里可以移除一本书，书架和进度都保留（#1409）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.13-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.13/mydouyin-ios-0.4.13-unsigned.ipa",
+          "size": 17674596,
           "minOSVersion": "17.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.12 · 22 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.12",
-      "caption": "MyDouyin 0.4.12 is available.",
-      "date": "2026-12-22T17:15:35Z",
+      "title": "MyDouyin 0.4.13 · 23 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.13",
+      "caption": "MyDouyin 0.4.13 is available.",
+      "date": "2026-12-23T09:22:50Z",
       "tintColor": "#25F4EE",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
       "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.12"
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.13"
     }
   ]
 }
