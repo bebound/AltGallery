@@ -1059,11 +1059,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.0.11",
-          "date": "2026-12-16T03:08:01Z",
-          "localizedDescription": "## Erosion-CN v1.0.11 (Build 36)\n\n> [!IMPORTANT]\n> **System Compatibility / 系统兼容性提示**  \n> - **Supported / 完整支持**：`iOS / iPadOS 27.0 – 27.2.1` and `27.3 beta 1` (`24C503*`).  \n> - **Patched / 已封堵**：Apple patched `worse_query` starting in **`iOS 27.3 beta 2` (`24C5049d+`)**. Do **NOT** update past `27.3 beta 1` if you rely on Erosion-CN.\n\n---\n\n### What's New / 更新内容\n\n1. **Streamlined Main UI Footers & Removed Technical Jargon Clutter / 全面精简主界面分组脚注与技术副标题** *(Thanks to [@undef1ned-dev0](https://github.com/undef1ned-dev0) in [#107](https://github.com/Kianuni/Erosion-CN/issues/107))*\n   - **Trimmed Verbose Section Footers & Internal Key Subtitles / 移除长段原理脚注与内部键名副标题**：Cleaned up multi-line technical essays and internal symbol/flag names across Home, Tweaks, Settings, MobileGestalt, Lock-Screen Config, Splash Ad Blocker, Cache Cleaner, and Diagnostics views; detailed notes remain accessible on demand via each item's `(i)` info popup.\n   - **Removed `[Beta]` Prefix Clutter & Redundant Healthy-State Rows / 去除常驻测试标签与无异常占位行**：Stripped repetitive `[测试特性]` / `[测试]` prefixes across feature lists, and collapsed healthy dynamic-offset rows and permanently guarded high-risk experimental toggles from the main list by default (auto-surfacing on conflicts or when *Show Hidden Tweaks* is enabled; full offset calibration report moved to *Gestalt Settings → View Dynamic Cache Offsets*), while preserving 100% of hardware guardrails and bilingual EN/ZH support.\n\n> 📜 Full changelog / 完整更新日志：**[CHANGELOG.md](https://github.com/Kianuni/Erosion-CN/blob/main/CHANGELOG.md)** · User Guide / 使用指南：**[USAGE_GUIDE.md](https://github.com/Kianuni/Erosion-CN/blob/main/USAGE_GUIDE.md)**\n\n---\n\n### Install & Checksum / 下载安装与校验\n\n- **SideStore / AltStore / Feather Official Source / 官方更新源**：`https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json` *(auto-synced by CI after release / 发版后由 GitHub Actions 自动同步)*\n- **IPA Asset / 安装包文件**：`Erosion_v1.0.11_Bilingual.ipa` (`7,104,594` bytes; preserve `App Group` entitlements when signing)\n- **SHA-256**：`9cc5a40ef1ea7752cb54d08cc3ec2109b3c871985d997233ba9e406211e93a6c`",
-          "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.11/Erosion_v1.0.11_Bilingual.ipa",
-          "size": 7104594,
+          "version": "1.0.12",
+          "date": "2026-12-23T05:14:41Z",
+          "localizedDescription": "## Erosion-CN v1.0.12 (Build 37)\n\n> [!IMPORTANT]\n> **系统兼容与签名提示 / Compatibility & Signing Notes**\n> - 支持系统范围扩展至 `iOS / iPadOS 26.0 - 27.4 beta`（`27.0 - 27.2.1` 与 `27.3 beta 1` 保持 `worse_query` 通道，`27.3 beta 2+`、`27.3`、`27.4 beta` 及 `26.7.3+` 自动切换至 `Splork (hotd0g)` 兼容通道）。\n> - 侧载签名仅需保留至少一个有效 `App Group` 权限（SideStore / AltStore / Feather 默认支持；在 `27.3+` 的 `LiveContainer` 内运行需额外配置一个空备用 `App Group`）。\n> - 国行 `CH/A` 设备在 `27.3+` 仍受本地 `eligibilityd` 策略限制，看重海外 Apple 智能体验仍建议停留在 `27.2.1`。\n> - Supported on `iOS / iPadOS 26.0 - 27.4 beta`. Keep at least one valid `App Group` entitlement when signing (`LiveContainer` on `27.3+` requires one extra empty fallback `App Group`).\n\n### 更新内容 / What's New\n\n#### 简体中文\n- 新增 `iOS / iPadOS 27.3 beta 2+`、`27.3`、`27.4 beta` 及 `26.7.3+` 沙盒兼容通道，支持 `MobileGestalt` 读写及 `/var/mobile` 应用数据、共享组（`AppGroup`）与媒体目录管理。\n- 新增 `iOS 27.3` 的 `CSStore2` 应用与插件记录解析布局，保持第三方应用容器与中英文名称快速映射。\n- 新增同名文件夹导入「合并（覆盖同名文件，保留其余）」选项，支持 SQLite 伴随文件（`-wal` / `-shm` / `-journal`）联动校验与异常自动回滚。\n- 新增文本查看器系统原生页内关键词查找，支持在只读或编辑状态下跳转上/下一处匹配。\n- 新增内置图片查看器，支持 `WebP`、`GIF`、`APNG`、`PNG`、`JPEG`、`HEIC` 等动静态图片预览、无扩展名图片缓存文件识别、对比度背景切换及双指/双击缩放。\n- 调整目录递归搜索与最大 100 文件分析的定位操作，点击定位自动进入文件所在目录并滚动居中高亮目标项。\n- 修了 `/var` 与 `/private/var` 沙盒路径规范化及句柄引用计数释放边界，并为 `27.3+` 下不可达的非 `MobileGestalt` `/var/containers` 目录补充即时提示。\n- 新增设置页对 `lostfnm (hotd0g)` 与 `huami1314 (Splork)` 的开源致谢。\n\n#### English\n- Added the `Splork (hotd0g)` sandbox compatibility route for `iOS / iPadOS 27.3 beta 2+`, `27.3`, `27.4 beta`, and `26.7.3+`, supporting `MobileGestalt` read/write and `/var/mobile` app data, `AppGroup`, and media directory tools.\n- Added `iOS 27.3` `CSStore2` bundle and plugin record layout support for fast container and localized app name resolution.\n- Added a *Merge (Replace Matching Files)* option when importing colliding folders, preserving untouched local files with SQLite `-wal` / `-shm` / `-journal` companion safety and automatic rollback on failure.\n- Added native iOS in-file Find navigator support to the text viewer across read-only and editing modes.\n- Added a built-in image viewer supporting static and animated `WebP`, `GIF`, `APNG`, `PNG`, `JPEG`, `HEIC`, and extensionless cached image files with contrast background toggle and pinch/double-tap zoom.\n- Adjusted recursive folder search and Top 100 largest files locate actions to open the parent directory and auto-scroll to highlight the target item.\n- Fixed `/var` vs `/private/var` path canonicalization and sandbox handle reference-counting boundaries, with clear notices for unreachable `/var/containers` paths on `27.3+`.\n- Added credits for `lostfnm (hotd0g)` and `huami1314 (Splork)` in Settings.\n\n完整记录 / Changelog: [CHANGELOG.md](https://github.com/Kianuni/Erosion-CN/blob/main/CHANGELOG.md) · 使用指南 / Guide: [USAGE_GUIDE.md](https://github.com/Kianuni/Erosion-CN/blob/main/USAGE_GUIDE.md)\n\n### 下载与校验 / Install & Checksum\n\n- SideStore / AltStore / Feather 自动更新源 / Source URL: `https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json`\n- 安装包 / IPA Asset: `Erosion_v1.0.12_Bilingual.ipa` (`7186804` bytes)\n- SHA-256: `3c847b12482136fb53f97ef56bc3c6c5a20baca252b68f50ae99e7bf280c90c6`",
+          "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.12/Erosion_v1.0.12_Bilingual.ipa",
+          "size": 7186804,
           "minOSVersion": "26.0"
         }
       ]
@@ -1375,11 +1375,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.9.2",
-          "date": "2026-12-21T13:01:23Z",
-          "localizedDescription": "# HGhubX v3.9.2\n\n标准版支持在播放时调整画面尺寸，也包含上一版未正式发布的图文浏览与搜索改进。\n\n## 新增与优化\n1. **画面尺寸**：手机在「更多 → 播放设置 → 画面尺寸」选择，桌面和图文内嵌播放器点控制栏中的「适应」切换。「适应」保留完整画面，「铺满」保持比例并裁掉边缘，「拉伸」填满屏幕、不裁边，但画面比例会改变。\n2. **连续观看**：同一作品切集、切换清晰度和进出全屏时沿用所选模式。换一部作品时恢复「适应」。\n3. **图文与视频混排（#723）**：列表与搜索结果可同时展示图文和视频，点击图文直接看详情。纯图文源默认搜索帖子。\n\n## 安装与兼容提示\n- Windows 可选安装包或便携包，Linux 可选 deb 或 rpm。macOS 请按 Apple 芯片或 Intel 芯片选择对应的 dmg。\n- Android 按处理器架构选择签名 APK（`versionCode=3009002`）。iOS 的 IPA、HarmonyOS 的 HAP 需要自行签名安装。\n- Android TV 请使用独立的 `tv-v3.9.2` 安装包。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.9.2/HGhubX_3.9.2_ios.ipa",
-          "size": 8202814,
+          "version": "3.9.3",
+          "date": "2026-12-23T01:06:10Z",
+          "localizedDescription": "# HGhubX v3.9.3\n\n标准版可以在「选集」里直接换季，切集时也能看到当前分集的标题。\n\n## 新增与优化\n1. **在选集面板换季（#730）**：打开「选集」，横向滑动季列表即可切换。各季分别记录观看进度。末集播完后，如果能确定紧接着的下一季，会出现「播放下一季」按钮，由你决定是否继续。\n2. **手动关联续作（#730）**：优先按视频源提供的系列编号识别。同名剧或没有明确季号的作品，可点选集面板的链条图标，在「管理关联」里搜索同一来源的作品，确认或解除关联。关联只保存在本机。\n3. **分集标题（#728）**：切集时，播放页和系统媒体控件跟随当前分集更新标题。视频源没有提供有效集名时保留作品名。\n4. **专题筛选与作者排序（#725、#726）**：专题详情可按连载、完结筛选；视频源提供排序选项时，在列表上方切换。作者主页不再同时显示两套排序菜单。\n\n## 修复\n1. **iOS 深色模式（#729）**：修复切换视频源时当前源名称与选中背景混在一起，以及深色背景上状态栏时间和图标看不清的问题。\n\n## 安装与兼容提示\n- Windows 可选安装包或便携包，Linux 可选 deb 或 rpm，macOS 请按 Apple 芯片或 Intel 芯片选择 dmg。\n- Android 请按设备架构选择签名 APK（`versionCode=3009003`），同签名覆盖升级可保留本机数据。iOS 的 IPA、HarmonyOS 的 HAP 需自行签名安装。\n- Android TV 请使用独立的 `tv-v3.9.3` 安装包。选季范围取决于当前视频源提供的系列信息及搜索结果。\n\n## 致谢\n- 感谢 @makisekurisu-jp 改进作者主页排序和专题详情筛选。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.9.3/HGhubX_3.9.3_ios.ipa",
+          "size": 8208212,
           "minOSVersion": "15.0"
         }
       ]
@@ -1624,11 +1624,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.30.2",
-          "date": "2026-12-21T12:05:26Z",
-          "localizedDescription": "## Android 应用内更新修复\n\n* 修复 Android 9 上读取更新包签名失败，导致无法启动安装程序的问题。此修复适用于 Direct 版手机、平板和电视。\n* Android 电视缺少单独的应用授权页时，Jellume 会检查全局安装开关，并尝试打开安装来源列表、电视安全设置或系统设置首页。可用入口取决于电视固件。\n\n如果旧版无法启动安装程序，请下载与设备架构匹配的 Direct APK，直接覆盖安装，无需卸载旧版。安装时仍需在系统界面确认。\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/compare/direct-v1.30.1+157-gcb0ba2691577...direct-v1.30.2+158-gbb724577137e",
-          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.30.2%2B158-gbb724577137e/Jellume-1.30.2-ios-unsigned.ipa",
-          "size": 21904553,
+          "version": "1.30.3",
+          "date": "2026-12-23T04:46:36Z",
+          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n* Android TV 使用 libdovi 在本地将杜比视界 Profile 7 转为 8.1 by @eater-altria in https://github.com/eater-altria/Jellume/pull/8\n* 统一各端网络设置入口，将 HTTP 连接提醒与电视代理放在同一页 by @eater-altria in https://github.com/eater-altria/Jellume/pull/9\n* 修复 Emby 远程 STRM 原画播放报错，支持按服务器选择播放方式 by @eater-altria in https://github.com/eater-altria/Jellume/pull/10\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n* @GQingL made their first contribution in https://github.com/eater-altria/Jellume/pull/6\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.30.3+159-gc0a2a6ddf55e",
+          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.30.3%2B159-gc0a2a6ddf55e/Jellume-1.30.3-ios-unsigned.ipa",
+          "size": 21913004,
           "minOSVersion": "15.0"
         }
       ]
@@ -2715,11 +2715,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.6.1",
-          "date": "2026-12-21T18:52:53Z",
-          "localizedDescription": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.6.1-Widgets.ipa`** *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and **AltStore / SideStore / iloader** on free Apple IDs (`ALTAppGroups` remapping supported) if you have 2 App IDs available. **Sideloadly cannot remap `ALTAppGroups` on free Apple IDs, so widgets will not work with Sideloadly.**\n> - **`Recon_Bolt-v2.6.1-NoWidgets.ipa`** *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for **Sideloadly** on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor polish, stability, and performance update introducing **pregame enemy loadouts**, **Night Market** in Multi-Account Store Radar, a **redesigned Hub**, smooth **OKLCH agent gradients**, loading skeletons, and full **FR/EN translation parity**.\n\n### Highlights\n\n* **Pregame Enemies & Incognito Badges:**\n  * Live Agent Select now displays enemy team loadouts directly during pregame.\n  * Added **Incognito** badges for players using hidden names.\n* **Hub Overhaul & OKLCH Agent Gradients:**\n  * Reorganized the **Hub** into clearer sections (Encyclopedia, Stats & Career, Store & Collection, Tools, and Archives) with sharper semantic contrast and clip-free gradients.\n  * Added perceptually smooth **OKLCH** gradient interpolation for agent backgrounds and cards.\n  * Moved the **Act Wrapped** tile to the end of Career and cleaned up the tile badge.\n* **Performance, Skeletons & Account Switching:**\n  * Added redacted **skeleton loading placeholders** across Live Match, Line-Ups, Crosshairs, Leaderboard, and Multi-Account Store Radar.\n  * Added search **debouncing** across heavy searchable lists and weapon skin search.\n  * Parallelized missing match detail fetches for widgets and isolated tab state to prevent stale reloads when switching accounts.\n* **Store, Widgets & Stability Fixes:**\n  * Included **Night Market** offers inside **Multi-Account Store Radar**.\n  * Fixed duplicate Kingdom Credits display in the accessory store footer.\n  * Fixed teammate name resolution in the **Squad Synergy** widget.\n  * Eliminated production crash paths and hardened concurrency and error handling across the app.\n  * Achieved full **512 / 512 FR & EN** localization parity.\n* **Website & Settings:**\n  * Launched the new GitHub Pages landing page and expanded install guides (`iloader`, SideStore, LiveContainer, TrollStore, and Sideloadly+Widgets workflow).\n  * Added direct **Website** and **Star on GitHub** links inside Settings.\n\n### How to Install\n\nDownload one of the `.ipa` files below and sideload it onto your iOS device using:\n\n* Windows / macOS: **AltStore / SideStore** (supports Widgets) or [Sideloadly](https://sideloadly.io/) (use `NoWidgets` on free Apple IDs)\n* Linux: [iloader](https://github.com/nab138/iloader) (supports Widgets) or `xtool install --usb <file>.ipa`",
-          "downloadURL": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.6.1/Recon_Bolt-v2.6.1-Widgets.ipa",
-          "size": 245448702,
+          "version": "2.7",
+          "date": "2026-12-23T01:01:07Z",
+          "localizedDescription": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.7-Widgets.ipa`** *(uses 2 App IDs · 24.1 MiB)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and **AltStore / SideStore / iloader** on free Apple IDs (`ALTAppGroups` remapping supported) if you have 2 App IDs available. **Sideloadly cannot remap `ALTAppGroups` on free Apple IDs, so widgets will not work with Sideloadly.**\n> - **`Recon_Bolt-v2.7-NoWidgets.ipa`** *(uses 1 App ID · 20.1 MiB)* — Main app only without the Widgets extension. Recommended for **Sideloadly** on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor feature, localization, optimization, and icon update introducing **Head-to-Head**, **Warmup Routine**, complete **French & Spanish** translations, **nearly 10× smaller IPAs** (`24.1 MiB` Widgets / `20.1 MiB` NoWidgets), the **Reveal** & **Damascus** icons, peak **Rank** icons, and **Secret Codes**.\n\n### Highlights\n\n* **Head-to-Head & Warmup Routine:**\n  * Compare yourself against any opponent with a selectable match count, directly accessible from **Career** via the new Head-to-Head button and opponent picker sheet.\n  * Track your pre-game **Warmup Routine** checklist and see how it correlates with your match performance.\n* **Full French & Spanish Support:**\n  * Completed **`fr`**, **`es`**, and **`es-419`** translations using official Valorant terminology.\n  * Bundled root `.lproj` localization tables for `xtool` builds across all 24 languages.\n* **10× Smaller IPAs & Major Performance Gains:**\n  * Reduced `Widgets` IPA from ~232 MiB to **24.1 MiB** and `NoWidgets` from ~115 MiB to **20.1 MiB** via stripped release binaries, DEFLATE-9 compression, deduplicated widget resources, and optimized bundled assets.\n  * Faster cold start, smoother **120 Hz** scrolling, instant cached **Store** & **Live** tabs, and reduced widget memory usage.\n* **New App Icons & Secret Codes:**\n  * Made **Reveal** the new default app icon, added **Damascus**, and introduced unlockable peak **Rank** icons (Iron to Radiant) earned from any connected account.\n  * Reorganized the icon picker with collapsible sections.\n  * Added **Secret Codes** to unlock hidden app icons in **Settings** (verified remotely), with a re-lock option inside **Settings → System Settings**. *(No spoilers here — happy hunting!)*\n* **Stability, Login, Notifications & UI Polish:**\n  * Stronger offline resilience, safer login & multi-account isolation, and hardened background notifications.\n  * Harmonized Light & Dark card surfaces, improved text scaling across dense views, and updated the official website & documentation.\n  * Added the **`v2.7` Release Share Card**.\n\n### How to Install\n\nDownload one of the `.ipa` files below and sideload it onto your iOS device using:\n\n* Windows / macOS: **AltStore / SideStore** (supports Widgets) or [Sideloadly](https://sideloadly.io/) (use `NoWidgets` on free Apple IDs)\n* Linux: [iloader](https://github.com/nab138/iloader) (supports Widgets) or `xtool install --usb <file>.ipa`",
+          "downloadURL": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.7/Recon_Bolt-v2.7-Widgets.ipa",
+          "size": 25302477,
           "minOSVersion": "16.0"
         }
       ]
@@ -2766,11 +2766,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.0.11",
-          "date": "2026-11-10T19:41:55Z",
-          "localizedDescription": "# RewindBox 0.0.11 — Build 721\r\n\r\nEverything since RewindBox 0.0.10 (Build 559), brought together in one update.\r\n\r\n## 🎮 PlayStation 3 — RPCS3\r\n\r\n- **Assassin’s Creed:** audio mixing corrections prevent audio periods from being discarded during waits.\r\n- Reduced redundant rendering interruptions and repeated graphics work, including changes to **Vulkan/MoltenVK**.\r\n- Improved texture caching to reuse more previously calculated results.\r\n- **Black Ops II:** corrections to SPU synchronization, memory reservations and waits involved in stalls.\r\n- **Black Ops II:** earlier submission of pending occlusion results, with a separate bounded budget, targets waits on the game’s main CPU threads.\r\n- Corrected short active-wait timing on iPhones with a 1 GHz system counter and adjusted the BO2 writer-lock wait path.\r\n- **Assassin’s Creed:** corrected an atomic SPU write that could overwrite a newer main-CPU value during game exit.\r\n- Improved SPU program preparation and cache reuse to reduce recompilation during gameplay.\r\n- **God of War III:** removed the unintended 30 FPS limit and reduced unnecessary texture validation.\r\n- **God of War III v1.00:** the optional MLAA bypass now applies on a fresh boot as well.\r\n- **Assassin’s Creed IV and Dynasty Warriors 6:** corrected game profiles to use the LLVM PPU recompiler.\r\n- Corrected texture coherence, partial graphics commands and CPU/GPU synchronization paths.\r\n- More reliable retention of mounted ISO images.\r\n- Corrected JIT memory reservation when the usual address range is unavailable, including on certain iOS beta versions.\r\n- Repositioned the **Menu** and **Performance** buttons to better respect touch controls and safe areas.\r\n- Expanded per-game settings and diagnostic tools to identify the causes of stalls more precisely.\r\n\r\n## 🎨 Skins and touch controls\r\n\r\n- Added **GameCube Pocket, Wii Pocket and PS2 Pocket** skins.\r\n- Added **Pocket — Original** variants for GameCube, Wii and PS2 while keeping the existing designs.\r\n- Added **Switch Pocket**, available through **Skins in the Switch playlist menu**.\r\n- Portrait and landscape layouts, with orientation locking where supported by the selected skin and engine.\r\n- Corrected offsets between the drawn buttons and their touch areas.\r\n- Corrected **rectangular press highlights**, pressed states and analog-stick geometry.\r\n- GameCube/Wii analog sticks now move as a complete circle, including the C-stick.\r\n- Bundled skin updates now refresh older installed copies while preserving your selections.\r\n- Restored access to **Skins from the PS2 playlist**.\r\n- Corrected the return from the MeloNX in-game menu so skin buttons and sticks regain input immediately.\r\n- Improved game-screen framing inside Pocket skins, including rounded corners.\r\n- Refined pressed-button visuals so controls sink into their housings rather than simply turning gray.\r\n- Dolphin and PS2 floating session buttons no longer cover skin controls when the skin provides its own Menu button.\r\n\r\n## 🏆 RetroAchievements\r\n\r\n- Centralized sign-in and **Hardcore** settings.\r\n- Corrected repeated sign-outs, credential persistence and migration of older accounts.\r\n- Improved session ownership of notifications and progress, including external-display presentation.\r\n- Achievement text follows the app language when the required Apple translation features are available.\r\n- Improved game recognition, including **CHD and CSO**, with consistent identification in the library and during play.\r\n- Clearer messages distinguish an unrecognized game from an unreadable file.\r\n\r\n## 🧩 Cheats & Enhancements\r\n\r\n- A unified **Cheats & Enhancements** page for each game.\r\n- Access to compatible frame-rate, aspect-ratio, graphics and other available game patches.\r\n- Improved activation, deactivation and restoration of original settings.\r\n- **Corrected unintended Switch cheat activation** when the enable list was missing.\r\n- Cheat state remains usable after the app container moves.\r\n- RewindBox-generated cheat files now contain only the selected programs.\r\n\r\n## 📚 Library, artwork and manuals\r\n\r\n- Reworked 3D cases with more faithful proportions, relief, spines and backs.\r\n- Editable back covers and nondestructive image correction.\r\n- Artwork matching using the ROM’s actual game identifier.\r\n- More reliable batch scraping with better preservation of existing media.\r\n- Improved **French cover and manual** lookup with additional sources.\r\n- Improved scan viewing and zoom.\r\n- Lighter Switch discovery avoids reading entire game files on the main thread.\r\n\r\n## ✨ Interface and navigation\r\n\r\n- New **RewindBox Glacier** style with a reversible preset.\r\n- Bundled offline system artwork.\r\n- Corrections to margins, obscured titles, icon sizes and carousels.\r\n- Corrections to system bubbles and the “⋯” menu.\r\n- An **icons-only main navigation bar**, while retaining accessible names for VoiceOver.\r\n\r\n## 🧪 Experimental renderer\r\n\r\n- Added an **optional native Metal 4 renderer for RPCS3**. Vulkan/MoltenVK remains available and the selected renderer is preserved.\r\n\r\n## Testing and known limits\r\n\r\nThe downloaded Build 721 IPA passed the recorded offline package, source/component identity and delivery checks. RPCS3 Core 919. Fresh Flutter, native and delivery-contract checks were executed for this delivery. The downloaded file matches the original private delivery byte for byte.\r\n\r\nAutomated tests and desktop benchmarks do not establish iPhone FPS, audio or gameplay improvements. The complete package has not been gameplay-validated on a physical iPhone. First-use shader compilation and game-specific issues may remain. Cheats and achievement support depend on the game, version and engine.\r\n\r\nLong Hogwarts Legacy pauses and residual BO2 performance problems remain under investigation. This build retains automatic BO2/God of War III comparison windows; their removal belongs to a later build and is not included here.\r\n\r\nSome faithful Pocket layouts have small touch targets or Dynamic Island overlap. Switch Pocket’s HOME and Capture controls are unavailable in this engine; MeloNX does not lock session orientation through the skin. The MeloNX Metal binary-archive prototype, Switch 2 experiment and RPCS3 comparison-only Cores are not included.\r\n\r\n## Download and installation\r\n\r\n**IPA:** [RewindBox-0.0.11.ipa](https://github.com/TarbleFR/RewindBox/releases/download/0.0.11/RewindBox-0.0.11.ipa)\r\n\r\n**SideStore / AltStore Classic source:** [source.json](https://raw.githubusercontent.com/TarbleFR/RewindBox/Claude/source.json)\r\n\r\n- Requires **iOS 18.0 or later**.\r\n- Re-sign with SideStore, AltStore Classic or your usual compatible sideloading tool. This is not a notarized AltStore PAL package or a directly installable Apple distribution build.\r\n- Public release: **0.0.11**. IPA metadata remains **0.0.8, Build 721**; the source preserves those exact values and uses `marketingVersion` to display 0.0.11.\r\n- Size: **267,033,667 bytes**.\r\n- SHA-256: `bc640a83a01de8a623c16fb0b5977edf16ac6010b61c9c2489ae334d3db3c0d7`.\r\n\r\nNo firmware, keys, BIOS or game files are bundled.",
-          "downloadURL": "https://github.com/TarbleFR/RewindBox/releases/download/0.0.11/RewindBox-0.0.11.ipa",
-          "size": 267033667,
+          "version": "0.0.12",
+          "date": "2026-12-23T00:07:43Z",
+          "localizedDescription": "# RewindBox 0.0.12 — Build 968\n\n> [!CAUTION]\n> **IMPORTANT — BACK UP YOUR SAVES FIRST!**\n> Before updating, please copy your save files outside the RewindBox app (via the Apple **Files** app → `On My iPhone` → `RewindBox`). Recent sideloading/certificate refresh issues can reset the iOS app container and wipe in-app saves or save states.\n\nEverything since RewindBox 0.0.11 (Build 721), brought together in one major update.\n\n## ✨ New Consoles & Native Apple Metal Engines\n\n- **Switch 2 (S2Arm+) *(experimental)*:** Embedded Switch 2 engine (iPhone 16 Pro Max and newer) with `.nup` import, automatic GPU shader precompilation on import, and MetalFX Frame Interpolation.\n- **Xbox 360 (XeniOS):** Embedded Xbox 360 core (`2.4.1`) with its own playlist, JIT helper, touch controls, and in-game menu.\n- **3DS (Azahar+), PS1 (Beetle+) & DS (DeSmuME+):** Brand-new standalone native Apple Metal engines with MetalFX Spatial, Frame Interpolation (up to 120 Hz on ProMotion), cheats, HD textures, live skins, AirPlay/dual-screen layouts, and RetroAchievements.\n\n## 🎮 Major Engine Upgrades\n\n- **Switch (MeloNX+):** New native Metal renderer *(experimental)* alongside MoltenVK, major RAM/GC optimizations, and redesigned Mods / Cheats menus.\n- **GameCube & Wii (Dolphin+):** Updated core, new fast **CIR+** cached interpreter, Dual Core enabled by default, Metal 4 shader upgrades, visual controller mapper, and RetroAchievements.\n- **PS3 (RPCS3+):** Core 984 with native Metal 4 renderer *(experimental)*, crash & stability fixes, and Artemis cheats.\n- **PS2 (ARMSX2+):** Full Metal graphics settings, Vulkan (MoltenVK) backend switcher, and PS2 patch catalog.\n- **GBA & 2D (Libretro):** Built-in **HD 2D Mode** (directional xBRZ on Metal, no external packs needed), GBA MetalFX resolution selector, Libretro JIT helper, and PSP right-stick camera profiles.\n\n## 🛠️ App & Features\n\n- **RewindTranslation:** Offline real-time on-device translation across all engines.\n- **iPhone Duo Support:** Compiled with Xcode 27.1 / iOS 27.1 SDK (`UIRequiresFullScreen = false`) + hinge-aware dual-screen layouts.\n- **100% Gamepad Menus:** Full controller navigation across all 10 pause menus, customizable controller shortcut, and screen wake-lock while playing with a controller.\n- **Unified Perf HUD & RetroAchievements:** Shared HUD with live thermal load + in-game achievements, live progress, and active challenges across engines.\n- **New Auto-Synced Catalogues & QoL:** Expanded Cheats, Enhancements, HD Textures & Metal-verified Slang shaders, automatic `.m3u` multi-disc grouping, sharper 3D boxes, batch duplicate cleaner, lower-latency Chromecast receiver, and updated RewindBox Discord link in About.\n\n## Testing and known limits\n\nThe Build 968 IPA (`RewindBox-0.0.12.ipa`, CI run `51195054559`, trigger commit `2b4ce1f45`) passed offline verification (`passed-offline-checks`, `SHA256SUMS` and signer receipt matched, 4/4 offline validators `melonx`, `neoplay`, `shaders`, and `legal` exited `0`) and was compiled with Xcode 27.1 / iOS 27.1 SDK (`UIRequiresFullScreen = false`). The uploaded file matches the verified private Build 968 delivery byte for byte.\n\nFlutter and native CI test suites were marked `not-run` under the current delivery recipe. Automated and offline checks do not establish physical iPhone or iPhone Duo FPS, thermal, audio, or full-screen display behavior; this complete Build 968 package has not been gameplay-validated on a physical iPhone or iPhone Duo yet.\n\nSwitch 2 (`S2Arm+`), the MeloNX+ native Metal renderer, and the RPCS3+ native Metal 4 renderer remain **experimental** (Vulkan/MoltenVK remains available where supported). First-use shader compilation and game-specific issues may occur. Cheats and RetroAchievements depend on the game, region/revision, and engine.\n\n## Download and installation\n\n**IPA:** [RewindBox-0.0.12.ipa](https://github.com/TarbleFR/RewindBox/releases/download/0.0.12/RewindBox-0.0.12.ipa)\n\n**SideStore / AltStore Classic source:** [source.json](https://raw.githubusercontent.com/TarbleFR/RewindBox/main/source.json) (also attached to this release)\n\n- Requires **iOS 18.0 or later** (Switch 2 / S2Arm+ targets iPhone 16 Pro Max and newer).\n- Re-sign with SideStore, AltStore Classic, or your usual compatible sideloading tool. This is not a notarized AltStore PAL package or a directly installable Apple distribution build.\n- Public release: **0.0.12** (IPA metadata: **0.0.12, Build 968**).\n- Size: **373,145,082 bytes**.\n- SHA-256: `64651bde7006b63d50312f549a23354c343b9bfb99b18d5e140525f4bfd7f11c`.\n\nNo firmware, keys, BIOS, or game files are bundled.",
+          "downloadURL": "https://github.com/TarbleFR/RewindBox/releases/download/0.0.12/RewindBox-0.0.12.ipa",
+          "size": 373145082,
           "minOSVersion": "18.0"
         }
       ]
@@ -3642,6 +3642,61 @@
   ],
   "news": [
     {
+      "appID": "com.jbdotparty.Erosion",
+      "title": "Erosion-CN 1.0.12 · 23 Dec 2026",
+      "identifier": "Erosion-CN-release-v1.0.12",
+      "caption": "Erosion-CN 1.0.12 is available.",
+      "date": "2026-12-23T05:14:41Z",
+      "tintColor": "#D07030",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Erosion-CN/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.12"
+    },
+    {
+      "appID": "app.altriayu.jellume",
+      "title": "Jellume 1.30.3 · 23 Dec 2026",
+      "identifier": "Jellume-release-direct-v1.30.3+159-gc0a2a6ddf55e",
+      "caption": "Jellume 1.30.3 is available.",
+      "date": "2026-12-23T04:46:36Z",
+      "tintColor": "#D0E0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.30.3+159-gc0a2a6ddf55e"
+    },
+    {
+      "appID": "com.hghubx.app",
+      "title": "HGhubX 3.9.3 · 23 Dec 2026",
+      "identifier": "HGhubX-release-v3.9.3",
+      "caption": "HGhubX 3.9.3 is available.",
+      "date": "2026-12-23T01:06:10Z",
+      "tintColor": "#60CDFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.9.3"
+    },
+    {
+      "appID": "com.dtl21.Recon-Bolt",
+      "title": "Recon Bolt Revived 2.7 · 23 Dec 2026",
+      "identifier": "Recon Bolt Revived-release-v2.7",
+      "caption": "Recon Bolt Revived 2.7 is available.",
+      "date": "2026-12-23T01:01:07Z",
+      "tintColor": "#1D8BFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.7"
+    },
+    {
+      "appID": "com.neogamelab.neostation",
+      "title": "RewindBox 0.0.12 · 23 Dec 2026",
+      "identifier": "RewindBox-release-0.0.12",
+      "caption": "RewindBox 0.0.12 is available.",
+      "date": "2026-12-23T00:07:43Z",
+      "tintColor": "#50DD8B",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RewindBox/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/TarbleFR/RewindBox/releases/tag/0.0.12"
+    },
+    {
       "appID": "io.github.vrcmteam.vrcm",
       "title": "VRCM 1.1.7 · 22 Dec 2026",
       "identifier": "VRCM-release-1.1.7",
@@ -3884,17 +3939,6 @@
       "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa3"
     },
     {
-      "appID": "com.dtl21.Recon-Bolt",
-      "title": "Recon Bolt Revived 2.6.1 · 21 Dec 2026",
-      "identifier": "Recon Bolt Revived-release-v2.6.1",
-      "caption": "Recon Bolt Revived 2.6.1 is available.",
-      "date": "2026-12-21T18:52:53Z",
-      "tintColor": "#1D8BFF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.6.1"
-    },
-    {
       "appID": "me.rrmm.hongguo",
       "title": "GuoDuo 2.0 · 21 Dec 2026",
       "identifier": "GuoDuo-release-v2.0",
@@ -3917,17 +3961,6 @@
       "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.2.1"
     },
     {
-      "appID": "com.hghubx.app",
-      "title": "HGhubX 3.9.2 · 21 Dec 2026",
-      "identifier": "HGhubX-release-v3.9.2",
-      "caption": "HGhubX 3.9.2 is available.",
-      "date": "2026-12-21T13:01:23Z",
-      "tintColor": "#60CDFF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.9.2"
-    },
-    {
       "appID": "com.example.kazumi",
       "title": "Kazumi 2.5.1 · 21 Dec 2026",
       "identifier": "Kazumi-release-2.5.1",
@@ -3937,17 +3970,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi/images/news.webp",
       "notify": true,
       "url": "https://github.com/Predidit/Kazumi/releases/tag/2.5.1"
-    },
-    {
-      "appID": "app.altriayu.jellume",
-      "title": "Jellume 1.30.2 · 21 Dec 2026",
-      "identifier": "Jellume-release-direct-v1.30.2+158-gbb724577137e",
-      "caption": "Jellume 1.30.2 is available.",
-      "date": "2026-12-21T12:05:26Z",
-      "tintColor": "#D0E0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.30.2+158-gbb724577137e"
     },
     {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
@@ -4245,17 +4267,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ZFeed/images/news.webp",
       "notify": true,
       "url": "https://github.com/mcxen/ZFeed/releases/tag/v0.0.5"
-    },
-    {
-      "appID": "com.jbdotparty.Erosion",
-      "title": "Erosion-CN 1.0.11 · 16 Dec 2026",
-      "identifier": "Erosion-CN-release-v1.0.11",
-      "caption": "Erosion-CN 1.0.11 is available.",
-      "date": "2026-12-16T03:08:01Z",
-      "tintColor": "#D07030",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Erosion-CN/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.11"
     },
     {
       "appID": "novadev.iram-plus",
@@ -4872,17 +4883,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EscapeOS/images/news.webp",
       "notify": true,
       "url": "https://github.com/pwnapplehat/EscapeOS/releases/tag/v0.3.2"
-    },
-    {
-      "appID": "com.neogamelab.neostation",
-      "title": "RewindBox 0.0.11 · 10 Nov 2026",
-      "identifier": "RewindBox-release-0.0.11",
-      "caption": "RewindBox 0.0.11 is available.",
-      "date": "2026-11-10T19:41:55Z",
-      "tintColor": "#50DD8B",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RewindBox/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/TarbleFR/RewindBox/releases/tag/0.0.11"
     },
     {
       "appID": "com.rushhours.app",

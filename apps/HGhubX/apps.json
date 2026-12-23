@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.9.2",
-          "date": "2026-12-21T13:01:23Z",
-          "localizedDescription": "# HGhubX v3.9.2\n\n标准版支持在播放时调整画面尺寸，也包含上一版未正式发布的图文浏览与搜索改进。\n\n## 新增与优化\n1. **画面尺寸**：手机在「更多 → 播放设置 → 画面尺寸」选择，桌面和图文内嵌播放器点控制栏中的「适应」切换。「适应」保留完整画面，「铺满」保持比例并裁掉边缘，「拉伸」填满屏幕、不裁边，但画面比例会改变。\n2. **连续观看**：同一作品切集、切换清晰度和进出全屏时沿用所选模式。换一部作品时恢复「适应」。\n3. **图文与视频混排（#723）**：列表与搜索结果可同时展示图文和视频，点击图文直接看详情。纯图文源默认搜索帖子。\n\n## 安装与兼容提示\n- Windows 可选安装包或便携包，Linux 可选 deb 或 rpm。macOS 请按 Apple 芯片或 Intel 芯片选择对应的 dmg。\n- Android 按处理器架构选择签名 APK（`versionCode=3009002`）。iOS 的 IPA、HarmonyOS 的 HAP 需要自行签名安装。\n- Android TV 请使用独立的 `tv-v3.9.2` 安装包。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.9.2/HGhubX_3.9.2_ios.ipa",
-          "size": 8202814,
+          "version": "3.9.3",
+          "date": "2026-12-23T01:06:10Z",
+          "localizedDescription": "# HGhubX v3.9.3\n\n标准版可以在「选集」里直接换季，切集时也能看到当前分集的标题。\n\n## 新增与优化\n1. **在选集面板换季（#730）**：打开「选集」，横向滑动季列表即可切换。各季分别记录观看进度。末集播完后，如果能确定紧接着的下一季，会出现「播放下一季」按钮，由你决定是否继续。\n2. **手动关联续作（#730）**：优先按视频源提供的系列编号识别。同名剧或没有明确季号的作品，可点选集面板的链条图标，在「管理关联」里搜索同一来源的作品，确认或解除关联。关联只保存在本机。\n3. **分集标题（#728）**：切集时，播放页和系统媒体控件跟随当前分集更新标题。视频源没有提供有效集名时保留作品名。\n4. **专题筛选与作者排序（#725、#726）**：专题详情可按连载、完结筛选；视频源提供排序选项时，在列表上方切换。作者主页不再同时显示两套排序菜单。\n\n## 修复\n1. **iOS 深色模式（#729）**：修复切换视频源时当前源名称与选中背景混在一起，以及深色背景上状态栏时间和图标看不清的问题。\n\n## 安装与兼容提示\n- Windows 可选安装包或便携包，Linux 可选 deb 或 rpm，macOS 请按 Apple 芯片或 Intel 芯片选择 dmg。\n- Android 请按设备架构选择签名 APK（`versionCode=3009003`），同签名覆盖升级可保留本机数据。iOS 的 IPA、HarmonyOS 的 HAP 需自行签名安装。\n- Android TV 请使用独立的 `tv-v3.9.3` 安装包。选季范围取决于当前视频源提供的系列信息及搜索结果。\n\n## 致谢\n- 感谢 @makisekurisu-jp 改进作者主页排序和专题详情筛选。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.9.3/HGhubX_3.9.3_ios.ipa",
+          "size": 8208212,
           "minOSVersion": "15.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.hghubx.app",
-      "title": "HGhubX 3.9.2 · 21 Dec 2026",
-      "identifier": "HGhubX-release-v3.9.2",
-      "caption": "HGhubX 3.9.2 is available.",
-      "date": "2026-12-21T13:01:23Z",
+      "title": "HGhubX 3.9.3 · 23 Dec 2026",
+      "identifier": "HGhubX-release-v3.9.3",
+      "caption": "HGhubX 3.9.3 is available.",
+      "date": "2026-12-23T01:06:10Z",
       "tintColor": "#60CDFF",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
       "notify": true,
-      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.9.2"
+      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.9.3"
     }
   ]
 }
