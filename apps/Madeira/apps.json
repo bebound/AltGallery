@@ -22,11 +22,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.3.3",
-          "date": "2026-12-24T11:05:15Z",
-          "localizedDescription": "**New since 0.3.2**\n- MIDI music plays through a built-in synthesizer instead of silence\n- Screen effects (Crisp, Vivid, Cinema, Old TV, Black and white) and, on iOS 26, Smooth motion\n- Amazon Games store: sign in, install and play what you own there\n- Compatibility page in Settings: how each game ran when tested, and on which build\n- Aspect ratio mods, button macros, a radial menu for touch, a screenshot button and a magnifier\n- Xbox cloud saves repaired\n- Wine Linux can start Helldivers 2 and Back 4 Blood from Steam\n- Many repairs for DirectX 9, 11 and 12, controllers, video and OpenGL\n\n**For now:** GOG cloud saves are switched off from the server until the next version.\n\n**Before you install**\n- It installs over the version you have and uses the same app ID.\n- It is the same build as nightly 0.2.236 from camhoc/Madeira, under its new name. If you already have that nightly, there is nothing new here for you.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was made from. GitHub's own \"Source code\" links leave out Wine, FEX, DXMT and Madeira Dock.\n\nSource of the MIDI sound bank (TimGM6mb, GPL-2.0) with its notices: Madeira-0.3.3-soundfont-source.zip\n\nMadeira is by Will Faust and its contributors. All credits and licences are in the app and in the source zip.\n\n---\n\nWill Faust created Madeira, and none of this would be possible without him. Support him on Cash App: [&#36;willfaustcubergang](https://cash.app/$willfaustcubergang)\n\nCoffees help pay for Get Help and Claude, the tools behind every build. https://buymeacoffee.com/camhawk",
-          "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.3.3/Madeira-0.3.3.ipa",
-          "size": 413401883,
+          "version": "0.3.4",
+          "date": "2026-12-24T16:41:45Z",
+          "localizedDescription": "**New since 0.3.3**\n- When a game fails the same way twice, Madeira tries the fix it knows for that at the next start, and keeps it only if it helped. Each game has its own switch: \"Fix this game automatically\"\n- 32-bit programs made with .NET 6 or newer no longer stop at start over a missing language data file\n- Settings changed on a game's page are kept when Madeira is swiped away or a download ends\n- Controllers: buttons no longer reach the page behind an open window or question, and a steady rumble no longer stops after 30 seconds\n- Touch and keyboard: two controls on one key no longer let go together, and holding a key on Wine Linux survives pressing another\n- Save backups made in the first run are found by games again; removing an old version of a mod no longer takes out the new one's plugin\n- GOG cloud saves are on again: an older save no longer replaces a newer one when the folder name differs only in capitals\n- Xbox: a new way to read which games you own, and Xbox start-up no longer holds up the launch\n- Safer downloads and installs for Epic, GOG, itch.io, EA and Xbox, and safer moves between drives\n- Sound that was silent before in 8-bit and 24-bit formats\n- Many repairs for DirectX 9, 10, 11 and 12, OpenGL, 32-bit games, memory and games that hang while closing\n- New settings for Black Ops III, Resident Evil Requiem, BeamNG.drive, Roblox Studio, PRAGMATA, SpaceEngine, Slay the Spire 2 on iPhone, and Sonic & SEGA All-Stars Racing. None has a device test on record yet\n- New credits page\n\n**Good to know**\n- After Stop on the starting screen, Madeira closes itself 30 seconds later if the game is still running. Quit game already did this.\n- The build number now follows the name: 0.3.4 is build 304.\n\n**Before you install**\n- It installs over the version you have and uses the same app ID.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was made from. GitHub's own \"Source code\" links leave out Wine, FEX, DXMT and Madeira Dock.\n\nSource of the MIDI sound bank (TimGM6mb, GPL-2.0) with its notices: Madeira-0.3.4-soundfont-source.zip\n\nMadeira is by Will Faust and its contributors. All credits and licences are in the app and in the source zip.\n\n---\n\nWill Faust created Madeira, and none of this would be possible without him. Support him on Cash App: [&#36;willfaustcubergang](https://cash.app/$willfaustcubergang)\n\nCoffees help pay for Get Help and Claude, the tools behind every build. https://buymeacoffee.com/camhawk",
+          "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.3.4/Madeira-0.3.4.ipa",
+          "size": 426374210,
           "minOSVersion": "17.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.willfaust.madeora",
-      "title": "Madeira 0.3.3 · 24 Dec 2026",
-      "identifier": "Madeira-release-v0.3.3",
-      "caption": "Madeira 0.3.3 is available.",
-      "date": "2026-12-24T11:05:15Z",
+      "title": "Madeira 0.3.4 · 24 Dec 2026",
+      "identifier": "Madeira-release-v0.3.4",
+      "caption": "Madeira 0.3.4 is available.",
+      "date": "2026-12-24T16:41:45Z",
       "tintColor": "#7B68EE",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Madeira/images/news.webp",
       "notify": true,
-      "url": "https://github.com/willfaust/Madeira/releases/tag/v0.3.3"
+      "url": "https://github.com/willfaust/Madeira/releases/tag/v0.3.4"
     }
   ]
 }

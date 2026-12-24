@@ -20,11 +20,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "3.1.2",
-          "date": "2026-12-22T10:39:03Z",
-          "localizedDescription": "# DouDuo 3.1.2\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新增功能\n- 沉浸模式：从作者主页、搜索、分享点进去的视频也能进沉浸，双指手势同样可用\n- 直板机可以在沉浸播放时隐藏时间和电池，暂停后恢复：设置 → 进度与状态栏 → 沉浸时隐藏时间 / 电池，默认关闭\n\n## 修复\n- 播放：长视频划过去播几秒就卡住、长按两倍速容易卡住\n- 播放：偶尔画面停住只有声音，现在会自动恢复\n- 点赞：在推荐里点的赞，第一次打开「我的」后不再丢失同步\n- 概念模式：从作者主页点开的视频，右侧按钮和首页一样让开时间和电量那一列\n- 胶囊靠左时，分享面板不再超出屏幕\n- 评论：面板底部不再露出后面的视频\n\n## 优化\n- 设置里说明了胶囊大小、颜色和图标选项在哪种界面模式下出现\n- 关于页不再显示抖音号\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v3.1.2/DouDuo-3.1.2-unsigned.ipa",
-          "size": 24562638,
+          "version": "3.2.0",
+          "date": "2026-12-24T15:18:04Z",
+          "localizedDescription": "# DouDuo 3.2.0\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新增功能\n- 电视遥控器：手机控制整个电视，一键打开抖多 TV；能看到电视正在放哪条，可以点赞、收藏、转发\n- 安装到电视：同一个 Wi‑Fi 下，把抖多 TV、果多 TV 直接装进安卓电视或盒子\n- 电视桌面和电视壁纸：给电视装 Aerial 桌面（随时能恢复），把手机里的图片、视频或抖音链接设成电视壁纸\n- 壁纸广场：浏览大家分享的电视壁纸，一键传到电视，也能下载到相册；上传可匿名\n- 转发面板可以直接「设为电视壁纸」或「发到壁纸广场」\n- 视频弹幕显示官方表情，输入条加了表情面板\n\n## 优化\n- 设置归成几类，点进去再看；「更多」里加了壁纸广场入口\n\n## 修复\n- 登录被抖音作废时会提示重新登录\n- 概念模式：右侧按钮让开时间和电量，胶囊不会过大\n- 评论面板开合时，右侧按钮不再压在面板上\n\n## 使用前要知道\n- 安装到电视、电视桌面和壁纸，需要先在电视上打开 ADB 调试\n- 抖音链接类壁纸由手机直接向抖音读取，作者删除或设为私密后就看不了\n- 壁纸广场的内容可以举报，侵权举报会先隐藏再复核\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/81199000/DouDuo/releases/download/v3.2.0/DouDuo-3.2.0-unsigned.ipa",
+          "size": 25280361,
           "minOSVersion": "26.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "me.rrmm.douduo",
-      "title": "DouDuo 3.1.2 · 22 Dec 2026",
-      "identifier": "DouDuo-release-v3.1.2",
-      "caption": "DouDuo 3.1.2 is available.",
-      "date": "2026-12-22T10:39:03Z",
+      "title": "DouDuo 3.2.0 · 24 Dec 2026",
+      "identifier": "DouDuo-release-v3.2.0",
+      "caption": "DouDuo 3.2.0 is available.",
+      "date": "2026-12-24T15:18:04Z",
       "tintColor": "#FE2C55",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.1.2"
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.2.0"
     }
   ]
 }

@@ -26,11 +26,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.0.0",
-          "date": "2026-12-22T17:13:12Z",
-          "localizedDescription": "## 简体中文\n\n### 浏览体验的下一步\n\n- 全新导航结构，将插画、漫画、小说与画师整合至首页、榜单、动态、我的与搜索\n- 全站接入一镜到底缩放转场，支持左右边缘滑动与触顶下拉返回\n- 首页新增画师推荐，漫画与小说顶部新增「继续阅读」\n- 榜单支持按类型自定义显示项并拖拽排序\n- 动态整合关注新作与追更，顶部画师头像支持快速筛选\n- 收藏分为插画·漫画、小说与追更，支持本地标签筛选与排除，并可独立导入导出\n- 搜索页可直接切换作品类型，新增热搜标签与悬浮历史联想\n- 重整 AI 翻译设置，内置 20 个常见服务商，支持单独配置特定内容翻译\n- 统计页新增外置「显示特定内容」开关；原屏蔽评论功能暂时下线，后续重制回归\n\n### macOS 原生桌面端\n- 专为 macOS 26 原生重写，正式结束测试阶段\n- 支持瀑布流浏览、鼠标拖拽横滑、漫画气泡翻译与全屏看图\n- 新增桌面端小说阅读器，支持单栏、双栏、双语对照与自动翻译\n- 支持新窗口看图，两次点击侧边栏可回到对应首页\n\n## English\n\n### The Next Step in Browsing\n\n- Redesigned navigation uniting Illustrations, Manga, Novels, and Artists across Home, Rankings, Feed, Me, and Search\n- Added smooth zoom transitions across the app with edge-swipe and pull-down dismissal\n- Added Recommended Artists in Home and Continue Reading shelves for Manga and Novels\n- Added per-category Ranking customization with drag-to-reorder\n- Unified Feed across followed works and Watchlist with quick filtering via the top artist bar\n- Reorganized Bookmarks into Illustrations·Manga, Novels, and Watchlist with local tag filtering, exclusion, and standalone import/export\n- Added inline media-type switching, trending tags, and floating history/suggestions in Search\n- Streamlined AI translation settings with 20 built-in providers and optional separate routing for restricted content\n- Added a direct \"Show Restricted Content\" switch in Stats; legacy comment blocking is temporarily retired for a future redesign\n\n### macOS Native Desktop App\n- Rebuilt natively for macOS 26 as a full desktop release\n- Supports waterfall browsing, mouse drag-scrolling, comic bubble translation, and fullscreen viewing\n- Added a desktop novel reader with single-column, two-column, bilingual, and auto-translation modes\n- Supports opening artworks in new windows and double-clicking sidebar tabs to return home",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Duke486/PixAP/releases/download/v3.0.0/PixAP-iOS.ipa",
-          "size": 18336024,
+          "version": "3.0.1",
+          "date": "2026-12-24T15:45:38Z",
+          "localizedDescription": "## 简体中文\n\n- 节日氛围：新增有趣的节日装饰，您可在节庆时打开。\n- 小说翻译：升级批量段落翻译，新增双语长段自动切分选项。\n- 评论屏蔽：支持按发言者和关键词屏蔽评论。\n- macOS：重构三模式小说阅读器，新增无边全屏看图。\n- 修复多处页面转场、榜单排序与界面细节问题。\n\n## English\n\n- Holiday Atmosphere: Added fun seasonal decorations you can enable during holidays.\n- Novel Translation: Upgraded batch paragraph translation with an auto-split option for long bilingual paragraphs.\n- Comment Blocking: Added blocking by author and keyword.\n- macOS: Rebuilt the three-mode novel reader and added borderless fullscreen viewing.\n- Fixed navigation transitions, ranking reorder, and UI issues.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Duke486/PixAP/releases/download/v3.0.1/PixAP-iOS.ipa",
+          "size": 29896885,
           "minOSVersion": "26.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 3.0.0 · 22 Dec 2026",
-      "identifier": "PixAP-release-v3.0.0",
-      "caption": "PixAP 3.0.0 is available.",
-      "date": "2026-12-22T17:13:12Z",
+      "title": "PixAP 3.0.1 · 24 Dec 2026",
+      "identifier": "PixAP-release-v3.0.1",
+      "caption": "PixAP 3.0.1 is available.",
+      "date": "2026-12-24T15:45:38Z",
       "tintColor": "#42A5F5",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.0"
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.1"
     }
   ]
 }

@@ -273,11 +273,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "4.9",
-          "date": "2026-12-23T11:37:47Z",
-          "localizedDescription": "Antunes 4.9 正式发布。本次更新如下：\n\n## 双端\n\n1. **修复 QQ 音乐歌单**：修复添加 QQ 音乐歌单失败的问题。\n2. **每日静默自动刷新**：推荐页、精选页、每日推荐支持每日 0 点与当天首次冷启动时静默自动刷新。\n3. **页面过渡更顺滑**：优化歌单、专辑、歌手页进入过渡动画，减少闪烁。\n4. **自建玻璃弹窗**：去除弹窗上方与周围的半透明黑色全屏遮罩。\n5. **全平台收藏**：记住上次选中的已登录账号。\n6. **板块与壁纸默认项**：开启全局玻璃或壁纸时默认开启「壁纸作用于其他板块」；推荐页板块默认开启已登录平台，新增账号时自动开启对应平台，以上开关均可手动关闭。\n7. **播放器「美化」菜单**：将「歌词显示 / 背景流光 / 播放时收起操作栏」合并为「美化」二级菜单。\n8. **底栏歌词设置**：「底栏歌词对齐」移至「底栏风格」下方，仅选择「歌词底栏」时显示。\n9. **关于页**：新增「联系我 · QQ」跳转入口。\n\n## iOS\n\n10. **主题配色**：修复 iOS 26.x 底栏与迷你播放器随背景翻色，严格跟随主题深浅。\n11. **低版本流畅度**：修复 iOS 26 以下系统进出播放器卡顿。\n12. **竖式底栏**：优化竖式底栏展开时背景玻璃同步渲染。\n13. **播放进度**：修复音频中断后进度条静默走动。\n14. **横屏显示**：修复横屏播放器静止截屏顶部出现圆角裁切。\n15. **壁纸显示**：修复进出歌单时壁纸偏移露白边。\n\n## Android\n\n16. **推荐页搜索**：修复推荐页右上角搜索按钮无效。\n17. **歌手搜索**：修复搜索歌手无内容问题，默认搜索改为「综合」。\n18. **歌手页专辑**：补全「专辑」切换按钮与全平台专辑加载。\n19. **本地缓存**：补齐本地持久化缓存，冷启动与切换板块不再空白重载。\n\n## 下载\n\n| 平台 | 安装包 | 版本 | 要求 |\n| --- | --- | --- | --- |\n| Android | `Antunes-4.9.apk` | 4.9（versionCode 49） | Android 10（API 29）及以上 |\n| iOS | `Antunes-4.9.ipa` | 4.9（Build 66） | iOS 17 及以上，需自签名安装 |\n\n源码与安装包同在 `4.9` 分支，上一个发布分支是 `4.8`。",
-          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/4.9/Antunes-4.9.ipa",
-          "size": 12869916,
+          "version": "5.0",
+          "date": "2026-12-24T19:08:28Z",
+          "localizedDescription": "Antunes 5.0 正式发布。本次更新围绕「更好逛的歌手页、更顺手的播放器、更省心的离线体验」展开：歌手页支持透明艺术字标题与完整作品浏览，底部常用功能新增液态按钮与播放器快捷切换；网易云、QQ 音乐自建歌单排序支持云端同步，Android 离线歌曲迁移至公共 `Music/Antunes/` 目录。同时带来动态封面默认启用、悬浮搜索、下载回退与缓存清理、防重复跳转及 iOS 播放页布局等多项体验优化。\n\n## 新增功能\n\n### 双端\n\n1. **歌手页艺术字标题**：歌手详情页自动加载并长期缓存透明艺术字 Logo，无图时自动回落为文字标题。\n2. **歌手页分栏与更多歌曲**：新增「热门歌曲 / 专辑」分段切换，支持「查看全部 / 加载更多」加载完整的热门歌曲与专辑列表。\n3. **底部「液态按钮」开关**：在「设置 → 底部常用功能管理」顶部新增「液态按钮」（默认开启），关闭后切回同尺寸的扁平化圆形背景。\n4. **播放页快捷入口**：播放页「更多」菜单新增「底部常用功能」与「Apple Music 播放器」快捷切换。\n5. **歌单排序云端同步**：网易云音乐、QQ 音乐自建歌单调整歌曲顺序后，自动同步至官方服务器。\n6. **搜索自动弹出键盘开关**：通用设置新增「点击搜索自动弹出键盘」（默认关闭）。\n\n### Android\n\n7. **下载文件存入系统音乐目录**：离线下载歌曲保存至系统公共目录 `Music/Antunes/`，可在文件管理器中直接查看；旧版本已下载歌曲自动迁移。\n\n## 优化与修复\n\n### 双端\n\n1. **默认开启「动态封面」**：新安装与升级用户默认启用动态封面，仍可在设置中随时关闭。\n2. **详情页悬浮搜索优化**：歌单、歌手、专辑页右上角搜索条改为悬浮于列表上层，弹出过渡更顺滑，不再推动或滚动歌单。\n3. **下载与存储优化**：下载失败时自动回退至自定义音源；转存离线下载成功后自动清理对应在线缓存，避免占用双倍存储空间。\n4. **防重复跳转**：优化歌单、专辑、歌手页点击逻辑，防止连点时重复进入同一页面。\n5. **多平台歌手内容补全**：提升 QQ 音乐、波点、酷狗、汽水等平台歌手页的热门歌曲与专辑加载完整度。\n\n### iOS\n\n1. **默认播放页布局优化**：封面尺寸对齐 Apple Music 播放器比例，等距排布封面、三行歌词与进度条；暂停缩放封面时歌词保持静止；优化动态封面下载进度条显示位置。\n2. **默认开启「系统播放器歌词」**：默认在锁屏与控制中心同步显示歌词。\n3. **修复歌单页顶部闪烁**：修复开启歌单内搜索时，顶部「搜索歌单内歌曲」与歌单名重叠闪烁的问题。\n4. **修复自定义音源下载异常**：解决部分自定义音源歌曲无法正常下载的问题。\n\n### Android\n\n1. **优化离线音频格式识别**：完善 FLAC 等无损音质文件的格式校验与显示。\n2. **优化渐变歌单页底部留白**：播放曲目时自动增加底部留白，避免末尾歌曲被播放栏遮挡。\n\n## 安装包\n\n- **Android**：`Antunes-5.0.apk`（Android 10 及以上，versionCode 50）\n- **iOS**：`Antunes-5.0.ipa`（iOS 16 及以上，build 67，ad-hoc 侧载签名，按需重新签名）\n\nSHA-256 校验值：\n\n```text\ndd503dc4ca88ed43b6ad2ea9a4d6e296485991c69a2d74a65166df9a8d31c13b  Antunes-5.0.apk\n6841da7255c70282a6552f6425f3cf23348d8712aba4186d8c2aa47f97db92dd  Antunes-5.0.ipa\n```",
+          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.0/Antunes-5.0.ipa",
+          "size": 12961940,
           "minOSVersion": "16.0"
         }
       ]
@@ -300,11 +300,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "4.2.1",
-          "date": "2026-12-14T01:12:11Z",
-          "localizedDescription": "### Features\n\n- Ship **two IPAs**, **Apollo Reborn** and **Apollo Reborn No Extensions**, in place of six: they're the former GLASS builds under new names and install on the same iOS versions as before (#1878: @IllIIllIllIllII)\n  - Every source you already use, including Standard, No Extensions and GLASS Icons, now installs the matching build and updates it in place\n  - Updating from the Standard build on iOS 26 or 27 turns Liquid Glass on; switch back to the classic look under Settings → Apollo Reborn → Interface → Appearance. Below iOS 26 nothing changes, and the iPhone Duo always uses Liquid Glass\n- Add **Holiday extras** under Settings → Apollo Reborn → Interface → Special, all off by default: **Snowfall** across the app, **Snow on Tab Bar**, and **Holiday Tab Icons** (a gift for Posts, a stocking for Inbox, a snowman for the profile, a candy-cane magnifier for Search and a wreath for Settings) (#1896: @IllIIllIllIllII)\n  - Feed Shortcuts gets a **Holiday** Icon Style: a gingerbread house for Home, a shooting star for Popular, stacked presents for All and a checked list for Moderator\n  - Taps go straight through the snow, and it pauses for fullscreen media, Low Power Mode and Reduce Motion\n- Add eight **Christmas app icons**: 8-Bit Noel, Frostbite and Silent Night in Helios, and Fossil Noel, Sleigh Ride, Polar Lights, North Pole and Special Delivery in Apollo Classics, with new covers for both packs (#1893: @IllIIllIllIllII)\n  - All eight join the Christmas Daily Spotlight, which now has 15 icons\n- Add a **What's New** row to Settings, above Wallpapers, that reopens this version's highlights any time, and a **Release Notes** link on the sheet that shows the version's full changelog (#1875: @IllIIllIllIllII)\n- Mark **new settings** with a blue dot, along with every row on the way to them, until you tap the row once (#1888: @IllIIllIllIllII)\n  - This release marks What's New, the holiday settings, the eight Christmas icons and the iPhone Duo's Landscape Layout and Link Posts. A new install starts without dots\n- Offer to turn on **Polls** the first time you tap an open poll with Polls off, so you vote right in Apollo instead of in the in-app browser, which isn't signed in to Reddit and showed \"Page not found\" for polls in private subreddits (#1863: @IllIIllIllIllII)\n  - **Open in Browser** keeps the old flow and stops asking. You aren't asked if you've already set Polls yourself, when signed out, or on a poll that's ended or that you've voted in\n- Bring **Profile Picture Tab Icon** and **Icon-Only Tab Bar** to the iPad on Liquid Glass, with the tabs at the top or the bottom, and hide the top tabs along with the header when **Hide Header on Scroll** is on (#1870: @IllIIllIllIllII)\n  - The bottom tabs are now the same bar as on iPhone, so Hide Style (Fade, Down and Minimize on iPad), badges and Swipe Tab Bar to Navigate work as they do there; a Left or Right Hide Style from an iPhone backup becomes Minimize\n  - The selected top tab takes your theme's accent instead of system blue\n- Add a **Post & Comments** landscape layout for the open **iPhone Duo** under Settings → Apollo Reborn → Features → iPhone Duo → Posts: a post opens full width, and with Split View on, its picture, gallery, video, link page, text or poll shows in a column beside its comments that you can drag to resize (#1877: @IllIIllIllIllII)\n  - Feed & Comments stays the default and works as before\n  - Link Posts picks Load Automatically or Tap to Load, and Apollo's Always Use Reader Mode opens link pages in Reader there too\n\n### Fixes\n\n- Fix a **crash** when you tap a comment just as the list changes, and one on the next keystroke after picking a u/ or r/ suggestion in the **composer** (#1849: @icpryde)\n- Show each subreddit's own posts with **Use GraphQL (Beta)** on, instead of a second subreddit showing the first one's posts under its name, and draw GIFs in comments instead of \"[Unknown Image]\" (#1842: @icpryde)\n  - Pictures in a comment no longer get an extra \"Image\" link under them\n- Show the Reddit sign-in sheet when **Sign In with Reddit** on Setup's Reddit API Key page uses a Web app API key (an http or https redirect URI), instead of nothing happening (#1884: @nickclyde)\n- Open the same **hold menu** on a feed video or GIF as inside its post (Copy Link, Save Video or Save GIF, Share), and copy or share the post's v.redd.it link instead of a silent playback file (#1879: @IllIIllIllIllII)\n  - A GIF from another site that's been removed is copied, shared and saved from Reddit's own copy\n  - In **Gallery View**, holding a picture right after closing its menu opens the menu again, instead of nothing for a second or two\n- Play **videos in comments** and in a post's text on their own when inline autoplay is set to Always, instead of them staying paused behind a play button, and give them the post video's hold menu with **Save Video** (#1895: @IllIIllIllIllII)\n  - Inline Media Settings' Autoplay Inline GIFs is now **Autoplay GIFs & Videos** and keeps your choice\n- Unmute the video playing in the feed or at the top of a post when you press a **volume button**, as the fullscreen viewer does, instead of the press only changing the volume (#1885: @icpryde)\n  - The video stays muted while another app is playing audio or the Picture in Picture card is playing with sound\n- Leave the posts your **Filters & Blocks** hide out of **Gallery View**, instead of filtered subreddits, keywords and Post Filters coming back in its grid (#1881: @icpryde)\n- Zoom **Gallery View** out when your first finger lands near the left edge, instead of the pinch starting a swipe back to the feed (#1852: @IllIIllIllIllII)\n- Highlight a held post or comment in the color for Apollo's own light or dark mode with a **custom theme**, instead of the other mode's color when Apollo's mode doesn't match the iPhone's (#1865: @IllIIllIllIllII)\n- Check **For You** in Home's classic Sort by… menu while it's your Home feed, instead of Best (#1850: @IllIIllIllIllII)\n- Say someone's **Posts** may be hidden by them when their profile shows none, as Comments already does, instead of \"No submitted posts\", which read like a failed load (#1864: @icpryde)\n- Keep a subreddit's header hidden while you type in its **search** with Compact or Immersive headers on Liquid Glass, instead of it coming back whenever a search matches no posts (#1880: @icpryde)\n- Keep the optional text on one-photo posts when **Media Upload Host** is **Image Chest**, instead of posting just the photo (#1886: @IllIIllIllIllII)\n- Play **GIFs and videos** in posts and the feed again with **iPad Layout** on, instead of a GIF at the top of a post staying on its blurred preview and feed videos never starting (#1848: @icpryde)\n- Keep the **system Picture in Picture** window playing when you swipe home from a fullscreen video with Autoplay GIFs/Videos on, instead of it closing a second or two later (#1859: @cachrisman)\n- Keep feed **GIFs and videos** loading while one of them is slow or stuck, instead of the others sitting on their still frame behind it, and stop the feed briefly stalling while a video's size loads (#1728: @Thetromboneman1)\n- Keep the tabs when you turn on **iPad Layout** with Tab Bar Position set to Bottom: iPad Layout shows them at the top, and Bottom comes back when you turn iPad Layout off (#1868: @IllIIllIllIllII)\n- Keep the page title and buttons below the tabs with **iPad Layout** in portrait, instead of behind them (#1867: @IllIIllIllIllII)\n- Show a **search button** on the iPad's Search tab when the tabs are at the top, which swaps the tabs for the search field, instead of the field sitting under the tabs or taking a row of its own (#1869: @IllIIllIllIllII)\n- Fill the landscape screen with **Gallery View** on the open **iPhone Duo**: the Feed Sidebar slides away while it's open, and Gallery's Back, filter and sort buttons move to the top bar instead of covering the grid (#1851: @IllIIllIllIllII)\n- Lay out **Community Highlights** in the Focused feed's column on the unfolded **iPhone Duo**, instead of the carousel spanning the whole width beside narrower posts (#1876: @IllIIllIllIllII)\n- Open a **Community Highlights** card's post on top of the subreddit on the open **iPhone Duo** in landscape, so Back returns to the subreddit, instead of the post replacing it (#1855: @IllIIllIllIllII)\n- Move a profile's **•••** and Accounts buttons below the status icons on the open **iPhone Duo** in landscape, so a Live Activity no longer covers ••• and stops it working (#1853: @IllIIllIllIllII)\n- Shorten a thread's title with \"…\" when a Live Activity pushes the buttons toward it on the unfolded **iPhone Duo**, instead of the title running under them, and keep the title still while a thread opens on Liquid Glass (#1882: @IllIIllIllIllII)\n- Show each section's own note in Interface settings on the **iPhone Duo** after switching tabs or rotating, instead of the Tab Bar note drawn over Menus (#1873: @IllIIllIllIllII)",
-          "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.1/Apollo-Reborn-4.2.1.ipa",
-          "size": 136008597,
+          "version": "4.3.0",
+          "date": "2026-12-24T20:23:04Z",
+          "localizedDescription": "### Features\n\n- Put the **Holiday** extras on one page under Settings → Appearance → Theme Manager → **Reborn Themes** → Holiday, with a **Holiday Theme** switch for all of them and a **Snowfall** slider for how much snow falls (#1936: @icpryde)\n  - The slider's middle is today's amount and the right end is four times that; dragging it all the way left turns Snowfall off\n  - **Subreddit List Icons** replaces the Holiday choice in Feed Shortcuts → Icon Style, and your holiday settings carry over\n- Add six more options to the **Holiday** page, all off by default: holiday art on the **Post Action Buttons**, a **Crystal Loader** snowflake for loading spinners, **Candy Cane Threads**, a **Peppermint Jump Button**, **Holly Flairs**, and **Lights & Ornaments** on the Subreddits list (#1941: @IllIIllIllIllII)\n- Show **Apollo in your iPhone's language**, or in another one you pick under Settings → Apollo Reborn → **Language**: its own screens, the Apollo Reborn settings, menus, alerts and what VoiceOver reads (#1961: @icpryde)\n  - Simplified and Traditional Chinese, Japanese, Korean, German, Spanish, French, Italian, Dutch, Polish, Portuguese (Brazil) and Russian are included, and Google translates 34 more when you pick one\n  - Posts, comments and names stay as they are; translating posts is still under Settings → General → Translation\n- Play **YouTube** videos right in the post: Settings → General → Open in App → **YouTube** is now a choice of Off, YouTube App, Classic Player or **Play in Post**, and yours stays as it was until you change it (#1965: @icpryde)\n  - The video moves to the top of the page when you open the comments, and to the Picture in Picture card when you scroll past it there with In-App PiP on\n  - **Open in YouTube**, on the post, the card and in the fullscreen player's menu, carries on from the same second\n- Open the **Picture in Picture** card from any feed video with **In-App PiP** on: hold the video and pick Picture in Picture, or tap the PiP button in the fullscreen player, which now also shows with autoplay on and in compact feeds (#1927: @cachrisman, @icpryde)\n  - The card keeps playing while you scroll and open other posts, and goes back into its own post when you scroll to it\n  - Settings → General → Picture-in-Picture gets **Return Video to Post**, **When Another Video Gets Sound** and **Unmute When Opened**\n  - With **Enable PiP When Leaving App** on, **YouTube** videos can play in the system's PiP window too\n- Add **Anime Lookup** under Settings → Apollo Reborn → Anime Lookup, off by default: **Look Up Anime** in a post's ••• menu finds the series the post is about, so you can add it to your AniList, MyAnimeList or Kitsu list or open it there (#1939: @icpryde)\n  - Links to a series on AniList, MyAnimeList, Kitsu or AniDB open the same sheet, whichever of the trackers your list is on. Looking a series up needs no account\n- Keep **subreddits** in **Floating Tabs**: pick Keep in Floating Tab in a feed's ••• menu, for Popular, All, Moderator Posts and multireddits too, and it comes back at the same spot and sort. Up to 8 tabs instead of 5 (#1959: @icpryde)\n  - Match threads in football club subreddits show both teams' crests, split on a diagonal in the clubs' colors\n  - **Show Outside Apollo**, off by default, lists your tabs in the Dynamic Island and on the Lock Screen while you're in another app (iOS 17 and a build with extensions)\n- Press and hold **•••**, **Sort** and the other menu buttons in the navigation bar, or the **feed title**, and slide to an option before letting go, the way iOS menus work, instead of the menu opening only once you lift your finger (#1921: @icpryde)\n  - Works on Liquid Glass, with both subreddit switcher styles. With Collapse Navigation Actions on, a tap on ••• still expands the buttons and a hold opens its menu\n- Add a **Search Bars** setting under Settings → Apollo Reborn → Interface → Display & Navigation on Liquid Glass: keep the search field under feed titles and Find in Comments in threads (**On**), hide them until you pull down (**Hidden**), or turn them **Off** (#1899: @IllIIllIllIllII, @Dragooon)\n  - With Off, ••• → Find in Comments still opens a search bar for that one search, and Settings' own search field hides like Hidden instead\n- Add **Customize Editor Toolbar** under Settings → Apollo Reborn → Interface: put the buttons above the keyboard in any order and hide the ones you never use (#1952: @icpryde)\n  - With Liquid Glass off, choose which buttons sit in the row and which go in the ••• menu\n- Translate your own comment or post title before posting, with a **Translate** button above the keyboard and **Translate To…** in the title's edit menu (iOS 16 and later); turn it off or pick the engine under Settings → General → Translation → Composer (#1949: @icpryde)\n- Cap the **iPhone Duo** side rail's Back button and its trophy and ••• pill with **Snow on Tab Bar** too; the caps follow the buttons through presses, menus and folds (#1905: @IllIIllIllIllII)\n\n### Fixes\n\n- Fix a crash when **tapping a comment** to collapse it, which could happen with the same post open twice (#1964: @icpryde)\n- Attach photos in the **comment composer** again, instead of \"Error Uploading Album … Reddit did not provide upload fields\", on API-key and API-Key-Free accounts (#1934: @EricKirschenmann, @icpryde)\n- Show the GIF in a **comment** you just posted right away, instead of only its caption until a pull to refresh (#1938: @icpryde)\n- Look up **deleted comments** only in the posts you ask for: the setting is now Off or On, and On adds Show Deleted Comments to a post's ••• menu. Always Show is gone, and anyone using it moves to On (#1955: @icpryde)\n  - When the archive behind it is down, Apollo says so. With Tap to Show on, one tap opens a hidden comment instead of two, and reopening a post no longer leaves blank rows\n- Keep a **spoiler** you've revealed showing in Share as Image, the hold preview and Select Text, instead of it coming back as a SPOILER pill there (#1890: @Thetromboneman1)\n- Stop the **feed** freezing for a moment each time more posts load, a freeze that grew the further you scrolled and could make a tap to stop the feed land late (#1926: @icpryde)\n- Smooth out jerky **scrolling** with Profile Picture Tab Icon on: the tab's picture was redrawn for every new author that scrolled by (#1957: @icpryde)\n- Stop the picture **freezing** for a second or two at the start of a video on very fast connections (#1963: @icpryde)\n- Keep a **video** playing after you scrub it when the controls appear mid-slide, instead of it staying paused (#1954: @icpryde)\n- Bring back **Download Video…** in the hold menu of feed videos and the video at the top of a post, between Save Video and Share (#1917: @Thetromboneman1)\n- Play **streamain** goal clips from r/soccer in the feed again, and add streamff.top (#1968: @icpryde)\n- Stop the feed showing through for a moment while a **YouTube** video opens in the classic player, and mark a post read when its X link opens through Nitter or in another app (#1965: @icpryde)\n- Unmute the video in **Gallery View**'s viewer and in the **iPhone Duo**'s post column with a **volume button**, as the feed and the fullscreen viewer already do (#1932: @icpryde)\n- Leave subreddits on your **Filtered Subreddits** list out of **For You**, as on All Posts and Popular, and move on to the next page when a whole page is filtered (#1924: @icpryde)\n- Keep the **subreddits you moderate** when Reddit fails to answer one of the requests for them after a launch or sign-in, instead of the Moderator section, Moderator Posts and mod tools disappearing until a refresh (#1928: @icpryde)\n- Show the lock from the first frame when you come back to Apollo the first time after turning on **Lock with Face ID & Passcode**, instead of the feed showing for a moment (#1931: @icpryde)\n- Spread **NSFW posts** through r/all with **All+** on, instead of an occasional run of dozens in a row when one post on a page ranked far below the rest (#1933: @icpryde)\n- Suggest subreddits in the **Search** tab when a whole word goes in at once, as with a paste or dictation, instead of only the ones Apollo already knew (#1923: @icpryde)\n- Animate opening and closing a **multireddit** in the Subreddits list again: the arrow flips and its subreddits slide in and out instead of popping (#1914: @icpryde, @ayelvs)\n- Keep the **favorite star** on the right in the Subreddits list when Hide Bars on Scroll hides the bars with Liquid Glass off, instead of one landing on top of a subreddit's name (#1909: @icpryde)\n- Dim read post titles in every **Theme Gallery** theme, so you can tell read posts from unread ones; in 65 of the 100 theme modes they looked almost the same (#1900: @icpryde)\n- Clear the blue dots on new **app icons** once you've opened their pack, and stop iOS's \"You have changed the icon\" message after every update on some sideloaded installs (#1948: @icpryde)\n- Wrap long limit titles in **Settings** clear of their value on narrow screens or with larger text, and close the keyboard on a tap outside the field (#1940: @icpryde, @AcornElf)\n- Forget a post's comment count when you remove it from **Recently Read** or clear the list, instead of the post still showing a \"+N\" new comments bubble in feeds and \"N New\" in its thread (#1945: @IllIIllIllIllII)\n- Pause **Snowfall** while the photo picker, the Files picker or the share sheet is open, so taps work in them again on a device, such as picking a photo, saving a backup or sending from Messages (#1902, #1915, #1944: @IllIIllIllIllII, @EricKirschenmann)\n  - It pauses over Gallery View too, and over a photo opened full screen from the iPhone Duo's Post & Comments\n- With **Use GraphQL (Beta)** on, show a subreddit's banner and its sharp icon, draw pictures and videos in post text and comments instead of \"[Unknown Image]\", and stop a subreddit you left or joined snapping back when you reopen it (#1929, #1937: @DeltAndy123)\n  - A \"more replies\" row that fails to load tries once more instead of staying put until a pull to refresh\n- Hide the tab bar on the first scroll down from the top with **Hide Bars on Scroll** set to Left or Right, instead of it staying up after you go Back (#1920: @IllIIllIllIllII)\n- Stop comments and post text flashing on the **Mac** when Apollo's window gains or loses focus (#1956: @icpryde)\n- Stop blocked analytics from keeping Apollo running after you leave it, and from slowly using more memory while it's open (#1962: @icpryde)\n- Keep your place in a thread's comments when you fold or unfold the **iPhone Duo**, instead of the first fold jumping to the top of the thread and later unfolds moving it a few lines (#1925: @icpryde)\n- Keep your place in the feed on the folded **iPhone Duo** when you leave Apollo and come back, instead of it landing a few posts higher or lower each time (#1942: @Tokahiro)\n- Bring the tab names back when **Icon-Only Tab Bar** is turned off on the **iPhone Duo** after the side rail has shown, even while the bar is minimized (#1919: @IllIIllIllIllII)\n- Keep **Back**'s glass bubble in the **iPhone Duo**'s side rail after a menu or a scroll with Collapse Navigation Actions on (#1918: @IllIIllIllIllII)\n- Center the **loading spinners** in the list on the folded **iPhone Duo**, Chat's \"Opening Messages\" included, instead of them sitting too close to the side rail (#1943: @IllIIllIllIllII)\n- Show the whole word **Multireddit** under a multireddit's name in the title on the **iPhone Duo**, instead of \"Multire…\" (#1973: @icpryde)\n- Fix **Icon-Only Tab Bar** on the iPad with Liquid Glass off or on iPadOS 18: the icons are whole and evenly spaced, and turning it off brings the tab names back (#1922: @icpryde)",
+          "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.3.0/Apollo-Reborn-4.3.0.ipa",
+          "size": 138390526,
           "minOSVersion": "15.0"
         }
       ]
@@ -875,11 +875,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "3.1.2",
-          "date": "2026-12-22T10:39:03Z",
-          "localizedDescription": "# DouDuo 3.1.2\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新增功能\n- 沉浸模式：从作者主页、搜索、分享点进去的视频也能进沉浸，双指手势同样可用\n- 直板机可以在沉浸播放时隐藏时间和电池，暂停后恢复：设置 → 进度与状态栏 → 沉浸时隐藏时间 / 电池，默认关闭\n\n## 修复\n- 播放：长视频划过去播几秒就卡住、长按两倍速容易卡住\n- 播放：偶尔画面停住只有声音，现在会自动恢复\n- 点赞：在推荐里点的赞，第一次打开「我的」后不再丢失同步\n- 概念模式：从作者主页点开的视频，右侧按钮和首页一样让开时间和电量那一列\n- 胶囊靠左时，分享面板不再超出屏幕\n- 评论：面板底部不再露出后面的视频\n\n## 优化\n- 设置里说明了胶囊大小、颜色和图标选项在哪种界面模式下出现\n- 关于页不再显示抖音号\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.1.2/DouDuo-3.1.2-unsigned.ipa",
-          "size": 24562638,
+          "version": "3.2.0",
+          "date": "2026-12-24T15:18:04Z",
+          "localizedDescription": "# DouDuo 3.2.0\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新增功能\n- 电视遥控器：手机控制整个电视，一键打开抖多 TV；能看到电视正在放哪条，可以点赞、收藏、转发\n- 安装到电视：同一个 Wi‑Fi 下，把抖多 TV、果多 TV 直接装进安卓电视或盒子\n- 电视桌面和电视壁纸：给电视装 Aerial 桌面（随时能恢复），把手机里的图片、视频或抖音链接设成电视壁纸\n- 壁纸广场：浏览大家分享的电视壁纸，一键传到电视，也能下载到相册；上传可匿名\n- 转发面板可以直接「设为电视壁纸」或「发到壁纸广场」\n- 视频弹幕显示官方表情，输入条加了表情面板\n\n## 优化\n- 设置归成几类，点进去再看；「更多」里加了壁纸广场入口\n\n## 修复\n- 登录被抖音作废时会提示重新登录\n- 概念模式：右侧按钮让开时间和电量，胶囊不会过大\n- 评论面板开合时，右侧按钮不再压在面板上\n\n## 使用前要知道\n- 安装到电视、电视桌面和壁纸，需要先在电视上打开 ADB 调试\n- 抖音链接类壁纸由手机直接向抖音读取，作者删除或设为私密后就看不了\n- 壁纸广场的内容可以举报，侵权举报会先隐藏再复核\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.2.0/DouDuo-3.2.0-unsigned.ipa",
+          "size": 25280361,
           "minOSVersion": "26.0"
         }
       ]
@@ -1226,11 +1226,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.5.7",
-          "date": "2026-12-20T16:22:45Z",
-          "localizedDescription": "Getipa v1.5.7 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
-          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.5.7/Getipa-unsigned.ipa",
-          "size": 3251108,
+          "version": "1.5.9",
+          "date": "2026-12-24T14:54:28Z",
+          "localizedDescription": "Getipa v1.5.9 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
+          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.5.9/Getipa-unsigned.ipa",
+          "size": 3355627,
           "minOSVersion": "16.0"
         }
       ]
@@ -1302,11 +1302,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.0",
-          "date": "2026-12-21T16:10:10Z",
-          "localizedDescription": "# 果多 2.0 · 专辑架成为首页 · 看到哪接着放\n\n## 首页\n- 首页默认换成「专辑」：一排影碟盒左右翻，停下就在盒面上放片段；底部胶囊切换继续观看 / 我的追剧 / 各榜单。想换回来在「我的 → 设置 → 首页主题」。\n- 盒面放到哪，点进去就从那一集那一秒接着播；退出播放页，盒面从刚才停下的地方接着放，不跳回开头。\n- 在「继续观看」里看完退回来，还停在原来那部，不会跳到别的剧；下次进来再按最近观看重新排。\n\n## 离线\n- 详情页可批量下载（全集 / 没看的 / 自选），封面一起存本机。\n- 「我的」切到离线模式，首页换成离线影片专辑架；新增离线管理页，可一键清理看过的或按剧删除。\n\n## 播放页\n- 菜单改成底部胶囊 + 气泡「更多」面板，点赞 / 评论 / 收藏移到底排；胶囊里点「首页」可直接退出视频。\n- 新增手势说明卡（首次进入弹出，设置里可重看）；双指下滑沉浸、上滑打开更多。\n- 环境光改为封面模糊铺底，更省电。\n\n## 适配\n- Duo 外屏竖屏视频靠左完整显示；直板机支持横屏（左专辑右信息）；半折叠时上专辑下信息。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v2.0/GuoDuo-2.0-unsigned.ipa",
-          "size": 15618057,
+          "version": "2.1",
+          "date": "2026-12-24T15:38:25Z",
+          "localizedDescription": "# 果多 2.1 · 遥控整个电视 · 壁纸广场 · 定时关闭\n\n## 电视\n- 遥控器能控制整个电视，不只是果多 TV；只列出连得上的电视\n- 安装到电视：除了果多 TV，也能装抖多 TV\n- 电视桌面和电视壁纸：给电视装 Aerial 桌面（随时能恢复），把图片、视频或抖音链接设成电视壁纸\n- 壁纸广场：浏览、点赞、一键传到电视，也能下载到相册；上传可匿名\n\n## 播放页\n- 定时关闭：15 / 30 / 60 / 90 分钟，或看完 1 / 2 / 3 / 5 集后暂停\n- 「更多」里加防误触开关：打开后单击先出暂停键\n- 灵动岛进度圈可以选颜色，默认彩虹\n- Duo 展开内屏：沉浸时可以保留时间和信号，进度圈绕着它走\n- 修复来回翻集时画面反复消失\n\n## 首页和设置\n- 专辑架新增西饭、河马两架，可以连续翻页\n- 打开设置时盒面视频会暂停，关掉后从原处接着放\n- 设置归成几类，点进去再看\n\n## 使用前要知道\n- 控制整个电视、安装应用、电视桌面和壁纸，需要先在电视上打开 ADB 调试\n- 壁纸广场的内容可以举报，侵权举报会先隐藏再复核\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v2.1/GuoDuo-2.1-unsigned.ipa",
+          "size": 16441690,
           "minOSVersion": "18.4"
         }
       ]
@@ -1947,11 +1947,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.3.3",
-          "date": "2026-12-24T11:05:15Z",
-          "localizedDescription": "**New since 0.3.2**\n- MIDI music plays through a built-in synthesizer instead of silence\n- Screen effects (Crisp, Vivid, Cinema, Old TV, Black and white) and, on iOS 26, Smooth motion\n- Amazon Games store: sign in, install and play what you own there\n- Compatibility page in Settings: how each game ran when tested, and on which build\n- Aspect ratio mods, button macros, a radial menu for touch, a screenshot button and a magnifier\n- Xbox cloud saves repaired\n- Wine Linux can start Helldivers 2 and Back 4 Blood from Steam\n- Many repairs for DirectX 9, 11 and 12, controllers, video and OpenGL\n\n**For now:** GOG cloud saves are switched off from the server until the next version.\n\n**Before you install**\n- It installs over the version you have and uses the same app ID.\n- It is the same build as nightly 0.2.236 from camhoc/Madeira, under its new name. If you already have that nightly, there is nothing new here for you.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was made from. GitHub's own \"Source code\" links leave out Wine, FEX, DXMT and Madeira Dock.\n\nSource of the MIDI sound bank (TimGM6mb, GPL-2.0) with its notices: Madeira-0.3.3-soundfont-source.zip\n\nMadeira is by Will Faust and its contributors. All credits and licences are in the app and in the source zip.\n\n---\n\nWill Faust created Madeira, and none of this would be possible without him. Support him on Cash App: [&#36;willfaustcubergang](https://cash.app/$willfaustcubergang)\n\nCoffees help pay for Get Help and Claude, the tools behind every build. https://buymeacoffee.com/camhawk",
-          "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.3.3/Madeira-0.3.3.ipa",
-          "size": 413401883,
+          "version": "0.3.4",
+          "date": "2026-12-24T16:41:45Z",
+          "localizedDescription": "**New since 0.3.3**\n- When a game fails the same way twice, Madeira tries the fix it knows for that at the next start, and keeps it only if it helped. Each game has its own switch: \"Fix this game automatically\"\n- 32-bit programs made with .NET 6 or newer no longer stop at start over a missing language data file\n- Settings changed on a game's page are kept when Madeira is swiped away or a download ends\n- Controllers: buttons no longer reach the page behind an open window or question, and a steady rumble no longer stops after 30 seconds\n- Touch and keyboard: two controls on one key no longer let go together, and holding a key on Wine Linux survives pressing another\n- Save backups made in the first run are found by games again; removing an old version of a mod no longer takes out the new one's plugin\n- GOG cloud saves are on again: an older save no longer replaces a newer one when the folder name differs only in capitals\n- Xbox: a new way to read which games you own, and Xbox start-up no longer holds up the launch\n- Safer downloads and installs for Epic, GOG, itch.io, EA and Xbox, and safer moves between drives\n- Sound that was silent before in 8-bit and 24-bit formats\n- Many repairs for DirectX 9, 10, 11 and 12, OpenGL, 32-bit games, memory and games that hang while closing\n- New settings for Black Ops III, Resident Evil Requiem, BeamNG.drive, Roblox Studio, PRAGMATA, SpaceEngine, Slay the Spire 2 on iPhone, and Sonic & SEGA All-Stars Racing. None has a device test on record yet\n- New credits page\n\n**Good to know**\n- After Stop on the starting screen, Madeira closes itself 30 seconds later if the game is still running. Quit game already did this.\n- The build number now follows the name: 0.3.4 is build 304.\n\n**Before you install**\n- It installs over the version you have and uses the same app ID.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was made from. GitHub's own \"Source code\" links leave out Wine, FEX, DXMT and Madeira Dock.\n\nSource of the MIDI sound bank (TimGM6mb, GPL-2.0) with its notices: Madeira-0.3.4-soundfont-source.zip\n\nMadeira is by Will Faust and its contributors. All credits and licences are in the app and in the source zip.\n\n---\n\nWill Faust created Madeira, and none of this would be possible without him. Support him on Cash App: [&#36;willfaustcubergang](https://cash.app/$willfaustcubergang)\n\nCoffees help pay for Get Help and Claude, the tools behind every build. https://buymeacoffee.com/camhawk",
+          "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.3.4/Madeira-0.3.4.ipa",
+          "size": 426374210,
           "minOSVersion": "17.0"
         }
       ]
@@ -2256,11 +2256,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.14",
-          "date": "2026-12-24T04:39:41Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.14-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.14-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **安卓外观与 X（推特）增强** 手机底部导航栏新增「液态玻璃」悬浮流动胶囊风格（Android 12+ 实时模糊、13+ 边缘折射，可在外观设置开关，#1400）。安卓 X（推特）横屏上下滑不再跳回竖屏，设置新增横屏左/中/右屏上下滑功能自定义、单平台密码锁，以及点击头像查看作者全部视频瀑布流（#1402）。iOS 推特顶部新增「刷视频」Tab，过滤纯文字/图文只刷视频（#1452）。\n- **安卓与 iOS 抖音、登录与缩放对齐** 修复安卓与 iOS 重启后旧 `cookies.json` 覆盖 WebView 已续期会话导致的 `status 8` / `401 need_login`（#1455 #1440）。安卓与 iOS「铺满裁剪」改为仅对竖屏视频生效，横屏视频保持完整显示（iOS 播放页菜单同步补齐画面缩放，#1461）。安卓手机抖音作者主页修复关注时丢弃分页并补齐作品总数、失败重试与截断重加载（#1459）；手机横屏播竖屏视频时弹幕从顶安全区铺满全宽并避开控制栏/字幕（#1458）。iOS 图集滑到首尾可继续切换视频（#1439），小红书笔记与评论新增字号调节（#1450）。\n- **安卓 TV 与老设备解码、x86_64 与 YouTube** 通用 APK 编入原生 `x86_64` 内核，兼容 x86 平板与模拟器（#1424）。老电视与兼容设备新增硬解中途异常自动切软解（#1451）、无 HEVC 解码器不再有声黑屏并修复直播无限转圈（#1431 #1088）；老 MStar 电视红果改走 SurfaceView 解决 HEVC 花屏（#1422）；海思电视红果自动换集不再连续降画质（#1278）。Android TV YouTube 匿名校验被拦时自动回退 `/player` 与已同步的 TV 登录取流（#1377 #1453）；Android 与 iOS 同步支持「播放时携带 YouTube 登录态」（#1349）。\n- **番茄、电台、插件与细节修复** 番茄小说 Android 书架订阅自动检查连载更新并显示红色「有更新」角标（#1319）；TV 番茄打开书籍返回保留搜索筛选条件（#1429）。TV 网络电台播放页补齐「本地收藏」（#1403）。修复安卓点插件作者打开成按名字搜索（#1435）；Android 手机点相关视频立刻切封面并防重复点击取消，切换画质/音质同步清理预取缓存，YouTube 切号清空旧状态（#758）。跨端内核同步获得剧集已看标绿（#1432）、选集下载（#1430）、小红书「关注」（#1387）、懂片帝 `danmu_api` 弹幕（#1454）与 TVBox 文件夹/错误提示优化（#1411）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.14-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.14/mydouyin-ios-0.4.14-unsigned.ipa",
-          "size": 17778910,
+          "version": "0.4.15",
+          "date": "2026-12-24T14:20:15Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.15-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.15-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **抖音：视频相关词搜索、关键词屏蔽、发布日期与登录稳定** 手机、平板与 iOS 从抖音视频点搜索支持关联当前视频热词与话题一键搜（#1491）；全端统一抖音关键词屏蔽（#1479）；视频展示发布日期与 IP 属地（#1467）；观看历史按真实时间混排视频与直播；写入操作等待签名脚本就绪避免未签名请求令登录失效（#1455），区分风控空响应与翻到底修复作者主页作品不全（#1459），Android/TV 清理重复「抖音账号」占位条目（#1474）。\n- **Android 手机与 TV 播放、弹幕、小红书与直播** Android 手机小红书视频笔记直进抖音式上下滑播放器、图文笔记内联展开评论（#1484）；Android 直播间固定单击切换控制栏、双击暂停（#1489）；B 站图文动态底部固定评论栏与 iOS 评论目标修复（#1134），B 站合集自动定位当前集（#1476）。Android TV 在系统拒绝音频焦点时仍可正常起播（#1490），抖音直播弹幕侧栏始终自动滚动显示最新弹幕（#1398），MyTV/TVBox 多源影片展示「片源」切换与播内跨源换线（#1411）；手机与 TV 聚合直播新增虎牙、斗鱼、Twitch 热门频道及 TV 端 Twitch 关注/搜索（#1494）。\n- **跨端本地书籍导入阅读与听书、懂片帝与加密封面** Android 手机/平板/TV 与 iOS 番茄书架均支持导入本地 **TXT / EPUB** 书籍并使用系统语音听书（含自动续章、语速与定时，#1478）。跨端共享内核同步支持插件 `poster_transform` AES-CBC 加密封面解密（#1487），懂片帝修复海外代理不可达时回退系统代理并支持首页完整翻页。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.15-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.15/mydouyin-ios-0.4.15-unsigned.ipa",
+          "size": 18209190,
           "minOSVersion": "17.0"
         }
       ]
@@ -2581,11 +2581,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.0.0",
-          "date": "2026-12-22T17:13:12Z",
-          "localizedDescription": "## 简体中文\n\n### 浏览体验的下一步\n\n- 全新导航结构，将插画、漫画、小说与画师整合至首页、榜单、动态、我的与搜索\n- 全站接入一镜到底缩放转场，支持左右边缘滑动与触顶下拉返回\n- 首页新增画师推荐，漫画与小说顶部新增「继续阅读」\n- 榜单支持按类型自定义显示项并拖拽排序\n- 动态整合关注新作与追更，顶部画师头像支持快速筛选\n- 收藏分为插画·漫画、小说与追更，支持本地标签筛选与排除，并可独立导入导出\n- 搜索页可直接切换作品类型，新增热搜标签与悬浮历史联想\n- 重整 AI 翻译设置，内置 20 个常见服务商，支持单独配置特定内容翻译\n- 统计页新增外置「显示特定内容」开关；原屏蔽评论功能暂时下线，后续重制回归\n\n### macOS 原生桌面端\n- 专为 macOS 26 原生重写，正式结束测试阶段\n- 支持瀑布流浏览、鼠标拖拽横滑、漫画气泡翻译与全屏看图\n- 新增桌面端小说阅读器，支持单栏、双栏、双语对照与自动翻译\n- 支持新窗口看图，两次点击侧边栏可回到对应首页\n\n## English\n\n### The Next Step in Browsing\n\n- Redesigned navigation uniting Illustrations, Manga, Novels, and Artists across Home, Rankings, Feed, Me, and Search\n- Added smooth zoom transitions across the app with edge-swipe and pull-down dismissal\n- Added Recommended Artists in Home and Continue Reading shelves for Manga and Novels\n- Added per-category Ranking customization with drag-to-reorder\n- Unified Feed across followed works and Watchlist with quick filtering via the top artist bar\n- Reorganized Bookmarks into Illustrations·Manga, Novels, and Watchlist with local tag filtering, exclusion, and standalone import/export\n- Added inline media-type switching, trending tags, and floating history/suggestions in Search\n- Streamlined AI translation settings with 20 built-in providers and optional separate routing for restricted content\n- Added a direct \"Show Restricted Content\" switch in Stats; legacy comment blocking is temporarily retired for a future redesign\n\n### macOS Native Desktop App\n- Rebuilt natively for macOS 26 as a full desktop release\n- Supports waterfall browsing, mouse drag-scrolling, comic bubble translation, and fullscreen viewing\n- Added a desktop novel reader with single-column, two-column, bilingual, and auto-translation modes\n- Supports opening artworks in new windows and double-clicking sidebar tabs to return home",
-          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.0/PixAP-iOS.ipa",
-          "size": 18336024,
+          "version": "3.0.1",
+          "date": "2026-12-24T15:45:38Z",
+          "localizedDescription": "## 简体中文\n\n- 节日氛围：新增有趣的节日装饰，您可在节庆时打开。\n- 小说翻译：升级批量段落翻译，新增双语长段自动切分选项。\n- 评论屏蔽：支持按发言者和关键词屏蔽评论。\n- macOS：重构三模式小说阅读器，新增无边全屏看图。\n- 修复多处页面转场、榜单排序与界面细节问题。\n\n## English\n\n- Holiday Atmosphere: Added fun seasonal decorations you can enable during holidays.\n- Novel Translation: Upgraded batch paragraph translation with an auto-split option for long bilingual paragraphs.\n- Comment Blocking: Added blocking by author and keyword.\n- macOS: Rebuilt the three-mode novel reader and added borderless fullscreen viewing.\n- Fixed navigation transitions, ranking reorder, and UI issues.",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.1/PixAP-iOS.ipa",
+          "size": 29896885,
           "minOSVersion": "26.0"
         }
       ]
@@ -3662,6 +3662,94 @@
   ],
   "news": [
     {
+      "appID": "com.christianselig.Apollo",
+      "title": "Apollo for Reddit 4.3.0 · 24 Dec 2026",
+      "identifier": "Apollo for Reddit-release-v1.15.11_4.3.0",
+      "caption": "Apollo for Reddit 4.3.0 is available.",
+      "date": "2026-12-24T20:23:04Z",
+      "tintColor": "#6050F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Apollo-Reborn/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.3.0"
+    },
+    {
+      "appID": "com.antunes.app",
+      "title": "Antunes 5.0 · 24 Dec 2026",
+      "identifier": "Antunes-release-5.0",
+      "caption": "Antunes 5.0 is available.",
+      "date": "2026-12-24T19:08:28Z",
+      "tintColor": "#222222",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.0"
+    },
+    {
+      "appID": "com.willfaust.madeora",
+      "title": "Madeira 0.3.4 · 24 Dec 2026",
+      "identifier": "Madeira-release-v0.3.4",
+      "caption": "Madeira 0.3.4 is available.",
+      "date": "2026-12-24T16:41:45Z",
+      "tintColor": "#7B68EE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Madeira/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/willfaust/Madeira/releases/tag/v0.3.4"
+    },
+    {
+      "appID": "com.duke486.pixez.ipad",
+      "title": "PixAP 3.0.1 · 24 Dec 2026",
+      "identifier": "PixAP-release-v3.0.1",
+      "caption": "PixAP 3.0.1 is available.",
+      "date": "2026-12-24T15:45:38Z",
+      "tintColor": "#42A5F5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.1"
+    },
+    {
+      "appID": "me.rrmm.hongguo",
+      "title": "GuoDuo 2.1 · 24 Dec 2026",
+      "identifier": "GuoDuo-release-v2.1",
+      "caption": "GuoDuo 2.1 is available.",
+      "date": "2026-12-24T15:38:25Z",
+      "tintColor": "#EE3B45",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v2.1"
+    },
+    {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 3.2.0 · 24 Dec 2026",
+      "identifier": "DouDuo-release-v3.2.0",
+      "caption": "DouDuo 3.2.0 is available.",
+      "date": "2026-12-24T15:18:04Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.2.0"
+    },
+    {
+      "appID": "com.sngx.getipa",
+      "title": "Getipa 1.5.9 · 24 Dec 2026",
+      "identifier": "Getipa-release-v1.5.9",
+      "caption": "Getipa 1.5.9 is available.",
+      "date": "2026-12-24T14:54:28Z",
+      "tintColor": "#7030E0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.5.9"
+    },
+    {
+      "appID": "dev.margbug.mydouyin.ios",
+      "title": "MyDouyin 0.4.15 · 24 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.15",
+      "caption": "MyDouyin 0.4.15 is available.",
+      "date": "2026-12-24T14:20:15Z",
+      "tintColor": "#25F4EE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.15"
+    },
+    {
       "appID": "cz.kolbi.wqfiles",
       "title": "WQ Files 0.9.92 · 24 Dec 2026",
       "identifier": "WQ Files-release-v0.9.92",
@@ -3693,17 +3781,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/news.webp",
       "notify": true,
       "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.8"
-    },
-    {
-      "appID": "com.willfaust.madeora",
-      "title": "Madeira 0.3.3 · 24 Dec 2026",
-      "identifier": "Madeira-release-v0.3.3",
-      "caption": "Madeira 0.3.3 is available.",
-      "date": "2026-12-24T11:05:15Z",
-      "tintColor": "#7B68EE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Madeira/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/willfaust/Madeira/releases/tag/v0.3.3"
     },
     {
       "appID": "wiki.qaq.GhostRemote",
@@ -3794,17 +3871,6 @@
       "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.27"
     },
     {
-      "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.14 · 24 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.14",
-      "caption": "MyDouyin 0.4.14 is available.",
-      "date": "2026-12-24T04:39:41Z",
-      "tintColor": "#25F4EE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.14"
-    },
-    {
       "appID": "com.nusanx.studio",
       "title": "NusaNX NusaNX-0.5.1 · 24 Dec 2026",
       "identifier": "NusaNX-release-NusaNX-0.5.1",
@@ -3869,17 +3935,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQGuard/images/news.webp",
       "notify": true,
       "url": "https://github.com/Kianuni/WQGuard/releases/tag/v1.4.2"
-    },
-    {
-      "appID": "com.antunes.app",
-      "title": "Antunes 4.9 · 23 Dec 2026",
-      "identifier": "Antunes-release-4.9",
-      "caption": "Antunes 4.9 is available.",
-      "date": "2026-12-23T11:37:47Z",
-      "tintColor": "#222222",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/4.9"
     },
     {
       "appID": "com.zephyr.breeze",
@@ -3981,17 +4036,6 @@
       "url": "https://github.com/huamidev/GestaltX/releases/tag/v1.2.4"
     },
     {
-      "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 3.0.0 · 22 Dec 2026",
-      "identifier": "PixAP-release-v3.0.0",
-      "caption": "PixAP 3.0.0 is available.",
-      "date": "2026-12-22T17:13:12Z",
-      "tintColor": "#42A5F5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.0"
-    },
-    {
       "appID": "dev.bilisail.bilisail",
       "title": "BiliSail 1.3.4 · 22 Dec 2026",
       "identifier": "BiliSail-release-v1.3.4+1",
@@ -4023,17 +4067,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
       "notify": true,
       "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2.4"
-    },
-    {
-      "appID": "me.rrmm.douduo",
-      "title": "DouDuo 3.1.2 · 22 Dec 2026",
-      "identifier": "DouDuo-release-v3.1.2",
-      "caption": "DouDuo 3.1.2 is available.",
-      "date": "2026-12-22T10:39:03Z",
-      "tintColor": "#FE2C55",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.1.2"
     },
     {
       "appID": "com.zhosix.glass",
@@ -4113,17 +4146,6 @@
       "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa3"
     },
     {
-      "appID": "me.rrmm.hongguo",
-      "title": "GuoDuo 2.0 · 21 Dec 2026",
-      "identifier": "GuoDuo-release-v2.0",
-      "caption": "GuoDuo 2.0 is available.",
-      "date": "2026-12-21T16:10:10Z",
-      "tintColor": "#EE3B45",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/81199000/GuoDuo/releases/tag/v2.0"
-    },
-    {
       "appID": "com.linkpass.kazumi",
       "title": "Kazumi-Swift 3.2.1 · 21 Dec 2026",
       "identifier": "Kazumi-Swift-release-v3.2.1",
@@ -4166,17 +4188,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp",
       "notify": true,
       "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.6"
-    },
-    {
-      "appID": "com.sngx.getipa",
-      "title": "Getipa 1.5.7 · 20 Dec 2026",
-      "identifier": "Getipa-release-v1.5.7",
-      "caption": "Getipa 1.5.7 is available.",
-      "date": "2026-12-20T16:22:45Z",
-      "tintColor": "#7030E0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.5.7"
     },
     {
       "appID": "com.armsx2.ios",
@@ -4430,17 +4441,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/news.webp",
       "notify": true,
       "url": "https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.3"
-    },
-    {
-      "appID": "com.christianselig.Apollo",
-      "title": "Apollo for Reddit 4.2.1 · 14 Dec 2026",
-      "identifier": "Apollo for Reddit-release-v1.15.11_4.2.1",
-      "caption": "Apollo for Reddit 4.2.1 is available.",
-      "date": "2026-12-14T01:12:11Z",
-      "tintColor": "#6050F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Apollo-Reborn/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.1"
     },
     {
       "appID": "io.nekohasekai.screensharing",
