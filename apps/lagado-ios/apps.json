@@ -22,12 +22,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.1.26",
-          "buildVersion": "41",
-          "date": "2026-12-18T03:51:55Z",
-          "localizedDescription": "小浣熊阅读 0.1.26（构建 41），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 修复朗读定时停止超时仍继续播放的问题：朗读中修改按时间/按章节定时立即生效，改用墙钟截止时间防止后台与锁屏倒计时漂移，并在阅读器朗读工具栏新增定时状态显示与快捷设置。\n- 快速连续点击或使用外设翻页时平滑加速翻页动画（覆盖、滑动、仿真模式），不再丢弃动画期间的后续点击。\n- 强化 iOS / iPadOS 15 兼容层对弹窗退出阶段的防护，避免外观与设置面板点击「完成」时退出动画被打断。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。本版尚未在真机上验证安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
-          "downloadURL": "https://github.com/Aminark/legado-ios/releases/download/v0.1.26/legado-ios-v0.1.26-build41-unsigned.ipa",
-          "size": 32155485,
+          "version": "0.1.27",
+          "buildVersion": "42",
+          "date": "2026-12-24T04:54:57Z",
+          "localizedDescription": "小浣熊阅读 0.1.27（构建 42），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 修复「文件」中部分 `.legadobackup` 备份变灰无法选择的问题。选错文件时提示重新选择，合并前仍需校验和预览。\n- 自动备份可选 WebDAV 或 iCloud Drive 文件夹。支持在备份和恢复时分别选择是否带上阅读排版、页眉页脚、配色和自定义背景；修复 iCloud 未下载占位文件被遗漏或覆盖单本进度、自动文件夹无法更换，以及日间外观恢复到夜间设备残留夜间状态的问题。\n- 修复回翻跨章时闪出章首、快速连续跨章翻页偶发错位及预览正文重新断行的问题。连续翻页最高加速到两倍，停顿或换方向后恢复常速。\n- 书架「更多」新增「显示未读章节数」，适用于宫格、列表和紧凑列表，并修复部分书籍章节数未回填及跨源同名书加入无提示的问题。\n- 修复听书暂停后切换段落导致休眠定时冻结、插图小说误判漫画模式、目录变更后划线丢失、有声书未跳过独立字幕章节，以及书源 Cookie 持久化、规则回退与模板解析、本地书容器路径恢复、RSS / TXT 目录规则、深链导入和 iOS 15 输入框/菜单兼容等问题。\n\n换机时可在备份和恢复页面分别勾选阅读外观。含外观的备份需要使用 0.1.27 或更高版本恢复。要通过 iCloud Drive 同步，请在各设备选择同一个 iCloud Drive 私人文件夹。选择「我的 iPhone」或「我的 iPad」只会保存在本机。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。已完成核心与模拟器回归，尚未验证真机安装和 iCloud 多设备同步。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+          "downloadURL": "https://github.com/Aminark/legado-ios/releases/download/v0.1.27/legado-ios-v0.1.27-build42-unsigned.ipa",
+          "size": 32342148,
           "minOSVersion": "15.0"
         }
       ]
@@ -36,14 +36,14 @@
   "news": [
     {
       "appID": "com.epiboly.legado",
-      "title": "小浣熊阅读 0.1.26 · 18 Dec 2026",
-      "identifier": "小浣熊阅读-release-v0.1.26",
-      "caption": "小浣熊阅读 0.1.26 is available.",
-      "date": "2026-12-18T03:51:55Z",
+      "title": "小浣熊阅读 0.1.27 · 24 Dec 2026",
+      "identifier": "小浣熊阅读-release-v0.1.27",
+      "caption": "小浣熊阅读 0.1.27 is available.",
+      "date": "2026-12-24T04:54:57Z",
       "tintColor": "#315C50",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.26"
+      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.27"
     }
   ]
 }
