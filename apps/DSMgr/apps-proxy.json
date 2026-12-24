@@ -25,11 +25,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.8.7",
-          "date": "2026-12-22T08:06:43Z",
-          "localizedDescription": "### 客户端全屏文本编辑器与 AI 精准局部编辑能力\n- **File Station 全屏文本编辑器（支持最高 2 MB UTF-8 文本文件）**：\n  - 替换原弹窗预览为全屏文本编辑器，内置 1:1 对齐行号栏（支持大字体自适应与关闭/开启自动换行切换）、YAML / JSON / INI & `.env` / Shell / 代码 / Markdown & XML 轻量语法高亮、折叠式查找与局部替换栏（支持大小写切换 `Aa`、匹配高亮与上/下一个自动滚动定位、`Enter / Shift+Enter` 快捷跳转、单处替换推进与全部替换）；\n  - 全链路无损保存：下载与写回均严格保留原文件 `LF / CRLF` 换行符与 `UTF-8 BOM`，并在打开前自动拦截超过 2 MB、二进制（含 NUL 字节）及非 UTF-8 文件防止写坏原文件；\n  - 交互与快捷键完善：支持未保存修改 `*` 脏标记、退出二次确认弹窗（保存并退出 / 放弃更改）、`Cmd/Ctrl + S` 保存 / `Cmd/Ctrl + F` 查找 / `Esc` 关闭、移动端返回键拦截保护，以及扩展常见配置文件（`Dockerfile`、`Makefile`、`.env*`、`.gitignore`、`toml`、`sql` 等）单击直达编辑，同时对图片与文本文件区分「预览」与「编辑文本」菜单项。\n- **AI 运维助手升级 `read_text_file` 并新增 `edit_text_file`（内置 54 项工具）**：\n  - `read_text_file` 升级支持 2 MB 完整读取与可选 1-based `start_line` / `end_line` 按行切片、行号前缀及编码/换行符元信息，防越界与防超长单行死循环，超过 2 MB 的纯文本自动回退头段预览（二进制文件直接拦截防乱码）；\n  - 新增 `edit_text_file`（`MUTATION` 风险确认），支持批量 `edits: [{old_text, new_text, replace_all?}]` 与单处快捷参数 `old_text` / `new_text`，严格唯一匹配校验（非唯一需提供上下文或显式 `replace_all=true`），保留原文件换行符与 BOM 写回并返回精简 Unified Diff（防大行距 32 位整数溢出）；\n  - 补齐 5 种语言编辑器与工具本地化文案、系统提示词以及 `FileStationApiTest` / `TextFileEditEngineTest` / `DsmNewToolsTest` 全量回归单元测试。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.7/DSMgr-1.8.7.ipa",
-          "size": 16605854,
+          "version": "1.8.8",
+          "date": "2026-12-24T11:21:11Z",
+          "localizedDescription": "### 修复 Docker 镜像一键更新与 Compose 项目报错 2104\n- **根治 `SYNO.Docker.Project` 数字开头 UUID 报 `code 2104` 错误**：\n  - 修复 `ContainerManagerApi` 中 `SYNO.Docker.Project` 所有带 `id` 参数的请求（`get`、`update` 及 `start/stop/restart/build/clean/delete` 全部流式与非流式变体），统一按 DSM Web UI 规范做 JSON 字符串引号编码（`\"<uuid>\"`）并在请求与响应解析处一致处理首尾空白与空 ID 校验，解决存在数字开头 UUID（如 `17ec52bc-...`）的 Compose 项目时点击镜像「一键更新」报错 `加载容器失败：服务端返回错误（code 2104）` 的问题；\n  - 加固 `listProjects()` 解析逻辑，兼容嵌套 `projects` 对象映射并自动过滤非项目元数据节点。\n- **镜像更新计划拉取限流与安全护栏对齐**：\n  - 为 `DockerScreen` 与 AI 工具 `update_docker_image` 批量拉取 Compose YAML 增加并发上限（`Semaphore(6)`）与 fail-fast 及时取消，失败提示清晰展示具体项目名并同步清理旧状态 Banner；\n  - 将客户端 `buildUpdatePlan()` 的托管 `dsmgr-host-shell` Compose 项目保护与 AI 侧对齐（排除托管项目并在共用镜像时禁用 DSM 原生 `upgrade_start` 防误重建）；\n  - 补齐数字开头 UUID、首尾空白、非 stream 回退路径及 `listProjects` 元数据过滤等回归单元测试。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.8/DSMgr-1.8.8.ipa",
+          "size": 16610864,
           "minOSVersion": "15.0"
         }
       ]
@@ -38,14 +38,14 @@
   "news": [
     {
       "appID": "com.iky.dsmgr",
-      "title": "DSMgr 1.8.7 · 22 Dec 2026",
-      "identifier": "DSMgr-release-v1.8.7",
-      "caption": "DSMgr 1.8.7 is available.",
-      "date": "2026-12-22T08:06:43Z",
+      "title": "DSMgr 1.8.8 · 24 Dec 2026",
+      "identifier": "DSMgr-release-v1.8.8",
+      "caption": "DSMgr 1.8.8 is available.",
+      "date": "2026-12-24T11:21:11Z",
       "tintColor": "#1264D1",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/news.webp",
       "notify": true,
-      "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.7"
+      "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.8"
     }
   ]
 }

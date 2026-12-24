@@ -22,11 +22,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.0.17",
-          "date": "2026-12-24T04:32:20Z",
-          "localizedDescription": "## Erosion-CN v1.0.17 (Build 42)\n\n### 更新内容 / What's New\n\n#### 简体中文\n- 修了 `Hotd0gShim` 内层路径白名单仅放行 `Media` 与 `Containers`，导致普通自签环境下 `/var/mobile/Library/Preferences`（液态玻璃与帧率浮窗）及 `/var/mobile/Library/SpringBoard`（桌面布局快照）报 `path must be under /private/var/mobile/Media or /private/var/mobile/Containers` 无法写入的问题（[#124](https://github.com/Kianuni/Erosion-CN/issues/124)、[#128](https://github.com/Kianuni/Erosion-CN/issues/128)，感谢 [@ljlljl0822-netizen](https://github.com/ljlljl0822-netizen) 补充运行日志截图）。\n- 修了在「开屏广告缓存精准锁死」中删除或从嗅探器添加自定义广告路径时触发全机应用容器重复扫描与发热的问题，改为内存就地移除与单路径增量刷新（[#127](https://github.com/Kianuni/Erosion-CN/issues/127)，感谢 [@iippwo](https://github.com/iippwo) 反馈）。\n\n#### English\n- Fixed an inner path whitelist in `Hotd0gShim` that only allowed `Media` and `Containers`, resolving the `path must be under /private/var/mobile/Media or /private/var/mobile/Containers` write failure in *Glass & Metal HUD* (`/var/mobile/Library/Preferences`) and *Home-Screen Icon Layout Snapshots* (`/var/mobile/Library/SpringBoard`) under standard sideload signatures ([#124](https://github.com/Kianuni/Erosion-CN/issues/124), [#128](https://github.com/Kianuni/Erosion-CN/issues/128), thanks to [@ljlljl0822-netizen](https://github.com/ljlljl0822-netizen) for the log screenshots).\n- Fixed unnecessary full-device container rescans when removing or adding custom splash-ad paths in *Splash Ad Blocker*, replacing them with in-memory removal and single-path incremental updates ([#127](https://github.com/Kianuni/Erosion-CN/issues/127), thanks to [@iippwo](https://github.com/iippwo)).\n\n---\n\n### 构建校验 / Build Verification\n- **IPA**: `Erosion_v1.0.17_Bilingual.ipa`\n- **Version**: `1.0.17` (`Build 42`)\n- **Size**: `7485332 bytes`\n- **SHA-256**: `4b5063fdab747a86911c9d936fb785b93568ef25e3459b1af9ebd7b8295a3d6b`",
-          "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.17/Erosion_v1.0.17_Bilingual.ipa",
-          "size": 7485332,
+          "version": "1.0.19",
+          "date": "2026-12-24T08:36:10Z",
+          "localizedDescription": "## Erosion-CN v1.0.19 (Build 44)\n\n### 更新内容 / What's New\n\n#### 简体中文\n- 修了 `/var/mobile/Library` 本地载体授权的参数格式与快速目录定位，真机实测已打通 `iOS / iPadOS 26.0 - 27.4 beta` 的「液态玻璃与帧率浮窗」及「桌面布局快照」原位读写（[#124](https://github.com/Kianuni/Erosion-CN/issues/124)、[#128](https://github.com/Kianuni/Erosion-CN/issues/128)、[#130](https://github.com/Kianuni/Erosion-CN/issues/130)）。\n- 调整 `/var/mobile/Library` 授权失败路径，跳过无效的 10 秒全盘扫描回退。\n\n#### English\n- Fixed local carrier authorization format and fast directory lookup for `/var/mobile/Library`, enabling in-place read/write in *Glass & Metal HUD* and *Home-Screen Icon Layout Snapshots* across `iOS / iPadOS 26.0 - 27.4 beta` ([#124](https://github.com/Kianuni/Erosion-CN/issues/124), [#128](https://github.com/Kianuni/Erosion-CN/issues/128), [#130](https://github.com/Kianuni/Erosion-CN/issues/130)).\n- Updated `/var/mobile/Library` fallback handling to skip redundant 10-second full-disk scans on failure.\n\n---\n\n### 构建校验 / Build Verification\n- **IPA**: `Erosion_v1.0.19_Bilingual.ipa`\n- **Version**: `1.0.19` (`Build 44`)\n- **Size**: `7494917 bytes`\n- **SHA-256**: `15ba3749a3cc099bffc78de8c0e224f8e963a15f904987f29e4e0d35578e89d1`",
+          "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.19/Erosion_v1.0.19_Bilingual.ipa",
+          "size": 7494917,
           "minOSVersion": "26.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.jbdotparty.Erosion",
-      "title": "Erosion-CN 1.0.17 · 24 Dec 2026",
-      "identifier": "Erosion-CN-release-v1.0.17",
-      "caption": "Erosion-CN 1.0.17 is available.",
-      "date": "2026-12-24T04:32:20Z",
+      "title": "Erosion-CN 1.0.19 · 24 Dec 2026",
+      "identifier": "Erosion-CN-release-v1.0.19",
+      "caption": "Erosion-CN 1.0.19 is available.",
+      "date": "2026-12-24T08:36:10Z",
       "tintColor": "#D07030",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Erosion-CN/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.17"
+      "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.19"
     }
   ]
 }

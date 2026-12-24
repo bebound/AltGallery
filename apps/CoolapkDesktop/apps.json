@@ -22,11 +22,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "1.51.2",
-          "date": "2026-12-12T03:08:55Z",
-          "localizedDescription": "## v1.51.2\r\n\r\n比较范围：`v1.51.1` → `v1.51.2`\r\n\r\n### 修复\r\n\r\n- 修复移动端长按评论时操作菜单遮挡选中文字的问题。\r\n- 修复个人主页的动态列表混入其他作者帖子的问题。\r\n- 修复返回浏览历史时列表不更新、刚看过的帖子未及时显示的问题。\r\n- 修复个人主页的有效等级被空值覆盖，导致等级徽标消失的问题。\r\n- 恢复用户屏蔽和取消屏蔽功能，屏蔽管理与官方名单同步。",
-          "downloadURL": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.51.2/coolapk-v1.51.2-ios-arm64-unsigned.ipa",
-          "size": 9382083,
+          "version": "1.51.3",
+          "date": "2026-12-24T06:16:57Z",
+          "localizedDescription": "## v1.51.3\r\n\r\n比较范围：`v1.51.2 → v1.51.3`\r\n\r\n### 优化\r\n- **独立 Web 来源拦截提示**：拦截非 HTTPS 或非本机地址（`localhost` / `127.0.0.1`）来源的请求时返回更明确的错误提示，并对拦截告警日志增加脱敏与限频处理。\r\n\r\n### 修复\r\n- **图文动态与回答的分享链接卡片**：修复图文动态和问答回答中分享链接卡片不显示的问题，支持按原文顺序渲染内嵌图片与分享链接卡片，在详情页及展开全文后均可完整展示多条分享链接。\r\n- **收藏夹搜索结果误跳问题页**：修复普通动态因残留 `fid` 或 `0` 等占位 ID 被误判为提问、导致点击后误跳转到不存在的问题页的问题，并避免带包名的动态被误归类为应用。\r\n- **通知摘要污染浏览历史**：修复通知页自动加载动态摘要时触发历史记录写入，导致未打开的旧帖重新进入浏览历史的问题。\r\n- **macOS 通知弹框**：预先绑定应用 Bundle ID，消除 macOS 首次发送系统通知时弹出 “Where is use_default?” 应用选择框的问题（#97）。",
+          "downloadURL": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.51.3/coolapk-v1.51.3-ios-arm64-unsigned.ipa",
+          "size": 9390782,
           "minOSVersion": "14.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.coolapk.desktop",
-      "title": "CoolapkDesktop 1.51.2 · 12 Dec 2026",
-      "identifier": "CoolapkDesktop-release-v1.51.2",
-      "caption": "CoolapkDesktop 1.51.2 is available.",
-      "date": "2026-12-12T03:08:55Z",
+      "title": "CoolapkDesktop 1.51.3 · 24 Dec 2026",
+      "identifier": "CoolapkDesktop-release-v1.51.3",
+      "caption": "CoolapkDesktop 1.51.3 is available.",
+      "date": "2026-12-24T06:16:57Z",
       "tintColor": "#24C8DB",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/news.webp",
       "notify": true,
-      "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.51.2"
+      "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.51.3"
     }
   ]
 }
