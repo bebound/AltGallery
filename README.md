@@ -211,6 +211,9 @@ A native Hacker News reader for iPhone and iPad — with fast feed browsing, thr
 ### <img src="apps/GuoDuo/icon.webp" alt="GuoDuo icon" width="24" align="top"> <a href="https://github.com/81199000/GuoDuo">GuoDuo</a>
 原生 SwiftUI 红果短剧客户端，适配折叠屏与 iPad — 开源免费，支持 iOS 18.4 及以上，安装包为未签名 IPA。
 
+### <img src="apps/HDmanager/icon.webp" alt="HDmanager icon" width="24" align="top"> <a href="https://github.com/hseons/WQManager/tree/main/docs/hd">HDmanager</a>
+Hotd0g-powered app data manager and cleaner for iOS 16+ — backs up and restores app data, and cleans selected cache and temporary directories.
+
 ### <img src="apps/HermesEnabler/icon.webp" alt="HermesEnabler icon" width="24" align="top"> <a href="https://github.com/pookjw/HermesEnabler">HermesEnabler</a>
 Enable Hermès Watch Faces on any Apple Watch — plus Ultra faces and on-watch display, sensor and Siri tweaks. Needs watchOS 27.0–27.3 beta 1.
 

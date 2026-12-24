@@ -1,0 +1,23 @@
+# render_news.py config: uv run tools/render_news.py --out apps/HDmanager
+# The icon is monochrome cream and charcoal, so use a neutral palette rather
+# than the muddy pink background produced by automatic color derivation.
+
+name = "HDmanager"
+tagline = "App data backup\nwith hotd0g"
+
+[colors]
+tint = "#242529"
+tint_alt = "#242529"
+background = "#F1EFE9"
+bg_mid = "#F9F8F6"
+bg_dark = "#EAE6DC"
+tagline_color = "#55565C"
+# BEGIN GENERATED DEFAULT COLORS (render_news.py)
+# tint = "#242529"  # NEW UPDATE badge + top-left glow (default: [app] tint_color)
+# tint_alt = "#242529"  # bottom-right glow (default: [source] tint_color)
+# background = "#EBD6D6"  # gradient base (derived from the icon's dominant color)
+# bg_mid = "#F3E7E7"  # gradient mid stop (derived from background)
+# bg_dark = "#DEBBBB"  # gradient end stop (derived from background)
+# text_color = "#111111"  # app name (auto white/black)
+# tagline_color = "#BD5151"  # tagline text (derived from background)
+# END GENERATED DEFAULT COLORS

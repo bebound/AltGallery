@@ -211,6 +211,9 @@ iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱——基于 worse_que
 ### <img src="apps/GuoDuo/icon.webp" alt="GuoDuo icon" width="24" align="top"> <a href="https://github.com/81199000/GuoDuo">GuoDuo</a>
 原生 SwiftUI 红果短剧客户端，适配折叠屏与 iPad — 开源免费，支持 iOS 18.4 及以上，安装包为未签名 IPA。
 
+### <img src="apps/HDmanager/icon.webp" alt="HDmanager icon" width="24" align="top"> <a href="https://github.com/hseons/WQManager/tree/main/docs/hd">HDmanager</a>
+基于 hotd0g 的 App 数据管理与清理工具，支持 iOS 16+ — 可备份与恢复 App 数据，并清理所选缓存和临时目录。
+
 ### <img src="apps/HermesEnabler/icon.webp" alt="HermesEnabler icon" width="24" align="top"> <a href="https://github.com/pookjw/HermesEnabler">HermesEnabler</a>
 在任意 Apple Watch 上启用 Hermès 表盘——另含 Ultra 表盘以及手表端显示、传感器与 Siri 调整。需要 watchOS 27.0–27.3 beta 1。
 

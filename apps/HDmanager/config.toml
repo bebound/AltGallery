@@ -1,0 +1,40 @@
+# altgen config for the HDmanager AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "hseons/WQManager"
+
+[source]
+name = "HDmanager"
+subtitle = "HDmanager AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for HDmanager"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HDmanager/icon.webp"
+website = "https://github.com/hseons/WQManager/tree/main/docs/hd"
+tint_color = "#242529"
+
+[app]
+name = "HDmanager"
+bundle_identifier = "mumu.pduola.HDManager"
+category = "utilities"
+developer_name = "hseons"
+subtitle = "Hotd0g-powered app data manager and cleaner for iOS 16+"
+description = "An open-source iOS app data manager, backup tool and per-app cache cleaner for iOS 16.0 and later, powered by hotd0g. It can back up and restore app data, clean selected cache and temporary directories, and browse accessible app containers; access depends on the iOS build and signing environment. All data is processed locally."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HDmanager/icon.webp"
+screenshots = []
+tint_color = "#242529"
+min_os_version = "16.0"
+
+[versions]
+include_prereleases = false
+version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+# HDmanager releases use the HDmanager-<version>.ipa naming scheme.
+asset_pattern = "HDmanager-.*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HDmanager/images/news.webp"
+
+[output]
+path = "apps.json"
