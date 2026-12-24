@@ -717,6 +717,38 @@ Every app appears in both `README.md` and `README_CN.md` under **Available
 Apps**, in the same order. The heading (icon + name) is identical in both
 files; only the one-line description differs.
 
+**Add new entries with `tools/manage_readme_entry.py`; do not hand-place them.**
+After the app config and icon are ready, run this from the repository root:
+
+```bash
+uv run tools/manage_readme_entry.py <AppName> \
+  --readme-description "One-line description in the app's own language" \
+  --readme-cn-description "一行中文描述"
+```
+
+The helper reads the display name, link and actual icon filename from the app
+config/folder, then inserts the entry into both Available Apps sections before
+the first display name that sorts after it (case-insensitively). It preserves
+existing entries rather than reordering the whole catalog, verifies the two
+README heading orders match, and refuses duplicate entries. Use `--url` only
+when the link should differ from `[source].website` (or the GitHub repo
+fallback). Keep both descriptions to one line and follow the subtitle anchor
+rule below.
+
+For repo migrations or renames, update the existing entry with the same helper
+instead of adding a duplicate:
+
+```bash
+uv run tools/manage_readme_entry.py <NewName> \
+  --update-existing --old-app-folder <OldName> \
+  --readme-description "Updated one-line description" \
+  --readme-cn-description "更新后的一行中文描述"
+```
+
+Run it after the folder move and config/icon refresh. It locates the old entry
+by its `apps/<OldName>/` icon path, replaces it in both READMEs, and places it
+according to the new display name. Do not use add mode for an existing entry.
+
 **The rule is asymmetric — translate into Chinese, never into English.**
 `README.md` keeps each app in its **own** language; `README_CN.md` is
 **always Chinese**.
@@ -781,8 +813,9 @@ End-to-end procedure lives in the **add-app** skill — invoke it with
 `/add-app` (it also auto-loads when you ask to add a new app). It covers
 extracting fields from the project's own AltStore source (when one exists),
 the folder/config/icon/news setup, tint sampling, `apps.json` generation,
-merge, and README update. The reference sections below ([Icon Color Sampling
-(PIL)](#icon-color-sampling-pil), [Reading an IPA's Bundle
+merge, and adding the bilingual README entry with
+`uv run tools/manage_readme_entry.py`. The reference sections below ([Icon Color
+Sampling (PIL)](#icon-color-sampling-pil), [Reading an IPA's Bundle
 ID](#reading-an-ipas-bundle-id), [Extracting the App Icon from an
 IPA](#extracting-the-app-icon-from-an-ipa), [Generating News
 Images](#generating-news-images), [Merging into
@@ -800,5 +833,6 @@ procedure as **add-app**, refreshes the icon/screenshots, updates
 `config.toml` (repo, names, developer, URLs, tint, min OS, `[versions]`
 patterns), rewrites `news.toml` including stale pinned/derived colors,
 re-renders `images/news.webp`, regenerates `apps.json`, and updates the README
-entry. The reference sections linked under [Adding a New
-App](#adding-a-new-app) apply here too.
+entry with `tools/manage_readme_entry.py` in update mode, locating the old path via
+`--old-app-folder <OldName>`. The reference sections linked under [Adding a
+New App](#adding-a-new-app) apply here too.

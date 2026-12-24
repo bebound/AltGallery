@@ -1,6 +1,6 @@
 ---
 name: update-app
-description: Handle a repo migration or app rename for an app already in AltGallery. The user supplies the existing app folder name and the new repo URL; Claude moves the folder with git mv (preserving history), re-extracts the project metadata from the new repo (AltStore source / GitHub repository description / README / release ipa — description, subtitle, bundle id, developer, icon, screenshots), converts the icon and screenshots to WebP before re-rendering news, re-checks the tag/release/filename-derived `version` and `buildVersion` independently against the release ipa (`version_source = "ipa"` only when the short version differs and stable metadata cannot derive it), updates config.toml (repo, URLs, tint, min_os_version, asset_pattern), deletes and rewrites news.toml from the template when the icon changed (none of the old color pins survive the new artwork) or updates it in place when it did not, always re-renders images/news.webp, regenerates apps.json, and updates the README entry. Use when an app's GitHub repo moves to a new owner/repo, the app is renamed, or both.
+description: Handle a repo migration or app rename for an app already in AltGallery. The user supplies the existing app folder name and the new repo URL; Claude moves the folder with git mv (preserving history), re-extracts the project metadata from the new repo (AltStore source / GitHub repository description / README / release ipa — description, subtitle, bundle id, developer, icon, screenshots), converts the icon and screenshots to WebP before re-rendering news, re-checks the tag/release/filename-derived `version` and `buildVersion` independently against the release ipa (`version_source = "ipa"` only when the short version differs and stable metadata cannot derive it), updates config.toml (repo, URLs, tint, min_os_version, asset_pattern), deletes and rewrites news.toml from the template when the icon changed (none of the old color pins survive the new artwork) or updates it in place when it did not, always re-renders images/news.webp, regenerates apps.json, and updates both bilingual README entries with `tools/manage_readme_entry.py --update-existing`. Use when an app's GitHub repo moves to a new owner/repo, the app is renamed, or both.
 ---
 
 # Updating an App: Repo Migration or Rename
@@ -261,37 +261,41 @@ which app was meant.
    rate-limited or the repo is private, use
    `GITHUB_TOKEN=$(gh auth token) uvx altgen -c config.toml` in the folder.
 
-8. **Update the README entry**
+8. **Update the README entry with the helper** — do not edit or move the
+   headings by hand. After the new folder, config and icon are ready, write the
+   refreshed one-line descriptions, then run from the repository root:
 
-   Replace the app's `###` heading and description line in **Available Apps**:
-
-   ```html
-   ### <img src="apps/<NewName>/icon.<ext>" alt="<display name> icon" width="24" align="top"> <a href="https://github.com/<new-owner>/<repo>"><display name></a>
-   One-line description.
+   ```bash
+   uv run tools/manage_readme_entry.py <NewName> \
+     --update-existing --old-app-folder <OldName> \
+     --readme-description "One-line description in the app's own language" \
+     --readme-cn-description "一行中文描述"
    ```
 
-   - Keep `align="top"` on the icon (`align="center"` renders ~7px low).
-   - Name the icon's real file in `src` — `icon.webp` when the artwork is
-     kept as WebP, not a hardcoded `icon.png`.
-   - Icon outside the link, repo-relative `src` (no `raw.githubusercontent.com`),
-     one space before the linked name.
-   - The heading text is the **display name**, which may differ from the
-     folder name — do not blindly copy the folder.
-   - Move the entry if the new display name changes its alphabetical
-     position in the list.
-   - Refresh the one-line description when the README or GitHub repository
-     description changed; preserve any named service/product identity.
-   - Re-anchor it on `config.toml` `[app] subtitle` after any subtitle change:
-     the line starts with the subtitle, then at most one detail clause
-     (AGENTS.md → [Three texts, one
-     anchor](../AGENTS.md#three-texts-one-anchor)).
-   - Apply the same change to `README_CN.md` — identical heading and icon URL,
-     description line in Chinese (`README.md` keeps the app's own language,
-     `README_CN.md` is always Chinese). Both READMEs share the same app order.
-   - Update the app's entry in `site/i18n/zh.json`: it is keyed by **bundle
-     identifier**, so a changed identifier needs the key renamed, and a
-     changed `subtitle` / `description` needs the entry retranslated. An app
-     whose catalog text is already Chinese has no entry there.
+   `<NewName>` is the current folder under `apps/`; `<OldName>` is the folder
+   name whose icon path is still in the READMEs (use the same value when the
+   folder was not renamed). The helper finds that old entry by its repo-relative
+   `apps/<OldName>/` icon path, replaces the heading and both descriptions, and
+   reinserts it before the first display name that sorts after the new name.
+   It checks that the README heading orders match, refuses missing or duplicate
+   entries, and does not reorder unrelated apps. It reads the new display name,
+   icon filename and default link from the refreshed config/folder; pass
+   `--url <URL>` if the link should differ from `[source].website` or the GitHub
+   repo fallback. Use `--dry-run` to preview the placement.
+
+   The helper preserves the README heading format: local icon outside the link,
+   actual icon extension, repo-relative path and `align="top"`. Refresh the
+   one-line descriptions from the new repo while preserving any named
+   service/product identity. Re-anchor each line on the new `config.toml`
+   `[app] subtitle`: it starts with that subtitle, then may add at most one
+   concrete detail after ` — ` (AGENTS.md → [Three texts, one
+   anchor](../AGENTS.md#three-texts-one-anchor)). `README.md` keeps the app's
+   own language; `README_CN.md` is always Chinese.
+
+   Update the app's entry in `site/i18n/zh.json`: it is keyed by **bundle
+   identifier**, so a changed identifier needs the key renamed, and a changed
+   `subtitle` / `description` needs the entry retranslated. An app whose
+   catalog text is already Chinese has no entry there.
 
 9. **Sweep for stale references**
 
@@ -329,6 +333,6 @@ which app was meant.
 - [ ] `images/news.webp` re-rendered after the news.toml reset, with the new icon and name
 - [ ] `apps.json` regenerated via `./update.sh <NewName>`, never hand-edited, not committed
 - [ ] `all-apps.json` left modified in the working tree, not committed
-- [ ] README entry updated in both `README.md` and `README_CN.md` (href, icon `align="top"`, display name, Chinese description) and re-sorted if needed
+- [ ] `uv run tools/manage_readme_entry.py --update-existing --old-app-folder <OldName>` updated both README entries and placed them for the new display name
 - [ ] `site/i18n/zh.json` entry renamed when the bundle identifier changed, retranslated when the subtitle/description changed — no local `build_site.py` / `make_proxy.py` run, CI builds both
 - [ ] stale-reference grep clean or hits explained

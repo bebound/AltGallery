@@ -1,6 +1,6 @@
 ---
 name: add-app
-description: Add a new app to the AltGallery repo. Checks GitHub repository metadata `description` alongside README when deriving app copy, so named services and product identity are preserved. When the project already ships its own AltStore source (apps.json), extracts the fields it needs from that source to pre-fill config.toml; otherwise reads the bundle identifier and version metadata out of a release .ipa with tools/ipa_bundle_id.py, verifies AltGen's generated `version` and `buildVersion` independently against the IPA's `CFBundleShortVersionString` and `CFBundleVersion`, and uses `version_source = "ipa"` only when stable release metadata cannot derive the short version; selects an icon in this order: render a complete repo Icon Composer `.icon` bundle with tools/render_icon.py, use a suitable repo raster (default light `AppIcon.png` for `*.appiconset`), or extract from the release ipa with tools/ipa_icon.py (pausing for the user to choose if the default is ambiguous). Creates apps/<AppName>/, writes config.toml and news.toml, downloads icon + screenshots and converts both to WebP with tools/to_webp.py before rendering the news image, samples a tint color from the icon, renders images/news.webp, generates apps.json with altgen (local verification only), and adds the README "Available Apps" entry. Both apps.json and all-apps.json are generated and committed by the CI workflow — never update or commit them locally. Use whenever the user wants to add a new app / a new IPA source to the gallery.
+description: Add a new app to the AltGallery repo. Checks GitHub repository metadata `description` alongside README when deriving app copy, so named services and product identity are preserved. When the project already ships its own AltStore source (apps.json), extracts the fields it needs from that source to pre-fill config.toml; otherwise reads the bundle identifier and version metadata out of a release .ipa with tools/ipa_bundle_id.py, verifies AltGen's generated `version` and `buildVersion` independently against the IPA's `CFBundleShortVersionString` and `CFBundleVersion`, and uses `version_source = "ipa"` only when stable release metadata cannot derive the short version; selects an icon in this order: render a complete repo Icon Composer `.icon` bundle with tools/render_icon.py, use a suitable repo raster (default light `AppIcon.png` for `*.appiconset`), or extract from the release ipa with tools/ipa_icon.py (pausing for the user to choose if the default is ambiguous). Creates apps/<AppName>/, writes config.toml and news.toml, downloads icon + screenshots and converts both to WebP with tools/to_webp.py before rendering the news image, samples a tint color from the icon, renders images/news.webp, generates apps.json with altgen (local verification only), and adds ordered bilingual README entries with tools/manage_readme_entry.py. Both apps.json and all-apps.json are generated and committed by the CI workflow — never update or commit them locally. Use whenever the user wants to add a new app / a new IPA source to the gallery.
 ---
 
 # Adding a New App to AltGallery
@@ -509,25 +509,31 @@ change between apps.
    `git status` — leave it for the workflow. Your change ships only
    `apps/<AppName>/` plus the README entry.
 
-6. **Update README** — add the app to **Available Apps**, icon inline before
-   the name:
+6. **Add the README entries with the helper** — do not hand-edit their
+   headings or placement. First write the two one-line descriptions, following
+   the subtitle anchor rule below, then run from the repository root:
+
+   ```bash
+   uv run tools/manage_readme_entry.py <AppName> \
+     --readme-description "One-line description in the app's own language" \
+     --readme-cn-description "一行中文描述"
+   ```
+
+   The helper reads `[app].name`, the actual local `icon.*` filename, and the
+   link from `[source].website` (falling back to `[github].repo`). It inserts
+   the entry before the first display name that sorts after it, using the same
+   position in `README.md` and `README_CN.md`; it does not reorder existing
+   entries. It checks that both README heading lists already have the same
+   order and refuses duplicates. Pass `--url <URL>` only when the app should
+   link somewhere other than the configured website/repository. Use `--dry-run`
+   to check placement without writing.
+
+   The generated heading uses the real repo-relative icon path, keeps the icon
+   outside the app-name link, and sets `align="top"`:
 
    ```html
    ### <img src="apps/<AppName>/icon.webp" alt="<AppName> icon" width="24" align="top"> <a href="https://github.com/owner/name"><AppName></a>
-   Short one-line description.
    ```
-
-   Use the icon's actual file name in the `src` (`icon.webp` after step 3b — a
-   Markdown `src` has to name the real file).
-   ⚠️ Use `align="top"` on the icon — `align="center"` renders ~7px low on
-   GitHub. The icon sits **outside** the link, uses a **repo-relative** path
-   (`apps/<AppName>/icon.webp`, never a `raw.githubusercontent.com` URL), and a
-   space separates it from the linked name.
-
-   Then add the same entry to `README_CN.md` (the Chinese README linked from
-   the language switcher under the title): identical heading and icon URL,
-   and a **Chinese** description line. Both READMEs share the same app order,
-   so the entry goes at the same position.
 
    ⚠️ `config.toml` `[app] subtitle` is the anchor for all three texts
    (AGENTS.md → [Three texts, one
@@ -629,7 +635,8 @@ change between apps.
 - [ ] `apps.json` regenerated after the last config change; never hand-edited; gitignored (not committed)
 - [ ] `all-apps.json` NOT touched — CI workflow regenerates and commits it
 - [ ] `images/news.webp` rendered; not auto-committed
-- [ ] README entry added to both `README.md` and `README_CN.md`, icon with `align="top"`
+- [ ] `uv run tools/manage_readme_entry.py` added both README entries in matching
+      display-name order, with the real icon path and `align="top"`
 - [ ] README line starts with `config.toml` `subtitle`, plus at most one detail clause
 - [ ] `README.md` keeps the project's own language, `README_CN.md` carries a Chinese description (translated when the app is English)
 - [ ] `site/i18n/zh.json` entry added when the catalog text is English (skipped when it is already Chinese) — no local `build_site.py` / `make_proxy.py` run, CI builds both
