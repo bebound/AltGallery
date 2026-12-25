@@ -20,7 +20,6 @@
 
   // preview.html inlines the full source; the deployed page fetches a compact catalog.
   const EMBEDDED = window.__ALTGALLERY_DATA__ || null;
-  const DATA_CACHE = "altgallery-json-v1";
   const appDetailsInFlight = new Map();
   let catalogSnapshot = "";
 
@@ -1538,41 +1537,10 @@
     return match ? match[1] : "";
   }
 
-  async function readCachedJSON(url) {
-    if (!("caches" in window)) return null;
-    try {
-      const cache = await window.caches.open(DATA_CACHE);
-      const key = new URL(url, window.location.href).href;
-      const response = await cache.match(key);
-      return response ? await response.json() : null;
-    } catch (error) {
-      return null;
-    }
-  }
-
   async function fetchJSON(url) {
-    const response = await fetch(url, { cache: "no-cache" });
+    const response = await fetch(url, { cache: "no-store" });
     if (!response.ok) throw new Error(url + ": HTTP " + response.status);
-    const cacheCopy = response.clone();
-    const value = await response.json();
-    if ("caches" in window) {
-      const key = new URL(url, window.location.href).href;
-      window.caches.open(DATA_CACHE)
-        .then((cache) => cache.put(key, cacheCopy))
-        .catch(() => {});
-    }
-    return value;
-  }
-
-  async function loadJSON(url, { revalidate = true } = {}) {
-    const cached = await readCachedJSON(url);
-    if (cached !== null) {
-      if (!revalidate) return { value: cached, refresh: null };
-      const refresh = fetchJSON(url);
-      refresh.catch(() => {});
-      return { value: cached, refresh };
-    }
-    return { value: await fetchJSON(url), refresh: null };
+    return response.json();
   }
 
   function skeletonCard() {
@@ -1755,13 +1723,8 @@
     const detailURL = app.detailURL;
     const task = (async () => {
       try {
-        const result = await loadJSON(detailURL);
-        applyAppDetails(app.bundleID, detailURL, result.value);
-        if (result.refresh) {
-          result.refresh
-            .then((details) => applyAppDetails(app.bundleID, detailURL, details))
-            .catch(() => {});
-        }
+        const details = await fetchJSON(detailURL);
+        applyAppDetails(app.bundleID, detailURL, details);
       } catch (error) {
         console.warn("Could not load app details", error);
       }
@@ -1777,32 +1740,19 @@
   async function boot() {
     applyLabels();
     renderSkeleton();
+    if ("caches" in window) window.caches.delete("altgallery-json-v1").catch(() => {});
     try {
-      const [catalogLoad, configLoad] = EMBEDDED
-        ? [
-            { value: EMBEDDED.source, refresh: null },
-            { value: EMBEDDED.config || {}, refresh: null }
-          ]
+      const [source, config] = EMBEDDED
+        ? [EMBEDDED.source, EMBEDDED.config || {}]
         : await Promise.all([
-            loadJSON("catalog.json"),
-            loadJSON("config.json").catch(() => ({ value: {}, refresh: null }))
+            fetchJSON("catalog.json"),
+            fetchJSON("config.json").catch(() => ({}))
           ]);
-      const source = catalogLoad.value;
-      const config = configLoad.value;
       installCatalog(source, config);
       realignToHash();
       // A deep link (#app=<bundle id>) opens straight onto that app.
       const deepLink = sheetIdFromHash();
       if (deepLink && appById.has(deepLink)) openModal(deepLink, null, true);
-
-      if (catalogLoad.refresh || configLoad.refresh) {
-        Promise.all([
-          catalogLoad.refresh ? catalogLoad.refresh.catch(() => null) : Promise.resolve(source),
-          configLoad.refresh ? configLoad.refresh.catch(() => null) : Promise.resolve(config)
-        ]).then(([freshSource, freshConfig]) => {
-          if (freshSource || freshConfig) installCatalog(freshSource || source, freshConfig || config);
-        }).catch((error) => console.warn("Could not refresh the cached catalog", error));
-      }
     } catch (error) {
       console.error(error);
       showError();
