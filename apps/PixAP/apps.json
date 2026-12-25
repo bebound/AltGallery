@@ -26,11 +26,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.0.1",
-          "date": "2026-12-24T15:45:38Z",
-          "localizedDescription": "## 简体中文\n\n- 节日氛围：新增有趣的节日装饰，您可在节庆时打开。\n- 小说翻译：升级批量段落翻译，新增双语长段自动切分选项。\n- 评论屏蔽：支持按发言者和关键词屏蔽评论。\n- macOS：重构三模式小说阅读器，新增无边全屏看图。\n- 修复多处页面转场、榜单排序与界面细节问题。\n\n## English\n\n- Holiday Atmosphere: Added fun seasonal decorations you can enable during holidays.\n- Novel Translation: Upgraded batch paragraph translation with an auto-split option for long bilingual paragraphs.\n- Comment Blocking: Added blocking by author and keyword.\n- macOS: Rebuilt the three-mode novel reader and added borderless fullscreen viewing.\n- Fixed navigation transitions, ranking reorder, and UI issues.",
-          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.1/PixAP-iOS.ipa",
-          "size": 29896885,
+          "version": "3.0.2",
+          "date": "2026-12-25T17:39:00Z",
+          "localizedDescription": "## 简体中文\n\n- 订阅清单：支持自由组合标签与作者创建订阅清单，在动态页随时切换；支持多条件筛选、屏蔽词与预览，macOS 支持固定到侧边栏（#12）。\n- 智能过滤：屏蔽设置新增垃圾内容与攻击性评论过滤，并可选配 AI 过滤引擎；支持查看最近 100 条过滤记录与一键清空。\n- 历史与备份：完整备份新增订阅清单，支持插画与小说浏览历史合并导入导出。\n- 问题修复：修复部分 Pixivision 文章图片无法加载，优化 macOS 订阅列表流畅度与封面比例，精简冗余设置项。\n\n## English\n\n- Subscription Lists: Combine favorite tags and creators into custom lists accessible right in the Feed tab, with filters, blocked keywords, preview, and macOS sidebar pinning (#12).\n- Smart Filtering: Added spam work/comment filtering and offensive comment filtering in Shield Settings, with an optional AI filter engine, a recent-100 filtered log, and one-tap clear.\n- Backup & History: Included Subscription Lists in full backups and unified illustration/novel browsing history import & export.\n- Fixes & Polish: Fixed Pixivision article images failing to load on seasonal-effect pages, improved macOS feed smoothness and cover aspect ratios, and cleaned up outdated settings.",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.2/PixAP-iOS.ipa",
+          "size": 31478586,
           "minOSVersion": "26.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 3.0.1 · 24 Dec 2026",
-      "identifier": "PixAP-release-v3.0.1",
-      "caption": "PixAP 3.0.1 is available.",
-      "date": "2026-12-24T15:45:38Z",
+      "title": "PixAP 3.0.2 · 25 Dec 2026",
+      "identifier": "PixAP-release-v3.0.2",
+      "caption": "PixAP 3.0.2 is available.",
+      "date": "2026-12-25T17:39:00Z",
       "tintColor": "#42A5F5",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.1"
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.2"
     }
   ]
 }

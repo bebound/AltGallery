@@ -24,11 +24,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "6.2.0",
-          "date": "2026-12-08T03:28:41Z",
-          "localizedDescription": "# **Spotube 6.2.0 is out** 🎧\r\n\r\n## Highlights\r\n\r\n🎚 **Crossfade**: blend tracks into each other (2–12 s). Off by default, under Settings › Playback.\r\n⚡ **Smart transitions**: skips silence between tracks, follows a track's own fade-out and plays albums without gaps. On by default.\r\n🔊 **Loudness normalization**: Quiet, Normal or Loud, so tracks play at a similar volume. Off by default.\r\n🎛 **10-band equalizer** with presets, the same on every platform\r\n🔈 **Audio output picker**: choose where the sound goes, with a separate EQ curve per output\r\n📤 **Playlist import/export**: M3U8, JSPF and CSV\r\n🔌 **Plugins**: a guided first-run tutorial, plus a WebSocket API for plugin developers\r\n\r\n### Features\r\n\r\n- Context menus, queue actions, alternative track search, scroll/sheet/download fixes\r\n- **playlist**: Single & bulk playlist import/export (M3U8, JSPF, CSV) ([#3288](https://github.com/team-spotube/spotube/issues/3288))\r\n- **player**: 10-band equalizer on all platforms ([#3289](https://github.com/team-spotube/spotube/issues/3289))\r\n- **player**: Crossfade between tracks on all platforms ([#3291](https://github.com/team-spotube/spotube/issues/3291))\r\n- **player**: Smart transitions, loudness normalization and audio output switching ([#3295](https://github.com/team-spotube/spotube/issues/3295))\r\n- **github**: Add support for fetching custom social preview images from GitHub repositories\r\n- **audio**: Add support for accessing current audio route in iOS\r\n- **welcome**: Add Appearance tab to onboarding\r\n- **plugin**: Add first-run guided plugin tutorial and unify install dialog\r\n- **plugin**: Add WebSocketAPI and Spotr WebSocket client ([#3300](https://github.com/team-spotube/spotube/issues/3300))\r\n- **normalization**: Enhance loudness normalization with smooth gain ramping and improved fallback logic\r\n- **flatpak**: Update release asset fetching to use GitHub API with new tag pattern\r\n\r\n### Bug Fixes\r\n\r\n- Resolve pending v6 Compose Multiplatform bugs\r\n- Resolve Jam button visibility and WebView JS bridge bugs\r\n- **local-tracks**: Fix search filtering inside folders and at root\r\n- **player**: Use Iconsax icons and open audio output menu above player bar\r\n\r\n**Release Notes**: https://spotube.org/blog/release-note-v6.2.0\r\n**Full Changelog**: https://github.com/team-spotube/spotube/compare/v6.1.0...v6.2.0",
-          "downloadURL": "https://gh-proxy.com/https://github.com/team-spotube/spotube/releases/download/v6.2.0/Spotube-ios.ipa",
-          "size": 47659467,
+          "version": "6.3.0",
+          "date": "2026-12-25T16:44:32Z",
+          "localizedDescription": "### Features\r\n\r\n- **plugin**: Add WebView-based plugin configuration API and UI\r\n- **lyrics**: Animated word-synced lyrics view and syllable timing in the plugin API\r\n- **player**: Show animated lyrics in the expanded-player preview card\r\n- **playback**: Add match scoring guardrails, cross-script parallel ISRC & album-art dHash tiebreaker\r\n- **ios**: Implement CoreGraphics album-art dHash decoder for platform parity\r\n- **playback**: Lazy AddToQueue/PlayNext chaining and remote-control scroll paging\r\n- **desktop**: Replace vlcj with Rust audio engine\r\n- **desktop**: Replace vlcj with Rust audio engine\r\n- Cross-platform network connectivity monitor and automatic playback recovery ([#3350](https://github.com/team-spotube/spotube/issues/3350))\r\n- Cache DASH and HLS tracks while they play\r\n- Play and measure MPEG-TS on desktop\r\n- Have the next DASH or HLS track cached and measured before it plays\r\n- Add local logs, crash reports and GitHub issue reporting\r\n\r\n### Bug Fixes\r\n\r\n- **ios**: Replace JVM-only MutableMap.putIfAbsent in RealNewPipeAudioAPI\r\n- **plugin**: Harden plugin id derivation, update identity checks, and HTTP logging\r\n- **desktop**: Pin Rust 1.99.1, fix light titlebar controls, and bundle VLC equalizer plugin\r\n- **desktop**: Reduce GPU memory from Skiko cache and coverflow layers\r\n- **desktop**: Scale GPU cache limit with display size\r\n- **desktop**: Make first play reliable and use native PulseAudio output on Linux\r\n- **desktop**: Address rust audio engine review findings\r\n- **desktop**: Stop idle memory growth from audio polling\r\n- **desktop**: Address audio engine source and retry review findings\r\n- **desktop**: Use low-latency PulseAudio buffer for responsive controls\r\n- **desktop**: Resolve audio engine, streaming, and player review issues\r\n- Resolve 6.2.0 bug triage batch (desktop clipboard, audio, Media3, queue & UI) ([#3349](https://github.com/team-spotube/spotube/issues/3349))\r\n- Play DASH and HLS streams on every platform\r\n- Address DASH review findings\r\n- Encode track ids in proxy urls\r\n- Keep track ids from breaking proxied manifests\r\n- Address segment cache review findings\r\n- Address HLS and WebM review findings\r\n- Load lazy queue batches one at a time ([#3364](https://github.com/team-spotube/spotube/issues/3364))\r\n- Keep a queue started right after launch ([#3365](https://github.com/team-spotube/spotube/issues/3365))\r\n- Hide the sidebar scrollbar when the menu fits ([#3366](https://github.com/team-spotube/spotube/issues/3366))\r\n- Never start a paused queue on Android ([#3367](https://github.com/team-spotube/spotube/issues/3367))\r\n- **android**: Request ACCESS_LOCAL_NETWORK for remote control on Android 17 ([#3352](https://github.com/team-spotube/spotube/issues/3352))\r\n- Keep log redaction fast on iOS\r\n- **ios**: Make the crash report subscriber a class so the app builds\r\n- **test**: Fix JS, JVM, and iOS CI test failures\r\n- **plugin**: Fall back to GitHub web latest release when API rate-limited\r\n- **flatpak**: Sync fork in publish workflow and fix manifest build-commands\r\n\r\n## New Contributors\r\n* @nilscrafthd made their first contribution in https://github.com/team-spotube/spotube/pull/3303\r\n* @jaimeferj made their first contribution in https://github.com/team-spotube/spotube/pull/3352\r\n\r\n**Full Changelog**: https://github.com/team-spotube/spotube/compare/v6.2.0...v6.3.0",
+          "downloadURL": "https://gh-proxy.com/https://github.com/team-spotube/spotube/releases/download/v6.3.0/Spotube-ios.ipa",
+          "size": 49096748,
           "minOSVersion": "18.2"
         }
       ]
@@ -37,14 +37,14 @@
   "news": [
     {
       "appID": "org.spotube.spotube.Spotube",
-      "title": "Spotube 6.2.0 · 08 Dec 2026",
-      "identifier": "Spotube-release-v6.2.0",
-      "caption": "Spotube 6.2.0 is available.",
-      "date": "2026-12-08T03:28:41Z",
+      "title": "Spotube 6.3.0 · 25 Dec 2026",
+      "identifier": "Spotube-release-v6.3.0",
+      "caption": "Spotube 6.3.0 is available.",
+      "date": "2026-12-25T16:44:32Z",
       "tintColor": "#4C7EEB",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Spotube/images/news.webp",
       "notify": true,
-      "url": "https://github.com/team-spotube/spotube/releases/tag/v6.2.0"
+      "url": "https://github.com/team-spotube/spotube/releases/tag/v6.3.0"
     }
   ]
 }

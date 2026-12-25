@@ -146,12 +146,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.3",
-          "buildVersion": "20",
-          "date": "2026-12-15T00:13:32Z",
-          "localizedDescription": "### What's new\r\n- **Profiles**: keep several Androids on one device, each with its own apps, accounts, files and snapshots. Home's Snapshots row is now Profiles. A choice applies at the next start, so Andarium asks to be closed and reopened. Home Screen icons, Shortcuts and Search open apps only in the profile they belong to.\r\n- **Display**: Resolution, Screen area and 120 Hz now sit together under Display on Home (120 Hz moves out of Performance and shows on a ProMotion iPhone or iPad only for resolutions that support it).\r\n- **Performance**: apps open up to 20% faster than in 1.2. With JIT, apps open up to 51% faster than in 1.2, and 32-bit apps run up to 91% faster.\r\n- **Security patch**: Android's security patch level is now November 1, 2026 (1.2: October 1, 2026).\r\n- **Clipboard**: send text you copy on this device to Android's clipboard with one tap.\r\n- **Port forwarding**: reach a server running in Android from this device, or from other devices if you allow it, under Settings > Developer > Port forwarding. Up to 16 TCP or UDP forwards per profile; no Local Network permission is needed.\r\n- **Text to speech**: Android can now speak with this device's voices. Choose \"iOS voices\" in Android's text-to-speech settings (it is not chosen automatically); languages this device has no voice for fall back to Android's built-in engine (eSpeak NG).\r\n- **Apple Pencil**: on iPad, Apple Pencil works in Android as a stylus, with touch, hover, pressure, tilt, squeeze as the barrel button and double tap as the eraser.\r\n- **Spanish (Spain)**: Andarium is now also in Spanish.\r\n- **Screen readers**: Andarium follows the screen reader Android used last, not only TalkBack, and Settings switches it on and off.\r\n- **Text messages**: \"Send text message…\" accepts sender names that use the GSM 7-bit alphabet, up to 11 characters (some symbols, such as €, count as two).\r\n- **JIT** (builds with JIT only): Stats shows whether Android runs on JIT. If you turned JIT on and it is not ready, Andarium asks before it starts without JIT.\r\n- Fixes and improvements:\r\n  - Fixed apps and files added just before iOS closed Andarium sometimes being lost; Android now saves changes within about two seconds, and installs and imports wait for the save to finish\r\n  - Sound no longer restarts after a short stall\r\n  - With JIT: if StikDebug disconnects while JIT is being prepared, Andarium no longer gets stuck, and you can turn JIT on again from Home without relaunching\r\n  - A start that fails for lack of the Increased Memory Limit capability now says so, and \"How to fix\" is its main button\r\n  - Setting up a virtual machine no longer overwrites a folder that already holds virtual machine data; Andarium offers Repair or Erase Virtual Machine instead\r\n\r\nThanks to @jodansi90 for the Spanish translation and to @sahib453 for the first work on switching between Android profiles.\r\n\r\n### Sideloading\r\nSee [Andarium's official site](https://kernarium.com/andarium/#install) for the AltStore or SideStore source, install steps and requirements. If you install by hand, the IPA is attached below.\r\n\r\n### Prebuilt artifacts\r\n- **android-6.18-arm64-4k-20261213-k61867r2-android-arm64.tar.gz**: the accepted Android kernel bundle. Extract it into `.build/kernel/artifacts/`.\r\n- **lineage24-mainline6.18-4k-20261214-los24-r39.tar.gz**: the accepted Android system release.\r\n- **lineage24-mainline6.18-4k-20261214-los24-r39-aot.tar.gz**: the AOT artifact of that release. Extract both anywhere, then run `android/lineage-24/tools/install-release.py --source <dir>/lineage24-mainline6.18-4k-20261214-los24-r39 --aot-artifact <dir>/lineage24-mainline6.18-4k-20261214-los24-r39-aot`.",
-          "downloadURL": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.3/Andarium-1.3-20.ipa",
-          "size": 1274099672,
+          "version": "1.4",
+          "buildVersion": "27",
+          "date": "2026-12-25T17:17:42Z",
+          "localizedDescription": "### What's new\r\n- **Face ID and Touch ID**: unlock Android and sign in to apps. Turn it on under Security on Home. After the next start, set a PIN and add a fingerprint in Android's settings.\r\n- **Clipboard**: Android and this device can share copied text in both directions. Turn it on under Capabilities on Home, where you can also see how to allow pasting without iOS asking each time.\r\n- **Device discovery**: Android apps can find printers, speakers and other devices on your local network. Turn it on under Capabilities on Home.\r\n- **Performance**: apps open up to 5% faster than in 1.3. With JIT, they open up to 23% faster than in 1.3 with JIT.\r\n- **Screen readers**: with VoiceOver on, the side keys move to the bottom of the screen (except on a folding iPhone), and you can turn on Android's screen reader from VoiceOver's Actions.\r\n- **New languages**: Arabic, French, German, Korean, Polish, Portuguese (Brazil), Russian, Turkish, Ukrainian and Vietnamese.\r\n- Fixes and improvements:\r\n  - Android's security patch level is now December 1, 2026\r\n  - New Android profiles use this device's language and text-to-speech voices by default\r\n  - On iPhone, notices, Stats and the icons on the side keys rotate with Android\r\n  - Settings is available from the side keys in Recovery\r\n  - ADB over network can start with Android\r\n  - Fixed crashes in some 32-bit apps that show web pages\r\n  - Fixed Android sometimes having no sound\r\n  - Fewer freezes while another app prepares its graphics\r\n\r\nThanks to @H644b for the first work on the Recovery controls, to @johanntan for the first work on reaching the side keys with VoiceOver, to @reece4277 for making ADB over network start with Android and for fixing a freeze with StikDebug, and to @Tux1996 for work on Android's network.\r\n\r\n### Sideloading\r\nSee [Andarium's official site](https://kernarium.com/andarium/#install) for the AltStore or SideStore source, install steps and requirements. If you install by hand, the IPA is attached below.\r\n\r\n### Prebuilt artifacts\r\n- **android-6.18-arm64-4k-20261223-kcrc3-android-arm64.tar.gz**: the accepted Android kernel bundle. Extract it into `.build/kernel/artifacts/`.\r\n- **lineage24-mainline6.18-4k-20261224-los24-r44.tar.gz**: the accepted Android system release.\r\n- **lineage24-mainline6.18-4k-20261224-los24-r44-aot.tar.gz**: the AOT artifact of that release. Extract both anywhere, then run `android/lineage-24/tools/install-release.py --source <dir>/lineage24-mainline6.18-4k-20261224-los24-r44 --aot-artifact <dir>/lineage24-mainline6.18-4k-20261224-los24-r44-aot`.",
+          "downloadURL": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.4/Andarium-1.4-27.ipa",
+          "size": 1288224509,
           "minOSVersion": "26.0"
         }
       ]
@@ -273,11 +273,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "5.0",
-          "date": "2026-12-24T19:08:28Z",
-          "localizedDescription": "Antunes 5.0 正式发布。本次更新围绕「更好逛的歌手页、更顺手的播放器、更省心的离线体验」展开：歌手页支持透明艺术字标题与完整作品浏览，底部常用功能新增液态按钮与播放器快捷切换；网易云、QQ 音乐自建歌单排序支持云端同步，Android 离线歌曲迁移至公共 `Music/Antunes/` 目录。同时带来动态封面默认启用、悬浮搜索、下载回退与缓存清理、防重复跳转及 iOS 播放页布局等多项体验优化。\n\n## 新增功能\n\n### 双端\n\n1. **歌手页艺术字标题**：歌手详情页自动加载并长期缓存透明艺术字 Logo，无图时自动回落为文字标题。\n2. **歌手页分栏与更多歌曲**：新增「热门歌曲 / 专辑」分段切换，支持「查看全部 / 加载更多」加载完整的热门歌曲与专辑列表。\n3. **底部「液态按钮」开关**：在「设置 → 底部常用功能管理」顶部新增「液态按钮」（默认开启），关闭后切回同尺寸的扁平化圆形背景。\n4. **播放页快捷入口**：播放页「更多」菜单新增「底部常用功能」与「Apple Music 播放器」快捷切换。\n5. **歌单排序云端同步**：网易云音乐、QQ 音乐自建歌单调整歌曲顺序后，自动同步至官方服务器。\n6. **搜索自动弹出键盘开关**：通用设置新增「点击搜索自动弹出键盘」（默认关闭）。\n\n### Android\n\n7. **下载文件存入系统音乐目录**：离线下载歌曲保存至系统公共目录 `Music/Antunes/`，可在文件管理器中直接查看；旧版本已下载歌曲自动迁移。\n\n## 优化与修复\n\n### 双端\n\n1. **默认开启「动态封面」**：新安装与升级用户默认启用动态封面，仍可在设置中随时关闭。\n2. **详情页悬浮搜索优化**：歌单、歌手、专辑页右上角搜索条改为悬浮于列表上层，弹出过渡更顺滑，不再推动或滚动歌单。\n3. **下载与存储优化**：下载失败时自动回退至自定义音源；转存离线下载成功后自动清理对应在线缓存，避免占用双倍存储空间。\n4. **防重复跳转**：优化歌单、专辑、歌手页点击逻辑，防止连点时重复进入同一页面。\n5. **多平台歌手内容补全**：提升 QQ 音乐、波点、酷狗、汽水等平台歌手页的热门歌曲与专辑加载完整度。\n\n### iOS\n\n1. **默认播放页布局优化**：封面尺寸对齐 Apple Music 播放器比例，等距排布封面、三行歌词与进度条；暂停缩放封面时歌词保持静止；优化动态封面下载进度条显示位置。\n2. **默认开启「系统播放器歌词」**：默认在锁屏与控制中心同步显示歌词。\n3. **修复歌单页顶部闪烁**：修复开启歌单内搜索时，顶部「搜索歌单内歌曲」与歌单名重叠闪烁的问题。\n4. **修复自定义音源下载异常**：解决部分自定义音源歌曲无法正常下载的问题。\n\n### Android\n\n1. **优化离线音频格式识别**：完善 FLAC 等无损音质文件的格式校验与显示。\n2. **优化渐变歌单页底部留白**：播放曲目时自动增加底部留白，避免末尾歌曲被播放栏遮挡。\n\n## 安装包\n\n- **Android**：`Antunes-5.0.apk`（Android 10 及以上，versionCode 50）\n- **iOS**：`Antunes-5.0.ipa`（iOS 16 及以上，build 67，ad-hoc 侧载签名，按需重新签名）\n\nSHA-256 校验值：\n\n```text\ndd503dc4ca88ed43b6ad2ea9a4d6e296485991c69a2d74a65166df9a8d31c13b  Antunes-5.0.apk\n6841da7255c70282a6552f6425f3cf23348d8712aba4186d8c2aa47f97db92dd  Antunes-5.0.ipa\n```",
-          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.0/Antunes-5.0.ipa",
-          "size": 12961940,
+          "version": "5.2",
+          "date": "2026-12-25T15:50:19Z",
+          "localizedDescription": "# Antunes 5.2\n\nAntunes 5.2 是一次面向双端听感、续航与稳定性的累计升级。本版带来全新的副歌定位，补齐 1–10 首提前预加载、仅 Wi‑Fi 与 iOS 强制 120Hz，同时把多歌手跳转、电台收藏、锁屏续播、歌词来源隔离、Apple Music 风格细节和 Android 9 兼容打磨到位。\n\n以下更新内容按相对 5.0 的累计升级整理。\n\n## 新增功能\n\n### 双端（iOS & Android）\n\n1. **提前预加载与「仅 Wi‑Fi」**：「设置 → 通用」新增提前预加载（1–10 首，默认 1 首），2–10 首时自动缓存后续曲目并在 24 小时未播后清理；新增「仅 Wi‑Fi」（默认开启，移动流量下回落为 1 首）。\n2. **进度条副歌定位**：「设置 → 播放器与歌单风格」新增副歌定位（关 / 定位点 / 区域，默认定位点），全平台自动匹配，覆盖条形与环形进度条；点击吸附并震动反馈，拖动精确定位。\n\n### iOS 端\n\n1. **强制 120Hz**：「设置 → 通用」新增开关（默认关闭），前台锁定高刷新率，退后台与锁屏时自动暂停。\n\n## 优化与修复\n\n### 双端（iOS & Android）\n\n1. 长按「查看歌手」支持区分多歌手，与播放器内保持一致，可拆分并跳转到对应歌手。\n2. 电台左键改为「收藏」，替换原删除键，支持多账号收藏列表。\n3. 修复关闭「平台主题色」后的控件对比度问题：解决深色模式开关融底及按钮白底白字。\n4. 修复「点击搜索自动弹出键盘」的误触发：仅在主动搜索或切换至搜索页时弹出。\n5. 修复锁屏长时在线播放无法切歌：强化网络保活、断链重试与播放状态恢复。\n6. 修复单曲歌词来源隔离：默认保持自动，单曲切换按「平台 + 曲目」独立生效。\n7. 优化网易云手机验证码登录：改用加密通道，补全版本参数与回退机制。\n8. 优化 Apple Music 风格视觉与歌词按钮：更新双气泡翻译与三线正弦波音质图标；两套播放器的翻译 / 注音按钮移至进度条上方，随歌词对齐对称排布，操控栏收缩与横屏时自动隐藏。\n9. 优化开关翻译 / 注音时的歌词锚定：保持当前播放句位置不动，上下歌词自然让位。\n\n### iOS 端\n\n1. 优化 iOS 16.x 系统上的自建玻璃圆角：账号卡片、「我的音乐」与歌单整合为统一的 24pt 连续大圆角。\n2. 修复「播放来源」设置行异常换行：改用原生单行布局，避免空间充足时折行。\n\n### Android 端\n\n1. 适配 Android 9（含车机）安装与下载：最低支持降至 API 28，并启用 v1+v2 双签名，补充离线下载兼容方案。\n2. 修复 Android 9 启动白屏：替换高版本原生接口，补齐旧版 WebView 模块头与 JS 兼容垫片。\n3. 修复自建玻璃底栏切页闪烁：改用真实 DOM 退场动画替代 View Transition，消除切页模糊闪烁。\n\n## 安装包\n\n- **Android**：`Antunes-5.2.apk`，versionCode 52，支持 Android 9 及以上。\n- **iOS**：`Antunes-5.2.ipa`，版本 5.2（69），支持 iOS 16 及以上，arm64，ad-hoc 侧载签名。\n\n```text\nAntunes-5.2.apk\nSHA-256: e2faa3d14bf93c3cb3612d970dfbc2d8128e2e928d117a9dbf8f1e3bd81ad804\n\nAntunes-5.2.ipa\nSHA-256: 25b2bdbb25ca571cb7616d7d593987247d76d21b0b0bfee620ce04e78cce9c02\n```",
+          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.2/Antunes-5.2.ipa",
+          "size": 13104387,
           "minOSVersion": "16.0"
         }
       ]
@@ -326,11 +326,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.3.1",
-          "date": "2026-12-24T08:52:22Z",
-          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e70bd4df-6535-41e5-96d2-13f3b6cef110\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/972dcc4f-c51b-49ba-a971-be2110e05f2e\" />",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.1/APP_3.3.1.ipa",
-          "size": 70117452,
+          "version": "3.3.2",
+          "date": "2026-12-25T17:39:02Z",
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"382\" height=\"728\" alt=\"image\" src=\"https://github.com/user-attachments/assets/eaf27ff3-bed3-4ba6-a253-744bfa00250c\" />",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.2/APP_3.3.2.ipa",
+          "size": 70257601,
           "minOSVersion": "16.4"
         }
       ]
@@ -479,11 +479,11 @@
       "versions": [
         {
           "version": "1.3.4",
-          "buildVersion": "1",
-          "date": "2026-12-22T14:19:33Z",
-          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观与显示 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐与过滤 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.4+1 · 一键三连、推荐反馈与播放手势 ⛵**\n\n本次汇总自 1.3.4+0 以来的更新。普通视频和精选新增一键三连与「不感兴趣」，播放器支持自定义双击动作。精选预加载、桌面标签切换和消息未读提醒也有改进。\n\n**✨ 视频互动与推荐**\n\n- **一键三连** 在普通视频和精选中，长按点赞按钮或点赞快捷键（默认 `Q`），等进度环走完即可提交点赞、投币和收藏。提前松开可以取消，也可在「更多 → 一键三连」中确认操作。若只完成其中几项，会提示尚未完成的项目。\n- **不感兴趣** 在普通视频、精选和上下滑播放中，可从「更多 → 不感兴趣」选择反馈原因。精选和上下滑会在反馈成功后移除当前视频，优先播放下一条。普通视频详情会继续播放，可在同一菜单中撤销本次反馈。\n- **楼中楼排序** 从评论区打开回复详情时默认按「最热」显示，可在详情内切换到「最新」。主评论区保留自己的排序。\n\n**🎬 播放与手势**\n\n- **双击画面可自定义** 在「设置 → 播放界面与手势 → 画面控件」或「播放器设置 → 播放」中，可选择「播放／暂停」或「切换全屏」。Windows、macOS 和 Linux 默认切换全屏，Android 和 iOS 默认播放／暂停。鼠标、触屏和触控笔共用该设置。双击设为播放／暂停时，单击画面负责显示或隐藏控件。\n- **精选预加载换线** 相邻视频因网络错误打不开首选线路时，有可用备线便尝试一次。备线预加载成功且播放设置仍匹配时，滑到该视频可直接接续已经准备好的画面。\n- **精选菜单与移动端全屏** 打开精选互动栏的「更多」菜单时，已显示的播放控件会保持可见。移动端全屏倍速提示会避开刘海和系统状态栏，显示控件时排在顶部控件下方。\n\n**💬 消息与桌面标签**\n\n- **助手会话与未读提醒** 私信列表现在显示创作助手、社区中心等助手会话，并支持查看消息。仅使用 Web 登录凭据时，私信列表和助手菜单也会按消息类型显示未读红点或数字。\n- **桌面标签切换** 开启鼠标双击关闭标签后，第一次点击就能切到该页，双击仍可关闭标签。\n\n完整更新范围：[v1.3.4+0 → v1.3.4+1](https://github.com/CKopoer/BiliSail/compare/v1.3.4%2B0...623a830c6431ffec4f0975f117ee402a044cc69a)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：623a830c6431ffec4f0975f117ee402a044cc69a\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/51073535488) 中所列的来源构建产物。\n- BiliSail-1.3.4+1-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.4+1-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
-          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4%2B1/BiliSail-1.3.4%2B1-ios-arm64-unsigned.ipa",
-          "size": 49021933,
+          "buildVersion": "2",
+          "date": "2026-12-25T13:40:45Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观与显示 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐与过滤 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.4+2 · 移动端小窗、快速收藏与动态抽奖 ⛵**\n\n本次汇总自 1.3.4+1 以来的更新。Android 和 iOS 支持在哔帆内边看边逛，可在应用内小窗与系统画中画之间选择。视频收藏、播放器截图、动态抽奖和图片浏览也有改进。\n\n**🎬 播放、小窗与截图**\n\n- **应用内小窗** 点播放器的小窗按钮可返回浏览页继续播放。小窗支持拖动吸边、双指缩放、播放／暂停和点播进度调整，点还原可回到原播放页，点关闭会暂停当前内容。\n- **小窗方式可选** 在「设置 → 播放与进度 → 小窗播放方式」中选择「应用内小窗」或「应用外小窗」。Android 默认使用系统画中画，iOS 默认使用应用内小窗。应用内模式可开启「返回时自动小窗」，在播放中返回浏览页时自动收起，默认关闭。\n- **iOS 系统画中画** 兼容设备和片源可用系统画中画跨应用观看。当前片源无法使用系统画中画时（例如独立 HDR／杜比视界输出），可选择本次改用应用内小窗，跨应用显示及系统控件仍待真机验证。\n- **播放器截图** 新增 Android 解码直出和 Media3 SDR 截图，Android 14 及以上的 Media3 还支持明确标记为 PQ 或 HLG 的视频。支持的 media_kit HDR／杜比视界画面也可截图，保存为 SDR JPEG。\n\n**✨ 视频互动与动态**\n\n- **快速收藏** 普通视频和精选可点按「收藏」直接加入默认收藏夹，成功后可点提示中的「修改」调整所属收藏夹。长按「收藏」或点按「已收藏」可直接打开选择框。可在「设置 → 播放界面与手势 → 快速收藏」切换，Android 手机、平板和 iOS 默认开启。[反馈 #265](https://github.com/CKopoer/BiliSail/issues/265)\n- **点赞、投币与一键三连** 更新互动请求的登录授权选择。有当前账号的有效 App 授权时优先使用 App 通道，仅有 Web 凭据时继续使用 Web。收藏也使用同样的选择规则，部分操作被拒绝时会显示对应的错误提示和业务码。\n- **动态抽奖** 点击动态正文的抽奖链接或预约、充电卡片中的奖品，可在应用内查看哔哩哔哩官方页面上的参与条件、奖品及开奖结果。原动态允许转发时，可从普通抽奖窗口打开「转发原动态」编辑框。\n\n**🖼️ 图片与列表布局**\n\n- **双击缩放图片** 在图片查看器双击可围绕点击位置放大，再双击可平滑恢复适应窗口的比例。触屏和鼠标均支持。\n- **窄屏视频双列** 修正首页、搜索等页面的列数计算。在实际宽度能容纳两张卡片时保留双列，改善窄屏或调大标题字号后过早变成单列的问题。\n\n**🛠️ 构建**\n\n- **Windows 打包** 同步 MSYS2 与下载封装组件的构建工具链。\n\n完整更新范围：[v1.3.4+1 → v1.3.4+2](https://github.com/CKopoer/BiliSail/compare/v1.3.4%2B1...17dbd266a4afe558c0435932dd063a0c249dd883)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：17dbd266a4afe558c0435932dd063a0c249dd883\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/51793307208) 中所列的来源构建产物。\n- BiliSail-1.3.4+2-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.4+2-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4%2B2/BiliSail-1.3.4%2B2-ios-arm64-unsigned.ipa",
+          "size": 49083695,
           "minOSVersion": "15.0"
         }
       ]
@@ -1251,11 +1251,11 @@
       "versions": [
         {
           "version": "1.7.5",
-          "buildVersion": "474",
-          "date": "2026-12-25T11:50:52Z",
-          "localizedDescription": "iGhostVT 1.7.5-474 keeps a key you meant for something else from answering a question on the Mac, and carries out ⌘W and the other shortcuts every time on an iPad with a keyboard; it connects to devices on any 1.7 release.\n\n- When a program in one terminal window asked for the clipboard while you typed in another, its window came to the front and took the keyboard, and the Return you were typing pressed Allow. The question now waits until its window is in front, and no key answers it in its first half second.\n- With a question open, ⌘Q did nothing in 1.7.5-470. It quits the app again, and also while a list of devices or the MCP server's page is open in Settings.\n- A program that had asked to read the clipboard waited for good when the app quit or its window closed. It is told no now.\n- On a Mac, Escape closes the tab overview.\n- In Settings on a Mac, Return did nothing when you were asked whether to forget a device. It forgets the device now.\n- What you typed right after answering a question was lost. It now reaches the terminal.\n- The first letters typed after switching to a tab that was still connecting, as just after the app opens, were lost. They are sent once it is connected.\n- On an iPad with a hardware keyboard, ⌘W and other shortcuts sometimes did nothing once the key bar had been put away. They work every time now.\n- On an iPad with a hardware keyboard, what you typed while Settings or a question was open, or just coming up, could go to the terminal behind it, and Return ran it. It stays out of the terminal now.\n- ⌘W closed the whole window while Settings or the tab overview was open on an iPad. It closes only the page on top now.\n- With more tabs than fit, the sidebar opened at the top of the list. It opens at the current tab now.\n- After Open All, some previews in the tab overview were blank. Each shows what is in its terminal now.\n- On an iPad, the buttons at the left of the top bar could sit a few points further in or out from one launch to the next. They stay in one place now.\n- On an iPhone or iPad whose login shell is a plain `sh`, the prompt read `\\h:\\w \\u$`. Automatic now starts zsh there, or bash without it. To keep `sh`, choose it in Settings ▸ Advanced, or pass `--shell /bin/sh` to `ighostvt-cli new`.\n- The first launch on an iPhone or iPad opens with a short welcome, where iGhostVT also lets you choose the shell. After updating you see it once, and your tabs are below it.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.5-474-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.5-474.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.5-474/GhostRemote-1.7.5-474.ipa",
-          "size": 7137097,
+          "buildVersion": "475",
+          "date": "2026-12-25T19:43:02Z",
+          "localizedDescription": "iGhostVT 1.7.5-475 loads its background service in the way iOS 27.3 asks for, keeps the tab overview readable with any theme, and can duplicate a tab; it connects to devices on any 1.7 release.\n\n- From iOS 27.3, launchd refuses to load a background service for a program without a new entitlement, and the `launchctl` of today's bootstraps does not have it. The iPhone and iPad packages now load `ighostvtd` through icli 1.2.0, which does. Irisin and other package managers install it along with iGhostVT; if you install the `.deb` by hand, install `com.icli.icli` 1.2.0 or later first.\n- After an update typed into iGhostVT's own terminal on an iPhone or iPad, the terminal could stay unavailable when the update had to replace the background service. The new service is loaded now. The update still loses its terminal at that point, so run `sudo dpkg --configure -a` in a new tab to finish it.\n- The tab overview and the sidebar can be read with a dark theme in light mode, and with a light theme in dark mode.\n- A tab restored but not opened since the launch looked empty in the tab overview. Its last screen can be seen now.\n- A tab's menu has Duplicate Tab: a new tab beside it, in the same directory.\n- On an unfolded iPhone Duo, the last row on the first page of the welcome was cut off. All four rows fit now.\n- Ghost Remote's Settings no longer list the privacy policy. The last page of its welcome still links to it.\n\nThe package scripts were run on virtual iPhones: RootHide on iOS 26.4, 27.0.1 and 27.3, and rootless on iOS 26.4 and 27.3.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.5-475-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.5-475.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.5-475/GhostRemote-1.7.5-475.ipa",
+          "size": 7140067,
           "minOSVersion": "15.0"
         }
       ]
@@ -2209,9 +2209,9 @@
         {
           "version": "2.1.6",
           "date": "2026-12-25T09:51:54Z",
-          "localizedDescription": "MoviePilot **2.1.6** 同步更新 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端客户端。\n\n### 本版本核心亮点\n\n- **修复 STRM 蓝光原盘播放问题**，解决部分影片只播放片头、时长异常或无法拖动的问题。三端会按正片播放列表读取章节和跨片段进度。远程蓝光 ISO 需支持分段读取且未加密，Android 需使用 arm64 设备。\n- **简化播放设置**，Android 统一使用 MPV，鸿蒙统一使用 IJK。播放视频、音乐和语音时无需选择内核，视频仍可调整软硬解码、画质、音轨和字幕。\n- **新增媒体收藏**，可以在详情页收藏影片，回到发现页从「我的收藏」继续浏览。发现页优先展示已绑定媒体服务器的内容。\n- **优化浏览体验**，三端底部导航栏随页面滚动收起和恢复。iOS 补齐最新入库列表的未看标记，鸿蒙改进了媒体库统计和音乐播放入口。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.1.6` | `MoviePilot-2.1.6-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.1.6` | `MoviePilot-2.1.6-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Android（推荐）** | `2.1.6` | `MoviePilot-2.1.6-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.6` | `MoviePilot-2.1.6-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.6` | `MoviePilot-2.1.6-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `52`（Android 版本代码 `2010652`，HarmonyOS 版本代码 `2010652`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[2bb8aaed7cc36b8d3a50e256a36216eaab1529e8](https://github.com/jxxghp/MoviePilot-App/commit/2bb8aaed7cc36b8d3a50e256a36216eaab1529e8)。",
+          "localizedDescription": "MoviePilot **2.1.6** 同步更新 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端客户端。\n\n### 本版本核心亮点\n\n- **修复 STRM 蓝光原盘播放问题**，解决部分影片只播放片头、时长异常或无法拖动的问题。三端会按正片播放列表读取章节和跨片段进度。远程蓝光 ISO 需支持分段读取且未加密，Android 需使用 arm64 设备。\n- **简化播放设置**，Android 统一使用 MPV，鸿蒙统一使用 IJK。播放视频、音乐和语音时无需选择内核，视频仍可调整软硬解码、画质、音轨和字幕。\n- **新增媒体收藏**，在详情页收藏影片后，可从发现页「我的收藏」查看全部并翻页。修复了多台媒体服务器条目混淆、取消收藏后条目重新出现和 iOS 列表漏页的问题。\n- **优化发现页和底部导航**，优先展示已绑定媒体服务器的内容。修正 iOS 继续观看进度和底栏手动展开后的收起行为，改进鸿蒙的媒体库统计、音乐播放入口和观看标记刷新。\n- **改善连续播放**，修复 Android 和鸿蒙长时间播放 HLS 视频可能中断的问题，鸿蒙自动切换线路后会继续匹配弹幕。\n- **修复站点编辑和助手会话问题**，三端可以编辑部分选项留空的站点。Android 和鸿蒙查看只读助手会话时会提示新建对话。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.1.6` | `MoviePilot-2.1.6-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.1.6` | `MoviePilot-2.1.6-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Android（推荐）** | `2.1.6` | `MoviePilot-2.1.6-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.6` | `MoviePilot-2.1.6-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.6` | `MoviePilot-2.1.6-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `52`（Android 版本代码 `2010652`，HarmonyOS 版本代码 `2010652`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[9ab991c2c651bd78088f13e944737212068b2d6a](https://github.com/jxxghp/MoviePilot-App/commit/9ab991c2c651bd78088f13e944737212068b2d6a)。",
           "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.6/MoviePilot-2.1.6-ios-legacy-unsigned.ipa",
-          "size": 31145590,
+          "size": 31195254,
           "minOSVersion": "17.0"
         }
       ]
@@ -2282,11 +2282,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.17",
-          "date": "2026-12-25T09:44:09Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.17-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.17-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android 独立本机解析真实 T3 JAR 全面修复与离线观影升级** 大幅改进「本机 T3 DEX 引擎」：改为插件自带库子优先加载、内置 `Gson` 并在正式包保留 `catvod`/`okhttp3`/`okio`/`gson`/`zxing` 符号，支持图片/文本伪装头剥离、宽松 `;md5;` 解析、`okhttp/3.15` UA、MyTV 代理与后台续载，新增仅回环 `/proxy` 服务支持 `proxy://` 与 `proxyLocal`，伴侣断开 5 秒内自动切本机并展示真实失败原因（实测肥猫、PG 等非加壳主流源可独立跑通播放链路，#1542）。同步补齐手机端影视跳过片头片尾、离线剧集续播/看完标记/剧名补齐，以及横屏切集保持横屏（#1542）。\n- **MP2 电视直播软解、红果离线弹幕与抖音/YouTube/插件市场修复** 新增纯 Kotlin MPEG Layer II（`mp2`）音频软解器，修复缺少系统 MP2 解码器的设备直播无声（#1535）。红果短剧离线下载同步保存弹幕，本地播放照常显示（#1536）。修复 Android 手机断开客厅伴侣后抖音评论回复验证窗显示已登录却不自动关闭的问题，支持附带同步签名头并提供「本机重新登录」自动重载（#1520）。修复 TV 端单视频解码降画质泄漏到后续视频（#1546）与 YouTube 评论总数带单位解析偏小的问题（#758）。Android / iOS 同步支持桌面端配置的自定义插件市场源（`pluginMarketURLs`，#1552）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.17-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.17/mydouyin-ios-0.4.17-unsigned.ipa",
-          "size": 18383348,
+          "version": "0.4.18",
+          "date": "2026-12-25T16:29:46Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.18-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.18-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android 与电视播放修复** 修复旧版 WebView 的电视刷抖音约一分钟后闪退（#1565），以及 MStar 老电视（Android 6 及更早）播放各类视频都像幻灯片的问题（#1559）。4K 卡顿时先降到 2K，不再直接掉到 1080P，也不再因为偶尔一次解码出错就放弃 1080P（#1546）。修复部分设备自动播放下一条时停住不动的问题（#1558）。\n- **知乎与 YouTube** 手机上看知乎回答，可以左右滑动切换到同一问题的其他回答（#1571）；知乎新增「主页」，可查看自己的赞同、收藏和回答（#1569）。修复带 5.1 声道的 YouTube 视频无法播放。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.18-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.18/mydouyin-ios-0.4.18-unsigned.ipa",
+          "size": 18365630,
           "minOSVersion": "17.0"
         }
       ]
@@ -2607,11 +2607,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.0.1",
-          "date": "2026-12-24T15:45:38Z",
-          "localizedDescription": "## 简体中文\n\n- 节日氛围：新增有趣的节日装饰，您可在节庆时打开。\n- 小说翻译：升级批量段落翻译，新增双语长段自动切分选项。\n- 评论屏蔽：支持按发言者和关键词屏蔽评论。\n- macOS：重构三模式小说阅读器，新增无边全屏看图。\n- 修复多处页面转场、榜单排序与界面细节问题。\n\n## English\n\n- Holiday Atmosphere: Added fun seasonal decorations you can enable during holidays.\n- Novel Translation: Upgraded batch paragraph translation with an auto-split option for long bilingual paragraphs.\n- Comment Blocking: Added blocking by author and keyword.\n- macOS: Rebuilt the three-mode novel reader and added borderless fullscreen viewing.\n- Fixed navigation transitions, ranking reorder, and UI issues.",
-          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.1/PixAP-iOS.ipa",
-          "size": 29896885,
+          "version": "3.0.2",
+          "date": "2026-12-25T17:39:00Z",
+          "localizedDescription": "## 简体中文\n\n- 订阅清单：支持自由组合标签与作者创建订阅清单，在动态页随时切换；支持多条件筛选、屏蔽词与预览，macOS 支持固定到侧边栏（#12）。\n- 智能过滤：屏蔽设置新增垃圾内容与攻击性评论过滤，并可选配 AI 过滤引擎；支持查看最近 100 条过滤记录与一键清空。\n- 历史与备份：完整备份新增订阅清单，支持插画与小说浏览历史合并导入导出。\n- 问题修复：修复部分 Pixivision 文章图片无法加载，优化 macOS 订阅列表流畅度与封面比例，精简冗余设置项。\n\n## English\n\n- Subscription Lists: Combine favorite tags and creators into custom lists accessible right in the Feed tab, with filters, blocked keywords, preview, and macOS sidebar pinning (#12).\n- Smart Filtering: Added spam work/comment filtering and offensive comment filtering in Shield Settings, with an optional AI filter engine, a recent-100 filtered log, and one-tap clear.\n- Backup & History: Included Subscription Lists in full backups and unified illustration/novel browsing history import & export.\n- Fixes & Polish: Fixed Pixivision article images failing to load on seasonal-effect pages, improved macOS feed smoothness and cover aspect ratios, and cleaned up outdated settings.",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.2/PixAP-iOS.ipa",
+          "size": 31478586,
           "minOSVersion": "26.0"
         }
       ]
@@ -3097,11 +3097,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "6.2.0",
-          "date": "2026-12-08T03:28:41Z",
-          "localizedDescription": "# **Spotube 6.2.0 is out** 🎧\r\n\r\n## Highlights\r\n\r\n🎚 **Crossfade**: blend tracks into each other (2–12 s). Off by default, under Settings › Playback.\r\n⚡ **Smart transitions**: skips silence between tracks, follows a track's own fade-out and plays albums without gaps. On by default.\r\n🔊 **Loudness normalization**: Quiet, Normal or Loud, so tracks play at a similar volume. Off by default.\r\n🎛 **10-band equalizer** with presets, the same on every platform\r\n🔈 **Audio output picker**: choose where the sound goes, with a separate EQ curve per output\r\n📤 **Playlist import/export**: M3U8, JSPF and CSV\r\n🔌 **Plugins**: a guided first-run tutorial, plus a WebSocket API for plugin developers\r\n\r\n### Features\r\n\r\n- Context menus, queue actions, alternative track search, scroll/sheet/download fixes\r\n- **playlist**: Single & bulk playlist import/export (M3U8, JSPF, CSV) ([#3288](https://github.com/team-spotube/spotube/issues/3288))\r\n- **player**: 10-band equalizer on all platforms ([#3289](https://github.com/team-spotube/spotube/issues/3289))\r\n- **player**: Crossfade between tracks on all platforms ([#3291](https://github.com/team-spotube/spotube/issues/3291))\r\n- **player**: Smart transitions, loudness normalization and audio output switching ([#3295](https://github.com/team-spotube/spotube/issues/3295))\r\n- **github**: Add support for fetching custom social preview images from GitHub repositories\r\n- **audio**: Add support for accessing current audio route in iOS\r\n- **welcome**: Add Appearance tab to onboarding\r\n- **plugin**: Add first-run guided plugin tutorial and unify install dialog\r\n- **plugin**: Add WebSocketAPI and Spotr WebSocket client ([#3300](https://github.com/team-spotube/spotube/issues/3300))\r\n- **normalization**: Enhance loudness normalization with smooth gain ramping and improved fallback logic\r\n- **flatpak**: Update release asset fetching to use GitHub API with new tag pattern\r\n\r\n### Bug Fixes\r\n\r\n- Resolve pending v6 Compose Multiplatform bugs\r\n- Resolve Jam button visibility and WebView JS bridge bugs\r\n- **local-tracks**: Fix search filtering inside folders and at root\r\n- **player**: Use Iconsax icons and open audio output menu above player bar\r\n\r\n**Release Notes**: https://spotube.org/blog/release-note-v6.2.0\r\n**Full Changelog**: https://github.com/team-spotube/spotube/compare/v6.1.0...v6.2.0",
-          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v6.2.0/Spotube-ios.ipa",
-          "size": 47659467,
+          "version": "6.3.0",
+          "date": "2026-12-25T16:44:32Z",
+          "localizedDescription": "### Features\r\n\r\n- **plugin**: Add WebView-based plugin configuration API and UI\r\n- **lyrics**: Animated word-synced lyrics view and syllable timing in the plugin API\r\n- **player**: Show animated lyrics in the expanded-player preview card\r\n- **playback**: Add match scoring guardrails, cross-script parallel ISRC & album-art dHash tiebreaker\r\n- **ios**: Implement CoreGraphics album-art dHash decoder for platform parity\r\n- **playback**: Lazy AddToQueue/PlayNext chaining and remote-control scroll paging\r\n- **desktop**: Replace vlcj with Rust audio engine\r\n- **desktop**: Replace vlcj with Rust audio engine\r\n- Cross-platform network connectivity monitor and automatic playback recovery ([#3350](https://github.com/team-spotube/spotube/issues/3350))\r\n- Cache DASH and HLS tracks while they play\r\n- Play and measure MPEG-TS on desktop\r\n- Have the next DASH or HLS track cached and measured before it plays\r\n- Add local logs, crash reports and GitHub issue reporting\r\n\r\n### Bug Fixes\r\n\r\n- **ios**: Replace JVM-only MutableMap.putIfAbsent in RealNewPipeAudioAPI\r\n- **plugin**: Harden plugin id derivation, update identity checks, and HTTP logging\r\n- **desktop**: Pin Rust 1.99.1, fix light titlebar controls, and bundle VLC equalizer plugin\r\n- **desktop**: Reduce GPU memory from Skiko cache and coverflow layers\r\n- **desktop**: Scale GPU cache limit with display size\r\n- **desktop**: Make first play reliable and use native PulseAudio output on Linux\r\n- **desktop**: Address rust audio engine review findings\r\n- **desktop**: Stop idle memory growth from audio polling\r\n- **desktop**: Address audio engine source and retry review findings\r\n- **desktop**: Use low-latency PulseAudio buffer for responsive controls\r\n- **desktop**: Resolve audio engine, streaming, and player review issues\r\n- Resolve 6.2.0 bug triage batch (desktop clipboard, audio, Media3, queue & UI) ([#3349](https://github.com/team-spotube/spotube/issues/3349))\r\n- Play DASH and HLS streams on every platform\r\n- Address DASH review findings\r\n- Encode track ids in proxy urls\r\n- Keep track ids from breaking proxied manifests\r\n- Address segment cache review findings\r\n- Address HLS and WebM review findings\r\n- Load lazy queue batches one at a time ([#3364](https://github.com/team-spotube/spotube/issues/3364))\r\n- Keep a queue started right after launch ([#3365](https://github.com/team-spotube/spotube/issues/3365))\r\n- Hide the sidebar scrollbar when the menu fits ([#3366](https://github.com/team-spotube/spotube/issues/3366))\r\n- Never start a paused queue on Android ([#3367](https://github.com/team-spotube/spotube/issues/3367))\r\n- **android**: Request ACCESS_LOCAL_NETWORK for remote control on Android 17 ([#3352](https://github.com/team-spotube/spotube/issues/3352))\r\n- Keep log redaction fast on iOS\r\n- **ios**: Make the crash report subscriber a class so the app builds\r\n- **test**: Fix JS, JVM, and iOS CI test failures\r\n- **plugin**: Fall back to GitHub web latest release when API rate-limited\r\n- **flatpak**: Sync fork in publish workflow and fix manifest build-commands\r\n\r\n## New Contributors\r\n* @nilscrafthd made their first contribution in https://github.com/team-spotube/spotube/pull/3303\r\n* @jaimeferj made their first contribution in https://github.com/team-spotube/spotube/pull/3352\r\n\r\n**Full Changelog**: https://github.com/team-spotube/spotube/compare/v6.2.0...v6.3.0",
+          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v6.3.0/Spotube-ios.ipa",
+          "size": 49096748,
           "minOSVersion": "18.2"
         }
       ]
@@ -3199,10 +3199,10 @@
       "versions": [
         {
           "version": "0.1.0",
-          "date": "2026-12-25T10:58:46Z",
-          "localizedDescription": "* Reshape the clipboard API on iOS into pasteboard.text and pasteboard.items with API level 8\n* Support images, files and all other content types in the clipboard API on iOS\n* Fix formatted text and text synced from other devices missing from clipboard reads on iOS\n* Expose the power state and Markdown views to swiplets\n* Fix clipboard content synced from other devices being treated as concealed\n* Fix crashes when JavaScript garbage collection runs during image operations\n* Run builds manually to save macOS runner time\n* Fix builds not using the latest stable Xcode\n* Fix iOS and macOS builds canceled for lack of GitHub runners\n* Fix iOS builds depending on runners with Xcode 27 preinstalled\n* Fix nightly being published after canceled builds\n* Fix app names not following the device language on iOS\n* Remove the pairing code from in-app pairing and fix Settings merging Swipt with other paired hosts\n* Add pairing with iPhone and iPad over the local network to the CLI\n* Add direct lockdown connections using the LDProbe technique\n* Fix taps on elements that replaced the target on iOS\n* Fix stale screen geometry after rotation and folding on iOS\n* Fix notification and resource usage watches stopping after reconnection on iOS\n* Expose Darwin notifications to swiplets and support jailbroken iOS 16.4 in the builder\n* Fix missed taps on switches on jailbroken iOS\n* Retry accessibility reads while apps start on jailbroken iOS\n* Fix stale foreground app tracking after process termination on iOS\n* Recover Bonjour advertising on iOS and macOS after registration failures\n* Fix element coordinates of apps placed in compatibility mode on iOS\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement disconnects\n* Fix tapping table cells on iOS\n* Fix iOS build tags in computer package\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command handling\n* Split Swiplet builder into @swipt/builder\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app and build tooling\n* Add Android core, device layer, graphics backend, and local app RPCs\n* Support multi-platform swiplet builds and availability checks in CLI\n* Split automation runtime and host by target OS with API level 4\n* Unify internal/graphics with event-driven Darwin cancellation\n* Extract api.Publish and api.Device\n* Extract tailscale.Controller and rename login Wait to Complete\n* Extract internal/fault, internal/screen, and internal/selector\n* Avoid redundant SpringBoard reads when dismissing setup alerts\n* Fix sideload setup stalling on permission alerts and reopening Settings\n* Discover vphone virtual machines without Launchpad\n* Request unicast mDNS responses in the CLI\n* Replace polling loops with event-driven notifications\n* Fix sideload setup opening Settings after the Always location alert\n* Stream discovered devices into the CLI device picker\n* Request Always location access for the background service\n* Fix pairing, language updates and container SQLite in the driver\n* Fix cellular data being detected on Wi-Fi\n* Fix wrong and unsourced claims in comments\n* Fix the inner display of iPhone Duo being ignored\n* Translate the CLI with i18next\n* Enable strict type checking for the CLI and the dev tools\n* Add contexts to the CLI translations\n* Rework the swipt-driver interface and add API tokens to swipt driver\n* Fix the driver build tool ignoring unpack options for ZIP archives\n* Replace the hand-written ZIP code of the CLI with fflate\n* Simplify screen streaming and recording\n* Share one atomic file write\n* Fix mDNS browsing and name conflict handling\n* Simplify the JavaScriptCore adapter\n* Add swipt driver to serve a device from the computer\n* Build the Linux and Windows driver with the WebKit of a Bun release\n* Port the driver and the CLI to Linux and Windows\n* Follow Apple's terms and style guides in the CLI translations\n* Improve automatic unlocking\n* Remove unsourced and misattributed claims from comments\n* Require iOS 26 for the accessibility API\n* Fix network lockdown connections closing without a heartbeat\n* Extend Swiplet icon colors\n* Add the chart and data grid components\n* Remove the guards against bad values from Swiplets\n* Add stream actions and the process API\n* Fix lifecycle and concurrency bugs\n* Simplify loopback VPN setup\n* Fix cancellation and validation bugs\n* Follow the Apple Style Guide in the CLI strings\n* Allow sideload install to downgrade Swipt\n* Fix fetch crashing in Swiplet interfaces\n* Clean up legacy designs\n* Pause services and the API while the device is unavailable\n* Replace the background audio with the developer service\n* Fix slow detection of unsupported networks\n* Resolve DNS with the system configuration on iOS\n* Detect the foreground app right after connecting\n* Connect touch input before the first tap\n* Send input without checking the lock state\n* Split the CLI commands into one file each\n* Fix the detection of the foreground app\n* Download swiplet updates on demand and show progress\n* Number enumerations with iota\n* Skip unchanged builds in dev install\n* Reformat code\n* Fix the position of the repository loading indicator\n* Fix choosing VPN addresses that do not loop back\n* Generate the CLI's Protobuf code as TypeScript\n* Move the CLI to TypeScript\n* Generate Protobuf code with buf\n* Version releases automatically and publish packages on release\n* Use the stable official swiplets feed in stable builds\n* Replace outdated Developer Disk Images\n* Fix tunnel uploads stalling on large TLS records\n* Fix loopback setup not advancing after the tunnel is found\n* Merge the release workflow into the build workflow\n* Fix publishing when the new draft is not listed yet\n* Reject outdated swiplets\n* Add available() and minimum iOS versions for swiplets\n* Support iOS 17.4\n* Fix calls hanging when their results can't be converted\n* Fix accessibility snapshots failing on infinite frames\n* Refactor the screen API\n* Cancel Vision requests when the call is aborted\n* Accept only file handles as files\n* Track the foreground app without accessibility and close idle accessibility connections\n* Fix setup failing to open Swipt\n* Fix slow device list\n* Fix screen-viewing notification dismissal\n* Add CONTRIBUTING.md\n* Fix leaked accessibility connections\n* Check the API level against the last stable release\n* Improve accessibility reads and taps\n* Add HTTP APIs\n* Restore missing localizations\n* Detect loopback VPNs with IPv6 addresses\n* Add swiplet API levels and an updates sheet\n* Add Tailscale support\n* Improve Cloudflare tunnel setup\n* Preserve error causes\n* Show that cellular data is unsupported in setup\n* Recover automation from dropped device connections\n* Update outdated Developer Disk Images\n* Add basic vphone support\n* Separate the app intents API and match the system dialogs\n* Move graphics to Objective-C in cgo\n* Fix setup failing while Swipt relaunches\n* Share the install flow between sideload and dev\n* Fix missing Developer Disk Image in IPA\n* Share the bundle identifier between sideload and dev builds\n* Preserve the swiplet order in swiplets.json\n* Add sideload setup command\n* Persist the simulated location\n* Add the official swiplet repository\n* Move preferredLocalizations to @swipt/api/localization\n* Remove the expo-localization shim from extensions\n* Add place search to swiplets\n* Add expo-maps to swiplets\n* Fix database change events firing before commit\n* Close the screen feed sooner when idle\n* Fix the swiplet runtime without the dev menu\n* Fix element taps and their timeline events\n* Fix updating Swipt on a locked device\n* Print API URLs after sideloading\n* Cache sideload downloads\n* Re-provision when the signing certificate is revoked\n* Add skills update workflow\n* Build only what changed\n* Localize the CLI\n* Add CLI translations\n* Move documentation to swipt.io\n* Fix sideload masking device errors\n* Clean up documentation content\n* Imprve the pairing guide\n* Fix pairing expiring in the background\n* Fix swipt-server published to GitHub releases\n* Localize the documentation\n* Add initial documentation\n* Add documentation site\n* Open Settings when the developer is not trusted\n* Reuse the ExpoModulesJSI build in the app\n* Improve CI caching and reliability\n* Only list sideloaded devices for update and uninstall\n* Add sideload command\n* Add app icon\n* Update DeveloperDiskImage\n* Add CLI REPL server\n* Format with bun fmt\n* Move simple development commands back to the Makefile\n* Add golangci-lint and fix lint issues\n* Fix the Swipt package versions in new projects\n* Fix the missing installed build check\n* Fix the REPL output format\n* Fix expo-sqlite missing APIs\n* Fix per-iteration let bindings in Swiplet interfaces\n* Fix bad values from Swiplets crashing Swipt\n* Build ExpoModulesCore from source\n* Give Swiplet interfaces the web APIs of extensions\n* Isolate Swiplet interfaces from each other\n* Support import in the REPL\n* Fix crypto.subtle missing algorithms\n* Fix TextDecoder missing legacy encodings\n* Load parts of the runtime on demand\n* Fix web APIs that didn't follow their standards\n* Remove the network APIs\n* Remove expo-file-system\n* Give each Swiplet and the REPL a cache directory\n* Fix native bindings leaking to Swiplets\n* Reduce the memory used by ASCII scripts\n* Choose the install device by name or UDID\n* Rework networking for Swiplets\n* Update frontend dependencies\n* Add SQLite support for Swiplets\n* Fix the CI build\n* Build and install the app with one command\n* Organize the CLI by what each command operates on\n* Make the SDK usable without helper scripts\n* Refactor onboarding UI\n* Add swiplet info, reordering and database tables\n* Hold taps for a millisecond and drop the hold option and the rest after drags\n* Add accessibility.tap, which taps an element once a tap would reach it\n* Retry a launch when the previous process is still exiting\n* Reopen the swiplet behind an error notification and give interfaces reportError\n* Localize the App Shortcuts phrases with strings files\n* Skip screen probes while the region keeps changing and trace recording.find\n* Recognize text at the density its minimum height needs\n* Fix touch moves dropped by the device\n* Share one downscaled frame between screen comparisons\n* Keep the input connection when unlocking an unlocked device\n* Keep the screen geometry while its orientation holds\n* Tell the foreground app from the device's process states\n* Trace screen matching, input and the screen feed\n* Give the REPL a data directory\n* Find matches in screen recordings\n* Localize the app and swiplets\n* Add screen.find\n* Align recording frames with the event clock\n* Recognize text in the device languages by default\n* Use the Remote Desktop mode for the screen feed\n* Cache the lock state for input\n* Replace accessibility locators with find and element actions\n* Add README\n* Report swiplet interface errors and logs\n* Fix the swiplet archive layout\n* Use a standard alert to confirm swiplet deletion\n* Support worklets in swiplet interfaces\n* Rebuild the runtime bundle when shared sources change\n* Apply Metro transforms in swiplet builds\n* Improve CI caching\n* Show swiplet interfaces full screen and snapshot the front app by default\n* Fix the publish check ignoring the CLI\n* Refactor the CLI\n* Import swiplets only as .swiplet files and simplify the swiplet list\n* Merge the Go CLI into the npm CLI\n* Describe sources in package.json\n* Publish packages only when they change\n* Localize repository names\n* Align repository rows with the add row\n* Fix URL fields\n* Add repository icons\n* Put Add Repository first\n* Copy the license when publishing\n* List swiplets relative to the source by default\n* Add swiplet repositories\n* Fix nightly package publishing\n* Add .swiplet files and the npm API packages\n* Restructure swiplet SDK and add shared file system API\n* Fix loopback VPN prompt\n* Move protobuf to internal/proto\n* Add swiplet\n* Separate local and Cloudflare MCP servers\n* Fix setText not registering as an edit in text views\n* Add Cloudflare tunnel for MCP server\n* Replace slog with sing logger\n* Fix workflow file list paths\n* Move workflow editor bar to keyboard accessory\n* Advertise MCP server via Bonjour and show local host name\n* Move automatic unlock to its own page and apply changes live\n* Simplify server start and stop with MCP\n* Init commit",
+          "date": "2026-12-25T18:04:32Z",
+          "localizedDescription": "* Replace the power state API on iOS with a general IORegistry API with API level 9\n* Fix app icons being downloaded again by every incremental update\n* Fix inconsistent wording in the Simplified Chinese translation\n* Publish a TrollStore package and move the AltStore source to swipt-packages\n* Let swiplets choose which clipboard types to read on iOS\n* Fix system paste dialogs getting stuck when reading clipboard content synced from other devices\n* Reshape the clipboard API on iOS into pasteboard.text and pasteboard.items with API level 8\n* Support images, files and all other content types in the clipboard API on iOS\n* Fix formatted text and text synced from other devices missing from clipboard reads on iOS\n* Expose the power state and Markdown views to swiplets\n* Fix clipboard content synced from other devices being treated as concealed\n* Fix crashes when JavaScript garbage collection runs during image operations\n* Run builds manually to save macOS runner time\n* Fix builds not using the latest stable Xcode\n* Fix iOS and macOS builds canceled for lack of GitHub runners\n* Fix iOS builds depending on runners with Xcode 27 preinstalled\n* Fix nightly being published after canceled builds\n* Fix app names not following the device language on iOS\n* Remove the pairing code from in-app pairing and fix Settings merging Swipt with other paired hosts\n* Add pairing with iPhone and iPad over the local network to the CLI\n* Add direct lockdown connections using the LDProbe technique\n* Fix taps on elements that replaced the target on iOS\n* Fix stale screen geometry after rotation and folding on iOS\n* Fix notification and resource usage watches stopping after reconnection on iOS\n* Expose Darwin notifications to swiplets and support jailbroken iOS 16.4 in the builder\n* Fix missed taps on switches on jailbroken iOS\n* Retry accessibility reads while apps start on jailbroken iOS\n* Fix stale foreground app tracking after process termination on iOS\n* Recover Bonjour advertising on iOS and macOS after registration failures\n* Fix element coordinates of apps placed in compatibility mode on iOS\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement disconnects\n* Fix tapping table cells on iOS\n* Fix iOS build tags in computer package\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command handling\n* Split Swiplet builder into @swipt/builder\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app and build tooling\n* Add Android core, device layer, graphics backend, and local app RPCs\n* Support multi-platform swiplet builds and availability checks in CLI\n* Split automation runtime and host by target OS with API level 4\n* Unify internal/graphics with event-driven Darwin cancellation\n* Extract api.Publish and api.Device\n* Extract tailscale.Controller and rename login Wait to Complete\n* Extract internal/fault, internal/screen, and internal/selector\n* Avoid redundant SpringBoard reads when dismissing setup alerts\n* Fix sideload setup stalling on permission alerts and reopening Settings\n* Discover vphone virtual machines without Launchpad\n* Request unicast mDNS responses in the CLI\n* Replace polling loops with event-driven notifications\n* Fix sideload setup opening Settings after the Always location alert\n* Stream discovered devices into the CLI device picker\n* Request Always location access for the background service\n* Fix pairing, language updates and container SQLite in the driver\n* Fix cellular data being detected on Wi-Fi\n* Fix wrong and unsourced claims in comments\n* Fix the inner display of iPhone Duo being ignored\n* Translate the CLI with i18next\n* Enable strict type checking for the CLI and the dev tools\n* Add contexts to the CLI translations\n* Rework the swipt-driver interface and add API tokens to swipt driver\n* Fix the driver build tool ignoring unpack options for ZIP archives\n* Replace the hand-written ZIP code of the CLI with fflate\n* Simplify screen streaming and recording\n* Share one atomic file write\n* Fix mDNS browsing and name conflict handling\n* Simplify the JavaScriptCore adapter\n* Add swipt driver to serve a device from the computer\n* Build the Linux and Windows driver with the WebKit of a Bun release\n* Port the driver and the CLI to Linux and Windows\n* Follow Apple's terms and style guides in the CLI translations\n* Improve automatic unlocking\n* Remove unsourced and misattributed claims from comments\n* Require iOS 26 for the accessibility API\n* Fix network lockdown connections closing without a heartbeat\n* Extend Swiplet icon colors\n* Add the chart and data grid components\n* Remove the guards against bad values from Swiplets\n* Add stream actions and the process API\n* Fix lifecycle and concurrency bugs\n* Simplify loopback VPN setup\n* Fix cancellation and validation bugs\n* Follow the Apple Style Guide in the CLI strings\n* Allow sideload install to downgrade Swipt\n* Fix fetch crashing in Swiplet interfaces\n* Clean up legacy designs\n* Pause services and the API while the device is unavailable\n* Replace the background audio with the developer service\n* Fix slow detection of unsupported networks\n* Resolve DNS with the system configuration on iOS\n* Detect the foreground app right after connecting\n* Connect touch input before the first tap\n* Send input without checking the lock state\n* Split the CLI commands into one file each\n* Fix the detection of the foreground app\n* Download swiplet updates on demand and show progress\n* Number enumerations with iota\n* Skip unchanged builds in dev install\n* Reformat code\n* Fix the position of the repository loading indicator\n* Fix choosing VPN addresses that do not loop back\n* Generate the CLI's Protobuf code as TypeScript\n* Move the CLI to TypeScript\n* Generate Protobuf code with buf\n* Version releases automatically and publish packages on release\n* Use the stable official swiplets feed in stable builds\n* Replace outdated Developer Disk Images\n* Fix tunnel uploads stalling on large TLS records\n* Fix loopback setup not advancing after the tunnel is found\n* Merge the release workflow into the build workflow\n* Fix publishing when the new draft is not listed yet\n* Reject outdated swiplets\n* Add available() and minimum iOS versions for swiplets\n* Support iOS 17.4\n* Fix calls hanging when their results can't be converted\n* Fix accessibility snapshots failing on infinite frames\n* Refactor the screen API\n* Cancel Vision requests when the call is aborted\n* Accept only file handles as files\n* Track the foreground app without accessibility and close idle accessibility connections\n* Fix setup failing to open Swipt\n* Fix slow device list\n* Fix screen-viewing notification dismissal\n* Add CONTRIBUTING.md\n* Fix leaked accessibility connections\n* Check the API level against the last stable release\n* Improve accessibility reads and taps\n* Add HTTP APIs\n* Restore missing localizations\n* Detect loopback VPNs with IPv6 addresses\n* Add swiplet API levels and an updates sheet\n* Add Tailscale support\n* Improve Cloudflare tunnel setup\n* Preserve error causes\n* Show that cellular data is unsupported in setup\n* Recover automation from dropped device connections\n* Update outdated Developer Disk Images\n* Add basic vphone support\n* Separate the app intents API and match the system dialogs\n* Move graphics to Objective-C in cgo\n* Fix setup failing while Swipt relaunches\n* Share the install flow between sideload and dev\n* Fix missing Developer Disk Image in IPA\n* Share the bundle identifier between sideload and dev builds\n* Preserve the swiplet order in swiplets.json\n* Add sideload setup command\n* Persist the simulated location\n* Add the official swiplet repository\n* Move preferredLocalizations to @swipt/api/localization\n* Remove the expo-localization shim from extensions\n* Add place search to swiplets\n* Add expo-maps to swiplets\n* Fix database change events firing before commit\n* Close the screen feed sooner when idle\n* Fix the swiplet runtime without the dev menu\n* Fix element taps and their timeline events\n* Fix updating Swipt on a locked device\n* Print API URLs after sideloading\n* Cache sideload downloads\n* Re-provision when the signing certificate is revoked\n* Add skills update workflow\n* Build only what changed\n* Localize the CLI\n* Add CLI translations\n* Move documentation to swipt.io\n* Fix sideload masking device errors\n* Clean up documentation content\n* Imprve the pairing guide\n* Fix pairing expiring in the background\n* Fix swipt-server published to GitHub releases\n* Localize the documentation\n* Add initial documentation\n* Add documentation site\n* Open Settings when the developer is not trusted\n* Reuse the ExpoModulesJSI build in the app\n* Improve CI caching and reliability\n* Only list sideloaded devices for update and uninstall\n* Add sideload command\n* Add app icon\n* Update DeveloperDiskImage\n* Add CLI REPL server\n* Format with bun fmt\n* Move simple development commands back to the Makefile\n* Add golangci-lint and fix lint issues\n* Fix the Swipt package versions in new projects\n* Fix the missing installed build check\n* Fix the REPL output format\n* Fix expo-sqlite missing APIs\n* Fix per-iteration let bindings in Swiplet interfaces\n* Fix bad values from Swiplets crashing Swipt\n* Build ExpoModulesCore from source\n* Give Swiplet interfaces the web APIs of extensions\n* Isolate Swiplet interfaces from each other\n* Support import in the REPL\n* Fix crypto.subtle missing algorithms\n* Fix TextDecoder missing legacy encodings\n* Load parts of the runtime on demand\n* Fix web APIs that didn't follow their standards\n* Remove the network APIs\n* Remove expo-file-system\n* Give each Swiplet and the REPL a cache directory\n* Fix native bindings leaking to Swiplets\n* Reduce the memory used by ASCII scripts\n* Choose the install device by name or UDID\n* Rework networking for Swiplets\n* Update frontend dependencies\n* Add SQLite support for Swiplets\n* Fix the CI build\n* Build and install the app with one command\n* Organize the CLI by what each command operates on\n* Make the SDK usable without helper scripts\n* Refactor onboarding UI\n* Add swiplet info, reordering and database tables\n* Hold taps for a millisecond and drop the hold option and the rest after drags\n* Add accessibility.tap, which taps an element once a tap would reach it\n* Retry a launch when the previous process is still exiting\n* Reopen the swiplet behind an error notification and give interfaces reportError\n* Localize the App Shortcuts phrases with strings files\n* Skip screen probes while the region keeps changing and trace recording.find\n* Recognize text at the density its minimum height needs\n* Fix touch moves dropped by the device\n* Share one downscaled frame between screen comparisons\n* Keep the input connection when unlocking an unlocked device\n* Keep the screen geometry while its orientation holds\n* Tell the foreground app from the device's process states\n* Trace screen matching, input and the screen feed\n* Give the REPL a data directory\n* Find matches in screen recordings\n* Localize the app and swiplets\n* Add screen.find\n* Align recording frames with the event clock\n* Recognize text in the device languages by default\n* Use the Remote Desktop mode for the screen feed\n* Cache the lock state for input\n* Replace accessibility locators with find and element actions\n* Add README\n* Report swiplet interface errors and logs\n* Fix the swiplet archive layout\n* Use a standard alert to confirm swiplet deletion\n* Support worklets in swiplet interfaces\n* Rebuild the runtime bundle when shared sources change\n* Apply Metro transforms in swiplet builds\n* Improve CI caching\n* Show swiplet interfaces full screen and snapshot the front app by default\n* Fix the publish check ignoring the CLI\n* Refactor the CLI\n* Import swiplets only as .swiplet files and simplify the swiplet list\n* Merge the Go CLI into the npm CLI\n* Describe sources in package.json\n* Publish packages only when they change\n* Localize repository names\n* Align repository rows with the add row\n* Fix URL fields\n* Add repository icons\n* Put Add Repository first\n* Copy the license when publishing\n* List swiplets relative to the source by default\n* Add swiplet repositories\n* Fix nightly package publishing\n* Add .swiplet files and the npm API packages\n* Restructure swiplet SDK and add shared file system API\n* Fix loopback VPN prompt\n* Move protobuf to internal/proto\n* Add swiplet\n* Separate local and Cloudflare MCP servers\n* Fix setText not registering as an edit in text views\n* Add Cloudflare tunnel for MCP server\n* Replace slog with sing logger\n* Fix workflow file list paths\n* Move workflow editor bar to keyboard accessory\n* Advertise MCP server via Bonjour and show local host name\n* Move automatic unlock to its own page and apply changes live\n* Simplify server start and stop with MCP\n* Init commit",
           "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-          "size": 71149427,
+          "size": 71176231,
           "minOSVersion": "16.4"
         }
       ]
@@ -3448,11 +3448,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.9.92",
-          "date": "2026-12-24T13:22:11Z",
-          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.92\n\nPictures and videos open in full screen, and you can zoom into pictures. Files and whole folders can go to the Files app without a ZIP. When you move a file with a very long name, Cancel stays within reach. The Apps list no longer flickers during a scan.\n\n## New\n\n- **Zoom for pictures (#140):** pinch or double-tap to zoom in, and drag to move around.\n- **Save to Files… (#143):** hands files and folders to the Files app as they are, without a ZIP. Choose a folder on the device, in iCloud Drive or on a connected drive.\n  - It's in the touch and hold menu, also in search results. To save several items at once, tap **Select** and then the Share button.\n  - The originals stay where they are, and files keep their date.\n  - Items that can't be read and links are left out. WQ Files tells you how many before you choose the folder.\n  - The items are copied into WQ Files first, so a large folder needs that much free space for a while.\n\n## Improved\n\n- **Pictures in full screen (#140):** pictures open without bars. Tap once to show the filename, Share and Open As, and tap again to hide them. Close with ✕, by pulling the picture down or by swiping from the left edge.\n- **Videos in full screen (#140):** videos open directly in full screen, and ✕ or a swipe down leads straight back to the folder. Pinching switches between fitting and filling the screen; the iOS video player can't zoom further. Audio files open as before.\n- **WQ Files in the Files app (#143):** it always appears there under On My iPhone. Before, it was missing until the first backup, because the Files app hides apps with an empty folder.\n- **Share Names and Share Paths** in a selection are now in the menu of the Share button, next to Save to Files….\n\n## Fixed\n\n- **Flickering Apps list:** the rows stay still while a scan runs, and only the progress line changes. Before, the text could get lighter and darker each time new icons arrived, mostly with **App Store Icons** on. Icons in the Cache Cleaner and in folders now appear without the flicker too.\n- **Cancel when moving (#141):** a very long filename no longer pushes Cancel and Move Here off the screen.\n- **Missing bottom bar (#128):** if the bar disappears on a start screen, it should come back after about a second. The cause isn't known yet. If you see it happen, please send the Log; the line starts with `bottom bar:`.\n\n## Translations\n\n- Everything new is translated in every language.\n\n## Credit\n\nBionicblood asked for picture zoom and full screen ([#140](https://github.com/kolbicz/WQFiles/issues/140)), and reported the covered Cancel button ([#141](https://github.com/kolbicz/WQFiles/issues/141)) and the missing bottom bar ([#128](https://github.com/kolbicz/WQFiles/issues/128)). i0ntempest asked for better integration with the Files app ([#143](https://github.com/kolbicz/WQFiles/issues/143)).\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.92/WQFiles.ipa",
-          "size": 4390961,
+          "version": "0.9.93",
+          "date": "2026-12-25T22:20:46Z",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and later it needs a FileProvider carrier, which WQ Files now sets up by itself. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.93\n\nhotd0g no longer depends on finding a suitable folder on your device, so you shouldn't have to choose one in Local Setup any more. On iOS 26, WQ Files recognizes almost all app extensions. Full-screen pictures no longer have a ✕ over them. The text editor has line numbers, and you can create new files.\n\n## New\n\n- **Line numbers (#148):** the text editor shows the number of each line on the left, also for plists opened as text. A long line that wraps has one number. The numbers aren't part of the text, so they are never copied or saved.\n- **New File (#148):** a folder's ••• menu now has **New File** next to **New Folder**. It creates an empty file with the name you type; tap the file to write in it. An existing file is never replaced.\n\n## Improved\n\n- **hotd0g without choosing a folder:** on iOS 18 and later, hotd0g needs a so-called carrier. On iOS 15, 16 and 17 it works without one, and on iOS 26 and iOS 27 up to 27.3 beta 1 worse_query usually does the work, so hotd0g is rarely needed there. WQ Files already looked for one in its own Documents folder and in iCloud Drive. If neither works, it now makes a placeholder itself.\n  - Tested on iOS 15.8.8, 16.4, 17.3.1, 18.5, 26.7.1, 27.2.1 and 27.3.1.\n  - The placeholder is used only if it really opens the app folders. Otherwise you can still choose a folder in **Settings → Troubleshooting → hotd0g Local Setup**.\n  - If hotd0g already worked for you, nothing changes.\n- **Nothing covers a picture (#144):** the ✕ on full-screen pictures is gone. Close a picture by swiping from the left edge, or tap once and use the back arrow. If it isn't zoomed, you can also pull it down. With VoiceOver on, the ✕ stays.\n- **Rename is on the left swipe (#145):** swiping a file or folder left now shows **Delete** and **Rename**. Swiping right no longer shows Rename, so on iOS 26 and later it goes back to the previous folder, wherever you swipe.\n- **Protected photo and music folders:** `DCIM`, `PhotoData` and `iTunes_Control` in `/private/var/mobile/Media` hold your photos, videos, synced music and ringtones. WQ Files no longer deletes, moves or renames these folders. You can still delete what's inside, but WQ Files warns you first.\n\n## Fixed\n\n- **Leaving a zoomed picture:** swiping from the left edge now goes back there too. Before, it only moved the picture.\n- **App extensions on iOS 26:** WQ Files now reads a second kind of entry in the iOS app database, so it knows which extension a folder belongs to in more cases. On an iPhone with iOS 26.7.1, it matched 1,471 of 1,472 app and extension folders, up from 1,162 of 1,470.\n\n## Credit\n\nThe placeholder follows the way [Facet](https://github.com/huami1314/Facet) and GestaltX by huami1314 (GPL-3.0) use hotd0g. DoingDog's pull request ([#142](https://github.com/kolbicz/WQFiles/pull/142)) prompted this change. Bionicblood suggested removing the ✕ from pictures ([#144](https://github.com/kolbicz/WQFiles/issues/144)), and JackyVV moving Rename ([#145](https://github.com/kolbicz/WQFiles/issues/145)). Seven17-s suggested line numbers and New File ([#148](https://github.com/kolbicz/WQFiles/issues/148)).\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.93/WQFiles.ipa",
+          "size": 4409193,
           "minOSVersion": "26.0"
         }
       ]
@@ -3688,6 +3688,116 @@
   ],
   "news": [
     {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.93 · 25 Dec 2026",
+      "identifier": "WQ Files-release-v0.9.93",
+      "caption": "WQ Files 0.9.93 is available.",
+      "date": "2026-12-25T22:20:46Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.93"
+    },
+    {
+      "appID": "wiki.qaq.GhostRemote",
+      "title": "Ghost Remote 1.7.5 · 25 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.7.5-475",
+      "caption": "Ghost Remote 1.7.5 is available.",
+      "date": "2026-12-25T19:43:02Z",
+      "tintColor": "#009051",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.5-475"
+    },
+    {
+      "appID": "io.nekohasekai.swipt",
+      "title": "Swipt 0.1.0 · 25 Dec 2026",
+      "identifier": "Swipt-release-nightly",
+      "caption": "Swipt 0.1.0 is available.",
+      "date": "2026-12-25T18:04:32Z",
+      "tintColor": "#455A64",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swipt/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
+    },
+    {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.3.2 · 25 Dec 2026",
+      "identifier": "APP-release-3.3.2",
+      "caption": "APP 3.3.2 is available.",
+      "date": "2026-12-25T17:39:02Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.3.2"
+    },
+    {
+      "appID": "com.duke486.pixez.ipad",
+      "title": "PixAP 3.0.2 · 25 Dec 2026",
+      "identifier": "PixAP-release-v3.0.2",
+      "caption": "PixAP 3.0.2 is available.",
+      "date": "2026-12-25T17:39:00Z",
+      "tintColor": "#42A5F5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.2"
+    },
+    {
+      "appID": "com.imxieyi.andarium",
+      "title": "Andarium 1.4 · 25 Dec 2026",
+      "identifier": "Andarium-release-andarium-1.4",
+      "caption": "Andarium 1.4 is available.",
+      "date": "2026-12-25T17:17:42Z",
+      "tintColor": "#2EA6A4",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.4"
+    },
+    {
+      "appID": "org.spotube.spotube.Spotube",
+      "title": "Spotube 6.3.0 · 25 Dec 2026",
+      "identifier": "Spotube-release-v6.3.0",
+      "caption": "Spotube 6.3.0 is available.",
+      "date": "2026-12-25T16:44:32Z",
+      "tintColor": "#4C7EEB",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Spotube/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/team-spotube/spotube/releases/tag/v6.3.0"
+    },
+    {
+      "appID": "dev.margbug.mydouyin.ios",
+      "title": "MyDouyin 0.4.18 · 25 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.18",
+      "caption": "MyDouyin 0.4.18 is available.",
+      "date": "2026-12-25T16:29:46Z",
+      "tintColor": "#25F4EE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.18"
+    },
+    {
+      "appID": "com.antunes.app",
+      "title": "Antunes 5.2 · 25 Dec 2026",
+      "identifier": "Antunes-release-5.2",
+      "caption": "Antunes 5.2 is available.",
+      "date": "2026-12-25T15:50:19Z",
+      "tintColor": "#222222",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.2"
+    },
+    {
+      "appID": "dev.bilisail.bilisail",
+      "title": "BiliSail 1.3.4 · 25 Dec 2026",
+      "identifier": "BiliSail-release-v1.3.4+2",
+      "caption": "BiliSail 1.3.4 is available.",
+      "date": "2026-12-25T13:40:45Z",
+      "tintColor": "#F06080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4+2"
+    },
+    {
       "appID": "me.rrmm.douduo",
       "title": "DouDuo 3.3.0 · 25 Dec 2026",
       "identifier": "DouDuo-release-v3.3.0",
@@ -3710,17 +3820,6 @@
       "url": "https://github.com/81199000/GuoDuo/releases/tag/v2.2"
     },
     {
-      "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.7.5 · 25 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.5-474",
-      "caption": "Ghost Remote 1.7.5 is available.",
-      "date": "2026-12-25T11:50:52Z",
-      "tintColor": "#009051",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.5-474"
-    },
-    {
       "appID": "com.iky.dsmgr",
       "title": "DSMgr 1.8.10 · 25 Dec 2026",
       "identifier": "DSMgr-release-v1.8.10",
@@ -3732,17 +3831,6 @@
       "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.10"
     },
     {
-      "appID": "io.nekohasekai.swipt",
-      "title": "Swipt 0.1.0 · 25 Dec 2026",
-      "identifier": "Swipt-release-nightly",
-      "caption": "Swipt 0.1.0 is available.",
-      "date": "2026-12-25T10:58:46Z",
-      "tintColor": "#455A64",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swipt/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
-    },
-    {
       "appID": "org.moviepilot.app",
       "title": "MoviePilot 2.1.6 · 25 Dec 2026",
       "identifier": "MoviePilot-release-v2.1.6",
@@ -3752,17 +3840,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
       "notify": true,
       "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.6"
-    },
-    {
-      "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.17 · 25 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.17",
-      "caption": "MyDouyin 0.4.17 is available.",
-      "date": "2026-12-25T09:44:09Z",
-      "tintColor": "#25F4EE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.17"
     },
     {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
@@ -3864,28 +3941,6 @@
       "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.3.0"
     },
     {
-      "appID": "com.antunes.app",
-      "title": "Antunes 5.0 · 24 Dec 2026",
-      "identifier": "Antunes-release-5.0",
-      "caption": "Antunes 5.0 is available.",
-      "date": "2026-12-24T19:08:28Z",
-      "tintColor": "#222222",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.0"
-    },
-    {
-      "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 3.0.1 · 24 Dec 2026",
-      "identifier": "PixAP-release-v3.0.1",
-      "caption": "PixAP 3.0.1 is available.",
-      "date": "2026-12-24T15:45:38Z",
-      "tintColor": "#42A5F5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.1"
-    },
-    {
       "appID": "com.sngx.getipa",
       "title": "Getipa 1.5.9 · 24 Dec 2026",
       "identifier": "Getipa-release-v1.5.9",
@@ -3897,17 +3952,6 @@
       "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.5.9"
     },
     {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.92 · 24 Dec 2026",
-      "identifier": "WQ Files-release-v0.9.92",
-      "caption": "WQ Files 0.9.92 is available.",
-      "date": "2026-12-24T13:22:11Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.92"
-    },
-    {
       "appID": "com.zarz.mornye",
       "title": "Mornye 5.6.0 · 24 Dec 2026",
       "identifier": "Mornye-release-v5.6.0",
@@ -3917,17 +3961,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mornye/images/news.webp",
       "notify": true,
       "url": "https://github.com/mornyeapp/Mornye/releases/tag/v5.6.0"
-    },
-    {
-      "appID": "com.pxx917144686.App",
-      "title": "APP 3.3.1 · 24 Dec 2026",
-      "identifier": "APP-release-3.3.1",
-      "caption": "APP 3.3.1 is available.",
-      "date": "2026-12-24T08:52:22Z",
-      "tintColor": "#50B080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pxx917144686/APP/releases/tag/3.3.1"
     },
     {
       "appID": "com.jbdotparty.Erosion",
@@ -4137,17 +4170,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GestaltX/images/news.webp",
       "notify": true,
       "url": "https://github.com/huamidev/GestaltX/releases/tag/v1.2.4"
-    },
-    {
-      "appID": "dev.bilisail.bilisail",
-      "title": "BiliSail 1.3.4 · 22 Dec 2026",
-      "identifier": "BiliSail-release-v1.3.4+1",
-      "caption": "BiliSail 1.3.4 is available.",
-      "date": "2026-12-22T14:19:33Z",
-      "tintColor": "#F06080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4+1"
     },
     {
       "appID": "com.github.cyrilpeng.veneranext",
@@ -4513,17 +4535,6 @@
       "url": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.8"
     },
     {
-      "appID": "com.imxieyi.andarium",
-      "title": "Andarium 1.3 · 15 Dec 2026",
-      "identifier": "Andarium-release-andarium-1.3",
-      "caption": "Andarium 1.3 is available.",
-      "date": "2026-12-15T00:13:32Z",
-      "tintColor": "#2EA6A4",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Andarium/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.3"
-    },
-    {
       "appID": "io.nekohasekai.screensharing",
       "title": "Open Screen Sharing 1.1.0 · 13 Dec 2026",
       "identifier": "Open Screen Sharing-release-v1.1.0",
@@ -4632,17 +4643,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Rich4Renew/images/news.webp",
       "notify": true,
       "url": "https://github.com/iam567/rich4-renew-app/releases/tag/v1.4.2"
-    },
-    {
-      "appID": "org.spotube.spotube.Spotube",
-      "title": "Spotube 6.2.0 · 08 Dec 2026",
-      "identifier": "Spotube-release-v6.2.0",
-      "caption": "Spotube 6.2.0 is available.",
-      "date": "2026-12-08T03:28:41Z",
-      "tintColor": "#4C7EEB",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Spotube/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/team-spotube/spotube/releases/tag/v6.2.0"
     },
     {
       "appID": "com.research.metricmeasurement-poc",

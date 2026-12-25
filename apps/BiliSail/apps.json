@@ -22,11 +22,11 @@
       "versions": [
         {
           "version": "1.3.4",
-          "buildVersion": "1",
-          "date": "2026-12-22T14:19:33Z",
-          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观与显示 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐与过滤 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.4+1 · 一键三连、推荐反馈与播放手势 ⛵**\n\n本次汇总自 1.3.4+0 以来的更新。普通视频和精选新增一键三连与「不感兴趣」，播放器支持自定义双击动作。精选预加载、桌面标签切换和消息未读提醒也有改进。\n\n**✨ 视频互动与推荐**\n\n- **一键三连** 在普通视频和精选中，长按点赞按钮或点赞快捷键（默认 `Q`），等进度环走完即可提交点赞、投币和收藏。提前松开可以取消，也可在「更多 → 一键三连」中确认操作。若只完成其中几项，会提示尚未完成的项目。\n- **不感兴趣** 在普通视频、精选和上下滑播放中，可从「更多 → 不感兴趣」选择反馈原因。精选和上下滑会在反馈成功后移除当前视频，优先播放下一条。普通视频详情会继续播放，可在同一菜单中撤销本次反馈。\n- **楼中楼排序** 从评论区打开回复详情时默认按「最热」显示，可在详情内切换到「最新」。主评论区保留自己的排序。\n\n**🎬 播放与手势**\n\n- **双击画面可自定义** 在「设置 → 播放界面与手势 → 画面控件」或「播放器设置 → 播放」中，可选择「播放／暂停」或「切换全屏」。Windows、macOS 和 Linux 默认切换全屏，Android 和 iOS 默认播放／暂停。鼠标、触屏和触控笔共用该设置。双击设为播放／暂停时，单击画面负责显示或隐藏控件。\n- **精选预加载换线** 相邻视频因网络错误打不开首选线路时，有可用备线便尝试一次。备线预加载成功且播放设置仍匹配时，滑到该视频可直接接续已经准备好的画面。\n- **精选菜单与移动端全屏** 打开精选互动栏的「更多」菜单时，已显示的播放控件会保持可见。移动端全屏倍速提示会避开刘海和系统状态栏，显示控件时排在顶部控件下方。\n\n**💬 消息与桌面标签**\n\n- **助手会话与未读提醒** 私信列表现在显示创作助手、社区中心等助手会话，并支持查看消息。仅使用 Web 登录凭据时，私信列表和助手菜单也会按消息类型显示未读红点或数字。\n- **桌面标签切换** 开启鼠标双击关闭标签后，第一次点击就能切到该页，双击仍可关闭标签。\n\n完整更新范围：[v1.3.4+0 → v1.3.4+1](https://github.com/CKopoer/BiliSail/compare/v1.3.4%2B0...623a830c6431ffec4f0975f117ee402a044cc69a)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：623a830c6431ffec4f0975f117ee402a044cc69a\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/51073535488) 中所列的来源构建产物。\n- BiliSail-1.3.4+1-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.4+1-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
-          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4%2B1/BiliSail-1.3.4%2B1-ios-arm64-unsigned.ipa",
-          "size": 49021933,
+          "buildVersion": "2",
+          "date": "2026-12-25T13:40:45Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观与显示 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐与过滤 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.4+2 · 移动端小窗、快速收藏与动态抽奖 ⛵**\n\n本次汇总自 1.3.4+1 以来的更新。Android 和 iOS 支持在哔帆内边看边逛，可在应用内小窗与系统画中画之间选择。视频收藏、播放器截图、动态抽奖和图片浏览也有改进。\n\n**🎬 播放、小窗与截图**\n\n- **应用内小窗** 点播放器的小窗按钮可返回浏览页继续播放。小窗支持拖动吸边、双指缩放、播放／暂停和点播进度调整，点还原可回到原播放页，点关闭会暂停当前内容。\n- **小窗方式可选** 在「设置 → 播放与进度 → 小窗播放方式」中选择「应用内小窗」或「应用外小窗」。Android 默认使用系统画中画，iOS 默认使用应用内小窗。应用内模式可开启「返回时自动小窗」，在播放中返回浏览页时自动收起，默认关闭。\n- **iOS 系统画中画** 兼容设备和片源可用系统画中画跨应用观看。当前片源无法使用系统画中画时（例如独立 HDR／杜比视界输出），可选择本次改用应用内小窗，跨应用显示及系统控件仍待真机验证。\n- **播放器截图** 新增 Android 解码直出和 Media3 SDR 截图，Android 14 及以上的 Media3 还支持明确标记为 PQ 或 HLG 的视频。支持的 media_kit HDR／杜比视界画面也可截图，保存为 SDR JPEG。\n\n**✨ 视频互动与动态**\n\n- **快速收藏** 普通视频和精选可点按「收藏」直接加入默认收藏夹，成功后可点提示中的「修改」调整所属收藏夹。长按「收藏」或点按「已收藏」可直接打开选择框。可在「设置 → 播放界面与手势 → 快速收藏」切换，Android 手机、平板和 iOS 默认开启。[反馈 #265](https://github.com/CKopoer/BiliSail/issues/265)\n- **点赞、投币与一键三连** 更新互动请求的登录授权选择。有当前账号的有效 App 授权时优先使用 App 通道，仅有 Web 凭据时继续使用 Web。收藏也使用同样的选择规则，部分操作被拒绝时会显示对应的错误提示和业务码。\n- **动态抽奖** 点击动态正文的抽奖链接或预约、充电卡片中的奖品，可在应用内查看哔哩哔哩官方页面上的参与条件、奖品及开奖结果。原动态允许转发时，可从普通抽奖窗口打开「转发原动态」编辑框。\n\n**🖼️ 图片与列表布局**\n\n- **双击缩放图片** 在图片查看器双击可围绕点击位置放大，再双击可平滑恢复适应窗口的比例。触屏和鼠标均支持。\n- **窄屏视频双列** 修正首页、搜索等页面的列数计算。在实际宽度能容纳两张卡片时保留双列，改善窄屏或调大标题字号后过早变成单列的问题。\n\n**🛠️ 构建**\n\n- **Windows 打包** 同步 MSYS2 与下载封装组件的构建工具链。\n\n完整更新范围：[v1.3.4+1 → v1.3.4+2](https://github.com/CKopoer/BiliSail/compare/v1.3.4%2B1...17dbd266a4afe558c0435932dd063a0c249dd883)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：17dbd266a4afe558c0435932dd063a0c249dd883\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/51793307208) 中所列的来源构建产物。\n- BiliSail-1.3.4+2-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.4+2-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4%2B2/BiliSail-1.3.4%2B2-ios-arm64-unsigned.ipa",
+          "size": 49083695,
           "minOSVersion": "15.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "dev.bilisail.bilisail",
-      "title": "BiliSail 1.3.4 · 22 Dec 2026",
-      "identifier": "BiliSail-release-v1.3.4+1",
+      "title": "BiliSail 1.3.4 · 25 Dec 2026",
+      "identifier": "BiliSail-release-v1.3.4+2",
       "caption": "BiliSail 1.3.4 is available.",
-      "date": "2026-12-22T14:19:33Z",
+      "date": "2026-12-25T13:40:45Z",
       "tintColor": "#F06080",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
       "notify": true,
-      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4+1"
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4+2"
     }
   ]
 }
