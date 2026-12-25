@@ -1,0 +1,48 @@
+# altgen config for the Luma Music AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "GimGyumin/Luma-Music"
+
+[source]
+name = "Luma Music"
+subtitle = "Luma Music AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Luma Music"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Luma-Music/icon.webp"
+website = "https://github.com/GimGyumin/Luma-Music"
+tint_color = "#007AFF"
+
+[app]
+name = "Luma Music"
+bundle_identifier = "com.kyumin.Music.Luma"
+category = "entertainment"
+developer_name = "Kyumin"
+subtitle = "Your music, beautifully"
+description = "Luma Music is a native, open-source player for your own Navidrome, OpenSubsonic, or supported Jellyfin library. It pairs word-timed lyrics and reactive artwork with gapless playback, AirPlay 2, and offline downloads."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Luma-Music/icon.webp"
+# Candidate screenshots are kept in images/ for review; add selected URLs here.
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Luma-Music/images/album-page-hopeless-romantic.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Luma-Music/images/lock-screen-childhood.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Luma-Music/images/lyrics-translation.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Luma-Music/images/now-playing.webp",
+]
+tint_color = "#007AFF"
+min_os_version = "18.6"
+
+[versions]
+include_prereleases = true
+version_source = "release"
+version_pattern = "(\\d+\\.\\d+(?:\\.\\d+)?)"
+# The release name and asset filename do not carry CFBundleVersion.
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+# Release candidates use different IPA filenames, so match any IPA asset
+asset_pattern = ".*\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Luma-Music/images/news.webp"
+
+[output]
+path = "apps.json"
