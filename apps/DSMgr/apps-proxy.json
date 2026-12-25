@@ -25,11 +25,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.8.8",
-          "date": "2026-12-24T11:21:11Z",
-          "localizedDescription": "### 修复 Docker 镜像一键更新与 Compose 项目报错 2104\n- **根治 `SYNO.Docker.Project` 数字开头 UUID 报 `code 2104` 错误**：\n  - 修复 `ContainerManagerApi` 中 `SYNO.Docker.Project` 所有带 `id` 参数的请求（`get`、`update` 及 `start/stop/restart/build/clean/delete` 全部流式与非流式变体），统一按 DSM Web UI 规范做 JSON 字符串引号编码（`\"<uuid>\"`）并在请求与响应解析处一致处理首尾空白与空 ID 校验，解决存在数字开头 UUID（如 `17ec52bc-...`）的 Compose 项目时点击镜像「一键更新」报错 `加载容器失败：服务端返回错误（code 2104）` 的问题；\n  - 加固 `listProjects()` 解析逻辑，兼容嵌套 `projects` 对象映射并自动过滤非项目元数据节点。\n- **镜像更新计划拉取限流与安全护栏对齐**：\n  - 为 `DockerScreen` 与 AI 工具 `update_docker_image` 批量拉取 Compose YAML 增加并发上限（`Semaphore(6)`）与 fail-fast 及时取消，失败提示清晰展示具体项目名并同步清理旧状态 Banner；\n  - 将客户端 `buildUpdatePlan()` 的托管 `dsmgr-host-shell` Compose 项目保护与 AI 侧对齐（排除托管项目并在共用镜像时禁用 DSM 原生 `upgrade_start` 防误重建）；\n  - 补齐数字开头 UUID、首尾空白、非 stream 回退路径及 `listProjects` 元数据过滤等回归单元测试。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.8/DSMgr-1.8.8.ipa",
-          "size": 16610864,
+          "version": "1.8.10",
+          "date": "2026-12-25T11:03:50Z",
+          "localizedDescription": "### 修复 ghcr.io 等第三方镜像更新 1050 失败与错误提示被吞问题\n- **第三方镜像源自动无缝回退至托管宿主机终端 `docker pull`**：\n  - 针对 DSM Container Manager 原生 `SYNO.Docker.Image` 拒绝未登记第三方注册表（`ghcr.io`、`lscr.io`、`quay.io` 等返回错误码 `1050`）的系统限制，在 `ContainerRepository` 中实现自动兜底机制：检测到已安装托管「宿主机终端」时自动通过租赁机制唤醒执行原生 `docker pull`（兼容 Container Manager 与旧版 Docker 套件路径），实时将下载进度推送至更新弹窗，拉取完成后无缝衔接 Compose 项目（`clean_stream` → `build_stream`）与单容器重建；未安装托管终端时给出清晰引导提示；\n  - 抽离通用非交互终端执行器 `TerminalCommandExecutor`，完善跨分片 `\\r\\n` / `\\r` 规范化（避免常规输出出现双倍空行同时保留拉取进度行刷新）、`stty -echo` 消除 PTY 80 列回显污染、`OccupiedByOtherClient` 快速失败，以及取消/超时自动发送 `Ctrl-C` 并在 `NonCancellable` 块中可靠关闭会话与释放租赁；\n  - 强化安全与权限边界：AI 镜像工具（`update_docker_image` / `manage_docker_image` / `create_container`）严格遵循「允许 AI 使用宿主机终端」开关，排除本地 10 分钟轮询超时与会话过期/网络错误误触发二次回退，并为镜像仓库路径增加 OCI 白名单字符校验。\n- **修复 Docker 镜像更新吞报错与手动拉取体验**：\n  - 修复 `DockerScreen` 单个镜像更新失败后调用 `reload()` 将 `errorText` 清空导致弹窗静默消失且无报错的问题（新增 `clearError` 参数，失败时立即关闭进度框并持久化展示错误）；\n  - 手动拉取镜像弹窗升级为 `pullImageAndWait`（自动支持 `ghcr.io` 等第三方源）、新增顶部可取消拉取 Banner 并与一键更新状态互斥；补齐 `TerminalCommandExecutorTest` 与 `ContainerRepositoryUpdateTest` 全量回归单测。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.10/DSMgr-1.8.10.ipa",
+          "size": 16631154,
           "minOSVersion": "15.0"
         }
       ]
@@ -38,14 +38,14 @@
   "news": [
     {
       "appID": "com.iky.dsmgr",
-      "title": "DSMgr 1.8.8 · 24 Dec 2026",
-      "identifier": "DSMgr-release-v1.8.8",
-      "caption": "DSMgr 1.8.8 is available.",
-      "date": "2026-12-24T11:21:11Z",
+      "title": "DSMgr 1.8.10 · 25 Dec 2026",
+      "identifier": "DSMgr-release-v1.8.10",
+      "caption": "DSMgr 1.8.10 is available.",
+      "date": "2026-12-25T11:03:50Z",
       "tintColor": "#1264D1",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/news.webp",
       "notify": true,
-      "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.8"
+      "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.10"
     }
   ]
 }

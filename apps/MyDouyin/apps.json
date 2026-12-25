@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.16",
-          "date": "2026-12-25T05:17:52Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.16-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.16-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **聚合直播多屏换台、iOS 直播多窗与顶栏自定义排序** Android 手机/平板多屏同看（`1+2` / `2×2`）选台改为替换当前红框出声窗格并支持同台互换；**iOS 放开任意房间数开启直播多窗口**并补齐频道列表切换当前出声窗格；内核直播并发上限提至 5（#1508）。Android 手机端新增「设置 → 平台与账号 → 顶栏标签排序与显隐」，支持全平台自定义顶栏顺序与单开关隐藏（保底保留 1 项，#1494）。\n- **MyTV 多源批量导入、B 站历史、懂片帝与小红书** Android 手机/平板 MyTV 支持多行粘贴多仓配置及导入本地 `.json` / `.txt`（含 GBK）文件批量添加订阅源（#1514）。片库同步展示 B 站账号官方观看历史并修复下拉刷新不回弹（#1515）；懂片帝切换画质与线路即时生效并提示状态（#1516）；iOS 小红书首页支持缩放与列数联动（#1450），并修复 9 个 iOS 15 缺失的系统图标（#1533）。\n- **抖音推荐去重、自动隐藏控制栏、红果状态与 TV 升级** 手机与 Android TV 抖音推荐跨重启持续去重已看视频（#1521），手动选定清晰度优先最高码率档（#1313），私信免打扰会话不再计入未读红点（#1525）；修复 Android 手机登录后抖音竖屏控制栏 2.5 秒不自动隐藏（#1522）。手机端统一不同播放页弹幕大小并同步红果隐藏进度条（#1500）；红果同步显示「已看完 · 重温第 N 集」与「已看完 · 新季已预约」（#1518 #1519）。Android TV 更新失败展示具体 APK、状态码与系统原因，并避免在 32 位进程安装 64 位包（#1200）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.16-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.16/mydouyin-ios-0.4.16-unsigned.ipa",
-          "size": 18361483,
+          "version": "0.4.17",
+          "date": "2026-12-25T09:44:09Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.17-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.17-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android 独立本机解析真实 T3 JAR 全面修复与离线观影升级** 大幅改进「本机 T3 DEX 引擎」：改为插件自带库子优先加载、内置 `Gson` 并在正式包保留 `catvod`/`okhttp3`/`okio`/`gson`/`zxing` 符号，支持图片/文本伪装头剥离、宽松 `;md5;` 解析、`okhttp/3.15` UA、MyTV 代理与后台续载，新增仅回环 `/proxy` 服务支持 `proxy://` 与 `proxyLocal`，伴侣断开 5 秒内自动切本机并展示真实失败原因（实测肥猫、PG 等非加壳主流源可独立跑通播放链路，#1542）。同步补齐手机端影视跳过片头片尾、离线剧集续播/看完标记/剧名补齐，以及横屏切集保持横屏（#1542）。\n- **MP2 电视直播软解、红果离线弹幕与抖音/YouTube/插件市场修复** 新增纯 Kotlin MPEG Layer II（`mp2`）音频软解器，修复缺少系统 MP2 解码器的设备直播无声（#1535）。红果短剧离线下载同步保存弹幕，本地播放照常显示（#1536）。修复 Android 手机断开客厅伴侣后抖音评论回复验证窗显示已登录却不自动关闭的问题，支持附带同步签名头并提供「本机重新登录」自动重载（#1520）。修复 TV 端单视频解码降画质泄漏到后续视频（#1546）与 YouTube 评论总数带单位解析偏小的问题（#758）。Android / iOS 同步支持桌面端配置的自定义插件市场源（`pluginMarketURLs`，#1552）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.17-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.17/mydouyin-ios-0.4.17-unsigned.ipa",
+          "size": 18383348,
           "minOSVersion": "17.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.16 · 25 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.16",
-      "caption": "MyDouyin 0.4.16 is available.",
-      "date": "2026-12-25T05:17:52Z",
+      "title": "MyDouyin 0.4.17 · 25 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.17",
+      "caption": "MyDouyin 0.4.17 is available.",
+      "date": "2026-12-25T09:44:09Z",
       "tintColor": "#25F4EE",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
       "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.16"
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.17"
     }
   ]
 }

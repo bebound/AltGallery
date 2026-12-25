@@ -24,11 +24,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "6.2.0",
-          "date": "2026-11-09T08:34:00Z",
-          "localizedDescription": "## 已知问题\n\n- **切歌无声 / 上一首残留问题仍存在**：本版已尝试根治（原生层播放/暂停去早退、切歌意图确立后立即静音旧源、挂起后死亡播放器自愈），真机实测概率性仍可复现——后续版本继续排查\n\n## 上游 6.2.0 移植\n\n- 版本号与上游对齐（6.2.0+53），全量同步上游 md3Music 6.2.0：播放链路重构（本地 API 服务器新增响度参数与预热、媒体会话收敛）、依赖更新（m3_expressive、ort_dart、image、sqflite_common_ffi 等）、桌面小组件服务调整与全部上游修复\n- just_audio 播放内核同步至上游版本，iOS fork 补丁（音频焦点中断转发、均衡器挂载、辅助播放器）全部保留并适配新接口\n\n## iOS 修复\n\n- **iOS 26 桌面小组件按钮全部无响应修复**：iOS 26 弃用了在 extension 中设置 `openAppWhenRun` 的行为（点击 intent 根本不执行）；按钮 intent 改为双 target 共享 + 新 `supportedModes` 属性。播放控制类按钮（播放/暂停、上下曲、FM 控制等）现走系统后台执行协议——**点组件直接切歌，不再跳转打开 app**\n- **短暂挂起回前台后播放不了修复**：挂起会触发系统媒体服务重置，播放器实例死亡但应用状态未更新，点播放走快路径无声无错。新增前台死亡观察：播放中但进度 10 秒不动的判定为死播放器，自动重建并恢复到原进度（锁屏/切后台几分钟后回来自动恢复）\n- **挂起恢复后搜索/解析全部失败修复**：挂起后本地 API 服务器工作线程死亡而监听端口残留，旧探测方式被内核代答误判「服务正常」且永不自愈；探测改为真实 HTTP 请求，回前台主动健康检查并按需重建服务\n- **3D 封面系列修复**：iOS 缓存目录异常曾导致推理链路完全静默失败（不推理也无提示），失败原因现已对用户可见；脏缓存条目（索引在、文件丢）被误判为「设备不支持 shader」导致全进程降级多层视差的问题修复——缓存命中增加完整性校验，缺失自动重新推理\n- **歌词画中画修复**：双行布局在较大字号下上下顶边裁切（行距超界），改为按剩余空间三等分居中——任何字号、单双行都完整居中\n- **显示大小**：调整后未点「保留」就杀后台，不再把未确认档位带进下次启动（确认前仅内存预览，点「保留」才落盘）；iOS 隐藏「硬件解码播放」入口（iOS 播放器恒为系统级硬解，无对应开关可做）\n- CI 构建修复：恢复 Rust 静态库编译产物（上游同步时被覆盖丢失导致 iOS 构建失败）\n\n## 其它\n\n- 签名与小组件兼容说明：App Group 兼容**目前仅支持 [iloader](https://github.com/nab138/iloader)**（电脑签）；SideStore/AltStore 手机签后小组件显示「无法加载」是其签名流程丢弃 App Group 权限所致，主应用功能不受影响\n\n未签名 IPA：下载后自行签名安装（推荐 [iloader](https://github.com/nab138/iloader)，免费 Apple ID 签名即可）。\n\n- `MD3Music-unsigned.ipa`：标准版（无 3D 封面，推荐）\n- `MD3Music-3D-unsigned.ipa`：含 3D 封面支持版（内置 Depth Anything V2 深度模型与 MI-GAN 修补模型，设置中开启 3D 封面即可；生成失败时自动回退平面封面，包体约 +40MB）\n\n仅供学习交流，请勿用于商业用途！详见[免责声明](https://github.com/EPXiaohua/MD3Music-iOS/blob/main/DISCLAIMER.md)。如条件允许请支持原作者项目：[zzyoxml/md3Music](https://github.com/zzyoxml/md3Music/)。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/EPXiaohua/MD3Music-iOS/releases/download/v6.2.0%2B53/MD3Music-3D-unsigned.ipa",
-          "size": 59561466,
+          "version": "6.4.1",
+          "date": "2026-12-25T08:27:27Z",
+          "localizedDescription": "## 升级注意\n\n- **iOS 桌面小组件需要重新添加**：本版重做了小组件命令处理（见下），更新安装后请把桌面上的小组件删除并重新添加一次，否则可能停留在旧状态\n\n## 上游 6.4.1 同步\n\n- 版本号与上游对齐（6.4.1+56），全量同步上游 md3Music 6.2.0 → 6.4.1 三个版本：路由过渡与壁纸感知背景重构、封面翻转/背景渲染优化、发现页刷歌信息补全与收藏专辑修复、间奏点自定义参数、播放与输出面板（投屏/系统输出/音量/音质统一入口）、歌词渲染全面优化（CPU/内存/位图开销、柔边抗锯齿与模糊渐变、错峰/预启动/级联/间奏动画重构）、居中与对唱模式半行显示修复、KRC 续行逐字歌词补全、本地音乐扫描跨来源去重等\n- iOS fork 补丁（音频焦点中断转发、均衡器挂载、辅助播放器、本地扫描书签授权、音乐震动、更新检测、3D 封面、QuickActions 等）全部保留并适配新接口\n\n## iOS 新能力\n\n- **MV 画中画（全新）**：MV 支持系统级画中画浮窗——右上角按钮手动进入，或开启「自动画中画」后播放中按 Home 自动进入；浮窗内支持播放/暂停与快进快退，进度与主界面实时同步。采用自研 sample-buffer 帧泵方案，系统不再干预播放生命周期\n- **备用应用图标**：跟随上游默认新图标，设置中可切换回旧版音符图标；iOS 26 下走 Liquid Glass 玻璃栈渲染，深色/透明/染色变体齐全\n\n## iOS 修复\n\n- **MV 播放页交互重做**：点击视频任意位置即切换控件显隐（暂停状态下点击也不会误恢复播放）；播放/暂停回归视频正中央圆形按钮；静音移到左上角圆形按钮；修复本版早期「进 MV 页即卡死」的问题\n- **云盘歌曲 iOS 无法播放修复**：AVPlayer 与 mcloud CDN 不兼容（安卓 ExoPlayer 宽容），云盘歌曲 iOS 强制走本地代理并修正 User-Agent / Content-Type，彻底解决 -11828 Cannot Open\n- **iOS 伴唱一卡一卡根因修复**：CDN 对 AppleCoreMedia UA 限流导致分片被卡，代理换 UA 后恢复正常；伴唱装载定位校验、禁用倍速追赶\n- **音乐频谱断流自愈**：切歌重挂 tap 错窗后断流、晚挂 audioMix 未生效时自动重挂\n- **切歌无声 / 会话自愈强化**：音频会话静默自愈、死亡播放器观察（进度 10 秒不动自动重建恢复）、回前台二次重试\n- **iOS 26 桌面小组件按钮全部恢复响应**：iOS 26 弃用 `openAppWhenRun`（点击 intent 不执行），按钮 intent 改为后台执行协议 + `supportedModes` 全量覆盖——点组件直接切歌/播放暂停，不再跳转打开 app\n- **小组件细节**：冷启动点播放等待播放器就绪并补转发（修中号卡点播放不出声）；播放心跳与陈旧判定（杀后台后按钮自动翻回播放态）；透明/着色样式保留原色渲染；iOS 16 及以下小号组件整卡点击兜底\n- **控制中心新增收藏按钮**（MPFeedbackCommand）\n- **歌词 PiP**：暂停后歌词短暂前进回弹修复（独立边沿基线+立即校准）；PiP 按钮高亮与实际状态同步\n- **关于页「上游 GitHub 仓库」入口在 iOS 恢复显示**\n- **MCP 服务版本号跟随 App 版本**（此前一直返回 5.7.0）\n\n## 未签名 IPA\n\n下载后自行签名安装（推荐 [iloader](https://github.com/nab138/iloader)，免费 Apple ID 签名即可）。\n\n- `MD3Music-unsigned.ipa`：标准版（无 3D 封面，推荐）\n- `MD3Music-3D-unsigned.ipa`：含 3D 封面支持版（内置 Depth Anything V2 深度模型与 MI-GAN 修补模型，设置中开启 3D 封面即可；生成失败时自动回退平面封面，包体约 +40MB）\n\n签名与小组件兼容说明：App Group 兼容**目前仅支持 [iloader](https://github.com/nab138/iloader)**（电脑签）；SideStore/AltStore 手机签后小组件显示「无法加载」是其签名流程丢弃 App Group 权限所致，主应用功能不受影响\n\n## 已知问题\n\n- **音乐频谱响应延迟**：淡入淡出切到下一首时，频谱要过一会才响应；切伴唱再切回来时同样需要过一会才响应，其余场景正常\n- **本地 API 服务运行过久后会挂掉**：表现为端口变为 0，音乐/搜索等在线功能失效；可在 **设置 → 缓存与数据 → 本地服务重启** 恢复，无需重启 App\n- **切歌无声 / 上一首残留**概率性仍可复现，持续排查中\n- SideStore/AltStore 手机签的小组件无法加载（见上方签名说明）\n\n仅供学习交流，请勿用于商业用途！详见[免责声明](https://github.com/EPXiaohua/MD3Music-iOS/blob/main/DISCLAIMER.md)。如条件允许请支持原作者项目：[zzyoxml/md3Music](https://github.com/zzyoxml/md3Music/)。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/EPXiaohua/MD3Music-iOS/releases/download/v6.4.1%2B56/MD3Music-3D-unsigned.ipa",
+          "size": 59313371,
           "minOSVersion": "15.0"
         }
       ]
@@ -37,14 +37,14 @@
   "news": [
     {
       "appID": "com.md3music.md3music",
-      "title": "MD3Music 6.2.0 · 09 Nov 2026",
-      "identifier": "MD3Music-release-v6.2.0+53",
-      "caption": "MD3Music 6.2.0 is available.",
-      "date": "2026-11-09T08:34:00Z",
+      "title": "MD3Music 6.4.1 · 25 Dec 2026",
+      "identifier": "MD3Music-release-v6.4.1+56",
+      "caption": "MD3Music 6.4.1 is available.",
+      "date": "2026-12-25T08:27:27Z",
       "tintColor": "#E09090",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MD3Music-iOS/images/news.webp",
       "notify": true,
-      "url": "https://github.com/EPXiaohua/MD3Music-iOS/releases/tag/v6.2.0+53"
+      "url": "https://github.com/EPXiaohua/MD3Music-iOS/releases/tag/v6.4.1+56"
     }
   ]
 }

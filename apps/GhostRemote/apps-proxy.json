@@ -22,11 +22,11 @@
       "versions": [
         {
           "version": "1.7.5",
-          "buildVersion": "470",
-          "date": "2026-12-25T05:24:09Z",
-          "localizedDescription": "iGhostVT 1.7.5-470 puts iPhone Duo's status bar and tabs back on top and asks its questions in the system's own alerts; it connects to devices on any 1.7 release.\n\n- Unfolded, iPhone Duo stood the status bar on end at the right, and the buttons below it ended up under the battery and the signal, where they could not be pressed. The status bar is at the top now, the tabs and buttons share its row as in Safari, and the terminal has the full width and about three more lines.\n- Closing a tab, a program asking for the clipboard, forgetting a device and updating were asked on a card the app drew itself. They are system alerts now: Return presses the default button, Escape cancels, and a button that ends a session is red.\n- The question about closing a tab stayed up after the tab had ended on its own. It now leaves with the tab, and a clipboard request that was still waiting is denied.\n- After an update on a Mac the window came up empty, though its terminals were still running, and it did so at every launch until they had ended. They come back into the window now. On an earlier build, File ▸ New Window (⇧⌘N) brings them back until the next launch.\n- A paired device that had just been found could take half a minute to list its terminals. It is asked at once now.\n- Before iOS 27, dismissing the keyboard resized the terminal twice. It now changes size once.\n- Ghost Remote now carries only what it needs to connect to other devices. Its messages about updating a Mac, about a device or a relay on another version, and about a relay file no longer name iGhostVT, in every language; a shared log is called `GhostRemote-….log`. It pairs with the same devices as before.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.5-470-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.5-470.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.5-470/GhostRemote-1.7.5-470.ipa",
-          "size": 7080436,
+          "buildVersion": "474",
+          "date": "2026-12-25T11:50:52Z",
+          "localizedDescription": "iGhostVT 1.7.5-474 keeps a key you meant for something else from answering a question on the Mac, and carries out ⌘W and the other shortcuts every time on an iPad with a keyboard; it connects to devices on any 1.7 release.\n\n- When a program in one terminal window asked for the clipboard while you typed in another, its window came to the front and took the keyboard, and the Return you were typing pressed Allow. The question now waits until its window is in front, and no key answers it in its first half second.\n- With a question open, ⌘Q did nothing in 1.7.5-470. It quits the app again, and also while a list of devices or the MCP server's page is open in Settings.\n- A program that had asked to read the clipboard waited for good when the app quit or its window closed. It is told no now.\n- On a Mac, Escape closes the tab overview.\n- In Settings on a Mac, Return did nothing when you were asked whether to forget a device. It forgets the device now.\n- What you typed right after answering a question was lost. It now reaches the terminal.\n- The first letters typed after switching to a tab that was still connecting, as just after the app opens, were lost. They are sent once it is connected.\n- On an iPad with a hardware keyboard, ⌘W and other shortcuts sometimes did nothing once the key bar had been put away. They work every time now.\n- On an iPad with a hardware keyboard, what you typed while Settings or a question was open, or just coming up, could go to the terminal behind it, and Return ran it. It stays out of the terminal now.\n- ⌘W closed the whole window while Settings or the tab overview was open on an iPad. It closes only the page on top now.\n- With more tabs than fit, the sidebar opened at the top of the list. It opens at the current tab now.\n- After Open All, some previews in the tab overview were blank. Each shows what is in its terminal now.\n- On an iPad, the buttons at the left of the top bar could sit a few points further in or out from one launch to the next. They stay in one place now.\n- On an iPhone or iPad whose login shell is a plain `sh`, the prompt read `\\h:\\w \\u$`. Automatic now starts zsh there, or bash without it. To keep `sh`, choose it in Settings ▸ Advanced, or pass `--shell /bin/sh` to `ighostvt-cli new`.\n- The first launch on an iPhone or iPad opens with a short welcome, where iGhostVT also lets you choose the shell. After updating you see it once, and your tabs are below it.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.5-474-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.5-474.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.5-474/GhostRemote-1.7.5-474.ipa",
+          "size": 7137097,
           "minOSVersion": "15.0"
         }
       ]
@@ -36,13 +36,13 @@
     {
       "appID": "wiki.qaq.GhostRemote",
       "title": "Ghost Remote 1.7.5 · 25 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.5-470",
+      "identifier": "Ghost Remote-release-v1.7.5-474",
       "caption": "Ghost Remote 1.7.5 is available.",
-      "date": "2026-12-25T05:24:09Z",
+      "date": "2026-12-25T11:50:52Z",
       "tintColor": "#009051",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
       "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.5-470"
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.5-474"
     }
   ]
 }

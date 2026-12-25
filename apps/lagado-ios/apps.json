@@ -22,12 +22,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.1.28",
-          "buildVersion": "43",
-          "date": "2026-12-25T06:28:01Z",
-          "localizedDescription": "小浣熊阅读 0.1.28（构建 43），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 新增 AI 一键净化与正文改写：在「我的 → 其他设置 → AI 助手设置」可配置 OpenAI、DeepSeek、SiliconFlow、OpenRouter、Ollama 或自定义兼容接口（API Key 存于系统钥匙串）。阅读页支持对当前章或选段自动生成替换正则（经本地实时试跑与高删减比例校验后再保存），以及按段流式润色、纠错或去乱码改写；改写结果支持逐段勾选应用并保留原文备份，随时可一键恢复原文。\n- 新增本地 CBZ / ZIP 漫画包导入：基于按需流式读取压缩包内图片，无需整包解压，自动过滤系统隐藏文件并按自然序整理多级子目录章节，支持解析 `ComicInfo.xml` 元数据、自动提取封面缩略图、离线 LRU 缓存与本机书库备份。批量选择多个漫画包时支持逐本导入或合并为单本多卷漫画，同时支持从其他应用分享导入。\n- 新增内置 MCP 服务与扩展局域网 Web API：在「我的 → 其他设置 → MCP 与局域网服务」一键启动本地 HTTP 服务，提供标准 MCP Streamable HTTP 端点（`POST /mcp`，开放书架、目录、正文、笔记、统计、全文搜索、书源管理与调试等工具和资源）、Legado 兼容 Web API 与扩展 REST API，以及零外部依赖的浏览器端传书/调试工作台。默认仅开启只读权限，写操作需显式授权并受 Bearer Token 保护，内置实时审计日志。\n\n使用 AI 净化与改写需自行配置接口与密钥，相关正文片段仅在主动触发时发送至所配置的接口。开启局域网 MCP 与 Web 服务时系统会请求本地网络权限，仅在局域网内按需启用；如需允许写操作请在设置页手动授权并妥善保管访问令牌。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。已完成 906 项核心与模型测试及 iOS 15 模拟器构建回归，尚未验证真机安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
-          "downloadURL": "https://github.com/Aminark/legado-ios/releases/download/v0.1.28/legado-ios-v0.1.28-build43-unsigned.ipa",
-          "size": 33189162,
+          "version": "0.1.29",
+          "buildVersion": "44",
+          "date": "2026-12-25T07:40:15Z",
+          "localizedDescription": "小浣熊阅读 0.1.29（构建 44），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 优化书源解析与大列表流畅度：规则表达式、JSONPath 与 CSS 选择器新增有界 LRU 缓存，同页多字段提取复用线程亲和的已解析 HTML/XPath 文档，将正文/评论/HTTP 朗读请求构建与登录检测中的同步 JS 移出 Swift 协作线程池，复用共享网络传输配置；发现页与书源管理共用预计算索引及查询缓存，改善海量书源场景下的列表响应速度。\n- 升级换源交互并新增失效书源自动切源：换源页展示当前来源状态、实时探测进度与候选响应延迟标签，支持按书源名/分组/最新章筛选、按响应速度排序、同作者过滤、按分组探测及长按候选项快捷置顶、编辑、停用或删除书源；阅读设置新增「书源失效时自动切换可用源」（默认开启），原书源已停用、被删或目录不可读时自动匹配健康同名源并对齐章节进度。\n- 新增后台悬浮听书与边听边自由浏览：退出阅读页后朗读可在后台继续并自动跨章续播，底栏上方浮现带封面缩略图与快捷控制的迷你听书条，点击随时回到当前听书章节；听书期间在阅读页内手动翻页或滚动浏览时不再强制拉回，底部弹出「回到朗读处」与「从此处续播」双键定位条。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。已完成 913 项核心与模型测试及 iOS 15 模拟器构建回归，尚未验证真机安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+          "downloadURL": "https://github.com/Aminark/legado-ios/releases/download/v0.1.29/legado-ios-v0.1.29-build44-unsigned.ipa",
+          "size": 33499879,
           "minOSVersion": "15.0"
         }
       ]
@@ -36,14 +36,14 @@
   "news": [
     {
       "appID": "com.epiboly.legado",
-      "title": "小浣熊阅读 0.1.28 · 25 Dec 2026",
-      "identifier": "小浣熊阅读-release-v0.1.28",
-      "caption": "小浣熊阅读 0.1.28 is available.",
-      "date": "2026-12-25T06:28:01Z",
+      "title": "小浣熊阅读 0.1.29 · 25 Dec 2026",
+      "identifier": "小浣熊阅读-release-v0.1.29",
+      "caption": "小浣熊阅读 0.1.29 is available.",
+      "date": "2026-12-25T07:40:15Z",
       "tintColor": "#315C50",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.28"
+      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.29"
     }
   ]
 }
