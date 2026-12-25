@@ -20,11 +20,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "4.5.0",
-          "date": "2026-12-15T21:48:57Z",
-          "localizedDescription": "## What's new in 4.5.0\n\n### New\n\n- Added Escape Scan to check apps and tweaks for sandbox escape code, manually or before signing\n- Added review for flagged apps in batches and auto sign, without stopping the queue\n- Added an Escape Scan allow list that matches files by contents, so same-named fakes are still caught\n- Added protection against the hotd0g sandbox escape\n- Added Replace Existing Tweaks to swap tweaks from an earlier sign\n- Added Keep Recent Downloads\n- Added Menu Items to hide optional long-press actions\n- Added install history with redownload, share and certificate details\n- Added Updates First sorting to the Library\n- Added search to Activity Logs\n\n### Improvements\n\n- Improved Block Sandbox Escape against stolen tokens, hard links, clones and inode lookups\n- Improved in-app notifications with a cleaner look and a countdown ring\n\n### Fixes\n\n- Fixed re-signing adding a second copy of the sandbox escape guard and file picker fix\n- Fixed the download overlay title wrapping onto two lines\n- Fixed Activity Logs closing right after opening\n- Fixed LocalDevVPN auto-connect on newer versions\n- Fixed LocalDevVPN opening Feather instead of RyukSign\n- Fixed a freeze when deleting other versions after a batch install\n- Fixed a double spinner when signing and Show Logs not opening\n\n\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.4.0...v4.5.0\n\n<sub>Built 2026-12-15 from [`f6f94b5`](https://github.com/faroukbmiled/RyukSign/commit/f6f94b5b80af0bb6c1d8effcd0144235e2185296)</sub>",
-          "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.5.0/RyukSign.ipa",
-          "size": 22798634,
+          "version": "4.8.0",
+          "date": "2026-12-24T22:45:37Z",
+          "localizedDescription": "## What's new in 4.8.0\n\n### New\n\n- Added a Files tab to browse, edit, zip and extract, with a hex editor, based on work by @shajon-dev in [#45](https://github.com/faroukbmiled/RyukSign/pull/45) (enable in Settings › Tab Bar)\n- Added a Downloads tab with live progress, search and history (enable in Settings › Tab Bar)\n- Added a built-in VPN for IDevice installs, for certificates with VPN support\n- Added IDevice installs without a VPN over Wi-Fi or Personal Hotspot (iOS 17.4 and later)\n- Added Use Server on Mobile Data, so IDevice installs work away from Wi-Fi\n- Added widgets for your certificate, updates, downloads and VPN, plus Home Screen shortcuts and a Control Center switch (iOS 18 and later)\n- Added signing and installing progress to the Live Activity and Dynamic Island\n- Added Offload to free an app's space and keep it in your Library\n- Added favorite apps, hidden apps, source groups and a grid layout to Sources\n- Added room for six tabs, a Floating Tab, and options to hide tab names or shrink the bar while scrolling\n- Added Remove Extensions to sign without widgets, share sheets, notifications or Watch apps\n- Added Make a Separate Copy to install an app next to the original\n- Added using icons from other apps in your Library while signing\n- Added importing apps packed in a zip, and zstd compressed .deb tweaks\n- Added the full app menu to Updates, and choosing a source from the app page\n- Added a Confirmations page to choose what asks first\n- Added switches for background notifications, and NEW tags on new settings\n- Added a new app icon with more versions, and a teal theme color\n\n### Improvements\n\n- Redesigned Web Manager for phones and computers, with signing, installing, files and repositories\n- Redesigned the download button, Live Activity and Dynamic Island, with size and Off options\n- Redesigned Tweaks with folder tiles and clear injection status\n- Redesigned RyukSign updates with step by step progress and Cancel\n- Redesigned in-app notifications with color, shape, size and icon options\n- Improved Update All and auto sign to install in the background, and ask again if you missed the install prompt\n- Improved auto sign to keep apps flagged by Escape Scan for review instead of failing them\n- Improved Escape Scan to flag far fewer normal apps and catch more hidden tricks, including blobswap\n- Improved Block Sandbox Escape against blobswap, hotd0g and worse_query\n- Improved IDevice installs with smoother progress and less memory use, without freezing on large apps\n- Improved Web Manager security, and it now pauses when unused\n- Improved Sources with a slimmer header, an option to keep Updates on top, and tapping the tab to scroll up\n- Improved speed with large sources, large Storage folders and while downloads run\n- Improved Installation settings to only show what your setup needs\n- Improved replaced app icons on newer iPhones and iPad Pro\n- Improved failed downloads to show what the server answered\n\n### Fixes\n\n- Fixed crashes when turning a tab back on, after signing or importing, and during long downloads\n- Fixed apps signed with Block Sandbox Escape crashing at launch on older iOS versions\n- Fixed Fully Local installs failing on some iOS 16 devices, and Semi Local dropping plus signs from app names\n- Fixed very large apps failing to import after 5 minutes\n- Fixed paused downloads resuming on their own, and Import from URL keeping the last address\n- Fixed Merge Entitlements giving extensions the main app's identifier\n- Fixed Escape Scan flagging stock apps that mention the container manager, thanks to @gavinnolan in [#47](https://github.com/faroukbmiled/RyukSign/pull/47)\n- Fixed archives being able to write outside their folder\n- Fixed Web Manager showing the wrong address on some networks and on Personal Hotspot\n- Fixed Settings closing when a tab is turned on or off\n- Fixed the search bar jumping in Sources, and Library search showing the import screen when nothing matches\n\n\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.5.0...v4.8.0\n\n<sub>Built 2026-12-24 from [`f81c5e1`](https://github.com/faroukbmiled/RyukSign/commit/f81c5e16f7ec25295fa486f74ceb58804fe3793d)</sub>",
+          "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.8.0/RyukSign.ipa",
+          "size": 55602180,
           "minOSVersion": "16.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "ryuk2.anoxclan.com",
-      "title": "RyukSign 4.5.0 · 15 Dec 2026",
-      "identifier": "RyukSign-release-v4.5.0",
-      "caption": "RyukSign 4.5.0 is available.",
-      "date": "2026-12-15T21:48:57Z",
+      "title": "RyukSign 4.8.0 · 24 Dec 2026",
+      "identifier": "RyukSign-release-v4.8.0",
+      "caption": "RyukSign 4.8.0 is available.",
+      "date": "2026-12-24T22:45:37Z",
       "tintColor": "#7080F0",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
       "notify": true,
-      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.5.0"
+      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.8.0"
     }
   ]
 }

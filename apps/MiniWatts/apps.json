@@ -23,11 +23,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.7.1",
-          "date": "2026-12-06T05:02:49Z",
-          "localizedDescription": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n\n## 修复\n\n- **电池能量可以直接输入。** 设置 → 电池能量 改成了数字输入框，保留两位小数（比如 36.59 Wh），输入后点键盘上方的\"完成\"即生效；旁边的 +/− 仍可微调。可输入范围放宽到 1–100 Wh，iPad 的电池也能填进去。以前只能按 0.1 Wh 一下地点，从 15 Wh 点到 36.6 Wh 要点 216 次。(#34)\n\n---\n\n## Fixes\n\n- **The battery energy can be typed.** Settings → Battery energy is a number field now, to two decimals (for example 36.59 Wh), applied when you tap Done above the keyboard; the +/− buttons are still there for small adjustments. The range is 1–100 Wh, so an iPad's battery fits too. It used to move 0.1 Wh a tap — 216 taps from 15 Wh to 36.6 Wh. (#34)\n\n**Full Changelog**: https://github.com/ResistanceTo/MiniWatts/compare/v1.7.0...v1.7.1",
-          "downloadURL": "https://github.com/ResistanceTo/MiniWatts/releases/download/v1.7.1/MiniWatts-unsigned.ipa",
-          "size": 3381818,
+          "version": "1.8.0",
+          "date": "2026-12-25T03:29:55Z",
+          "localizedDescription": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n\n## 新功能\n\n- **电池档案。** 历史 → 电池档案 可以导入 iOS 自己生成的分析日志（`Analytics-…`），查看循环次数、满充容量、最大容量、电芯内阻和每日电量区间，还能看趋势、导出 CSV。只在本机保存日期、时间和电池读数，不保存日志原文。日志需要先打开\"共享 iPhone 分析\"并至少等一天才会有，步骤写在页面里，部分设备可能没有。日志可以从系统分享菜单直接打开，也可以在页面里一次选多份导入。快捷指令里也多了\"导入电池日志\"操作。\n- **识别 AVS 可调电压。** 适配器页能认出 SPR AVS 档位，显示为范围（如 9–20 V × 3.00 A）并标明是推断；正在使用时，还会显示当前实际协商的电压和电流。iOS 没有给出电压的档位（多半是 PPS）现在也会列出来，不再隐藏。感谢 @JieHou3 提供 iPhone 18 Pro 的数据和实现。(#35, #36, #38)\n- **适配 iPhone Duo。** 内屏分成两栏，热力图画的是折叠屏的轮廓，灵动岛里的数值不再被截断。感谢 @rogercheng3 实现并在真机上测试。(#39)\n\n## 改进\n\n- 适配器页新增\"协议\"一行；\"协商档位\"改为显示实际协商的电压和电流，而不是菜单上限。\n- 设置 → 电池能量 可以采用根据最新日志满充容量估算的数值，不会自动修改。\n\n## 注意\n\n- 电池档案目前只用一台 iPhone Air（iOS 27）的真实日志验证过。其他机型如果导入失败，或者数值、日期看起来不对，请反馈。\n- 档案按日志覆盖的那一天记录，通常比文件名里的日期早一天。系统分享菜单每次只会传来一份日志，多份请用页面里的“导入日志”。\n- AVS 的界面在合并时做过调整，调整后只在模拟器里看过。如果你有支持 AVS 的手机和充电器，欢迎确认显示是否正确。\n- iPhone Duo 有两块电池。有用户实测，传感器只覆盖其中一块，所以显示的充电功率会明显低于实际值，这一版还没有处理。\n\n---\n\n## New\n\n- **Battery archive.** History → Battery archive imports the analytics logs iOS writes itself (`Analytics-…`) and shows cycle count, full charge capacity, maximum capacity, cell resistance and the daily level range, with trends and CSV export. Only dates, times and battery readings are stored, on the device; the log itself is not kept. The logs only exist once Share iPhone Analytics is on and at least a day has passed — the page has the steps — and some devices may have none. A log can be opened straight from the share sheet, or several picked at once on the page. Shortcuts gains an Import Battery Logs action.\n- **AVS profiles are recognised.** The Adapter page tells an SPR AVS profile from a fixed one, shows it as a range (such as 9–20 V × 3.00 A) marked as inferred, and, while it is in use, shows the voltage and current actually agreed on. Profiles iOS lists without a voltage, most likely PPS, are now listed too instead of hidden. Thanks to @JieHou3 for the iPhone 18 Pro data and the implementation. (#35, #36, #38)\n- **iPhone Duo support.** Two columns on the inner screen, a foldable outline in the heat map, and a Dynamic Island reading that is no longer cut off. Thanks to @rogercheng3, who built it and tested it on a Duo. (#39)\n\n## Improvements\n\n- The Adapter page names the protocol, and \"Negotiated max\" shows the voltage and current actually agreed on rather than the top of the menu entry.\n- Settings → Battery energy can take an estimate from the full charge capacity in the latest log. It is never applied by itself.\n\n## Notes\n\n- The battery archive has been checked against real logs from one iPhone Air on iOS 27 only. If an import fails on another model, or a value or date looks wrong, please report it.\n- Days are dated by what the log covers, usually the day before the one in its filename. The share sheet passes on one log at a time; for several, use Import logs on the page.\n- The AVS display was reworked while merging, and since then has only been seen in the simulator. If you have a phone and charger that support AVS, please tell me whether it looks right.\n- The iPhone Duo has two batteries. A user's measurements show the sensors covering only one of them, so the charging power shown is well below the real figure. This release does not address that yet.\n\n## New Contributors\n\n- @rogercheng3 made their first contribution in https://github.com/ResistanceTo/MiniWatts/pull/39\n- @JieHou3 made their first contribution in https://github.com/ResistanceTo/MiniWatts/pull/38\n\n**Full Changelog**: https://github.com/ResistanceTo/MiniWatts/compare/v1.7.1...v1.8.0",
+          "downloadURL": "https://github.com/ResistanceTo/MiniWatts/releases/download/v1.8.0/MiniWatts-unsigned.ipa",
+          "size": 3533319,
           "minOSVersion": "17.0"
         }
       ]
@@ -36,14 +36,14 @@
   "news": [
     {
       "appID": "org.zhaohe.MiniWatts",
-      "title": "MiniWatts 1.7.1 · 06 Dec 2026",
-      "identifier": "MiniWatts-release-v1.7.1",
-      "caption": "MiniWatts 1.7.1 is available.",
-      "date": "2026-12-06T05:02:49Z",
+      "title": "MiniWatts 1.8.0 · 25 Dec 2026",
+      "identifier": "MiniWatts-release-v1.8.0",
+      "caption": "MiniWatts 1.8.0 is available.",
+      "date": "2026-12-25T03:29:55Z",
       "tintColor": "#80F070",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MiniWatts/images/news.webp",
       "notify": true,
-      "url": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.7.1"
+      "url": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.8.0"
     }
   ]
 }

@@ -22,11 +22,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.3.4",
-          "date": "2026-12-24T16:41:45Z",
-          "localizedDescription": "**New since 0.3.3**\n- When a game fails the same way twice, Madeira tries the fix it knows for that at the next start, and keeps it only if it helped. Each game has its own switch: \"Fix this game automatically\"\n- 32-bit programs made with .NET 6 or newer no longer stop at start over a missing language data file\n- Settings changed on a game's page are kept when Madeira is swiped away or a download ends\n- Controllers: buttons no longer reach the page behind an open window or question, and a steady rumble no longer stops after 30 seconds\n- Touch and keyboard: two controls on one key no longer let go together, and holding a key on Wine Linux survives pressing another\n- Save backups made in the first run are found by games again; removing an old version of a mod no longer takes out the new one's plugin\n- GOG cloud saves are on again: an older save no longer replaces a newer one when the folder name differs only in capitals\n- Xbox: a new way to read which games you own, and Xbox start-up no longer holds up the launch\n- Safer downloads and installs for Epic, GOG, itch.io, EA and Xbox, and safer moves between drives\n- Sound that was silent before in 8-bit and 24-bit formats\n- Many repairs for DirectX 9, 10, 11 and 12, OpenGL, 32-bit games, memory and games that hang while closing\n- New settings for Black Ops III, Resident Evil Requiem, BeamNG.drive, Roblox Studio, PRAGMATA, SpaceEngine, Slay the Spire 2 on iPhone, and Sonic & SEGA All-Stars Racing. None has a device test on record yet\n- New credits page\n\n**Good to know**\n- After Stop on the starting screen, Madeira closes itself 30 seconds later if the game is still running. Quit game already did this.\n- The build number now follows the name: 0.3.4 is build 304.\n\n**Before you install**\n- It installs over the version you have and uses the same app ID.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was made from. GitHub's own \"Source code\" links leave out Wine, FEX, DXMT and Madeira Dock.\n\nSource of the MIDI sound bank (TimGM6mb, GPL-2.0) with its notices: Madeira-0.3.4-soundfont-source.zip\n\nMadeira is by Will Faust and its contributors. All credits and licences are in the app and in the source zip.\n\n---\n\nWill Faust created Madeira, and none of this would be possible without him. Support him on Cash App: [&#36;willfaustcubergang](https://cash.app/$willfaustcubergang)\n\nCoffees help pay for Get Help and Claude, the tools behind every build. https://buymeacoffee.com/camhawk",
-          "downloadURL": "https://gh-proxy.com/https://github.com/willfaust/Madeira/releases/download/v0.3.4/Madeira-0.3.4.ipa",
-          "size": 426374210,
+          "version": "0.3.6",
+          "date": "2026-12-24T23:35:44Z",
+          "localizedDescription": "**New since 0.3.4** (there is no public 0.3.5: everything made for it is in here)\n- Christmas look on December 24 and 25: snow and lights in the Library and on the starting screen, with soft fireworks while a game starts. The snowflake button at the top of the Library changes it or turns it off\n- On January 1 the app's spinners are small fireworks\n- Pause in the in-game menu holds a game that has no pause of its own (not on Wine Linux)\n- With touch controls, the iPhone vibrates where a controller would\n- Touch controls can hide when nobody uses them: \"Hide when not used\" in the in-game menu, set to Never at first\n- When nothing can control the game, one line says where the touch controls are\n- \"Fix this game automatically\" reads a game's log many times faster\n- Counter-Strike 2: \"Steam's online service\" on the game's Fixes page, off until you turn it on. Read the warning there first: nobody has tried it on a device yet, and a VAC ban is permanent\n- Batch files find the small Windows tools they call, windows that opened off the screen come back, and a folder or drive can be added on copies signed with another App ID\n- Xbox: a calmer download screen, asks for the right sign-in token in games that use PlayFab, and the game's own program is started instead of a helper\n- Copies of a game from another store get that game's settings too\n- Repairs for video, memory, DirectX 9, 11 and 12, and games that quit at start\n- New or updated settings and fixes for Counter-Strike 2, Resident Evil Requiem, Escape the Backrooms, Rocket League from Epic, Heroes of Might and Magic 3 from GOG, Hades, Hades II, Dark Souls: Remastered, Dying Light, Need for Speed: The Run, Hi-Fi RUSH and more\n- Seven pull requests are in: Steam downloads unpack on several cores, lighter work in Wine's server and log reading, and building for the iOS Simulator\n\n**Before you install**\n- It installs over the version you have and uses the same app ID. The build number is 306.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was made from. GitHub's own \"Source code\" links leave out Wine, FEX, DXMT and Madeira Dock.\n\nSource of the MIDI sound bank (TimGM6mb, GPL-2.0) with its notices: Madeira-0.3.6-soundfont-source.zip\n\nMadeira is by Will Faust and its contributors. All credits and licences are in the app and in the source zip.\n\n---\n\nWill Faust created Madeira, and none of this would be possible without him. Support him on Cash App: [&#36;willfaustcubergang](https://cash.app/$willfaustcubergang)\n\nCoffees help pay for Get Help and Claude, the tools behind every build. https://buymeacoffee.com/camhawk",
+          "downloadURL": "https://gh-proxy.com/https://github.com/willfaust/Madeira/releases/download/v0.3.6/Madeira-0.3.6.ipa",
+          "size": 426678915,
           "minOSVersion": "17.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.willfaust.madeora",
-      "title": "Madeira 0.3.4 · 24 Dec 2026",
-      "identifier": "Madeira-release-v0.3.4",
-      "caption": "Madeira 0.3.4 is available.",
-      "date": "2026-12-24T16:41:45Z",
+      "title": "Madeira 0.3.6 · 24 Dec 2026",
+      "identifier": "Madeira-release-v0.3.6",
+      "caption": "Madeira 0.3.6 is available.",
+      "date": "2026-12-24T23:35:44Z",
       "tintColor": "#7B68EE",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Madeira/images/news.webp",
       "notify": true,
-      "url": "https://github.com/willfaust/Madeira/releases/tag/v0.3.4"
+      "url": "https://github.com/willfaust/Madeira/releases/tag/v0.3.6"
     }
   ]
 }

@@ -1250,12 +1250,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.7.4",
-          "buildVersion": "467",
-          "date": "2026-12-24T10:43:09Z",
-          "localizedDescription": "iGhostVT 1.7.4-467 keeps the bottom bar in reach on an iPhone with a hardware keyboard, and repairs the lock beside a tab's title and the way Find opens; it connects to devices on any 1.7 release.\n\n- With a hardware keyboard on an iPhone running iOS 27, the key bar covered the bottom bar, with the title, the ⋯ menu and the tab overview button behind it. The bottom bar now stands above the key bar.\n- Lock Tab in the ⋯ menu could lock the tab without showing the lock beside its title. The lock now appears at once.\n- With a hardware keyboard on an iPhone, opening Find pushed the terminal up slightly before it settled lower. It now goes straight to its place.\n- On iPad, a keyboard dismissed while it was still coming up was treated as if it were still on screen, and the terminal kept the wrong height. It now gets its height back.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.4-467-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.4-467.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.4-467/GhostRemote-1.7.4-467.ipa",
-          "size": 7554963,
+          "version": "1.7.5",
+          "buildVersion": "468",
+          "date": "2026-12-25T02:08:23Z",
+          "localizedDescription": "iGhostVT 1.7.5-468 has a new interface on iPhone and iPad, built on the system's own lists, bars and menus; the Mac app keeps the interface it has. It connects to devices on any 1.7 release.\n\n- Swiping a tab in the sidebar felt loose and could stop halfway. The rows are a system list now: swipe left to close a tab, or right to lock it against input and unlock it again.\n- The line between the sidebar and the terminal could not be dragged by finger on an unfolded iPhone Duo. It now follows the finger from the first point, on every device that shows the sidebar beside the terminal.\n- On iPhone Duo in landscape, the strip on the right was left empty while the top bar took a row from the terminal. The tabs, + and ⋯ now stand in that strip, and the terminal gets the row.\n- On iPhone, showing the sidebar or the keyboard resized the terminal several times on the way. It now changes size once, so full-screen programs redraw once.\n- The key bar covered the last rows of the terminal after the device was turned, and in small iPad windows. The terminal now stays above it.\n- With a hardware keyboard, closing or switching a tab could leave the next terminal without the keyboard, or make the key bar jump. The next terminal now has the keyboard at once.\n- After Cancel in an alert, a keyboard that had been dismissed came up again. It now stays down.\n- A closed tab leaves while its question fades instead of after it.\n- In Arabic and other right-to-left languages, terminal text on a card in the tab overview is on the left, as in the terminal, and the preview of the accessory keys starts at its first key.\n- A short swipe in the terminal was sometimes lost, a long press in some programs offered a link that was not there, and a tap after a ⌘ shortcut did not always dismiss the keyboard. These fixes come with `libghostty-spm` `2.2.2026122402`.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.5-468-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.5-468.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.5-468/GhostRemote-1.7.5-468.ipa",
+          "size": 7195514,
           "minOSVersion": "15.0"
         }
       ]
@@ -1947,11 +1947,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.3.4",
-          "date": "2026-12-24T16:41:45Z",
-          "localizedDescription": "**New since 0.3.3**\n- When a game fails the same way twice, Madeira tries the fix it knows for that at the next start, and keeps it only if it helped. Each game has its own switch: \"Fix this game automatically\"\n- 32-bit programs made with .NET 6 or newer no longer stop at start over a missing language data file\n- Settings changed on a game's page are kept when Madeira is swiped away or a download ends\n- Controllers: buttons no longer reach the page behind an open window or question, and a steady rumble no longer stops after 30 seconds\n- Touch and keyboard: two controls on one key no longer let go together, and holding a key on Wine Linux survives pressing another\n- Save backups made in the first run are found by games again; removing an old version of a mod no longer takes out the new one's plugin\n- GOG cloud saves are on again: an older save no longer replaces a newer one when the folder name differs only in capitals\n- Xbox: a new way to read which games you own, and Xbox start-up no longer holds up the launch\n- Safer downloads and installs for Epic, GOG, itch.io, EA and Xbox, and safer moves between drives\n- Sound that was silent before in 8-bit and 24-bit formats\n- Many repairs for DirectX 9, 10, 11 and 12, OpenGL, 32-bit games, memory and games that hang while closing\n- New settings for Black Ops III, Resident Evil Requiem, BeamNG.drive, Roblox Studio, PRAGMATA, SpaceEngine, Slay the Spire 2 on iPhone, and Sonic & SEGA All-Stars Racing. None has a device test on record yet\n- New credits page\n\n**Good to know**\n- After Stop on the starting screen, Madeira closes itself 30 seconds later if the game is still running. Quit game already did this.\n- The build number now follows the name: 0.3.4 is build 304.\n\n**Before you install**\n- It installs over the version you have and uses the same app ID.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was made from. GitHub's own \"Source code\" links leave out Wine, FEX, DXMT and Madeira Dock.\n\nSource of the MIDI sound bank (TimGM6mb, GPL-2.0) with its notices: Madeira-0.3.4-soundfont-source.zip\n\nMadeira is by Will Faust and its contributors. All credits and licences are in the app and in the source zip.\n\n---\n\nWill Faust created Madeira, and none of this would be possible without him. Support him on Cash App: [&#36;willfaustcubergang](https://cash.app/$willfaustcubergang)\n\nCoffees help pay for Get Help and Claude, the tools behind every build. https://buymeacoffee.com/camhawk",
-          "downloadURL": "https://gh-proxy.com/https://github.com/willfaust/Madeira/releases/download/v0.3.4/Madeira-0.3.4.ipa",
-          "size": 426374210,
+          "version": "0.3.6",
+          "date": "2026-12-24T23:35:44Z",
+          "localizedDescription": "**New since 0.3.4** (there is no public 0.3.5: everything made for it is in here)\n- Christmas look on December 24 and 25: snow and lights in the Library and on the starting screen, with soft fireworks while a game starts. The snowflake button at the top of the Library changes it or turns it off\n- On January 1 the app's spinners are small fireworks\n- Pause in the in-game menu holds a game that has no pause of its own (not on Wine Linux)\n- With touch controls, the iPhone vibrates where a controller would\n- Touch controls can hide when nobody uses them: \"Hide when not used\" in the in-game menu, set to Never at first\n- When nothing can control the game, one line says where the touch controls are\n- \"Fix this game automatically\" reads a game's log many times faster\n- Counter-Strike 2: \"Steam's online service\" on the game's Fixes page, off until you turn it on. Read the warning there first: nobody has tried it on a device yet, and a VAC ban is permanent\n- Batch files find the small Windows tools they call, windows that opened off the screen come back, and a folder or drive can be added on copies signed with another App ID\n- Xbox: a calmer download screen, asks for the right sign-in token in games that use PlayFab, and the game's own program is started instead of a helper\n- Copies of a game from another store get that game's settings too\n- Repairs for video, memory, DirectX 9, 11 and 12, and games that quit at start\n- New or updated settings and fixes for Counter-Strike 2, Resident Evil Requiem, Escape the Backrooms, Rocket League from Epic, Heroes of Might and Magic 3 from GOG, Hades, Hades II, Dark Souls: Remastered, Dying Light, Need for Speed: The Run, Hi-Fi RUSH and more\n- Seven pull requests are in: Steam downloads unpack on several cores, lighter work in Wine's server and log reading, and building for the iOS Simulator\n\n**Before you install**\n- It installs over the version you have and uses the same app ID. The build number is 306.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was made from. GitHub's own \"Source code\" links leave out Wine, FEX, DXMT and Madeira Dock.\n\nSource of the MIDI sound bank (TimGM6mb, GPL-2.0) with its notices: Madeira-0.3.6-soundfont-source.zip\n\nMadeira is by Will Faust and its contributors. All credits and licences are in the app and in the source zip.\n\n---\n\nWill Faust created Madeira, and none of this would be possible without him. Support him on Cash App: [&#36;willfaustcubergang](https://cash.app/$willfaustcubergang)\n\nCoffees help pay for Get Help and Claude, the tools behind every build. https://buymeacoffee.com/camhawk",
+          "downloadURL": "https://gh-proxy.com/https://github.com/willfaust/Madeira/releases/download/v0.3.6/Madeira-0.3.6.ipa",
+          "size": 426678915,
           "minOSVersion": "17.0"
         }
       ]
@@ -2100,11 +2100,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.7.1",
-          "date": "2026-12-06T05:02:49Z",
-          "localizedDescription": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n\n## 修复\n\n- **电池能量可以直接输入。** 设置 → 电池能量 改成了数字输入框，保留两位小数（比如 36.59 Wh），输入后点键盘上方的\"完成\"即生效；旁边的 +/− 仍可微调。可输入范围放宽到 1–100 Wh，iPad 的电池也能填进去。以前只能按 0.1 Wh 一下地点，从 15 Wh 点到 36.6 Wh 要点 216 次。(#34)\n\n---\n\n## Fixes\n\n- **The battery energy can be typed.** Settings → Battery energy is a number field now, to two decimals (for example 36.59 Wh), applied when you tap Done above the keyboard; the +/− buttons are still there for small adjustments. The range is 1–100 Wh, so an iPad's battery fits too. It used to move 0.1 Wh a tap — 216 taps from 15 Wh to 36.6 Wh. (#34)\n\n**Full Changelog**: https://github.com/ResistanceTo/MiniWatts/compare/v1.7.0...v1.7.1",
-          "downloadURL": "https://gh-proxy.com/https://github.com/ResistanceTo/MiniWatts/releases/download/v1.7.1/MiniWatts-unsigned.ipa",
-          "size": 3381818,
+          "version": "1.8.0",
+          "date": "2026-12-25T03:29:55Z",
+          "localizedDescription": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n\n## 新功能\n\n- **电池档案。** 历史 → 电池档案 可以导入 iOS 自己生成的分析日志（`Analytics-…`），查看循环次数、满充容量、最大容量、电芯内阻和每日电量区间，还能看趋势、导出 CSV。只在本机保存日期、时间和电池读数，不保存日志原文。日志需要先打开\"共享 iPhone 分析\"并至少等一天才会有，步骤写在页面里，部分设备可能没有。日志可以从系统分享菜单直接打开，也可以在页面里一次选多份导入。快捷指令里也多了\"导入电池日志\"操作。\n- **识别 AVS 可调电压。** 适配器页能认出 SPR AVS 档位，显示为范围（如 9–20 V × 3.00 A）并标明是推断；正在使用时，还会显示当前实际协商的电压和电流。iOS 没有给出电压的档位（多半是 PPS）现在也会列出来，不再隐藏。感谢 @JieHou3 提供 iPhone 18 Pro 的数据和实现。(#35, #36, #38)\n- **适配 iPhone Duo。** 内屏分成两栏，热力图画的是折叠屏的轮廓，灵动岛里的数值不再被截断。感谢 @rogercheng3 实现并在真机上测试。(#39)\n\n## 改进\n\n- 适配器页新增\"协议\"一行；\"协商档位\"改为显示实际协商的电压和电流，而不是菜单上限。\n- 设置 → 电池能量 可以采用根据最新日志满充容量估算的数值，不会自动修改。\n\n## 注意\n\n- 电池档案目前只用一台 iPhone Air（iOS 27）的真实日志验证过。其他机型如果导入失败，或者数值、日期看起来不对，请反馈。\n- 档案按日志覆盖的那一天记录，通常比文件名里的日期早一天。系统分享菜单每次只会传来一份日志，多份请用页面里的“导入日志”。\n- AVS 的界面在合并时做过调整，调整后只在模拟器里看过。如果你有支持 AVS 的手机和充电器，欢迎确认显示是否正确。\n- iPhone Duo 有两块电池。有用户实测，传感器只覆盖其中一块，所以显示的充电功率会明显低于实际值，这一版还没有处理。\n\n---\n\n## New\n\n- **Battery archive.** History → Battery archive imports the analytics logs iOS writes itself (`Analytics-…`) and shows cycle count, full charge capacity, maximum capacity, cell resistance and the daily level range, with trends and CSV export. Only dates, times and battery readings are stored, on the device; the log itself is not kept. The logs only exist once Share iPhone Analytics is on and at least a day has passed — the page has the steps — and some devices may have none. A log can be opened straight from the share sheet, or several picked at once on the page. Shortcuts gains an Import Battery Logs action.\n- **AVS profiles are recognised.** The Adapter page tells an SPR AVS profile from a fixed one, shows it as a range (such as 9–20 V × 3.00 A) marked as inferred, and, while it is in use, shows the voltage and current actually agreed on. Profiles iOS lists without a voltage, most likely PPS, are now listed too instead of hidden. Thanks to @JieHou3 for the iPhone 18 Pro data and the implementation. (#35, #36, #38)\n- **iPhone Duo support.** Two columns on the inner screen, a foldable outline in the heat map, and a Dynamic Island reading that is no longer cut off. Thanks to @rogercheng3, who built it and tested it on a Duo. (#39)\n\n## Improvements\n\n- The Adapter page names the protocol, and \"Negotiated max\" shows the voltage and current actually agreed on rather than the top of the menu entry.\n- Settings → Battery energy can take an estimate from the full charge capacity in the latest log. It is never applied by itself.\n\n## Notes\n\n- The battery archive has been checked against real logs from one iPhone Air on iOS 27 only. If an import fails on another model, or a value or date looks wrong, please report it.\n- Days are dated by what the log covers, usually the day before the one in its filename. The share sheet passes on one log at a time; for several, use Import logs on the page.\n- The AVS display was reworked while merging, and since then has only been seen in the simulator. If you have a phone and charger that support AVS, please tell me whether it looks right.\n- The iPhone Duo has two batteries. A user's measurements show the sensors covering only one of them, so the charging power shown is well below the real figure. This release does not address that yet.\n\n## New Contributors\n\n- @rogercheng3 made their first contribution in https://github.com/ResistanceTo/MiniWatts/pull/39\n- @JieHou3 made their first contribution in https://github.com/ResistanceTo/MiniWatts/pull/38\n\n**Full Changelog**: https://github.com/ResistanceTo/MiniWatts/compare/v1.7.1...v1.8.0",
+          "downloadURL": "https://gh-proxy.com/https://github.com/ResistanceTo/MiniWatts/releases/download/v1.8.0/MiniWatts-unsigned.ipa",
+          "size": 3533319,
           "minOSVersion": "17.0"
         }
       ]
@@ -2424,11 +2424,11 @@
       "category": "developer",
       "versions": [
         {
-          "version": "0.1.10",
-          "date": "2026-12-08T17:12:32Z",
-          "localizedDescription": "**Full Changelog**: https://github.com/huami1314/orca-ios/compare/v0.1.9...v0.1.10",
-          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/orca-ios/releases/download/v0.1.10/Orca-iOS-v0.1.10-unsigned.ipa",
-          "size": 15354937,
+          "version": "0.2.0",
+          "date": "2026-12-25T04:51:23Z",
+          "localizedDescription": "The app now does what Orca's own mobile client does, and it has layouts for iPhone Duo.\n\n### Added\n\n- iPhone Duo, unfolded: a page opens beside its list. Drag the line between them to any width, or put the list away to read on the whole screen. Both sides lay out again as the line moves.\n- iPhone Duo: drag a tab out of the strip to open two sessions side by side.\n- iPhone Duo, half open like a laptop: the lower half is kept for typing, the composer sits on the keyboard and the bars hide while you type.\n- A screen orientation lock of the app's own, in the session menu.\n- Chat: switch to another agent with the next message, move a conversation between a terminal and a chat, and hand a past session to another agent or resume it.\n- Chat: pick permissions, plan and goal modes, skills and Orca's commands from the composer. Requests, the queue and errors dock above it; queued messages fold into a pill and drag into order.\n- Chat: a menu on each message, rewinding files, and a sent message that stays at the top while its reply comes in. A very long message shows only its start.\n- Chat: answers draw pages, pictures, diagrams, callouts, folded sections and tables with pictures in their cells. Steps read as sentences and open in sheets, and a turn lists what it changed.\n- Chat: usage limits, sign-in, retries, turn outcomes and CI results in the transcript, and cards for bots, automations and connectors that can be answered in place.\n- Chat: Translate for selected text, on a full-screen page. Quote is back.\n- Chat: uploads show how far they have come, tall screenshots are cut into readable pieces, and photos are picked in one tap.\n- Chat: write to agents in terminals, change a terminal agent's model and effort, answer workers and paired servers from the coordinator, and mention bots from the @ list.\n- Dictation on the phone or through the computer, with a meter, retry and hold to talk. It carries on in a pill when its chat or terminal is left.\n- Bots: lists with their chats and what needs you, group chats with members' turns live, items to answer, move, snooze and comment on, and a bot's soul, memory, skills and tools.\n- Bots: connect Slack, Linear, GitHub, Google, Composio and webhooks, start from templates, share a bot by link, and chat with agents teammates shared.\n- Automations: search the list, filter runs and edit one in a sheet.\n- Computers: update Orca and agent CLIs from the phone, with the release notes first or overnight. Relay preferences per computer, a Hosts settings page, and the servers behind a computer with their workspaces, chats, bots, agents and tasks.\n- Workspaces: add a project from the phone, choose the repositories of a multi-repo workspace, act on a workspace from its row, and order the list by each family's latest activity or flat.\n- MCP servers: add, share, sign in to and move a computer's servers.\n- Source control: resolve conflicts file by file, read branch and commit diffs, force push after a rebase, search branches, and hand a failed commit to an agent.\n- Review: leave notes on diff lines and send them to an agent, mark files viewed, see pull request threads in the diff, with lines coloured by syntax.\n- Pull requests: create one from the phone, GitLab merge requests, check errors and logs in place, comment threads on their own page, and merging a stacked pull request with those below it.\n- Tasks: three tabs for what's yours and every source, comment, close, merge and start a workspace from an item's page, with every project field shown.\n- Terminal: a key toolbar with shortcuts and history, quick commands, typing prediction, two terminals side by side or stacked, links that open on a tap, and JetBrains Mono, Fira Code and Geist Mono.\n- Files: edit, create, upload and search a workspace's files. Unsaved notes are kept, and leaving asks about them.\n- Home: an activity inbox, published artifacts, Feed led by what needs you, bots as a strip of faces, and three tabs of your choosing in the bar with the rest under More.\n- Agents: group, filter and page the list, and mark rows read or clear them.\n- Pairing: confirm a link before pairing, scan or paste one, and finish a pairing the app was closed in the middle of.\n- Notifications: live alerts, dismissals that follow the desktop, and taps that open the right page.\n- Accounts: sign in from the phone, live usage for every login, and switching profiles from a chat.\n- Settings: regrouped pages, a daily check for a new release, eight more languages, and the build's commit in About. The app reopens where it was left and follows the phone's text size.\n- Diagnostics: crash and connection reports are kept on the phone to copy and share.\n- Offline: the last items, tasks, automations, changes and stats show until the computer answers.\n- The official app's `orca://` page links open here.\n\n### Changed\n\n- A new chat starts with the model picked last, not Claude Sonnet.\n- A workspace that is done and read shows no dot.\n- Texts use the official app's current words.\n- The IPA ships without debug symbols and without the math fonts formulas never use.\n\n### Fixed\n\n- The Live Activity showed the message you sent, not the agent's latest words, and its light sat off centre.\n- The chat jumped when older messages loaded above or a queued message went out, and flickered when pulled past its end.\n- The app froze and was closed when the keyboard opened with messages queued.\n- The context ring stood still through a turn and after compaction.\n- A downloaded file was fetched again each time it was shared.\n- Bold or italic text beside a line break lost its emphasis.\n- A removed computer's keys stayed in the Keychain.\n- A tab's label sat off centre after the strip changed width.\n\n\n---\n\n## What's Changed\n* feat(host): add per-host relay preferences and improve compact layouts by @AS9929 in https://github.com/huami1314/orca-ios/pull/8\n* feat(bots): add group chat for paired desktops by @RicardioMu in https://github.com/huami1314/orca-ios/pull/7\n\n## New Contributors\n* @AS9929 made their first contribution in https://github.com/huami1314/orca-ios/pull/8\n* @RicardioMu made their first contribution in https://github.com/huami1314/orca-ios/pull/7\n\n**Full Changelog**: https://github.com/huami1314/orca-ios/compare/v0.1.10...v0.2.0",
+          "downloadURL": "https://gh-proxy.com/https://github.com/huami1314/orca-ios/releases/download/v0.2.0/Orca-iOS-v0.2.0-unsigned.ipa",
+          "size": 20685408,
           "minOSVersion": "26.0"
         }
       ]
@@ -2890,11 +2890,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "4.5.0",
-          "date": "2026-12-15T21:48:57Z",
-          "localizedDescription": "## What's new in 4.5.0\n\n### New\n\n- Added Escape Scan to check apps and tweaks for sandbox escape code, manually or before signing\n- Added review for flagged apps in batches and auto sign, without stopping the queue\n- Added an Escape Scan allow list that matches files by contents, so same-named fakes are still caught\n- Added protection against the hotd0g sandbox escape\n- Added Replace Existing Tweaks to swap tweaks from an earlier sign\n- Added Keep Recent Downloads\n- Added Menu Items to hide optional long-press actions\n- Added install history with redownload, share and certificate details\n- Added Updates First sorting to the Library\n- Added search to Activity Logs\n\n### Improvements\n\n- Improved Block Sandbox Escape against stolen tokens, hard links, clones and inode lookups\n- Improved in-app notifications with a cleaner look and a countdown ring\n\n### Fixes\n\n- Fixed re-signing adding a second copy of the sandbox escape guard and file picker fix\n- Fixed the download overlay title wrapping onto two lines\n- Fixed Activity Logs closing right after opening\n- Fixed LocalDevVPN auto-connect on newer versions\n- Fixed LocalDevVPN opening Feather instead of RyukSign\n- Fixed a freeze when deleting other versions after a batch install\n- Fixed a double spinner when signing and Show Logs not opening\n\n\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.4.0...v4.5.0\n\n<sub>Built 2026-12-15 from [`f6f94b5`](https://github.com/faroukbmiled/RyukSign/commit/f6f94b5b80af0bb6c1d8effcd0144235e2185296)</sub>",
-          "downloadURL": "https://gh-proxy.com/https://github.com/faroukbmiled/RyukSign/releases/download/v4.5.0/RyukSign.ipa",
-          "size": 22798634,
+          "version": "4.8.0",
+          "date": "2026-12-24T22:45:37Z",
+          "localizedDescription": "## What's new in 4.8.0\n\n### New\n\n- Added a Files tab to browse, edit, zip and extract, with a hex editor, based on work by @shajon-dev in [#45](https://github.com/faroukbmiled/RyukSign/pull/45) (enable in Settings › Tab Bar)\n- Added a Downloads tab with live progress, search and history (enable in Settings › Tab Bar)\n- Added a built-in VPN for IDevice installs, for certificates with VPN support\n- Added IDevice installs without a VPN over Wi-Fi or Personal Hotspot (iOS 17.4 and later)\n- Added Use Server on Mobile Data, so IDevice installs work away from Wi-Fi\n- Added widgets for your certificate, updates, downloads and VPN, plus Home Screen shortcuts and a Control Center switch (iOS 18 and later)\n- Added signing and installing progress to the Live Activity and Dynamic Island\n- Added Offload to free an app's space and keep it in your Library\n- Added favorite apps, hidden apps, source groups and a grid layout to Sources\n- Added room for six tabs, a Floating Tab, and options to hide tab names or shrink the bar while scrolling\n- Added Remove Extensions to sign without widgets, share sheets, notifications or Watch apps\n- Added Make a Separate Copy to install an app next to the original\n- Added using icons from other apps in your Library while signing\n- Added importing apps packed in a zip, and zstd compressed .deb tweaks\n- Added the full app menu to Updates, and choosing a source from the app page\n- Added a Confirmations page to choose what asks first\n- Added switches for background notifications, and NEW tags on new settings\n- Added a new app icon with more versions, and a teal theme color\n\n### Improvements\n\n- Redesigned Web Manager for phones and computers, with signing, installing, files and repositories\n- Redesigned the download button, Live Activity and Dynamic Island, with size and Off options\n- Redesigned Tweaks with folder tiles and clear injection status\n- Redesigned RyukSign updates with step by step progress and Cancel\n- Redesigned in-app notifications with color, shape, size and icon options\n- Improved Update All and auto sign to install in the background, and ask again if you missed the install prompt\n- Improved auto sign to keep apps flagged by Escape Scan for review instead of failing them\n- Improved Escape Scan to flag far fewer normal apps and catch more hidden tricks, including blobswap\n- Improved Block Sandbox Escape against blobswap, hotd0g and worse_query\n- Improved IDevice installs with smoother progress and less memory use, without freezing on large apps\n- Improved Web Manager security, and it now pauses when unused\n- Improved Sources with a slimmer header, an option to keep Updates on top, and tapping the tab to scroll up\n- Improved speed with large sources, large Storage folders and while downloads run\n- Improved Installation settings to only show what your setup needs\n- Improved replaced app icons on newer iPhones and iPad Pro\n- Improved failed downloads to show what the server answered\n\n### Fixes\n\n- Fixed crashes when turning a tab back on, after signing or importing, and during long downloads\n- Fixed apps signed with Block Sandbox Escape crashing at launch on older iOS versions\n- Fixed Fully Local installs failing on some iOS 16 devices, and Semi Local dropping plus signs from app names\n- Fixed very large apps failing to import after 5 minutes\n- Fixed paused downloads resuming on their own, and Import from URL keeping the last address\n- Fixed Merge Entitlements giving extensions the main app's identifier\n- Fixed Escape Scan flagging stock apps that mention the container manager, thanks to @gavinnolan in [#47](https://github.com/faroukbmiled/RyukSign/pull/47)\n- Fixed archives being able to write outside their folder\n- Fixed Web Manager showing the wrong address on some networks and on Personal Hotspot\n- Fixed Settings closing when a tab is turned on or off\n- Fixed the search bar jumping in Sources, and Library search showing the import screen when nothing matches\n\n\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.5.0...v4.8.0\n\n<sub>Built 2026-12-24 from [`f81c5e1`](https://github.com/faroukbmiled/RyukSign/commit/f81c5e16f7ec25295fa486f74ceb58804fe3793d)</sub>",
+          "downloadURL": "https://gh-proxy.com/https://github.com/faroukbmiled/RyukSign/releases/download/v4.8.0/RyukSign.ipa",
+          "size": 55602180,
           "minOSVersion": "16.0"
         }
       ]
@@ -3662,6 +3662,61 @@
   ],
   "news": [
     {
+      "appID": "com.thm.orcaios",
+      "title": "Orca 0.2.0 · 25 Dec 2026",
+      "identifier": "Orca-release-v0.2.0",
+      "caption": "Orca 0.2.0 is available.",
+      "date": "2026-12-25T04:51:23Z",
+      "tintColor": "#151619",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Orca/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/huami1314/orca-ios/releases/tag/v0.2.0"
+    },
+    {
+      "appID": "org.zhaohe.MiniWatts",
+      "title": "MiniWatts 1.8.0 · 25 Dec 2026",
+      "identifier": "MiniWatts-release-v1.8.0",
+      "caption": "MiniWatts 1.8.0 is available.",
+      "date": "2026-12-25T03:29:55Z",
+      "tintColor": "#80F070",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MiniWatts/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.8.0"
+    },
+    {
+      "appID": "wiki.qaq.GhostRemote",
+      "title": "Ghost Remote 1.7.5 · 25 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.7.5-468",
+      "caption": "Ghost Remote 1.7.5 is available.",
+      "date": "2026-12-25T02:08:23Z",
+      "tintColor": "#009051",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.5-468"
+    },
+    {
+      "appID": "com.willfaust.madeora",
+      "title": "Madeira 0.3.6 · 24 Dec 2026",
+      "identifier": "Madeira-release-v0.3.6",
+      "caption": "Madeira 0.3.6 is available.",
+      "date": "2026-12-24T23:35:44Z",
+      "tintColor": "#7B68EE",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Madeira/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/willfaust/Madeira/releases/tag/v0.3.6"
+    },
+    {
+      "appID": "ryuk2.anoxclan.com",
+      "title": "RyukSign 4.8.0 · 24 Dec 2026",
+      "identifier": "RyukSign-release-v4.8.0",
+      "caption": "RyukSign 4.8.0 is available.",
+      "date": "2026-12-24T22:45:37Z",
+      "tintColor": "#7080F0",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.8.0"
+    },
+    {
       "appID": "com.christianselig.Apollo",
       "title": "Apollo for Reddit 4.3.0 · 24 Dec 2026",
       "identifier": "Apollo for Reddit-release-v1.15.11_4.3.0",
@@ -3682,17 +3737,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
       "notify": true,
       "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.0"
-    },
-    {
-      "appID": "com.willfaust.madeora",
-      "title": "Madeira 0.3.4 · 24 Dec 2026",
-      "identifier": "Madeira-release-v0.3.4",
-      "caption": "Madeira 0.3.4 is available.",
-      "date": "2026-12-24T16:41:45Z",
-      "tintColor": "#7B68EE",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Madeira/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/willfaust/Madeira/releases/tag/v0.3.4"
     },
     {
       "appID": "com.duke486.pixez.ipad",
@@ -3781,17 +3825,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DSMgr/images/news.webp",
       "notify": true,
       "url": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.8"
-    },
-    {
-      "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.7.4 · 24 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.4-467",
-      "caption": "Ghost Remote 1.7.4 is available.",
-      "date": "2026-12-24T10:43:09Z",
-      "tintColor": "#009051",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.4-467"
     },
     {
       "appID": "com.pxx917144686.App",
@@ -4410,17 +4443,6 @@
       "url": "https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.1.0"
     },
     {
-      "appID": "ryuk2.anoxclan.com",
-      "title": "RyukSign 4.5.0 · 15 Dec 2026",
-      "identifier": "RyukSign-release-v4.5.0",
-      "caption": "RyukSign 4.5.0 is available.",
-      "date": "2026-12-15T21:48:57Z",
-      "tintColor": "#7080F0",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.5.0"
-    },
-    {
       "appID": "com.linkpass888.airbeep",
       "title": "AirBeep 3.0.8 · 15 Dec 2026",
       "identifier": "AirBeep-release-v3.0.8",
@@ -4542,17 +4564,6 @@
       "url": "https://github.com/claration/feather/releases/tag/v2.10.1"
     },
     {
-      "appID": "com.thm.orcaios",
-      "title": "Orca 0.1.10 · 08 Dec 2026",
-      "identifier": "Orca-release-v0.1.10",
-      "caption": "Orca 0.1.10 is available.",
-      "date": "2026-12-08T17:12:32Z",
-      "tintColor": "#151619",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Orca/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/huami1314/orca-ios/releases/tag/v0.1.10"
-    },
-    {
       "appID": "com.dddevid.musly",
       "title": "Musly 2.1.0 · 08 Dec 2026",
       "identifier": "Musly-release-v2.1.0",
@@ -4584,17 +4595,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Spotube/images/news.webp",
       "notify": true,
       "url": "https://github.com/team-spotube/spotube/releases/tag/v6.2.0"
-    },
-    {
-      "appID": "org.zhaohe.MiniWatts",
-      "title": "MiniWatts 1.7.1 · 06 Dec 2026",
-      "identifier": "MiniWatts-release-v1.7.1",
-      "caption": "MiniWatts 1.7.1 is available.",
-      "date": "2026-12-06T05:02:49Z",
-      "tintColor": "#80F070",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MiniWatts/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.7.1"
     },
     {
       "appID": "com.research.metricmeasurement-poc",
