@@ -1251,11 +1251,11 @@
       "versions": [
         {
           "version": "1.7.5",
-          "buildVersion": "468",
-          "date": "2026-12-25T02:08:23Z",
-          "localizedDescription": "iGhostVT 1.7.5-468 has a new interface on iPhone and iPad, built on the system's own lists, bars and menus; the Mac app keeps the interface it has. It connects to devices on any 1.7 release.\n\n- Swiping a tab in the sidebar felt loose and could stop halfway. The rows are a system list now: swipe left to close a tab, or right to lock it against input and unlock it again.\n- The line between the sidebar and the terminal could not be dragged by finger on an unfolded iPhone Duo. It now follows the finger from the first point, on every device that shows the sidebar beside the terminal.\n- On iPhone Duo in landscape, the strip on the right was left empty while the top bar took a row from the terminal. The tabs, + and ⋯ now stand in that strip, and the terminal gets the row.\n- On iPhone, showing the sidebar or the keyboard resized the terminal several times on the way. It now changes size once, so full-screen programs redraw once.\n- The key bar covered the last rows of the terminal after the device was turned, and in small iPad windows. The terminal now stays above it.\n- With a hardware keyboard, closing or switching a tab could leave the next terminal without the keyboard, or make the key bar jump. The next terminal now has the keyboard at once.\n- After Cancel in an alert, a keyboard that had been dismissed came up again. It now stays down.\n- A closed tab leaves while its question fades instead of after it.\n- In Arabic and other right-to-left languages, terminal text on a card in the tab overview is on the left, as in the terminal, and the preview of the accessory keys starts at its first key.\n- A short swipe in the terminal was sometimes lost, a long press in some programs offered a link that was not there, and a tap after a ⌘ shortcut did not always dismiss the keyboard. These fixes come with `libghostty-spm` `2.2.2026122402`.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.5-468-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.5-468.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.5-468/GhostRemote-1.7.5-468.ipa",
-          "size": 7195514,
+          "buildVersion": "470",
+          "date": "2026-12-25T05:24:09Z",
+          "localizedDescription": "iGhostVT 1.7.5-470 puts iPhone Duo's status bar and tabs back on top and asks its questions in the system's own alerts; it connects to devices on any 1.7 release.\n\n- Unfolded, iPhone Duo stood the status bar on end at the right, and the buttons below it ended up under the battery and the signal, where they could not be pressed. The status bar is at the top now, the tabs and buttons share its row as in Safari, and the terminal has the full width and about three more lines.\n- Closing a tab, a program asking for the clipboard, forgetting a device and updating were asked on a card the app drew itself. They are system alerts now: Return presses the default button, Escape cancels, and a button that ends a session is red.\n- The question about closing a tab stayed up after the tab had ended on its own. It now leaves with the tab, and a clipboard request that was still waiting is denied.\n- After an update on a Mac the window came up empty, though its terminals were still running, and it did so at every launch until they had ended. They come back into the window now. On an earlier build, File ▸ New Window (⇧⌘N) brings them back until the next launch.\n- A paired device that had just been found could take half a minute to list its terminals. It is asked at once now.\n- Before iOS 27, dismissing the keyboard resized the terminal twice. It now changes size once.\n- Ghost Remote now carries only what it needs to connect to other devices. Its messages about updating a Mac, about a device or a relay on another version, and about a relay file no longer name iGhostVT, in every language; a shared log is called `GhostRemote-….log`. It pairs with the same devices as before.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.5-470-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.5-470.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.5-470/GhostRemote-1.7.5-470.ipa",
+          "size": 7080436,
           "minOSVersion": "15.0"
         }
       ]
@@ -1932,6 +1932,32 @@
       ]
     },
     {
+      "name": "Luma Music",
+      "bundleIdentifier": "com.kyumin.Music.Luma",
+      "developerName": "Kyumin",
+      "subtitle": "Your music, beautifully",
+      "localizedDescription": "Luma Music is a native, open-source player for your own Navidrome, OpenSubsonic, or supported Jellyfin library. It pairs word-timed lyrics and reactive artwork with gapless playback, AirPlay 2, and offline downloads.",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Luma-Music/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Luma-Music/images/album-page-hopeless-romantic.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Luma-Music/images/lock-screen-childhood.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Luma-Music/images/lyrics-translation.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Luma-Music/images/now-playing.webp"
+      ],
+      "tintColor": "#007AFF",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.0",
+          "date": "2026-12-18T17:32:23Z",
+          "localizedDescription": "# Luma Music 1.0 RC4 — Preview\n\n**Fourth release candidate · iPhone and iPad IPA preview**\n\n*Your music. The experience it deserves.*\n\nRC4 brings album covers to the lock screen sooner, adds an Apple Watch companion app to the source, replaces the last AGPL-licensed lyric code with new code written from scratch, and keeps request URLs out of the public log. It also collects the player, Replay, widget, sharing and reliability work done since the RC4 source snapshot that is on `main`.\n\n> **Release status:** Public pre-release, published December 18, 2026. RC4 is the current public release candidate (build 261227, as listed in the distribution source) and the one we intend to be the last before 1.0.\n\n## Download and installation\n\nDownload the [RC4 IPA](https://github.com/GimGyumin/Luma-Music/releases/download/v1.0.0-rc4/Luma-1.0-RC4.ipa) from the [published release](https://github.com/GimGyumin/Luma-Music/releases/tag/v1.0.0-rc4), or install using the [official AltStore / SideStore source](../../README.md#install). Use a compatible sideloading method, then connect to your own music server.\n\nThis is a **pre-release**, not stable 1.0. There is currently no App Store or TestFlight distribution.\n\n**The Apple Watch app is not in this IPA.** Sideloading tools cannot sign a watch app, so the IPA leaves it out. The watch app is part of the source and builds with Xcode.\n\n## What's new in RC4\n\n### Seamless transitions with AutoMix and Gapless\n\nBeat and rhythm analysis power **AutoMix**, blending one track smoothly into the next alongside refined **Crossfade**, true **Gapless** playback, and **ReplayGain** volume leveling.\n\n### A calmer Home, Radio, and all-new Replay\n\nHome introduces Top Picks featuring your favorites, new music, a personal station, and the latest release, alongside dedicated **Radio** and **Search & Discover** views. **Replay** brings year and month views, rankings, milestones, custom cover art, and generated playlists.\n\n### A refined player and clean-room lyrics\n\nThe player debuts a Metal-powered **Luma Flow** backdrop, motion artwork support, and a floating mini player on iOS 18, while album and artist pages adapt naturally across iPhone, iPad, and expanded layouts. Synchronized lyric motion, translation, and pronunciation have been rewritten from scratch with all AGPL-licensed code removed.\n\n### Lock screen covers that appear sooner\n\nWhen a song starts, Luma shows a fast preview cover right away and seamlessly swaps in full-resolution artwork—reusing covers already cached in your library and recovering faster after Siri launches.\n\n### Redesigned widgets and Quick Connect\n\nHome Screen widgets have been redesigned with more reliable background updates, and **Quick Connect** now includes a Live Activity for effortless server sign-in.\n\n### Smarter playlists, credits, and sharing\n\nNatural-language **Playlist Curation**, **MusicBrainz** track credits, and Luma’s own **Share** pages—complete with Navidrome quality and download options—make it easier to explore and share your music.\n\n### An Apple Watch companion app\n\nBrowse your library, control what plays on iPhone, stream directly from your server, or listen to downloaded songs offline with Digital Crown volume control. Standalone playback has been verified in the watch simulator and installed on a real watch, with longer real-world testing still ahead. *(Excluded from the sideload IPA due to signing limits; included in the source for Xcode builds.)*\n\n### iPhone Duo support\n\nOn iPhone Duo, Luma uses the inner display when the phone is unfolded. Album and playlist pages split into a cover column and a track column. The full player puts the cover beside the controls, and opens lyrics or the queue on the other side of the fold. Home rows reflow into two columns.\n\nLuma responds to the space the system gives it. It does not check the device model or the fold position. The layouts need iOS 27.1 or later. On earlier versions, and on other iPhones, Luma keeps its existing layouts.\n\nThe layouts are built with the iOS 27.1 SDK, but they have not been checked on a Duo yet.\n\n### Privacy and everyday reliability\n\nPublic logs no longer carry request URLs containing credentials, song titles, or server names, and Apple artwork lookup remains **off by default**. Playback recovers cleanly across network changes, AirPlay sends audio without taking over Mac receivers, and fast-start remuxing keeps offline downloads responsive.\n\n## More improvements\n\n<details>\n<summary>View detailed changes</summary>\n\n- **Fixes:** the Replay card in New Music showed English counts in Korean; a cancelled library page load showed the error view; the long-press \"add to playlist\" sheet could open empty; the add-music confirm button; Sign Out opened Help in the account sheet; the lyrics screen opens with pronunciation hidden.\n- **Library:** pin, favorite and download menus are shared across detail pages; Home tiles, Songs, Downloaded, search history and Storage were rewritten.\n- **Playback internals:** `PlayerService` was split into `CrossfadePrefetcher`, `PlaybackSessionStore`, `NowPlayingPusher` and `AudioRouteCoordinator`. The audio engine package gained a rendered gapless and crossfade path with tests.\n- **Build:** the build number shown in About now comes from `CURRENT_PROJECT_VERSION`.\n- **Testing:** unit tests are grouped by behaviour in domain folders, with a separate device tier. About 2,170 test cases are declared, up from about 1,620 on `main`.\n- **Platforms:** leftover macOS code was removed; the project is iPhone and iPad only. A separate Luma-Mac project is planned.\n- **Size of the change:** against the code on `main`, the app target changed by about 90,000 added and 61,000 removed lines, mostly from moving files into domain folders and rewriting Cassette-era code; the watch app adds about 5,400 lines.\n\n</details>\n\n## Platform status\n\n| Platform | Availability |\n| --- | --- |\n| iPhone | Public RC4 IPA preview · iOS 18.6 or later |\n| iPad | Public RC4 IPA preview · iPadOS 18.6 or later |\n| iPhone Duo inner display | iOS 27.1 or later · layouts not yet checked on a Duo |\n| Apple Watch | In the source, built with Xcode; not in the sideload IPA |\n| macOS | Separate Luma-Mac project planned for 2027; not included in the iOS IPA |\n\n## Important notes\n\n- A compatible personal Navidrome, OpenSubsonic, or supported Jellyfin server is required; Luma does not provide a music catalog.\n- Lyric timing, pronunciation, translation, artwork effects, and lossless audio depend on the source, device, and enabled integrations.\n- iPhone Duo layouts are built but unverified on a device. Report any issue with folding, unfolding, or the outer display.\n- RC4 is a pre-release. Unit tests last ran in full on December 15 (2,073 passed, 54 skipped); the watch pages and the lock screen change were compiled for a device but their tests were not run. Real-device checks of gapless albums, crossfade, wireless routes, phone calls, Siri, AirPods removal, session restore and iPad layouts are still open.\n- Public distribution of the combined application must comply with the applicable **MPL-2.0** and other third-party license obligations, including any corresponding-source requirements.\n\nFor installation details and current project status, see the [README](https://github.com/GimGyumin/Luma-Music).\n\nReport issues in [GitHub Issues](https://github.com/GimGyumin/Luma-Music/issues).\n\n## Credits and licensing\n\nRC4 drops the AGPL-3.0 AMLL port. The lyric background keeps some layout numbers from **Lyricify Backgrounds (Apache-2.0)**, and pronunciation uses **CMUdict (BSD-style 2-clause terms)**. Their original notices and license texts are documented in [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md). These licenses are separate from the Cassette MPL-2.0 obligations.\n\nLuma Music is developed from the **Cassette** project. See [LICENSE](https://github.com/GimGyumin/Luma-Music/blob/main/LICENSE), [NOTICE](https://github.com/GimGyumin/Luma-Music/blob/main/NOTICE), [IMPLEMENTATION-PROVENANCE.md](https://github.com/GimGyumin/Luma-Music/blob/main/IMPLEMENTATION-PROVENANCE.md) and [THIRD_PARTY_NOTICES.md](https://github.com/GimGyumin/Luma-Music/blob/main/THIRD_PARTY_NOTICES.md).",
+          "downloadURL": "https://gh-proxy.com/https://github.com/GimGyumin/Luma-Music/releases/download/v1.0.0-rc4/Luma-1.0-RC4.ipa",
+          "size": 16043440,
+          "minOSVersion": "18.6"
+        }
+      ]
+    },
+    {
       "name": "Madeira",
       "bundleIdentifier": "com.willfaust.madeora",
       "developerName": "Will Faust",
@@ -2256,11 +2282,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.15",
-          "date": "2026-12-24T14:20:15Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.15-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.15-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **抖音：视频相关词搜索、关键词屏蔽、发布日期与登录稳定** 手机、平板与 iOS 从抖音视频点搜索支持关联当前视频热词与话题一键搜（#1491）；全端统一抖音关键词屏蔽（#1479）；视频展示发布日期与 IP 属地（#1467）；观看历史按真实时间混排视频与直播；写入操作等待签名脚本就绪避免未签名请求令登录失效（#1455），区分风控空响应与翻到底修复作者主页作品不全（#1459），Android/TV 清理重复「抖音账号」占位条目（#1474）。\n- **Android 手机与 TV 播放、弹幕、小红书与直播** Android 手机小红书视频笔记直进抖音式上下滑播放器、图文笔记内联展开评论（#1484）；Android 直播间固定单击切换控制栏、双击暂停（#1489）；B 站图文动态底部固定评论栏与 iOS 评论目标修复（#1134），B 站合集自动定位当前集（#1476）。Android TV 在系统拒绝音频焦点时仍可正常起播（#1490），抖音直播弹幕侧栏始终自动滚动显示最新弹幕（#1398），MyTV/TVBox 多源影片展示「片源」切换与播内跨源换线（#1411）；手机与 TV 聚合直播新增虎牙、斗鱼、Twitch 热门频道及 TV 端 Twitch 关注/搜索（#1494）。\n- **跨端本地书籍导入阅读与听书、懂片帝与加密封面** Android 手机/平板/TV 与 iOS 番茄书架均支持导入本地 **TXT / EPUB** 书籍并使用系统语音听书（含自动续章、语速与定时，#1478）。跨端共享内核同步支持插件 `poster_transform` AES-CBC 加密封面解密（#1487），懂片帝修复海外代理不可达时回退系统代理并支持首页完整翻页。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.15-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
-          "downloadURL": "https://gh-proxy.com/https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.15/mydouyin-ios-0.4.15-unsigned.ipa",
-          "size": 18209190,
+          "version": "0.4.16",
+          "date": "2026-12-25T05:17:52Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.16-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.16-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **聚合直播多屏换台、iOS 直播多窗与顶栏自定义排序** Android 手机/平板多屏同看（`1+2` / `2×2`）选台改为替换当前红框出声窗格并支持同台互换；**iOS 放开任意房间数开启直播多窗口**并补齐频道列表切换当前出声窗格；内核直播并发上限提至 5（#1508）。Android 手机端新增「设置 → 平台与账号 → 顶栏标签排序与显隐」，支持全平台自定义顶栏顺序与单开关隐藏（保底保留 1 项，#1494）。\n- **MyTV 多源批量导入、B 站历史、懂片帝与小红书** Android 手机/平板 MyTV 支持多行粘贴多仓配置及导入本地 `.json` / `.txt`（含 GBK）文件批量添加订阅源（#1514）。片库同步展示 B 站账号官方观看历史并修复下拉刷新不回弹（#1515）；懂片帝切换画质与线路即时生效并提示状态（#1516）；iOS 小红书首页支持缩放与列数联动（#1450），并修复 9 个 iOS 15 缺失的系统图标（#1533）。\n- **抖音推荐去重、自动隐藏控制栏、红果状态与 TV 升级** 手机与 Android TV 抖音推荐跨重启持续去重已看视频（#1521），手动选定清晰度优先最高码率档（#1313），私信免打扰会话不再计入未读红点（#1525）；修复 Android 手机登录后抖音竖屏控制栏 2.5 秒不自动隐藏（#1522）。手机端统一不同播放页弹幕大小并同步红果隐藏进度条（#1500）；红果同步显示「已看完 · 重温第 N 集」与「已看完 · 新季已预约」（#1518 #1519）。Android TV 更新失败展示具体 APK、状态码与系统原因，并避免在 32 位进程安装 64 位包（#1200）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.16-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
+          "downloadURL": "https://gh-proxy.com/https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.16/mydouyin-ios-0.4.16-unsigned.ipa",
+          "size": 18361483,
           "minOSVersion": "17.0"
         }
       ]
@@ -3624,12 +3650,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.1.27",
-          "buildVersion": "42",
-          "date": "2026-12-24T04:54:57Z",
-          "localizedDescription": "小浣熊阅读 0.1.27（构建 42），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 修复「文件」中部分 `.legadobackup` 备份变灰无法选择的问题。选错文件时提示重新选择，合并前仍需校验和预览。\n- 自动备份可选 WebDAV 或 iCloud Drive 文件夹。支持在备份和恢复时分别选择是否带上阅读排版、页眉页脚、配色和自定义背景；修复 iCloud 未下载占位文件被遗漏或覆盖单本进度、自动文件夹无法更换，以及日间外观恢复到夜间设备残留夜间状态的问题。\n- 修复回翻跨章时闪出章首、快速连续跨章翻页偶发错位及预览正文重新断行的问题。连续翻页最高加速到两倍，停顿或换方向后恢复常速。\n- 书架「更多」新增「显示未读章节数」，适用于宫格、列表和紧凑列表，并修复部分书籍章节数未回填及跨源同名书加入无提示的问题。\n- 修复听书暂停后切换段落导致休眠定时冻结、插图小说误判漫画模式、目录变更后划线丢失、有声书未跳过独立字幕章节，以及书源 Cookie 持久化、规则回退与模板解析、本地书容器路径恢复、RSS / TXT 目录规则、深链导入和 iOS 15 输入框/菜单兼容等问题。\n\n换机时可在备份和恢复页面分别勾选阅读外观。含外观的备份需要使用 0.1.27 或更高版本恢复。要通过 iCloud Drive 同步，请在各设备选择同一个 iCloud Drive 私人文件夹。选择「我的 iPhone」或「我的 iPad」只会保存在本机。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。已完成核心与模拟器回归，尚未验证真机安装和 iCloud 多设备同步。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Aminark/legado-ios/releases/download/v0.1.27/legado-ios-v0.1.27-build42-unsigned.ipa",
-          "size": 32342148,
+          "version": "0.1.28",
+          "buildVersion": "43",
+          "date": "2026-12-25T06:28:01Z",
+          "localizedDescription": "小浣熊阅读 0.1.28（构建 43），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 新增 AI 一键净化与正文改写：在「我的 → 其他设置 → AI 助手设置」可配置 OpenAI、DeepSeek、SiliconFlow、OpenRouter、Ollama 或自定义兼容接口（API Key 存于系统钥匙串）。阅读页支持对当前章或选段自动生成替换正则（经本地实时试跑与高删减比例校验后再保存），以及按段流式润色、纠错或去乱码改写；改写结果支持逐段勾选应用并保留原文备份，随时可一键恢复原文。\n- 新增本地 CBZ / ZIP 漫画包导入：基于按需流式读取压缩包内图片，无需整包解压，自动过滤系统隐藏文件并按自然序整理多级子目录章节，支持解析 `ComicInfo.xml` 元数据、自动提取封面缩略图、离线 LRU 缓存与本机书库备份。批量选择多个漫画包时支持逐本导入或合并为单本多卷漫画，同时支持从其他应用分享导入。\n- 新增内置 MCP 服务与扩展局域网 Web API：在「我的 → 其他设置 → MCP 与局域网服务」一键启动本地 HTTP 服务，提供标准 MCP Streamable HTTP 端点（`POST /mcp`，开放书架、目录、正文、笔记、统计、全文搜索、书源管理与调试等工具和资源）、Legado 兼容 Web API 与扩展 REST API，以及零外部依赖的浏览器端传书/调试工作台。默认仅开启只读权限，写操作需显式授权并受 Bearer Token 保护，内置实时审计日志。\n\n使用 AI 净化与改写需自行配置接口与密钥，相关正文片段仅在主动触发时发送至所配置的接口。开启局域网 MCP 与 Web 服务时系统会请求本地网络权限，仅在局域网内按需启用；如需允许写操作请在设置页手动授权并妥善保管访问令牌。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。已完成 906 项核心与模型测试及 iOS 15 模拟器构建回归，尚未验证真机安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Aminark/legado-ios/releases/download/v0.1.28/legado-ios-v0.1.28-build43-unsigned.ipa",
+          "size": 33189162,
           "minOSVersion": "15.0"
         }
       ]
@@ -3662,6 +3688,39 @@
   ],
   "news": [
     {
+      "appID": "com.epiboly.legado",
+      "title": "小浣熊阅读 0.1.28 · 25 Dec 2026",
+      "identifier": "小浣熊阅读-release-v0.1.28",
+      "caption": "小浣熊阅读 0.1.28 is available.",
+      "date": "2026-12-25T06:28:01Z",
+      "tintColor": "#315C50",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.28"
+    },
+    {
+      "appID": "wiki.qaq.GhostRemote",
+      "title": "Ghost Remote 1.7.5 · 25 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.7.5-470",
+      "caption": "Ghost Remote 1.7.5 is available.",
+      "date": "2026-12-25T05:24:09Z",
+      "tintColor": "#009051",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.5-470"
+    },
+    {
+      "appID": "dev.margbug.mydouyin.ios",
+      "title": "MyDouyin 0.4.16 · 25 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.16",
+      "caption": "MyDouyin 0.4.16 is available.",
+      "date": "2026-12-25T05:17:52Z",
+      "tintColor": "#25F4EE",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.16"
+    },
+    {
       "appID": "com.thm.orcaios",
       "title": "Orca 0.2.0 · 25 Dec 2026",
       "identifier": "Orca-release-v0.2.0",
@@ -3682,17 +3741,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MiniWatts/images/news.webp",
       "notify": true,
       "url": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.8.0"
-    },
-    {
-      "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.7.5 · 25 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.5-468",
-      "caption": "Ghost Remote 1.7.5 is available.",
-      "date": "2026-12-25T02:08:23Z",
-      "tintColor": "#009051",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.5-468"
     },
     {
       "appID": "com.willfaust.madeora",
@@ -3781,17 +3829,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Getipa/images/news.webp",
       "notify": true,
       "url": "https://github.com/sngxpro3/Getipa/releases/tag/v1.5.9"
-    },
-    {
-      "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.15 · 24 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.15",
-      "caption": "MyDouyin 0.4.15 is available.",
-      "date": "2026-12-24T14:20:15Z",
-      "tintColor": "#25F4EE",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.15"
     },
     {
       "appID": "cz.kolbi.wqfiles",
@@ -3891,17 +3928,6 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PiliNara/images/news.webp",
       "notify": true,
       "url": "https://github.com/Starfallan/PiliNara/releases/tag/2.2.2"
-    },
-    {
-      "appID": "com.epiboly.legado",
-      "title": "小浣熊阅读 0.1.27 · 24 Dec 2026",
-      "identifier": "小浣熊阅读-release-v0.1.27",
-      "caption": "小浣熊阅读 0.1.27 is available.",
-      "date": "2026-12-24T04:54:57Z",
-      "tintColor": "#315C50",
-      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.27"
     },
     {
       "appID": "com.nusanx.studio",
@@ -4276,6 +4302,17 @@
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Pikapika/images/news.webp",
       "notify": true,
       "url": "https://github.com/ComicSparks/pikapika/releases/tag/v1.8.32"
+    },
+    {
+      "appID": "com.kyumin.Music.Luma",
+      "title": "Luma Music 1.0 · 18 Dec 2026",
+      "identifier": "Luma Music-release-v1.0.0-rc4",
+      "caption": "Luma Music 1.0 is available.",
+      "date": "2026-12-18T17:32:23Z",
+      "tintColor": "#007AFF",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Luma-Music/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/GimGyumin/Luma-Music/releases/tag/v1.0.0-rc4"
     },
     {
       "appID": "com.kdt.livecontainer",

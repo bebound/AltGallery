@@ -22,11 +22,11 @@
       "versions": [
         {
           "version": "1.7.5",
-          "buildVersion": "468",
-          "date": "2026-12-25T02:08:23Z",
-          "localizedDescription": "iGhostVT 1.7.5-468 has a new interface on iPhone and iPad, built on the system's own lists, bars and menus; the Mac app keeps the interface it has. It connects to devices on any 1.7 release.\n\n- Swiping a tab in the sidebar felt loose and could stop halfway. The rows are a system list now: swipe left to close a tab, or right to lock it against input and unlock it again.\n- The line between the sidebar and the terminal could not be dragged by finger on an unfolded iPhone Duo. It now follows the finger from the first point, on every device that shows the sidebar beside the terminal.\n- On iPhone Duo in landscape, the strip on the right was left empty while the top bar took a row from the terminal. The tabs, + and ⋯ now stand in that strip, and the terminal gets the row.\n- On iPhone, showing the sidebar or the keyboard resized the terminal several times on the way. It now changes size once, so full-screen programs redraw once.\n- The key bar covered the last rows of the terminal after the device was turned, and in small iPad windows. The terminal now stays above it.\n- With a hardware keyboard, closing or switching a tab could leave the next terminal without the keyboard, or make the key bar jump. The next terminal now has the keyboard at once.\n- After Cancel in an alert, a keyboard that had been dismissed came up again. It now stays down.\n- A closed tab leaves while its question fades instead of after it.\n- In Arabic and other right-to-left languages, terminal text on a card in the tab overview is on the left, as in the terminal, and the preview of the accessory keys starts at its first key.\n- A short swipe in the terminal was sometimes lost, a long press in some programs offered a link that was not there, and a tap after a ⌘ shortcut did not always dismiss the keyboard. These fixes come with `libghostty-spm` `2.2.2026122402`.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.5-468-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.5-468.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.5-468/GhostRemote-1.7.5-468.ipa",
-          "size": 7195514,
+          "buildVersion": "470",
+          "date": "2026-12-25T05:24:09Z",
+          "localizedDescription": "iGhostVT 1.7.5-470 puts iPhone Duo's status bar and tabs back on top and asks its questions in the system's own alerts; it connects to devices on any 1.7 release.\n\n- Unfolded, iPhone Duo stood the status bar on end at the right, and the buttons below it ended up under the battery and the signal, where they could not be pressed. The status bar is at the top now, the tabs and buttons share its row as in Safari, and the terminal has the full width and about three more lines.\n- Closing a tab, a program asking for the clipboard, forgetting a device and updating were asked on a card the app drew itself. They are system alerts now: Return presses the default button, Escape cancels, and a button that ends a session is red.\n- The question about closing a tab stayed up after the tab had ended on its own. It now leaves with the tab, and a clipboard request that was still waiting is denied.\n- After an update on a Mac the window came up empty, though its terminals were still running, and it did so at every launch until they had ended. They come back into the window now. On an earlier build, File ▸ New Window (⇧⌘N) brings them back until the next launch.\n- A paired device that had just been found could take half a minute to list its terminals. It is asked at once now.\n- Before iOS 27, dismissing the keyboard resized the terminal twice. It now changes size once.\n- Ghost Remote now carries only what it needs to connect to other devices. Its messages about updating a Mac, about a device or a relay on another version, and about a relay file no longer name iGhostVT, in every language; a shared log is called `GhostRemote-….log`. It pairs with the same devices as before.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.5-470-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.5-470.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.5-470/GhostRemote-1.7.5-470.ipa",
+          "size": 7080436,
           "minOSVersion": "15.0"
         }
       ]
@@ -36,13 +36,13 @@
     {
       "appID": "wiki.qaq.GhostRemote",
       "title": "Ghost Remote 1.7.5 · 25 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.5-468",
+      "identifier": "Ghost Remote-release-v1.7.5-470",
       "caption": "Ghost Remote 1.7.5 is available.",
-      "date": "2026-12-25T02:08:23Z",
+      "date": "2026-12-25T05:24:09Z",
       "tintColor": "#009051",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
       "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.5-468"
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.5-470"
     }
   ]
 }

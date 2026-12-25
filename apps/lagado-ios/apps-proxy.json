@@ -22,12 +22,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.1.27",
-          "buildVersion": "42",
-          "date": "2026-12-24T04:54:57Z",
-          "localizedDescription": "小浣熊阅读 0.1.27（构建 42），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 修复「文件」中部分 `.legadobackup` 备份变灰无法选择的问题。选错文件时提示重新选择，合并前仍需校验和预览。\n- 自动备份可选 WebDAV 或 iCloud Drive 文件夹。支持在备份和恢复时分别选择是否带上阅读排版、页眉页脚、配色和自定义背景；修复 iCloud 未下载占位文件被遗漏或覆盖单本进度、自动文件夹无法更换，以及日间外观恢复到夜间设备残留夜间状态的问题。\n- 修复回翻跨章时闪出章首、快速连续跨章翻页偶发错位及预览正文重新断行的问题。连续翻页最高加速到两倍，停顿或换方向后恢复常速。\n- 书架「更多」新增「显示未读章节数」，适用于宫格、列表和紧凑列表，并修复部分书籍章节数未回填及跨源同名书加入无提示的问题。\n- 修复听书暂停后切换段落导致休眠定时冻结、插图小说误判漫画模式、目录变更后划线丢失、有声书未跳过独立字幕章节，以及书源 Cookie 持久化、规则回退与模板解析、本地书容器路径恢复、RSS / TXT 目录规则、深链导入和 iOS 15 输入框/菜单兼容等问题。\n\n换机时可在备份和恢复页面分别勾选阅读外观。含外观的备份需要使用 0.1.27 或更高版本恢复。要通过 iCloud Drive 同步，请在各设备选择同一个 iCloud Drive 私人文件夹。选择「我的 iPhone」或「我的 iPad」只会保存在本机。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。已完成核心与模拟器回归，尚未验证真机安装和 iCloud 多设备同步。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Aminark/legado-ios/releases/download/v0.1.27/legado-ios-v0.1.27-build42-unsigned.ipa",
-          "size": 32342148,
+          "version": "0.1.28",
+          "buildVersion": "43",
+          "date": "2026-12-25T06:28:01Z",
+          "localizedDescription": "小浣熊阅读 0.1.28（构建 43），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 新增 AI 一键净化与正文改写：在「我的 → 其他设置 → AI 助手设置」可配置 OpenAI、DeepSeek、SiliconFlow、OpenRouter、Ollama 或自定义兼容接口（API Key 存于系统钥匙串）。阅读页支持对当前章或选段自动生成替换正则（经本地实时试跑与高删减比例校验后再保存），以及按段流式润色、纠错或去乱码改写；改写结果支持逐段勾选应用并保留原文备份，随时可一键恢复原文。\n- 新增本地 CBZ / ZIP 漫画包导入：基于按需流式读取压缩包内图片，无需整包解压，自动过滤系统隐藏文件并按自然序整理多级子目录章节，支持解析 `ComicInfo.xml` 元数据、自动提取封面缩略图、离线 LRU 缓存与本机书库备份。批量选择多个漫画包时支持逐本导入或合并为单本多卷漫画，同时支持从其他应用分享导入。\n- 新增内置 MCP 服务与扩展局域网 Web API：在「我的 → 其他设置 → MCP 与局域网服务」一键启动本地 HTTP 服务，提供标准 MCP Streamable HTTP 端点（`POST /mcp`，开放书架、目录、正文、笔记、统计、全文搜索、书源管理与调试等工具和资源）、Legado 兼容 Web API 与扩展 REST API，以及零外部依赖的浏览器端传书/调试工作台。默认仅开启只读权限，写操作需显式授权并受 Bearer Token 保护，内置实时审计日志。\n\n使用 AI 净化与改写需自行配置接口与密钥，相关正文片段仅在主动触发时发送至所配置的接口。开启局域网 MCP 与 Web 服务时系统会请求本地网络权限，仅在局域网内按需启用；如需允许写操作请在设置页手动授权并妥善保管访问令牌。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。已完成 906 项核心与模型测试及 iOS 15 模拟器构建回归，尚未验证真机安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Aminark/legado-ios/releases/download/v0.1.28/legado-ios-v0.1.28-build43-unsigned.ipa",
+          "size": 33189162,
           "minOSVersion": "15.0"
         }
       ]
@@ -36,14 +36,14 @@
   "news": [
     {
       "appID": "com.epiboly.legado",
-      "title": "小浣熊阅读 0.1.27 · 24 Dec 2026",
-      "identifier": "小浣熊阅读-release-v0.1.27",
-      "caption": "小浣熊阅读 0.1.27 is available.",
-      "date": "2026-12-24T04:54:57Z",
+      "title": "小浣熊阅读 0.1.28 · 25 Dec 2026",
+      "identifier": "小浣熊阅读-release-v0.1.28",
+      "caption": "小浣熊阅读 0.1.28 is available.",
+      "date": "2026-12-25T06:28:01Z",
       "tintColor": "#315C50",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.27"
+      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.28"
     }
   ]
 }
