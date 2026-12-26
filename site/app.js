@@ -20,6 +20,9 @@
 
   // preview.html inlines the full source; the deployed page fetches a compact catalog.
   const EMBEDDED = window.__ALTGALLERY_DATA__ || null;
+  const ICON_CACHE = "altgallery-icons-v1";
+  const ICON_CACHE_LIMIT = 512;
+  const iconRefreshes = new Map();
   const appDetailsInFlight = new Map();
   let catalogSnapshot = "";
 
@@ -240,6 +243,89 @@
   // non-local fallback images still follow the Direct/Mirror setting.
   function assetURL(url) {
     return proxyURL(url);
+  }
+
+  function displayIconBlob(image, blob) {
+    const objectURL = URL.createObjectURL(blob);
+    const release = () => URL.revokeObjectURL(objectURL);
+    image.addEventListener("load", release, { once: true });
+    image.addEventListener("error", release, { once: true });
+    image.src = objectURL;
+  }
+
+  function refreshIcon(url, cache) {
+    const pending = iconRefreshes.get(url);
+    if (pending) return pending;
+
+    const task = fetch(url, { cache: "no-store" }).then(async (response) => {
+      if (!response.ok) throw new Error(url + ": HTTP " + response.status);
+      if (cache) {
+        cache.put(url, response.clone()).then(async () => {
+          const keys = await cache.keys();
+          const excess = keys.length - ICON_CACHE_LIMIT;
+          if (excess > 0) {
+            await Promise.all(keys.slice(0, excess).map((key) => cache.delete(key)));
+          }
+        }).catch(() => {});
+      }
+      return response.blob();
+    }).finally(() => iconRefreshes.delete(url));
+    iconRefreshes.set(url, task);
+    return task;
+  }
+
+  async function loadCachedIcon(image, url) {
+    let cache = null;
+    let hasCachedIcon = false;
+    try {
+      cache = await window.caches.open(ICON_CACHE);
+      const cached = await cache.match(url);
+      if (cached) {
+        displayIconBlob(image, await cached.blob());
+        hasCachedIcon = true;
+      }
+    } catch (error) {
+      // Cache Storage may be unavailable or full; network loading still works.
+    }
+
+    try {
+      displayIconBlob(image, await refreshIcon(url, cache));
+    } catch (error) {
+      if (!hasCachedIcon) image.src = url;
+    }
+  }
+
+  let iconObserver = null;
+  if ("IntersectionObserver" in window) {
+    iconObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        iconObserver.unobserve(entry.target);
+        const url = entry.target.dataset.iconCacheUrl;
+        delete entry.target.dataset.iconCacheUrl;
+        if (url) loadCachedIcon(entry.target, url);
+      });
+    }, { rootMargin: "300px" });
+  }
+
+  function queueIconLoad(image, source) {
+    let url;
+    try {
+      url = new URL(source, window.location.href);
+    } catch (error) {
+      image.src = source;
+      return;
+    }
+    if (!("caches" in window) || url.origin !== window.location.origin) {
+      image.src = source;
+      return;
+    }
+    if (image.loading === "lazy" && iconObserver) {
+      image.dataset.iconCacheUrl = url.href;
+      iconObserver.observe(image);
+    } else {
+      loadCachedIcon(image, url.href);
+    }
   }
 
   function addSourceLink(url) {
@@ -473,7 +559,7 @@
     const tile = h("span", { class: "icon-tile " + className, style: tintStyle(app.tint) });
     tile.append(h("span", { class: "icon-letter", "aria-hidden": "true", text: (app.name || "?").slice(0, 1).toUpperCase() }));
     if (app.icon) {
-      const icon = h("img", { src: assetURL(app.icon), alt: "", loading: "lazy", decoding: "async" });
+      const icon = h("img", { alt: "", loading: "lazy", decoding: "async" });
       // The letter is only a placeholder: hide it as soon as the real icon is
       // painted, or it shows through a transparent icon. A failed load keeps
       // the letter and drops the image.
@@ -481,6 +567,7 @@
       icon.addEventListener("load", showIcon);
       icon.addEventListener("error", () => icon.remove());
       tile.append(icon);
+      queueIconLoad(icon, assetURL(app.icon));
       // A cached image can finish before the listener above is attached.
       if (icon.complete && icon.naturalWidth > 0) showIcon();
     }
