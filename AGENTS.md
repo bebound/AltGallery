@@ -319,9 +319,13 @@ sheets from `app-details/` on demand, and draws
 every image from `media/` beside it — so the identical build serves both the
 GitHub Pages and the Cloudflare Pages deployment. Serving its own images is
 what lets a CDN in front of the site (Cloudflare Polish, for one) cache and
-convert them; `media/` mirrors the repository layout (with a `.webp`
-extension where an image was re-encoded), so a changed image is the same URL
-with revalidation.
+convert them. App icon filenames stay stable; `catalog.json` carries a
+first 16 hex characters of the SHA-256 hash of each icon's final staged
+bytes. The page shows each app's last cached icon immediately, skips the
+network when the hash matches, and fetches
+a changed icon with the hash as a query parameter so the CDN sees a new cache
+key. Other displayed images mirror the repository layout (with a `.webp`
+extension where re-encoded) and rely on the host's revalidation behavior.
 
 `tools/build_site.py` is a **preview tool, not a verification step**: adding or
 updating an app never requires running it (or `tools/make_proxy.py`) locally.

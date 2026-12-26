@@ -15,7 +15,10 @@ instead of pointing at raw.githubusercontent.com — a CDN in front of the site
 (Cloudflare Polish, for one) can then cache and convert it. Only images move:
 links the page merely points at (release pages, ipa downloads, AltStore
 sources) stay on GitHub. The generated catalog and app-detail records name the
-local media file directly, including any changed extension.
+local media file directly, including any changed extension. The compact
+catalog carries the first 16 hex characters of the SHA-256 hash for each
+staged app icon, based on its final bytes, so the page can recognize updates
+without renaming the image file.
 
 The build validates the generated sources against their gh-proxy mirror and
 stages everything the site needs:
@@ -32,7 +35,8 @@ stages everything the site needs:
   _site/maskable-512x512.png and Edge install from, and the opaque maskable
                              copy Android cuts its launcher shape out of
   _site/site.webmanifest     app name, colors and those icons
-  _site/media/<repo path>    displayed images; catalog paths name each copy
+  _site/media/<repo path>    displayed images; catalog records carry app-icon
+                             hashes for cache validation
   _site/catalog.json         compact catalog the page fetches at startup
   _site/app-details/         screenshots and release notes, fetched on demand
   _site/config.json          repo, raw base and proxy prefix derived here,
@@ -583,22 +587,28 @@ def stage_media(
     out_dir: Path,
     jobs: int = 1,
     optimize_images: bool = True,
-) -> dict[str, str]:
+) -> tuple[dict[str, str], dict[str, str]]:
     """Stage every displayed image into <out_dir>/media/.
 
     By default, the logo, icons and screenshots are downscaled and re-encoded
     to WebP when that makes them smaller; anything else is copied verbatim. Set
     `optimize_images` to false to copy every image unchanged for a faster local
-    preview. Returns filename overrides for rewriting catalog and detail image
-    URLs, so generated records point directly at staged media files.
+    preview. Returns filename overrides and final-byte hashes for app icons.
 
     Re-encoding runs across `jobs` worker processes; the decision about what to
     serve and the writes themselves stay here, in the parent.
     """
     media_root = out_dir / MEDIA_DIR
     icon_urls = {app.get("iconURL") for app in source.get("apps", [])}
+    icon_relatives = {
+        relative
+        for url in icon_urls
+        if isinstance(url, str) and url
+        if (relative := repo_relative(url, raw_base)) is not None
+    }
     logo_url = source.get("iconURL") or ""
     served: dict[str, str] = {}
+    icon_hashes: dict[str, str] = {}
     taken: set[str] = set()
     before = after = copied = 0
 
@@ -662,11 +672,12 @@ def stage_media(
                 data, target = webp, webp_path
         if data is None:
             data = local.read_bytes()
+        if relative in icon_relatives:
+            icon_hashes[relative] = hashlib.sha256(data).hexdigest()[:16]
         path = media_root / target
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-        # The browser falls back to the original path, so only record an
-        # override when staging actually changed the filename.
+        # Record overrides for WebP conversion; icon hashes stay in metadata.
         if target != relative:
             served[relative] = target
         taken.add(target)
@@ -680,7 +691,7 @@ def stage_media(
         f"Staged {copied} display images in {MEDIA_DIR}/: "
         f"{before / 1024 / 1024:.1f} MB -> {after / 1024 / 1024:.1f} MB"
     )
-    return served
+    return served, icon_hashes
 
 
 def github_repo_from_raw(raw_base: str) -> str:
@@ -928,9 +939,12 @@ def local_media_url(url: str, raw_base: str, staged_paths: dict[str, str]) -> st
 
 
 def localize_display_images(
-    source: dict, raw_base: str, staged_paths: dict[str, str]
+    source: dict,
+    raw_base: str,
+    staged_paths: dict[str, str],
+    icon_hashes: dict[str, str],
 ) -> dict:
-    """Copy source metadata and replace staged display-image URLs with local paths."""
+    """Localize displayed image URLs and attach hashes for staged app icons."""
     localized = dict(source)
     if "iconURL" in source:
         localized["iconURL"] = local_media_url(
@@ -939,10 +953,15 @@ def localize_display_images(
     localized_apps = []
     for app in source.get("apps", []):
         localized_app = dict(app)
+        localized_app.pop("iconHash", None)
+        icon_url = localized_app.get("iconURL") or ""
+        icon_relative = repo_relative(icon_url, raw_base) if icon_url else None
         if localized_app.get("iconURL"):
             localized_app["iconURL"] = local_media_url(
                 localized_app["iconURL"], raw_base, staged_paths
             )
+        if icon_relative in icon_hashes:
+            localized_app["iconHash"] = icon_hashes[icon_relative]
         screenshots = localized_app.get("screenshots")
         if isinstance(screenshots, list):
             localized_app["screenshots"] = [
@@ -992,6 +1011,7 @@ def build_web_catalog(source: dict) -> tuple[dict, dict[str, dict]]:
                 "category",
                 "tintColor",
                 "iconURL",
+                "iconHash",
             )
             if key in app
         }
@@ -1094,7 +1114,7 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     for stale_source in ("all-apps.json", "all-apps-proxy.json"):
         (out_dir / stale_source).unlink(missing_ok=True)
-    staged_paths = stage_media(
+    staged_paths, icon_hashes = stage_media(
         source,
         raw_base,
         out_dir,
@@ -1186,7 +1206,9 @@ def main() -> int:
     vendor_out.mkdir(parents=True, exist_ok=True)
     for name, data in vendor.items():
         (vendor_out / name).write_bytes(data)
-    localized_source = localize_display_images(source, raw_base, staged_paths)
+    localized_source = localize_display_images(
+        source, raw_base, staged_paths, icon_hashes
+    )
     web_catalog, app_details = build_web_catalog(localized_source)
     (out_dir / "catalog.json").write_text(
         json.dumps(web_catalog, ensure_ascii=False, indent=2) + "\n",

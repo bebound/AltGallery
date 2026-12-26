@@ -20,7 +20,7 @@
 
   // preview.html inlines the full source; the deployed page fetches a compact catalog.
   const EMBEDDED = window.__ALTGALLERY_DATA__ || null;
-  const ICON_CACHE = "altgallery-icons-v1";
+  const ICON_CACHE = "altgallery-icons-v3";
   const ICON_CACHE_LIMIT = 512;
   const iconRefreshes = new Map();
   const appDetailsInFlight = new Map();
@@ -253,43 +253,62 @@
     image.src = objectURL;
   }
 
-  function refreshIcon(url, cache) {
+  function iconCacheKey(bundleID) {
+    const key = ".altgallery-icon-cache/" + encodeURIComponent(bundleID);
+    return new URL(key, window.location.href).href;
+  }
+
+  function fetchIcon(url) {
     const pending = iconRefreshes.get(url);
     if (pending) return pending;
 
     const task = fetch(url, { cache: "no-store" }).then(async (response) => {
       if (!response.ok) throw new Error(url + ": HTTP " + response.status);
-      if (cache) {
-        cache.put(url, response.clone()).then(async () => {
-          const keys = await cache.keys();
-          const excess = keys.length - ICON_CACHE_LIMIT;
-          if (excess > 0) {
-            await Promise.all(keys.slice(0, excess).map((key) => cache.delete(key)));
-          }
-        }).catch(() => {});
-      }
-      return response.blob();
+      return {
+        blob: await response.blob(),
+        contentType: response.headers.get("content-type") || ""
+      };
     }).finally(() => iconRefreshes.delete(url));
     iconRefreshes.set(url, task);
     return task;
   }
 
-  async function loadCachedIcon(image, url) {
+  function storeCachedIcon(cache, key, hash, asset) {
+    if (!cache) return;
+    const headers = new Headers({ "X-AltGallery-Icon-Hash": hash });
+    if (asset.contentType) headers.set("Content-Type", asset.contentType);
+    cache.put(key, new Response(asset.blob, { headers })).then(async () => {
+      const keys = await cache.keys();
+      const excess = keys.length - ICON_CACHE_LIMIT;
+      if (excess > 0) {
+        await Promise.all(keys.slice(0, excess).map((request) => cache.delete(request)));
+      }
+    }).catch(() => {});
+  }
+
+  async function loadCachedIcon(image, bundleID, hash, url) {
     let cache = null;
+    let key = null;
     let hasCachedIcon = false;
     try {
       cache = await window.caches.open(ICON_CACHE);
-      const cached = await cache.match(url);
+      key = iconCacheKey(bundleID);
+      const cached = await cache.match(key);
       if (cached) {
+        const cachedHash = cached.headers.get("X-AltGallery-Icon-Hash");
         displayIconBlob(image, await cached.blob());
         hasCachedIcon = true;
+        // Matching content hashes mean the cached bytes are already current.
+        if (cachedHash === hash) return;
       }
     } catch (error) {
       // Cache Storage may be unavailable or full; network loading still works.
     }
 
     try {
-      displayIconBlob(image, await refreshIcon(url, cache));
+      const asset = await fetchIcon(url);
+      storeCachedIcon(cache, key, hash, asset);
+      displayIconBlob(image, asset.blob);
     } catch (error) {
       if (!hasCachedIcon) image.src = url;
     }
@@ -303,28 +322,43 @@
         iconObserver.unobserve(entry.target);
         const url = entry.target.dataset.iconCacheUrl;
         delete entry.target.dataset.iconCacheUrl;
-        if (url) loadCachedIcon(entry.target, url);
+        if (url) {
+          loadCachedIcon(
+            entry.target,
+            entry.target.dataset.bundleID,
+            entry.target.dataset.iconHash,
+            url
+          );
+        }
       });
     }, { rootMargin: "300px" });
   }
 
-  function queueIconLoad(image, source) {
+  function queueIconLoad(image, bundleID, source, hash) {
+    if (typeof hash !== "string" || !/^[0-9a-f]{16}$/.test(hash)) {
+      image.src = source;
+      return;
+    }
     let url;
     try {
       url = new URL(source, window.location.href);
+      // Keep the on-disk filename stable while giving CDNs a versioned cache key.
+      url.searchParams.set("v", hash);
     } catch (error) {
       image.src = source;
       return;
     }
     if (!("caches" in window) || url.origin !== window.location.origin) {
-      image.src = source;
+      image.src = url.href;
       return;
     }
     if (image.loading === "lazy" && iconObserver) {
       image.dataset.iconCacheUrl = url.href;
+      image.dataset.iconHash = hash;
+      image.dataset.bundleID = bundleID;
       iconObserver.observe(image);
     } else {
-      loadCachedIcon(image, url.href);
+      loadCachedIcon(image, bundleID, hash, url.href);
     }
   }
 
@@ -567,8 +601,8 @@
       icon.addEventListener("load", showIcon);
       icon.addEventListener("error", () => icon.remove());
       tile.append(icon);
-      queueIconLoad(icon, assetURL(app.icon));
-      // A cached image can finish before the listener above is attached.
+      queueIconLoad(icon, app.bundleID, assetURL(app.icon), app.iconHash);
+      // Preserve the fallback for an image that completes immediately.
       if (icon.complete && icon.naturalWidth > 0) showIcon();
     }
     return tile;
@@ -1559,6 +1593,7 @@
         category: app.category || "",
         tint: app.tintColor || "",
         icon,
+        iconHash: app.iconHash || "",
         detailURL,
         screenshotCount: detailURL
           ? Math.max(0, Number(app.screenshotCount) || 0)
@@ -1827,7 +1862,11 @@
   async function boot() {
     applyLabels();
     renderSkeleton();
-    if ("caches" in window) window.caches.delete("altgallery-json-v1").catch(() => {});
+    if ("caches" in window) {
+      window.caches.delete("altgallery-json-v1").catch(() => {});
+      window.caches.delete("altgallery-icons-v1").catch(() => {});
+      window.caches.delete("altgallery-icons-v2").catch(() => {});
+    }
     try {
       const [source, config] = EMBEDDED
         ? [EMBEDDED.source, EMBEDDED.config || {}]
