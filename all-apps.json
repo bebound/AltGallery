@@ -175,7 +175,7 @@
           "version": "5.3.1",
           "buildVersion": "261226",
           "date": "2026-12-26T12:26:21Z",
-          "localizedDescription": "### 播放与控制\r\n- **音量增益最高 200%**：播放器新增软件音量放大支持，手势上滑突破 100% 时带有阻尼停顿与触觉反馈，音量指示条以高亮色区分增益区间；在移动端、桌面端及 TV 端播放器设置中同步加入实时音量调节，按下系统音量减键时自动平滑退出增益。\r\n- **播放器架构与稳定性优化**：解耦播放核心、控制浮层、弹幕、片头片尾跳过、一起看与画面增强模块，减少跨功能状态互相干扰；TV 端播放器默认采用沉浸式全屏并精简冗余控件重建。\r\n\r\n### 番剧详情与首页\r\n- **详情页动态氛围主题**：番剧详情页与换源面板支持根据封面或剧照自动提取配色，生成局部动态主题色，并延迟至页面入场后取色与缓存，兼顾沉浸感与流畅度。\r\n- **跨端详情页统一重构**：统一移动端、桌面端与 TV 端的详情页信息结构，补全分集剧照预览、列表/网格视图切换、正序/倒序排序、单集观看进度展示，以及角色与制作人员详情弹窗；桌面宽屏端采用三栏布局，将海报、资料与分集固定在两侧，中间专注浏览评论、角色、制作人员与相关推荐。\r\n- **首页布局与自定义选项**：优化宽屏与横屏下的首页轮播横幅比例，避免遮挡下方内容；修复排行榜卡片在部分中文字体下可能出现的标题截断或溢出问题；移动端应用设置新增「显示里世界按钮」开关（默认关闭）。\r\n\r\n### 性能、网络与平台兼容\r\n- **启动速度与转场流畅度提升**：并行化应用冷启动流程、延迟加载非首屏缓存、自定义大字体改为后台线程读取与校验，并按当前亮暗模式按需构建主题；首页启动时跳过未过期的缓存板块重复刷新；移动端详情页改用轻量裁剪展开过渡，移除全屏截图缩放以降低转场掉帧。\r\n- **iOS 局域网权限适配**：补全 iOS 局域网权限声明与首次触发后自动重试机制，修复首次使用 DLNA 投屏或扫码登录 TV 端时因系统权限弹窗导致连接失败的问题。\r\n- **Android 网络安全增强**：默认禁止 Android 网络安全配置中的明文 HTTP 流量，提升整体通信安全性。\r\n\r\n**Full Changelog**: https://github.com/AniBakaBaka/AniBaka/compare/5.3.0+261211...5.3.1+261226",
+          "localizedDescription": "- 新增最高 200% 软件音量增益，音量条高亮区分增益区间；移动端、桌面端和 TV 端播放器设置同步提供实时音量调节，按下系统音量减键时自动退出增益。\r\n- 修复 iOS 首次使用 DLNA 投屏或扫码登录 TV 端时因本地网络权限弹窗导致连接失败的问题。\r\n- 统一手机、桌面与 TV 端番剧详情页。新增「制作人员」列表、详情页内选集（支持剧照网格/列表切换、正倒序排序与单集进度）、随封面/剧照变化的动态氛围主题色，以及桌面宽屏三栏布局。\r\n- 详情页播放按钮同步显示当前集观看进度与时间；桌面宽屏和 TV 端的追番弹窗改为居中对话框；角色、制作人员、评价和相关动画加载失败时均可直接重试。\r\n- 优化宽屏和横屏下的首页轮播尺寸，避免遮挡下方内容。修复排行榜卡片在部分中文字体下标题溢出的问题。\r\n- 移动端应用设置新增「显示里世界按钮」开关，默认关闭。\r\n- 首页改为全屏剧照背景与顶部信息展台，移动焦点时实时切换当前番剧的背景与简介。\r\n- 详情页补齐首屏以下的分集横排、角色、制作人员、评价与相关推荐分区，支持在弹窗中查看完整资料，并适配系统「减少动画」设置。\r\n- 重做详情页与播放页共用的换源面板。移动端改为按结果数量自适应收起的底部抽屉，桌面与 TV 端采用宽屏分栏布局；展示当前集标题、来源筛选、搜索别名与合并线路，并延续详情页动态主题色。\r\n- 优化多源并发请求调度\r\n- 优化冷启动与界面性能\r\n- 优化移动端详情页转场，改为轻量裁剪展开过渡，移除全屏截图缩放以减少掉帧。\r\n**Full Changelog**: https://github.com/AniBakaBaka/AniBaka/compare/5.3.0+261211...5.3.1+261226",
           "downloadURL": "https://github.com/AniBakaBaka/AniBaka/releases/download/5.3.1%2B261226/baka-5.3.1%2B261226-ios-unsigned.ipa",
           "size": 22595812,
           "minOSVersion": "13.0"
@@ -273,11 +273,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "5.2",
-          "date": "2026-12-25T15:50:19Z",
-          "localizedDescription": "# Antunes 5.2\n\nAntunes 5.2 是一次面向双端听感、续航与稳定性的累计升级。本版带来全新的副歌定位，补齐 1–10 首提前预加载、仅 Wi‑Fi 与 iOS 强制 120Hz，同时把多歌手跳转、电台收藏、锁屏续播、歌词来源隔离、Apple Music 风格细节和 Android 9 兼容打磨到位。\n\n以下更新内容按相对 5.0 的累计升级整理。\n\n## 新增功能\n\n### 双端（iOS & Android）\n\n1. **提前预加载与「仅 Wi‑Fi」**：「设置 → 通用」新增提前预加载（1–10 首，默认 1 首），2–10 首时自动缓存后续曲目并在 24 小时未播后清理；新增「仅 Wi‑Fi」（默认开启，移动流量下回落为 1 首）。\n2. **进度条副歌定位**：「设置 → 播放器与歌单风格」新增副歌定位（关 / 定位点 / 区域，默认定位点），全平台自动匹配，覆盖条形与环形进度条；点击吸附并震动反馈，拖动精确定位。\n\n### iOS 端\n\n1. **强制 120Hz**：「设置 → 通用」新增开关（默认关闭），前台锁定高刷新率，退后台与锁屏时自动暂停。\n\n## 优化与修复\n\n### 双端（iOS & Android）\n\n1. 长按「查看歌手」支持区分多歌手，与播放器内保持一致，可拆分并跳转到对应歌手。\n2. 电台左键改为「收藏」，替换原删除键，支持多账号收藏列表。\n3. 修复关闭「平台主题色」后的控件对比度问题：解决深色模式开关融底及按钮白底白字。\n4. 修复「点击搜索自动弹出键盘」的误触发：仅在主动搜索或切换至搜索页时弹出。\n5. 修复锁屏长时在线播放无法切歌：强化网络保活、断链重试与播放状态恢复。\n6. 修复单曲歌词来源隔离：默认保持自动，单曲切换按「平台 + 曲目」独立生效。\n7. 优化网易云手机验证码登录：改用加密通道，补全版本参数与回退机制。\n8. 优化 Apple Music 风格视觉与歌词按钮：更新双气泡翻译与三线正弦波音质图标；两套播放器的翻译 / 注音按钮移至进度条上方，随歌词对齐对称排布，操控栏收缩与横屏时自动隐藏。\n9. 优化开关翻译 / 注音时的歌词锚定：保持当前播放句位置不动，上下歌词自然让位。\n\n### iOS 端\n\n1. 优化 iOS 16.x 系统上的自建玻璃圆角：账号卡片、「我的音乐」与歌单整合为统一的 24pt 连续大圆角。\n2. 修复「播放来源」设置行异常换行：改用原生单行布局，避免空间充足时折行。\n\n### Android 端\n\n1. 适配 Android 9（含车机）安装与下载：最低支持降至 API 28，并启用 v1+v2 双签名，补充离线下载兼容方案。\n2. 修复 Android 9 启动白屏：替换高版本原生接口，补齐旧版 WebView 模块头与 JS 兼容垫片。\n3. 修复自建玻璃底栏切页闪烁：改用真实 DOM 退场动画替代 View Transition，消除切页模糊闪烁。\n\n## 安装包\n\n- **Android**：`Antunes-5.2.apk`，versionCode 52，支持 Android 9 及以上。\n- **iOS**：`Antunes-5.2.ipa`，版本 5.2（69），支持 iOS 16 及以上，arm64，ad-hoc 侧载签名。\n\n```text\nAntunes-5.2.apk\nSHA-256: e2faa3d14bf93c3cb3612d970dfbc2d8128e2e928d117a9dbf8f1e3bd81ad804\n\nAntunes-5.2.ipa\nSHA-256: 25b2bdbb25ca571cb7616d7d593987247d76d21b0b0bfee620ce04e78cce9c02\n```",
-          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.2/Antunes-5.2.ipa",
-          "size": 13104387,
+          "version": "5.3",
+          "date": "2026-12-26T16:28:52Z",
+          "localizedDescription": "# Antunes 5.3\n\nAntunes 5.3 聚焦歌词可读性、播放控制与跨系统稳定性。双端新增本地歌词注音、指定次数单曲循环与播放队列来源歌单直达，并扩展副歌高潮标记的匹配能力；iOS 集中修复歌词裁切、高刷新率卡顿、单曲循环音量衰减、CarPlay 恢复和系统适配问题，Android 修复字体缩放与后台返回白屏。\n\n## 双端新增与改进\n\n1. **本地歌词注音**：支持离线日语假名 / 罗马音注音；没有远端注音时，由本地自动生成。\n2. **副歌高潮标记扩展**：增强副歌识别与标记能力，新增酷狗高潮接口兜底匹配。\n3. **指定次数单曲循环**：单曲循环不再只有无限重复，可按指定次数播放当前歌曲。\n4. **播放队列来源歌单直达**：播放队列顶部新增来源歌单展示，并可一键跳转至对应歌单。\n\n## iOS 新增与修复\n\n1. **歌单排序页支持删除歌单**：新增删除按钮与左滑删除，并带有二次确认，避免误删。\n2. **修复长句歌词显示不全**：默认播放器中的长句歌词放大后右侧被裁切的问题已修复，改为自动折行，与 Apple Music 播放器风格保持一致。\n3. **重新适配 iPhone 17 / ProMotion 120Hz**：修复无论是否开启「强制 120 帧」都会卡顿的问题，让高刷新率体验更稳定。\n4. **修复单曲循环音量变小**：解决单曲循环第二遍声音变小的问题，保持重复播放时的音量一致。\n5. **修复自定义音源偶发无声**：解决自定义音源偶发出现进度条仍在走、但切歌与播放均无声的问题。\n6. **修复 CarPlay 后台恢复播放**：解决后台久置后连接 CarPlay、点击播放无反应，需要杀进程重开的问题。\n7. **修复繁体中文界面语言混杂**：完善繁体中文资源，解决系统语言为繁体中文时界面简中与英文混杂的问题。\n8. **修复 iOS 26.x 竖式底栏偏高**：针对 iOS 26.x 调整竖式底栏布局，不影响 iOS 27.x。\n9. **修复 iOS 16 边缘返回手势**：解决歌单页边缘右滑返回失效的问题。\n\n## Android 修复\n\n1. **修复字体大小失控**：解决部分安卓设备字体巨大、不受应用内全局字体大小调控的问题。\n2. **修复后台返回偶发白屏**：解决部分安卓设备从后台回到前台时偶发全白屏、需要冷启动才能恢复的问题。\n\n## 安装包\n\n- **Android**：`Antunes-5.3.apk`，versionCode 53，支持 Android 9 及以上。\n- **iOS**：`Antunes-5.3.ipa`，版本 5.3（70），arm64，支持 iOS 16 及以上，ad-hoc 侧载签名。\n\n```text\nAntunes-5.3.apk\nSHA-256: dbaffc8848573c6b24249d76d6cfb85e246a3963dd67f8756d3dba48685c80c5\n\nAntunes-5.3.ipa\nSHA-256: 8fcb270d010f6217f3d6cc78d1f0475615cc984b2dc1139e2e59649d8947e31f\n```",
+          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.3/Antunes-5.3.ipa",
+          "size": 14012136,
           "minOSVersion": "16.0"
         }
       ]
@@ -1395,11 +1395,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.9.3",
-          "date": "2026-12-23T01:06:10Z",
-          "localizedDescription": "# HGhubX v3.9.3\n\n标准版可以在「选集」里直接换季，切集时也能看到当前分集的标题。\n\n## 新增与优化\n1. **在选集面板换季（#730）**：打开「选集」，横向滑动季列表即可切换。各季分别记录观看进度。末集播完后，如果能确定紧接着的下一季，会出现「播放下一季」按钮，由你决定是否继续。\n2. **手动关联续作（#730）**：优先按视频源提供的系列编号识别。同名剧或没有明确季号的作品，可点选集面板的链条图标，在「管理关联」里搜索同一来源的作品，确认或解除关联。关联只保存在本机。\n3. **分集标题（#728）**：切集时，播放页和系统媒体控件跟随当前分集更新标题。视频源没有提供有效集名时保留作品名。\n4. **专题筛选与作者排序（#725、#726）**：专题详情可按连载、完结筛选；视频源提供排序选项时，在列表上方切换。作者主页不再同时显示两套排序菜单。\n\n## 修复\n1. **iOS 深色模式（#729）**：修复切换视频源时当前源名称与选中背景混在一起，以及深色背景上状态栏时间和图标看不清的问题。\n\n## 安装与兼容提示\n- Windows 可选安装包或便携包，Linux 可选 deb 或 rpm，macOS 请按 Apple 芯片或 Intel 芯片选择 dmg。\n- Android 请按设备架构选择签名 APK（`versionCode=3009003`），同签名覆盖升级可保留本机数据。iOS 的 IPA、HarmonyOS 的 HAP 需自行签名安装。\n- Android TV 请使用独立的 `tv-v3.9.3` 安装包。选季范围取决于当前视频源提供的系列信息及搜索结果。\n\n## 致谢\n- 感谢 @makisekurisu-jp 改进作者主页排序和专题详情筛选。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.9.3/HGhubX_3.9.3_ios.ipa",
-          "size": 8208212,
+          "version": "3.10.0",
+          "date": "2026-12-26T16:25:26Z",
+          "localizedDescription": "# HGhubX v3.10.0\n\n本版围绕视觉重塑、播放体验升级与流畅度优化全面更新：带来全新影院曜石配色与晶透液态玻璃界面、分类页跨频道焦点轮播、播放定时关闭、最高 5× 倍速记忆、直播 HTTP-FLV 支持以及多项启动与滑动性能优化；覆盖标准版桌面端、移动端与 HarmonyOS（Android TV 同步独立发布 `tv-v3.10.0`）。\n\n## 新增与优化\n1. **全新影院曜石视觉与液态玻璃界面（#739、#740、#741、#743、#746）**：重塑经典风格配色、海报卡片比例、详情背景与自适应选集；Android 默认采用经典视觉，移动端底栏支持晶透液态玻璃质感与向下滚动自动折叠收纳，桌面端同步优化侧栏与播放控件层次。\n2. **分类页跨频道焦点轮播与去重整理（#743、#757）**：分类页顶部新增立体卡片轮播，按多频道轮询混排焦点推荐；自动去除快捷入口与频道列表中的重复分类项。\n3. **「我的」页继续观看横栏与设置聚类重组（#741、#745）**：在「我的」页新增横向滑动「继续观看」卡片栏；将「设置」页入口移入个人页并按功能分组展示，常见操作一步直达。\n4. **视频源站点图标缓存与快切默认分组（#747、#749）**：自动缓存并展示视频源站点图标，辨识更直观；打开「切换视频源」时默认定位到当前使用源所在分组并自动居中，无需每次从「全部」重新翻找。\n5. **跨平台定时关闭（#744）**：在「设置 → 播放」与播放页「更多」菜单新增定时关闭，支持「播完当前集」、15～90 分钟预设、1～480 分钟自定义与运行中延长 15 分钟，到点自动暂停播放。\n6. **最高 5× 倍速与固定倍速记忆（#737）**：倍速上限扩展至 5×，支持跨集、跨片记住固定播放倍速。\n7. **直播 HTTP-FLV 流式播放支持（#758）**：支持声明直播 FLV 能力的视频源直接流式播放，覆盖常见视频与音频编码，无整包缓冲超时问题。\n8. **跟随系统粗体文字（#738）**：支持在界面中响应系统粗体文字偏好。\n9. **启动、切页与后台缓存性能优化（#751、#753、#754、#755）**：精简启动阶段重复读写并提前预加载核心状态，合并底栏滚动折叠与分类书架重绘，限制非活跃视频源包内存占用并并行读取站点图标。\n\n## 修复\n1. **移动端横向滑动与底栏边界手势（#748、#752、#756）**：修复「继续观看」横栏与多源聚合搜索结果横滑时误触切换标签页或底层列表的问题；修复移动端底栏左右拖出屏幕边界的问题，恢复设置页玻璃质感与页面切换动效。\n2. **不支持 HEVC 设备的播放选流回退（#750）**：选择高画质流前先探测当前设备解码能力，避免不支持 HEVC 的设备直接选入黑屏流。\n3. **播放 Cookie 作用域隔离（#742）**：将视频源返回的媒体 Cookie 严格限定在对应媒体会话内，避免跨会话串用。\n4. **纯文本分集标题与图文详情调用（#734、#736）**：兼容非纯数字的分集标题展示并更新对应标签文案；修复部分图文源打开详情时未调用图文接口的问题。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包（支持覆盖升级保留数据）与便携包 `HGhubX_3.10.0_x64_portable.zip`；Linux 按发行版选择 `HGhubX_3.10.0_amd64.deb` 或 `HGhubX_3.10.0_x86_64.rpm`。\n- macOS 按芯片架构选择 `HGhubX_3.10.0_arm64.dmg`（Apple 芯片）或 `HGhubX_3.10.0_x86_64.dmg`（Intel 芯片）。\n- Android 按处理器架构选择签名 APK（`versionCode=3010000`），同签名覆盖安装可保留本机视频源、收藏与观看记录；iOS 的 IPA 与 HarmonyOS 的 HAP 需自行签名安装。\n- Android TV 请使用独立的 `tv-v3.10.0` 安装包，不与标准版混装。\n\n## 致谢\n- 感谢代码贡献者 @makisekurisu-jp 贡献纯文本分集标题兼容与图文详情接口修复（#734、#736）。\n\n## 验证\n- 主干代码已通过 [CI #51966197061](https://github.com/zxsos/HGhubX/actions/runs/51966197061)、[TV CI #51966197052](https://github.com/zxsos/HGhubX/actions/runs/51966197052) 与 [Publish i18n Packs #51966197042](https://github.com/zxsos/HGhubX/actions/runs/51966197042)。\n- 发布前已完成本地版本字段同步、i18n 词典、文档链接、壳净度、体积预算与 Apple 工作流核验；各平台正式安装包体积控制与签名构建由 `v3.10.0` Release workflow 执行。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.10.0/HGhubX_3.10.0_ios.ipa",
+          "size": 8290643,
           "minOSVersion": "15.0"
         }
       ]
@@ -1469,11 +1469,11 @@
       "versions": [
         {
           "version": "0.1.3",
-          "buildVersion": "791",
-          "date": "2026-12-26T05:26:54Z",
-          "localizedDescription": "[Build 791 IPA](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/iDeck-0.1.3-alpha.7-build791.ipa) · [Installation](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.7/docs/INSTALL_IPA.md) · [Device validation](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.7/docs/release/ALPHA7_VALIDATION.md) · [中文](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.7/docs/release/RELEASE_NOTES_ALPHA7.md#中文)\n\nCrab Game reached its 3D menu and returned to Steam automatically five\ntimes in one session. Steam showed Play and completed cloud sync after\neach exit. A separate launch failed before login. The test used a separate app identity. The public IPA retains the\nAlpha 6 identifiers and requires your own development signature.\n\n## English\n\n- Built-in JIT now looks up the local pairing service while iDeck is open.\n  If discovery fails, the error identifies the pairing or network step.\n- Steam Big Picture has more room for browser tables when opening Library.\n  The translation cache has less address space available, down from 7 GiB\n  to 5.5 GiB. Large games may reach this limit sooner.\n- The Steam64 runtime tracks game threads and reuses selected reservations\n  after a verified clean exit. Crab Game also uses\n  part of its existing stack reservation for thread support stacks to\n  reduce launch failures when free memory is fragmented.\n- The JIT pool tracks more freed blocks. This reduces failed graphics\n  starts when repeated launches fill the tracking table. With image\n  overflow enabled, iDeck also leaves more space for DLLs when allocating\n  large code buffers. Smaller buffers can increase recompilation.\n- Crab Game defaults to one Unity job worker to reduce startup contention.\n  Explicit worker settings take precedence. This may affect performance.\n- Clearing a thread-local slot in a game no longer clears the same slot\n  in Steam or another Windows process.\n- The ARM64EC D3D11 upload path retries a failed staging allocation once.\n  An incomplete copy no longer reaches the Metal command queue.\n- When normal placement runs out of room, Crab Game can use one unclaimed\n  512 MiB reservation for three large DLLs. This leaves one fewer table\n  available to the browser until the app exits.\n- On return to Big Picture, iDeck removes obsolete game layers, requests a\n  redraw and refreshes hover in the focused window. A stationary pointer\n  may move vertically for 180 ms after about 11.5 seconds, by up to 128\n  pixels. No clicks or keystrokes are sent.\n\n### Updating\n\nUse the same signing identity and bundle identifier to update in place.\nKeep the JIT extension and increased memory option. Do not uninstall to\ntroubleshoot an update. Open iDeck, allow Local Network access, then enable\nJIT before launching Steam. Each fresh app process needs JIT again.\nAfter exiting a game, wait for Play and Steam Cloud to show up to date.\nIf a save conflict appears, stop and check both copies.\n\nSteam can stall before login if iOS only provides the smaller JIT pool.\nWith no game running, reopen iDeck and enable JIT again. You can also\nencounter launch failures after leaving Steam idle for a long time.\nIf this happens, confirm the game has closed and check cloud sync before\nrestarting iDeck and enabling JIT again.\n\n### Test scope\n\nOne iPhone 15 Pro Max, iOS 27.0, iLoader 2.4.5 over USB with increased\nmemory enabled. The comparison covers built-in JIT on this setup.\nAlpha 6 attached in 0 of 3 attempts and Build 739 attached in 3 of 3\non the same comparison installation. On the separate game installation,\nBuild 791 attached in 3 of 3 fresh processes. Two launched Steam. One\nfailed before login and the next completed the full five-cycle test.\nThe third process tested JIT alone. No frame rate comparison was made.\nMultiplayer, other games, other signing configurations and save restoration\nremain unverified.\n\n## 中文\n\nBuild 791 在同一会话中连续五次进入 Crab Game 3D 主菜单、正常退出并自动返回 Steam，每次都恢复了 Play 和云同步。另一次启动在登录前失败。测试使用独立应用标识。公开 IPA 沿用 Alpha 6 的应用标识，安装前需使用自己的开发账号重新签名。详见[中文安装指南](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.7/README.zh-CN.md)。\n\n- 修复游戏释放线程局部存储时误清除 Steam 或其他 Windows 进程同编号槽位的问题。\n- iDeck 在前台查找本机配对服务。内置 JIT 启用失败时会提示出错的步骤。\n- 为 Steam 大屏幕模式的游戏库预留更多浏览器表空间。翻译缓存的可用地址空间从 7 GiB 缩至 5.5 GiB，大型游戏可能更早遇到上限。\n- Steam64 会跟踪游戏线程。确认游戏正常退出、线程已结束后，才复用符合条件的内存预留区，Crab Game 的线程辅助栈也可使用已有的栈预留区，减少因地址空间碎片导致的启动失败。\n- JIT 池可记录更多已经释放的内存块，降低反复启动后图形组件加载失败的风险。启用镜像溢出分配时，大型代码缓冲区会为 DLL 留出更多空间。缓冲区变小可能增加重复编译。\n- Crab Game 默认使用一个 Unity 作业线程以减少启动时的资源竞争。手动指定的线程设置优先。这项改动可能影响性能。\n- ARM64EC 版 D3D11 在分配纹理上传缓冲区失败时重试一次，避免把不完整的复制命令提交给 Metal。\n- 常规地址空间不足时，Crab Game 可从未使用的预留区中取一个 512 MiB 区域，供三个大型 DLL 使用。占用后，浏览器在本次应用运行期间可用的预留表会少一个。\n- 返回 Steam 时清理残留的游戏图层，请求重绘，并在前台窗口刷新悬停状态。约 11.5 秒后，静止指针可能纵向移动最多 128 像素，停留 180 毫秒。不会模拟点击或按键。\n\n### 升级方法\n\n沿用原签名身份和应用标识符覆盖安装，保留 JIT 扩展和 Memory+，请勿卸载。打开 iDeck 并允许本地网络访问，先启用 JIT，再启动 Steam。每次新启动应用进程都需要重新启用 JIT。退出游戏后，等待 Play 出现且 Steam 云同步完成。如有存档冲突，先核实两份存档。\n\niOS 仅能分配较小的 JIT 池时，Steam 可能在登录前卡住。确认没有游戏运行后，可重新打开 iDeck 并启用 JIT。Steam 长时间待机后，游戏仍可能启动失败。遇到这种情况，请先确认游戏已退出并检查云同步，再重新打开 iDeck 并启用 JIT。\n\n### 测试范围\n\n真机环境为一台 iPhone 15 Pro Max，iOS 27.0，使用 iLoader 2.4.5 经 USB 安装并启用 Memory+。版本对比限于该配置下的内置 JIT。同一对照安装中，Alpha 6 的内置 JIT 成功 0/3 次，Build 739 成功 3/3 次。另一个保留游戏的测试安装中，Build 791 的内置 JIT 在三个新进程中均成功附加。其中两次启动了 Steam，第一次在登录前失败，第二次通过完整五轮测试，第三个进程仅验证了 JIT。未对比帧率，也未验证多人联机、其他游戏、其他签名配置或存档恢复。\n\n[Rebuild instructions](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.7/docs/release/REBUILD.md#alpha-7-build-791) · [PR #9](https://github.com/kuscholar/iDeck/pull/9)",
-          "downloadURL": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/iDeck-0.1.3-alpha.7-build791.ipa",
-          "size": 173287432,
+          "buildVersion": "793",
+          "date": "2026-12-26T17:25:18Z",
+          "localizedDescription": "**Experimental prerelease · Build 793** · [Device results](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.8/docs/release/ALPHA8_VALIDATION.md) · [Upgrade steps](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.8/docs/JIT.md#updating-ideck-with-iloader)\n\n**Security notice.** [Antivirus alerts reported for earlier builds](https://github.com/kuscholar/iDeck/issues/8#issuecomment-8097098350) remain unresolved. This package retains the same i386 runtime files as Alpha 7. No independent security clearance or new scan is claimed. The Steam setup uses an older client and CEF with limited isolation and updates. Do not bypass security warnings. If in doubt, defer installation and sign-in.\n\n- Improved JIT memory placement when part of the game image range is occupied. The affected layout was replayed on the host.\n- Reclaim more thread buffers and guarded stacks after a verified clean exit to reduce failures on repeated launches.\n- A separate test installation on one iPhone 15 Pro Max running iOS 27 reached the Crab Game 3D menu and returned to Steam automatically five times in one session. The public IPA was checked separately at package level. Extended idle, multiplayer, other games and save restoration remain unverified.\n\n**Updating from Alpha 7.** Back up saves and check Steam Cloud first. Verify the Build 793 IPA against SHA256SUMS before signing. Update in place with the same signing account and bundle ID. Keep Memory+ and the JIT extension. Keep an existing working Steam64 setup and enable JIT again after reopening. Cancel cross-device conflicts and check both copies before continuing.\n\n## 中文\n\n**安全提示**　[历史版本的杀毒软件告警](https://github.com/kuscholar/iDeck/issues/8#issuecomment-8097098350)仍在调查。此包沿用 Alpha 7 的 i386 运行库，尚无新的扫描结果或独立安全结论。旧版 Steam 客户端和 CEF 的隔离与更新能力有限。请勿绕过安全警告，有疑虑时暂缓安装和登录。\n\n- 改进部分地址窗口被占用时的 JIT 内存分配，相关布局已通过主机回放。\n- 确认游戏正常退出并完成线程清理后，回收更多缓冲区和带保护页的栈，降低连续启动失败的概率。\n- 在一台 iOS 27 的 iPhone 15 Pro Max 上，独立测试安装连续五次进入 Crab Game 3D 主菜单，退出后均自动返回 Steam。公开 IPA 做了单独的包级校验。长时间待机、联机、其他游戏和存档恢复尚未验证。\n\n**从 Alpha 7 升级**　先备份存档并确认 Steam 云同步完成，签名前用 SHA256SUMS 核对 793 安装包。沿用原签名账号和 Bundle ID 覆盖安装，保留 Memory+ 和 JIT 扩展。无需卸载或重装正常工作的 Steam64。重开应用后重新启用 JIT。遇到跨设备冲突先取消并核对两端进度。",
+          "downloadURL": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.8/iDeck-0.1.3-alpha.8-build793.ipa",
+          "size": 173289418,
           "minOSVersion": "26.0"
         }
       ]
@@ -2209,9 +2209,9 @@
         {
           "version": "2.2.0",
           "date": "2026-12-26T08:22:48Z",
-          "localizedDescription": "MoviePilot **2.2.0** 正式发布 **Apple TV（tvOS）、Android TV 与鸿蒙智慧屏（HarmonyOS NEXT TV）三大电视端独立全原生客户端**，同步更新 iOS / iPadOS、Android 与 HarmonyOS NEXT 手机/平板客户端。\n\n### 本版本核心亮点\n\n- **三大电视端全原生客户端齐发（Apple TV / Android TV / 鸿蒙智慧屏）**：\n  - **统一客厅影院设计语言**：全系采用暗夜光学液态玻璃胶囊顶栏、官方同源 BrandMark 标识、100% 全出血实时羽化海报动态背景与无边框 6 列海报墙；聚焦客厅观影体验，完整提供影院首页（继续观看 / 最近入库 / 我的收藏 / 正在追剧）、媒体库海报墙、剧集 / 单季 / 单集三层详情与「你可能喜欢」关联推荐、精简订阅（零内嵌按钮卡片，遥控点击弹出居中玻璃操作浮层，支持添加/取消订阅）与 30 天追剧日历、1:1 专辑封面音乐中心与全屏 LRC 同步歌词、全局搜索，以及成员与极简电视设置，剔除所有复杂后端管理项。\n  - **Apple TV（tvOS）**：独立 `MoviePilotTV` Target，内置 AetherEngine 7.83.1 4K 播放（直连路由探测、章节打点、弹幕叠加、Info Shelf 与片尾连播）、Bonjour 局域网发现与 `MoviePilotTVTopShelf` 桌面推荐扩展。\n  - **Android TV**：独立 Leanback 模块（`com.moviepilot.app.tv`，可与手机版并行安装），内置 D-Pad 焦点弹簧缩放、NSD 局域网自动发现与 MPV 4K 硬件解码/弹幕播放；同时彻底精简移除 Android 手机端内原有的 TV 专用适配代码，让手机与大屏职责清晰分离。\n  - **HarmonyOS NEXT 智慧屏**：独立 `tv_entry` 模块（`deviceTypes: [\"tv\"]`），内置原生 `QRCode` 局域网免密配对、方向键焦点导航与基于 `@kit.MediaKit` `AVPlayer` + `XComponent` 的 4K 硬件解码与全屏歌词播控。\n- **三端手机 App 统一扫一扫免密授权三大电视端**：iOS / iPadOS、Android 与 HarmonyOS NEXT 均在「更多 → 账号安全 → 连接电视端」（或设置中心入口）提供统一原生扫码配对入口，兼容 Apple TV、Android TV 与鸿蒙智慧屏。仅接受同一局域网配对端点，并在确认卡片核对电视地址、6 位屏幕配对码与当前账号后才发起无重定向一次性令牌授权；同时保留系统相机网页配对兜底与家庭多成员切换。\n- **支持跨渠道 AI 助手会话延续**：移动端支持直接继续在其他渠道发起的 AI 智能助手会话，修复 Android 切回会话等待停止确认时误报新消息的问题。\n- **Apple 生态目录统一重构**：将原 `ios/` 顶层目录整合为 `apple/`，统一承接 iOS、iPadOS、WidgetKit、Apple TV 与 Top Shelf 共享原生工程与核心库。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.2.0` | `MoviePilot-2.2.0-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.2.0` | `MoviePilot-2.2.0-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Apple TV（tvOS）** | `2.2.0` | `MoviePilot-2.2.0-tvos-unsigned.ipa` | tvOS 17.4+，使用 AetherEngine 7.83.1，含 Top Shelf 扩展。下载后重签安装，重签时保持 App Groups（`group.com.moviepilot.app.tv`）一致。 |\n| **Android 手机/平板（推荐）** | `2.2.0` | `MoviePilot-2.2.0-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android 手机/平板（通用）** | `2.2.0` | `MoviePilot-2.2.0-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备与桌面模拟器。 |\n| **Android TV（推荐）** | `2.2.0` | `MoviePilot-2.2.0-android-tv-arm64-v8a.apk` | 独立电视端（`com.moviepilot.app.tv`），适用于 64 位 ARM Android TV / 智能电视与主流电视盒子（**Android 10+**），内置 MPV 4K 硬解与遥控器焦点体验。 |\n| **Android TV（通用）** | `2.2.0` | `MoviePilot-2.2.0-android-tv-universal.apk` | 独立电视端多架构通用包（`arm64-v8a` / `armeabi-v7a` / `x86_64`），兼容 32 位电视盒子与 x86 电视设备。 |\n| **HarmonyOS NEXT（手机/平板）** | `2.2.0` | `MoviePilot-2.2.0-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）** 手机与平板，供开发者配置签名后安装至真机或模拟器。 |\n| **HarmonyOS NEXT 智慧屏（TV）** | `2.2.0` | `MoviePilot-2.2.0-harmony-tv-unsigned.hap` | 独立鸿蒙智慧屏大屏客户端（`deviceTypes: [\"tv\"]`），内置 AVPlayer 4K 硬解与全屏歌词，供配置签名后安装至鸿蒙智慧屏。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `53`（Android 版本代码 `2020053`，HarmonyOS 版本代码 `2020053`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[8a87e0cf57ff51b3b255d848bf5ddb106432fd13](https://github.com/jxxghp/MoviePilot-App/commit/8a87e0cf57ff51b3b255d848bf5ddb106432fd13)。",
+          "localizedDescription": "MoviePilot **2.2.0** 正式发布 **Apple TV（tvOS）、Android TV 与鸿蒙智慧屏（HarmonyOS NEXT TV）三大电视端独立全原生客户端**，同步更新 iOS / iPadOS、Android 与 HarmonyOS NEXT 手机/平板客户端。\n\n### 本版本核心亮点\n\n- **三大电视端全原生客户端齐发（Apple TV / Android TV / 鸿蒙智慧屏）**：\n  - **统一客厅影院设计语言**：全系采用暗夜光学液态玻璃胶囊顶栏、官方同源 BrandMark 标识、100% 全出血实时羽化海报动态背景与无边框 6 列海报墙；聚焦客厅观影体验，完整提供影院首页（继续观看 / 最近入库 / 我的收藏 / 正在追剧）、媒体库海报墙、剧集 / 单季 / 单集三层详情与「你可能喜欢」关联推荐、精简订阅（零内嵌按钮卡片，遥控点击弹出居中玻璃操作浮层，支持添加/取消订阅）与 30 天追剧日历、1:1 专辑封面音乐中心与全屏 LRC 同步歌词、全局搜索，以及成员与极简电视设置，剔除所有复杂后端管理项。\n  - **Apple TV（tvOS）**：独立 `MoviePilotTV` Target，内置 AetherEngine 7.83.1 4K 播放（直连路由探测、章节打点、弹幕叠加、Info Shelf 与片尾连播）、Bonjour 局域网发现与 `MoviePilotTVTopShelf` 桌面推荐扩展。\n  - **Android TV**：独立 Leanback 模块（`com.moviepilot.app.tv`，可与手机版并行安装），内置 D-Pad 焦点弹簧缩放、NSD 局域网自动发现与 MPV 4K 硬件解码/弹幕播放；同时彻底精简移除 Android 手机端内原有的 TV 专用适配代码，让手机与大屏职责清晰分离。\n  - **HarmonyOS NEXT 智慧屏**：独立 `tv_entry` 模块（`deviceTypes: [\"tv\"]`），内置原生 `QRCode` 局域网免密配对、方向键焦点导航与基于 `@kit.MediaKit` `AVPlayer` + `XComponent` 的 4K 硬件解码与全屏歌词播控。\n- **三端手机 App 统一扫一扫免密授权三大电视端**：iOS / iPadOS、Android 与 HarmonyOS NEXT 均在「更多 → 账号安全 → 连接电视端」（或设置中心入口）提供统一原生扫码配对入口，兼容 Apple TV、Android TV 与鸿蒙智慧屏。仅接受同一局域网配对端点，并在确认卡片核对电视地址、6 位屏幕配对码与当前账号后才发起无重定向一次性令牌授权；同时保留系统相机网页配对兜底与家庭多成员切换。\n- **HarmonyOS NEXT 平板与折叠屏全形态适配及沉浸光感升级**：入口包正式声明支持手机、折叠屏与平板（`deviceTypes: [\"phone\", \"tablet\"]`、`fullscreen / split / floating` 多窗），完整接入折合/展开/三折叠状态与物理折痕避让，实现外屏 4+1 底栏与内屏/平板侧栏零状态丢失无缝切换、半折叠横屏「悬停观影 / 悬停音乐」分屏播控；全面适配 HarmonyOS 7（API 26）官方 `ImmersiveMaterial`（应用级开关 + 全量半模态弹窗沉浸材质 + 沉浸软键盘）及硬件光学毛玻璃与 `hdsEffect.pointLight` 动态受光，并在「主题与外观」提供「沉浸动态光感」开关。\n- **支持跨渠道 AI 助手会话延续**：移动端支持直接继续在其他渠道发起的 AI 智能助手会话，修复 Android 切回会话等待停止确认时误报新消息的问题。\n- **Apple 生态目录统一重构**：将原 `ios/` 顶层目录整合为 `apple/`，统一承接 iOS、iPadOS、WidgetKit、Apple TV 与 Top Shelf 共享原生工程与核心库。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.2.0` | `MoviePilot-2.2.0-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.2.0` | `MoviePilot-2.2.0-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Apple TV（tvOS）** | `2.2.0` | `MoviePilot-2.2.0-tvos-unsigned.ipa` | tvOS 17.4+，使用 AetherEngine 7.83.1，含 Top Shelf 扩展。下载后重签安装，重签时保持 App Groups（`group.com.moviepilot.app.tv`）一致。 |\n| **Android 手机/平板（推荐）** | `2.2.0` | `MoviePilot-2.2.0-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android 手机/平板（通用）** | `2.2.0` | `MoviePilot-2.2.0-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备与桌面模拟器。 |\n| **Android TV（推荐）** | `2.2.0` | `MoviePilot-2.2.0-android-tv-arm64-v8a.apk` | 独立电视端（`com.moviepilot.app.tv`），适用于 64 位 ARM Android TV / 智能电视与主流电视盒子（**Android 10+**），内置 MPV 4K 硬解与遥控器焦点体验。 |\n| **Android TV（通用）** | `2.2.0` | `MoviePilot-2.2.0-android-tv-universal.apk` | 独立电视端多架构通用包（`arm64-v8a` / `armeabi-v7a` / `x86_64`），兼容 32 位电视盒子与 x86 电视设备。 |\n| **HarmonyOS NEXT（手机/平板）** | `2.2.0` | `MoviePilot-2.2.0-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）** 手机与平板，供开发者配置签名后安装至真机或模拟器。 |\n| **HarmonyOS NEXT 智慧屏（TV）** | `2.2.0` | `MoviePilot-2.2.0-harmony-tv-unsigned.hap` | 独立鸿蒙智慧屏大屏客户端（`deviceTypes: [\"tv\"]`），内置 AVPlayer 4K 硬解与全屏歌词，供配置签名后安装至鸿蒙智慧屏。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `53`（Android 版本代码 `2020053`，HarmonyOS 版本代码 `2020053`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。",
           "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.0/MoviePilot-2.2.0-ios-legacy-unsigned.ipa",
-          "size": 31255481,
+          "size": 31255484,
           "minOSVersion": "17.0"
         }
       ]
@@ -2450,11 +2450,11 @@
       "category": "developer",
       "versions": [
         {
-          "version": "0.2.0",
-          "date": "2026-12-25T04:51:23Z",
-          "localizedDescription": "The app now does what Orca's own mobile client does, and it has layouts for iPhone Duo.\n\n### Added\n\n- iPhone Duo, unfolded: a page opens beside its list. Drag the line between them to any width, or put the list away to read on the whole screen. Both sides lay out again as the line moves.\n- iPhone Duo: drag a tab out of the strip to open two sessions side by side.\n- iPhone Duo, half open like a laptop: the lower half is kept for typing, the composer sits on the keyboard and the bars hide while you type.\n- A screen orientation lock of the app's own, in the session menu.\n- Chat: switch to another agent with the next message, move a conversation between a terminal and a chat, and hand a past session to another agent or resume it.\n- Chat: pick permissions, plan and goal modes, skills and Orca's commands from the composer. Requests, the queue and errors dock above it; queued messages fold into a pill and drag into order.\n- Chat: a menu on each message, rewinding files, and a sent message that stays at the top while its reply comes in. A very long message shows only its start.\n- Chat: answers draw pages, pictures, diagrams, callouts, folded sections and tables with pictures in their cells. Steps read as sentences and open in sheets, and a turn lists what it changed.\n- Chat: usage limits, sign-in, retries, turn outcomes and CI results in the transcript, and cards for bots, automations and connectors that can be answered in place.\n- Chat: Translate for selected text, on a full-screen page. Quote is back.\n- Chat: uploads show how far they have come, tall screenshots are cut into readable pieces, and photos are picked in one tap.\n- Chat: write to agents in terminals, change a terminal agent's model and effort, answer workers and paired servers from the coordinator, and mention bots from the @ list.\n- Dictation on the phone or through the computer, with a meter, retry and hold to talk. It carries on in a pill when its chat or terminal is left.\n- Bots: lists with their chats and what needs you, group chats with members' turns live, items to answer, move, snooze and comment on, and a bot's soul, memory, skills and tools.\n- Bots: connect Slack, Linear, GitHub, Google, Composio and webhooks, start from templates, share a bot by link, and chat with agents teammates shared.\n- Automations: search the list, filter runs and edit one in a sheet.\n- Computers: update Orca and agent CLIs from the phone, with the release notes first or overnight. Relay preferences per computer, a Hosts settings page, and the servers behind a computer with their workspaces, chats, bots, agents and tasks.\n- Workspaces: add a project from the phone, choose the repositories of a multi-repo workspace, act on a workspace from its row, and order the list by each family's latest activity or flat.\n- MCP servers: add, share, sign in to and move a computer's servers.\n- Source control: resolve conflicts file by file, read branch and commit diffs, force push after a rebase, search branches, and hand a failed commit to an agent.\n- Review: leave notes on diff lines and send them to an agent, mark files viewed, see pull request threads in the diff, with lines coloured by syntax.\n- Pull requests: create one from the phone, GitLab merge requests, check errors and logs in place, comment threads on their own page, and merging a stacked pull request with those below it.\n- Tasks: three tabs for what's yours and every source, comment, close, merge and start a workspace from an item's page, with every project field shown.\n- Terminal: a key toolbar with shortcuts and history, quick commands, typing prediction, two terminals side by side or stacked, links that open on a tap, and JetBrains Mono, Fira Code and Geist Mono.\n- Files: edit, create, upload and search a workspace's files. Unsaved notes are kept, and leaving asks about them.\n- Home: an activity inbox, published artifacts, Feed led by what needs you, bots as a strip of faces, and three tabs of your choosing in the bar with the rest under More.\n- Agents: group, filter and page the list, and mark rows read or clear them.\n- Pairing: confirm a link before pairing, scan or paste one, and finish a pairing the app was closed in the middle of.\n- Notifications: live alerts, dismissals that follow the desktop, and taps that open the right page.\n- Accounts: sign in from the phone, live usage for every login, and switching profiles from a chat.\n- Settings: regrouped pages, a daily check for a new release, eight more languages, and the build's commit in About. The app reopens where it was left and follows the phone's text size.\n- Diagnostics: crash and connection reports are kept on the phone to copy and share.\n- Offline: the last items, tasks, automations, changes and stats show until the computer answers.\n- The official app's `orca://` page links open here.\n\n### Changed\n\n- A new chat starts with the model picked last, not Claude Sonnet.\n- A workspace that is done and read shows no dot.\n- Texts use the official app's current words.\n- The IPA ships without debug symbols and without the math fonts formulas never use.\n\n### Fixed\n\n- The Live Activity showed the message you sent, not the agent's latest words, and its light sat off centre.\n- The chat jumped when older messages loaded above or a queued message went out, and flickered when pulled past its end.\n- The app froze and was closed when the keyboard opened with messages queued.\n- The context ring stood still through a turn and after compaction.\n- A downloaded file was fetched again each time it was shared.\n- Bold or italic text beside a line break lost its emphasis.\n- A removed computer's keys stayed in the Keychain.\n- A tab's label sat off centre after the strip changed width.\n\n\n---\n\n## What's Changed\n* feat(host): add per-host relay preferences and improve compact layouts by @AS9929 in https://github.com/huami1314/orca-ios/pull/8\n* feat(bots): add group chat for paired desktops by @RicardioMu in https://github.com/huami1314/orca-ios/pull/7\n\n## New Contributors\n* @AS9929 made their first contribution in https://github.com/huami1314/orca-ios/pull/8\n* @RicardioMu made their first contribution in https://github.com/huami1314/orca-ios/pull/7\n\n**Full Changelog**: https://github.com/huami1314/orca-ios/compare/v0.1.10...v0.2.0",
-          "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.0/Orca-iOS-v0.2.0-unsigned.ipa",
-          "size": 20685408,
+          "version": "0.2.1",
+          "date": "2026-12-26T16:23:01Z",
+          "localizedDescription": "### Added\n\n- A Usage widget for the Home Screen, small and medium: an agent's limits, how full they are and when they reset, with a button that has the computer read them again. It needs an app group from whoever signs the app.\n- A space in the empty field takes the suggested prompt, as a swipe does, and the suggestion says so.\n\n### Changed\n\n- Writing is always in the card, with the model beside the +. The one-line form used while the phone stood half open is gone.\n- Beside a list on an unfolded iPhone Duo, the composer rests level with the list's bar.\n\n### Fixed\n\n- The relay session was let go about half a minute after leaving the app, so coming back meant connecting again. It is kept, as before 0.2.0.\n- A chat whose model choices couldn't be read as it opened offered only the agent in its menu until a turn ended. They are read again.\n- A long chat could scroll up by itself a moment after it opened.\n- A message of only a file showed twice after it was sent.\n- A queued message showed no buttons and no sign of waiting until the computer had listed it. It shows as on its way.\n- The model chip could overlap the words in the composer on iPhone Duo.\n\n\n---\n\n## What's Changed\n* fix(composer): stop the model chip overlapping the text on iPhone Duo by @Ssiswent in https://github.com/huami1314/orca-ios/pull/9\n* fix(chat): stop a file-only message showing twice after it is sent by @Ssiswent in https://github.com/huami1314/orca-ios/pull/10\n* fix(chat): stop a long chat scrolling up by itself after it opens by @Ssiswent in https://github.com/huami1314/orca-ios/pull/12\n* feat(home): add a Home Screen usage widget with a refresh button by @Ssiswent in https://github.com/huami1314/orca-ios/pull/15\n\n## New Contributors\n* @Ssiswent made their first contribution in https://github.com/huami1314/orca-ios/pull/9\n\n**Full Changelog**: https://github.com/huami1314/orca-ios/compare/v0.2.0...v0.2.1",
+          "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.1/Orca-iOS-v0.2.1-unsigned.ipa",
+          "size": 20966216,
           "minOSVersion": "26.0"
         }
       ]
@@ -2761,11 +2761,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.7",
-          "date": "2026-12-23T01:01:07Z",
-          "localizedDescription": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.7-Widgets.ipa`** *(uses 2 App IDs · 24.1 MiB)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and **AltStore / SideStore / iloader** on free Apple IDs (`ALTAppGroups` remapping supported) if you have 2 App IDs available. **Sideloadly cannot remap `ALTAppGroups` on free Apple IDs, so widgets will not work with Sideloadly.**\n> - **`Recon_Bolt-v2.7-NoWidgets.ipa`** *(uses 1 App ID · 20.1 MiB)* — Main app only without the Widgets extension. Recommended for **Sideloadly** on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor feature, localization, optimization, and icon update introducing **Head-to-Head**, **Warmup Routine**, complete **French & Spanish** translations, **nearly 10× smaller IPAs** (`24.1 MiB` Widgets / `20.1 MiB` NoWidgets), the **Reveal** & **Damascus** icons, peak **Rank** icons, and **Secret Codes**.\n\n### Highlights\n\n* **Head-to-Head & Warmup Routine:**\n  * Compare yourself against any opponent with a selectable match count, directly accessible from **Career** via the new Head-to-Head button and opponent picker sheet.\n  * Track your pre-game **Warmup Routine** checklist and see how it correlates with your match performance.\n* **Full French & Spanish Support:**\n  * Completed **`fr`**, **`es`**, and **`es-419`** translations using official Valorant terminology.\n  * Bundled root `.lproj` localization tables for `xtool` builds across all 24 languages.\n* **10× Smaller IPAs & Major Performance Gains:**\n  * Reduced `Widgets` IPA from ~232 MiB to **24.1 MiB** and `NoWidgets` from ~115 MiB to **20.1 MiB** via stripped release binaries, DEFLATE-9 compression, deduplicated widget resources, and optimized bundled assets.\n  * Faster cold start, smoother **120 Hz** scrolling, instant cached **Store** & **Live** tabs, and reduced widget memory usage.\n* **New App Icons & Secret Codes:**\n  * Made **Reveal** the new default app icon, added **Damascus**, and introduced unlockable peak **Rank** icons (Iron to Radiant) earned from any connected account.\n  * Reorganized the icon picker with collapsible sections.\n  * Added **Secret Codes** to unlock hidden app icons in **Settings** (verified remotely), with a re-lock option inside **Settings → System Settings**. *(No spoilers here — happy hunting!)*\n* **Stability, Login, Notifications & UI Polish:**\n  * Stronger offline resilience, safer login & multi-account isolation, and hardened background notifications.\n  * Harmonized Light & Dark card surfaces, improved text scaling across dense views, and updated the official website & documentation.\n  * Added the **`v2.7` Release Share Card**.\n\n### How to Install\n\nDownload one of the `.ipa` files below and sideload it onto your iOS device using:\n\n* Windows / macOS: **AltStore / SideStore** (supports Widgets) or [Sideloadly](https://sideloadly.io/) (use `NoWidgets` on free Apple IDs)\n* Linux: [iloader](https://github.com/nab138/iloader) (supports Widgets) or `xtool install --usb <file>.ipa`",
-          "downloadURL": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.7/Recon_Bolt-v2.7-Widgets.ipa",
-          "size": 25302477,
+          "version": "2.7.1",
+          "date": "2026-12-26T15:01:03Z",
+          "localizedDescription": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.7.1-Widgets.ipa`** *(uses 2 App IDs · 25.2 MiB)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and **AltStore / SideStore / iloader** on free Apple IDs (`ALTAppGroups` remapping supported) if you have 2 App IDs available. **Sideloadly cannot remap `ALTAppGroups` on free Apple IDs, so widgets will not work with Sideloadly.**\n> - **`Recon_Bolt-v2.7.1-NoWidgets.ipa`** *(uses 1 App ID · 21.2 MiB)* — Main app only without the Widgets extension. Recommended for **Sideloadly** on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor performance, UI Overhaul, and reliability update introducing **faster cold starts** with tailored screen skeletons, opt-in **Auto Scout** for Live Matches, multi-account **Name History**, **App Icon Studio V2**, a **Top-3 Radiant podium** with auto-paged Leaderboard, and **zero-lag Stats scrolling**.\n\n### Highlights\n\n* **Faster Cold Start, Loading Times & API Optimizations:**\n  * Scoped cold-start hydration to the active tab, added an idle preload cache, switched asset persistence to binary plist, and added tailored screen skeletons with smooth crossfade transitions.\n  * Bisected `SUBJECT_FETCH_ERROR` batches with unfetchable caching, moved Name History search off the main thread, and split Loadout/Inventory caches.\n* **Auto Scout & Multi-Account Name History:**\n  * Added opt-in **Auto Scout** for Live Matches (toggleable in **Settings**) with per-match session caching.\n  * Expanded **Name History** to track friends and party members across all connected accounts.\n* **Zero-Lag Stats & Leaderboard Podium:**\n  * Eliminated scroll lag across **Leaderboard**, **K/D Ratio**, **Win Rate**, **Playtime**, **Hit Distribution**, **Ranked Analysis**, **Economy**, and **Heatmaps** using flattened grouped rows.\n  * Added a **Top-3 Radiant podium** to **Leaderboard** and fixed infinite scroll so the next 100 players load automatically without stutter.\n* **UI Overhaul & Media Polish:**\n  * Added pan support to zoomed image lightboxes, moved the video player to a non-colliding full-screen cover, and added larger **Skin Details** previews with tap-to-zoom.\n  * Synchronized **Match Economy** diverging bars and round selector into a single horizontal timeline.\n  * Hoisted incoming **Friend Requests** above the roster with quick status filters (**In Game / Online / Requests**).\n  * Grouped **Notification Settings** into two compact cards and surfaced **Queue** & **Party Code** controls directly at the top of the **Party** card.\n  * Unified **Career Summary**, **Ranked Analysis**, **Stats** charts, and **Shared Matches** with the design system, plus a compact **Map Ranks** picker sheet.\n* **App Icon Studio V2 & New Secret Icons:**\n  * Redesigned the app icon picker into **App Icon Studio V2** with lazy loading and instant search.\n  * Added new hidden **secret app icons**. *(No spoilers here — happy hunting!)*\n* **Fixes, Localization & Stability:**\n  * Fixed the accent color change bug so theme accents apply live without reloading the root view.\n  * Required confirmation before clearing folders in **Storage Management** and fixed the total match storage calculation.\n  * Guarded Riot Cloud crosshair writes while VALORANT is running, fixed **Wrapped** tab-switch crashes, and completed **French (`fr`)**, **Spanish (`es`)**, and **Latin American Spanish (`es-419`)** translations for all new changes.\n  * Added the **`v2.7.1` Release Share Card** and updated the official website & changelog.\n\n### How to Install\n\nDownload one of the `.ipa` files below and sideload it onto your iOS device using:\n\n* Windows / macOS: **AltStore / SideStore** (supports Widgets) or [Sideloadly](https://sideloadly.io/) (use `NoWidgets` on free Apple IDs)\n* Linux: [iloader](https://github.com/nab138/iloader) (supports Widgets) or `xtool install --usb <file>.ipa`",
+          "downloadURL": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.7.1/Recon_Bolt-v2.7.1-Widgets.ipa",
+          "size": 26433572,
           "minOSVersion": "16.0"
         }
       ]
@@ -2998,9 +2998,9 @@
         {
           "version": "1.0.6",
           "date": "2026-10-08T13:11:34Z",
-          "localizedDescription": "Discord: your status now goes out while something plays, not only once you pause, and it has a progress bar that follows seeks and playback speed. Titles played from Simkl show their season (\"Season 2 · Episode 5\"), and manga shows the same TV icon as anime. The status keeps working after the app was away for a while, and two token refreshes at once no longer sign you out of Discord without a word.\n\nSubtitles: every cue on screen is shown at once, so a long sign no longer hides the dialogue under it. Bottom Padding goes up to 400 pt, so subtitles can sit on the picture when you watch in portrait. The units on the Subtitles settings page are translated.\n\nSimkl: episodes of a title opened from Simkl can be downloaded and have their progress reset from their menu, like AniList episodes.\n\nShirox speaks Thai, in Settings › General › Change Language. The Started On and Finished On labels read as dates in every language, and the already downloaded and already queued toasts are translated.\n\nApp icons: Manga, a new home screen icon in Settings › General › App Icon.\n\nAlso: the player's subtitle settings and episode pickers take your accent color, holding the tab bar opens its menu on every tab when the bar minimizes on scroll, and a few spots that could crash on bad input from a server now handle it.\n\n\n**Downloads:** Shirox.ipa (iPhone, iPad), Shirox-macOS.dmg (Mac), Shirox-Catalyst.dmg (Mac, Catalyst build).",
+          "localizedDescription": "Modules: add one with the + at the top, however long the list is. The list is grouped into Pinned, Shirox, Anime and Manga, with a filter, and a search field once you have more than eight. Swipe a module or hold it to pin it. Pinned modules come first when you choose a source for an episode, and manga modules are no longer listed there.\n\nJellyfin: once you are signed in, your server has its own tab on Home, and its matches show above the results in Search and when you press Watch, whichever module is in use. Connect it in Settings › Providers.\n\nSimkl: on iPhone, shows have the same sideways episode cards as anime, starting at your next episode.\n\nFaster: editing a module's script no longer lags, with long scripts typing is several times faster, and typing a module's link no longer redraws the whole list.\n\nFixes: some videos that other players open, such as MP4 files named .mkv, failed with \"unrecognized file format\" and now play. Titles in Search are no longer cut off at the first letter. The hard line under the top buttons on iPhone is gone. A failed proxy check shows the port as it is.\n\n\n**Downloads:** Shirox.ipa (iPhone, iPad), Shirox-macOS.dmg (Mac), Shirox-Catalyst.dmg (Mac, Catalyst build).",
           "downloadURL": "https://github.com/xibrox/Shirox/releases/download/latest/Shirox.ipa",
-          "size": 27368673,
+          "size": 28131845,
           "minOSVersion": "15.0"
         }
       ]
@@ -3688,6 +3688,61 @@
   ],
   "news": [
     {
+      "appID": "com.kuschqin.madeira.steamui",
+      "title": "iDeck 0.1.3 · 26 Dec 2026",
+      "identifier": "iDeck-release-v0.1.3-alpha.8",
+      "caption": "iDeck 0.1.3 is available.",
+      "date": "2026-12-26T17:25:18Z",
+      "tintColor": "#50D0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDeck/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.8"
+    },
+    {
+      "appID": "com.antunes.app",
+      "title": "Antunes 5.3 · 26 Dec 2026",
+      "identifier": "Antunes-release-5.3",
+      "caption": "Antunes 5.3 is available.",
+      "date": "2026-12-26T16:28:52Z",
+      "tintColor": "#222222",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.3"
+    },
+    {
+      "appID": "com.hghubx.app",
+      "title": "HGhubX 3.10.0 · 26 Dec 2026",
+      "identifier": "HGhubX-release-v3.10.0",
+      "caption": "HGhubX 3.10.0 is available.",
+      "date": "2026-12-26T16:25:26Z",
+      "tintColor": "#60CDFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.10.0"
+    },
+    {
+      "appID": "com.thm.orcaios",
+      "title": "Orca 0.2.1 · 26 Dec 2026",
+      "identifier": "Orca-release-v0.2.1",
+      "caption": "Orca 0.2.1 is available.",
+      "date": "2026-12-26T16:23:01Z",
+      "tintColor": "#151619",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Orca/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/huami1314/orca-ios/releases/tag/v0.2.1"
+    },
+    {
+      "appID": "com.dtl21.Recon-Bolt",
+      "title": "Recon Bolt Revived 2.7.1 · 26 Dec 2026",
+      "identifier": "Recon Bolt Revived-release-v2.7.1",
+      "caption": "Recon Bolt Revived 2.7.1 is available.",
+      "date": "2026-12-26T15:01:03Z",
+      "tintColor": "#1D8BFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.7.1"
+    },
+    {
       "appID": "ani.baka",
       "title": "AniBaka 5.3.1 · 26 Dec 2026",
       "identifier": "AniBaka-release-5.3.1+261226",
@@ -3774,17 +3829,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Madeira/images/news.webp",
       "notify": true,
       "url": "https://github.com/willfaust/Madeira/releases/tag/v0.3.13"
-    },
-    {
-      "appID": "com.kuschqin.madeira.steamui",
-      "title": "iDeck 0.1.3 · 26 Dec 2026",
-      "identifier": "iDeck-release-v0.1.3-alpha.7",
-      "caption": "iDeck 0.1.3 is available.",
-      "date": "2026-12-26T05:26:54Z",
-      "tintColor": "#50D0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDeck/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.7"
     },
     {
       "appID": "io.nekohasekai.screensharing",
@@ -3875,17 +3919,6 @@
       "url": "https://github.com/team-spotube/spotube/releases/tag/v6.3.0"
     },
     {
-      "appID": "com.antunes.app",
-      "title": "Antunes 5.2 · 25 Dec 2026",
-      "identifier": "Antunes-release-5.2",
-      "caption": "Antunes 5.2 is available.",
-      "date": "2026-12-25T15:50:19Z",
-      "tintColor": "#222222",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.2"
-    },
-    {
       "appID": "dev.bilisail.bilisail",
       "title": "BiliSail 1.3.4 · 25 Dec 2026",
       "identifier": "BiliSail-release-v1.3.4+2",
@@ -3961,17 +3994,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/news.webp",
       "notify": true,
       "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.29"
-    },
-    {
-      "appID": "com.thm.orcaios",
-      "title": "Orca 0.2.0 · 25 Dec 2026",
-      "identifier": "Orca-release-v0.2.0",
-      "caption": "Orca 0.2.0 is available.",
-      "date": "2026-12-25T04:51:23Z",
-      "tintColor": "#151619",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Orca/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/huami1314/orca-ios/releases/tag/v0.2.0"
     },
     {
       "appID": "org.zhaohe.MiniWatts",
@@ -4181,28 +4203,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
       "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.38-release"
-    },
-    {
-      "appID": "com.hghubx.app",
-      "title": "HGhubX 3.9.3 · 23 Dec 2026",
-      "identifier": "HGhubX-release-v3.9.3",
-      "caption": "HGhubX 3.9.3 is available.",
-      "date": "2026-12-23T01:06:10Z",
-      "tintColor": "#60CDFF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.9.3"
-    },
-    {
-      "appID": "com.dtl21.Recon-Bolt",
-      "title": "Recon Bolt Revived 2.7 · 23 Dec 2026",
-      "identifier": "Recon Bolt Revived-release-v2.7",
-      "caption": "Recon Bolt Revived 2.7 is available.",
-      "date": "2026-12-23T01:01:07Z",
-      "tintColor": "#1D8BFF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.7"
     },
     {
       "appID": "com.neogamelab.neostation",

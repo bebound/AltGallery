@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "5.2",
-          "date": "2026-12-25T15:50:19Z",
-          "localizedDescription": "# Antunes 5.2\n\nAntunes 5.2 是一次面向双端听感、续航与稳定性的累计升级。本版带来全新的副歌定位，补齐 1–10 首提前预加载、仅 Wi‑Fi 与 iOS 强制 120Hz，同时把多歌手跳转、电台收藏、锁屏续播、歌词来源隔离、Apple Music 风格细节和 Android 9 兼容打磨到位。\n\n以下更新内容按相对 5.0 的累计升级整理。\n\n## 新增功能\n\n### 双端（iOS & Android）\n\n1. **提前预加载与「仅 Wi‑Fi」**：「设置 → 通用」新增提前预加载（1–10 首，默认 1 首），2–10 首时自动缓存后续曲目并在 24 小时未播后清理；新增「仅 Wi‑Fi」（默认开启，移动流量下回落为 1 首）。\n2. **进度条副歌定位**：「设置 → 播放器与歌单风格」新增副歌定位（关 / 定位点 / 区域，默认定位点），全平台自动匹配，覆盖条形与环形进度条；点击吸附并震动反馈，拖动精确定位。\n\n### iOS 端\n\n1. **强制 120Hz**：「设置 → 通用」新增开关（默认关闭），前台锁定高刷新率，退后台与锁屏时自动暂停。\n\n## 优化与修复\n\n### 双端（iOS & Android）\n\n1. 长按「查看歌手」支持区分多歌手，与播放器内保持一致，可拆分并跳转到对应歌手。\n2. 电台左键改为「收藏」，替换原删除键，支持多账号收藏列表。\n3. 修复关闭「平台主题色」后的控件对比度问题：解决深色模式开关融底及按钮白底白字。\n4. 修复「点击搜索自动弹出键盘」的误触发：仅在主动搜索或切换至搜索页时弹出。\n5. 修复锁屏长时在线播放无法切歌：强化网络保活、断链重试与播放状态恢复。\n6. 修复单曲歌词来源隔离：默认保持自动，单曲切换按「平台 + 曲目」独立生效。\n7. 优化网易云手机验证码登录：改用加密通道，补全版本参数与回退机制。\n8. 优化 Apple Music 风格视觉与歌词按钮：更新双气泡翻译与三线正弦波音质图标；两套播放器的翻译 / 注音按钮移至进度条上方，随歌词对齐对称排布，操控栏收缩与横屏时自动隐藏。\n9. 优化开关翻译 / 注音时的歌词锚定：保持当前播放句位置不动，上下歌词自然让位。\n\n### iOS 端\n\n1. 优化 iOS 16.x 系统上的自建玻璃圆角：账号卡片、「我的音乐」与歌单整合为统一的 24pt 连续大圆角。\n2. 修复「播放来源」设置行异常换行：改用原生单行布局，避免空间充足时折行。\n\n### Android 端\n\n1. 适配 Android 9（含车机）安装与下载：最低支持降至 API 28，并启用 v1+v2 双签名，补充离线下载兼容方案。\n2. 修复 Android 9 启动白屏：替换高版本原生接口，补齐旧版 WebView 模块头与 JS 兼容垫片。\n3. 修复自建玻璃底栏切页闪烁：改用真实 DOM 退场动画替代 View Transition，消除切页模糊闪烁。\n\n## 安装包\n\n- **Android**：`Antunes-5.2.apk`，versionCode 52，支持 Android 9 及以上。\n- **iOS**：`Antunes-5.2.ipa`，版本 5.2（69），支持 iOS 16 及以上，arm64，ad-hoc 侧载签名。\n\n```text\nAntunes-5.2.apk\nSHA-256: e2faa3d14bf93c3cb3612d970dfbc2d8128e2e928d117a9dbf8f1e3bd81ad804\n\nAntunes-5.2.ipa\nSHA-256: 25b2bdbb25ca571cb7616d7d593987247d76d21b0b0bfee620ce04e78cce9c02\n```",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Anyu1014/Antunes/releases/download/5.2/Antunes-5.2.ipa",
-          "size": 13104387,
+          "version": "5.3",
+          "date": "2026-12-26T16:28:52Z",
+          "localizedDescription": "# Antunes 5.3\n\nAntunes 5.3 聚焦歌词可读性、播放控制与跨系统稳定性。双端新增本地歌词注音、指定次数单曲循环与播放队列来源歌单直达，并扩展副歌高潮标记的匹配能力；iOS 集中修复歌词裁切、高刷新率卡顿、单曲循环音量衰减、CarPlay 恢复和系统适配问题，Android 修复字体缩放与后台返回白屏。\n\n## 双端新增与改进\n\n1. **本地歌词注音**：支持离线日语假名 / 罗马音注音；没有远端注音时，由本地自动生成。\n2. **副歌高潮标记扩展**：增强副歌识别与标记能力，新增酷狗高潮接口兜底匹配。\n3. **指定次数单曲循环**：单曲循环不再只有无限重复，可按指定次数播放当前歌曲。\n4. **播放队列来源歌单直达**：播放队列顶部新增来源歌单展示，并可一键跳转至对应歌单。\n\n## iOS 新增与修复\n\n1. **歌单排序页支持删除歌单**：新增删除按钮与左滑删除，并带有二次确认，避免误删。\n2. **修复长句歌词显示不全**：默认播放器中的长句歌词放大后右侧被裁切的问题已修复，改为自动折行，与 Apple Music 播放器风格保持一致。\n3. **重新适配 iPhone 17 / ProMotion 120Hz**：修复无论是否开启「强制 120 帧」都会卡顿的问题，让高刷新率体验更稳定。\n4. **修复单曲循环音量变小**：解决单曲循环第二遍声音变小的问题，保持重复播放时的音量一致。\n5. **修复自定义音源偶发无声**：解决自定义音源偶发出现进度条仍在走、但切歌与播放均无声的问题。\n6. **修复 CarPlay 后台恢复播放**：解决后台久置后连接 CarPlay、点击播放无反应，需要杀进程重开的问题。\n7. **修复繁体中文界面语言混杂**：完善繁体中文资源，解决系统语言为繁体中文时界面简中与英文混杂的问题。\n8. **修复 iOS 26.x 竖式底栏偏高**：针对 iOS 26.x 调整竖式底栏布局，不影响 iOS 27.x。\n9. **修复 iOS 16 边缘返回手势**：解决歌单页边缘右滑返回失效的问题。\n\n## Android 修复\n\n1. **修复字体大小失控**：解决部分安卓设备字体巨大、不受应用内全局字体大小调控的问题。\n2. **修复后台返回偶发白屏**：解决部分安卓设备从后台回到前台时偶发全白屏、需要冷启动才能恢复的问题。\n\n## 安装包\n\n- **Android**：`Antunes-5.3.apk`，versionCode 53，支持 Android 9 及以上。\n- **iOS**：`Antunes-5.3.ipa`，版本 5.3（70），arm64，支持 iOS 16 及以上，ad-hoc 侧载签名。\n\n```text\nAntunes-5.3.apk\nSHA-256: dbaffc8848573c6b24249d76d6cfb85e246a3963dd67f8756d3dba48685c80c5\n\nAntunes-5.3.ipa\nSHA-256: 8fcb270d010f6217f3d6cc78d1f0475615cc984b2dc1139e2e59649d8947e31f\n```",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Anyu1014/Antunes/releases/download/5.3/Antunes-5.3.ipa",
+          "size": 14012136,
           "minOSVersion": "16.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.antunes.app",
-      "title": "Antunes 5.2 · 25 Dec 2026",
-      "identifier": "Antunes-release-5.2",
-      "caption": "Antunes 5.2 is available.",
-      "date": "2026-12-25T15:50:19Z",
+      "title": "Antunes 5.3 · 26 Dec 2026",
+      "identifier": "Antunes-release-5.3",
+      "caption": "Antunes 5.3 is available.",
+      "date": "2026-12-26T16:28:52Z",
       "tintColor": "#222222",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.2"
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.3"
     }
   ]
 }
