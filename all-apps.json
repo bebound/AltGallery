@@ -328,7 +328,7 @@
         {
           "version": "3.3.2",
           "date": "2026-12-25T17:39:02Z",
-          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"382\" height=\"728\" alt=\"image\" src=\"https://github.com/user-attachments/assets/eaf27ff3-bed3-4ba6-a253-744bfa00250c\" />",
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c1215a7c-89b2-4945-bced-50abc9ba5025\" />\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9f724790-6c0f-43be-b5d6-fa94ec311e5b\" />\r\n\r\n\r\n<img width=\"382\" height=\"728\" alt=\"image\" src=\"https://github.com/user-attachments/assets/eaf27ff3-bed3-4ba6-a253-744bfa00250c\" />",
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.2/APP_3.3.2.ipa",
           "size": 70257601,
           "minOSVersion": "16.4"
@@ -1469,11 +1469,11 @@
       "versions": [
         {
           "version": "0.1.3",
-          "buildVersion": "145",
-          "date": "2026-11-06T05:45:57Z",
-          "localizedDescription": "# Steam64 setup, one step at a time\n\n**Experimental prerelease · Build145 · Known issue: Steam can freeze after the third game exit. This update improves setup; it does not fix that stability issue.**\n\n## What’s new\n\n- **Install Steam64 in the launcher:** downloads the matched Steam/browser packages from Valve over HTTPS, verifies sizes/SHA-256 and installs with rollback. Cancel/retry, Verify/Repair and Return to previous environment are available.\n- **Four clear actions:** Install Steam → Connect LocalDevVPN → Pair this device → Enable JIT. Runtime preparation is automatic, signing/address checks remain mandatory, completed steps are checked/skipped and the view follows the next action.\n- **Pair in iDeck:** starts the existing on-device pairing immediately with live instructions/PIN, without hunting through JIT settings. iOS calls the pairing host Madeira. Advanced methods/import/recovery/account/auto-start settings are collapsed.\n- **Data stays yours:** the original environment remains intact; no auth cache, game or save is silently transferred. Use Valve’s own login and Steam Guard yourself.\n\n## Install and test\n\nDownload `iDeck-0.1.3-alpha.6-build145.ipa` and `SHA256SUMS`, verify the hash, then sign/sideload using your own coherent development main/helper profiles. Keep `MadeiraJITHelper.appex` and debugging permission; signing alone does not activate JIT. Back up saves and keep the same app identity when upgrading—uninstalling can erase local data.\n\nOpen iDeck and follow the highlighted setup step; fully close/reopen when prompted after installing Steam64. For on-device pairing use iOS27; iOS26 offers pairing-file import. Activate JIT again for each new app process.\n\nThe IPA includes the local runtime and pinned source-built open support components, **no Valve Steam client/libcef, games, accounts, maintainer profile or pairing file**. The installer acquires the client from Valve. Both source companions, relink, license/audit and inventory/checksum assets accompany this release.\n\n## What was verified\n\nThe user reports Build144 installation can complete. Build145 passed host ordering/skip/restart/signing/VA checks, installer/rollback/privacy regressions, existing JIT integration checks and full Xcode compilation. Its separate Fresh Test version was development-signed, installed/read back and opened on an iPhone15ProMax; original iDeck was preserved. The public ad-hoc IPA was audited (1480files, no findings), and its105-input relink ran with all30TEXT section hashes matching.\n\nThe complete revised145 first-run UI, another-device sideload/JIT, new Steam login and repeated gameplay have **not** received a new acceptance result; the public IPA was not installed again after ad-hoc packaging. iPad, Bluetooth and arbitrary games are not validated by this release. Full independent-machine/offline runtime rebuilding is not claimed.\n\n## Limits that still matter\n\n- **Third game return may freeze Steam.** Report the first failing stage and game-cycle count.\n- Steam64 does **not** enlarge the device’s virtual address space. Unsupported layouts can still fail;32-bit games/helpers may still hit separate limits. Guards remain enabled.\n- The compatibility snapshot is **Steam manifest1769025840 (January22,2026), CEF126**, held to its matched components. It is not the latest Steam/Chromium and has security/compatibility limitations; future snapshots need fresh review.\n- Game support remains limited. No DRM, authentication or anti-cheat bypass is provided. Never post credentials, Steam Guard data, pairing files, profiles or raw personal logs.\n\nSee [the four-step guide](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.6/docs/STEAM64_SETUP.md), [Build145 evidence](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.6/docs/release/BUILD145_RESULTS.md) and the bilingual README.",
-          "downloadURL": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa",
-          "size": 173835258,
+          "buildVersion": "791",
+          "date": "2026-12-26T05:26:54Z",
+          "localizedDescription": "[Build 791 IPA](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/iDeck-0.1.3-alpha.7-build791.ipa) · [Installation](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.7/docs/INSTALL_IPA.md) · [Device validation](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.7/docs/release/ALPHA7_VALIDATION.md) · [中文](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.7/docs/release/RELEASE_NOTES_ALPHA7.md#中文)\n\nCrab Game reached its 3D menu and returned to Steam automatically five\ntimes in one session. Steam showed Play and completed cloud sync after\neach exit. A separate launch failed before login. The test used a separate app identity. The public IPA retains the\nAlpha 6 identifiers and requires your own development signature.\n\n## English\n\n- Built-in JIT now looks up the local pairing service while iDeck is open.\n  If discovery fails, the error identifies the pairing or network step.\n- Steam Big Picture has more room for browser tables when opening Library.\n  The translation cache has less address space available, down from 7 GiB\n  to 5.5 GiB. Large games may reach this limit sooner.\n- The Steam64 runtime tracks game threads and reuses selected reservations\n  after a verified clean exit. Crab Game also uses\n  part of its existing stack reservation for thread support stacks to\n  reduce launch failures when free memory is fragmented.\n- The JIT pool tracks more freed blocks. This reduces failed graphics\n  starts when repeated launches fill the tracking table. With image\n  overflow enabled, iDeck also leaves more space for DLLs when allocating\n  large code buffers. Smaller buffers can increase recompilation.\n- Crab Game defaults to one Unity job worker to reduce startup contention.\n  Explicit worker settings take precedence. This may affect performance.\n- Clearing a thread-local slot in a game no longer clears the same slot\n  in Steam or another Windows process.\n- The ARM64EC D3D11 upload path retries a failed staging allocation once.\n  An incomplete copy no longer reaches the Metal command queue.\n- When normal placement runs out of room, Crab Game can use one unclaimed\n  512 MiB reservation for three large DLLs. This leaves one fewer table\n  available to the browser until the app exits.\n- On return to Big Picture, iDeck removes obsolete game layers, requests a\n  redraw and refreshes hover in the focused window. A stationary pointer\n  may move vertically for 180 ms after about 11.5 seconds, by up to 128\n  pixels. No clicks or keystrokes are sent.\n\n### Updating\n\nUse the same signing identity and bundle identifier to update in place.\nKeep the JIT extension and increased memory option. Do not uninstall to\ntroubleshoot an update. Open iDeck, allow Local Network access, then enable\nJIT before launching Steam. Each fresh app process needs JIT again.\nAfter exiting a game, wait for Play and Steam Cloud to show up to date.\nIf a save conflict appears, stop and check both copies.\n\nSteam can stall before login if iOS only provides the smaller JIT pool.\nWith no game running, reopen iDeck and enable JIT again. You can also\nencounter launch failures after leaving Steam idle for a long time.\nIf this happens, confirm the game has closed and check cloud sync before\nrestarting iDeck and enabling JIT again.\n\n### Test scope\n\nOne iPhone 15 Pro Max, iOS 27.0, iLoader 2.4.5 over USB with increased\nmemory enabled. The comparison covers built-in JIT on this setup.\nAlpha 6 attached in 0 of 3 attempts and Build 739 attached in 3 of 3\non the same comparison installation. On the separate game installation,\nBuild 791 attached in 3 of 3 fresh processes. Two launched Steam. One\nfailed before login and the next completed the full five-cycle test.\nThe third process tested JIT alone. No frame rate comparison was made.\nMultiplayer, other games, other signing configurations and save restoration\nremain unverified.\n\n## 中文\n\nBuild 791 在同一会话中连续五次进入 Crab Game 3D 主菜单、正常退出并自动返回 Steam，每次都恢复了 Play 和云同步。另一次启动在登录前失败。测试使用独立应用标识。公开 IPA 沿用 Alpha 6 的应用标识，安装前需使用自己的开发账号重新签名。详见[中文安装指南](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.7/README.zh-CN.md)。\n\n- 修复游戏释放线程局部存储时误清除 Steam 或其他 Windows 进程同编号槽位的问题。\n- iDeck 在前台查找本机配对服务。内置 JIT 启用失败时会提示出错的步骤。\n- 为 Steam 大屏幕模式的游戏库预留更多浏览器表空间。翻译缓存的可用地址空间从 7 GiB 缩至 5.5 GiB，大型游戏可能更早遇到上限。\n- Steam64 会跟踪游戏线程。确认游戏正常退出、线程已结束后，才复用符合条件的内存预留区，Crab Game 的线程辅助栈也可使用已有的栈预留区，减少因地址空间碎片导致的启动失败。\n- JIT 池可记录更多已经释放的内存块，降低反复启动后图形组件加载失败的风险。启用镜像溢出分配时，大型代码缓冲区会为 DLL 留出更多空间。缓冲区变小可能增加重复编译。\n- Crab Game 默认使用一个 Unity 作业线程以减少启动时的资源竞争。手动指定的线程设置优先。这项改动可能影响性能。\n- ARM64EC 版 D3D11 在分配纹理上传缓冲区失败时重试一次，避免把不完整的复制命令提交给 Metal。\n- 常规地址空间不足时，Crab Game 可从未使用的预留区中取一个 512 MiB 区域，供三个大型 DLL 使用。占用后，浏览器在本次应用运行期间可用的预留表会少一个。\n- 返回 Steam 时清理残留的游戏图层，请求重绘，并在前台窗口刷新悬停状态。约 11.5 秒后，静止指针可能纵向移动最多 128 像素，停留 180 毫秒。不会模拟点击或按键。\n\n### 升级方法\n\n沿用原签名身份和应用标识符覆盖安装，保留 JIT 扩展和 Memory+，请勿卸载。打开 iDeck 并允许本地网络访问，先启用 JIT，再启动 Steam。每次新启动应用进程都需要重新启用 JIT。退出游戏后，等待 Play 出现且 Steam 云同步完成。如有存档冲突，先核实两份存档。\n\niOS 仅能分配较小的 JIT 池时，Steam 可能在登录前卡住。确认没有游戏运行后，可重新打开 iDeck 并启用 JIT。Steam 长时间待机后，游戏仍可能启动失败。遇到这种情况，请先确认游戏已退出并检查云同步，再重新打开 iDeck 并启用 JIT。\n\n### 测试范围\n\n真机环境为一台 iPhone 15 Pro Max，iOS 27.0，使用 iLoader 2.4.5 经 USB 安装并启用 Memory+。版本对比限于该配置下的内置 JIT。同一对照安装中，Alpha 6 的内置 JIT 成功 0/3 次，Build 739 成功 3/3 次。另一个保留游戏的测试安装中，Build 791 的内置 JIT 在三个新进程中均成功附加。其中两次启动了 Steam，第一次在登录前失败，第二次通过完整五轮测试，第三个进程仅验证了 JIT。未对比帧率，也未验证多人联机、其他游戏、其他签名配置或存档恢复。\n\n[Rebuild instructions](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.7/docs/release/REBUILD.md#alpha-7-build-791) · [PR #9](https://github.com/kuscholar/iDeck/pull/9)",
+          "downloadURL": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/iDeck-0.1.3-alpha.7-build791.ipa",
+          "size": 173287432,
           "minOSVersion": "26.0"
         }
       ]
@@ -1973,11 +1973,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.3.6",
-          "date": "2026-12-24T23:35:44Z",
-          "localizedDescription": "**New since 0.3.4** (there is no public 0.3.5: everything made for it is in here)\n- Christmas look on December 24 and 25: snow and lights in the Library and on the starting screen, with soft fireworks while a game starts. The snowflake button at the top of the Library changes it or turns it off\n- On January 1 the app's spinners are small fireworks\n- Pause in the in-game menu holds a game that has no pause of its own (not on Wine Linux)\n- With touch controls, the iPhone vibrates where a controller would\n- Touch controls can hide when nobody uses them: \"Hide when not used\" in the in-game menu, set to Never at first\n- When nothing can control the game, one line says where the touch controls are\n- \"Fix this game automatically\" reads a game's log many times faster\n- Counter-Strike 2: \"Steam's online service\" on the game's Fixes page, off until you turn it on. Read the warning there first: nobody has tried it on a device yet, and a VAC ban is permanent\n- Batch files find the small Windows tools they call, windows that opened off the screen come back, and a folder or drive can be added on copies signed with another App ID\n- Xbox: a calmer download screen, asks for the right sign-in token in games that use PlayFab, and the game's own program is started instead of a helper\n- Copies of a game from another store get that game's settings too\n- Repairs for video, memory, DirectX 9, 11 and 12, and games that quit at start\n- New or updated settings and fixes for Counter-Strike 2, Resident Evil Requiem, Escape the Backrooms, Rocket League from Epic, Heroes of Might and Magic 3 from GOG, Hades, Hades II, Dark Souls: Remastered, Dying Light, Need for Speed: The Run, Hi-Fi RUSH and more\n- Seven pull requests are in: Steam downloads unpack on several cores, lighter work in Wine's server and log reading, and building for the iOS Simulator\n\n**Before you install**\n- It installs over the version you have and uses the same app ID. The build number is 306.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was made from. GitHub's own \"Source code\" links leave out Wine, FEX, DXMT and Madeira Dock.\n\nSource of the MIDI sound bank (TimGM6mb, GPL-2.0) with its notices: Madeira-0.3.6-soundfont-source.zip\n\nMadeira is by Will Faust and its contributors. All credits and licences are in the app and in the source zip.\n\n---\n\nWill Faust created Madeira, and none of this would be possible without him. Support him on Cash App: [&#36;willfaustcubergang](https://cash.app/$willfaustcubergang)\n\nCoffees help pay for Get Help and Claude, the tools behind every build. https://buymeacoffee.com/camhawk",
-          "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.3.6/Madeira-0.3.6.ipa",
-          "size": 426678915,
+          "version": "0.3.13",
+          "date": "2026-12-26T06:40:43Z",
+          "localizedDescription": "**New since 0.3.6** (0.3.7 to 0.3.12 were test builds: everything in them is here)\n\n**The app**\n- A new look for the Library and the game page, with wide art and the game's own pictures. Settings > Appearance > New Library look turns it off\n- A controller now works on the starting screen and in the in-game menu\n- Mods: picking a file once is enough\n- JIT setup explains the free WireGuard app when LocalDevVPN is not installed, because LocalDevVPN left the App Store. It needs SideStore 0.7.0 or newer and Wi-Fi. If you already have LocalDevVPN, keep it: nothing changes for you\n- Touch: with Pointer mode on Relative, the game's own cursor is drawn while you move it with a finger, and a tap clicks there\n- A game keeps running when the launcher that started it closes by itself\n- When Steam refuses to start a game, Madeira says why in words instead of a number\n- \"Fix this game automatically\" can use settings that already worked for the same game on the same model of iPhone or iPad\n- The Christmas and New Year look is gone. The small firework spinner stays\n- The \"Does it run?\" list has results up to December 25\n\n**Speed and memory**\n- DirectX 9, 10 and 11 games have less to do for every drawn object. This can use up to 48 MB more memory. To turn it off for a game, put `env.MADEIRA_DXMT_DYN_FAST = 0` in its settings\n- Calls from 64-bit games into Windows' own files are found faster\n- Counter-Strike 2, Deadlock and Heavy Rain's demo keep drawing while new shaders are made, so they should stutter less\n- iPhones and iPads with 4 GB of memory take less memory for translated code after a game closed early\n\n**Games**\n- New or updated settings and fixes for Resident Evil Requiem, Roblox Studio, Overwatch, Black Ops III, BeamNG.drive, Elden Ring, Sekiro, Slay the Spire 2, Fallout 76, Crusader Kings III, inZOI, MechWarrior 5: Clans, LIMBO, Splinter Cell: Chaos Theory, Need for Speed: Underground 2, Schedule I, Supermarket Together, FNaF Remake Maps, Asphalt Legends and more. Many come from game logs and are not confirmed on a device yet. If you changed a game's settings, use Reset to Recommended at the bottom of them\n- Godot 4 games start on OpenGL instead of closing at start\n- Windows Media movies play in more games, and videos in 64-bit games have the right blue\n- 32-bit games that crashed while asking for the graphics card, such as BioShock Infinite and Celeste, get an answer\n\n**From pull requests**\n- Windows Media movies, a Windows language for each game (Japanese, Simplified and Traditional Chinese) and settings for Aokana, by wenze-allen\n- Screen shapes that follow an iPhone Duo's fold, by Lee Simpson\n- Two compatibility settings for number handling and video, by yufeiran\n\n**Before you install**\n- It installs over the version you have and uses the same app ID. The build number is 313.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was made from. GitHub's own \"Source code\" links leave out Wine, FEX, DXMT and Madeira Dock.\n\nSource of the MIDI sound bank (TimGM6mb, GPL-2.0) with its notices: Madeira-0.3.13-soundfont-source.zip\n\nMadeira is by Will Faust and its contributors. All credits and licences are in the app and in the source zip.\n\n---\n\nWill Faust created Madeira, and none of this would be possible without him. Support him on Cash App: [&#36;willfaustcubergang](https://cash.app/$willfaustcubergang)\n\nCoffees help pay for Get Help and Claude, the tools behind every build. https://buymeacoffee.com/camhawk",
+          "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.3.13/Madeira-0.3.13.ipa",
+          "size": 435385145,
           "minOSVersion": "17.0"
         }
       ]
@@ -3688,6 +3688,28 @@
   ],
   "news": [
     {
+      "appID": "com.willfaust.madeora",
+      "title": "Madeira 0.3.13 · 26 Dec 2026",
+      "identifier": "Madeira-release-v0.3.13",
+      "caption": "Madeira 0.3.13 is available.",
+      "date": "2026-12-26T06:40:43Z",
+      "tintColor": "#7B68EE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Madeira/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/willfaust/Madeira/releases/tag/v0.3.13"
+    },
+    {
+      "appID": "com.kuschqin.madeira.steamui",
+      "title": "iDeck 0.1.3 · 26 Dec 2026",
+      "identifier": "iDeck-release-v0.1.3-alpha.7",
+      "caption": "iDeck 0.1.3 is available.",
+      "date": "2026-12-26T05:26:54Z",
+      "tintColor": "#50D0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDeck/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.7"
+    },
+    {
       "appID": "io.nekohasekai.screensharing",
       "title": "Open Screen Sharing 1.1.1 · 26 Dec 2026",
       "identifier": "Open Screen Sharing-release-v1.1.1",
@@ -3917,17 +3939,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MiniWatts/images/news.webp",
       "notify": true,
       "url": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.8.0"
-    },
-    {
-      "appID": "com.willfaust.madeora",
-      "title": "Madeira 0.3.6 · 24 Dec 2026",
-      "identifier": "Madeira-release-v0.3.6",
-      "caption": "Madeira 0.3.6 is available.",
-      "date": "2026-12-24T23:35:44Z",
-      "tintColor": "#7B68EE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Madeira/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/willfaust/Madeira/releases/tag/v0.3.6"
     },
     {
       "appID": "ryuk2.anoxclan.com",
@@ -4984,17 +4995,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RushHours/images/news.webp",
       "notify": true,
       "url": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/tag/v2.2.2-b70"
-    },
-    {
-      "appID": "com.kuschqin.madeira.steamui",
-      "title": "iDeck 0.1.3 · 06 Nov 2026",
-      "identifier": "iDeck-release-v0.1.3-alpha.6",
-      "caption": "iDeck 0.1.3 is available.",
-      "date": "2026-11-06T05:45:57Z",
-      "tintColor": "#50D0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDeck/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.6"
     },
     {
       "appID": "com.husk.app",
