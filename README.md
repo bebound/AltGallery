@@ -17,7 +17,7 @@
 
 <p>If AltGallery is useful to you, please <strong>star the project</strong> to help more people discover it.</p>
 
-<p>Browse the AltGallery in your browser: <a href="https://altgallery.fromkk.com/">altgallery.fromkk.com</a></p>
+<p>Browse the app catalog and add the full AltGallery source or individual app sources to clients: <a href="https://altgallery.fromkk.com/">altgallery.fromkk.com</a></p>
 
 <p align="center">
 <a href="https://altdirect.app/?url=https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/all-apps.json" target="_blank">

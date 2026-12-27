@@ -17,7 +17,7 @@
 
 <p>如果 AltGallery 对你有帮助，欢迎<strong>给项目点个 Star</strong>，让更多人发现它。</p>
 
-<p >在浏览器中浏览AltGallery：<a href="https://altgallery.fromkk.com/">altgallery.fromkk.com</a></p>
+<p>浏览应用目录，并将包含全部应用的 AltGallery 源或单个应用源添加到客户端：<a href="https://altgallery.fromkk.com/">altgallery.fromkk.com</a></p>
 
 <p align="center">
 <a href="https://altdirect.app/?url=https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/all-apps.json" target="_blank">
