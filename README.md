@@ -15,7 +15,7 @@
 
 <p>Curated AltStore sources for open-source iOS apps on GitHub. All sources are generated with <a href="https://github.com/bebound/AltGen">AltGen</a>. It can be used with <a href="https://github.com/altstoreio/Altstore">AltStore</a>, <a href="https://github.com/SideStore/SideStore">SideStore</a>, <a href="https://github.com/LiveContainer/LiveContainer">LiveContainer</a>, <a href="https://github.com/claration/Feather">Feather</a> or other compatible apps.</p>
 
-<p>If AltGallery is useful to you, please star the project on GitHub to help more people discover it.</p>
+<p>If AltGallery is useful to you, please <strong>star the project</strong> to help more people discover it.</p>
 
 <p>Browse the AltGallery in your browser: <a href="https://altgallery.fromkk.com/">altgallery.fromkk.com</a></p>
 
