@@ -1044,6 +1044,35 @@
       ]
     },
     {
+      "name": "ePhone",
+      "bundleIdentifier": "com.ephone.app",
+      "developerName": "ePhone",
+      "subtitle": "Run virtual phones on your iPhone or iPad",
+      "localizedDescription": "ePhone runs virtual phones on your iPhone or iPad. Choose from 16 phones, including iPhone OS 3.1.3 on a virtual iPhone 3G, Android, Linux, Windows Phone, and more; requires iOS 15.0 or later.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/app-library.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/app-settings.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/app-setup.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/app-tiles.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/ubuntu-touch.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/windows-10-mobile-start.webp"
+      ],
+      "tintColor": "#70C060",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "2.2.6",
+          "buildVersion": "73",
+          "date": "2026-12-26T12:27:09Z",
+          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.6, build 73.\n\n- **File:** `ePhone-2.2.6-adhoc.ipa` (63,169,606 bytes)\n- **SHA-256:** `ee7ef8e3be1b3159e2c7a7dc0fd055bbebe95597d4494f4952b367cb77743a8d`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in build 73\n\nBuild 73 adds full-screen emulation, guest sound, clipboard tools, zip phone backups with a Shared folder, a new-build notice and an appearance choice. It also fixes bugs found in a full review of the app: it makes phone data safer, makes Cancel work during unpacking, fixes Clone, the phone bezel and the setup screens, and adds a link to the ePhone Discord server.\n\n- **Full-screen emulation.** Turn on **Settings → Emulation → Full-screen emulation**, or tap **Turn on full-screen** in the three-dot menu of a running phone, to run it without its frame, like UTM: only the screen fills the display and the status bar hides. A small **Controls** button at the top shows the emulator controls when you need them, and a tap on the screen hides them again. It works for every phone, including the iPhone tile, and applies right away.\n- **Community.** The Library and Settings screens link to the [ePhone Discord server](https://discord.gg/W5KYmvntRf) for support, bug reports, feature requests and update news.\n- **Space fit.** Every brand tile shows how much space the phone needs and whether it fits on this iPhone now, or how much more free space it needs. The setup screen repeats it in a banner right above the Download button. The fit uses the free space iOS reports for ePhone, with a fallback when iOS reports no important-usage capacity, so the badge no longer goes missing. If the phone does not fit, Download shows a clear warning and does not start, so you can free space first.\n- **User customisation.** **Settings → User customisation → Appearance** has three choices: **Light**, **Dark** and **System**. System follows the Light or Dark setting on the iPhone. The emulator screen stays dark so the phone picture does not change.\n- **Safer phone data.** An interrupted system image import no longer deletes the old image: the old image is put back at the next launch. The library skips a phone folder whose name does not match its phone. The app removes an imported IPSW or core file only from its temporary folder. Core import swaps the file in one step, so a failed copy keeps the core you already had. Phone folders and imported cores are excluded from iCloud backup.\n- **Checks and Cancel during unpacking.** ZIP entries are checked against their CRC-32 checksum, so a damaged archive stops with an error. Cancel now stops ZIP, gzip and tar.gz unpacking as they stream, stops a tar.xz import before it writes files, and stops a local system image import and sparse image conversion. An XZ file that would unpack to more than about 1.5 GB is refused with a clear message. A plain `.xz` or `.gz` image without another file extension gets a normal `.img` or `.qcow2` name.\n- **Library and screens.** Clone disables its button while a copy runs, keeps names unique, adds the copy once and reports errors. A failed iPhone save can be retried. The phone bezel matches the guest screen shape, so Alcatel, Amazon and x86 screens fit. RAM and memory labels use the same format. The JIT check refreshes when you open it. A library with only iPhone phones no longer shows a missing core banner.\n- **Setup and build checks.** Local firmware imports check space for the unpacked data and no longer offer `.tar` files. The docs deploy now checks local links, the IPA hash and the file size on the download page. The IPA workflow waits for a core build of the same commit and fails if that build failed.\n- **GitHub Releases.** Every build from main is also published as a [GitHub Release](https://github.com/ePhone-ios/ePhone/releases), with the IPA and its SHA-256 attached. Rebuilding the same build replaces its files in place.\n- **App source.** AltStore and SideStore users can add the ePhone source to install ePhone and get new builds. The [install page](https://ephone-ios.github.io/ePhone/installation/#source) shows how, and the source file is [source.json](https://ephone-ios.github.io/ePhone/source.json).\n- **Sound from the phone.** QEMU phones now get a sound card, and ePhone plays the phone's audio on the iPhone speakers while the phone runs. Sound works when the phone system uses that sound card. Turn it off in **Settings → Emulation → Sound**. The ring/silent switch mutes it. The iPhone OS 3.1.3 tile and the legacy ARM32 Windows 10 Mobile build have no sound.\n- **Clipboard.** The emulator menu has two new tools. **Paste iPhone clipboard** types the text on your iPhone clipboard into the phone as key presses. It works on QEMU phones, uses a US keyboard layout and needs a text box in the phone. **Copy text from phone screen** reads the text on the phone screen with on-device text recognition and copies it to the iPhone clipboard. It is in the menu of every phone, including the iPhone tile.\n- **Backups and Shared folder.** A new **Shared** folder shows in the Files app under On My iPhone → ePhone → Shared. Long press a phone and choose **Export backup** to save the whole phone as a zip in Shared, with progress and Cancel. **Import phone backup…** in the Library restores a phone from a zip as a new phone, so the original stays. Large phones use ZIP64, so the zip format can hold backups over 4 GB.\n- **New build notice.** ePhone checks the ePhone source file for a newer build and shows one popup for each new build, with **Download** and **Later** buttons. Download opens the download page. The check stays quiet when you are offline.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`f46e6a0`](https://github.com/ePhone-ios/ePhone/commit/f46e6a0aa7f706c32775158dad7f9296260ee0ce) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/51996050787)).",
+          "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.6-build.73/ePhone-2.2.6-adhoc.ipa",
+          "size": 63169606,
+          "minOSVersion": "15.0"
+        }
+      ]
+    },
+    {
       "name": "Erosion-CN",
       "bundleIdentifier": "com.jbdotparty.Erosion",
       "developerName": "Kianuni",
@@ -1419,11 +1448,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.4",
-          "date": "2026-11-05T03:33:53Z",
-          "localizedDescription": "## What's new?\n\n3.4 is a compatibility release. About 97% of the 472 F-Droid apps we test now run, up from 85%. On the 169 Play Store apps we test, about 90% run, not counting apps with anti-tamper or fraud protection, which Husk doesn't try to bypass. All of these numbers are from testing on a Mac.\n\n### More Android apps\n- Microsoft Word opens (Excel and PowerPoint share its libraries)\n- Slack, Gmail, Teams, Deezer, Flipboard and Picsart get past the crashes that stopped them\n- More engines and frameworks start: React Native's new architecture, Qt 6 / QML, and apps using JavaScriptCore\n- libGDX and other OpenGL apps draw again (3.3 broke these)\n- Apps that keep secrets in Android's secure key store work better\n- Apps with big bundled databases open\n- UPnP and network discovery apps can start\n- Apps that declare their launch screen in a split APK can start\n\n### Looks better\n- Rounded buttons are proper pills instead of ellipses\n- Toolbars, window backgrounds and more color formats behave like they do on a phone\n\n### Less \"out of memory\"\n- Fewer `OutOfMemoryError: pthread_create` crashes on installs without extended address space\n- Unity games use less address space on sideloaded installs, and keep their frame rate up\n- New in Settings -> Performance: see whether Increased Memory Limit and Extended Address Space are on for your install\n\n### Also\n- Japanese, thanks to @Yuki-1018\n- Fixed Husk crashing when importing a `.p12`, or at launch with one saved on iOS 27 (#220)\n- The Remove and Uninstall dialogs open next to their buttons on iPad (#218)\n- Winlator's Settings page no longer crashes\n- Husk builds with Xcode 27 and the iOS 27 SDK\n\n## Known Issues\n- Without JIT, Minecraft, some Flutter apps and some LÖVE games can fail. Use StikJIT for those for now\n- Browsers (Firefox, Brave, Opera) don't run yet because they need separate helper processes\n- Husk's Java runtime still has no garbage collector, so big apps can run out of memory in long sessions (#191)\n- Touch doesn't work yet in Godot 3 games (#200)\n- Apps with anti-tamper still won't run, and neither will apps that need Google Play services or a Google account\n- Winlator containers don't run\n- Full Android is still slow. Use the translation layer for games\n\n## Thanks\nThanks to @BartolomeoRusso9, @Dey410 and @Yuki-1018 for their pull requests, and to everyone who sent logs. Crash reports are what made this release possible ❤️\n\n## Links\n- Website: https://itslevii.dev",
-          "downloadURL": "https://github.com/Leviidev/Husk/releases/download/3.4/Husk.ipa",
-          "size": 142303569,
+          "version": "3.5",
+          "date": "2026-12-27T05:00:57Z",
+          "localizedDescription": "## What's new?\n\n3.5 gets built-in JIT working on iOS 27, starts Ren'Py games, and adds an experimental Android 17 you can download inside Husk. The Library also gets folders and hidden apps, and a lot of crashes and memory problems are fixed.\n\n### Built-in JIT on iOS 27\n- Husk's built-in JIT works on iOS 27, without a second app\n- Husk keeps the JIT provider you picked when it starts Java apps\n\n### Android 17 (experimental)\n- A full Android 17, running on the Kernarium runtime. Download its disk image in Settings -> Android 17\n- The older emulated Android is still there\n- Husk is a bigger download because the Android 17 runtime comes with it. The disk image is separate, so you only download that if you want it\n\n### More Android apps\n- Ren'Py games start\n- Unity 6 games get past a crash at launch\n- Large APKs are no longer mapped into memory as one file\n- Apps can see the other APKs you've installed in Husk\n- Ports such as GTA V get shorter Android data paths, for games that reject long ones\n- Web apps load from the address Android gives them, and web pages inside apps show and scroll properly\n- The Enter key reaches SDL games\n\n### Library and home\n- Put apps in folders, hide apps and folders, and lock hidden apps behind Face ID\n- Husk opens on its original tabs. A SpringBoard-style home screen is optional, in Settings -> Appearance\n\n### Less \"out of memory\"\n- The older emulated Android is sized to the memory your device can actually give it\n- Large Java apps use less memory while loading\n\n### Also\n- New per-app switch that waits for each frame to be shown before the next is drawn\n- Clearer messages when an app can't start without JIT\n- More stability fixes\n\n## Known Issues\n- Android 17 can't share a session with JIT. If JIT is on or still turning on, Husk asks you to close it. Open it again and Android 17 starts by itself, without JIT\n- Android 17 can hit a GPU fault after it boots, which can close Husk. We've seen this on an iPad (10th generation)\n- Without JIT, Minecraft, some Flutter apps and some LÖVE games can fail\n- Browsers (Firefox, Brave, Opera) don't run yet because they need separate helper processes\n- Husk's Java runtime still has no garbage collector, so big apps can run out of memory in long sessions (#191)\n- Touch doesn't work yet in Godot 3 games (#200)\n- Apps with anti-tamper still won't run, and neither will apps that need Google Play services or a Google account\n- Winlator containers don't run\n- The older emulated Android is still slow. Use the translation layer for games\n\n## Thanks\nThanks to @RedsonBr140, @rakleed, @nanomolydev, @Na-Bian, @M1p0, @xiaoxin902, @younggglcy, @RageMC, @maojhx and @ruditimmermans for their work on this release, and to everyone who sent logs and crash reports ❤️\n\n## Links\n- Website: https://itslevii.dev",
+          "downloadURL": "https://github.com/Leviidev/Husk/releases/download/3.5/Husk.ipa",
+          "size": 316417852,
           "minOSVersion": "16.4"
         }
       ]
@@ -3688,6 +3717,17 @@
   ],
   "news": [
     {
+      "appID": "com.husk.app",
+      "title": "Husk 3.5 · 27 Dec 2026",
+      "identifier": "Husk-release-3.5",
+      "caption": "Husk 3.5 is available.",
+      "date": "2026-12-27T05:00:57Z",
+      "tintColor": "#5949E5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Husk/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Leviidev/Husk/releases/tag/3.5"
+    },
+    {
       "appID": "com.rayc.cilicili",
       "title": "cilicili 2.3 · 27 Dec 2026",
       "identifier": "cilicili-release-v2.3",
@@ -3774,6 +3814,17 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/news.webp",
       "notify": true,
       "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.7.1"
+    },
+    {
+      "appID": "com.ephone.app",
+      "title": "ePhone 2.2.6 · 26 Dec 2026",
+      "identifier": "ePhone-release-v2.2.6-build.73",
+      "caption": "ePhone 2.2.6 is available.",
+      "date": "2026-12-26T12:27:09Z",
+      "tintColor": "#70C060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.6-build.73"
     },
     {
       "appID": "ani.baka",
@@ -4995,17 +5046,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RushHours/images/news.webp",
       "notify": true,
       "url": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/tag/v2.2.2-b70"
-    },
-    {
-      "appID": "com.husk.app",
-      "title": "Husk 3.4 · 05 Nov 2026",
-      "identifier": "Husk-release-3.4",
-      "caption": "Husk 3.4 is available.",
-      "date": "2026-11-05T03:33:53Z",
-      "tintColor": "#5949E5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Husk/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Leviidev/Husk/releases/tag/3.4"
     },
     {
       "appID": "com.silverphase.editor",
