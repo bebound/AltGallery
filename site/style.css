@@ -272,6 +272,7 @@
   .hero > :nth-child(6) { animation-delay: 0.3s; }
   .hero > :nth-child(7) { animation-delay: 0.36s; }
   .hero > :nth-child(8) { animation-delay: 0.42s; }
+  .hero > :nth-child(9) { animation-delay: 0.48s; }
   @keyframes rise {
     from { opacity: 0; transform: translateY(18px) scale(0.985); filter: blur(6px); }
     to { opacity: 1; transform: none; filter: none; }
@@ -342,6 +343,7 @@
     gap: 12px;
     margin-top: clamp(16px, 2.4vh, 26px);
   }
+  .hero-star-note { max-width: 46ch; margin: 8px 0 0; color: var(--muted); font-size: 12.5px; }
   .hero-clients { margin: 13px 0 0; color: var(--muted); font-size: 12.5px; }
   .mode-note { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
 
