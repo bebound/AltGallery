@@ -1901,10 +1901,10 @@
       "versions": [
         {
           "version": "3.8.18",
-          "date": "2026-12-27T12:37:23Z",
-          "localizedDescription": "**Commit:** [9f1b58f4fdba7618a0878f3bd956b2c5c3b92d7c](https://github.com/LiveContainer/LiveContainer/commit/9f1b58f4fdba7618a0878f3bd956b2c5c3b92d7c)\n**Message:** Sign tweak when added\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/52109176521/attempts/1).",
+          "date": "2026-12-27T13:27:15Z",
+          "localizedDescription": "**Commit:** [527ea7ec64b4a2ac9de4016cc7d20969a32e81f1](https://github.com/LiveContainer/LiveContainer/commit/527ea7ec64b4a2ac9de4016cc7d20969a32e81f1)\n**Message:** allow add-on to set badge for a tab\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/52115113882/attempts/1).",
           "downloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
-          "size": 22044530,
+          "size": 22045396,
           "minOSVersion": "15.0"
         }
       ]
@@ -2607,11 +2607,11 @@
       "versions": [
         {
           "version": "2.2.2",
-          "buildVersion": "5717",
-          "date": "2026-12-26T10:43:06Z",
-          "localizedDescription": "支持离线听音频\r\n支持只缓存视频音频\r\n支持自动刷新账号 Token\r\n合集列表支持缓存所有分 P\r\n媒体通知添加切换上/下一个按钮\r\n支持极验v4登录验证 #3766 by @a2722 \r\n支持复制直播弹幕/SC 文本 #3729 by @SummerRay160\r\n其他\r\n\r\n修复 bug\r\n修复 #3611 #3675\r\n修复视频 CDN 链接\r\n修复 #3608 by @milk2715093695\r\n修复 HTTP/2 #3712 by @wulian-blink\r\nLinux 去掉最小窗口限制 #3579 by @AoiAihana\r\n修复 macOS 窗口问题 #3672 by @milk2715093695",
-          "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre/PiliPlus_ios_2.2.2%2B5717.ipa",
-          "size": 25152372,
+          "buildVersion": "5726",
+          "date": "2026-12-27T13:25:45Z",
+          "localizedDescription": "修复 #3796 #3824\r\n修复 #3801 by @prolet1966\r\n修复 #3792 by @ShionjiArt\r\n修复 #3773 by @xiaquwan1001\r\n\r\n直播支持长按点赞点亮灯牌 #3776 co-by @Rim-World",
+          "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre2/PiliPlus_ios_2.2.2%2B5726.ipa",
+          "size": 25155285,
           "minOSVersion": "14.0"
         }
       ]
@@ -2636,11 +2636,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.0.2",
-          "date": "2026-12-25T17:39:00Z",
-          "localizedDescription": "## 简体中文\n\n- 订阅清单：支持自由组合标签与作者创建订阅清单，在动态页随时切换；支持多条件筛选、屏蔽词与预览，macOS 支持固定到侧边栏（#12）。\n- 智能过滤：屏蔽设置新增垃圾内容与攻击性评论过滤，并可选配 AI 过滤引擎；支持查看最近 100 条过滤记录与一键清空。\n- 历史与备份：完整备份新增订阅清单，支持插画与小说浏览历史合并导入导出。\n- 问题修复：修复部分 Pixivision 文章图片无法加载，优化 macOS 订阅列表流畅度与封面比例，精简冗余设置项。\n\n## English\n\n- Subscription Lists: Combine favorite tags and creators into custom lists accessible right in the Feed tab, with filters, blocked keywords, preview, and macOS sidebar pinning (#12).\n- Smart Filtering: Added spam work/comment filtering and offensive comment filtering in Shield Settings, with an optional AI filter engine, a recent-100 filtered log, and one-tap clear.\n- Backup & History: Included Subscription Lists in full backups and unified illustration/novel browsing history import & export.\n- Fixes & Polish: Fixed Pixivision article images failing to load on seasonal-effect pages, improved macOS feed smoothness and cover aspect ratios, and cleaned up outdated settings.",
-          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.2/PixAP-iOS.ipa",
-          "size": 31478586,
+          "version": "3.0.3",
+          "date": "2026-12-27T13:09:17Z",
+          "localizedDescription": "## 简体中文\n\n- 移动端：大图「分享」改回单点直达，评论区可点头像进画师主页，订阅清单支持拖拽排序，清空历史增加确认。\n- 原生 macOS：新增快捷键导航、卡片右键菜单与 `⌘+点击` 新窗口、全窗口与锁屏自动加锁，以及离线翻译包一键下载。\n- 修复与优化：修复双端小说阅读器进度与注音显示、多 AI 服务商翻译隔离、桌面小组件屏蔽同步及多处交互细节。\n\n## English\n\n- iOS & iPadOS: Single-tap Share in the image viewer, tap comment avatars to open creator profiles, drag-to-reorder Subscription Lists, and history clear confirmation.\n- Native macOS: Added keyboard shortcuts, `⌘+Click` new windows & context menus, full-window/sleep App Lock, and one-click offline translation download.\n- Fixes & Polish: Improved multi-provider AI translation isolation, novel reader progress & ruby text rendering, widget mute sync, and overall stability.",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.3/PixAP-iOS.ipa",
+          "size": 31751580,
           "minOSVersion": "26.0"
         }
       ]
@@ -3721,11 +3721,33 @@
       "title": "LiveContainer+SideStore 3.8.18 · 27 Dec 2026",
       "identifier": "LiveContainer+SideStore-release-nightly",
       "caption": "LiveContainer+SideStore 3.8.18 is available.",
-      "date": "2026-12-27T12:37:23Z",
+      "date": "2026-12-27T13:27:15Z",
       "tintColor": "#0784FC",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/master/apps/LiveContainer+SideStore/images/news.webp",
       "notify": true,
       "url": "https://github.com/LiveContainer/LiveContainer/releases/tag/nightly"
+    },
+    {
+      "appID": "com.example.piliplus",
+      "title": "PiliPlus 2.2.2 · 27 Dec 2026",
+      "identifier": "PiliPlus-release-2.2.2-pre2",
+      "caption": "PiliPlus 2.2.2 is available.",
+      "date": "2026-12-27T13:25:45Z",
+      "tintColor": "#73b480",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PiliPlus/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.2-pre2"
+    },
+    {
+      "appID": "com.duke486.pixez.ipad",
+      "title": "PixAP 3.0.3 · 27 Dec 2026",
+      "identifier": "PixAP-release-v3.0.3",
+      "caption": "PixAP 3.0.3 is available.",
+      "date": "2026-12-27T13:09:17Z",
+      "tintColor": "#42A5F5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.3"
     },
     {
       "appID": "org.moviepilot.app",
@@ -3915,17 +3937,6 @@
       "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.2.2"
     },
     {
-      "appID": "com.example.piliplus",
-      "title": "PiliPlus 2.2.2 · 26 Dec 2026",
-      "identifier": "PiliPlus-release-2.2.2-pre",
-      "caption": "PiliPlus 2.2.2 is available.",
-      "date": "2026-12-26T10:43:06Z",
-      "tintColor": "#73b480",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PiliPlus/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.2-pre"
-    },
-    {
       "appID": "com.pxx917144686.App",
       "title": "APP 3.3.4 · 26 Dec 2026",
       "identifier": "APP-release-3.3.4",
@@ -3990,17 +4001,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swipt/images/news.webp",
       "notify": true,
       "url": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
-    },
-    {
-      "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 3.0.2 · 25 Dec 2026",
-      "identifier": "PixAP-release-v3.0.2",
-      "caption": "PixAP 3.0.2 is available.",
-      "date": "2026-12-25T17:39:00Z",
-      "tintColor": "#42A5F5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.2"
     },
     {
       "appID": "com.imxieyi.andarium",
