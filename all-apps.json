@@ -223,11 +223,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.8.1",
-          "date": "2026-12-18T04:09:18Z",
-          "localizedDescription": "## 更新内容\r\n\r\n# 2.8.1 更新\r\n\r\n## 新增\r\n\r\n- Mpv、ExoPlayer(android)、AVPlayer(ios/macos)播放器新增更多挡位的超分辨率选择\r\n- 播放页数据源弹窗站点列表支持鼠标滚轮滑动 #148 #68\r\n- 弹幕显示区域调节支持更细挡位 #145\r\n- 优化数据源获取成功率 #145\r\n- 播放器添加屏幕锁定按钮 #145\r\n- 支持导入本地字体 #143\r\n- 新增制作人列表页面 #140\r\n- 播放页数据源弹窗支持别名搜索 #140\r\n\r\n## 优化\r\n\r\n- 优化主页底部导航栏样式并支持拖动切换\r\n- 重新设计播放页剧集列表布局样式\r\n\r\n## 修复\r\n\r\n- 修复播放页简介区域部分设备滑动ui时的动画异常问题\r\n\r\n---\r\n\r\n## 下载\r\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\r\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\r\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``",
-          "downloadURL": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.8.1/AnimeFlow-ios-2.8.1.ipa",
-          "size": 40083240,
+          "version": "2.8.2",
+          "date": "2026-12-27T14:50:43Z",
+          "localizedDescription": "## 更新内容\r\n\r\n# 2.8.2 更新\r\n\r\n## 优化\r\n\r\n- 使用WebSocket管理在线状态，播放器相关事件和心跳不在发送大量请求\r\n- 社区在线数据在登录状态变化时重建数据订阅\r\n\r\n## 修复\r\n\r\n- 修复观看下载的缓存视频资源时剧集观看状态更新异常问题 #135\r\n\r\n## 优化\r\n\r\n- 优化部分ui细节\r\n\r\n## 通知\r\n\r\n- 无法获取弹幕是因为本月(12.25)起弹幕api额度耗尽，下个月恢复。后端已新增缓存服务减缓额度消耗避免再次出现无法获取弹幕的情况。\r\n- 现在不在允许同一平台同时登录一个账号，例如一台android设备登陆了账号a另一台android设置再登录账号a原来的设备账号就会下线但是ios设备登录的账号a不受影响\r\n\r\n---\r\n\r\n## 下载\r\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\r\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\r\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``",
+          "downloadURL": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.8.2/AnimeFlow-ios-2.8.2.ipa",
+          "size": 40144782,
           "minOSVersion": "15.0"
         }
       ]
@@ -273,11 +273,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "5.3",
-          "date": "2026-12-26T16:28:52Z",
-          "localizedDescription": "# Antunes 5.3\n\nAntunes 5.3 聚焦歌词可读性、播放控制与跨系统稳定性。双端新增本地歌词注音、指定次数单曲循环与播放队列来源歌单直达，并扩展副歌高潮标记的匹配能力；iOS 集中修复歌词裁切、高刷新率卡顿、单曲循环音量衰减、CarPlay 恢复和系统适配问题，Android 修复字体缩放与后台返回白屏。\n\n## 双端新增与改进\n\n1. **本地歌词注音**：支持离线日语假名 / 罗马音注音；没有远端注音时，由本地自动生成。\n2. **副歌高潮标记扩展**：增强副歌识别与标记能力，新增酷狗高潮接口兜底匹配。\n3. **指定次数单曲循环**：单曲循环不再只有无限重复，可按指定次数播放当前歌曲。\n4. **播放队列来源歌单直达**：播放队列顶部新增来源歌单展示，并可一键跳转至对应歌单。\n\n## iOS 新增与修复\n\n1. **歌单排序页支持删除歌单**：新增删除按钮与左滑删除，并带有二次确认，避免误删。\n2. **修复长句歌词显示不全**：默认播放器中的长句歌词放大后右侧被裁切的问题已修复，改为自动折行，与 Apple Music 播放器风格保持一致。\n3. **重新适配 iPhone 17 / ProMotion 120Hz**：修复无论是否开启「强制 120 帧」都会卡顿的问题，让高刷新率体验更稳定。\n4. **修复单曲循环音量变小**：解决单曲循环第二遍声音变小的问题，保持重复播放时的音量一致。\n5. **修复自定义音源偶发无声**：解决自定义音源偶发出现进度条仍在走、但切歌与播放均无声的问题。\n6. **修复 CarPlay 后台恢复播放**：解决后台久置后连接 CarPlay、点击播放无反应，需要杀进程重开的问题。\n7. **修复繁体中文界面语言混杂**：完善繁体中文资源，解决系统语言为繁体中文时界面简中与英文混杂的问题。\n8. **修复 iOS 26.x 竖式底栏偏高**：针对 iOS 26.x 调整竖式底栏布局，不影响 iOS 27.x。\n9. **修复 iOS 16 边缘返回手势**：解决歌单页边缘右滑返回失效的问题。\n\n## Android 修复\n\n1. **修复字体大小失控**：解决部分安卓设备字体巨大、不受应用内全局字体大小调控的问题。\n2. **修复后台返回偶发白屏**：解决部分安卓设备从后台回到前台时偶发全白屏、需要冷启动才能恢复的问题。\n\n## 安装包\n\n- **Android**：`Antunes-5.3.apk`，versionCode 53，支持 Android 9 及以上。\n- **iOS**：`Antunes-5.3.ipa`，版本 5.3（70），arm64，支持 iOS 16 及以上，ad-hoc 侧载签名。\n\n```text\nAntunes-5.3.apk\nSHA-256: dbaffc8848573c6b24249d76d6cfb85e246a3963dd67f8756d3dba48685c80c5\n\nAntunes-5.3.ipa\nSHA-256: 8fcb270d010f6217f3d6cc78d1f0475615cc984b2dc1139e2e59649d8947e31f\n```",
-          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.3/Antunes-5.3.ipa",
-          "size": 14012136,
+          "version": "5.5",
+          "date": "2026-12-27T20:57:03Z",
+          "localizedDescription": "# Antunes 5.5\n\nAntunes 5.5 聚焦播放控制条、离线下载与专辑封面体验：双端新增控制条左右滑动切歌、进度条美化、切歌按钮与实时歌词开关、专辑页动态封面及未登录下载到独立的「本地聚合」歌单；同时对齐本地聚合歌单的编辑与批量操作，重构「播放器与歌单风格」设置分区与默认值，并集中修复相似风格漫游与私人漫游的隔离问题。\n\n## 新增（双端）\n\n1. **播放控制条左右滑动切歌**：底部播放控制条歌曲信息区支持左滑切换下一首、右滑切换上一首；滑动过程中实时 1:1 预览上一首或下一首的歌名与歌手，任意横向移动均彻底拦截，避免误触进入播放页。\n2. **播放控制条进度条美化**：在「设置 → 播放器与歌单风格 → 播放控制条」中新增开关（默认关闭）。开启后以均一半透明主题色在控制条内平滑推进显示当前播放进度，Safari 底栏展开与收缩时同步跟随控制条长度变化。\n3. **播放控制条切歌按钮**：新增开关（默认开启），关闭后隐藏底部控制条的上一首、下一首按钮，歌曲信息区与左右滑动边距自动适配。\n4. **播放控制条歌词**：新增开关（默认关闭）。开启后在底部控制条中按当前可用宽度自动分段显示实时歌词（与 Safari 收缩样式一致），宽度随切歌按钮开关自适应。\n5. **专辑页动态封面**：专辑页的渐变封面与经典封面均支持动态封面，与播放页共用「动态封面」开关及同一份本地磁盘缓存。\n6. **非登录状态下载支持**：未登录状态下现可正常下载、查看、离线播放与删除歌曲；保存目录命名为「本地聚合」，与各登录账号的「平台-用户名」目录平级并独立保存。\n\n## 优化\n\n1. **本地聚合歌单对齐普通平台歌单（双端）**：歌单副标题改为 `by 本地聚合` 并接入「→ 编辑」入口，在编辑页内补齐「删除歌单」确认流程；工具栏替换为与普通平台歌单一致的圆形「选择歌曲」与「下载全部」按钮，并补齐「定位当前歌曲」及搜索栏标题。\n2. **「播放器与歌单风格」设置分区与默认值调整（双端）**：细分为「播放器页面」「播放控制条」「系统播放器（iOS）」「歌单封面风格」四个分区，并将「锁屏全屏封面」改名为「系统锁屏全屏封面」。默认值对齐为：动态封面开启、副歌定位默认「区域」、系统播放器歌词开启、播放控制条切歌按钮开启，系统锁屏全屏封面与播放控制条进度条美化/歌词默认关闭。\n3. **相似风格漫游播控左键（双端）**：相似风格漫游下的播控左键统一调整为与私人漫游一致的收藏按钮。\n\n## 修复\n\n1. **相似风格漫游与私人漫游隔离（双端）**：严格隔离两者的状态标志、冷启动恢复、队列推送、通知栏按钮与单曲循环/播放模式拦截；修复私人漫游启动死锁回归及 macOS 编译条件缺口，并清理旧方案的冗余字段。\n\n## 安装包\n\n- **Android**：`Antunes-5.5.apk`，versionCode 55，支持 Android 9（API 28）及以上。\n- **iOS**：`Antunes-5.5.ipa`，版本 5.5（72），arm64，支持 iOS 16 及以上，ad-hoc 侧载签名。\n\n```text\nAntunes-5.5.apk\nSHA-256: 7ba007ac84a5130c9a8cf8390336f04b3c9f201cb64f62132dcf13e5e9c32f35\n\nAntunes-5.5.ipa\nSHA-256: 0710b3d23df9a838d1a88d159a361ed4596b0179f53cfee790b05b802e2fe8e0\n```",
+          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.5/Antunes-5.5.ipa",
+          "size": 14332089,
           "minOSVersion": "16.0"
         }
       ]
@@ -676,11 +676,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.3",
-          "date": "2026-12-27T04:52:11Z",
-          "localizedDescription": "## v2.3 更新说明（Build 1305）\n\n本版本在 `v2.2.4`（Build `1127`）基础上，累计合入 Build `1128`–`1305`（共 `194` 次提交），重点完成 **首页、详情页与全站评论区纯 UIKit 原生重构**、**播放器 Clear 玻璃控件与长按锁定倍速隐藏提醒**、**`LibraryStore` 细粒度 Observation 改造与 Swift 6 并发隔离清零** 以及 **十轮无损模块化拆分与稳定性加固**。\n\n---\n\n### 一、首页、视频详情页与全站评论区纯 UIKit 原生重构\n\n- **首页推荐流纯 UIKit 化**（Build `1166`–`1167`）：\n  - 迁移为纯 UIKit `UICollectionView`，引入 `CellStore` O(Δ) 增量复用，封面预取 `scale` 缓存键与展示端 100% 对齐。\n  - 对齐卡片边框、内边距、顶部间距（归入 `sectionInset`）、系统动态色透明度相乘及封面加载前底部遮罩隐藏规则。\n- **视频详情页简介与相关推荐原生化**（Build `1137`–`1156`）：\n  - 简介与相关推荐列表全面迁移为纯 UIKit `UICollectionView` 复用列表，相关推荐上限提升至 **20 条** 并接入登录态 Cookie。\n  - 拆解标题、头像与互动操作行、展开简介、合集/分 P 选集、空态/失败态为独立纯 UIKit Cell；加入快速滚动图片节流、同步解码内存池直出、字体缓存及 120Hz 热路径预计算。\n  - 按 Apple HIG 精修详情页纵向间距与 20pt 顶部对齐，修复 2 行标题被截断压成 1 行、UP 主头像复用停留在占位图标、无简介视频错显 UP 主名称、橡皮筋回弹点击跳动、展开简介闪烁与滚动重入无响应等问题。\n- **全 App 评论区纯 UIKit `UITableView` 化**（Build `1157`–`1165`）：\n  - 视频主评论、楼中楼回复、查看对话，以及动态 / 专栏 / 竖屏短视频评论弹窗全部迁移为纯 UIKit `UITableView`，彻底清零评论页 `UIHostingController`。\n  - 引入纯数学确定性算高、Store 增量复用、提前无感预加载分页、单订阅点赞分发、签名跳过冗余重配、头像与九宫格缓存键像素对齐及表情包后台预解码；统一评论弹窗顶部 `.soft` 边缘效果与全站 `gear` 设置图标。\n  - 移除纯 UIKit 迁移后残留的旧版 SwiftUI 死代码，并将 UI 测试桩全量 `#if DEBUG` 隔离出 Release 包（Build `1168`–`1169`）。\n\n---\n\n### 二、播放器交互、Clear 玻璃控件与多端体验升级\n\n- **长按锁定倍速隐藏提醒开关**（关闭 #101，Build `1294`）：\n  - 在 **我的 → 播放设置 → 手势与播放参数** 中新增「锁定倍速时隐藏倍速提醒」开关（默认关闭，纳入设置备份与搜索目录）。\n  - 开启后仅在锁定倍速态（`.locked`）隐藏顶部常驻倍速胶囊，长按加速拖动与恢复提示保持显示；支持再次长按松手或手动切换倍速干净退出锁定态。\n- **Clear 玻璃控件与全屏状态胶囊统一**（Build `1303`–`1304`）：\n  - 播放器操作按钮统一采用 Clear 交互玻璃，移除额外暗底与 UIKit 黑色着色，并按可见轮廓校准暂停、发弹幕、齿轮和全屏图标视觉尺寸。\n  - 全屏时间与电量恢复共用非交互 Clear 胶囊（左右各 12 pt，与标题等高，无额外黑色衬底），投屏按钮保持独立。\n- **底部 Tab 与边缘模糊定制**（Build `1132`–`1135`）：\n  - 底部 Tab 默认仅显示图标并放大至 25pt / 31×28pt，新增「显示底部 Tab 文字」开关。\n  - 新增底部边缘模糊控制（默认关闭，开启使用 Soft，并支持实验性三档切换）。\n- **iPad 适配与播放页手势优化**（Build `1128`、`1131`、`1136`、`1282`）：\n  - 修复 iPad 网格列数设置在横屏、mini、分屏窗口及跨 Tab 刷新时的失效问题（Build `1128`）。\n  - 统一 iPad 横屏双栏「发弹幕」按钮至右下角浮岛栏，保留「标题在上 → 头像与操作行在下」布局（#100，Build `1131`）。\n  - 默认打开评论页时支持左滑切简介、右滑触发 iOS 原生全局返回（Build `1136`）。\n  - 修复合集手动选集后相关推荐列表停留在骨架屏的问题（摘取 PR #102，感谢 @829304，Build `1282`）。\n\n---\n\n### 三、状态隔离、并发治理与稳定性加固\n\n- **细粒度 Observation 与视图更新期告警清零**（Build `1283`–`1285`、`1298`–`1299`）：\n  - 将 `LibraryStore`（241 个 `cc.bili.*` 持久化键、119 个属性）迁移至 `@Observable` 域状态并按域拆为 8 个文件，清零粗粒度绑定；CDN 测速快照与临时避让字典支持独立观察刷新。\n  - 将全部 13 处闭包型 `@Entry` 封装为 `Equatable` 句柄，分离根路由注册表归属以避免回调保留环。\n  - 彻底清零实跑捕获的 35 条 `[SwiftUI] Publishing changes from within view updates` 运行时警告。\n- **播放器时序、画中画与生命周期修复**（Build `1263`–`1297`、`1301`）：\n  - 在重新绑定、退出和重复出现时失效旧激活回调并在执行前复查条件。\n  - 统一 SwiftUI 与 UIKit 画中画延迟设置，丢弃被覆盖或已卸载页面的陈旧更新。\n  - 详情页拆除时按预热 ID 延后清理共享旋转状态；后台音频会话失效或停用时递增代次，隔离迟到的激活状态回写。\n- **网络、缓存、HLS 与弹幕可靠性提升**（Build `1180`–`1281`）：\n  - 评论分页严格沿用发行游标的通道（gRPC 失败不混用 Web）；首屏与缓存记录身份/凭据版本，游客回退保持匿名。\n  - 响应缓存清理引入 `BiliAPIResponseCacheEpoch` 代次隔离，内存警告与系统压力下安全释放内存响应、解码对象与静态缓存并保留磁盘 SWR；统一磁盘淘汰时间基准与目录清理自愈。\n  - 加固 HLS 本地代理与流式分片请求的取消、归属与 delivered-byte 记账；修复弹幕字形 LRU 循环引用并支持排队取消与并发名额移交；完善 SponsorBlock 重试/去重与 CDN 测速排序/取消。\n  - 每日必看隔离账号切换与刷新偏好编辑；游客空间请求隔离账号凭据；直播弹幕心跳序列化与幂等关闭。\n- **模块化拆分与 Swift 6 并发清零**（Build `1170`–`1177`、`1286`–`1293`）：\n  - 全仓生产代码 `NSLock` 清零并收敛至 `OSAllocatedUnfairLock<State>` + `Sendable`；服务层手写 `JSONSerialization` 迁移为容错 `Codable`；全仓 `bili/Sources` 非弃用 Swift 6 并发隔离告警归零。\n  - 完成十轮无损拆分与重复代码合并，覆盖 `PlayerStateViewModel`、`BiliModels`、`PerformanceServices` / `VideoPreloadCenter`、`AVPlayerHLSBridgeEngine`、`PlayerRenderingEngine`、`HomeFeedNativeCollectionViewCells`、`VideoDetailSwiftUIContainer`、`VideoDetailShellContentView`、`PortraitFeedViews`、`AccountLibraryManagement` 等核心模块；生产 Swift 文件中 `≥ 2,000` 行大文件由 7 个降至 **0 个**。\n\n---\n\n### 四、验证情况说明\n\n- **单元测试（`iPhone Duo`，iOS 27.1）**：Build `1301` 全量 `biliTests` **2,444 项执行（2,443 通过、1 项 iPad 专用跳过、0 失败、0 运行时告警）**；Build `1303` 播放器控件 5 个相关测试类 **189 项通过**。\n- **构建校验**：Build `1305` 通用 iOS 模拟器 arm64 Debug 与 Release 未签名真机 IPA 构建通过。\n- **待真机验收**：真机 `RCe2027` 此前已安装至 Build `1303`；Build `1304` 全屏时间/电量 Clear 胶囊观感及 Build `1305` 正式包待真机安装验收。\n\n---\n\n### 五、产物校验信息\n\n- **对应提交**：`c64f5d25`（`main` 分支，标签 `v2.3`）\n- **应用版本**：`2.3`（Build `1305`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**（`bili-release-unsigned.ipa`，`25.70 MiB`，Bundle ID：`com.rayc.cilicili`）\n  - SHA-256：`60b910497b24b0b9c64dfa55663e475656891d007b2841ca8ada8216b93d858c`\n- **源码归档包**（`cilicili-v2.3-source.zip`，`20.30 MiB`）\n  - SHA-256：`af54418003f30c01d2b43655fe9c2294f1de2205317990fcbe6b4c249eee5e30`",
-          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.3/bili-release-unsigned.ipa",
-          "size": 26951462,
+          "version": "2.3.1",
+          "date": "2026-12-27T19:19:03Z",
+          "localizedDescription": "## v2.3.1 更新说明（Build 1324）\n\n本版本在 `v2.3`（Build `1305`）基础上累计合入 Build `1306`–`1324`（共 `35` 次提交），带来 **播放页联合投稿 UP 主展示与独立关注**、**站内转发到动态与删除自己动态**、**全局视频播放模式与返回应用自动续播**、**原生下拉刷新灵敏度**、**视频播放页视觉与间距精修**，以及 **PR #106 点播加载优化** 与 **PR #108 横屏画面对齐修复**。\n\n---\n\n### 一、播放页联合投稿 UP 主与多端自适应布局（Build `1318`–`1319`, `1323`）\n- **普通视频页 & 竖屏播放页统一支持联合投稿**：解析 `staff` 成员列表并批量拉取全员关注状态，支持按 `mid` 独立关注/取消关注（本人自动隐藏关注角标与关注操作）。\n- **视觉与交互**：头像右下角展示关注状态角标，右侧昵称上对齐头像顶部、B 站角色（`UP主 / 参演 / 后期 / 摄影` 等）下对齐头像底部；点击头像弹出系统原生菜单（进入个人空间 / 关注·取消关注），点击昵称直接进入个人空间；超出宽度时左右无羽化、贯穿屏幕横滑查看。\n- **iPhone Duo / iPad 适配（Build `1323`）**：修复 Duo 外屏右侧竖栏安全区导致的联合投稿行裁切问题，使其真正贯穿屏幕；Duo 内屏横屏 / iPad 横屏播放联合投稿视频时，联合投稿 UP 主行与点赞/投币/收藏/转发/更多按钮分两行展示（单 UP 视频维持单行宽屏布局）。\n\n### 二、站内转发到动态与删除自己动态（Build `1309`–`1313`）\n- **全站转发入口**：视频详情页操作栏升级为 5 枚圆形按钮（点赞 · 投币 · 收藏 · 转发 · 更多），动态列表与动态详情页（左上角顶部工具栏）全面支持站内转发动态与视频，支持 233 字配文、二次转发引用、表情选择与「同时评论」。\n- **浮动玻璃转发弹窗**：高度与交互样式对齐评论弹窗，顶部与操作按钮保持中性玻璃样式，视频详情页自动避让播放区不遮挡画面。\n- **删除自己的动态**：在动态详情页右上角 `···` 更多菜单内新增「删除动态」（仅本人动态可见，含二次确认），删除后实时同步移除动态流与个人空间列表并刷新缓存。\n\n### 三、全局视频播放模式与返回应用自动续播（Build `1314`–`1316`）\n- **全局视频播放模式**：「首页视频播放模式」升级为全局「视频播放模式」（经典 / 自动 / 竖屏），统一生效于首页、动态、搜索、UP 主空间、历史、收藏、稍后再看、相关推荐与深链入口。\n- **返回应用自动继续播放**：在 `我的 → 播放设置` 新增开关（默认关闭，纳入设置备份与搜索）；在未开启后台播放且未开启应用外画中画的情况下，播放中离开应用后返回前台可原地平滑继续播放。\n- **竖屏恢复画面对齐**：修复开启返回应用续播后，竖屏模式播放横屏视频切回前台时的画面垂直位移与双影叠化问题。\n\n### 四、原生下拉刷新灵敏度与播放页 UI 精修（Build `1306`–`1308`, `1317`, `1320`–`1321`）\n- **原生下拉刷新灵敏度**：在设置中新增「下拉刷新灵敏度」（系统默认 / 灵敏 `80pt` / 极敏 `64pt`），保留 100% 系统原生刷新控件样式，并在 `scrollViewWillEndDragging` 交由 UIKit 原生弹簧接管，消除非默认档位下拉及松手跳动。\n- **视频播放页 UI 与无障碍精修**：校准樱花粉亮/深色文本与按钮对比度至 WCAG AA；暂停折叠迷你条热区升至 `44×44 pt`；播放器底部进度条静息收细 `4pt`、拖动弹簧膨胀 `10pt` 并强化底缘暗晕；平衡详情页元数据 / 创作者 / 操作行 / 合集卡片四段视觉节奏。\n\n### 五、点播加载恢复与横屏画面对齐（PR #106 & PR #108，Build `1322`）\n- **点播索引恢复与拖动预热（PR #106）**：修复 SIDX 前置 box 偏移计算，为异常 SIDX 增加有界补读与校验，音视频轨道独立复用拖动预热。\n- **横屏画面对齐（PR #108）**：横屏旋转及系统全屏转场结束后按导航容器最终边界对齐视频图层，并在横屏稳定后响应迟到尺寸变化。\n\n---\n\n### 六、验证与产物校验信息\n- **自动化测试（`iPhone Duo`，iOS 27.1）**：合入与修复期间已先后通过联合投稿与操作栏回归（12/12）、PR #106/#108 播放与全屏旋转回归（37/37）、原生下拉刷新灵敏度回归（5/5）及全局播放模式与竖屏恢复回归（70/70）。\n- **对应提交**：`c30b6f96`（`main` 分支，标签 `v2.3.1`）\n- **应用版本**：`2.3.1`（Build `1324`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**（`bili-release-unsigned.ipa`，`26.07 MiB`，Bundle ID：`com.rayc.cilicili`）\n  - SHA-256：`eb728af48dd163c93280f192c9cba7cca1a49d3766bd757c653a6f39e81a78b5`\n- **源码归档包**（`cilicili-v2.3.1-source.zip`，`20.36 MiB`）\n  - SHA-256：`7d097d0bb2822af27d58173b952119c04cd4a1a916f13176e338ac9cfbbf02fe`",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.3.1/bili-release-unsigned.ipa",
+          "size": 27333358,
           "minOSVersion": "26.1"
         }
       ]
@@ -1065,9 +1065,9 @@
           "version": "2.2.6",
           "buildVersion": "73",
           "date": "2026-12-26T12:27:09Z",
-          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.6, build 73.\n\n- **File:** `ePhone-2.2.6-adhoc.ipa` (63,169,606 bytes)\n- **SHA-256:** `ee7ef8e3be1b3159e2c7a7dc0fd055bbebe95597d4494f4952b367cb77743a8d`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in build 73\n\nBuild 73 adds full-screen emulation, guest sound, clipboard tools, zip phone backups with a Shared folder, a new-build notice and an appearance choice. It also fixes bugs found in a full review of the app: it makes phone data safer, makes Cancel work during unpacking, fixes Clone, the phone bezel and the setup screens, and adds a link to the ePhone Discord server.\n\n- **Full-screen emulation.** Turn on **Settings → Emulation → Full-screen emulation**, or tap **Turn on full-screen** in the three-dot menu of a running phone, to run it without its frame, like UTM: only the screen fills the display and the status bar hides. A small **Controls** button at the top shows the emulator controls when you need them, and a tap on the screen hides them again. It works for every phone, including the iPhone tile, and applies right away.\n- **Community.** The Library and Settings screens link to the [ePhone Discord server](https://discord.gg/W5KYmvntRf) for support, bug reports, feature requests and update news.\n- **Space fit.** Every brand tile shows how much space the phone needs and whether it fits on this iPhone now, or how much more free space it needs. The setup screen repeats it in a banner right above the Download button. The fit uses the free space iOS reports for ePhone, with a fallback when iOS reports no important-usage capacity, so the badge no longer goes missing. If the phone does not fit, Download shows a clear warning and does not start, so you can free space first.\n- **User customisation.** **Settings → User customisation → Appearance** has three choices: **Light**, **Dark** and **System**. System follows the Light or Dark setting on the iPhone. The emulator screen stays dark so the phone picture does not change.\n- **Safer phone data.** An interrupted system image import no longer deletes the old image: the old image is put back at the next launch. The library skips a phone folder whose name does not match its phone. The app removes an imported IPSW or core file only from its temporary folder. Core import swaps the file in one step, so a failed copy keeps the core you already had. Phone folders and imported cores are excluded from iCloud backup.\n- **Checks and Cancel during unpacking.** ZIP entries are checked against their CRC-32 checksum, so a damaged archive stops with an error. Cancel now stops ZIP, gzip and tar.gz unpacking as they stream, stops a tar.xz import before it writes files, and stops a local system image import and sparse image conversion. An XZ file that would unpack to more than about 1.5 GB is refused with a clear message. A plain `.xz` or `.gz` image without another file extension gets a normal `.img` or `.qcow2` name.\n- **Library and screens.** Clone disables its button while a copy runs, keeps names unique, adds the copy once and reports errors. A failed iPhone save can be retried. The phone bezel matches the guest screen shape, so Alcatel, Amazon and x86 screens fit. RAM and memory labels use the same format. The JIT check refreshes when you open it. A library with only iPhone phones no longer shows a missing core banner.\n- **Setup and build checks.** Local firmware imports check space for the unpacked data and no longer offer `.tar` files. The docs deploy now checks local links, the IPA hash and the file size on the download page. The IPA workflow waits for a core build of the same commit and fails if that build failed.\n- **GitHub Releases.** Every build from main is also published as a [GitHub Release](https://github.com/ePhone-ios/ePhone/releases), with the IPA and its SHA-256 attached. Rebuilding the same build replaces its files in place.\n- **App source.** AltStore and SideStore users can add the ePhone source to install ePhone and get new builds. The [install page](https://ephone-ios.github.io/ePhone/installation/#source) shows how, and the source file is [source.json](https://ephone-ios.github.io/ePhone/source.json).\n- **Sound from the phone.** QEMU phones now get a sound card, and ePhone plays the phone's audio on the iPhone speakers while the phone runs. Sound works when the phone system uses that sound card. Turn it off in **Settings → Emulation → Sound**. The ring/silent switch mutes it. The iPhone OS 3.1.3 tile and the legacy ARM32 Windows 10 Mobile build have no sound.\n- **Clipboard.** The emulator menu has two new tools. **Paste iPhone clipboard** types the text on your iPhone clipboard into the phone as key presses. It works on QEMU phones, uses a US keyboard layout and needs a text box in the phone. **Copy text from phone screen** reads the text on the phone screen with on-device text recognition and copies it to the iPhone clipboard. It is in the menu of every phone, including the iPhone tile.\n- **Backups and Shared folder.** A new **Shared** folder shows in the Files app under On My iPhone → ePhone → Shared. Long press a phone and choose **Export backup** to save the whole phone as a zip in Shared, with progress and Cancel. **Import phone backup…** in the Library restores a phone from a zip as a new phone, so the original stays. Large phones use ZIP64, so the zip format can hold backups over 4 GB.\n- **New build notice.** ePhone checks the ePhone source file for a newer build and shows one popup for each new build, with **Download** and **Later** buttons. Download opens the download page. The check stays quiet when you are offline.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`f46e6a0`](https://github.com/ePhone-ios/ePhone/commit/f46e6a0aa7f706c32775158dad7f9296260ee0ce) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/51996050787)).",
+          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.6, build 73.\n\n- **File:** `ePhone-2.2.6-adhoc.ipa` (63,177,941 bytes)\n- **SHA-256:** `f2cf1bb9675dbfc1b227998ad352f775c9800d461a3e043788244496707f4ffd`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in 2.2.6\n\nVersion 2.2.6 adds full-screen emulation, guest sound, clipboard tools, zip phone backups with a Shared folder, a new-build notice and an appearance choice. It also fixes bugs found in a full review of the app: it makes phone data safer, makes Cancel work during unpacking, fixes Clone, the phone bezel and the setup screens, and adds a link to the ePhone Discord server.\n\n- **Full-screen emulation.** Turn on **Settings → Emulation → Full-screen emulation**, or tap **Turn on full-screen** in the three-dot menu of a running phone, to run it without its frame, like UTM: only the screen fills the display and the status bar hides. A small **Controls** button at the top shows the emulator controls when you need them, and a tap on the screen hides them again. It works for every phone, including the iPhone tile, and applies right away.\n- **Community.** The Library and Settings screens link to the [ePhone Discord server](https://discord.gg/W5KYmvntRf) for support, bug reports, feature requests and update news.\n- **Space fit.** Every brand tile shows how much space the phone needs and whether it fits on this iPhone now, or how much more free space it needs. The setup screen repeats it in a banner right above the Download button. The fit uses the free space iOS reports for ePhone, with a fallback when iOS reports no important-usage capacity, so the badge no longer goes missing. If the phone does not fit, Download shows a clear warning and does not start, so you can free space first.\n- **User customisation.** **Settings → User customisation → Appearance** has three choices: **Light**, **Dark** and **System**. System follows the Light or Dark setting on the iPhone. The emulator screen stays dark so the phone picture does not change.\n- **Safer phone data.** An interrupted system image import no longer deletes the old image: the old image is put back at the next launch. The library skips a phone folder whose name does not match its phone. The app removes an imported IPSW or core file only from its temporary folder. Core import swaps the file in one step, so a failed copy keeps the core you already had. Phone folders and imported cores are excluded from iCloud backup.\n- **Checks and Cancel during unpacking.** ZIP entries are checked against their CRC-32 checksum, so a damaged archive stops with an error. Cancel now stops ZIP, gzip and tar.gz unpacking as they stream, stops a tar.xz import before it writes files, and stops a local system image import and sparse image conversion. An XZ file that would unpack to more than about 1.5 GB is refused with a clear message. A plain `.xz` or `.gz` image without another file extension gets a normal `.img` or `.qcow2` name.\n- **Library and screens.** Clone disables its button while a copy runs, keeps names unique, adds the copy once and reports errors. A failed iPhone save can be retried. The phone bezel matches the guest screen shape, so Alcatel, Amazon and x86 screens fit. RAM and memory labels use the same format. The JIT check refreshes when you open it. A library with only iPhone phones no longer shows a missing core banner.\n- **Setup and build checks.** Local firmware imports check space for the unpacked data and no longer offer `.tar` files. The docs deploy now checks local links, the IPA hash and the file size on the download page. The IPA workflow waits for a core build of the same commit and fails if that build failed.\n- **GitHub Releases.** Every build from main is also published as a [GitHub Release](https://github.com/ePhone-ios/ePhone/releases), with the IPA and its SHA-256 attached. Rebuilding the same build replaces its files in place.\n- **App source.** AltStore and SideStore users can add the ePhone source to install ePhone and get new builds. The [install page](https://ephone-ios.github.io/ePhone/installation/#source) shows how, and the source file is [source.json](https://ephone-ios.github.io/ePhone/source.json).\n- **Sound from the phone.** QEMU phones now get a sound card, and ePhone plays the phone's audio on the iPhone speakers while the phone runs. Sound works when the phone system uses that sound card. Turn it off in **Settings → Emulation → Sound**. The ring/silent switch mutes it. The iPhone OS 3.1.3 tile and the legacy ARM32 Windows 10 Mobile build have no sound.\n- **Clipboard.** The emulator menu has two new tools. **Paste iPhone clipboard** types the text on your iPhone clipboard into the phone as key presses. It works on QEMU phones, uses a US keyboard layout and needs a text box in the phone. **Copy text from phone screen** reads the text on the phone screen with on-device text recognition and copies it to the iPhone clipboard. It is in the menu of every phone, including the iPhone tile.\n- **Backups and Shared folder.** A new **Shared** folder shows in the Files app under On My iPhone → ePhone → Shared. Long press a phone and choose **Export backup** to save the whole phone as a zip in Shared, with progress and Cancel. **Import phone backup…** in the Library restores a phone from a zip as a new phone, so the original stays. Large phones use ZIP64, so the zip format can hold backups over 4 GB.\n- **New build notice.** ePhone checks the ePhone source file for a newer build and shows one popup for each new build, with **Download** and **Later** buttons. Download opens the download page. The check stays quiet when you are offline.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`6dfeed0`](https://github.com/ePhone-ios/ePhone/commit/6dfeed0b14e83f47179236197be54300dd35e4e3) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/52134658620)).",
           "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.6-build.73/ePhone-2.2.6-adhoc.ipa",
-          "size": 63169606,
+          "size": 63177941,
           "minOSVersion": "15.0"
         }
       ]
@@ -2311,11 +2311,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.19",
-          "date": "2026-12-26T11:56:04Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.19-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.19-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **双端 DLNA 投屏、本地插件安装与插件声明式播放（Android & iOS）** Android 与 iOS 播放页新增局域网 DLNA 投屏到电视（长视频、懂片帝、直播点顶栏电视图标，短视频从「更多」或分享面板进入，支持局域网代理转发，#1587）。手机端支持从桌面客厅伴侣一键同步本地插件，或在「设置 → 插件市场」直接选本地 `.zip`（iOS 同时支持 `.mdp`）安装与卸载（#1215）；同步支持插件 `apiVersion: 2` 的竖向连播、画面适配、隐藏标题与「相关推荐」（#1449）。\n- **抖音、TikTok、红果与知乎升级（Android & iOS）** 抖音「仅竖屏」优先拉取竖屏占比更高的 App 推荐流，双端起播持续预取减少卡「正在加载更多」，iOS 同步补齐「推荐画幅（不限 / 仅竖屏 / 仅横屏）」设置（#1583）。修复手机端抖音验证码拖动滑块时页面漂移与搜索弹窗误关（#1507），以及登录期间后台并发读取覆盖新登录的问题（#1590）。修复手机端 TikTok 评论一直误提示需 PC 客厅伴侣验证的问题，支持本机独立加载评论、回复与本机验证重试（#1616）；TikTok 与 YouTube 评论支持一键「翻译 / 查看原文」（#1605）。红果短剧新增「分类」全片库多维筛选与翻页频道（#1582），「追剧」显示连载/完结与预约上新提醒（#1589 #1595）；知乎回答页支持向下连续滚动阅读同问题下一回答（#1585）。\n- **Android 手机 / 平板与 TV 修复** Android 手机修复深色页状态栏图标颜色与媒体通知图标（#1607）、竖屏抖音频道标签独立成行（#1606）、从作者主页返回回到原视频（#1593）。Android & iOS 懂片帝等插件支持详情页与播放页写入「本地收藏」（#1586）；MyTV 直播支持直接弹窗切换直播源（#1601）；「继续观看」优先秒出本地历史再合并远端源（#1599）。Android TV 修复 T3 引擎因插件弹窗崩溃（#1611），长视频播放页新增「画面比例」（#1609）与 MKV 内封字幕选择（#1610）。\n- **iOS 专属补齐** 平台切换栏改为单行横向滚动（#1575）；聚合直播新增列表视图、iPad 紧凑卡片、画上弹幕与关注切房（#1579 #1580）；新增默认清晰度并在播放中延续已选清晰度（#1577）；红果追剧支持手动「检查更新」（#1578）；小红书、知乎、Reddit、虎牙、斗鱼与人人视频支持在各自页面独立登录（#1509）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.19-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.19/mydouyin-ios-0.4.19-unsigned.ipa",
-          "size": 18575129,
+          "version": "0.4.20",
+          "date": "2026-12-27T16:18:33Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.20-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.20-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **自定义应用图标、按平台无痕与 WebDAV 自动同步（Android & iOS）** 设置页新增「应用图标」，支持在 10 个内置模式图标间自由切换（Android 通过 `activity-alias` 保留原桌面快捷方式并同步更换 TV 横幅，iOS 内置 9 套备用图标，#1650）。新增「按平台设置无痕模式」（Android 手机 / 平板 / TV 与 iOS 同步补齐，iOS 同步补齐无痕总开关，#1645）；双端支持坚果云 / WebDAV 自动双向同步，并接入 `MyWebDAV`、`MyAcFun`、Kick、SOOP 与插件文件夹浏览、多集批量下载及小红书三行标题（#1668 #1671 #1288）。\n- **抖音短视频交互与评论区全面升级（Android & iOS）** 同一视频评论区关闭再打开记忆列表与滚动位置（#1684）；竖屏打开评论时上方视频自动缩入 / 上推至可视区不再被遮挡（#1686）；评论顶栏新增可点击的「大家都在搜」（#1683）；设置新增「左滑进入作者主页」开关，关闭后画面中间左右滑直接拖进度条（#1689）。视频底部文案下新增「合集 · 名称 · 第 N 集」入口条支持选集连播（#1687）与官方「内容由 AI 生成」声明提示（#1685）；新增「过滤图文」（#1681）与「隐藏作者与标题」（保留右侧栏，#1673），推荐流弹幕默认贴屏顶并支持切回顶栏下方（#1639）。Android 手机新增左滑进入作者主页跟手推入动画（#1660），修复「我的」关注列表为空、作者页合集为空、本人主页缺失作品及卡片重复时长角标（#1658 #1655 #1657 #1664）；修复 iOS 伴侣同步误清本机抖音登录（感谢 @dowevip，#1629）。\n- **红果、番茄、YouTube、TikTok 与伴侣同步修复（Android & iOS）** 红果短剧修复全屏返回刷剧流回到当前集（#1654）、伴侣同步不再回灌已删记录并补齐手机端长按删除（#1679）、接入官方同 IP 关联与「出品方 / 看完」筛选（#1626 #1651），TV 端支持追剧更新提醒与自动连播未看集；番茄小说支持自定义书源，漫画支持章节离线下载（#1652）。YouTube 与 TikTok 支持标题 / 评论自动翻译（#1651）；YouTube 双语字幕优先匹配实际语音轨并按语言分行合并（#1669），同步受益于 SABR `poToken` 后台提前刷新（#1642）。\n- **Android 播放稳定性与界面修正** 修复网盘 MKV 等单文件片源遇瞬时 502 时因 PGS 字幕轨提前报错导致有缓冲仍中断（#1640）；修复 Android 伴侣页与诊断信息「上次同步」显示 UTC 慢 8 小时的问题（#1677）；同步对齐 Android 手机端顶栏、模式切换与短视频控件布局（#1632 #1644 #1646）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.20-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.20/mydouyin-ios-0.4.20-unsigned.ipa",
+          "size": 22596887,
           "minOSVersion": "17.0"
         }
       ]
@@ -3477,11 +3477,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.9.93",
-          "date": "2026-12-25T22:20:46Z",
-          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and later it needs a FileProvider carrier, which WQ Files now sets up by itself. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.93\n\nhotd0g no longer depends on finding a suitable folder on your device, so you shouldn't have to choose one in Local Setup any more. On iOS 26, WQ Files recognizes almost all app extensions. Full-screen pictures no longer have a ✕ over them. The text editor has line numbers, and you can create new files.\n\n## New\n\n- **Line numbers (#148):** the text editor shows the number of each line on the left, also for plists opened as text. A long line that wraps has one number. The numbers aren't part of the text, so they are never copied or saved.\n- **New File (#148):** a folder's ••• menu now has **New File** next to **New Folder**. It creates an empty file with the name you type; tap the file to write in it. An existing file is never replaced.\n\n## Improved\n\n- **hotd0g without choosing a folder:** on iOS 18 and later, hotd0g needs a so-called carrier. On iOS 15, 16 and 17 it works without one, and on iOS 26 and iOS 27 up to 27.3 beta 1 worse_query usually does the work, so hotd0g is rarely needed there. WQ Files already looked for one in its own Documents folder and in iCloud Drive. If neither works, it now makes a placeholder itself.\n  - Tested on iOS 15.8.8, 16.4, 17.3.1, 18.5, 26.7.1, 27.2.1 and 27.3.1.\n  - The placeholder is used only if it really opens the app folders. Otherwise you can still choose a folder in **Settings → Troubleshooting → hotd0g Local Setup**.\n  - If hotd0g already worked for you, nothing changes.\n- **Nothing covers a picture (#144):** the ✕ on full-screen pictures is gone. Close a picture by swiping from the left edge, or tap once and use the back arrow. If it isn't zoomed, you can also pull it down. With VoiceOver on, the ✕ stays.\n- **Rename is on the left swipe (#145):** swiping a file or folder left now shows **Delete** and **Rename**. Swiping right no longer shows Rename, so on iOS 26 and later it goes back to the previous folder, wherever you swipe.\n- **Protected photo and music folders:** `DCIM`, `PhotoData` and `iTunes_Control` in `/private/var/mobile/Media` hold your photos, videos, synced music and ringtones. WQ Files no longer deletes, moves or renames these folders. You can still delete what's inside, but WQ Files warns you first.\n\n## Fixed\n\n- **Leaving a zoomed picture:** swiping from the left edge now goes back there too. Before, it only moved the picture.\n- **App extensions on iOS 26:** WQ Files now reads a second kind of entry in the iOS app database, so it knows which extension a folder belongs to in more cases. On an iPhone with iOS 26.7.1, it matched 1,471 of 1,472 app and extension folders, up from 1,162 of 1,470.\n\n## Credit\n\nThe placeholder follows the way [Facet](https://github.com/huami1314/Facet) and GestaltX by huami1314 (GPL-3.0) use hotd0g. DoingDog's pull request ([#142](https://github.com/kolbicz/WQFiles/pull/142)) prompted this change. Bionicblood suggested removing the ✕ from pictures ([#144](https://github.com/kolbicz/WQFiles/issues/144)), and JackyVV moving Rename ([#145](https://github.com/kolbicz/WQFiles/issues/145)). Seven17-s suggested line numbers and New File ([#148](https://github.com/kolbicz/WQFiles/issues/148)).\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.93/WQFiles.ipa",
-          "size": 4409193,
+          "version": "0.9.94",
+          "date": "2026-12-27T15:44:10Z",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and later it needs a FileProvider carrier, which WQ Files now sets up by itself. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.94\n\nYour photo, music and ringtone folders are better protected. You can delete photos and videos through the Photos library, so no thumbnail stays behind. Videos open without controls over them, and hotd0g Local Setup is now a simple check.\n\n## New\n\n- **Delete from Photos (#149):** when you delete photos or videos in `DCIM`, you can now choose **Delete from Photos**. It deletes them through the Photos library, so no thumbnail stays behind.\n  - iOS asks for access to your photos the first time and confirms each delete.\n  - The item moves to Recently Deleted in the Photos app, and iOS removes its file about 30 days later.\n  - With iCloud Photos, it is deleted on all your devices.\n\n## Improved\n\n- **Photo and music folders (#147):** WQ Files no longer deletes any folder inside `DCIM`, `PhotoData` or `iTunes_Control` in `/private/var/mobile/Media`, such as `100APPLE` or `Ringtones`. Before, only these three folders themselves were protected. `Purchases`, `Recordings` and `Books` can't be deleted as a whole either. This also applies to shortcuts. You can still delete single files.\n- **Opening Media (#147):** with **Automatic**, WQ Files now tries hotd0g first for `/private/var/mobile/Media`. Unlike worse_query, it doesn't need a temporary link to the folder.\n- **Cleaning in the Log (#147):** the Log now names each app or folder the Cache Cleaner cleaned, and how much was freed. **Clean All App Caches** in Shortcuts logs each app it freed space from.\n- **Videos open without controls (#144):** tap once to show them. Swipe down to close the video.\n- **Check hotd0g (#151):** this replaces **hotd0g Local Setup** in **Settings → Troubleshooting**. It tests whether hotd0g can open the app folders, and asks you for a folder only if WQ Files couldn't set it up by itself.\n\n## Fixed\n\n- **\"No access\" on files you can unlock (#152):** some apps take away the read permission of their own files. WQ Files said that no app without root could open them. It now tells you which permissions to set.\n\n## Credit\n\nBionicblood reported the video controls ([#144](https://github.com/kolbicz/WQFiles/issues/144)) and the leftover thumbnails ([#149](https://github.com/kolbicz/WQFiles/issues/149)). free-as-bird reported the problems with Local Setup ([#151](https://github.com/kolbicz/WQFiles/issues/151)) and the wrong message ([#152](https://github.com/kolbicz/WQFiles/issues/152)). zouyelin's report ([#147](https://github.com/kolbicz/WQFiles/issues/147)) led to the stronger protection of photos and ringtones.\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.94/WQFiles.ipa",
+          "size": 4429123,
           "minOSVersion": "26.0"
         }
       ]
@@ -3717,6 +3717,61 @@
   ],
   "news": [
     {
+      "appID": "com.antunes.app",
+      "title": "Antunes 5.5 · 27 Dec 2026",
+      "identifier": "Antunes-release-5.5",
+      "caption": "Antunes 5.5 is available.",
+      "date": "2026-12-27T20:57:03Z",
+      "tintColor": "#222222",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.5"
+    },
+    {
+      "appID": "com.rayc.cilicili",
+      "title": "cilicili 2.3.1 · 27 Dec 2026",
+      "identifier": "cilicili-release-v2.3.1",
+      "caption": "cilicili 2.3.1 is available.",
+      "date": "2026-12-27T19:19:03Z",
+      "tintColor": "#F06090",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.3.1"
+    },
+    {
+      "appID": "dev.margbug.mydouyin.ios",
+      "title": "MyDouyin 0.4.20 · 27 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.20",
+      "caption": "MyDouyin 0.4.20 is available.",
+      "date": "2026-12-27T16:18:33Z",
+      "tintColor": "#25F4EE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.20"
+    },
+    {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.94 · 27 Dec 2026",
+      "identifier": "WQ Files-release-v0.9.94",
+      "caption": "WQ Files 0.9.94 is available.",
+      "date": "2026-12-27T15:44:10Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.94"
+    },
+    {
+      "appID": "com.ligg.animeflow",
+      "title": "AnimeFlow 2.8.2 · 27 Dec 2026",
+      "identifier": "AnimeFlow-release-v2.8.2",
+      "caption": "AnimeFlow 2.8.2 is available.",
+      "date": "2026-12-27T14:50:43Z",
+      "tintColor": "#50A0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AnimeFlow/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.2"
+    },
+    {
       "appID": "com.kdt.livecontainer",
       "title": "LiveContainer+SideStore 3.8.18 · 27 Dec 2026",
       "identifier": "LiveContainer+SideStore-release-nightly",
@@ -3794,17 +3849,6 @@
       "url": "https://github.com/Leviidev/Husk/releases/tag/3.5"
     },
     {
-      "appID": "com.rayc.cilicili",
-      "title": "cilicili 2.3 · 27 Dec 2026",
-      "identifier": "cilicili-release-v2.3",
-      "caption": "cilicili 2.3 is available.",
-      "date": "2026-12-27T04:52:11Z",
-      "tintColor": "#F06090",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.3"
-    },
-    {
       "appID": "com.willfaust.madeora",
       "title": "Madeira 0.3.23 · 27 Dec 2026",
       "identifier": "Madeira-release-v0.3.23",
@@ -3836,17 +3880,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDeck/images/news.webp",
       "notify": true,
       "url": "https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.8"
-    },
-    {
-      "appID": "com.antunes.app",
-      "title": "Antunes 5.3 · 26 Dec 2026",
-      "identifier": "Antunes-release-5.3",
-      "caption": "Antunes 5.3 is available.",
-      "date": "2026-12-26T16:28:52Z",
-      "tintColor": "#222222",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.3"
     },
     {
       "appID": "com.hghubx.app",
@@ -3904,17 +3937,6 @@
       "url": "https://github.com/AniBakaBaka/AniBaka/releases/tag/5.3.1+261226"
     },
     {
-      "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.19 · 26 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.19",
-      "caption": "MyDouyin 0.4.19 is available.",
-      "date": "2026-12-26T11:56:04Z",
-      "tintColor": "#25F4EE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.19"
-    },
-    {
       "appID": "com.weiranzhang.Hackers",
       "title": "Hackers 5.7.0 · 26 Dec 2026",
       "identifier": "Hackers-release-v5.7.0+181",
@@ -3968,17 +3990,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TwinDesk/images/news.webp",
       "notify": true,
       "url": "https://github.com/InukaAsith/TwinDesk/releases/tag/v3.5.1"
-    },
-    {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.93 · 25 Dec 2026",
-      "identifier": "WQ Files-release-v0.9.93",
-      "caption": "WQ Files 0.9.93 is available.",
-      "date": "2026-12-25T22:20:46Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.93"
     },
     {
       "appID": "wiki.qaq.GhostRemote",
@@ -4496,17 +4507,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
       "notify": true,
       "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v3.0.1"
-    },
-    {
-      "appID": "com.ligg.animeflow",
-      "title": "AnimeFlow 2.8.1 · 18 Dec 2026",
-      "identifier": "AnimeFlow-release-v2.8.1",
-      "caption": "AnimeFlow 2.8.1 is available.",
-      "date": "2026-12-18T04:09:18Z",
-      "tintColor": "#50A0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AnimeFlow/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.1"
     },
     {
       "appID": "com.music.bitchord",
