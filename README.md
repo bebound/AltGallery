@@ -175,6 +175,9 @@ An unofficial E-Hentai App for iOS built with SwiftUI & TCA.
 ### <img src="apps/EmuPC/icon.webp" alt="EmuPC icon" width="24" align="top"> <a href="https://github.com/yabdelsa2862-lab/EmuPC">EmuPC</a>
 Play the Windows games you own — DirectX 9–12 through Metal; JIT required.
 
+### <img src="apps/ePhone/icon.webp" alt="ePhone icon" width="24" align="top"> <a href="https://github.com/ePhone-ios/ePhone">ePhone</a>
+Run virtual phones on your iPhone or iPad — choose from 16 phone systems, including iPhone OS 3.1.3, Android and Linux.
+
 ### <img src="apps/Erosion-CN/icon.webp" alt="Erosion-CN icon" width="24" align="top"> <a href="https://github.com/Kianuni/Erosion-CN">Erosion-CN</a>
 iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱——基于 worse_query，内置写入安全加固、应用前差异预览与原厂状态恢复。
 

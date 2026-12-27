@@ -1,0 +1,49 @@
+# altgen config for the ePhone AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "ePhone-ios/ePhone"
+
+[source]
+name = "ePhone"
+subtitle = "ePhone AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for ePhone"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/icon.webp"
+website = "https://github.com/ePhone-ios/ePhone"
+tint_color = "#70C060"
+
+[app]
+name = "ePhone"
+bundle_identifier = "com.ephone.app"
+category = "utilities"
+developer_name = "ePhone"
+subtitle = "Run virtual phones on your iPhone or iPad"
+description = "ePhone runs virtual phones on your iPhone or iPad. Choose from 16 phones, including iPhone OS 3.1.3 on a virtual iPhone 3G, Android, Linux, Windows Phone, and more; requires iOS 15.0 or later."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/app-library.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/app-settings.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/app-setup.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/app-tiles.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/ubuntu-touch.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/windows-10-mobile-start.webp",
+]
+tint_color = "#70C060"
+min_os_version = "15.0"
+
+[versions]
+include_prereleases = false
+version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)(?:-build\\.\\d+)?$"
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+# Release assets use ePhone-<version>-adhoc.ipa.
+asset_pattern = "ePhone-.*-adhoc\\.ipa$"
+build_version_source = "tag"
+build_version_pattern = "-build\\.(\\d+)$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/news.webp"
+
+[output]
+path = "apps.json"

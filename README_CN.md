@@ -175,6 +175,9 @@ iPhone / iPad 上的 AI 插件开发工作台——内嵌 Clang / LLD 与 Logos 
 ### <img src="apps/EmuPC/icon.webp" alt="EmuPC icon" width="24" align="top"> <a href="https://github.com/yabdelsa2862-lab/EmuPC">EmuPC</a>
 畅玩你拥有的 Windows 游戏 — 通过 Metal 运行 DirectX 9–12，需启用 JIT。
 
+### <img src="apps/ePhone/icon.webp" alt="ePhone icon" width="24" align="top"> <a href="https://github.com/ePhone-ios/ePhone">ePhone</a>
+在 iPhone 或 iPad 上运行虚拟手机 — 可选择 16 种手机系统，包括 iPhone OS 3.1.3、Android 和 Linux。
+
 ### <img src="apps/Erosion-CN/icon.webp" alt="Erosion-CN icon" width="24" align="top"> <a href="https://github.com/Kianuni/Erosion-CN">Erosion-CN</a>
 iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱——基于 worse_query，内置写入安全加固、应用前差异预览与原厂状态恢复。
 
