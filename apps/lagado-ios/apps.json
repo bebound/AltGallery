@@ -22,12 +22,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.1.29",
-          "buildVersion": "44",
-          "date": "2026-12-25T07:40:15Z",
-          "localizedDescription": "小浣熊阅读 0.1.29（构建 44），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 优化书源解析与大列表流畅度：规则表达式、JSONPath 与 CSS 选择器新增有界 LRU 缓存，同页多字段提取复用线程亲和的已解析 HTML/XPath 文档，将正文/评论/HTTP 朗读请求构建与登录检测中的同步 JS 移出 Swift 协作线程池，复用共享网络传输配置；发现页与书源管理共用预计算索引及查询缓存，改善海量书源场景下的列表响应速度。\n- 升级换源交互并新增失效书源自动切源：换源页展示当前来源状态、实时探测进度与候选响应延迟标签，支持按书源名/分组/最新章筛选、按响应速度排序、同作者过滤、按分组探测及长按候选项快捷置顶、编辑、停用或删除书源；阅读设置新增「书源失效时自动切换可用源」（默认开启），原书源已停用、被删或目录不可读时自动匹配健康同名源并对齐章节进度。\n- 新增后台悬浮听书与边听边自由浏览：退出阅读页后朗读可在后台继续并自动跨章续播，底栏上方浮现带封面缩略图与快捷控制的迷你听书条，点击随时回到当前听书章节；听书期间在阅读页内手动翻页或滚动浏览时不再强制拉回，底部弹出「回到朗读处」与「从此处续播」双键定位条。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。已完成 913 项核心与模型测试及 iOS 15 模拟器构建回归，尚未验证真机安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
-          "downloadURL": "https://github.com/Aminark/legado-ios/releases/download/v0.1.29/legado-ios-v0.1.29-build44-unsigned.ipa",
-          "size": 33499879,
+          "version": "0.1.30",
+          "buildVersion": "45",
+          "date": "2026-12-28T02:06:07Z",
+          "localizedDescription": "小浣熊阅读 0.1.30（构建 45），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 修复部分书源在搜索时触发的闪退。书源较多时限制并发，降低内存占用。（#58）\n- 修复部分文件提供器中无法选择 `.legadobackup` 备份的问题。选中后先校验并显示预览，确认后再合并书库。（#59）\n- 测试书源时可以离开页面，重启后可继续未完成的任务。支持按结果分组，同章比对可标记疑似错章、缺节和重复内容。\n- 「文件管理」支持将本地书或已缓存的网络书导出为 TXT 或 EPUB。可选择章节，导出前可预览缺章、缺图和疑似推广段落。\n- 长按书架上的网络文字书可打开离线副本。可在「其他设置」中开启追更后自动缓存新章，默认仅在 Wi-Fi 下下载。\n- 多人朗读会结合对白前后的动作判断说话者。离线朗读新增多种可选语音包。切换 EPUB 原排版和文字朗读时，结合上下文定位阅读进度。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 `SHA256SUMS` 校验文件。本版尚未验证真机安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+          "downloadURL": "https://github.com/Aminark/legado-ios/releases/download/v0.1.30/legado-ios-v0.1.30-build45-unsigned.ipa",
+          "size": 33691930,
           "minOSVersion": "15.0"
         }
       ]
@@ -36,14 +36,14 @@
   "news": [
     {
       "appID": "com.epiboly.legado",
-      "title": "小浣熊阅读 0.1.29 · 25 Dec 2026",
-      "identifier": "小浣熊阅读-release-v0.1.29",
-      "caption": "小浣熊阅读 0.1.29 is available.",
-      "date": "2026-12-25T07:40:15Z",
+      "title": "小浣熊阅读 0.1.30 · 28 Dec 2026",
+      "identifier": "小浣熊阅读-release-v0.1.30",
+      "caption": "小浣熊阅读 0.1.30 is available.",
+      "date": "2026-12-28T02:06:07Z",
       "tintColor": "#315C50",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lagado-ios/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.29"
+      "url": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.30"
     }
   ]
 }
