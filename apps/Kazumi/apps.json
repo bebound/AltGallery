@@ -25,11 +25,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.5.1",
-          "date": "2026-12-21T12:39:03Z",
-          "localizedDescription": "- 为低功耗设备新增仅锐化超分辨率支持 (@StevenKxy)\r\n- 新增超分辨率着色器缓存支持 (@Predidit)\r\n- 改善 webdav 兼容性 (#2952) (@billet-doux-j)\r\n- 修复部分 Linux 设备上视频解析器可能导致主线程冻结的问题 (#2964) (@lhfchym)\r\n- 优化 macOS/iOS 播放器性能 (@tanyaoting)",
-          "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.5.1/Kazumi_ios_2.5.1_no_sign.ipa",
-          "size": 31561544,
+          "version": "2.5.2",
+          "date": "2026-12-28T12:51:57Z",
+          "localizedDescription": "- 重新设计搜索、下载、规则管理、同步设置与配色方案页面\r\n- 我的页面新增近 7 天观看统计\r\n- 修复部分视频源下载后无法播放或没有声音的问题 (#2981)\r\n- 修复部分 Linux 设备上视频解析超时的问题 (#2977)\r\n- 修复收起软键盘后再次点击搜索框无法唤起键盘的问题\r\n- 修复时间表切换季度后未回到顶部的问题",
+          "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.5.2/Kazumi_ios_2.5.2_no_sign.ipa",
+          "size": 31508308,
           "minOSVersion": "13.0"
         }
       ]
@@ -38,14 +38,14 @@
   "news": [
     {
       "appID": "com.example.kazumi",
-      "title": "Kazumi 2.5.1 · 21 Dec 2026",
-      "identifier": "Kazumi-release-2.5.1",
-      "caption": "Kazumi 2.5.1 is available.",
-      "date": "2026-12-21T12:39:03Z",
+      "title": "Kazumi 2.5.2 · 28 Dec 2026",
+      "identifier": "Kazumi-release-2.5.2",
+      "caption": "Kazumi 2.5.2 is available.",
+      "date": "2026-12-28T12:51:57Z",
       "tintColor": "#4CAF50",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Predidit/Kazumi/releases/tag/2.5.1"
+      "url": "https://github.com/Predidit/Kazumi/releases/tag/2.5.2"
     }
   ]
 }

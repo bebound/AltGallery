@@ -1,0 +1,46 @@
+{
+  "name": "Polaris",
+  "subtitle": "Polaris AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for Polaris",
+  "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Polaris/icon.webp",
+  "website": "https://github.com/capbeard/polaris",
+  "tintColor": "#F0B030",
+  "apps": [
+    {
+      "name": "Polaris",
+      "bundleIdentifier": "app.polaris.ios",
+      "developerName": "capbeard",
+      "subtitle": "Open-source app & sideload radar for iOS",
+      "localizedDescription": "Search curated open-source apps, custom AltSource/TeleStore feeds, and GitHub Releases, then hand off to LCSign, Feather, SideStore, AltStore, or TrollStore. Update tracking stays local; no account or backend is required.",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Polaris/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Polaris/images/main.webp"
+      ],
+      "tintColor": "#F0B030",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.5.3",
+          "date": "2026-12-28T13:45:46Z",
+          "localizedDescription": "## 本次变更（Polaris v0.5.3）\n\n- **版本号显示与比对更干净**：自动清洗第三方仓库自带的复杂标签前缀，不再出现重复拼接的怪异版本号，更新判断更准确。\n- **收藏追更优先取最新版**：同一应用同时出现在开源库和已订阅软件源时，自动采用较新版本，强刷软件源后收藏页立刻同步。\n- **超长更新说明默认折叠**：遇到长篇安装手册或赞助列表自动收起并柔和渐隐，点击「展开全文」即可查看，短说明依然直接完整展示。\n- **搜索结果不再误标安装包类型**：在 GitHub 搜索到未附带安装包的纯源码仓库时，不再误显示 IPA 或 APK 标识，避免误导。\n- **分类筛选栏一屏完整收齐**：首页分类标签去掉括号里的数字，在手机首屏一排即可完整展示全部 6 个分类，浏览更清爽。\n\n\n---\n\n**产物信息**：`polaris-v0.5.3-unsigned.ipa` · 2.12 MB · iOS 16.0+ · SHA-256 `4c152569282a5c30bddda61fd5ce0411530e29c7db23c964ca51e89696857be8`\n\n<details>\n<summary>签名与安装说明</summary>\n\n### 1. 支持的签名与安装工具\n- 下载本页 Assets 中的 `polaris-v0.5.3-unsigned.ipa`（切勿下载 Source code），或通过软件源导入。\n- 可使用 **LCSign**、**Feather**、**SideStore**、**AltStore** 或 **TrollStore**（支持版本）直接导入安装；本包为纯未签名产物，已校验不含 `embedded.mobileprovision`。\n\n### 2. Bundle ID 与 URL Scheme\n- 默认主包 Bundle ID：`app.polaris.ios`\n- 默认分享扩展 Bundle ID：`app.polaris.ios.ShareExtension`\n- 显式 App ID 证书或 LCSign 签名时可自由改写主包 Bundle ID（保留扩展时需保持 `<主包ID>.ShareExtension` 同前缀）。\n- 分享扩展采用 `polaris://import-source` URL Scheme 传参（主包同时兼容 `newworld://` 过渡），不强依赖 App Group 能力。\n\n### 3. 移除 Embedded 与扩展说明\n- 若你的证书或免费自签工具不支持签名 App Extension，请在签名工具中移除 `PlugIns/ShareExtension.appex` 后仅签主包。\n- 移除扩展不影响核心浏览、离线缓存、转签与软件源管理等全部功能。\n- 如提示存在旧的 Embedded 配置或扩展签名冲突，勾选「移除扩展 / 仅签主应用」或删除 `embedded.mobileprovision` 后重新签名即可。\n\n### 4. 版本与合规说明\n- 最低系统：iOS 16.0 · 文件大小：2.12 MB（2220114 字节）· 线上免签 PWA：[polaris.finn199502.workers.dev](https://polaris.finn199502.workers.dev/)\n- 本项目仅索引公开开源项目与外链，不托管安装包本体，不提供签名服务或证书销售；详见仓库 [README](https://github.com/capbeard/polaris#readme)。\n\n</details>",
+          "downloadURL": "https://gh-proxy.com/https://github.com/capbeard/polaris/releases/download/ipa-v0.5.3/polaris-v0.5.3-unsigned.ipa",
+          "size": 2220114,
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "app.polaris.ios",
+      "title": "Polaris 0.5.3 · 28 Dec 2026",
+      "identifier": "Polaris-release-ipa-v0.5.3",
+      "caption": "Polaris 0.5.3 is available.",
+      "date": "2026-12-28T13:45:46Z",
+      "tintColor": "#F0B030",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Polaris/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.5.3"
+    }
+  ]
+}
