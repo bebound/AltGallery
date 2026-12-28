@@ -228,6 +228,9 @@ iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱——基于 worse_que
 ### <img src="apps/Luma-Music/icon.webp" alt="Luma Music icon" width="24" align="top"> <a href="https://github.com/GimGyumin/Luma-Music">Luma Music</a>
 让自己的音乐更美好 — 为自建 Navidrome、OpenSubsonic 或兼容 Jellyfin 音乐库打造的原生播放器
 
+### <img src="apps/Polaris/icon.webp" alt="Polaris icon" width="24" align="top"> <a href="https://github.com/capbeard/polaris">Polaris</a>
+iOS 开源应用与侧载雷达 — 聚合精选开源项目、自定义软件源与 GitHub Releases，支持本地追更和一键转签。
+
 ### <img src="apps/Hongguo/icon.webp" alt="红果独立版 icon" width="24" align="top"> <a href="https://github.com/OOIUa/hongguo-ios">红果独立版</a>
 在 iPhone 上发现好剧，随时接着看 — 基于 SwiftUI 与 AVFoundation 构建的原生 iOS 短剧客户端，请求签名、媒体解密与播放均在本机完成。
 

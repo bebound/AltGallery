@@ -228,6 +228,9 @@ Enable Hermès Watch Faces on any Apple Watch — plus Ultra faces and on-watch 
 ### <img src="apps/Luma-Music/icon.webp" alt="Luma Music icon" width="24" align="top"> <a href="https://github.com/GimGyumin/Luma-Music">Luma Music</a>
 Your music, beautifully — a native player for your own Navidrome, OpenSubsonic, or supported Jellyfin library
 
+### <img src="apps/Polaris/icon.webp" alt="Polaris icon" width="24" align="top"> <a href="https://github.com/capbeard/polaris">Polaris</a>
+Open-source app & sideload radar for iOS — search curated projects, custom feeds, and GitHub Releases.
+
 ### <img src="apps/Hongguo/icon.webp" alt="红果独立版 icon" width="24" align="top"> <a href="https://github.com/OOIUa/hongguo-ios">红果独立版</a>
 在 iPhone 上发现好剧，随时接着看 — 基于 SwiftUI 与 AVFoundation 构建的原生 iOS 短剧客户端，请求签名、媒体解密与播放均在本机完成。
 
