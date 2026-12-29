@@ -8,11 +8,7 @@
   const SVG_NS = "http://www.w3.org/2000/svg";
   const RECENT_LIMIT = 12; // apps in the "recently updated" rail
   const RECENT_SPEED = 34; // px per second the rail drifts while idle
-  // Auto-scroll's startDelay: how long the drift waits, once the strip has come
-  // to rest, before it comes back — after a swipe or a step, and after the rail
-  // is un-parked.
   const RECENT_RESTART_MS = 800;
-  const RAIL_STEP_DURATION = 25; // Embla's duration unit; the docs recommend 20-60
 
   // Filled by boot() from catalog.json; null while the page is loading.
   let data = null;
@@ -515,19 +511,29 @@
   const modalPanel = modal.querySelector(".modal-panel");
   const modalBody = $("#modal-body");
   const updatesTrack = $("#updates-track");
-  const railFade = $("#rail-fade");
+  const railViewport = $("#rail-viewport");
   const categoryFilters = $("#category-filters");
   let closeTimer = 0;
   let scrollFrame = 0;
-  // The recent rail: one card per newest app in a track that Embla keeps in a
-  // loop, with the auto-scroll plugin drifting it.
+  // The recent rail is a native horizontal scroller over repeated card sets.
   let railApps = [];
-  let railEmbla = null;
-  let railAuto = null;
   let railResizeTimer = 0;
-  let railHover = false; // a desktop pointer is over the rail
-  let railDown = false; // a finger or mouse button is on the strip
+  let railHover = false;
   let railInView = true;
+  let nativeRecycle = null;
+  let nativeRailFingerDown = false;
+  let nativeRailInteractedSinceBuild = false;
+  let nativeRailDrifting = false;
+  let nativeRailDriftFrame = 0;
+  let nativeRailDriftLastFrame = 0;
+  let nativeRailDriftPosition = 0;
+  let nativeRailRestartTimer = 0;
+  let nativeRailSettleTimer = 0;
+  let nativeRailInitialFrame = 0;
+  let nativeRailScrolling = false;
+  let nativeRailExpectedScrollLeft = null;
+  let nativeRailLastPosition = 0;
+  const SUPPORTS_NATIVE_SCROLLEND = "onscrollend" in updatesTrack;
 
   function applyLabels() {
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
@@ -591,21 +597,25 @@
   }
 
 
+  function watchIconImage(icon, tile) {
+    // The letter is only a placeholder: hide it as soon as the real icon is
+    // painted, or it shows through a transparent icon. A failed load keeps
+    // the letter and drops the image.
+    const showIcon = () => tile.classList.add("has-icon");
+    icon.addEventListener("load", showIcon);
+    icon.addEventListener("error", () => icon.remove());
+    // A cached image can finish before the listener above is attached.
+    if (icon.complete && icon.naturalWidth > 0) showIcon();
+  }
+
   function iconTile(app, className) {
     const tile = h("span", { class: "icon-tile " + className, style: tintStyle(app.tint) });
     tile.append(h("span", { class: "icon-letter", "aria-hidden": "true", text: (app.name || "?").slice(0, 1).toUpperCase() }));
     if (app.icon) {
       const icon = h("img", { alt: "", loading: "lazy", decoding: "async" });
-      // The letter is only a placeholder: hide it as soon as the real icon is
-      // painted, or it shows through a transparent icon. A failed load keeps
-      // the letter and drops the image.
-      const showIcon = () => tile.classList.add("has-icon");
-      icon.addEventListener("load", showIcon);
-      icon.addEventListener("error", () => icon.remove());
+      watchIconImage(icon, tile);
       tile.append(icon);
       queueIconLoad(icon, app.bundleID, assetURL(app.icon), app.iconHash);
-      // Preserve the fallback for an image that completes immediately.
-      if (icon.complete && icon.naturalWidth > 0) showIcon();
     }
     return tile;
   }
@@ -656,10 +666,212 @@
     );
   }
 
+
+  function nativeRailSetWidth() {
+    return nativeRecycle ? nativeRecycle.setWidth : 0;
+  }
+
+  function measureNativeRailSetWidth() {
+    if (!nativeRecycle) return 0;
+    const firstCard = updatesTrack.querySelector(".recent-card");
+    if (!firstCard) return 0;
+    const cardWidth = firstCard.getBoundingClientRect().width;
+    const gap = parseFloat(window.getComputedStyle(updatesTrack).columnGap) || 0;
+    nativeRecycle.setWidth = nativeRecycle.cardCount * (cardWidth + gap);
+    return nativeRecycle.setWidth;
+  }
+
+  function writeNativeRailPosition(position) {
+    nativeRailExpectedScrollLeft = position;
+    updatesTrack.scrollLeft = position;
+    nativeRailLastPosition = position;
+  }
+
+  function placeNativeRailAtStart() {
+    if (!nativeRecycle || nativeRailFingerDown || nativeRailScrolling || nativeRailInteractedSinceBuild || nativeRailDrifting) return;
+    const width = nativeRailSetWidth();
+    if (!width) return;
+    const position = nativeRecycle.sideCopies * width;
+    writeNativeRailPosition(position);
+    nativeRailDriftPosition = position;
+  }
+
+  function stopNativeRailDrift() {
+    window.clearTimeout(nativeRailRestartTimer);
+    nativeRailRestartTimer = 0;
+    window.cancelAnimationFrame(nativeRailDriftFrame);
+    nativeRailDriftFrame = 0;
+    nativeRailDriftLastFrame = 0;
+    nativeRailDrifting = false;
+    if (nativeRecycle) {
+      nativeRailDriftPosition = updatesTrack.scrollLeft;
+      nativeRailLastPosition = updatesTrack.scrollLeft;
+    }
+  }
+
+  function nativeRailCanDrift() {
+    return Boolean(
+      nativeRecycle &&
+      railInView &&
+      !railHover &&
+      !nativeRailFingerDown &&
+      !nativeRailScrolling &&
+      !state.modalId &&
+      !document.hidden &&
+      !reduceMotion() &&
+      !updatesTrack.contains(document.activeElement)
+    );
+  }
+
+  function startNativeRailDrift() {
+    if (!nativeRailCanDrift() || nativeRailDriftFrame) return;
+    nativeRailInteractedSinceBuild = true;
+    nativeRailDriftPosition = updatesTrack.scrollLeft;
+    nativeRailDriftLastFrame = 0;
+    nativeRailDrifting = true;
+    const tick = (now) => {
+      nativeRailDriftFrame = 0;
+      if (!nativeRailCanDrift()) {
+        nativeRailDrifting = false;
+        nativeRailDriftLastFrame = 0;
+        return;
+      }
+      if (nativeRailDriftLastFrame) {
+        const elapsed = Math.min(now - nativeRailDriftLastFrame, 50);
+        nativeRailDriftPosition += RECENT_SPEED * elapsed / 1000;
+        let next = Math.round(nativeRailDriftPosition);
+        const width = nativeRailSetWidth();
+        const max = updatesTrack.scrollWidth - updatesTrack.clientWidth;
+        const center = max / 2;
+        if (width > 0 && next > center + width / 2) {
+          nativeRailDriftPosition -= width;
+          next = Math.round(nativeRailDriftPosition);
+        } else if (width > 0 && next < center - width / 2) {
+          nativeRailDriftPosition += width;
+          next = Math.round(nativeRailDriftPosition);
+        }
+        if (next !== updatesTrack.scrollLeft) updatesTrack.scrollLeft = next;
+      }
+      nativeRailDriftLastFrame = now;
+      nativeRailDriftFrame = window.requestAnimationFrame(tick);
+    };
+    nativeRailDriftFrame = window.requestAnimationFrame(tick);
+  }
+
+  function syncNativeRailDrift() {
+    if (!nativeRecycle || !nativeRailCanDrift()) {
+      stopNativeRailDrift();
+      return;
+    }
+    if (nativeRailDriftFrame || nativeRailRestartTimer) return;
+    nativeRailRestartTimer = window.setTimeout(() => {
+      nativeRailRestartTimer = 0;
+      startNativeRailDrift();
+    }, RECENT_RESTART_MS);
+  }
+
+  function cloneNativeRailSet() {
+    const fragment = document.createDocumentFragment();
+    nativeRecycle.realCards.forEach((realCard) => {
+      const clone = realCard.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.inert = true;
+      clone.tabIndex = -1;
+      const app = appById.get(clone.dataset.id);
+      clone.querySelectorAll(".icon-tile img").forEach((icon) => {
+        watchIconImage(icon, icon.closest(".icon-tile"));
+        if (!icon.getAttribute("src") && app && app.icon) {
+          queueIconLoad(icon, app.bundleID, assetURL(app.icon), app.iconHash);
+        }
+      });
+      fragment.append(clone);
+    });
+    return fragment;
+  }
+
+  function buildNativeRailCopies() {
+    if (railApps.length < 2) return;
+    const realCards = [...updatesTrack.querySelectorAll(".recent-card")];
+    realCards.forEach((card) => card.classList.remove("enter"));
+    const sideCopies = window.matchMedia("(hover: none) and (pointer: coarse)").matches ? 2 : 4;
+    nativeRecycle = {
+      cardCount: realCards.length,
+      realCards,
+      setWidth: 0,
+      sideCopies
+    };
+    measureNativeRailSetWidth();
+
+    const fragment = document.createDocumentFragment();
+    for (let copy = 0; copy < sideCopies * 2 + 1; copy += 1) {
+      if (copy === sideCopies) fragment.append(...realCards);
+      else fragment.append(cloneNativeRailSet());
+    }
+    updatesTrack.replaceChildren(fragment);
+    nativeRailFingerDown = false;
+    nativeRailScrolling = false;
+    nativeRailInteractedSinceBuild = false;
+    placeNativeRailAtStart();
+    nativeRailInitialFrame = window.requestAnimationFrame(() => {
+      nativeRailInitialFrame = 0;
+      placeNativeRailAtStart();
+    });
+    updateRailButtons();
+  }
+
+  window.addEventListener("load", () => {
+    if (nativeRecycle) placeNativeRailAtStart();
+  }, { once: true });
+
+  function normalizeNativeRail() {
+    if (!nativeRecycle || nativeRailFingerDown || nativeRailScrolling) return;
+    const w = nativeRailSetWidth();
+    if (!w) return;
+    const max = updatesTrack.scrollWidth - updatesTrack.clientWidth;
+    const k = Math.round((max / 2 - updatesTrack.scrollLeft) / w);
+    const next = updatesTrack.scrollLeft + k * w;
+    if (k !== 0 && next >= 0 && next <= max) writeNativeRailPosition(next);
+    nativeRailDriftPosition = updatesTrack.scrollLeft;
+    nativeRailLastPosition = updatesTrack.scrollLeft;
+  }
+
+  function finishNativeRailScroll() {
+    if (!nativeRecycle) return;
+    window.clearTimeout(nativeRailSettleTimer);
+    nativeRailSettleTimer = 0;
+    nativeRailScrolling = false;
+    if (nativeRailFingerDown) return;
+    normalizeNativeRail();
+    updateRailButtons();
+    syncNativeRailDrift();
+  }
+
+  function scheduleNativeRailSettleFallback() {
+    window.clearTimeout(nativeRailSettleTimer);
+    nativeRailSettleTimer = window.setTimeout(finishNativeRailScroll, 150);
+  }
+
+  function releaseNativeRailFinger() {
+    if (!nativeRecycle || !nativeRailFingerDown) return;
+    nativeRailFingerDown = false;
+    if (SUPPORTS_NATIVE_SCROLLEND && nativeRailScrolling) return;
+    scheduleNativeRailSettleFallback();
+  }
+
+  function pressNativeRailFinger() {
+    if (!nativeRecycle) return;
+    nativeRailInteractedSinceBuild = true;
+    if (!nativeRailFingerDown) nativeRailLastPosition = updatesTrack.scrollLeft;
+    nativeRailFingerDown = true;
+    window.clearTimeout(nativeRailSettleTimer);
+    nativeRailSettleTimer = 0;
+    syncRailAuto();
+  }
+
   function renderRecent() {
     if (!data) return;
     const compare = collator();
-    // The rail holds the newest apps; Embla walks them in a loop.
+    // The rail shows the newest apps in a repeated native scroll track.
     railApps = data.apps
       .slice()
       .sort((a, b) => (b.date || "").localeCompare(a.date || "") || compare.compare(a.name, b.name))
@@ -697,283 +909,47 @@
     });
   }
 
-  // The rail is a loop over the newest apps: every card lives in the DOM once
-  // and Embla translates the strip, so nothing is recycled while it walks. The
-  // auto-scroll plugin keeps it drifting, which is what the old hand-written
-  // scrollLeft engine existed to do.
   function layoutRail() {
-    // The rail is rebuilt to re-label it on a language switch; the reader's
-    // place in the strip is worth keeping across that.
-    const returnTo = railEmbla
-      ? Math.round(railEmbla.scrollProgress() * Math.max(railEmbla.scrollSnapList().length - 1, 0))
-      : 0;
     destroyRail();
     updatesTrack.replaceChildren();
     railApps.forEach((app, index) => updatesTrack.append(recentCard(app, index)));
     fitPromoNames([...updatesTrack.children]);
-    if (railApps.length < 2) {
-      updateRailButtons();
-      return;
-    }
-    // No loop to walk and nothing to drift when the vendored plugin is missing:
-    // fall back to the plain scroller the rail started as.
-    if (typeof window.EmblaCarousel !== "function" || typeof window.EmblaCarouselAutoScroll !== "function") {
-      railFade.classList.add("native");
-      updateRailButtons();
-      return;
-    }
-    railAuto = window.EmblaCarouselAutoScroll({
-      // Embla steps its engine in fixed 1/60s ticks, so this is pixels per
-      // 1/60s however fast the display refreshes.
-      speed: RECENT_SPEED / 60,
-      // The plugin owns the pause/resume cycle from here on: it stops the drift
-      // on pointerDown and, with stopOnInteraction off, brings it back
-      // RECENT_RESTART_MS after the strip settles. A drift therefore can never
-      // be swapped in under a finger, which is what made the strip jump when the
-      // hand-written hold fired mid-gesture.
-      startDelay: RECENT_RESTART_MS,
-      playOnInit: false,
-      stopOnInteraction: false,
-      // Its own mouseenter switch cannot tell a mouse from an iOS tap, whose
-      // compatibility mouseenter never gets a matching mouseleave; the hover
-      // park stays ours (railHover) for that reason.
-      stopOnMouseEnter: false,
-      // This one is safe to leave to the plugin: Embla only emits slideFocusStart
-      // for a Tab visit, and focusout on the strip resumes — exactly what the
-      // hand-written keyboard guard used to mimic.
-      stopOnFocusIn: true
-    });
-    // Embla walks the root's first element child, which is the strip: the
-    // wrapper is the root so the clip and the mask share the element the
-    // container is translated inside of.
-    railEmbla = window.EmblaCarousel(
-      railFade,
-      { loop: true, align: "start", dragFree: true, duration: RAIL_STEP_DURATION },
-      [railAuto]
-    );
-    // A jump, not a scroll: the strip was rebuilt, not moved by the reader.
-    if (returnTo > 0) railEmbla.scrollTo(returnTo, true);
-    // A hand on the strip parks the drift for as long as it is there, and the
-    // resume is arranged once it is lifted. The plugin stops itself on
-    // pointerDown; the flag is what keeps a park flip from re-arming it mid-drag.
-    railEmbla.on("pointerDown", () => {
-      railDown = true;
-      cancelRailRestPoll();
-      syncRailAuto();
-    });
-    railEmbla.on("pointerUp", () => {
-      railDown = false;
-      resumeRailWhenAtRest();
-    });
-    // A swipe, an arrow step or a wheel gesture parks the drift, and the restart
-    // is due once the strip comes to rest — the plugin's own startDelay.
-    railEmbla.on("settle", () => {
-      releaseWheelRail();
-      syncRailAuto();
-    });
-    // The plugin also plays on its own after a settle or a focusout, and neither
-    // path can see the park rules above. Its play event fires before it marks
-    // itself playing, so the stop cannot land inside the handler: it waits a
-    // tick, by which time stop() has a playing plugin to stop.
-    railEmbla.on("autoScroll:play", () => {
-      if (!railParked()) return;
-      window.setTimeout(() => {
-        if (railAuto && railParked()) railAuto.stop();
-      }, 0);
-    });
     updateRailButtons();
+    if (railApps.length < 2) return;
+    buildNativeRailCopies();
     syncRailAuto();
   }
 
   function destroyRail() {
-    if (railAuto) railAuto.stop();
-    if (railEmbla) railEmbla.destroy();
-    railAuto = null;
-    railEmbla = null;
-    railDown = false;
-    cancelRailRestPoll();
-    railWheel.base = null;
-    railWheel.pending = 0;
-    railWheel.settled = true;
-    railFade.classList.remove("native");
+    stopNativeRailDrift();
+    window.cancelAnimationFrame(nativeRailInitialFrame);
+    nativeRailInitialFrame = 0;
+    window.clearTimeout(nativeRailSettleTimer);
+    nativeRailSettleTimer = 0;
+    nativeRecycle = null;
+    nativeRailFingerDown = false;
+    nativeRailInteractedSinceBuild = false;
+    nativeRailScrolling = false;
+    nativeRailExpectedScrollLeft = null;
   }
 
-  // Everything that parks the drift. Hover, focus and the finger on the strip are
-  // the plugin's or its own events; these are the states it cannot see.
-  function railParked() {
-    return (
-      !railEmbla ||
-      !railAuto ||
-      !railInView ||
-      railHover ||
-      railDown ||
-      !railWheel.settled ||
-      state.modalId ||
-      document.hidden ||
-      reduceMotion()
-    );
-  }
-
-  // Playing is the plugin's whole state machine: stop() while parked, play()
-  // otherwise. play() keeps the startDelay from the options, so an un-park and
-  // an interaction end up waiting the same beat.
   function syncRailAuto() {
-    if (!railAuto) return;
-    if (railParked()) {
-      railAuto.stop();
-      return;
-    }
-    if (railAuto.isPlaying()) return;
-    railAuto.play();
+    syncNativeRailDrift();
   }
 
-  // The plugin brings the drift back by itself once the strip settles, but a tap
-  // that never moves the strip settles nothing — and the stop it does on every
-  // pointerDown can cancel a start that was still waiting. So the hand-back is
-  // watched here as well: the drift returns once the progress has held still for
-  // two frames. scrollProgress() is public API, and handing the strip to the
-  // drift mid-momentum is what used to throw it around under the finger.
-  let railRestPoll = 0;
-
-  function cancelRailRestPoll() {
-    window.cancelAnimationFrame(railRestPoll);
-    railRestPoll = 0;
-  }
-
-  function resumeRailWhenAtRest() {
-    cancelRailRestPoll();
-    if (!railEmbla || !railAuto) return;
-    let last = railEmbla.scrollProgress();
-    let steady = 0;
-    let frames = 0;
-    const tick = () => {
-      railRestPoll = 0;
-      if (!railEmbla || !railAuto || railAuto.isPlaying()) return;
-      const at = railEmbla.scrollProgress();
-      steady = Math.abs(at - last) <= 1e-5 ? steady + 1 : 0;
-      last = at;
-      frames += 1;
-      // The frame cap only guards against a strip that never comes to rest.
-      if (steady >= 2 || frames > 240) {
-        syncRailAuto();
-        return;
-      }
-      railRestPoll = window.requestAnimationFrame(tick);
-    };
-    railRestPoll = window.requestAnimationFrame(tick);
-  }
-
-  // A looping rail never reaches an end, so both buttons stay live; only the
-  // fallback scroller can run out of cards on one side.
   function updateRailButtons() {
-    const prev = $("#rail-prev");
-    const next = $("#rail-next");
-    if (railEmbla) {
-      const looping = railEmbla.scrollSnapList().length > 1;
-      prev.disabled = !looping;
-      next.disabled = !looping;
-      railFade.classList.remove("at-start", "at-end");
-      railFade.classList.add("loop");
-      return;
-    }
-    const max = updatesTrack.scrollWidth - updatesTrack.clientWidth;
-    prev.disabled = updatesTrack.scrollLeft <= 4;
-    next.disabled = max <= 4 || updatesTrack.scrollLeft >= max - 4;
-    railFade.classList.remove("loop");
-    railFade.classList.toggle("at-start", prev.disabled);
-    railFade.classList.toggle("at-end", next.disabled);
+    const disabled = railApps.length < 2;
+    $("#rail-prev").disabled = disabled;
+    $("#rail-next").disabled = disabled;
   }
 
   function scrollRail(direction) {
-    if (railEmbla) {
-      // A drift in progress has replaced Embla's own scroll body with the
-      // plugin's, which cannot carry a scrollTo: stop it so the step has a
-      // body to run on. settle() then brings the drift back after the step. A
-      // wheel gesture that has not settled owns the body the same way, and its
-      // seek() would eat the step, so it is handed back first.
-      releaseWheelRail();
-      if (railAuto) railAuto.stop();
-      if (direction > 0) railEmbla.scrollNext();
-      else railEmbla.scrollPrev();
-      return;
+    if (nativeRecycle) {
+      nativeRailInteractedSinceBuild = true;
+      stopNativeRailDrift();
     }
     const step = Math.max(updatesTrack.clientWidth * 0.8, 160) * direction;
     updatesTrack.scrollBy({ left: step, behavior: reduceMotion() ? "auto" : "smooth" });
-  }
-
-  // Embla has no wheel input of its own, and its public API only moves between
-  // snap points. The bridge swaps the engine's scroll body for one that spends
-  // the wheel's pixels — the same move embla-carousel-auto-scroll makes — so a
-  // trackpad or a tilt wheel drags the strip the way it used to.
-  const railWheel = { pending: 0, step: 0, settled: true, base: null };
-
-  function wheelBody(engine) {
-    const { location, previousLocation, target, index, indexPrevious, scrollTarget, limit } = engine;
-    const body = {
-      direction: () => Math.sign(railWheel.step),
-      duration: () => -1,
-      velocity: () => railWheel.step,
-      settled: () => railWheel.settled,
-      seek: () => {
-        previousLocation.set(location.get());
-        railWheel.step = railWheel.pending;
-        railWheel.pending = 0;
-        location.add(railWheel.step);
-        target.set(location.get());
-        // Embla's render wraps the loop on its own, but it asks the body which
-        // way it just travelled and a spent body answers zero — and its first
-        // animation frame seeks twice, so that is the frame every wheel tick
-        // lands in. Wrap here instead, with the direction still known.
-        const step = Math.sign(railWheel.step);
-        for (let pass = 0; pass < 4 && step !== 0; pass += 1) {
-          const at = location.get();
-          if (step > 0 ? at <= limit.max + 0.1 : at >= limit.min + 0.1) break;
-          engine.scrollLooper.loop(step);
-          engine.slideLooper.loop();
-        }
-        const snap = scrollTarget.byDistance(0, false).index;
-        if (index.get() !== snap) {
-          indexPrevious.set(index.get());
-          index.set(snap);
-          railEmbla.emit("select");
-        }
-        railWheel.settled = railWheel.pending === 0;
-        return body;
-      },
-      useBaseFriction: () => body,
-      useBaseDuration: () => body,
-      useFriction: () => body,
-      useDuration: () => body
-    };
-    return body;
-  }
-
-  // Hand the engine back once the wheel body has reported itself settled, so
-  // Embla's own loop wrap and inertia take over again.
-  function releaseWheelRail() {
-    if (!railEmbla || !railWheel.base) return;
-    const engine = railEmbla.internalEngine();
-    if (engine.scrollBody !== railWheel.base) engine.scrollBody = railWheel.base;
-    railWheel.base = null;
-    railWheel.pending = 0;
-    railWheel.settled = true;
-  }
-
-  function wheelRail(deltaX) {
-    if (!railEmbla || !railAuto) return;
-    if (railWheel.settled) {
-      // A new gesture: take the strip over from the drift, which only comes
-      // back once the wheel has settled (see settle in layoutRail).
-      railAuto.stop();
-      const engine = railEmbla.internalEngine();
-      railWheel.base = engine.scrollBody;
-      engine.scrollBody = wheelBody(engine);
-      engine.animation.start();
-    }
-    railWheel.settled = false;
-    // Wheel and scroll positions run opposite ways: a positive deltaX scrolls
-    // forward, which is a negative location.
-    railWheel.pending -= deltaX;
   }
 
   function appendInline(parent, text) {
@@ -1936,93 +1912,98 @@
 
   updatesTrack.addEventListener("click", (event) => {
     const card = event.target.closest(".recent-card");
-    if (card) openModal(card.dataset.id, card);
+    if (card && !card.inert) openModal(card.dataset.id, card);
   });
+  updatesTrack.addEventListener("focusin", () => syncRailAuto());
+  updatesTrack.addEventListener("focusout", () => window.setTimeout(syncRailAuto, 0));
 
-  // Only a real pointer can hover, and WebKit drops the pointerleave that ends
-  // a scroll gesture, so the release is caught wherever it happens: a hover
-  // flag left behind would park the rail for good.
   const clearRailHover = () => {
     if (!railHover) return;
     railHover = false;
     syncRailAuto();
   };
-  railFade.addEventListener("pointerenter", (event) => {
+  updatesTrack.addEventListener("pointerdown", pressNativeRailFinger, { passive: true });
+  railViewport.addEventListener("pointerenter", (event) => {
     if (event.pointerType === "touch") return;
     railHover = true;
     syncRailAuto();
   });
-  railFade.addEventListener("pointerleave", clearRailHover);
-  railFade.addEventListener("pointercancel", clearRailHover);
-  // A touch that ends outside the rail is the same release, and Embla's own
-  // pointerUp can be missed on a cancelled gesture: whichever comes last wins.
-  const releaseRailTouch = () => {
-    clearRailHover();
-    if (!railDown) return;
-    railDown = false;
-    resumeRailWhenAtRest();
-  };
-  window.addEventListener("pointerup", (event) => {
-    if (event.pointerType === "touch") releaseRailTouch();
-  }, true);
-  window.addEventListener("pointercancel", (event) => {
-    if (event.pointerType === "touch") releaseRailTouch();
-  }, true);
-  // A sideways wheel or trackpad swipe drags the strip; anything with more
-  // vertical than horizontal travel is the page's to scroll, so only the
-  // former is taken over. The fallback scroller needs no bridge — it scrolls
-  // natively.
-  railFade.addEventListener(
-    "wheel",
-    (event) => {
-      if (!railEmbla) return;
-      const vertical = Math.abs(event.deltaY);
-      if (!event.deltaX || Math.abs(event.deltaX) <= vertical) return;
-      let delta = event.deltaX;
-      if (event.deltaMode === 1) delta *= 16; // lines
-      else if (event.deltaMode === 2) delta *= railFade.clientWidth; // pages
-      event.preventDefault();
-      wheelRail(delta);
-    },
-    { passive: false }
-  );
-  // Tab focus and its release are the auto-scroll plugin's own job (stopOnFocusIn
-  // above); it already ignores a card focused by a pointer click.
-  document.addEventListener("visibilitychange", () => syncRailAuto());
+  railViewport.addEventListener("pointerleave", clearRailHover);
+  railViewport.addEventListener("pointercancel", clearRailHover);
+  window.addEventListener("pointerup", releaseNativeRailFinger, true);
+  window.addEventListener("pointercancel", releaseNativeRailFinger, true);
+  updatesTrack.addEventListener("touchstart", pressNativeRailFinger, { passive: true });
+  window.addEventListener("touchend", releaseNativeRailFinger, { capture: true, passive: true });
+  window.addEventListener("touchcancel", releaseNativeRailFinger, { capture: true, passive: true });
+
+  railViewport.addEventListener("wheel", (event) => {
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+      nativeRailInteractedSinceBuild = true;
+      stopNativeRailDrift();
+    }
+  }, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && nativeRecycle) {
+      if (!nativeRailFingerDown) {
+        nativeRailScrolling = false;
+        window.clearTimeout(nativeRailSettleTimer);
+        nativeRailSettleTimer = 0;
+      }
+      normalizeNativeRail();
+    }
+    syncRailAuto();
+  });
   $("#rail-prev").addEventListener("click", () => scrollRail(-1));
   $("#rail-next").addEventListener("click", () => scrollRail(1));
 
-  // The fallback scroller is the only strip whose arrows follow a position.
-  updatesTrack.addEventListener(
-    "scroll",
-    () => {
-      if (!railEmbla) updateRailButtons();
-    },
-    { passive: true }
-  );
+  updatesTrack.addEventListener("scroll", () => {
+    if (!nativeRecycle) return;
+    const position = updatesTrack.scrollLeft;
+    if (nativeRailDrifting) {
+      nativeRailLastPosition = position;
+      return;
+    }
+    if (nativeRailExpectedScrollLeft !== null) {
+      const expected = nativeRailExpectedScrollLeft;
+      nativeRailExpectedScrollLeft = null;
+      if (Math.abs(position - expected) < 1) {
+        nativeRailLastPosition = position;
+        return;
+      }
+    }
+    nativeRailInteractedSinceBuild = true;
+    nativeRailLastPosition = position;
+    nativeRailScrolling = true;
+    if (SUPPORTS_NATIVE_SCROLLEND || nativeRailFingerDown) {
+      window.clearTimeout(nativeRailSettleTimer);
+      nativeRailSettleTimer = 0;
+    } else {
+      scheduleNativeRailSettleFallback();
+    }
+  }, { passive: true });
 
-  // Card width follows the viewport, so the fitted promo names need a pass after
-  // a resize. Embla re-measures on its own (its ResizeObserver watches the strip
-  // and the cards), and calling reInit() here would be a hard reset: on iOS the
-  // toolbar collapsing during a page scroll fires resize, and a reInit snaps the
-  // drifting strip back to the nearest card.
+  updatesTrack.addEventListener("scrollend", () => {
+    if (nativeRecycle && !nativeRailDrifting) finishNativeRailScroll();
+  }, { passive: true });
+
   window.addEventListener("resize", () => {
     window.clearTimeout(railResizeTimer);
     railResizeTimer = window.setTimeout(() => {
       fitPromoNames([...updatesTrack.children]);
+      if (nativeRecycle) {
+        measureNativeRailSetWidth();
+        nativeRailDriftPosition = updatesTrack.scrollLeft;
+        nativeRailLastPosition = updatesTrack.scrollLeft;
+      }
       updateRailButtons();
       syncRailAuto();
-      // The sheet's screenshot strip is width-dependent too; it is rebuilt on
-      // every open, so this only matters while one is on screen.
       if (shotsSync) shotsSync();
     }, 180);
   });
 
-  // Re-park when the reduced-motion preference flips while the page is open.
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (motionQuery.addEventListener) {
-    motionQuery.addEventListener("change", () => syncRailAuto());
-  }
+  if (motionQuery.addEventListener) motionQuery.addEventListener("change", syncRailAuto);
 
   // Only drift while the section is on screen.
   if ("IntersectionObserver" in window) {

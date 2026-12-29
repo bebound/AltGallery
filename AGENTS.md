@@ -180,25 +180,18 @@ built from the generated sources:
   AltStore sources) point at GitHub. The Direct/Mirror switch rewrites those
   links through gh-proxy.com and subscribes to the prepared
   `apps/<App>/apps-proxy.json` sources.
-- `site/vendor/` — the Embla carousel the "recently updated" rail runs on
-  (`embla-carousel` + `embla-carousel-auto-scroll`, MIT, notice beside them).
-  Vendored as UMD builds instead of loaded from a CDN: the site keeps serving
-  its own assets, and `preview.html` still runs from `file://`. The rail is one
-  card per newest app with Embla looping the strip and the auto-scroll plugin
-  drifting it at `RECENT_SPEED` (px per second). The plugin owns the pause and
-  resume: `stopOnInteraction` is off so it stops on `pointerDown` and comes back
-  `RECENT_RESTART_MS` after the strip settles (`startDelay`), and `stopOnFocusIn`
-  is the plugin's own keyboard handling. Only the states it cannot see are
-  `site/app.js`'s business (`railParked` / `syncRailAuto`): a pointer hovering the
-  rail, a finger on the strip, the app sheet, off screen, a background tab and
-  `prefers-reduced-motion`. Do not call `reInit()` on a window resize — it is a
-  hard reset that snaps the strip to the nearest card, and Embla re-measures
-  itself; a resize only refits the promo names. Replacing the rail means
-  replacing those three files' worth of wiring, so bump the version there rather
-  than editing the vendored bundles. A language switch rebuilds the strip to
-  re-label it and restores the reader's place afterwards; the Direct/Mirror
-  switch only rewrites the subscription hrefs in place, so the rail and the grid
-  are never torn down for it.
+- The "recently updated" rail in `site/app.js` uses native horizontal scrolling
+  over repeated card sets. The middle set contains the real cards; surrounding
+  clones are `aria-hidden` and inert. Coarse-pointer devices use five total
+  sets (two per side); fine-pointer devices use nine (four per side). Those
+  counts stay fixed. The rail normalizes only after `scrollend` (or a 150 ms
+  quiet fallback). Never reorder cards or write `scrollLeft` during a finger
+  gesture or native momentum. Its
+  idle drift pauses on hover, touch, off-screen state, the app sheet, hidden
+  tabs, reduced motion, or focus within the track; it resumes after
+  `RECENT_RESTART_MS`. The rail has no edge fades or CSS mask. A language switch
+  rebuilds the rail to re-label cards; the Direct/Mirror switch only rewrites
+  subscription links in place.
 - The app sheet owns a history entry: opening one pushes `#app=<bundle id>`, so
   the back button and the iOS edge swipe close the sheet instead of leaving the
   page, and that hash also works as a deep link. While it is open the page
@@ -229,8 +222,6 @@ built from the generated sources:
   not copied to `_site`; the page renders from `catalog.json` and creates source
   subscription links from the configured GitHub URLs. Content hashes are added
   to the CSS/JS references only.
-  `site/vendor/` is staged beside the page with the same content hashes, and
-  the vendored scripts are inlined into `preview.html` ahead of `app.js`.
 
   The site's own icons are all drawn from the catalog logo, one file per
   surface that shows one: `_site/favicon.ico` (16/32/48 px frames),

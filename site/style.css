@@ -417,71 +417,35 @@
   }
   .rail-btn:hover:not(:disabled) { color: var(--fg); background: var(--surface); transform: scale(1.05); }
   .rail-btn:disabled { opacity: 0.35; cursor: default; }
-  /* The strip is translated by Embla, never scrolled, so the clip and the edge
-     fade both live on this wrapper: WebKit repaints a masked element on every
-     frame it moves, and the mask has to stay off the moving part. The two
-     custom properties say which edges are faded; a zero-width stop is a hard
-     edge, so no fade and no mask at all are the same thing. The prefixed copy
-     is unnecessary: color-mix() below already requires a browser that has
-     unprefixed mask-image. */
-  .rail-fade {
-    --rail-fade: 48px;
-    --fade-left: 0px;
-    --fade-right: var(--rail-fade);
-    overflow: hidden;
-    /* A sideways drag belongs to the strip and a vertical one to the page: this
-       is what tells iOS, before the first move, not to claim the gesture for the
-       page and leave Embla's preventDefault too late to do anything. On macOS
-       Chrome a two-finger horizontal swipe fires wheel events but the strip is
-       not a scroll container (Embla moves it with a transform), so without this
-       the browser treats it as overscroll and triggers back/forward navigation. */
-    touch-action: pan-y;
-    overscroll-behavior-x: none;
-    mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      #000 var(--fade-left),
-      #000 calc(100% - var(--fade-right)),
-      transparent 100%
-    );
-  }
   .track {
     display: flex;
     gap: 16px;
     padding: 4px 0 8px;
-    /* Nothing that would make this element an offsetParent — no transform, no
-       `will-change: transform`, no containment. Embla measures the slides with
-       offsetLeft/offsetTop and compares them to the container's own, so turning
-       the strip into a containing block puts the two in different coordinate
-       spaces: every snap shifts by the strip's offset, and the loop wraps 48px
-       short of the seam (cards overlapping at the ends). */
   }
-  /* `gap` only exists between items, so with `loop: true` the wrap — which Embla
-     measures as the content extent — closes the last/first seam with no gap at
-     all. This is the documented workaround: the last slide carries the trailing
-     gap as a margin. The strip's own horizontal padding has to be zero with it,
-     because Embla adds that inset to the loop length too (a 2px padding showed
-     up as an 18px seam). */
-  .recent-card:last-child { margin-right: 16px; }
-  /* Falls back to the plain scroller when the vendored Embla build is missing.
-     That strip pans itself, so the touch-action hint above only belongs to the
-     Embla one. */
-  .rail-fade.native { overflow: visible; touch-action: auto; }
-  .rail-fade.native .track {
+  .rail-viewport {
+    overflow: visible;
+    touch-action: auto;
+  }
+  .rail-viewport .track {
     overflow-x: auto;
-    /* A sideways drag stays in the rail instead of chaining to the page, the
-       iOS back-swipe or the bounce. */
-    overscroll-behavior-x: contain;
+    scroll-behavior: auto;
+    overflow-anchor: none;
+    overscroll-behavior-x: none;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
-  .rail-fade.native .track::-webkit-scrollbar { display: none; }
-  /* Only the fallback scroller has ends to fade: at the start the left edge is
-     solid and the right one fades (the default); at the end it is the other way
-     round, and with both ends reached nothing fades at all. The looping rail
-     never reaches an end, so both edges stay faded. */
-  .rail-fade.at-end { --fade-left: var(--rail-fade); --fade-right: 0px; }
-  .rail-fade.at-start.at-end { --fade-left: 0px; --fade-right: 0px; }
-  .rail-fade.loop { --fade-left: var(--rail-fade); }
+  .rail-viewport .track::-webkit-scrollbar { display: none; }
+  .rail-viewport .icon-tile:has(img):not(.has-icon)::before {
+    animation: none;
+    background: none;
+  }
+  .rail-viewport .icon-tile.has-icon img {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .rail-viewport .recent-card { margin-right: 0; }
   .recent-card {
     appearance: none;
     flex: 0 0 clamp(232px, 25vw, 320px);
@@ -496,12 +460,8 @@
     flex-direction: column;
     gap: 10px;
   }
-  /* The entry animation goes on the card's children, never on the card: a card
-     is an Embla slide, and Embla writes those transforms itself when the loop
-     wraps one round, so an animation holding a transform of its own would win
-     over it (see the "How Embla Carousel Works" notes). `backwards` rather than
-     `both` for the same reason: the last keyframe must not linger, or it would
-     also beat the hover transform on .recent-media. */
+  /* Animate the card contents instead of its button hit area; the final keyframe
+     must not linger or it would override the hover transform on .recent-media. */
   .recent-card.enter > * { animation: rise 0.8s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 55ms + 120ms); }
   .recent-media {
     position: relative;
