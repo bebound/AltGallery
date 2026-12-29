@@ -21,12 +21,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.7.5",
-          "buildVersion": "476",
-          "date": "2026-12-28T03:16:47Z",
-          "localizedDescription": "iGhostVT 1.7.5-476 fixes bar buttons that appeared small and tucked into the top-left corner before iOS 26 until tapped; it connects to devices on any 1.7 release.\n\n- On iPhone and iPad below iOS 26, the bottom bar's `⋯` and tab overview buttons — and other glass bar buttons placed during an animation — could draw their blur circle and symbol small in the top-left corner of their frame until tapped. They now start at their final size and settle cleanly outside the animation block.\n\nVerified for no regression on RootHide virtual iPhone (iOS 27.3) and iPad (iOS 27.0.1); the pre-iOS 26 layout path is based on the iOS 16.5 report and verification in #146.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.5-476-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.5-476.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.5-476/GhostRemote-1.7.5-476.ipa",
-          "size": 7140320,
+          "version": "1.7.7",
+          "buildVersion": "479",
+          "date": "2026-12-28T16:31:25Z",
+          "localizedDescription": "iGhostVT 1.7.7-479 lets you change the terminal's font on iPhone and iPad, and lets an AI app you allowed use every terminal; it connects to devices on any 1.7 release. It takes the place of 1.7.5-477 and 478, which were never published.\n\n- The terminal had one font. Install a font package, and Font appears in Settings under Display; tabs that are already open change with it. The first package is Maple Mono CN, with Chinese characters exactly two columns wide and its own bold and italic. It is `wiki.qaq.igvt-font-maple-mono-cn` in the OwnGoal source.\n- A font can also be installed without a package manager: open a `.igvtfont` file in Files. A font installed this way is removed by swiping it left on the Font page.\n- Programs such as fastfetch could not tell which font the terminal uses. iGhostVT now writes its configuration to `/var/mobile/Library/Application Support/iGhostVT/config.ghostty`, in Ghostty's format, for them to read.\n- An AI app connected through MCP Server said there were no sessions while you had tabs open: it saw only the sessions it had opened itself, on this device alone. It now sees every session here and on each paired device, under the title its tab shows, and can read, type into and close them. A paired device that cannot be reached is listed with the reason.\n- An AI app can also run a command or open a session on a paired device.\n- **Apps you allowed before this release get this access too, without asking again.** To take it back, choose Forget All under MCP Server in Settings ▸ Advanced. The note there, and the alert that asks you to allow an app, now say what the access covers.\n- On iPhone and iPad, `ighostvt-cli` typed in a shell did not find your paired devices or your relay. `hosts`, `pair`, `--host` and `drop` work there now.\n\nOn an iPad, opening a `.igvtfont` file in Files opens another window; your tabs are still in the first one. Fonts were tried on virtual iPhones on iOS 26.4 and 27.3, rootless and roothide, and on a virtual iPad on iPadOS 27.0.1, roothide; not on an iPad with a rootless bootstrap. When the font in use is replaced by a newer version, tabs already open keep the old one until they are opened again. MCP Server on a Mac was not run with this change.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.7-479-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.7-479.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.7-479/GhostRemote-1.7.7-479.ipa",
+          "size": 7144413,
           "minOSVersion": "15.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.7.5 · 28 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.5-476",
-      "caption": "Ghost Remote 1.7.5 is available.",
-      "date": "2026-12-28T03:16:47Z",
+      "title": "Ghost Remote 1.7.7 · 28 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.7.7-479",
+      "caption": "Ghost Remote 1.7.7 is available.",
+      "date": "2026-12-28T16:31:25Z",
       "tintColor": "#009051",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
       "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.5-476"
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.7-479"
     }
   ]
 }

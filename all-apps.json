@@ -273,11 +273,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "5.5",
-          "date": "2026-12-27T20:57:03Z",
-          "localizedDescription": "# Antunes 5.5\n\nAntunes 5.5 聚焦播放控制条、离线下载与专辑封面体验：双端新增控制条左右滑动切歌、进度条美化、切歌按钮与实时歌词开关、专辑页动态封面及未登录下载到独立的「本地聚合」歌单；同时对齐本地聚合歌单的编辑与批量操作，重构「播放器与歌单风格」设置分区与默认值，并集中修复相似风格漫游与私人漫游的隔离问题。\n\n## 新增（双端）\n\n1. **播放控制条左右滑动切歌**：底部播放控制条歌曲信息区支持左滑切换下一首、右滑切换上一首；滑动过程中实时 1:1 预览上一首或下一首的歌名与歌手，任意横向移动均彻底拦截，避免误触进入播放页。\n2. **播放控制条进度条美化**：在「设置 → 播放器与歌单风格 → 播放控制条」中新增开关（默认关闭）。开启后以均一半透明主题色在控制条内平滑推进显示当前播放进度，Safari 底栏展开与收缩时同步跟随控制条长度变化。\n3. **播放控制条切歌按钮**：新增开关（默认开启），关闭后隐藏底部控制条的上一首、下一首按钮，歌曲信息区与左右滑动边距自动适配。\n4. **播放控制条歌词**：新增开关（默认关闭）。开启后在底部控制条中按当前可用宽度自动分段显示实时歌词（与 Safari 收缩样式一致），宽度随切歌按钮开关自适应。\n5. **专辑页动态封面**：专辑页的渐变封面与经典封面均支持动态封面，与播放页共用「动态封面」开关及同一份本地磁盘缓存。\n6. **非登录状态下载支持**：未登录状态下现可正常下载、查看、离线播放与删除歌曲；保存目录命名为「本地聚合」，与各登录账号的「平台-用户名」目录平级并独立保存。\n\n## 优化\n\n1. **本地聚合歌单对齐普通平台歌单（双端）**：歌单副标题改为 `by 本地聚合` 并接入「→ 编辑」入口，在编辑页内补齐「删除歌单」确认流程；工具栏替换为与普通平台歌单一致的圆形「选择歌曲」与「下载全部」按钮，并补齐「定位当前歌曲」及搜索栏标题。\n2. **「播放器与歌单风格」设置分区与默认值调整（双端）**：细分为「播放器页面」「播放控制条」「系统播放器（iOS）」「歌单封面风格」四个分区，并将「锁屏全屏封面」改名为「系统锁屏全屏封面」。默认值对齐为：动态封面开启、副歌定位默认「区域」、系统播放器歌词开启、播放控制条切歌按钮开启，系统锁屏全屏封面与播放控制条进度条美化/歌词默认关闭。\n3. **相似风格漫游播控左键（双端）**：相似风格漫游下的播控左键统一调整为与私人漫游一致的收藏按钮。\n\n## 修复\n\n1. **相似风格漫游与私人漫游隔离（双端）**：严格隔离两者的状态标志、冷启动恢复、队列推送、通知栏按钮与单曲循环/播放模式拦截；修复私人漫游启动死锁回归及 macOS 编译条件缺口，并清理旧方案的冗余字段。\n\n## 安装包\n\n- **Android**：`Antunes-5.5.apk`，versionCode 55，支持 Android 9（API 28）及以上。\n- **iOS**：`Antunes-5.5.ipa`，版本 5.5（72），arm64，支持 iOS 16 及以上，ad-hoc 侧载签名。\n\n```text\nAntunes-5.5.apk\nSHA-256: 7ba007ac84a5130c9a8cf8390336f04b3c9f201cb64f62132dcf13e5e9c32f35\n\nAntunes-5.5.ipa\nSHA-256: 0710b3d23df9a838d1a88d159a361ed4596b0179f53cfee790b05b802e2fe8e0\n```",
-          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.5/Antunes-5.5.ipa",
-          "size": 14332089,
+          "version": "5.6",
+          "date": "2026-12-28T20:24:14Z",
+          "localizedDescription": "Antunes 5.6 为双端带来更贴近原生体验的实体底栏与大图主页，补齐汽水音乐听歌时长同步，并围绕车载播放、歌词与歌单浏览完成一轮体验优化。\n\n## 新增\n\n1. **实体底栏（双端）**：在「设置 → 底栏与板块 → 底栏管理 → 底栏风格」中新增「实体底栏」。采用贴底全宽实体材质与顶部细分隔线，去除悬浮胶囊和模糊背景；迷你播放条改为实体圆角卡片搭配方形封面，竖屏叠放于导航栏上方，横屏自动并排展示。\n2. **大图主页（双端）**：在「设置 → 主页外观与壁纸 → 主页风格」中新增「大图主页」切换，默认仍为「列表主页」。顶部个人信息卡保持原有材质跟随；下方为仅展示图标的圆形快捷入口，材质跟随，并按开启数量自适应大小与间距。「最近播放」横滑栏固定以「已播歌曲」四格封面拼图居首并平滑过渡切换，其后按顺序展示歌单卡片及曲目数；「自建歌单 · 平台」「收藏歌单 · 平台」（含本地聚合）按平台分节向下排列，每节可横向滑动浏览两张半封面，大图模式下还可通过「歌单排序」按平台调整上下顺序。\n3. **汽水音乐听歌时长上报（双端）**：补齐汽水音乐完整听歌时长同步，升级至 PC 4.0.0 协议与完整上报字段；接入自动拉取的外部签名流程，账号凭证不出本机，并补发切歌／播完结束事件与短阶梯失败自动补报。\n4. **CarPlay 车载滚动歌词（iOS）**：连接 CarPlay 时，按车机屏幕可用宽度实时分段滚动显示当前歌词；同时优化车机播放页收藏、循环、随机等控制按钮的状态同步。\n5. **Android Auto 播控图标补全（Android）**：补齐车载界面的收藏、单曲循环、列表循环与随机播放自定义图标，完善车机端播放状态联动。\n\n## 优化\n\n1. **板块管理默认配置调整（双端）**：「搜索」板块改为默认开启，推荐、精选／探索、漫游、搜索、我的五个主板块默认全开；旧安装配置执行一次性迁移，此后仍尊重用户的手动开关。\n2. **QQ 音乐逐字歌词补全（iOS）**：QQ 音乐曲目在保留原歌词文本与标点的前提下，自动匹配并借用逐字时间轴，提升逐字高亮覆盖率。\n3. **歌词翻译与注音切换防跳动（iOS）**：开启或关闭翻译、注音时，按原文所在的屏幕位置锚定视图，减少歌词列表上下跳动。\n4. **横屏歌单 Cover Flow 跟随播放（iOS）**：横屏歌单切换或自动播放到下一首时，Cover Flow 封面自动滚动并对齐当前播放曲目。\n\n## 安装包\n\n- **Android**：[Antunes-5.6.apk](https://github.com/Anyu1014/Antunes/releases/download/5.6/Antunes-5.6.apk)（versionCode 56，v2 签名）\n  - SHA-256：`56765abe1662cae024b2a3fd92cad535eb6c4d85699a566a60399fa7b663c8f9`\n- **iOS**：[Antunes-5.6.ipa](https://github.com/Anyu1014/Antunes/releases/download/5.6/Antunes-5.6.ipa)（Build 73，arm64 侧载包）\n  - SHA-256：`bb73b133e372826a782103379023848ac72777ef06802f7878d8a57e1e6c6943`\n  - 普通证书安装时请按描述文件重签；TrollStore 可直接安装。",
+          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.6/Antunes-5.6.ipa",
+          "size": 14490315,
           "minOSVersion": "16.0"
         }
       ]
@@ -1279,12 +1279,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.7.5",
-          "buildVersion": "476",
-          "date": "2026-12-28T03:16:47Z",
-          "localizedDescription": "iGhostVT 1.7.5-476 fixes bar buttons that appeared small and tucked into the top-left corner before iOS 26 until tapped; it connects to devices on any 1.7 release.\n\n- On iPhone and iPad below iOS 26, the bottom bar's `⋯` and tab overview buttons — and other glass bar buttons placed during an animation — could draw their blur circle and symbol small in the top-left corner of their frame until tapped. They now start at their final size and settle cleanly outside the animation block.\n\nVerified for no regression on RootHide virtual iPhone (iOS 27.3) and iPad (iOS 27.0.1); the pre-iOS 26 layout path is based on the iOS 16.5 report and verification in #146.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.5-476-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.5-476.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.5-476/GhostRemote-1.7.5-476.ipa",
-          "size": 7140320,
+          "version": "1.7.7",
+          "buildVersion": "479",
+          "date": "2026-12-28T16:31:25Z",
+          "localizedDescription": "iGhostVT 1.7.7-479 lets you change the terminal's font on iPhone and iPad, and lets an AI app you allowed use every terminal; it connects to devices on any 1.7 release. It takes the place of 1.7.5-477 and 478, which were never published.\n\n- The terminal had one font. Install a font package, and Font appears in Settings under Display; tabs that are already open change with it. The first package is Maple Mono CN, with Chinese characters exactly two columns wide and its own bold and italic. It is `wiki.qaq.igvt-font-maple-mono-cn` in the OwnGoal source.\n- A font can also be installed without a package manager: open a `.igvtfont` file in Files. A font installed this way is removed by swiping it left on the Font page.\n- Programs such as fastfetch could not tell which font the terminal uses. iGhostVT now writes its configuration to `/var/mobile/Library/Application Support/iGhostVT/config.ghostty`, in Ghostty's format, for them to read.\n- An AI app connected through MCP Server said there were no sessions while you had tabs open: it saw only the sessions it had opened itself, on this device alone. It now sees every session here and on each paired device, under the title its tab shows, and can read, type into and close them. A paired device that cannot be reached is listed with the reason.\n- An AI app can also run a command or open a session on a paired device.\n- **Apps you allowed before this release get this access too, without asking again.** To take it back, choose Forget All under MCP Server in Settings ▸ Advanced. The note there, and the alert that asks you to allow an app, now say what the access covers.\n- On iPhone and iPad, `ighostvt-cli` typed in a shell did not find your paired devices or your relay. `hosts`, `pair`, `--host` and `drop` work there now.\n\nOn an iPad, opening a `.igvtfont` file in Files opens another window; your tabs are still in the first one. Fonts were tried on virtual iPhones on iOS 26.4 and 27.3, rootless and roothide, and on a virtual iPad on iPadOS 27.0.1, roothide; not on an iPad with a rootless bootstrap. When the font in use is replaced by a newer version, tabs already open keep the old one until they are opened again. MCP Server on a Mac was not run with this change.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.7-479-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.7-479.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.7-479/GhostRemote-1.7.7-479.ipa",
+          "size": 7144413,
           "minOSVersion": "15.0"
         }
       ]
@@ -1450,7 +1450,7 @@
         {
           "version": "3.5.1",
           "date": "2026-12-27T22:20:24Z",
-          "localizedDescription": "## What's new?\n\n3.5.1 fixes the in-app file importer on iOS 27. Picking files never called back when the sheet listed files and folders together, so APKs and other files chosen that way never arrived.\n\n### File importer on iOS 27\n- The in-app picker finishes when you pick files from a sheet that also lists folders\n- Importing APKs and other files through that picker works again on iOS 27\n\n## Known Issues\n- Android 17 can't share a session with JIT. If JIT is on or still turning on, Husk asks you to close it. Open it again and Android 17 starts by itself, without JIT\n- Android 17 can hit a GPU fault after it boots, which can close Husk. We've seen this on an iPad (10th generation)\n- Without JIT, Minecraft, some Flutter apps and some LÖVE games can fail\n- Browsers (Firefox, Brave, Opera) don't run yet because they need separate helper processes\n- Husk's Java runtime still has no garbage collector, so big apps can run out of memory in long sessions (#191)\n- Touch doesn't work yet in Godot 3 games (#200)\n- Apps with anti-tamper still won't run, and neither will apps that need Google Play services or a Google account\n- Winlator containers don't run\n- The older emulated Android is still slow. Use the translation layer for games\n\n## Thanks\nThanks to @RedsonBr140, @rakleed, @nanomolydev, @Na-Bian, @M1p0, @xiaoxin902, @younggglcy, @RageMC, @maojhx and @ruditimmermans for their work on this release, and to everyone who sent logs and crash reports ❤️\n\n## Links\n- Website: https://itslevii.dev",
+          "localizedDescription": "## What's new?\r\n\r\n3.5.1 fixes the in-app file importer on iOS 27. Picking files never called back when the sheet listed files and folders together, so APKs and other files chosen that way never arrived.\r\n\r\n### File importer on iOS 27\r\n- The in-app picker finishes when you pick files from a sheet that also lists folders\r\n- Importing APKs and other files through that picker works again on iOS 27\r\n\r\n## Known Issues\r\n- Android 17 can't share a session with JIT. If JIT is on or still turning on, Husk asks you to close it. Open it again and Android 17 starts by itself, without JIT\r\n- Android 17 can hit a GPU fault after it boots, which can close Husk. We've seen this on an iPad (10th generation)\r\n- Without JIT, Minecraft, some Flutter apps and some LÖVE games can fail\r\n- Browsers (Firefox, Brave, Opera) don't run yet because they need separate helper processes\r\n- Husk's Java runtime still has no garbage collector, so big apps can run out of memory in long sessions (#191)\r\n- Touch doesn't work yet in Godot 3 games (#200)\r\n- Apps with anti-tamper still won't run, and neither will apps that need Google Play services or a Google account\r\n- Winlator containers don't run\r\n- The older emulated Android is still slow. Use the translation layer for games\r\n\r\n## Thanks\r\nThanks to @RedsonBr140, @rakleed, @nanomolydev, @Na-Bian, @M1p0, @xiaoxin902, @younggglcy, @RageMC, @La2o, @maojhx and @ruditimmermans for their work on this release, and to everyone who sent logs and crash reports ❤️\r\n\r\n## Links\r\n- Website: https://itslevii.dev",
           "downloadURL": "https://github.com/Leviidev/Husk/releases/download/3.5.1/Husk.ipa",
           "size": 316418382,
           "minOSVersion": "16.4"
@@ -2236,11 +2236,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.2.1",
-          "date": "2026-12-27T11:46:45Z",
-          "localizedDescription": "MoviePilot **2.2.1** 更新手机、平板和电视内置播放器。已有外部媒体服务器可以继续使用。\n\n### 本次更新\n\n- **Android 2.2.1 重新打包（12 月 28 日）**。修复点击 Emby 等媒体库条目时闪退、切集后双击和滑动手势失效、换曲后进度条无法定位，以及 Android TV 在扫码配对超时后闪退的问题。已安装旧包的用户可重新下载对应 APK 覆盖安装。\n- **播放与追剧**。多版本影片可按设备能力选版或手动切换。音轨和字幕偏好跟随账号，切集时按语言和用途重新匹配。电视端改进遥控器焦点、章节预览、跳过片段和播放诊断。\n- **Android 手机、平板和电视**。修正快速拖动后落点偏移、系统进度滞后和部分片源播放卡顿。硬解失败时可回退软解。增加双字幕、音频延迟、帧率匹配与可选 HDMI 直通，遇到无声时可切回 PCM。32 位电视盒子请选 Android TV 通用包。\n- **未加密蓝光原盘**。Android 和鸿蒙可操作支持的 HDMV 菜单。Apple 可从标题和章节列表进入正片或花絮。修复切回正片时的断点与部分原盘的章节定位问题。\n- **Apple TV、iPhone 和 iPad**。标准版增强杜比视界和多声道处理，实际输出取决于片源、系统及音响设备。Apple TV 补齐 Top Shelf 扩展配置、宽幅图片和高分辨率图标。\n- **鸿蒙手机、平板和智慧屏**。支持远程 ISO 多标题选择，改进双字幕、字幕偏移、跨季连播和同源播放。\n- **MoviePilot 自有媒体库**。断网后可在恢复连接时补报进度，避免旧设备覆盖新断点。配合支持这些功能的 V3 后端，可按分组归并跨库版本，按成员限制观看分级，并按需选择自适应清晰度或字幕烧录版本。\n\n### 可选的自有媒体库\n\n配合含本地库功能的 [MoviePilot V3 后端](https://github.com/jxxghp/MoviePilot/blob/v3/docs/local-media-library.md)，管理员可为家庭成员分配目录。支持按成员续播、同片多版本、本地 NFO 和外挂字幕。配置 FFmpeg 后可按需预览，单独开启转换后可以选择兼容版本。现有后端升级 App 后不会自动扫描目录或开启转换。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.2.1` | `MoviePilot-2.2.1-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.2.1` | `MoviePilot-2.2.1-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Apple TV（tvOS）** | `2.2.1` | `MoviePilot-2.2.1-tvos-unsigned.ipa` | tvOS 17.4+，使用 AetherEngine 7.83.1，含 Top Shelf 扩展。下载后重签安装，重签时保持 App Groups（`group.com.moviepilot.app.tv`）一致。 |\n| **Android 手机/平板（推荐）** | `2.2.1` | `MoviePilot-2.2.1-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android 手机/平板（通用）** | `2.2.1` | `MoviePilot-2.2.1-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备与桌面模拟器。 |\n| **Android TV（推荐）** | `2.2.1` | `MoviePilot-2.2.1-android-tv-arm64-v8a.apk` | 独立电视端（`com.moviepilot.app.tv`），适用于 64 位 ARM Android TV / 智能电视与主流电视盒子（**Android 10+**），内置 MPV 4K 硬解与遥控器焦点体验。 |\n| **Android TV（通用）** | `2.2.1` | `MoviePilot-2.2.1-android-tv-universal.apk` | 独立电视端多架构通用包（`arm64-v8a` / `armeabi-v7a` / `x86_64`），兼容 32 位电视盒子与 x86 电视设备。 |\n| **HarmonyOS NEXT（手机/平板）** | `2.2.1` | `MoviePilot-2.2.1-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）** 手机与平板，供开发者配置签名后安装至真机或模拟器。 |\n| **HarmonyOS NEXT 智慧屏（TV）** | `2.2.1` | `MoviePilot-2.2.1-harmony-tv-unsigned.hap` | 独立鸿蒙智慧屏大屏客户端（`deviceTypes: [\"tv\"]`），支持自动解码、强制软解与全屏歌词，供配置签名后安装至鸿蒙智慧屏。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `54`（Android 版本代码 `2020154`，HarmonyOS 版本代码 `2020154`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\nAndroid 与 Android TV 使用 [5c256b19](https://github.com/jxxghp/MoviePilot-App/commit/5c256b1998507c2807028fc6210e26396a710256) 重新构建。\n\n其他平台构建源码：[bc3c0e39e5e9aa668d8e267c27a877d119dc6ffa](https://github.com/jxxghp/MoviePilot-App/commit/bc3c0e39e5e9aa668d8e267c27a877d119dc6ffa)。",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.1/MoviePilot-2.2.1-ios-legacy-unsigned.ipa",
-          "size": 31449513,
+          "version": "2.2.2",
+          "date": "2026-12-28T23:56:38Z",
+          "localizedDescription": "MoviePilot **2.2.2** 更新手机、平板与电视的媒体库浏览和连接体验。\n\n### 本次更新\n\n- 发现页与媒体库可从右上角切换媒体来源，支持在已配置的存储实例中为本地媒体库分配目录。电视端可从发现详情直接打开当前成员已入库的作品。\n- 手机端简化登录页。电视端记住手动登录凭据，方便下次连接。\n- 修复 Android 媒体库详情、切集手势和电视配对超时问题。Android TV 通用包支持 Android 9。\n- 更新 Apple TV 应用图标与顶部货架图片，修复鸿蒙部分分库在来源切换菜单中不显示的问题。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.2.2` | `MoviePilot-2.2.2-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.2.2` | `MoviePilot-2.2.2-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Apple TV（tvOS）** | `2.2.2` | `MoviePilot-2.2.2-tvos-unsigned.ipa` | tvOS 17.4+，使用 AetherEngine 7.83.1，含 Top Shelf 扩展。下载后重签安装，重签时保持 App Groups（`group.com.moviepilot.app.tv`）一致。 |\n| **Android 手机/平板（推荐）** | `2.2.2` | `MoviePilot-2.2.2-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android 手机/平板（通用）** | `2.2.2` | `MoviePilot-2.2.2-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备与桌面模拟器。 |\n| **Android TV（推荐）** | `2.2.2` | `MoviePilot-2.2.2-android-tv-arm64-v8a.apk` | 独立电视端（`com.moviepilot.app.tv`），适用于 64 位 ARM Android TV / 智能电视与主流电视盒子（**Android 9+**），内置 MPV 4K 硬解与遥控器焦点体验。 |\n| **Android TV（通用）** | `2.2.2` | `MoviePilot-2.2.2-android-tv-universal.apk` | 独立电视端多架构通用包（`arm64-v8a` / `armeabi-v7a` / `x86_64`），兼容 32 位电视盒子与 x86 电视设备。 |\n| **HarmonyOS NEXT（手机/平板）** | `2.2.2` | `MoviePilot-2.2.2-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）** 手机与平板，供开发者配置签名后安装至真机或模拟器。 |\n| **HarmonyOS NEXT 智慧屏（TV）** | `2.2.2` | `MoviePilot-2.2.2-harmony-tv-unsigned.hap` | 独立鸿蒙智慧屏大屏客户端（`deviceTypes: [\"tv\"]`），支持自动解码、强制软解与全屏歌词，供配置签名后安装至鸿蒙智慧屏。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `61`（Android 版本代码 `2020261`，HarmonyOS 版本代码 `2020261`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[1a1c7533f87d50e16d55ca64eb10a7148fbb9e93](https://github.com/jxxghp/MoviePilot-App/commit/1a1c7533f87d50e16d55ca64eb10a7148fbb9e93)。",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.2/MoviePilot-2.2.2-ios-legacy-unsigned.ipa",
+          "size": 31546834,
           "minOSVersion": "17.0"
         }
       ]
@@ -2311,11 +2311,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.21",
-          "date": "2026-12-28T10:15:41Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.21-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.21-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android 内置多格式音频软解、封面加载修复与 SideStore 源（Android & iOS）** Android 与 TV 新增内置 LGPL 版 FFmpeg 8.1.4 音频解码器，在系统解码器之后兜底软解 MKV 等片源的 AC-3、E-AC-3、DTS、TrueHD、FLAC 音轨并折算立体声，解决老盒子播 1080P MKV 有画无声，诊断信息新增「音轨」一行；iOS 遇到不支持的音轨时改为明确说明声音格式（#1703）。修复部分 Android 14 TV 因系统离线误判或磁盘缓存只读导致全站封面空白的问题，并在「设置 → 诊断信息」新增脱敏封面失败统计（#1659）；同步修复豆瓣海报返回 200 HTML 污染 `covers-v2` 缓存导致的灰块（#1600）。iOS 发布同步自动生成 SideStore / AltStore 订阅源 `sidestore-source.json`（感谢 @lifengZero，#1734）；移动端共享内核同步支持纯 JS TVBox 源免引擎运行（感谢 @lifengZero，#1728）与 Emby 兼容客户端名开关（#1641）。\n- **抖音、小红书、B 站、TikTok 与红果体验全面升级（Android & iOS）** 竖屏页与底栏补回并统一仅图标平台切换胶囊与四列切换面板，「私信」并入顶栏标签排序与显隐设置（iOS 补齐顶栏标签设置页，#1699 #1709 #1708 #1717）；「自适应居中」不再把竖屏视频铺满裁剪（#1695）；推荐流弹幕默认回归顶栏下方并支持切换，「显示 AI 生成声明」默认关闭可在设置开启（#1700 #1698）；同步登录缺本机签名时改为明确提示「本机重新登录」而非误判验证码（#1704）。Android 手机小红书横屏视频改为默认保持竖屏、支持单条手动点「横屏」并与抖音共用自动横屏开关（#1723）；Android TikTok 点击博主头像/名称可进入作者主页（#1701）。B 站支持 9 类空降助手分段各自选择跳过/提示/忽略（Android 手机/平板/TV 与 iOS 同步补齐，#1716），从 UP 主页返回回到原播放视频（#1715）。红果短剧接入官方出品方页与上新提醒并恢复 Android 追剧角标（#1707）。\n- **iOS 专属补齐、番茄筛选、漫画跳页与 TV 伴侣域名输入** iOS 抖音补齐推荐页点击直播直接进房（#1694）、「关注」顶部正在直播栏与「我的 → 关注的人」账号列表（#1692 #1693），以及清屏隐藏细进度条与红果隐藏进度条开关（#1711）。修复番茄小说推荐页按完结/连载状态筛选频繁失败与卡片不足自动续翻（#1718）。漫画阅读器在 Android（手机/TV）与 iOS 同步新增输入页码直接跳转，并修复转屏、切后台或切阅读模式后跳回第 1 页的问题。Android TV 伴侣手动输入地址支持遥控器聚焦唤起系统输入法填写英文域名（#1712）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nSideStore Source：`https://mydouyin.pages.dev/mydouyin/sidestore-source.json`\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.21-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.21/mydouyin-ios-0.4.21-unsigned.ipa",
-          "size": 22698622,
+          "version": "0.4.22",
+          "date": "2026-12-28T17:38:00Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.22-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.22-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **抖音实况图播放与无水印保存、0.4.21 互动回归修复与搜索加速（Android & iOS）** 内核补传图文实况片段，Android 手机端新增「实况」角标并在翻到实况图时自动播一遍片段后回静图，抖音「分享和更多」新增无水印「保存视频 / 保存实况 / 保存图片」到相册（#1761）。修复 0.4.21 放弃「本机重新登录」清掉续期登录态导致点赞、评论与展开回复失效的问题（Android 与 iOS 同步修复），展开二级回复前等待页面签名就绪，并修复安卓扫码弹窗非按钮关闭残留登录中状态（#1762）。抖音搜索改为分阶段返回，首屏视频立即可看、账号与直播随后补全（#1690）；修复滑动跳过仍上报及每 15 秒重复上报观看记录（#1713）。\n- **播放稳定、插件全线路、B 站 1080P 恢复与片头片尾跳过（Android & iOS）** 懂片帝等插件在 Android TV 与移动端列出全部可用线路、不再因 `provider_id` 重复或为空被过滤，并修复 iOS「智能优选」与选线滚动定位（#1757）。播片中途卡缓冲 10 秒或断流自动重新解析并轮换插件线路（#1752）；B 站登录过期仅下发 480P 时自动兜底访客流恢复 1080P（#1766）；UC 网盘免登录直链修复 CDN 限速一直缓冲（#1625）；Android 软解掉帧降画质缩短至约 4 秒触发（#1546）；Android TV 与影视插件补齐跳过片头片尾时长设置与生效逻辑（#1745）；全平台本地登录凭据加密落盘存储（#1743）。\n- **车机界面缩放、底部发现手势、更新安装与各模式补齐（Android & iOS）** Android 新增「界面缩放」适配高分车机屏幕（#1758）；底栏「发现」再次点击自动刷新、长按快捷切换平台（#1755）；锁屏按钮回归播放画面（同步覆盖 iOS，#1736）；「弹幕位置」收入播放页更多面板（#1744）；红果短剧卡片补齐季数显示（手机 / TV / iOS，#1753）；B 站合集「下一集 / 上一集」与连播自动衔接合集后续视频（#1759），B 站与 YouTube 支持按列表自动连播下一个（#1742）；Android TikTok 博主主页支持本机完成人机验证不再强制要求桌面伴侣（#1748）；iOS 播放页内新增当前视频倍速调节（#1735）；Android 修复 Shield TV 覆盖更新退回桌面无进度页（#1739）及 MIUI 拦截静默安装时自动回退系统安装器（#1200）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nSideStore Source：`https://mydouyin.pages.dev/mydouyin/sidestore-source.json`\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.22-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.22/mydouyin-ios-0.4.22-unsigned.ipa",
+          "size": 22774374,
           "minOSVersion": "17.0"
         }
       ]
@@ -3021,12 +3021,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.0.2209",
-          "buildVersion": "2209",
-          "date": "2026-12-24T06:39:16Z",
-          "localizedDescription": "Hotfix for v1.0.2205:\n\n- **macOS crash:** the app no longer quits when it connects to a server and a plugin runs.\n- **Local Linux systems:** a system with read-only directories, such as Rocky Linux, can be deleted, and updating one no longer leaves the old system in the list.\n\nEverything below is from v1.0.2205.\n\n### Added\n\n- **Plugins:** cron, users, services, firewall, storage, sensors, GPU, battery, shares, iperf, processes and benchmark are now signed plugins that ship with the app and can be turned off or updated on their own. Browse the catalog under Settings → Plugins, add other catalog sources, and turn on automatic updates for official plugins.\n- **Upgrade the Monitor from the server page:** a server whose Monitor is out of date says so on its detail page, and the upgrade runs from there with its log.\n- **More file actions over the Monitor:** extract archives, edit in a terminal editor, upload and download on servers reached through the Monitor, and use the sudo key in their terminals.\n- **Run several snippets on several servers:** choose the order and whether to stop on an error, follow progress by server and step, retry what failed, or continue in a terminal.\n- **Wake terminals for synced input:** turning on input sync in a workspace shows which terminals are not connected and can wake them one by one or together.\n- **Terminal shortcuts and sorting:** optional Ctrl+C to copy a selection and Ctrl+A to select all; the terminal page can sort by server order or by when a server was added.\n- **Connection timeout setting:** 1 to 120 seconds, 15 by default, for every kind of connection.\n- **Back to Simple mode:** a server set up in Advanced mode can return to Simple mode, choosing the route to keep.\n- **Winter icon and snow:** a snowy app icon on iOS and Android, and optional snow on the home page that piles up on the bottom bar. Both are offered from December to February; the snow is off by default.\n\n### Changed\n\n- **ProxyCommand needs your approval on each device:** after updating, a server reached only through a ProxyCommand stays disconnected until you connect to it once by hand and approve the command. Commands that arrive through sync or a backup are asked about as well.\n- **Benchmarks start over:** benchmark results saved by earlier versions are not carried into the benchmark plugin.\n- **Post-quantum encryption for backups and sync:** new keys use ML-KEM-768 with X25519. An existing sync key is upgraded when you choose to; update your other devices first, since earlier versions cannot read what the upgraded key protects.\n- **Ready for Monitor 0.6.0:** the coming Monitor 0.6.0 only accepts this version of the app or later. Update the app on every device before upgrading the Monitor.\n- **API tokens and MCP policy ask for the password:** changing a Monitor API token or the global MCP policy now requires the account password.\n- **About page and status layout:** the About page is redesigned with its own update check, and the Crisp status layout is removed.\n\n### Fixed\n\n- **Security hardening:** stricter checks on file names and paths in transfers, archives, backups and shared folders, on plugin network access, and on snippets and agent credentials; updated Rust dependencies with known advisories.\n- **Sync and restore keep the server order:** restoring on another device also reconnects per-server settings, history and snippets to the right servers.\n- **Files written with sudo:** saving through sudo keeps the file's owner and permissions, and downloads keep their ordinary names.\n- **Servers with another way in keep refreshing:** a route that cannot be used in the background no longer stops the others from being tried.\n- **Status cards stuck at the wrong height:** cards no longer stay cut off or oversized after switching tabs.\n- **iOS terminal font:** a picked font file is kept after restarting the app.\n- **Theme store preview:** the preview no longer shows an extra row of colors.\n- **Untranslated labels:** the remaining English labels on the server page are translated in every language.\n\n中文更新日志：https://serverbox.lollipopkit.com/docs/zh/changelog/\n\n**Full Changelog**: https://github.com/lollipopkit/ServerBox/compare/v1.0.2155...v1.0.2209",
-          "downloadURL": "https://github.com/lollipopkit/ServerBox/releases/download/v1.0.2209/ServerBox_v1.0.2209_NoSign.ipa",
-          "size": 75423945,
+          "version": "1.0.2304",
+          "buildVersion": "2304",
+          "date": "2026-12-28T16:38:43Z",
+          "localizedDescription": "### Added\n\n- **Paste clipboard images into remote terminals:** pasting an image from the clipboard uploads it to the remote server and inserts its path into the terminal, with upload progress feedback when the connection is slow.\n- **Route setup guidance:** the server editor now includes guided flows for setting up HTTP/SOCKS proxies, SSH jump hosts, Tailscale, and multi-route connections.\n- **Add this iOS device as a Monitor push channel:** add the current iOS device directly as an APNs push target in Monitor alert settings.\n- **Double-tap modifier lock and scrollback setting:** double-tap Ctrl, Alt, or Shift on the terminal key bar to lock them; configure terminal scrollback length in settings.\n- **Custom headers for custom AI providers:** configure extra HTTP headers for custom Agent providers, stored encrypted alongside provider credentials.\n- **Plugin rollback, lifecycle hooks, and circuit breaker:** roll back plugin updates, verify publisher keys and signed withdrawals, deliver app, session, command, transfer, and container lifecycle events to plugins, and automatically disable plugins that fail repeatedly.\n- **Linux `--no-impeller` startup option:** disable Impeller via command-line flag on Linux systems with driver compatibility issues, alongside offline shader pre-warming.\n\n### Changed\n\n- **Redesigned remote desktop editor:** grouped connection, authentication, and behavior fields into cleaner sections, removed the redundant save-password toggle, and fixed the back-navigation transition.\n- **Unified app icon sizing and contrast:** aligned app icon proportions across iOS, macOS, watchOS, and Android, and improved contrast on the light Pride icon at small sizes.\n- **Faster status sampling and lighter idle load:** reduced subprocess overhead during status polling, preferred native AES-GCM for SSH when available, throttled VNC frame requests to the display rate, and kept large folders responsive while scrolling.\n\n### Fixed\n\n- **Remote desktop keyboard and IME input:** fixed Enter, Backspace, IME composition, uppercase letters, non-Latin Ctrl shortcuts, and Unicode key input in VNC and RDP sessions.\n- **Swap chart device selection and single-swap details:** selecting or unselecting individual swap areas now updates the chart series, and hosts with a single swap area can expand its path, type, usage, and priority.\n- **Terminal, workspace, and focus reliability:** stopped sending Escape twice, released stale modifier keys after focus loss across terminals and lists, isolated password input and snippets during workspace input sync, kept large terminal outputs intact, and improved tmux window and scroll handling.\n- **Built-in plugins and status parsing:** fixed UFW rule deletion and SSH lockout risks, preserved cron environment variables, restored hidden processes and disks, supported legacy `lsblk` (< 2.33), and fixed container, memory, and spaced mount parsing across Podman, Windows, and FreeBSD hosts.\n- **SSH config, Monitor, and connection reliability:** supported `ssh://` `ProxyJump`, `Match` blocks, and `Key=Value` lines in `~/.ssh/config`, prevented long Monitor scripts from timing out, fixed Cloudflare Access on IPv4-only networks, and improved SSH disconnect error classification.\n- **File operations, local Linux, sync, and widgets:** fixed batch file actions, folder copies, SCP browsing under the fish shell, unsaved editor prompts, local Linux update preservation, Linux startup without a keyring service, sync and restore edge cases, stale-reading indicators on Apple widgets and Watch, and session notifications on Android.\n- **Tailscale, virtualization, and security hardening:** clamped TCP MSS for nested Tailscale tunnels, fixed VM disk/NIC/restore operations, kept command rules aligned with the remote shell parser, and isolated child process environments.\n\n中文更新日志：https://serverbox.lollipopkit.com/docs/zh/changelog/\n\n**Full Changelog**: https://github.com/lollipopkit/ServerBox/compare/v1.0.2209...v1.0.2304",
+          "downloadURL": "https://github.com/lollipopkit/ServerBox/releases/download/v1.0.2304/ServerBox_v1.0.2304_NoSign.ipa",
+          "size": 76177467,
           "minOSVersion": "15.0"
         }
       ]
@@ -3301,11 +3301,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "1.4.15",
-          "date": "2026-10-10T06:07:37Z",
-          "localizedDescription": "## What's included\n\n- Stabilizes Home tab reselection and refresh behavior after scrolling.\n- Returning from a thread or search now closes that screen first; the next Home tap refreshes the feed.\n- A Home tap during an in-flight refresh returns to the top without creating a duplicate request.\n- Bumps the app and Open In extension to version `1.4.15` (build `59`).\n\n## Download\n\n`TiebaPure-v1.4.15-unsigned.ipa` is an intentionally unsigned arm64 IPA for local installation/signing.\n\n- Minimum iOS: `16.4`\n- Commit: `5a87225190d6a79b1e3ad3b7d846edd407d416c7`\n- SHA-256: `28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123`\n\nCI `ci-ok` passed on PR #86, including unit tests, iOS compatibility checks, UI smoke tests, iPad layout tests, and the Release build.",
-          "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.4.15/TiebaPure-v1.4.15-unsigned.ipa",
-          "size": 9347637,
+          "version": "1.5.0",
+          "date": "2026-12-28T22:01:14Z",
+          "localizedDescription": "## 这次更新\n\n- 修复去广告误删正常回复和楼中楼的问题。楼中楼缺少子楼号时仍可翻页，图片可以点开看大图。\n- 首页增加热点、分区和话题。左右滑动切换，点击工具栏或再点一次当前首页即可刷新。\n- 「登录百度账号」支持百度网页提供的多种方式。也可以用另一台设备上的百度 App 扫码确认。\n- 阅读设置可选「看图时自动加载原图」。修复横屏、单侧安全区、大字号下的错位，关图后保留首页阅读位置。\n- 视频使用系统全屏播放器，加载或失败时也能直接退出。下载期间切到后台，回来后不会自行播放。\n- 在帖子主楼或「更多」菜单可找到「开启回帖」。回帖仍默认关闭，发帖和点赞开关默认开启。修复部分吧页加载失败、草稿恢复、离线保存和账号切换问题。\n\n## 安装与校验\n\n适用于 iOS 16.4 及以上系统。下载 **TiebaPure-v1.5.0-unsigned.ipa** 后需自行签名。构建号 60。\n\nSHA-256 为 `0cf40982be990d218a5104f2adc1aba0379787f6eeb5b6d0e3633d60142143ba`。\n\n[版本说明和测试边界](https://github.com/infinityf4p/TiebaPure-iOS/blob/v1.5.0/docs/release-1.5.0.md) · [全部代码变更](https://github.com/infinityf4p/TiebaPure-iOS/compare/v1.4.15...v1.5.0)",
+          "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.5.0/TiebaPure-v1.5.0-unsigned.ipa",
+          "size": 9640960,
           "minOSVersion": "16.4"
         }
       ]
@@ -3500,11 +3500,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.9.94",
-          "date": "2026-12-27T15:44:10Z",
-          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and later it needs a FileProvider carrier, which WQ Files now sets up by itself. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.94\n\nYour photo, music and ringtone folders are better protected. You can delete photos and videos through the Photos library, so no thumbnail stays behind. Videos open without controls over them, and hotd0g Local Setup is now a simple check.\n\n## New\n\n- **Delete from Photos (#149):** when you delete photos or videos in `DCIM`, you can now choose **Delete from Photos**. It deletes them through the Photos library, so no thumbnail stays behind.\n  - iOS asks for access to your photos the first time and confirms each delete.\n  - The item moves to Recently Deleted in the Photos app, and iOS removes its file about 30 days later.\n  - With iCloud Photos, it is deleted on all your devices.\n\n## Improved\n\n- **Photo and music folders (#147):** WQ Files no longer deletes any folder inside `DCIM`, `PhotoData` or `iTunes_Control` in `/private/var/mobile/Media`, such as `100APPLE` or `Ringtones`. Before, only these three folders themselves were protected. `Purchases`, `Recordings` and `Books` can't be deleted as a whole either. This also applies to shortcuts. You can still delete single files.\n- **Opening Media (#147):** with **Automatic**, WQ Files now tries hotd0g first for `/private/var/mobile/Media`. Unlike worse_query, it doesn't need a temporary link to the folder.\n- **Cleaning in the Log (#147):** the Log now names each app or folder the Cache Cleaner cleaned, and how much was freed. **Clean All App Caches** in Shortcuts logs each app it freed space from.\n- **Videos open without controls (#144):** tap once to show them. Swipe down to close the video.\n- **Check hotd0g (#151):** this replaces **hotd0g Local Setup** in **Settings → Troubleshooting**. It tests whether hotd0g can open the app folders, and asks you for a folder only if WQ Files couldn't set it up by itself.\n\n## Fixed\n\n- **\"No access\" on files you can unlock (#152):** some apps take away the read permission of their own files. WQ Files said that no app without root could open them. It now tells you which permissions to set.\n\n## Credit\n\nBionicblood reported the video controls ([#144](https://github.com/kolbicz/WQFiles/issues/144)) and the leftover thumbnails ([#149](https://github.com/kolbicz/WQFiles/issues/149)). free-as-bird reported the problems with Local Setup ([#151](https://github.com/kolbicz/WQFiles/issues/151)) and the wrong message ([#152](https://github.com/kolbicz/WQFiles/issues/152)). zouyelin's report ([#147](https://github.com/kolbicz/WQFiles/issues/147)) led to the stronger protection of photos and ringtones.\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.94/WQFiles.ipa",
-          "size": 4429123,
+          "version": "0.9.95",
+          "date": "2026-12-28T20:18:21Z",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and later it needs a FileProvider carrier, which WQ Files now sets up by itself. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.95\n\nFavorites keep working when an app gets a new folder, the Cache Cleaner can leave out small apps, and WQ Files can open items that their own permissions lock.\n\n## New\n\n- **Minimum Size in the Cache Cleaner (#155):** **Select → Minimum Size** hides apps with less than 1, 10, 50, 100 or 500 MB to clean. Hidden apps are never cleaned from this screen. Crash Logs and folders you added yourself stay in the list. It is off by default, and shortcuts don't use it.\n\n## Improved\n\n- **Favorites follow their app (#154):** iOS gives an app a new folder when you install it again, and sometimes when it is updated. A Favorite in an app's data stopped opening then. It now remembers its app, finds the new folder when you tap it, and keeps its name and place.\n  - Open WQ Files once after updating, so that your existing Favorites can learn which app they belong to.\n  - A Favorite that is already broken is repaired only if iOS still knows whose folder it was. Otherwise, remove it and add the folder again.\n- **Change and Open (#152):** some apps take away the read permission of their own files or folders. The \"No access\" message now has a button that adds just the permission needed and opens the item. Items that belong to root still can't be opened. The app may have locked the item on purpose, and WQ Files doesn't change the permissions back afterwards.\n\n## Credit\n\n001-001haha reported the broken Favorites ([#154](https://github.com/kolbicz/WQFiles/issues/154)), eyyybroo suggested the minimum size ([#155](https://github.com/kolbicz/WQFiles/issues/155)), and free-as-bird reported the locked files ([#152](https://github.com/kolbicz/WQFiles/issues/152)).\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.95/WQFiles.ipa",
+          "size": 4448155,
           "minOSVersion": "26.0"
         }
       ]
@@ -3740,6 +3740,83 @@
   ],
   "news": [
     {
+      "appID": "org.moviepilot.app",
+      "title": "MoviePilot 2.2.2 · 28 Dec 2026",
+      "identifier": "MoviePilot-release-v2.2.2",
+      "caption": "MoviePilot 2.2.2 is available.",
+      "date": "2026-12-28T23:56:38Z",
+      "tintColor": "#8844F6",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.2.2"
+    },
+    {
+      "appID": "dev.infinityf4p.tiebapure",
+      "title": "TiebaPure 1.5.0 · 28 Dec 2026",
+      "identifier": "TiebaPure-release-v1.5.0",
+      "caption": "TiebaPure 1.5.0 is available.",
+      "date": "2026-12-28T22:01:14Z",
+      "tintColor": "#34383C",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TiebaPure/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.5.0"
+    },
+    {
+      "appID": "com.antunes.app",
+      "title": "Antunes 5.6 · 28 Dec 2026",
+      "identifier": "Antunes-release-5.6",
+      "caption": "Antunes 5.6 is available.",
+      "date": "2026-12-28T20:24:14Z",
+      "tintColor": "#222222",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.6"
+    },
+    {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.95 · 28 Dec 2026",
+      "identifier": "WQ Files-release-v0.9.95",
+      "caption": "WQ Files 0.9.95 is available.",
+      "date": "2026-12-28T20:18:21Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.95"
+    },
+    {
+      "appID": "dev.margbug.mydouyin.ios",
+      "title": "MyDouyin 0.4.22 · 28 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.22",
+      "caption": "MyDouyin 0.4.22 is available.",
+      "date": "2026-12-28T17:38:00Z",
+      "tintColor": "#25F4EE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.22"
+    },
+    {
+      "appID": "com.lollipopkit.toolbox",
+      "title": "ServerBox 1.0.2304 · 28 Dec 2026",
+      "identifier": "ServerBox-release-v1.0.2304",
+      "caption": "ServerBox 1.0.2304 is available.",
+      "date": "2026-12-28T16:38:43Z",
+      "tintColor": "#E06060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/lollipopkit/ServerBox/releases/tag/v1.0.2304"
+    },
+    {
+      "appID": "wiki.qaq.GhostRemote",
+      "title": "Ghost Remote 1.7.7 · 28 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.7.7-479",
+      "caption": "Ghost Remote 1.7.7 is available.",
+      "date": "2026-12-28T16:31:25Z",
+      "tintColor": "#009051",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.7-479"
+    },
+    {
       "appID": "app.polaris.ios",
       "title": "Polaris 0.6.0 · 28 Dec 2026",
       "identifier": "Polaris-release-ipa-v0.6.0",
@@ -3795,17 +3872,6 @@
       "url": "https://github.com/weiran/Hackers/releases/tag/v5.7.0+183"
     },
     {
-      "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.21 · 28 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.21",
-      "caption": "MyDouyin 0.4.21 is available.",
-      "date": "2026-12-28T10:15:41Z",
-      "tintColor": "#25F4EE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.21"
-    },
-    {
       "appID": "com.twindesk.ios",
       "title": "TwinDesk 3.6.3 · 28 Dec 2026",
       "identifier": "TwinDesk-release-v3.6.3",
@@ -3837,17 +3903,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WrapPin/images/news.webp",
       "notify": true,
       "url": "https://github.com/suversal/WrapPin/releases/tag/v1.0.30"
-    },
-    {
-      "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.7.5 · 28 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.5-476",
-      "caption": "Ghost Remote 1.7.5 is available.",
-      "date": "2026-12-28T03:16:47Z",
-      "tintColor": "#009051",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.5-476"
     },
     {
       "appID": "com.zarz.mornye",
@@ -3883,17 +3938,6 @@
       "url": "https://github.com/Leviidev/Husk/releases/tag/3.5.1"
     },
     {
-      "appID": "com.antunes.app",
-      "title": "Antunes 5.5 · 27 Dec 2026",
-      "identifier": "Antunes-release-5.5",
-      "caption": "Antunes 5.5 is available.",
-      "date": "2026-12-27T20:57:03Z",
-      "tintColor": "#222222",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.5"
-    },
-    {
       "appID": "com.rayc.cilicili",
       "title": "cilicili 2.3.1 · 27 Dec 2026",
       "identifier": "cilicili-release-v2.3.1",
@@ -3903,17 +3947,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
       "notify": true,
       "url": "https://github.com/Rone89/cilicili/releases/tag/v2.3.1"
-    },
-    {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.94 · 27 Dec 2026",
-      "identifier": "WQ Files-release-v0.9.94",
-      "caption": "WQ Files 0.9.94 is available.",
-      "date": "2026-12-27T15:44:10Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.94"
     },
     {
       "appID": "com.ligg.animeflow",
@@ -3958,17 +3991,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
       "notify": true,
       "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.3"
-    },
-    {
-      "appID": "org.moviepilot.app",
-      "title": "MoviePilot 2.2.1 · 27 Dec 2026",
-      "identifier": "MoviePilot-release-v2.2.1",
-      "caption": "MoviePilot 2.2.1 is available.",
-      "date": "2026-12-27T11:46:45Z",
-      "tintColor": "#8844F6",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.2.1"
     },
     {
       "appID": "me.rrmm.hongguo",
@@ -4211,17 +4233,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Erosion-CN/images/news.webp",
       "notify": true,
       "url": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.19"
-    },
-    {
-      "appID": "com.lollipopkit.toolbox",
-      "title": "ServerBox 1.0.2209 · 24 Dec 2026",
-      "identifier": "ServerBox-release-v1.0.2209",
-      "caption": "ServerBox 1.0.2209 is available.",
-      "date": "2026-12-24T06:39:16Z",
-      "tintColor": "#E06060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ServerBox/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/lollipopkit/ServerBox/releases/tag/v1.0.2209"
     },
     {
       "appID": "com.coolapk.desktop",
@@ -5179,17 +5190,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/D2RMobile/images/news.webp",
       "notify": true,
       "url": "https://github.com/d2r-mobile/d2r-mobile/releases/tag/v1.0.1"
-    },
-    {
-      "appID": "dev.infinityf4p.tiebapure",
-      "title": "TiebaPure 1.4.15 · 10 Oct 2026",
-      "identifier": "TiebaPure-release-v1.4.15",
-      "caption": "TiebaPure 1.4.15 is available.",
-      "date": "2026-10-10T06:07:37Z",
-      "tintColor": "#34383C",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TiebaPure/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.4.15"
     },
     {
       "appID": "com.mystyle.purelive.liu",
