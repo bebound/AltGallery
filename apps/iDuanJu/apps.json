@@ -25,12 +25,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0.38",
-          "buildVersion": "39",
-          "date": "2026-12-23T06:35:37Z",
-          "localizedDescription": "### 更新内容\n\n- **iOS 播放与弹幕稳定性修复**：\n  - 修复播放及自动连播过程中弹幕偶尔消失的问题：引入弹幕加载版本号防止预加载命中时漏触发重排，统一正片排版与渲染偏移基准，防护切集加载期旧帧时间轴污染与首帧回绕，并合并保留截断提示与上屏条数统计（#157）。\n  - 修复从后台切回前台或画中画小窗回归时偶尔出现「页面显示暂停态，但视频/TV 仍在播放」的状态分裂问题：保留自动后台暂停恢复标记交由前台激活消费，移除 `didBecomeActive` 非后台早退与 400ms 过早清理 `restoringPiP`，修复音频中断与 MPV 后台恢复竞态，并补充前后台与轮询状态对账。\n- **Android 播放预缓冲稳定性修复**：\n  - 修复长视频预缓冲在 IO 子线程读取 ExoPlayer 播放位置导致的错线程闪退（#153）。\n  - 加固长视频预缓冲启停与并发防护：补齐首次位置读取异常捕获与 `stop()` 竞态锁，将缓存初始化、磁盘空间检查与可中断写入全部移至 IO 线程，并跳过非 HTTP 地址的无效预取。\n- **桌面端验证与体验优化**：\n  - 开放非登录态 / Cloudflare 插件的 Cookie 导入入口并优化验证引导（#156）。\n\n---\n- **iOS**：包内版本 1.0.38 build 39（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.38-android（versionCode 138）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：769037e411f09bbd00229f9a297fd39a60b58408\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/51259456862",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.38-release/STV-1.0.38b39-unsigned.ipa",
-          "size": 55813536,
+          "version": "1.0.39",
+          "buildVersion": "40",
+          "date": "2026-12-29T06:40:08Z",
+          "localizedDescription": "### 桌面端\n\n- 观看历史超过 12 条时，可点击「展开全部」滚动查看所有记录，也可以收起。封面随滚动加载，长集名不再挤出卡片。\n- 文件选择、拖放和粘贴均可导入插件订阅。使用本地 JSON 或 TXT 时，完整链接可一次性导入。需要解析相对路径或自动刷新时，请使用在线订阅地址。导入结果会分别提示失败、跳过和已停止支持的 CMS 条目（#158）。\n\n### iOS 与桌面端同步\n\n- iOS 新增「我的 → 数据备份与迁移 → WebDAV 多端同步 → 本机未安装的插件」，可按来源查看并清理收藏和观看历史。记录默认保留。**确认清理并双向同步后，其他设备上的对应记录也会删除**，仍在使用该来源时请保留（#158）。\n- 修复桌面端重启后，旧备份可能让已清理的插件记录重新出现的问题。后续重新收藏或观看的记录仍会保留。\n\n### Android\n\n- 修复本地 HLS 播放列表和预取缓存复用过期地址的问题，改进广告过滤、弹幕显示和插件异常响应处理（#166）。\n- 支持插件返回外挂字幕和可选字幕页，保留 HLS 多轨字幕。跨集播放优先匹配所选语言和简繁偏好，旋转屏幕后重新调整字幕位置（#167）。\n\n感谢 @xinghe-814 提供 Android 播放与字幕改进。\n\n### iOS\n\n- 修复部分 AVC、HEVC 视频误选播放器的问题，以及横屏选集时集号被截断、分组切换后未居中的问题（#168、#165）。\n- 改进自动画中画衔接、音乐起播与换源速度，优化小说搜索和章末预加载，修复从书架继续播放听书及视频时的跳转（#163、#162、#159）。\n\n---\n- **iOS**：包内版本 1.0.39 build 40（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.39-android（versionCode 139）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：cb0aac818b923a68aaa95d6eb518ac7d0837fc36\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/52460457640",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.39-release/STV-1.0.39b40-unsigned.ipa",
+          "size": 55899346,
           "minOSVersion": "16.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.local.STV",
-      "title": "i短剧 1.0.38 · 23 Dec 2026",
-      "identifier": "i短剧-release-v1.0.38-release",
-      "caption": "i短剧 1.0.38 is available.",
-      "date": "2026-12-23T06:35:37Z",
+      "title": "i短剧 1.0.39 · 29 Dec 2026",
+      "identifier": "i短剧-release-v1.0.39-release",
+      "caption": "i短剧 1.0.39 is available.",
+      "date": "2026-12-29T06:40:08Z",
       "tintColor": "#F05060",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
       "notify": true,
-      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.38-release"
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.39-release"
     }
   ]
 }
