@@ -1062,12 +1062,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.2.6",
-          "buildVersion": "73",
-          "date": "2026-12-26T12:27:09Z",
-          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.6, build 73.\n\n- **File:** `ePhone-2.2.6-adhoc.ipa` (63,177,941 bytes)\n- **SHA-256:** `f2cf1bb9675dbfc1b227998ad352f775c9800d461a3e043788244496707f4ffd`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in 2.2.6\n\nVersion 2.2.6 adds full-screen emulation, guest sound, clipboard tools, zip phone backups with a Shared folder, a new-build notice and an appearance choice. It also fixes bugs found in a full review of the app: it makes phone data safer, makes Cancel work during unpacking, fixes Clone, the phone bezel and the setup screens, and adds a link to the ePhone Discord server.\n\n- **Full-screen emulation.** Turn on **Settings → Emulation → Full-screen emulation**, or tap **Turn on full-screen** in the three-dot menu of a running phone, to run it without its frame, like UTM: only the screen fills the display and the status bar hides. A small **Controls** button at the top shows the emulator controls when you need them, and a tap on the screen hides them again. It works for every phone, including the iPhone tile, and applies right away.\n- **Community.** The Library and Settings screens link to the [ePhone Discord server](https://discord.gg/W5KYmvntRf) for support, bug reports, feature requests and update news.\n- **Space fit.** Every brand tile shows how much space the phone needs and whether it fits on this iPhone now, or how much more free space it needs. The setup screen repeats it in a banner right above the Download button. The fit uses the free space iOS reports for ePhone, with a fallback when iOS reports no important-usage capacity, so the badge no longer goes missing. If the phone does not fit, Download shows a clear warning and does not start, so you can free space first.\n- **User customisation.** **Settings → User customisation → Appearance** has three choices: **Light**, **Dark** and **System**. System follows the Light or Dark setting on the iPhone. The emulator screen stays dark so the phone picture does not change.\n- **Safer phone data.** An interrupted system image import no longer deletes the old image: the old image is put back at the next launch. The library skips a phone folder whose name does not match its phone. The app removes an imported IPSW or core file only from its temporary folder. Core import swaps the file in one step, so a failed copy keeps the core you already had. Phone folders and imported cores are excluded from iCloud backup.\n- **Checks and Cancel during unpacking.** ZIP entries are checked against their CRC-32 checksum, so a damaged archive stops with an error. Cancel now stops ZIP, gzip and tar.gz unpacking as they stream, stops a tar.xz import before it writes files, and stops a local system image import and sparse image conversion. An XZ file that would unpack to more than about 1.5 GB is refused with a clear message. A plain `.xz` or `.gz` image without another file extension gets a normal `.img` or `.qcow2` name.\n- **Library and screens.** Clone disables its button while a copy runs, keeps names unique, adds the copy once and reports errors. A failed iPhone save can be retried. The phone bezel matches the guest screen shape, so Alcatel, Amazon and x86 screens fit. RAM and memory labels use the same format. The JIT check refreshes when you open it. A library with only iPhone phones no longer shows a missing core banner.\n- **Setup and build checks.** Local firmware imports check space for the unpacked data and no longer offer `.tar` files. The docs deploy now checks local links, the IPA hash and the file size on the download page. The IPA workflow waits for a core build of the same commit and fails if that build failed.\n- **GitHub Releases.** Every build from main is also published as a [GitHub Release](https://github.com/ePhone-ios/ePhone/releases), with the IPA and its SHA-256 attached. Rebuilding the same build replaces its files in place.\n- **App source.** AltStore and SideStore users can add the ePhone source to install ePhone and get new builds. The [install page](https://ephone-ios.github.io/ePhone/installation/#source) shows how, and the source file is [source.json](https://ephone-ios.github.io/ePhone/source.json).\n- **Sound from the phone.** QEMU phones now get a sound card, and ePhone plays the phone's audio on the iPhone speakers while the phone runs. Sound works when the phone system uses that sound card. Turn it off in **Settings → Emulation → Sound**. The ring/silent switch mutes it. The iPhone OS 3.1.3 tile and the legacy ARM32 Windows 10 Mobile build have no sound.\n- **Clipboard.** The emulator menu has two new tools. **Paste iPhone clipboard** types the text on your iPhone clipboard into the phone as key presses. It works on QEMU phones, uses a US keyboard layout and needs a text box in the phone. **Copy text from phone screen** reads the text on the phone screen with on-device text recognition and copies it to the iPhone clipboard. It is in the menu of every phone, including the iPhone tile.\n- **Backups and Shared folder.** A new **Shared** folder shows in the Files app under On My iPhone → ePhone → Shared. Long press a phone and choose **Export backup** to save the whole phone as a zip in Shared, with progress and Cancel. **Import phone backup…** in the Library restores a phone from a zip as a new phone, so the original stays. Large phones use ZIP64, so the zip format can hold backups over 4 GB.\n- **New build notice.** ePhone checks the ePhone source file for a newer build and shows one popup for each new build, with **Download** and **Later** buttons. Download opens the download page. The check stays quiet when you are offline.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`6dfeed0`](https://github.com/ePhone-ios/ePhone/commit/6dfeed0b14e83f47179236197be54300dd35e4e3) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/52134658620)).",
-          "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.6-build.73/ePhone-2.2.6-adhoc.ipa",
-          "size": 63177941,
+          "version": "2.2.9",
+          "buildVersion": "76",
+          "date": "2026-12-29T22:10:32Z",
+          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.9, build 76.\n\n- **File:** `ePhone-2.2.9-adhoc.ipa` (63,192,432 bytes)\n- **SHA-256:** `2afc135c1e2c3cc768dbd5226cb3f5547d0595650a861994c0ab7c058acfbe8b`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in 2.2.9\n\nVersion 2.2.9 updates the Sony and Meta tiles.\n\n- **Sony · Xperia UI 13.** The Sony tile no longer says \"Android\" anywhere: the tile, the setup screen and the Real systems entries now show only Xperia UI 13 (ARM64). The preset and steps are unchanged.\n- **Meta · Horizon OS guide.** Horizon OS still has no phone image, so the Meta tile still has no download. Its guide now also lists the two community phone projects found in a deeper search: **Metaport** (an unfinished compatibility layer that aims to run Horizon OS apps on an Android phone inside Cardboard, from your own Quest OTA and bought apps; no releases yet) and **RVR** (runs four supported Quest VR games on an ARM64 phone or BlueStacks and streams them to SteamVR; a game runtime, not Horizon OS). The PC builds Prism, EmuXR2 and OcuBox stay listed.\n- **Real systems.** The Real systems sheet for Meta lists Metaport and RVR, and the Sony sources no longer mention Android.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`164ad04`](https://github.com/ePhone-ios/ePhone/commit/164ad04b788e9feeeead98cca7325c683197b5c3) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/52623551496)).",
+          "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.9-build.76/ePhone-2.2.9-adhoc.ipa",
+          "size": 63192432,
           "minOSVersion": "15.0"
         }
       ]
@@ -1132,11 +1132,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.4.4",
-          "date": "2026-12-29T13:35:18Z",
-          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.4/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed the A18 / M5 (iPhone 16 series) devices being unsupported.\n- Fixed SpringBoard becoming laggy after using the status-bar clock seconds.\n\n### Changed\n\n- App icon changes now batch — change several apps, then refresh the Home Screen once.",
-          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.4/Facet_0.4.4.ipa",
-          "size": 4107636,
+          "version": "0.4.5",
+          "date": "2026-12-29T18:09:42Z",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.5/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- Lock Screen clock font: import any font to restyle the Lock Screen clock digits, with adjustable size and spacing and a live preview.",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa",
+          "size": 4176267,
           "minOSVersion": "16.0"
         }
       ]
@@ -2311,11 +2311,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.22",
-          "date": "2026-12-28T17:38:00Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.22-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.22-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **抖音实况图播放与无水印保存、0.4.21 互动回归修复与搜索加速（Android & iOS）** 内核补传图文实况片段，Android 手机端新增「实况」角标并在翻到实况图时自动播一遍片段后回静图，抖音「分享和更多」新增无水印「保存视频 / 保存实况 / 保存图片」到相册（#1761）。修复 0.4.21 放弃「本机重新登录」清掉续期登录态导致点赞、评论与展开回复失效的问题（Android 与 iOS 同步修复），展开二级回复前等待页面签名就绪，并修复安卓扫码弹窗非按钮关闭残留登录中状态（#1762）。抖音搜索改为分阶段返回，首屏视频立即可看、账号与直播随后补全（#1690）；修复滑动跳过仍上报及每 15 秒重复上报观看记录（#1713）。\n- **播放稳定、插件全线路、B 站 1080P 恢复与片头片尾跳过（Android & iOS）** 懂片帝等插件在 Android TV 与移动端列出全部可用线路、不再因 `provider_id` 重复或为空被过滤，并修复 iOS「智能优选」与选线滚动定位（#1757）。播片中途卡缓冲 10 秒或断流自动重新解析并轮换插件线路（#1752）；B 站登录过期仅下发 480P 时自动兜底访客流恢复 1080P（#1766）；UC 网盘免登录直链修复 CDN 限速一直缓冲（#1625）；Android 软解掉帧降画质缩短至约 4 秒触发（#1546）；Android TV 与影视插件补齐跳过片头片尾时长设置与生效逻辑（#1745）；全平台本地登录凭据加密落盘存储（#1743）。\n- **车机界面缩放、底部发现手势、更新安装与各模式补齐（Android & iOS）** Android 新增「界面缩放」适配高分车机屏幕（#1758）；底栏「发现」再次点击自动刷新、长按快捷切换平台（#1755）；锁屏按钮回归播放画面（同步覆盖 iOS，#1736）；「弹幕位置」收入播放页更多面板（#1744）；红果短剧卡片补齐季数显示（手机 / TV / iOS，#1753）；B 站合集「下一集 / 上一集」与连播自动衔接合集后续视频（#1759），B 站与 YouTube 支持按列表自动连播下一个（#1742）；Android TikTok 博主主页支持本机完成人机验证不再强制要求桌面伴侣（#1748）；iOS 播放页内新增当前视频倍速调节（#1735）；Android 修复 Shield TV 覆盖更新退回桌面无进度页（#1739）及 MIUI 拦截静默安装时自动回退系统安装器（#1200）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nSideStore Source：`https://mydouyin.pages.dev/mydouyin/sidestore-source.json`\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.22-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.22/mydouyin-ios-0.4.22-unsigned.ipa",
-          "size": 22774374,
+          "version": "0.4.23",
+          "date": "2026-12-29T14:46:52Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.23-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.23-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android 启动稳定性、断点续传、平台排序与核心提速（Android & iOS）** 修复 Android 启动内核途中被系统强杀或清后台后永久停在「内核上次启动时崩溃了」且覆盖重装无法进入的问题（单次强杀自动重启、连续两次才拦截并兼容 0.4.22 旧标记自恢复，#1808）；Android & iOS 全播放器新增画面旋转与镜像（#1775）；抖音评论回复三端统一按 `reply_to_reply_id` 展示嵌套层级（#1806）；手机/电视红果短剧「追剧」先出列表再后台检查更新、秒开不等待（#1790）；手机「切换平台」支持长按拖动自由排序（#1791）；影视下载支持断点续传并可保存到手机公共目录（#1781）；小红书/Instagram/X/Reddit/知乎插件支持视频与单图直接保存到相册（#1776）。\n- **Android TV 遥控器交互统一与手势/刷新修复（Android & Android TV）** 统一 Android TV 短视频与长视频遥控器交互：左右键快进/快退（步长可设）、底部精简信息栏与操作面板、信息栏显示发布时间与 IP 属地、缓冲不再反复弹出已隐藏的信息栏（#736、#1792、#1796、#1797）；在当前频道再按 OK 即可刷新，抖音和聚合直播新增「刷新」按钮（#1795）。修复手机短视频从「弹/锁/横屏」或右侧按钮起滑无法切视频（#1783）；从直播间返回「关注直播」自动刷新列表（#1774）；App 推荐载入失败时显示明确报错与登录/重试入口（#1777）；移动端连接漏发中间证书的自建 Jellyfin/Emby 服务器自动补全证书链并信任用户 CA（#1772）。\n- **共享核心升级（Android & iOS）** 虎牙账号同步「我的关注」（#1793）；虎牙长播超 10 秒 GOP 缓存去重防卡顿（#1807）；B 站收藏夹支持播放「仅自己可见」视频（#1794）；macOS/iOS 播放含重复 AUD 的 HLS TS 直播不再画面跳动（#1779）；红果短剧片库、评论与核心能力对齐。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nSideStore Source：`https://mydouyin.pages.dev/mydouyin/sidestore-source.json`\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.23-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.23/mydouyin-ios-0.4.23-unsigned.ipa",
+          "size": 22933400,
           "minOSVersion": "17.0"
         }
       ]
@@ -3052,7 +3052,7 @@
           "date": "2026-10-08T13:11:34Z",
           "localizedDescription": "iPad and Mac: the Library, Downloads, Upcoming, profiles, Settings and the pages of modules, manga, Simkl and Jellyfin now look like Home, with one title's artwork filling the page. Settings > General > Full-Screen Design brings the old pages back.\n\niCloud sync: in the TestFlight version, Settings > Backup & Restore can keep your progress, My Library, settings and modules the same on your devices. It is off by default. Make a backup before you turn it on. It needs an Apple signature that sideloaded copies don't have, so it isn't available there.\n\nMy Library: it opens on a list of everything, its lists and collections sit in a row under the title, and holding a title moves or removes it. Libraries and backups saved by old versions load again, and restoring a backup no longer adds titles twice.\n\nSearch: movies and shows can be searched with Simkl without signing in. AniList and MyAnimeList stand in for each other when one can't be reached.\n\nUpcoming: the last days, your list status and a country filter.\n\nFixes: streams show in Control Center again, subtitles show in Picture in Picture, your subtitle language is kept over several episodes, closing Video Details no longer closes the player, and module files can be added on sideloaded copies.\n\n\n**Downloads:** Shirox.ipa (iPhone, iPad), Shirox-macOS.dmg (Mac), Shirox-Catalyst.dmg (Mac, Catalyst build).",
           "downloadURL": "https://github.com/xibrox/Shirox/releases/download/latest/Shirox.ipa",
-          "size": 28557313,
+          "size": 28634192,
           "minOSVersion": "15.0"
         }
       ]
@@ -3740,15 +3740,37 @@
   ],
   "news": [
     {
+      "appID": "com.ephone.app",
+      "title": "ePhone 2.2.9 · 29 Dec 2026",
+      "identifier": "ePhone-release-v2.2.9-build.76",
+      "caption": "ePhone 2.2.9 is available.",
+      "date": "2026-12-29T22:10:32Z",
+      "tintColor": "#70C060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.9-build.76"
+    },
+    {
       "appID": "com.huami.facet",
-      "title": "Facet 0.4.4 · 29 Dec 2026",
-      "identifier": "Facet-release-v0.4.4",
-      "caption": "Facet 0.4.4 is available.",
-      "date": "2026-12-29T13:35:18Z",
+      "title": "Facet 0.4.5 · 29 Dec 2026",
+      "identifier": "Facet-release-v0.4.5",
+      "caption": "Facet 0.4.5 is available.",
+      "date": "2026-12-29T18:09:42Z",
       "tintColor": "#1C1C1E",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp",
       "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.4"
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.5"
+    },
+    {
+      "appID": "dev.margbug.mydouyin.ios",
+      "title": "MyDouyin 0.4.23 · 29 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.23",
+      "caption": "MyDouyin 0.4.23 is available.",
+      "date": "2026-12-29T14:46:52Z",
+      "tintColor": "#25F4EE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.23"
     },
     {
       "appID": "org.animeko.animeko",
@@ -3936,17 +3958,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
       "notify": true,
       "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.95"
-    },
-    {
-      "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.22 · 28 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.22",
-      "caption": "MyDouyin 0.4.22 is available.",
-      "date": "2026-12-28T17:38:00Z",
-      "tintColor": "#25F4EE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.22"
     },
     {
       "appID": "com.lollipopkit.toolbox",
@@ -4156,17 +4167,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Recon-Bolt-Revived/images/news.webp",
       "notify": true,
       "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.7.1"
-    },
-    {
-      "appID": "com.ephone.app",
-      "title": "ePhone 2.2.6 · 26 Dec 2026",
-      "identifier": "ePhone-release-v2.2.6-build.73",
-      "caption": "ePhone 2.2.6 is available.",
-      "date": "2026-12-26T12:27:09Z",
-      "tintColor": "#70C060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.6-build.73"
     },
     {
       "appID": "ani.baka",
