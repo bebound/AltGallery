@@ -228,6 +228,9 @@ Enable Hermès Watch Faces on any Apple Watch — plus Ultra faces and on-watch 
 ### <img src="apps/HGhubX/icon.webp" alt="HGhubX icon" width="24" align="top"> <a href="https://github.com/zxsos/HGhubX">HGhubX</a>
 按需接入第三方插件与站点订阅的纯壳视频客户端——基于 Tauri 2，支持局域网推源与跨端扫码同步。
 
+### <img src="apps/Jerkgram/icon.webp" alt="Jerkgram icon" width="24" align="top"> <a href="https://jerkgram.app/">Jerkgram</a>
+An unofficial Telegram client for iOS — with local chat folders and message edit history
+
 ### <img src="apps/lara-f2/icon.webp" alt="lara-f2 icon" width="24" align="top"> <a href="https://github.com/Ping-2o/lara-f2">lara-f2</a>
 Profile-driven customization toolbox for sideloaded iPhones — uses the ANE F2 kernel R/W chain
 
