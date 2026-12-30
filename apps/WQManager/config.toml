@@ -34,9 +34,6 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
 asset_pattern = ".*\\.ipa$"
-# Read the version from the ipa's Info.plist: the release tag is v0.5.0
-# while the ipa inside it reports 0.5 (build 1).
-version_source = "ipa"
 
 [news]
 title_template = "{name} {version} · {date}"

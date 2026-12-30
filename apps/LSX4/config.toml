@@ -25,9 +25,9 @@ tint_color = "#C09050"
 min_os_version = "26.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
-version_source = "ipa"
+# The release tag carries the IPA short version in ios-jit-<version> form.
+version_pattern = "^ios-jit-(\\d+\\.\\d+(?:\\.\\d+)?)$"
 # asset_pattern is a regex (not glob): matches LSX4-JIT-<build>.ipa
 # Release tags and IPA assets carry the same build: ios-jit-128.9484 and LSX4-JIT-128.9484.ipa.
 asset_pattern = "^LSX4-JIT-\\d+\\.\\d+\\.ipa$"

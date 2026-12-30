@@ -29,11 +29,10 @@ tint_color = "#A405FA"
 min_os_version = "15.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = true
-# Read the version from the ipa's Info.plist: the release tags (e.g. 0.7.0-alpha)
-# do not match the version the app actually reports.
-version_source = "ipa"
+# Extract the IPA short version from the release body's Build Info field.
+version_pattern = '(?im)^Version:\s*`([^`]+)`'
+version_source = "release_body"
 # asset_pattern is a regex (not glob): releases that ship an ipa name it SideStore.ipa
 asset_pattern = "SideStore\\.ipa$"
 

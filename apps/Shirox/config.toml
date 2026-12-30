@@ -30,11 +30,10 @@ tint_color = "#1C1C1E"
 min_os_version = "15.0"
 
 [versions]
-strip_v_prefix = true
 include_prereleases = false
-# Read the version from the ipa's Info.plist: the release tag is "latest"
-# while the ipa inside it reports 1.0.6 (build 126).
-version_source = "ipa"
+# The release name carries the IPA short version.
+version_pattern = '(?i)^Shirox\s+(\d+\.\d+(?:\.\d+)?)'
+version_source = "release"
 # Each release ships a single ipa: Shirox.ipa
 asset_pattern = "Shirox\\.ipa$"
 
