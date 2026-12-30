@@ -225,6 +225,9 @@ iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱——基于 worse_que
 ### <img src="apps/HGhubX/icon.webp" alt="HGhubX icon" width="24" align="top"> <a href="https://github.com/zxsos/HGhubX">HGhubX</a>
 按需接入第三方插件与站点订阅的纯壳视频客户端——基于 Tauri 2，支持局域网推源与跨端扫码同步。
 
+### <img src="apps/lara-f2/icon.webp" alt="lara-f2 icon" width="24" align="top"> <a href="https://github.com/Ping-2o/lara-f2">lara-f2</a>
+面向侧载 iPhone 的配置驱动型自定义工具箱 — 使用 ANE F2 内核读写链
+
 ### <img src="apps/Luma-Music/icon.webp" alt="Luma Music icon" width="24" align="top"> <a href="https://github.com/GimGyumin/Luma-Music">Luma Music</a>
 让自己的音乐更美好 — 为自建 Navidrome、OpenSubsonic 或兼容 Jellyfin 音乐库打造的原生播放器
 

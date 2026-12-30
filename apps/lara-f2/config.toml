@@ -1,0 +1,42 @@
+# altgen config for the lara-f2 AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "Ping-2o/lara-f2"
+
+[source]
+name = "lara-f2"
+subtitle = "lara-f2 AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for lara-f2"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lara-f2/icon.webp"
+website = "https://github.com/Ping-2o/lara-f2"
+tint_color = "#B010F0"
+
+[app]
+name = "lara-f2"
+bundle_identifier = "com.roooot.lara"
+category = "utilities"
+developer_name = "Ping-2o"
+subtitle = "Profile-driven customization toolbox for sideloaded iPhones"
+description = "lara-f2 is a profile-driven customization toolbox for sideloaded iPhones, using an ANE F2 kernel read/write chain and remotely served, signed device-offset profiles. The project describes it as intended for authorized research on owned hardware, with data-only post-exploit operations and no kernel code execution or persistence."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lara-f2/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lara-f2/images/lara.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lara-f2/images/tweaks.webp",
+]
+tint_color = "#B010F0"
+min_os_version = "16.0"
+
+[versions]
+include_prereleases = false
+version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+# asset_pattern is a regex (not glob).
+asset_pattern = "lara-f2\\.ipa$"
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lara-f2/images/news.webp"
+
+[output]
+path = "apps.json"
