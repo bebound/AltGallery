@@ -376,11 +376,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.7.0-nightly.20261220.1041",
-          "date": "2026-12-20T11:08:54Z",
-          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Achievements: fix a crash when a game closes after its last unlock\n- ARM64: Cancel equal VU0 lanes across distinct VSUB operands\n- GameDB: Count new pictures in Budokai Tenkaichi 3 battles\n- GIF: Reclaim path 1 wrap padding once previous programs drain\n- RGB theme: stop rebuilding the whole app every frame\n- Keep the overload decision through retraining and suspend display callbacks\n- Use sustained guest speed to leave FIFO under heavy load\n- Frame generation: Half Precision says it only applies to older DLLs\n- Keep the Android presentation queue while panel timing retrains\n- Frame generation strings in every language\n- Frame generation in the Play build\n- Frame generation: shade generated frames at the real frame's Shader Resolution size\n- Frame generation: LSFG 4's cost without the PC figure\n- Frame generation: say what LSFG 4 is better at and what it costs\n- Licences: DXVK's shader translator, used by frame generation\n- Frame generation: no false half-precision warning on Lossless Scaling 3.3\n- Frame generation: the game's own frame on a turned screen\n- Frame generation: keep the overlay out of the frames it interpolates\n- Frame generation: read every shader at import and say what the file has\n- Frame generation: half precision on by default, as in ARMSX3\n- Frame generation: say under the model row when the DLL has no LSFG 4\n- PerformanceMetrics: Include the floating-point abs declaration\n- Core: Align temporary 128-bit memory operands\n- VMManager: Close the save selector when the fullscreen UI keeps the GS open\n- GameDB: Restore the SCPS-15097 card filter and correct the Meiro King title\n- Qt: Keep the original memory card suffix on rename\n- Memcard: Preserve compact card data across file and folder conversion\n- GS: Validate replacement texture storage and clean up PNG failures\n- GS: Bound row table offsets on wide four-bit uploads\n- Updater: keep the offer's buttons on short screens\n- VIF: Reserve both tail words when gathering split UNPACK data\n- CDVD: Bound byte reads and DMA by the active CD sector\n- Common: Require complete image extensions when selecting a codec\n- CDVD: Discard buffered sectors on backward seeks\n- ARM64: Keep link and coprocessor hazards in the branch delay slot\n- Frame generation: give the release core the DXBC translator\n- Frame generation: LSFG 4\n- GS: frame generation runs before the RetroArch shader chain (#1191)\n- Implemented a number of improvements from EmuCoreX.  Thanks to Sashkinbro for the ideas.\n- GS/HW: Floor TFX output color/alpha\n- GS: Keep the completed movie buffer through temporary display changes\n- iOS: add the settings Android has that iOS was missing\n- iOS: add the Custom aspect ratio and its Custom Ratio slider\n- iOS: add the 21:9, 20:9 and 19.5:9 aspect ratios Android has\n- Run Android and Linux fast-forward at 1x without display pacing\n- iOS: Graphics Capture row in the pause menu\n- iOS: attach a graphics capture and a save state to Report a Problem\n- GS: quiet dump requests, and unpack a dump bundle\n- GameDB: Enable dynamic pacing for Bully, Silent Hill 3, Need for Speed and Ratchet & Clank\n- GameDB: Sakigake Otokojuku fixes\n- GS:HW: Remove the assertion for dual source blend and SW blending flags being used simultaneously.\n- GS:HW: Use feedback for alpha discard for AFAIL_RGB_ONLY even without FB fetch if barriers are already enabled.\n- GS:HW: Fix some debug logging.\n- Qt: Update Base Translation.\n- Android: TV mode moves only to a real TV or monitor, and the handheld's TV screen has Play on this screen\n- Android: PS2 Mode offers an update before its boot, which plays once it is answered\n- Android: the update offer shows the notes' pictures in the regular UI too, and the launch check logs its steps\n- Android: the update check on launch survives TV mode's move to the TV\n- Android: Recently Played's Clear All is on the library selector, and shows an outline only when selected\n- Android: the update prompts are ARMSX2's own overlays, which a controller works\n- Android: PS2 Mode offers an update on a page of its own, with the notes' pictures, as ARMSX3's XMB does\n- Android: PS2 Mode's update offer waits for the boot, and long notices scroll\n- Android: TV mode's switch moves to Settings > App, beside the second-screen panel\n- Android: the quick menu leaves underclocking out where the device cannot do it\n- Android: the quick menu's underclocking moves to Performance, above frame generation; update check once per start\n- Android: Up from anywhere on the library's top row reaches Recently Played, and one outline shows\n- Android: update notes read as text, and PS2 Mode's notices fit the screen\n- Android: Square opens the highlighted setting's full description on a controller\n- Android: Underclocking gets a page of its own, as in ARMSX3\n- Android: TV mode gives a dialog on the TV keyboard focus, so the D-pad moves between its buttons\n- Android: TV mode moves through a dialog on the TV with the D-pad and the left stick\n- Android: TV mode passes the pad to a dialog shown on the TV, Cross to select and Circle to close\n- Android: TV mode, Auto underclocking and the PS button quick menu, from ARMSX3\n- MTVU: Fix deadlock where ring buffer loops before data is read\n- VU: Increase max run cycles for dev builds\n- GameDB: Remove Transformers MTVU disable\n- MTVU: Flush partial packet when filling MTGS buffer\n- GameDB: Removed no longer needed patches\n- IPU: Add proper I/P picture mode handling to VDEC\n- IPU: Correct VDEC DATA output length and negative handling\n- IPU: Handle invalid macroblock modes from misaligned slices\n- Qt: Update Base Translation.\n- GameDB: fixup some game names\n- Qt: Make scroll wheel behavior configurable\n- Qt: Fix missing PS1 Analog Controller icon\n- Qt: Update Base Translation.\n- GS:VK: Add environment variable to disable extensions\n- GS:VK: Disable push descriptor on MoltenVK\n- GS:VK: Make VK_KHR_push_descriptor optional\n- VK: Clean up extension checking\n- GS:HW: With FB fetch do RGB_ONLY 2 pass with color feedback.\n- GS:HW: Refactor pixel shader dual source blend setup.\n- GS/DX12: Make sure debug layer and agility core versions match.\n- Interpreter: Use sqrtf\n- Interpreter: Don't pxFail on unknown ops\n- Core: Fix some UB\n- GameDB: Fix a few misspelled game titles\n- EE-JIT: JALR case where Store/Load COP1-2 instructions could use link reg\n- EE-JIT: Correct pre-sign extended DIV quotient giving bad result\n- VU-INT: RNEXT should advance even if the write is dummy\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261217...30f990c113a763b4582468be832161604edb57e8",
-          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261220/ARMSX2-nightly-20261220-30f990c113-iOS-arm64.ipa",
-          "size": 43185569,
+          "version": "2.6.1",
+          "date": "2026-11-25T19:03:43Z",
+          "localizedDescription": "Everything below is compared with 2.6.0.\n\n## New\n\n**Report a Problem.** (@J1coding: #1032) Settings has a new Diagnostics page and the pause menu has a Report a Problem row. They bundle recent logs, settings, crash files, a photo and the paused frame into one report, with sensitive details redacted. After a crash, a freeze or a failed start, the next launch asks once whether you want to send one.\n\n**Automatic Performance Tuning.** (@bmdhacks) A new switch in the emulator settings tries lower resolution, blending accuracy and other options on its own when a game runs slow. It keeps what helps and tells you on screen. It can also lower the emulated CPU clock when the device can't keep up. It is off by default.\n\n**Rebuilt pad layout editor.** (@J1coding: #1065) The old editor is gone, and every entry point now opens the new one: Settings > Virtual Pad > Edit Layout, the pause menu, Per-Game Settings > Pad and the library's game menu. It works with a controller and VoiceOver. You can move, resize and fade pad pieces from 10 percent to full opacity, including the whole D-pad or face button cluster as one piece.\n\n**Floating sticks and L3/R3 in layouts.** (@J1coding: #1065) Each stick can float or stay put, overriding the global Dynamic Thumbsticks setting, and can have its own touch zone. L3 and R3 buttons can be shown, placed and sized like Select and Start. They start hidden, so your existing layouts play as before.\n\n**iPhone Duo support.** (@J1coding) The pause card and in-game panels now lay themselves out around the hinge and fold. Folding or unfolding with the pause card open keeps the item your controller had selected instead of jumping back to Resume. The on-screen pad is refit to the shorter portrait screens, OrbitKeys sizes its keys by window size so the inner screen no longer gets phone-sized keys, and the library, pad editor and menus no longer flip between portrait and landscape when the on-screen keyboard shrinks the window.\n\n## Controls and menus\n\n**Held keys keep moving.** (@J1coding: #1060) Holding an arrow key on a keyboard now keeps moving through menus the way a held D-pad does. In the Use Controller Navigation? alert, Return and space press the highlighted button.\n\n**Haptic Feedback follows the setting.** (@J1coding: #907, #1040, #1053) Turning it off in the middle of a game now stops the phone rumble at the next rumble change, instead of at the next game. The switch now also covers the iPhone game rumble, which ignored it before.\n\n**Hidden pad stays hidden.** (@J1coding: #1002) A virtual pad you hid stays hidden after you open and close the menu.\n\n**Speed shortcut keeps its place.** (@J1coding: #909, #1002) After a trip to the menu, the speed shortcut keeps stepping from the speed the game is really running at.\n\n**Game Library fixes.** (@J1coding: #1002) Renamed games stay in their sorted place when you favorite or unfavorite them. A long press on a card no longer sometimes boots the game after a rotation. The library also decides portrait or landscape in one place, so card settings, layout and the launch animation agree.\n\n**Right-to-left and VoiceOver.** (@J1coding) In languages such as Arabic, the controller focus ring is no longer drawn mirrored away from the control it belongs to. There are also small VoiceOver and layout fixes on every device.\n\n**Version opens About.** (@J1coding: #1002) The Version row in the Settings list now opens the About page, the same way Licenses and Help open their pages.\n\n## Speed\n\n**New VU1 compiler, on by default.** (@bmdhacks) A new whole-program compiler for the PS2's vector unit 1 now runs on top of the existing one. It builds its code on a background thread and falls back to the old compiler when it has to. Compiled code is saved per game and kept in memory, so slow storage no longer stalls save state loads or quitting, and games that move their routines around in memory no longer make it compile the same routine over and over. Turning the compiler off clears the code it saved.\n\n**Faster vector unit code.** (@bmdhacks: #795, #827, #835) Many small improvements to the recompiled vector unit code and its sync with the main CPU do the same work with fewer instructions. Jump tables for vector unit code now only use memory for the parts a game actually fills in.\n\n**Faster game code.** (@bmdhacks, @pstef, @jaypume: #827, #918) Loads and stores in recompiled game code take fewer CPU instructions. Multiplies and divides by constants, multiply-add steps and pairs of shifts compile to fewer instructions, and the main CPU does less work on event checks and system calls. Code for the console's I/O processor is compiled more efficiently too. New code also compiles with fewer stalls.\n\n**Less work per draw.** (@bmdhacks, @sunshineinabox) The graphics thread spends less time on palettes and texture lookups, draws reuse the setup of recent similar draws, triangle strips and sprite pairs are processed in bulk, and repeated copy draws are skipped once they have been recorded. Burnout 3, Baldur's Gate: Dark Alliance, MotoGP, Sly 3 and Spider-Man 3 all benefit.\n\n**Fewer GPU waits.** (@bmdhacks, @sunshineinabox) Games that read the screen back to the CPU, such as Metal Gear Solid 3, SOCOM II and The Punisher, wait less. Several reads now share one trip to the GPU and results are written back a block at a time. Elemental Gelade's depth buffer move stays on the GPU, and draws that hold back alpha bits read their target less often.\n\n**Faster software renderer.** (@bmdhacks) It copies sprites into 16-bit and 32-bit frames straight from memory, which helps sprite-heavy games such as Spider-Man 3 and Stuntman. It also builds only the colour and fog table entries each row needs.\n\n**Faster sound.** (@bmdhacks, @sunshineinabox) Time stretching and surround expansion run on their own thread, and the sound chip mixer does less work for every voice and sample, using the CPU's vector instructions for interpolation and reverb. Stopping a sound stream no longer waits for queued audio.\n\n**Faster movies and texture packs.** (@sunshineinabox) In-game video decoding is quicker, and texture packs decode faster: BC7 textures use vector instructions and JPEG textures decode straight to RGBA.\n\n**Bigger image upload buffers.** (@sunshineinabox) Large image uploads used to fill a 9 MB buffer and make the CPU wait on the graphics. The buffers are now 32 MB on devices with 2 GB of RAM or more, and they keep their size when you load a save state.\n\n## Graphics and Metal\n\n**Apple GPU depth fix for the second alpha pass.** (@TellowKrinkle: #1058) On Apple GPUs, a depth workaround was only half applied to draws that need a second alpha pass, which broke those draws instead of fixing them. It is now applied fully, which brings back the ingredient icons on Mana Khemia 2's synthesis cards.\n\n**Second alpha pass runs its alpha test.** (@J1coding) On iOS, that second pass could write internal values into the picture instead of running its destination alpha test. It now runs the test, as the Vulkan, DX12 and OpenGL renderers already did.\n\n**Lower resolution scales are exact.** (@bmdhacks) Below 1x, every game image buffer now gets an exact scaled size. Draws are no longer slightly mis-scaled when the scaled size was not a whole number of pixels.\n\n**Screen edges trimmed when upscaling.** (@bmdhacks) At 2x or higher, one native pixel is trimmed from every edge of the picture to hide stray garbage along the border.\n\n**Texture pack fixes.** (@bmdhacks) Replacement textures that finish loading late no longer linger in memory, and reloading or cancelling packs no longer collides with the loader. Pack textures whose alpha is slightly off the opaque value are treated as opaque when a game alpha-tests for it, which fixes speckles in River King. The pack browser now loads its list only from the ps2ktxpak catalog.\n\n## Games\n\n**Another Century's Episode 3.** (@bmdhacks: #896) It no longer freezes a few seconds into play with a DECI2 Panic error when using the recompiler.\n\n**Stuntman and Driv3r.** (@bmdhacks) Every version now uses Full floating point clamping in its game settings, which fixes the AI drivers leaving their routes.\n\n**Tales of Destiny.** (@bmdhacks) The sky in the opening flight now gets the right fog value. A built-in game fix sets the VU1 clamp mode to Extra for it.\n\n**Game patches updated.** (@J1coding: #1058) The bundled patches now come straight from the latest PCSX2 patches release, published 2026-11-09, with 4,719 patch files.\n\n## Saves, settings and system\n\n**Save states with threaded VU1.** (@bmdhacks: #835) Loading a save state while VU1 runs on its own thread (MTVU) no longer swaps VU1's memory back to what it held before the load.\n\n**Memory card fixes.** (@bmdhacks) A game no longer reports a good save as damaged when its save loading runs ahead of the memory card service. On folder memory cards, several cases where saves could be lost, written to the wrong file or read back blank are fixed, including save files the device would not open for writing. Saving also skips pointless rewrites when nothing has changed.\n\n**JIT starts on more devices.** (@J1coding: #1004) A12 to A14 devices on iOS 26 no longer need to wait for the StikDebug handshake. On Dopamine 2.1 and later, the app asks to be marked as debugged at launch. The app also runs a tiny test routine from JIT memory before relying on it, so a device that can't run its own generated code is caught early instead of crashing in the first game block. Settings shows JIT Off while the interpreter is running, instead of JIT Access Detected.\n\n**Clearer BIOS errors.** (@bmdhacks) A BIOS file that cannot be read, is empty or is not a PS2 BIOS now says so, instead of the generic request for a BIOS. A PlayStation 1 BIOS, such as one copied from a PS3, is named as one and skipped by the BIOS search.\n\n**Enable Cheats stays in sync.** (@J1coding: #1053) Turning on a cheat, importing a cheat file or merging cheat lists now flips the Enable Cheats toggle right away. Before, it stayed off until the next launch.\n\n**Remove Disc Link works again.** (@J1coding: #907) The disc link panel can clear a linked disc again. Before, a linked disc could be changed but never removed.\n\n**Startup and reconnect fixes.** (@J1coding: #1060) Several problems when the app's scene reconnects while a game is running are fixed, including a lost game picture and a boot request that could start the game twice. Startup also reads and writes the settings file more safely, so a settings change can no longer be overwritten by an old copy.\n\n**Launch and DNS crashes.** (@J1coding: #792, #1060) The app now opens on the iPad 6th generation, which crashed at launch on iPadOS 17.7. It is now built for the A10 chip, which also covers the iPad 7th generation. Swiping away an Internal DNS host no longer crashes the app when that row's text field was still selected, and deleted hosts no longer leave an empty entry behind.\n\n## Accuracy\n\n**CPU timing follows a real console.** (@bmdhacks) The emulated CPU now charges time using a model of how the real console issues pairs of instructions, checked against timings measured on a real SCPH-30001 console. Divides, square roots, integer math, register moves, loads and stores now cost what they cost on hardware.\n\n**Rare vector unit cases match the console.** (@bmdhacks: #835) VU1 now behaves like the real thing in branches in delay slots, in code that runs or loads past the end of its memory, after two writes to the same register, and in a read that must wait for a load. An instruction that writes no fields no longer changes registers on the recompiler, and VU0 programs that reach VU1's registers stay correct when saved code is reused.\n\n**Software renderer and image uploads.** (@bmdhacks) The software renderer treats extreme texture coordinate values the way the console does, based on measurements from an SCPH-30001. 4-bit image uploads with an odd width or an odd starting position now land where the console puts them.\n\n## Fixes\n\n**Rare crashes.** (@bmdhacks, @sunshineinabox, @Jessewb786) Fixed rare out-of-range memory reads and writes in USB microphone setup, in-game video decoding and texture pack loading, a buffer wrap bug in multithreaded VU mode, and a crash when a new game started with MTVU on. A game reading an empty VIF1 queue no longer aborts a release build and gets zeroes instead, as on the console. When a game jumps to a bad address, the recompilers now stop with an accurate error.\n\n**Software renderer glitches.** (@bmdhacks) It no longer refills a texture while a queued draw still reads it, which could produce wrong pixels in Call of Duty 2. It also no longer splits a draw across workers when its frame and depth buffers share memory pages.\n\n**Graphics memory leak.** (@bmdhacks) Resetting the graphics draw buffers now frees the old ones, which fixes a leak of about 2.2 MiB on every reset. Very large vertex buffers also fail with a clear error instead of wrapping around.\n\n**Audio fixes.** (@bmdhacks) A rare timing problem between the emulation and audio threads is fixed, and a stray leftover value no longer leaks into the audio of games that put the sound chip in bypass mode.\n\n**Under the hood.** (@J1coding, @TJnotJT) Much of the app code was split into smaller files. Metal reads vertex colour in a newer way, and the file pickers use the current iOS API instead of a deprecated one.\n\n## Thanks\n\nThanks to everyone who contributed to this release: @bmdhacks, @J1coding, @sunshineinabox, @jpolo1224, @pstef, @SPD13, @Jessewb786, @FadedAtlas and @jaypume\n\nFrom upstream PCSX2: @TellowKrinkle\n\nThanks as well to every tester who sent a video, a log or a \"this is broken\".\n\n**Full changelog:** https://github.com/ARMSX2/ARMSX2/compare/iOSv2.6.0...iOSv2.6.1",
+          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/iOSv2.6.1/ARMSX2-iOS-2.6.1.ipa",
+          "size": 41420239,
           "minOSVersion": "17.0"
         }
       ]
@@ -1058,11 +1058,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.1.3",
-          "date": "2026-12-21T22:14:05Z",
-          "localizedDescription": "## EmuPC 2.1.3\n\nSteam chat comes to EmuPC, plus fixes for games that wouldn't start after switching phones and for controllers in Persona 3 Reload.\n\n### New: Steam chat\n- **Message your Steam friends from EmuPC.** Tap the new friends button at the top of the Library, or a friend in Steam Friends. You get your past messages, typing dots, unread counts, Steam avatars and the name of the game each friend is playing.\n- **Notifications**: a banner inside EmuPC, or an iOS notification, when a message arrives while EmuPC is running. iOS pauses EmuPC a little while after you leave it, so messages sent after that wait until you come back.\n- **Chat while playing** is off by default. Turn it on in Steam Friends to keep getting messages during a game. It is a second Steam sign-in beside the game's own, so turn it off if a game's Steam features act up.\n\n### Fixes\n- **\"The session could not start\" on every game** after moving to a new phone or restoring a backup: EmuPC now repairs the permissions of the folder that stopped it (#59).\n- **Persona 3 Reload**: the game now finds your controller. Its recommended settings keep Steam's overlay out of the game, because with it only Steam read the controller (#55).\n- **`env.MADEIRA_PAD_MODE = xbox360` works again.** The Xbox 360 controller it adds was missing from 2.1.1 and 2.1.2. Rayman Legends and Far Cry 4 use it (#36).\n\n### Help with crashes\n- When a game crashes because it asked for a huge block of memory space, the log summary now tells you to turn on **Large memory reservations** (#60).\n- The summary no longer warns about a small JIT pool when the pool is bigger than it asked for.\n\nInstall over your current EmuPC; your games and settings stay. Please report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `a8ad579b32be5e5dd0bb70bfad4ba1034aa15c7c601e72cdd30e7bc7a7900abd`",
-          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.3/EmuPC-2.1.3.ipa",
-          "size": 184254322,
+          "version": "2.1.4",
+          "date": "2026-12-29T16:20:38Z",
+          "localizedDescription": "## EmuPC 2.1.4\n\nFixes for games that closed, froze or wouldn't download, and a first try at newer OpenGL games.\n\n### Fixes\n- **EmuPC closing about a second after you press Play** when the status bar changes. Confirmed fixed in Persona 3 Reload (#69).\n- **Balatro**: the blue screen is gone, confirmed by the person who reported it (#31).\n- **BioShock Remastered, Civilization VI and other 2K games** that stopped with \"required shared content install metadata\" should now download (#64).\n- **Hades II** should no longer get stuck behind an error window at the first boon. EmuPC now adds the line that fixes it by itself (#66).\n- **Project Zomboid** gets past its black screen with Newer OpenGL turned on, but it still crashes after the terms of service window (#28).\n- **Stardew Valley** uses Windows language tables, which should fix its start. It can still hang while loading a save; the fix for that comes in a later version (#25).\n- **A paused Steam update** now has its Resume button on the first page of Game details (#67).\n- Replay's log import no longer crashes, and a guest log limit above 4000 lines now works.\n\n### New, off by default\n- **Newer OpenGL (experimental)**: Game details › Compatibility. OpenGL 3.3 and later for 64-bit games (#38, #42). It is slow in some games and doesn't fix Teardown yet.\n- **`avail-phys-min-mb`**: tells a game more memory is free, for games that refuse to start because of it (#60).\n\nInstall over your current EmuPC; your games and settings stay. AltStore and SideStore users get it from the EmuPC source. If something doesn't work, please report it on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues) with a log.\n\n**On a Mac?** Get [EmuSilicon](https://github.com/yabdelsa2862-lab/EmuSilicon), a separate app.\n\nSHA-256: `d7e7ef35f19fee692415217677a9ba61a03cda10c2cf4e988155282944bca384`",
+          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.4/EmuPC-2.1.4.ipa",
+          "size": 189383118,
           "minOSVersion": "17.0"
         }
       ]
@@ -1086,12 +1086,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.2.9",
-          "buildVersion": "76",
-          "date": "2026-12-29T22:10:32Z",
-          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.9, build 76.\n\n- **File:** `ePhone-2.2.9-adhoc.ipa` (63,192,432 bytes)\n- **SHA-256:** `2afc135c1e2c3cc768dbd5226cb3f5547d0595650a861994c0ab7c058acfbe8b`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in 2.2.9\n\nVersion 2.2.9 updates the Sony and Meta tiles.\n\n- **Sony · Xperia UI 13.** The Sony tile no longer says \"Android\" anywhere: the tile, the setup screen and the Real systems entries now show only Xperia UI 13 (ARM64). The preset and steps are unchanged.\n- **Meta · Horizon OS guide.** Horizon OS still has no phone image, so the Meta tile still has no download. Its guide now also lists the two community phone projects found in a deeper search: **Metaport** (an unfinished compatibility layer that aims to run Horizon OS apps on an Android phone inside Cardboard, from your own Quest OTA and bought apps; no releases yet) and **RVR** (runs four supported Quest VR games on an ARM64 phone or BlueStacks and streams them to SteamVR; a game runtime, not Horizon OS). The PC builds Prism, EmuXR2 and OcuBox stay listed.\n- **Real systems.** The Real systems sheet for Meta lists Metaport and RVR, and the Sony sources no longer mention Android.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`164ad04`](https://github.com/ePhone-ios/ePhone/commit/164ad04b788e9feeeead98cca7325c683197b5c3) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/52623551496)).",
-          "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.9-build.76/ePhone-2.2.9-adhoc.ipa",
-          "size": 63192432,
+          "version": "2.2.10",
+          "buildVersion": "77",
+          "date": "2026-12-30T16:48:37Z",
+          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.10, build 77.\n\n- **File:** `ePhone-2.2.10-adhoc.ipa` (63,332,640 bytes)\n- **SHA-256:** `0d2450bef9696ebcb78298659a27d20602f671a71fdd7e5cd43d816638313b32`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in 2.2.10\n\nVersion 2.2.10 gives ePhone and the docs a bigger app icon with no white space around it.\n\n- **App icon.** The icon now fills its whole square, edge to edge, with no white corners. The glowing phone is larger in the frame. iOS rounds the corners itself, so the icon matches the size of other apps on the Home Screen.\n- **Docs, README and app source.** The docs header, download card, favicon, README picture and AltStore/SideStore source use the same bigger icon. The rounded shape stays, with dark corners instead of white.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`3ea2c43`](https://github.com/ePhone-ios/ePhone/commit/3ea2c43638b6eabb09f2373fb273a6f55774e318) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/52789606192)).",
+          "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.10-build.77/ePhone-2.2.10-adhoc.ipa",
+          "size": 63332640,
           "minOSVersion": "15.0"
         }
       ]
@@ -1156,11 +1156,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.4.5",
-          "date": "2026-12-29T18:09:42Z",
-          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.5/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- Lock Screen clock font: import any font to restyle the Lock Screen clock digits, with adjustable size and spacing and a live preview.",
-          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa",
-          "size": 4176267,
+          "version": "0.4.8",
+          "date": "2026-12-30T20:09:16Z",
+          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed some symbols showing up blank after applying a font.\n\n---\n\n### 修复\n\n- 修复应用字体后部分符号显示为空白的问题。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.8/Facet_0.4.8.ipa",
+          "size": 4244344,
           "minOSVersion": "16.0"
         }
       ]
@@ -1330,11 +1330,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.1.2",
-          "date": "2026-11-20T10:21:33Z",
-          "localizedDescription": "# 全局高刷 1.1.2（26.11.20）\n\n本版本提供正式版通用未签名 IPA，可通过牛蛙助手、AltStore、Sideloadly 等工具自行签名安装。\n\n构建号：`2026112101`\n\nIPA 文件：`GlobalRefresh_1.1.2_2026112101_unsigned.ipa`\n\nSHA-256：`776b590301dc70314323d8f5b0d3055d6d04e7b093b184d8c8d05eb363537e74`\n\n## 重新打包说明（26.11.21）\n\n构建号更新为 `2026112101`，恢复 iPhone 和 iPad 的图标文件索引，解决部分签名工具导入 IPA 后不显示应用图标的问题。主包 `Info.plist` 仍为 XML；程序、悬浮窗逻辑及图标资源均未改动。\n\n遇到签名工具内图标空白的用户，请下载新版附件后重新导入。已正常安装使用的用户无需仅为此重新安装。\n\n## 更新内容\n\n- \\* 修复 iOS 16 及以上悬浮窗关闭按钮偶尔重新出现的问题（即屏幕中间的水滴图标）\n- \\* 修复部分 iOS 15 设备无法启动悬浮窗的问题，恢复原生启动流程\n- 优化画中画并存，增加当前会话内的检查和有限补试；系统暂时挂起悬浮窗时，不再误判为关闭\n- 默认 VideoCall 与仅 PiP 保活组合的内容更新由 60fps 调整为 30fps，减少后台刷新开销\n- 优化小屏首页布局，避免启动按钮被底栏遮挡\n- 新增当前 App 的运存和线程数显示\n- 修复线程统计资源未释放、离开帧率演示页后刷新驱动未清理的问题；PlayerLayer 兼容方案改为在后台准备视频素材，避免阻塞界面\n- 支持导出和分享诊断日志；减少日志重复写盘，覆盖更新后保留已有退出记录和系统诊断\n- 优化快捷指令链接识别，保留原有入口；修复切换更新渠道时可能显示旧结果的问题，支持检测同版本的新构建\n\n## 来源与署名\n\n感谢 CaiWanFeng 提供原始 PiP 示例。本项目由 Yoroin 在此基础上继续开发和维护。\n\n原 Demo 项目：[CaiWanFeng/PiP](https://github.com/CaiWanFeng/PiP)\n\n当前项目：[Yoroin/GlobalRefresh-PiP](https://github.com/Yoroin/GlobalRefresh-PiP)\n\n基于本项目继续开发或分发时，请保留原作者、后续维护者及对应项目地址，并注明代码来源。\n\n## 自签说明\n\n此 IPA 不绑定个人证书，主程序和内嵌框架均未签名，也不含 `embedded.mobileprovision` 或 `_CodeSignature`。安装前请使用自己的 Apple ID 或证书签名。\n\n---\n\n> <a href=\"https://apps.apple.com/app/id6847932147\"><img src=\"https://raw.githubusercontent.com/Yoroin/GlobalRefresh-PiP/9f22f72ad0efc6dbc742d60795b79c1ee9aec391/assets/app-icon-rounded.png\" width=\"28\" height=\"28\" align=\"absmiddle\" alt=\"GlobalRefresh\"></a>&nbsp;**GlobalRefresh 已上架 App Store**\n>\n> 无需自签，支持自动更新，还能使用小组件、控制中心和监测报告。\n>\n> [前往 App Store 下载](https://apps.apple.com/app/id6847932147)",
-          "downloadURL": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.2/GlobalRefresh_1.1.2_2026112101_unsigned.ipa",
-          "size": 7878284,
+          "version": "1.1.3",
+          "date": "2026-12-30T18:14:01Z",
+          "localizedDescription": "# 全局高刷 1.1.3（26.12.31）\n\n**日常使用推荐普通版，两个安装包只需选一个。**\n\n- **普通版**（下载后缀 `_standard.ipa`）：无需签署小组件扩展，适合日常使用。\n- **组件版**（下载后缀 `_widgets.ipa`）：来自独立测试分支，增加小组件、灵动岛和锁屏实时活动。自签要求较高，请先查看下方注意事项。\n\n构建号：`2026123106`（普通版和组件版共用）。\n\n## 更新内容\n\n- 首页新增「刷新策略」，支持在 1.1.0fix 和 1.1.2 两套预设之间切换。两套预设均支持悬浮窗共存，并保留了对无法熄屏问题的修复。\n- 重构首页修改悬浮窗样式，可自定义时间、秒数、毫秒及上下行网速的显示。\n- 新增「历史运行记录」，支持查看最近 100 次悬浮窗运行记录及手动清空。\n- 检测到更新时，下载入口由 123 云盘更换为夸克网盘。\n- 优化启动逻辑，支持记忆 0.1 pt 高度并直接启动。\n\n**需要安装组件版（较为繁琐）**\n\n- 新增桌面、锁屏及控制中心小组件，支持查看悬浮窗运行状态和运行时长（自签时需保留插件 App 和跳转选项）。\n- 新增灵动岛及锁屏实时活动，支持独立于悬浮窗开启和关闭。\n\n<details open>\n<summary><strong>组件版安装注意事项</strong></summary>\n\n1. 自签时保留「插件 App」和「跳转」选项。主程序和组件需使用同一团队签名，签名标识要分别匹配各自的包名。\n2. 若工具改了主包名，组件包名也要同步改为「新主包名.widget」。只改主程序可能提示 `Mismatched bundle IDs`，这种情况下建议改用普通版。\n3. 主程序和组件需能访问同一共享钥匙串组。安装后打开「首页 → 更多设置 → 小组件检查」，绿勾表示扩展存在。添加组件后，数据共享显示「已验证」才表示收到了本次启动的回执。想点按桌面或锁屏组件启动悬浮窗，还需开启「快捷指令功能」。\n4. 锁屏小组件需要 iOS 16 或以上，实时活动需要 iOS 16.1 或以上，灵动岛需要支持该功能的机型，控制中心组件需要 iOS 18 或以上。\n\n</details>\n\n## 来源与署名\n\n感谢 [CaiWanFeng/PiP](https://github.com/CaiWanFeng/PiP) 提供原始示例。[GlobalRefresh-PiP](https://github.com/Yoroin/GlobalRefresh-PiP) 由 Yoroin 在此基础上继续开发和维护。继续开发或分发时，请保留原作者、维护者及对应的项目地址，并注明代码来源。\n\n[组件版源码（测试分支）](https://github.com/Yoroin/GlobalRefresh-PiP/tree/8d78c2f6426648729e43d47b46674b2781aeff38)\n\n## 自签说明\n\n两个 IPA 均不绑定个人证书，安装前请自行签名。两版共用版本号和更新通知，切换版本需手动安装。校验值见附件 `SHA256SUMS`。\n\n---\n\n> <a href=\"https://apps.apple.com/app/id6847932147\"><img src=\"https://raw.githubusercontent.com/Yoroin/GlobalRefresh-PiP/9f22f72ad0efc6dbc742d60795b79c1ee9aec391/assets/app-icon-rounded.png\" width=\"28\" height=\"28\" align=\"absmiddle\" alt=\"GlobalRefresh\"></a>&nbsp;**GlobalRefresh 已上架 App Store**\n>\n> 自签版与 App Store 版均为 Yoroin 维护。App Store 版无需自签，支持自动更新，小组件和控制中心组件。\n>\n> [前往 App Store 下载](https://apps.apple.com/app/id6847932147)",
+          "downloadURL": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.3/GlobalRefresh_1.1.3_2026123106_standard.ipa",
+          "size": 8216036,
           "minOSVersion": "15.0"
         }
       ]
@@ -1497,11 +1497,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.2.7",
-          "date": "2026-12-23T18:20:36Z",
-          "localizedDescription": "> [!WARNING]\r\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\r\n\r\n**Rebuild every game once.** The engine and its shaders changed. Your saves are kept. Install over the current app, **without deleting it**: deleting it would also erase your games and saves.\r\n\r\n**New**\r\n- **Newer engine**, with more shader formats and game rules.\r\n- **Collections**: choose which game to start. Super Mario 64 runs without JIT.\r\n- **Every shader is built before the first launch** by default. For a huge game, \"Essentials\" in Settings is faster and takes far less space. A shader still missing is translated while you play, then kept.\r\n- **Exported apps**: controls editor, captures, your settings profiles, and missing shaders translated in play.\r\n- **Unpacked dump folders**, several accounts, 120 fps mode, 2x Eco frame generation.\r\n\r\n**Fixed**\r\n- Touch controls work up to the edges of the screen, and games vibrate.\r\n- A build that is cancelled or fails leaves the playable game as it was.\r\n- NAS: choose the updates and DLC, pause and resume the downloads.\r\n- More than 300 other fixes, and better texts in the nine languages.\r\n\r\n**Games exported as their own app**: rebuild, export and install them again over the old one. Saves and settings stay.\r\n\r\n**Known limits**\r\n- A control placed under the Dynamic Island does not respond: iOS keeps those touches.\r\n- Building every shader of a very large game can take hours and tens of GB.\r\n- This IPA was built on the maintainer's Mac (Xcode 27).\r\n\r\nAll the changes: #67.\r\n\r\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
-          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.7/iBuilder-0.2.7.ipa",
-          "size": 113509728,
+          "version": "0.2.8",
+          "date": "2026-12-30T17:51:55Z",
+          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the `prod.keys` dumped from your own console. Not affiliated with Nintendo or Apple.\n\n**Rebuild every game once.** The engine and its shaders changed. Your saves are kept. Install over the current app, **without deleting it**: deleting it would also erase your games and saves.\n\n**New**\n- **Far shorter freezes in play**: heavy shaders are no longer compiled in the middle of a game. In Mario Kart World on an iPhone 15 Pro, the worst freeze went from 10.4 s to 1.8 s.\n- **\"Pipeline preparation\" setting** (Settings, Build): None, Base (default, quick start) or All (long the first time, smoother after). It can also run at the end of a build.\n- **More games can be built**: Street Fighter 6, Dragon's Dogma 2, Resident Evil Requiem, Dragon Quest XI S, Kingdom Come: Deliverance, SnowRunner, Darksiders Warmastered Edition, Owlboy and others. Profiles for 73 more games.\n- **Memory options for each game**, automatic by default.\n- **Fewer, clearer settings**, and play settings that apply to every game.\n- **First-launch assistant**, 2x Camera frame generation, a save checkpoint and a guide in the in-game menu.\n- **Game names in your language.** Thanks to @AnonyJcy (#65, #66).\n\n**Fixed**\n- **Hundreds of bugs fixed** in builds, graphics, saves, NAS, controls, export and the engine.\n\n**Games exported as their own app**: rebuild, export and install them again over the old one. Saves and settings stay.\n\n**Known limits**\n- Compatibility varies from game to game. Test builds of this version ran on an iPhone 15 Pro; the final build was tried in the simulator only.\n- New places in a game can still stutter the first time, above all when the device is hot.\n- A control placed under the Dynamic Island does not respond: iOS keeps those touches.\n- This IPA was built on the maintainer's Mac (Xcode 27).\n\n**License**: iBuilderNX is now under GPL-3.0-or-later. The code up to 0.2.7 stays available under MIT.\n\nAll the changes: #77.\n\n**Install**: SideStore source `https://raw.githubusercontent.com/Absenti/iBuilder/main/apps.json`, or the `.ipa` below. Bundle id `dev.ibuilder.app`, iOS 26+, A14 chip or newer (iPhone 12 or later). Assets: the `.ipa` and its `.sha256`.",
+          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.8/iBuilder-0.2.8.ipa",
+          "size": 114520261,
           "minOSVersion": "26.0"
         }
       ]
@@ -1697,11 +1697,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.32.1",
-          "date": "2026-12-29T11:27:16Z",
-          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n* Android TV 使用 libdovi 在本地将杜比视界 Profile 7 转为 8.1 by @eater-altria in https://github.com/eater-altria/Jellume/pull/8\n* 统一各端网络设置入口，将 HTTP 连接提醒与电视代理放在同一页 by @eater-altria in https://github.com/eater-altria/Jellume/pull/9\n* 修复 Emby 远程 STRM 原画播放报错，支持按服务器选择播放方式 by @eater-altria in https://github.com/eater-altria/Jellume/pull/10\n* 修复 Emby STRM 302 播放被 HTTP 策略与系统 TUN Fake IP 拦截的问题 by @lesir831 in https://github.com/eater-altria/Jellume/pull/11\n* 保持 HTTPS 默认限制，允许逐个确认和撤销媒体服务器的 HTTP 授权 by @eater-altria in https://github.com/eater-altria/Jellume/pull/13\n* 合并播放、浏览和备份维护分支，完善 HTTP 授权恢复与电视焦点 by @eater-altria in https://github.com/eater-altria/Jellume/pull/14\n* 修复播放失败和卡顿漏报，区分断流、缓冲与解码回退 by @eater-altria in https://github.com/eater-altria/Jellume/pull/15\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n* @GQingL made their first contribution in https://github.com/eater-altria/Jellume/pull/6\n* @lesir831 made their first contribution in https://github.com/eater-altria/Jellume/pull/11\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.32.1+164-g3ec50532bb6b",
-          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.32.1%2B164-g3ec50532bb6b/Jellume-1.32.1-ios-unsigned.ipa",
-          "size": 22068798,
+          "version": "1.32.2",
+          "date": "2026-12-30T15:26:48Z",
+          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n* Android TV 使用 libdovi 在本地将杜比视界 Profile 7 转为 8.1 by @eater-altria in https://github.com/eater-altria/Jellume/pull/8\n* 统一各端网络设置入口，将 HTTP 连接提醒与电视代理放在同一页 by @eater-altria in https://github.com/eater-altria/Jellume/pull/9\n* 修复 Emby 远程 STRM 原画播放报错，支持按服务器选择播放方式 by @eater-altria in https://github.com/eater-altria/Jellume/pull/10\n* 修复 Emby STRM 302 播放被 HTTP 策略与系统 TUN Fake IP 拦截的问题 by @lesir831 in https://github.com/eater-altria/Jellume/pull/11\n* 保持 HTTPS 默认限制，允许逐个确认和撤销媒体服务器的 HTTP 授权 by @eater-altria in https://github.com/eater-altria/Jellume/pull/13\n* 合并播放、浏览和备份维护分支，完善 HTTP 授权恢复与电视焦点 by @eater-altria in https://github.com/eater-altria/Jellume/pull/14\n* 修复播放失败和卡顿漏报，区分断流、缓冲与解码回退 by @eater-altria in https://github.com/eater-altria/Jellume/pull/15\n* 优化 Android TV 原画中继和 4K 起播，增加卡顿诊断日志 by @eater-altria in https://github.com/eater-altria/Jellume/pull/16\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n* @GQingL made their first contribution in https://github.com/eater-altria/Jellume/pull/6\n* @lesir831 made their first contribution in https://github.com/eater-altria/Jellume/pull/11\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.32.2+165-gf3d81f653873",
+          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.32.2%2B165-gf3d81f653873/Jellume-1.32.2-ios-unsigned.ipa",
+          "size": 22098110,
           "minOSVersion": "15.0"
         }
       ]
@@ -2710,11 +2710,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.0.3",
-          "date": "2026-12-27T13:09:17Z",
-          "localizedDescription": "## 简体中文\n\n- 移动端：大图「分享」改回单点直达，评论区可点头像进画师主页，订阅清单支持拖拽排序，清空历史增加确认。\n- 原生 macOS：新增快捷键导航、卡片右键菜单与 `⌘+点击` 新窗口、全窗口与锁屏自动加锁，以及离线翻译包一键下载。\n- 修复与优化：修复双端小说阅读器进度与注音显示、多 AI 服务商翻译隔离、桌面小组件屏蔽同步及多处交互细节。\n\n## English\n\n- iOS & iPadOS: Single-tap Share in the image viewer, tap comment avatars to open creator profiles, drag-to-reorder Subscription Lists, and history clear confirmation.\n- Native macOS: Added keyboard shortcuts, `⌘+Click` new windows & context menus, full-window/sleep App Lock, and one-click offline translation download.\n- Fixes & Polish: Improved multi-provider AI translation isolation, novel reader progress & ruby text rendering, widget mute sync, and overall stability.",
-          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.3/PixAP-iOS.ipa",
-          "size": 31751580,
+          "version": "3.0.4",
+          "date": "2026-12-30T15:14:11Z",
+          "localizedDescription": "## 简体中文\n\n- 桌面小组件支持长按单独切换来源（推荐 / 排行 / 关注），不同尺寸错开轮播，修复部分侧载无法载入与小号文字截断问题。\n- 偏好设置新增「桌面小组件」分区与「小组件隐藏文字」开关，优化刷新按钮样式。\n- 修复设置与引导页问号提示气泡对位与文字配色。\n\n## English\n\n- Widgets now support long-press per-widget sources (Recommended / Rankings / Following) with distinct rotation across sizes; fixed sideload loading and small-widget text truncation.\n- Added a Home Screen Widget section and \"Hide Widget Text\" toggle in Preferences, plus a cleaner refresh icon.\n- Fixed help tooltip arrow alignment and text color in Settings and onboarding.",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.4/PixAP-iOS.ipa",
+          "size": 31854532,
           "minOSVersion": "26.0"
         }
       ]
@@ -3375,11 +3375,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "1.5.0",
-          "date": "2026-12-28T22:01:14Z",
-          "localizedDescription": "## 这次更新\n\n- 修复去广告误删正常回复和楼中楼的问题。楼中楼缺少子楼号时仍可翻页，图片可以点开看大图。\n- 首页增加热点、分区和话题。左右滑动切换，点击工具栏或再点一次当前首页即可刷新。\n- 「登录百度账号」支持百度网页提供的多种方式。也可以用另一台设备上的百度 App 扫码确认。\n- 阅读设置可选「看图时自动加载原图」。修复横屏、单侧安全区、大字号下的错位，关图后保留首页阅读位置。\n- 视频使用系统全屏播放器，加载或失败时也能直接退出。下载期间切到后台，回来后不会自行播放。\n- 在帖子主楼或「更多」菜单可找到「开启回帖」。回帖仍默认关闭，发帖和点赞开关默认开启。修复部分吧页加载失败、草稿恢复、离线保存和账号切换问题。\n\n## 安装与校验\n\n适用于 iOS 16.4 及以上系统。下载 **TiebaPure-v1.5.0-unsigned.ipa** 后需自行签名。构建号 60。\n\nSHA-256 为 `0cf40982be990d218a5104f2adc1aba0379787f6eeb5b6d0e3633d60142143ba`。\n\n[版本说明和测试边界](https://github.com/infinityf4p/TiebaPure-iOS/blob/v1.5.0/docs/release-1.5.0.md) · [全部代码变更](https://github.com/infinityf4p/TiebaPure-iOS/compare/v1.4.15...v1.5.0)",
-          "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.5.0/TiebaPure-v1.5.0-unsigned.ipa",
-          "size": 9640960,
+          "version": "1.5.1",
+          "date": "2026-12-30T22:47:47Z",
+          "localizedDescription": "## 这次更新\n\n- 修复 iOS 27 再点「首页」不刷新的问题。在推荐或热点列表点当前标签，回到顶部并刷新。正在看首页打开的帖子或搜索结果时，第一次点击先返回列表。\n- 切到后台再回来，保留原来的内容、热点分区和滚动位置。下拉刷新、工具栏刷新和已开启的每日签到仍然可用。\n- 适配 iPhone Duo。横向展开后可同时看列表和帖子，折回外屏、转屏或放大字号时能继续阅读。搜索、作者资料、楼中楼、回复草稿和附件可随窗口切换保留。\n- 修复从楼中楼的头像或昵称开始上滑时，手指松开后偶尔误进用户主页的问题。轻点头像仍能打开主页，滚动和下拉关闭保持原来的操作。\n- 修复偶尔点完楼中楼的「完成」后，灰色遮罩还挡着帖子、无法继续操作的问题。\n- 修复从链接进入指定回复时偶尔停在主楼的问题。开始滑动后，应用会停止自动定位。\n- 回复选图后，给缩略图和移除按钮留出空间，减少键盘弹出时的遮挡。添加、移除和重新打开草稿时会保留正文。\n- 修复点击标题框边缘后文字仍然输入正文的问题。改善小屏横向编辑、进吧页大字号操作和全屏图片居中。修复连续开合后工具栏按钮消失、返回网页后无法再次打开链接，以及恢复阅读位置的提示过早消失等问题。扩大「回到顶部」按钮，把提示放在回复栏上方，避免盖住楼层作者。\n- 把语音播放和视频切换声音时可能耗时的操作移出主线程，减少卡顿。关闭播放器、切到后台或断开耳机后，未完成的加载不会重新启动播放。修复发帖提示关闭时重复更新界面的问题。\n\n## 安装与校验\n\n适用于 iOS 16.4 及以上系统。下载 **TiebaPure-v1.5.1-unsigned.ipa** 后需自行签名。构建号 65，使用 Xcode 27.3 构建。Duo 相关验证使用苹果模拟器。\n\nSHA-256 为 `ca69f34776ec9bc5110f380193f1cce1f1376597913cc57b756188c25737e6d4`。\n\n[版本说明和测试范围](https://github.com/infinityf4p/TiebaPure-iOS/blob/v1.5.1/docs/release-1.5.1.md) · [全部代码变更](https://github.com/infinityf4p/TiebaPure-iOS/compare/v1.5.0...v1.5.1)",
+          "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.5.1/TiebaPure-v1.5.1-unsigned.ipa",
+          "size": 9595357,
           "minOSVersion": "16.4"
         }
       ]
@@ -3814,6 +3814,83 @@
   ],
   "news": [
     {
+      "appID": "dev.infinityf4p.tiebapure",
+      "title": "TiebaPure 1.5.1 · 30 Dec 2026",
+      "identifier": "TiebaPure-release-v1.5.1",
+      "caption": "TiebaPure 1.5.1 is available.",
+      "date": "2026-12-30T22:47:47Z",
+      "tintColor": "#34383C",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TiebaPure/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.5.1"
+    },
+    {
+      "appID": "com.huami.facet",
+      "title": "Facet 0.4.8 · 30 Dec 2026",
+      "identifier": "Facet-release-v0.4.8",
+      "caption": "Facet 0.4.8 is available.",
+      "date": "2026-12-30T20:09:16Z",
+      "tintColor": "#1C1C1E",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.8"
+    },
+    {
+      "appID": "com.yoroin.globalrefresh",
+      "title": "GlobalRefresh 1.1.3 · 30 Dec 2026",
+      "identifier": "GlobalRefresh-release-v1.1.3",
+      "caption": "GlobalRefresh 1.1.3 is available.",
+      "date": "2026-12-30T18:14:01Z",
+      "tintColor": "#177FFD",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GlobalRefresh/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/tag/v1.1.3"
+    },
+    {
+      "appID": "dev.ibuilder.app",
+      "title": "iBuilder 0.2.8 · 30 Dec 2026",
+      "identifier": "iBuilder-release-v0.2.8",
+      "caption": "iBuilder 0.2.8 is available.",
+      "date": "2026-12-30T17:51:55Z",
+      "tintColor": "#EFB15A",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.8"
+    },
+    {
+      "appID": "com.ephone.app",
+      "title": "ePhone 2.2.10 · 30 Dec 2026",
+      "identifier": "ePhone-release-v2.2.10-build.77",
+      "caption": "ePhone 2.2.10 is available.",
+      "date": "2026-12-30T16:48:37Z",
+      "tintColor": "#70C060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.10-build.77"
+    },
+    {
+      "appID": "app.altriayu.jellume",
+      "title": "Jellume 1.32.2 · 30 Dec 2026",
+      "identifier": "Jellume-release-direct-v1.32.2+165-gf3d81f653873",
+      "caption": "Jellume 1.32.2 is available.",
+      "date": "2026-12-30T15:26:48Z",
+      "tintColor": "#D0E0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.32.2+165-gf3d81f653873"
+    },
+    {
+      "appID": "com.duke486.pixez.ipad",
+      "title": "PixAP 3.0.4 · 30 Dec 2026",
+      "identifier": "PixAP-release-v3.0.4",
+      "caption": "PixAP 3.0.4 is available.",
+      "date": "2026-12-30T15:14:11Z",
+      "tintColor": "#42A5F5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.4"
+    },
+    {
       "appID": "com.pxx917144686.App",
       "title": "APP 3.3.8 · 30 Dec 2026",
       "identifier": "APP-release-3.3.8",
@@ -3946,26 +4023,15 @@
       "url": "https://github.com/open-ani/animeko/releases/tag/v6.5.1"
     },
     {
-      "appID": "com.ephone.app",
-      "title": "ePhone 2.2.9 · 29 Dec 2026",
-      "identifier": "ePhone-release-v2.2.9-build.76",
-      "caption": "ePhone 2.2.9 is available.",
-      "date": "2026-12-29T22:10:32Z",
-      "tintColor": "#70C060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/news.webp",
+      "appID": "io.github.emupc.EmuPC",
+      "title": "EmuPC 2.1.4 · 29 Dec 2026",
+      "identifier": "EmuPC-release-v2.1.4",
+      "caption": "EmuPC 2.1.4 is available.",
+      "date": "2026-12-29T16:20:38Z",
+      "tintColor": "#AF52DE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
       "notify": true,
-      "url": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.9-build.76"
-    },
-    {
-      "appID": "com.huami.facet",
-      "title": "Facet 0.4.5 · 29 Dec 2026",
-      "identifier": "Facet-release-v0.4.5",
-      "caption": "Facet 0.4.5 is available.",
-      "date": "2026-12-29T18:09:42Z",
-      "tintColor": "#1C1C1E",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.5"
+      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.4"
     },
     {
       "appID": "com.twindesk.ios",
@@ -3977,17 +4043,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TwinDesk/images/news.webp",
       "notify": true,
       "url": "https://github.com/InukaAsith/TwinDesk/releases/tag/v3.6.5"
-    },
-    {
-      "appID": "app.altriayu.jellume",
-      "title": "Jellume 1.32.1 · 29 Dec 2026",
-      "identifier": "Jellume-release-direct-v1.32.1+164-g3ec50532bb6b",
-      "caption": "Jellume 1.32.1 is available.",
-      "date": "2026-12-29T11:27:16Z",
-      "tintColor": "#D0E0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.32.1+164-g3ec50532bb6b"
     },
     {
       "appID": "com.suwayomi.tachideskSorayomi",
@@ -4076,17 +4131,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
       "notify": true,
       "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.2.2"
-    },
-    {
-      "appID": "dev.infinityf4p.tiebapure",
-      "title": "TiebaPure 1.5.0 · 28 Dec 2026",
-      "identifier": "TiebaPure-release-v1.5.0",
-      "caption": "TiebaPure 1.5.0 is available.",
-      "date": "2026-12-28T22:01:14Z",
-      "tintColor": "#34383C",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TiebaPure/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.5.0"
     },
     {
       "appID": "com.roooot.lara",
@@ -4208,17 +4252,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AnimeFlow/images/news.webp",
       "notify": true,
       "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.2"
-    },
-    {
-      "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 3.0.3 · 27 Dec 2026",
-      "identifier": "PixAP-release-v3.0.3",
-      "caption": "PixAP 3.0.3 is available.",
-      "date": "2026-12-27T13:09:17Z",
-      "tintColor": "#42A5F5",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.3"
     },
     {
       "appID": "me.rrmm.hongguo",
@@ -4452,17 +4485,6 @@
       "url": "https://github.com/coflyn/Mori/releases/tag/v4.10.0"
     },
     {
-      "appID": "dev.ibuilder.app",
-      "title": "iBuilder 0.2.7 · 23 Dec 2026",
-      "identifier": "iBuilder-release-v0.2.7",
-      "caption": "iBuilder 0.2.7 is available.",
-      "date": "2026-12-23T18:20:36Z",
-      "tintColor": "#EFB15A",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iBuilder/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.7"
-    },
-    {
       "appID": "com.wqguard.app",
       "title": "WQGuard 1.4.2 · 23 Dec 2026",
       "identifier": "WQGuard-release-v1.4.2",
@@ -4595,17 +4617,6 @@
       "url": "https://github.com/999sian/melee-pc/releases/tag/v0.5.0"
     },
     {
-      "appID": "io.github.emupc.EmuPC",
-      "title": "EmuPC 2.1.3 · 21 Dec 2026",
-      "identifier": "EmuPC-release-v2.1.3",
-      "caption": "EmuPC 2.1.3 is available.",
-      "date": "2026-12-21T22:14:05Z",
-      "tintColor": "#AF52DE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.3"
-    },
-    {
       "appID": "com.google.ios.youtube",
       "title": "YouProEXTRA 21.51.1 · 21 Dec 2026",
       "identifier": "YouProEXTRA-release-youproextra-ipa3",
@@ -4615,17 +4626,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/YouProEXTRA/images/news.webp",
       "notify": true,
       "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa3"
-    },
-    {
-      "appID": "com.armsx2.ios",
-      "title": "ARMSX2 2.7.0-nightly.20261220.1041 · 20 Dec 2026",
-      "identifier": "ARMSX2-release-nightly-20261220",
-      "caption": "ARMSX2 2.7.0-nightly.20261220.1041 is available.",
-      "date": "2026-12-20T11:08:54Z",
-      "tintColor": "#20B0E0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261220"
     },
     {
       "appID": "com.kaichuan.bilifast",
@@ -5024,6 +5024,17 @@
       "url": "https://github.com/marioparaschiv/unbound/releases/tag/loader-latest"
     },
     {
+      "appID": "com.armsx2.ios",
+      "title": "ARMSX2 2.6.1 · 25 Nov 2026",
+      "identifier": "ARMSX2-release-iOSv2.6.1",
+      "caption": "ARMSX2 2.6.1 is available.",
+      "date": "2026-11-25T19:03:43Z",
+      "tintColor": "#20B0E0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/iOSv2.6.1"
+    },
+    {
       "appID": "app.lightnovel.shelf",
       "title": "LightNovelShelf 1.13.3 · 25 Nov 2026",
       "identifier": "LightNovelShelf-release-v1.13.3",
@@ -5110,17 +5121,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Fladder/images/news.webp",
       "notify": true,
       "url": "https://github.com/DonutWare/Fladder/releases/tag/v0.12.1"
-    },
-    {
-      "appID": "com.yoroin.globalrefresh",
-      "title": "GlobalRefresh 1.1.2 · 20 Nov 2026",
-      "identifier": "GlobalRefresh-release-v1.1.2",
-      "caption": "GlobalRefresh 1.1.2 is available.",
-      "date": "2026-11-20T10:21:33Z",
-      "tintColor": "#177FFD",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GlobalRefresh/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/tag/v1.1.2"
     },
     {
       "appID": "com.utmapp.UTM",

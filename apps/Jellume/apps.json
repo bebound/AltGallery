@@ -23,11 +23,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.32.1",
-          "date": "2026-12-29T11:27:16Z",
-          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n* Android TV 使用 libdovi 在本地将杜比视界 Profile 7 转为 8.1 by @eater-altria in https://github.com/eater-altria/Jellume/pull/8\n* 统一各端网络设置入口，将 HTTP 连接提醒与电视代理放在同一页 by @eater-altria in https://github.com/eater-altria/Jellume/pull/9\n* 修复 Emby 远程 STRM 原画播放报错，支持按服务器选择播放方式 by @eater-altria in https://github.com/eater-altria/Jellume/pull/10\n* 修复 Emby STRM 302 播放被 HTTP 策略与系统 TUN Fake IP 拦截的问题 by @lesir831 in https://github.com/eater-altria/Jellume/pull/11\n* 保持 HTTPS 默认限制，允许逐个确认和撤销媒体服务器的 HTTP 授权 by @eater-altria in https://github.com/eater-altria/Jellume/pull/13\n* 合并播放、浏览和备份维护分支，完善 HTTP 授权恢复与电视焦点 by @eater-altria in https://github.com/eater-altria/Jellume/pull/14\n* 修复播放失败和卡顿漏报，区分断流、缓冲与解码回退 by @eater-altria in https://github.com/eater-altria/Jellume/pull/15\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n* @GQingL made their first contribution in https://github.com/eater-altria/Jellume/pull/6\n* @lesir831 made their first contribution in https://github.com/eater-altria/Jellume/pull/11\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.32.1+164-g3ec50532bb6b",
-          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.32.1%2B164-g3ec50532bb6b/Jellume-1.32.1-ios-unsigned.ipa",
-          "size": 22068798,
+          "version": "1.32.2",
+          "date": "2026-12-30T15:26:48Z",
+          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n* Android TV 使用 libdovi 在本地将杜比视界 Profile 7 转为 8.1 by @eater-altria in https://github.com/eater-altria/Jellume/pull/8\n* 统一各端网络设置入口，将 HTTP 连接提醒与电视代理放在同一页 by @eater-altria in https://github.com/eater-altria/Jellume/pull/9\n* 修复 Emby 远程 STRM 原画播放报错，支持按服务器选择播放方式 by @eater-altria in https://github.com/eater-altria/Jellume/pull/10\n* 修复 Emby STRM 302 播放被 HTTP 策略与系统 TUN Fake IP 拦截的问题 by @lesir831 in https://github.com/eater-altria/Jellume/pull/11\n* 保持 HTTPS 默认限制，允许逐个确认和撤销媒体服务器的 HTTP 授权 by @eater-altria in https://github.com/eater-altria/Jellume/pull/13\n* 合并播放、浏览和备份维护分支，完善 HTTP 授权恢复与电视焦点 by @eater-altria in https://github.com/eater-altria/Jellume/pull/14\n* 修复播放失败和卡顿漏报，区分断流、缓冲与解码回退 by @eater-altria in https://github.com/eater-altria/Jellume/pull/15\n* 优化 Android TV 原画中继和 4K 起播，增加卡顿诊断日志 by @eater-altria in https://github.com/eater-altria/Jellume/pull/16\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n* @GQingL made their first contribution in https://github.com/eater-altria/Jellume/pull/6\n* @lesir831 made their first contribution in https://github.com/eater-altria/Jellume/pull/11\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.32.2+165-gf3d81f653873",
+          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.32.2%2B165-gf3d81f653873/Jellume-1.32.2-ios-unsigned.ipa",
+          "size": 22098110,
           "minOSVersion": "15.0"
         }
       ]
@@ -36,14 +36,14 @@
   "news": [
     {
       "appID": "app.altriayu.jellume",
-      "title": "Jellume 1.32.1 · 29 Dec 2026",
-      "identifier": "Jellume-release-direct-v1.32.1+164-g3ec50532bb6b",
-      "caption": "Jellume 1.32.1 is available.",
-      "date": "2026-12-29T11:27:16Z",
+      "title": "Jellume 1.32.2 · 30 Dec 2026",
+      "identifier": "Jellume-release-direct-v1.32.2+165-gf3d81f653873",
+      "caption": "Jellume 1.32.2 is available.",
+      "date": "2026-12-30T15:26:48Z",
       "tintColor": "#D0E0F0",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
       "notify": true,
-      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.32.1+164-g3ec50532bb6b"
+      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.32.2+165-gf3d81f653873"
     }
   ]
 }

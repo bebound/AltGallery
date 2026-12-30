@@ -21,11 +21,11 @@
       "category": "games",
       "versions": [
         {
-          "version": "2.1.3",
-          "date": "2026-12-21T22:14:05Z",
-          "localizedDescription": "## EmuPC 2.1.3\n\nSteam chat comes to EmuPC, plus fixes for games that wouldn't start after switching phones and for controllers in Persona 3 Reload.\n\n### New: Steam chat\n- **Message your Steam friends from EmuPC.** Tap the new friends button at the top of the Library, or a friend in Steam Friends. You get your past messages, typing dots, unread counts, Steam avatars and the name of the game each friend is playing.\n- **Notifications**: a banner inside EmuPC, or an iOS notification, when a message arrives while EmuPC is running. iOS pauses EmuPC a little while after you leave it, so messages sent after that wait until you come back.\n- **Chat while playing** is off by default. Turn it on in Steam Friends to keep getting messages during a game. It is a second Steam sign-in beside the game's own, so turn it off if a game's Steam features act up.\n\n### Fixes\n- **\"The session could not start\" on every game** after moving to a new phone or restoring a backup: EmuPC now repairs the permissions of the folder that stopped it (#59).\n- **Persona 3 Reload**: the game now finds your controller. Its recommended settings keep Steam's overlay out of the game, because with it only Steam read the controller (#55).\n- **`env.MADEIRA_PAD_MODE = xbox360` works again.** The Xbox 360 controller it adds was missing from 2.1.1 and 2.1.2. Rayman Legends and Far Cry 4 use it (#36).\n\n### Help with crashes\n- When a game crashes because it asked for a huge block of memory space, the log summary now tells you to turn on **Large memory reservations** (#60).\n- The summary no longer warns about a small JIT pool when the pool is bigger than it asked for.\n\nInstall over your current EmuPC; your games and settings stay. Please report what you find on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues).\n\nSHA-256: `a8ad579b32be5e5dd0bb70bfad4ba1034aa15c7c601e72cdd30e7bc7a7900abd`",
-          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.3/EmuPC-2.1.3.ipa",
-          "size": 184254322,
+          "version": "2.1.4",
+          "date": "2026-12-29T16:20:38Z",
+          "localizedDescription": "## EmuPC 2.1.4\n\nFixes for games that closed, froze or wouldn't download, and a first try at newer OpenGL games.\n\n### Fixes\n- **EmuPC closing about a second after you press Play** when the status bar changes. Confirmed fixed in Persona 3 Reload (#69).\n- **Balatro**: the blue screen is gone, confirmed by the person who reported it (#31).\n- **BioShock Remastered, Civilization VI and other 2K games** that stopped with \"required shared content install metadata\" should now download (#64).\n- **Hades II** should no longer get stuck behind an error window at the first boon. EmuPC now adds the line that fixes it by itself (#66).\n- **Project Zomboid** gets past its black screen with Newer OpenGL turned on, but it still crashes after the terms of service window (#28).\n- **Stardew Valley** uses Windows language tables, which should fix its start. It can still hang while loading a save; the fix for that comes in a later version (#25).\n- **A paused Steam update** now has its Resume button on the first page of Game details (#67).\n- Replay's log import no longer crashes, and a guest log limit above 4000 lines now works.\n\n### New, off by default\n- **Newer OpenGL (experimental)**: Game details › Compatibility. OpenGL 3.3 and later for 64-bit games (#38, #42). It is slow in some games and doesn't fix Teardown yet.\n- **`avail-phys-min-mb`**: tells a game more memory is free, for games that refuse to start because of it (#60).\n\nInstall over your current EmuPC; your games and settings stay. AltStore and SideStore users get it from the EmuPC source. If something doesn't work, please report it on the [Issues page](https://github.com/yabdelsa2862-lab/EmuPC/issues) with a log.\n\n**On a Mac?** Get [EmuSilicon](https://github.com/yabdelsa2862-lab/EmuSilicon), a separate app.\n\nSHA-256: `d7e7ef35f19fee692415217677a9ba61a03cda10c2cf4e988155282944bca384`",
+          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.4/EmuPC-2.1.4.ipa",
+          "size": 189383118,
           "minOSVersion": "17.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "io.github.emupc.EmuPC",
-      "title": "EmuPC 2.1.3 · 21 Dec 2026",
-      "identifier": "EmuPC-release-v2.1.3",
-      "caption": "EmuPC 2.1.3 is available.",
-      "date": "2026-12-21T22:14:05Z",
+      "title": "EmuPC 2.1.4 · 29 Dec 2026",
+      "identifier": "EmuPC-release-v2.1.4",
+      "caption": "EmuPC 2.1.4 is available.",
+      "date": "2026-12-29T16:20:38Z",
       "tintColor": "#AF52DE",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/EmuPC/images/news.webp",
       "notify": true,
-      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.3"
+      "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.4"
     }
   ]
 }

@@ -25,12 +25,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.2.9",
-          "buildVersion": "76",
-          "date": "2026-12-29T22:10:32Z",
-          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.9, build 76.\n\n- **File:** `ePhone-2.2.9-adhoc.ipa` (63,192,432 bytes)\n- **SHA-256:** `2afc135c1e2c3cc768dbd5226cb3f5547d0595650a861994c0ab7c058acfbe8b`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in 2.2.9\n\nVersion 2.2.9 updates the Sony and Meta tiles.\n\n- **Sony · Xperia UI 13.** The Sony tile no longer says \"Android\" anywhere: the tile, the setup screen and the Real systems entries now show only Xperia UI 13 (ARM64). The preset and steps are unchanged.\n- **Meta · Horizon OS guide.** Horizon OS still has no phone image, so the Meta tile still has no download. Its guide now also lists the two community phone projects found in a deeper search: **Metaport** (an unfinished compatibility layer that aims to run Horizon OS apps on an Android phone inside Cardboard, from your own Quest OTA and bought apps; no releases yet) and **RVR** (runs four supported Quest VR games on an ARM64 phone or BlueStacks and streams them to SteamVR; a game runtime, not Horizon OS). The PC builds Prism, EmuXR2 and OcuBox stay listed.\n- **Real systems.** The Real systems sheet for Meta lists Metaport and RVR, and the Sony sources no longer mention Android.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`164ad04`](https://github.com/ePhone-ios/ePhone/commit/164ad04b788e9feeeead98cca7325c683197b5c3) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/52623551496)).",
-          "downloadURL": "https://gh-proxy.com/https://github.com/ePhone-ios/ePhone/releases/download/v2.2.9-build.76/ePhone-2.2.9-adhoc.ipa",
-          "size": 63192432,
+          "version": "2.2.10",
+          "buildVersion": "77",
+          "date": "2026-12-30T16:48:37Z",
+          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.10, build 77.\n\n- **File:** `ePhone-2.2.10-adhoc.ipa` (63,332,640 bytes)\n- **SHA-256:** `0d2450bef9696ebcb78298659a27d20602f671a71fdd7e5cd43d816638313b32`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in 2.2.10\n\nVersion 2.2.10 gives ePhone and the docs a bigger app icon with no white space around it.\n\n- **App icon.** The icon now fills its whole square, edge to edge, with no white corners. The glowing phone is larger in the frame. iOS rounds the corners itself, so the icon matches the size of other apps on the Home Screen.\n- **Docs, README and app source.** The docs header, download card, favicon, README picture and AltStore/SideStore source use the same bigger icon. The rounded shape stays, with dark corners instead of white.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`3ea2c43`](https://github.com/ePhone-ios/ePhone/commit/3ea2c43638b6eabb09f2373fb273a6f55774e318) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/52789606192)).",
+          "downloadURL": "https://gh-proxy.com/https://github.com/ePhone-ios/ePhone/releases/download/v2.2.10-build.77/ePhone-2.2.10-adhoc.ipa",
+          "size": 63332640,
           "minOSVersion": "15.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.ephone.app",
-      "title": "ePhone 2.2.9 · 29 Dec 2026",
-      "identifier": "ePhone-release-v2.2.9-build.76",
-      "caption": "ePhone 2.2.9 is available.",
-      "date": "2026-12-29T22:10:32Z",
+      "title": "ePhone 2.2.10 · 30 Dec 2026",
+      "identifier": "ePhone-release-v2.2.10-build.77",
+      "caption": "ePhone 2.2.10 is available.",
+      "date": "2026-12-30T16:48:37Z",
       "tintColor": "#70C060",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/news.webp",
       "notify": true,
-      "url": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.9-build.76"
+      "url": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.10-build.77"
     }
   ]
 }

@@ -26,11 +26,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.0.3",
-          "date": "2026-12-27T13:09:17Z",
-          "localizedDescription": "## 简体中文\n\n- 移动端：大图「分享」改回单点直达，评论区可点头像进画师主页，订阅清单支持拖拽排序，清空历史增加确认。\n- 原生 macOS：新增快捷键导航、卡片右键菜单与 `⌘+点击` 新窗口、全窗口与锁屏自动加锁，以及离线翻译包一键下载。\n- 修复与优化：修复双端小说阅读器进度与注音显示、多 AI 服务商翻译隔离、桌面小组件屏蔽同步及多处交互细节。\n\n## English\n\n- iOS & iPadOS: Single-tap Share in the image viewer, tap comment avatars to open creator profiles, drag-to-reorder Subscription Lists, and history clear confirmation.\n- Native macOS: Added keyboard shortcuts, `⌘+Click` new windows & context menus, full-window/sleep App Lock, and one-click offline translation download.\n- Fixes & Polish: Improved multi-provider AI translation isolation, novel reader progress & ruby text rendering, widget mute sync, and overall stability.",
-          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.3/PixAP-iOS.ipa",
-          "size": 31751580,
+          "version": "3.0.4",
+          "date": "2026-12-30T15:14:11Z",
+          "localizedDescription": "## 简体中文\n\n- 桌面小组件支持长按单独切换来源（推荐 / 排行 / 关注），不同尺寸错开轮播，修复部分侧载无法载入与小号文字截断问题。\n- 偏好设置新增「桌面小组件」分区与「小组件隐藏文字」开关，优化刷新按钮样式。\n- 修复设置与引导页问号提示气泡对位与文字配色。\n\n## English\n\n- Widgets now support long-press per-widget sources (Recommended / Rankings / Following) with distinct rotation across sizes; fixed sideload loading and small-widget text truncation.\n- Added a Home Screen Widget section and \"Hide Widget Text\" toggle in Preferences, plus a cleaner refresh icon.\n- Fixed help tooltip arrow alignment and text color in Settings and onboarding.",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v3.0.4/PixAP-iOS.ipa",
+          "size": 31854532,
           "minOSVersion": "26.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.duke486.pixez.ipad",
-      "title": "PixAP 3.0.3 · 27 Dec 2026",
-      "identifier": "PixAP-release-v3.0.3",
-      "caption": "PixAP 3.0.3 is available.",
-      "date": "2026-12-27T13:09:17Z",
+      "title": "PixAP 3.0.4 · 30 Dec 2026",
+      "identifier": "PixAP-release-v3.0.4",
+      "caption": "PixAP 3.0.4 is available.",
+      "date": "2026-12-30T15:14:11Z",
       "tintColor": "#42A5F5",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.3"
+      "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.4"
     }
   ]
 }
