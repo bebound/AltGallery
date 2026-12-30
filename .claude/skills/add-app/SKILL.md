@@ -1,6 +1,6 @@
 ---
 name: add-app
-description: Add a new app to the AltGallery repo. Checks GitHub repository metadata `description` alongside README when deriving app copy, so named services and product identity are preserved. When the project already ships its own AltStore source (apps.json), extracts the fields it needs from that source to pre-fill config.toml; otherwise reads the bundle identifier and version metadata out of a release .ipa with tools/ipa_bundle_id.py, verifies AltGen's generated `version` and `buildVersion` independently against the IPA's `CFBundleShortVersionString` and `CFBundleVersion`, and uses `version_source = "ipa"` only when stable release metadata cannot derive the short version; selects an icon in this order: render a complete repo Icon Composer `.icon` bundle with tools/render_icon.py, use a suitable repo raster (default light `AppIcon.png` for `*.appiconset`), or extract from the release ipa with tools/ipa_icon.py (pausing for the user to choose if the default is ambiguous). Creates apps/<AppName>/, writes config.toml and news.toml, downloads icon + screenshots and converts both to WebP with tools/to_webp.py before rendering the news image, samples a tint color from the icon, renders images/news.webp, generates apps.json with altgen (local verification only), and adds ordered bilingual README entries with tools/manage_readme_entry.py. Both apps.json and all-apps.json are generated and committed by the CI workflow — never update or commit them locally. Use whenever the user wants to add a new app / a new IPA source to the gallery.
+description: Add a new app to the AltGallery repo. Checks GitHub repository metadata `description` alongside README when deriving app copy, so named services and product identity are preserved. When the project already ships its own AltStore source (apps.json), extracts the fields it needs from that source to pre-fill config.toml; otherwise reads the bundle identifier and version metadata out of a release .ipa with tools/ipa_bundle_id.py, verifies AltGen's generated `version` and `buildVersion` independently against the IPA's `CFBundleShortVersionString` and `CFBundleVersion`, and uses `version_source = "ipa"` only when stable tag, release-name, release-body, or filename metadata cannot derive the short version; selects an icon in this order: render a complete repo Icon Composer `.icon` bundle with tools/render_icon.py, use a suitable repo raster (default light `AppIcon.png` for `*.appiconset`), or extract from the release ipa with tools/ipa_icon.py (pausing for the user to choose if the default is ambiguous). Creates apps/<AppName>/, writes config.toml and news.toml, downloads icon + screenshots and converts both to WebP with tools/to_webp.py before rendering the news image, samples a tint color from the icon, renders images/news.webp, generates apps.json with altgen (local verification only), and adds ordered bilingual README entries with tools/manage_readme_entry.py. Both apps.json and all-apps.json are generated and committed by the CI workflow — never update or commit them locally. Use whenever the user wants to add a new app / a new IPA source to the gallery.
 ---
 
 # Adding a New App to AltGallery
@@ -149,9 +149,11 @@ change between apps.
         `version_pattern`, the tag is used and a leading `v` is removed when
         `strip_v_prefix = true`. With `version_pattern`, the regex is searched
         against raw tag text by default; `version_source` can instead select
-        the release **name** (`"release"`) or IPA asset **filename**
-        (`"filename"`). Group 1 (or the full match without a capture group)
-        becomes the version; no match falls back to the tag-derived value.
+        the release **name** (`"release"`), release **body** (`"release_body"`),
+        or IPA asset **filename** (`"filename"`). Group 1 (or the full match
+        without a capture group) becomes the version; no match falls back to the
+        tag-derived value. The release-body source searches the body as returned
+        by GitHub, including Markdown; match a distinctive label or phrase.
         In tag mode the regex sees the leading `v`, if present;
         `strip_v_prefix` affects only the fallback, not regex input or matches.
         When `version_pattern` is set, omit `strip_v_prefix` unless the intended
@@ -181,12 +183,16 @@ change between apps.
       Prefer a regex over stable release metadata before using IPA mode. If
       the default tag-derived version differs, first check whether a
       `version_pattern` over the raw tag can extract the IPA version. If the
-      tag does not carry it, check the release name or IPA filename and select
-      that source with a matching pattern. A regex miss falls back to the tag;
-      fix the pattern/source rather than treating a miss alone as a reason to
-      use IPA mode. Set `version_source = "ipa"` only when none of the stable
-      tag, release-name, or filename values can reliably derive the IPA's
-      `CFBundleShortVersionString` (for example, a rolling `nightly` release).
+      tag does not carry it, check the release name, release body, or IPA
+      filename and select that source with a matching pattern. For a labeled
+      body line such as `Version: v1.2` or `Version: v1.2.3`, a suitable pattern
+      is `(?im)^Version:\s*v?(\d+\.\d+(?:\.\d+)?)` with
+      `version_source = "release_body"`. A regex miss falls back to the tag; fix
+      the pattern/source rather than treating a miss alone as a reason to use IPA
+      mode. Set `version_source = "ipa"` only when none of the stable tag,
+      release-name, release-body, or filename values can reliably derive the
+      IPA's `CFBundleShortVersionString` (for example, a rolling `nightly`
+      release).
       This is the last resort because CI must download each IPA to read its
       version. Never fake a match by rewriting the tag or `strip_v_prefix`.
 
@@ -383,10 +389,15 @@ change between apps.
      ships exactly one ipa (e.g. `"EhPanda\\.ipa$"`) — the latest
      `downloadURL` from step 2 gives the exact name. The default
      `version_source` is `"tag"`; omit it unless the version needs to come
-     from a release name (`"release"`), asset filename (`"filename"`), or
-     IPA (`"ipa"`). `version_pattern` is optional: when used, it is matched
+     from a release name (`"release"`), release body (`"release_body"`),
+     asset filename (`"filename"`), or IPA (`"ipa"`). `version_pattern` is
+     optional: when used, it is matched
      against the raw selected text; capture group 1 (or the full match) is
-     the version, and a miss falls back to the tag-derived version.
+     the version, and a miss falls back to the tag-derived version. For
+     `release_body`, the selected text is the release description, including
+     Markdown; match a distinctive label or phrase. For example, a body line
+     `Version: v1.2` or `Version: v1.2.3` can use
+     `version_pattern = '(?im)^Version:\s*v?(\d+\.\d+(?:\.\d+)?)'`.
      `strip_v_prefix` affects only that fallback, so a tag regex must account
      for its raw leading `v` (for example `^v?`). When a pattern is present,
      omit `strip_v_prefix` unless that fallback should strip a leading `v`;
@@ -398,8 +409,9 @@ change between apps.
      optional minor is *not* wanted, a plain `1` is not a version here). A
      pattern like `^(\\d+\\.\\d+\\.\\d+)` silently drops every two-part
      release. Keep source-appropriate anchors/affixes (`^v?…` for raw tags,
-     `…-iOS\\.ipa$` for filenames, a trailing `$` when needed); leave a
-     release **name** in prose unanchored so the number matches wherever it sits.
+     `…-iOS\\.ipa$` for filenames, a trailing `$` when needed); anchor release-body patterns
+     to a label or phrase, and leave a release **name** in prose unanchored so the
+     number matches wherever it sits.
 
      Build extraction is independent: `build_version_pattern` is paired with
      `build_version_source`, which defaults to `"filename"` and can be set to
@@ -409,9 +421,9 @@ change between apps.
      "\\+(\\d+)$"` to extract build 175.
 
      Add `version_source = "ipa"` **only as a last resort**: first use
-     `version_pattern` with the tag, release name, or filename that actually
-     carries the version. Use IPA mode only when none can reliably derive the
-     IPA's `CFBundleShortVersionString`, with a one-line English comment
+     `version_pattern` with the tag, release name, release body, or filename
+     that actually carries the version. Use IPA mode only when none can reliably
+     derive the IPA's `CFBundleShortVersionString`, with a one-line English comment
      naming both values so nobody "fixes" it back:
 
      ```toml
@@ -601,8 +613,8 @@ change between apps.
       user supplied the screenshots or when there is only one candidate.
 
     - **`version_source = "ipa"` was set.** If step 2f/4 set
-      `version_source = "ipa"` because the configured tag/release/filename
-      version differs from the IPA's `CFBundleShortVersionString`, warn:
+      `version_source = "ipa"` because the configured tag/release-name/release-body/
+      filename version differs from the IPA's `CFBundleShortVersionString`, warn:
 
       ```
       ⚠️ Warning: <AppName> uses version_source = "ipa" (configured source gives
@@ -621,7 +633,7 @@ change between apps.
 - [ ] `[app] category` set to one of `developer`, `entertainment`, `games`, `lifestyle`, `other`, `photo-video`, `social`, `utilities`
 - [ ] `bundle_identifier` and `min_os_version` from the source or the ipa (`tools/ipa_bundle_id.py`) — no `com.example.*` placeholder
 - [ ] `versions[0].version` matches IPA `CFBundleShortVersionString`, and `versions[0].buildVersion` independently matches `CFBundleVersion` when build metadata exists; never append the build number to `version`
-- [ ] `version_source = "ipa"` is used only when stable tag/release/filename metadata cannot derive the IPA short version; build-number mismatches are fixed through their own `build_version_source` / `build_version_pattern`
+- [ ] `version_source = "ipa"` is used only when stable tag/release-name/release-body/filename metadata cannot derive the IPA short version; build-number mismatches are fixed through their own `build_version_source` / `build_version_pattern`
 - [ ] every version regex accepts both `1.2.3` and `1.2` — the patch group is optional, `(\\d+\\.\\d+(?:\\.\\d+)?)`, never a hard `\\d+\\.\\d+\\.\\d+`
 - [ ] ipa deleted afterwards
 - [ ] `apps/<AppName>/{config.toml, news.toml, icon.<ext>, images/*}` all present

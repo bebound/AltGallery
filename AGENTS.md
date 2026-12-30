@@ -83,7 +83,7 @@ config.toml).
 AltGen version parsing lives in `[versions]` TOML settings; these settings are
 not CLI flags in `uvx altgen --help`. Check the current upstream README before
 changing them: https://github.com/bebound/AltGen. `version_source` defaults to
-`"tag"` and accepts `tag`, `release`, `filename`, or `ipa`. Without
+`"tag"` and accepts `tag`, `release`, `release_body`, `filename`, or `ipa`. Without
 `version_pattern`, AltGen uses the tag with `strip_v_prefix` applied. With a
 pattern, it searches the selected raw text (the tag still includes its leading
 `v`); group 1, or the full match when there is no capture group, becomes the
@@ -91,7 +91,17 @@ version. A non-match falls back to the tag-derived version. `strip_v_prefix`
 affects only that fallback, not regex input or a regex match. When
 `version_pattern` is configured, omit `strip_v_prefix` unless the intended
 non-match fallback should remove a leading `v`; the flag does not improve or
-modify a successful pattern match. `ipa` reads `CFBundleShortVersionString` from
+modify a successful pattern match. `release_body` searches the release body,
+including Markdown. For a body line such as `Version: v1.2.3`, target that label
+with a pattern that also accepts two-part versions:
+
+```toml
+[versions]
+version_pattern = '(?im)^Version:\s*v?(\d+\.\d+(?:\.\d+)?)'
+version_source = "release_body"
+```
+
+`ipa` reads `CFBundleShortVersionString` from
 the main app's `Info.plist` (falling back to `CFBundleVersion`), ignores
 `version_pattern`, and falls back to the tag-derived version if the IPA cannot
 be read.
@@ -112,11 +122,11 @@ When the build is encoded in a tag, select `build_version_source = "tag"` and
 extract it with its own pattern (e.g. `\\+(\\d+)$` for `v5.6.4+175`).
 
 Prefer stable release metadata over IPA parsing: start with the default
-tag-derived version, then use `version_pattern` against the tag, release name,
+tag-derived version, then use `version_pattern` against the tag, release name, release body,
 or asset filename (selecting the corresponding `version_source`) when that is
 where the actual version is encoded. Use `version_source = "ipa"` only when
 none of those sources can reliably derive the version reported by the IPA,
-such as rolling releases with no version in their tag, name, or filename.
+such as rolling releases with no version in their tag, name, body, or filename.
 
 **Rule: after ANY `config.toml` change, regenerate — never leave the two out
 of sync, and never hand-edit `apps.json`.**
