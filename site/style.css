@@ -1056,6 +1056,44 @@
   }
   .m-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .m-actions .btn { min-height: 38px; padding: 8px 17px; font-size: 13.5px; }
+  .install-options-trigger svg { flex: 0 0 auto; }
+  .install-options-menu {
+    position: fixed;
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: min(22rem, calc(100vw - 2rem));
+    max-block-size: min(70vh, 32rem);
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 8px;
+    background: var(--surface);
+    color: var(--fg);
+    box-shadow: 0 14px 36px color-mix(in srgb, var(--fg) 18%, transparent);
+  }
+  .install-options-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .install-options-menu .btn { inline-size: 100%; justify-content: flex-start; border-radius: 10px; }
+  @supports (position-area: block-end) {
+    .install-options-trigger { anchor-name: --install-options-trigger; }
+    .install-options-menu {
+      position-anchor: --install-options-trigger;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      inset: auto;
+      margin: 8px 0 0;
+    }
+  }
+  @supports not (position-area: block-end) {
+    .install-options-menu {
+      inset: auto 0 0;
+      inline-size: auto;
+      max-inline-size: none;
+      max-block-size: min(50dvh, 24rem);
+      margin: 0;
+      border-radius: 16px 16px 0 0;
+      padding: 16px max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    }
+  }
   .m-section { margin-top: clamp(22px, 3.4vw, 30px); }
   .m-section > h3 {
     margin: 0 0 9px;

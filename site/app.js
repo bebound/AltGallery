@@ -94,6 +94,9 @@
       "card.notes": "Release notes",
       "card.github": "GitHub",
       "card.download": "Download IPA",
+      "card.installOptions": "Install with…",
+      "card.installSideStore": "Install with SideStore",
+      "card.installLiveContainer": "Install with LiveContainer",
       "modal.close": "Close",
       "footer.note": "Catalog generated from GitHub Releases with AltGen; sources refresh every 6 hours.",
       "footer.request": "Request an app"
@@ -155,6 +158,9 @@
       "card.notes": "发布说明",
       "card.github": "GitHub",
       "card.download": "下载 IPA",
+      "card.installOptions": "选择安装方式",
+      "card.installSideStore": "用 SideStore 安装",
+      "card.installLiveContainer": "用 LiveContainer 安装",
       "modal.close": "关闭",
       "footer.note": "目录由 AltGen 从 GitHub Releases 生成，每 6 小时更新一次。",
       "footer.request": "请求添加 App"
@@ -226,6 +232,11 @@
   const PLUS_ICON = ["M8 3.4v9.2", "M3.4 8h9.2"];
   const CHEV_RIGHT = ["M6.4 3.6 10.8 8l-4.4 4.4"];
   const CHEV_LEFT = ["M9.6 3.6 5.2 8l4.4 4.4"];
+  const CHEV_DOWN = ["M3.6 5.2 8 9.6l4.4-4.4"];
+  const INSTALL_CLIENTS = [
+    { scheme: "sidestore", label: "card.installSideStore", event: "Install with SideStore" },
+    { scheme: "livecontainer", label: "card.installLiveContainer", event: "Install with LiveContainer" }
+  ];
 
   function proxyPrefix() {
     return (data && data.proxyPrefix) || DEFAULT_PROXY_PREFIX;
@@ -362,6 +373,17 @@
 
   function addSourceLink(url) {
     return "https://altdirect.app/?url=" + encodeURIComponent(url);
+  }
+
+  function clientInstallURL(scheme, url) {
+    if (!url) return "";
+    try {
+      const download = new URL(proxyURL(url));
+      if (download.protocol !== "https:") return "";
+      return scheme + "://install?url=" + encodeURIComponent(download.href);
+    } catch (error) {
+      return "";
+    }
   }
 
   // Mirror subscription points at the prepared *-proxy.json files, whose
@@ -1330,6 +1352,36 @@
         h("span", { text: t("card.add") })
       )
     );
+    const installLinks = [];
+    for (const target of INSTALL_CLIENTS) {
+      const href = clientInstallURL(target.scheme, app.download);
+      if (!href) continue;
+      installLinks.push(h("a", {
+        class: "btn btn-ghost",
+        href,
+        "data-umami-event": target.event,
+        "data-umami-event-app": app.name,
+        "data-umami-event-category": app.category || "",
+        "data-umami-event-mode": state.mirror ? "mirror" : "direct",
+        text: t(target.label)
+      }));
+    }
+    if (installLinks.length) {
+      const installMenuID = "install-options-menu";
+      actions.append(
+        h("button", {
+          type: "button",
+          class: "btn btn-ghost install-options-trigger",
+          popovertarget: installMenuID
+        },
+          h("span", { text: t("card.installOptions") }),
+          svgIcon(CHEV_DOWN, 12)
+        ),
+        h("div", { id: installMenuID, popover: "auto", class: "install-options-menu" },
+          h("ul", { class: "install-options-list" }, ...installLinks.map((link) => h("li", null, link)))
+        )
+      );
+    }
     if (app.repo) {
       actions.append(h("a", { class: "btn btn-ghost", href: app.repo, target: "_blank", rel: "noopener", "data-umami-event": "View on GitHub", "data-umami-event-app": app.name, "data-umami-event-category": app.category || "", text: t("card.github") }));
     }
