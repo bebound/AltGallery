@@ -333,12 +333,18 @@ a changed icon with the hash as a query parameter so the CDN sees a new cache
 key. Other displayed images mirror the repository layout (with a `.webp`
 extension where re-encoded) and rely on the host's revalidation behavior.
 
-`tools/build_site.py` is a **preview tool, not a verification step**: adding or
-updating an app never requires running it (or `tools/make_proxy.py`) locally.
-Both Pages workflows rebuild from the committed sources after the update
-workflow finishes, so any mistake in `site/i18n/zh.json` — a key that matches
-no bundle identifier, say — surfaces there, not in a local run. Build locally
-only when you actually want to look at the page.
+`tools/build_site.py` is a **local preview builder, not an app-source
+verification step**: adding or updating an app never requires running it (or
+`tools/make_proxy.py`) locally. Both Pages workflows rebuild from the committed
+sources after the update workflow finishes; a local build does not publish the
+site.
+
+**After any change to site source files** (`site/index.html`, `site/style.css`,
+`site/app.js`, `site/i18n/*.json`, or `tools/build_site.py`), run
+`uv run tools/build_site.py` from the repository root before finishing. Check
+the generated `_site/` output for the expected change and report build warnings.
+The build writes only the ignored local preview; deployment remains the Pages
+workflows' responsibility.
 
 ## Generating News Images
 
