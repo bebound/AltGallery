@@ -33,7 +33,7 @@ min_os_version = "26.0"
 
 [versions]
 include_prereleases = false
-version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
 # asset_pattern is a regex (not glob): match the versioned unsigned ipa
 asset_pattern = "Swift-C001APK-v\\d+\\.\\d+(?:\\.\\d+)?-unsigned\\.ipa$"
 
