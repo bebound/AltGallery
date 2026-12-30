@@ -34,7 +34,7 @@ include_prereleases = true
 version_pattern = '(?im)^Version:\s*`([^`]+)`'
 version_source = "release_body"
 # asset_pattern is a regex (not glob): releases that ship an ipa name it SideStore.ipa
-asset_pattern = "SideStore\\.ipa$"
+asset_pattern = 'SideStore\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

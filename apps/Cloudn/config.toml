@@ -32,7 +32,7 @@ min_os_version = "17.0"
 strip_v_prefix = true
 include_prereleases = false
 # Each release ships exactly one ipa, named Cloudn-v<version>.ipa.
-asset_pattern = "Cloudn-v.*\\.ipa$"
+asset_pattern = 'Cloudn-v.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

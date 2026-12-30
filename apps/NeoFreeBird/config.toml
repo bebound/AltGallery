@@ -35,11 +35,11 @@ min_os_version = "15.0"
 include_prereleases = false
 # asset_pattern is a regex (not glob): match only the Twitter-branded
 # sideloaded ipa requested for this source, not the X or TrollStore builds.
-asset_pattern = "NeoFreeBird-sideloaded-Twitter_.*\\.ipa$"
+asset_pattern = 'NeoFreeBird-sideloaded-Twitter_.*\.ipa$'
 # Take the Twitter app version from the asset filename: the release tag
 # (v7.4.0) is the NeoFreeBird tweak version, while the ipa filename carries
 # the Twitter app version (12.46.1) that matches Info.plist.
-version_pattern = "_(\\d+\\.\\d+(?:\\.\\d+)?)\\.ipa$"
+version_pattern = '_(\d+\.\d+(?:\.\d+)?)\.ipa$'
 version_source = "filename"
 
 [news]

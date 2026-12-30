@@ -28,8 +28,8 @@ min_os_version = "16.0"
 
 [versions]
 include_prereleases = false
-version_pattern = "^ipa-v(\\d+\\.\\d+(?:\\.\\d+)?)"
-asset_pattern = "polaris-v.*-unsigned\\.ipa$"
+version_pattern = '^ipa-v(\d+\.\d+(?:\.\d+)?)'
+asset_pattern = 'polaris-v.*-unsigned\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

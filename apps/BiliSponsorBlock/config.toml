@@ -36,14 +36,14 @@ min_os_version = "15.0"
 include_prereleases = false
 # asset_pattern is a regex (not glob): each iOS release ships one ipa, named
 # bili-<host version>-BiliSponsorBlock.V<plugin version>.ipa.
-asset_pattern = ".*\\.ipa$"
+asset_pattern = '.*\.ipa$'
 # The tag is the plugin's own version (v2.0.0), but the ipa is a repack of the
 # official Bilibili client and keeps its Info.plist, so the installed app
 # reports Bilibili's version (9.10.0). AltStore/SideStore compare the source
 # version against that installed version, so 2.0.0 would read as older than
 # what is installed and updates would never be offered. Take the host version
 # from the asset filename instead — the tag-derived one is overridden.
-version_pattern = "bili-([0-9.]+)-BiliSponsorBlock"
+version_pattern = 'bili-([0-9.]+)-BiliSponsorBlock'
 version_source = "filename"
 
 [news]

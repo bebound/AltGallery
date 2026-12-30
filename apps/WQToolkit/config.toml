@@ -34,7 +34,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): each release ships one ipa,
 # WQToolkit-unsigned.ipa (unsigned, re-sign with your own identity).
-asset_pattern = "WQToolkit-unsigned\\.ipa$"
+asset_pattern = 'WQToolkit-unsigned\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

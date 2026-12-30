@@ -36,7 +36,7 @@ strip_v_prefix = true
 include_prereleases = true
 # asset_pattern is a regex (not glob): every release ships a single Swipt.ipa
 # next to Swipt-iOS.dSYMs.zip.
-asset_pattern = "Swipt\\.ipa$"
+asset_pattern = 'Swipt\.ipa$'
 # Read the version from the ipa's Info.plist: the release tag is "nightly"
 # while the ipa inside it reports 0.1.0 (build 76).
 version_source = "ipa"

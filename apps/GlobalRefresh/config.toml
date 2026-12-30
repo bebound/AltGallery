@@ -33,7 +33,7 @@ min_os_version = "15.0"
 strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): release assets are GlobalRefresh_<version>_<build>_unsigned.ipa
-asset_pattern = "GlobalRefresh_.*\\.ipa$"
+asset_pattern = 'GlobalRefresh_.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

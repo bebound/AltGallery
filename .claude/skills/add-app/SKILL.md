@@ -166,9 +166,9 @@ change between apps.
         with `build_version_source`, which defaults to `"filename"` and can
         select `"tag"` or `"release"`. No pattern or no match omits
         `buildVersion`. For a tag `v5.6.4+175`, use
-        `version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"` to derive
+        `version_pattern = '^v?(\d+\.\d+(?:\.\d+)?)'` to derive
         `version = "5.6.4"`, and `build_version_source = "tag"` with
-        `build_version_pattern = "\\+(\\d+)$"` to derive
+        `build_version_pattern = '\+(\d+)$'` to derive
         `buildVersion = "175"`. Never combine these as `version = "5.6.4+175"`.
       - **Compare both fields separately against the IPA:** its JSON `.version`
         is `CFBundleShortVersionString` and `.build` is `CFBundleVersion`.
@@ -383,10 +383,12 @@ change between apps.
      or, when the source has none, the icon sample (step 5);
      `[source] tint_color` normally mirrors it, and diverges only for a
      project with a distinct secondary brand color
-   - `[versions]` matching rules: ⚠️ **`asset_pattern` is a regex, not a
-     glob** — to match any ipa use `".*\\.ipa$"`; `"*.ipa"` fails with
+   - `[versions]` matching rules: ⚠️ all regex-valued fields — `asset_pattern`,
+     `version_pattern`, and `build_version_pattern` — use single-quoted TOML
+     literal strings, where backslashes are literal. `asset_pattern` is a regex,
+     not a glob: to match any ipa use `'.*\.ipa$'`; `*.ipa` fails with
      `invalid regex`. Narrow it to a specific filename when each release
-     ships exactly one ipa (e.g. `"EhPanda\\.ipa$"`) — the latest
+     ships exactly one ipa (e.g. `'EhPanda\.ipa$'`) — the latest
      `downloadURL` from step 2 gives the exact name. The default
      `version_source` is `"tag"`; omit it unless the version needs to come
      from a release name (`"release"`), release body (`"release_body"`),
@@ -405,11 +407,11 @@ change between apps.
 
      ⚠️ **A version regex must accept both `1.2.3` and `1.2`** — releases do
      not all carry a patch number, so write the patch part optional:
-     `(\\d+\\.\\d+(?:\\.\\d+)?)` (`(?:\\.\\d+)?` is the patch group; an
+     `(\d+\.\d+(?:\.\d+)?)` (`(?:\.\d+)?` is the patch group; an
      optional minor is *not* wanted, a plain `1` is not a version here). A
-     pattern like `^(\\d+\\.\\d+\\.\\d+)` silently drops every two-part
+     pattern like `^(\d+\.\d+\.\d+)` silently drops every two-part
      release. Keep source-appropriate anchors/affixes (`^v?…` for raw tags,
-     `…-iOS\\.ipa$` for filenames, a trailing `$` when needed); anchor release-body patterns
+     `…-iOS\.ipa$` for filenames, a trailing `$` when needed); anchor release-body patterns
      to a label or phrase, and leave a release **name** in prose unanchored so the
      number matches wherever it sits.
 
@@ -417,8 +419,7 @@ change between apps.
      `build_version_source`, which defaults to `"filename"` and can be set to
      `"tag"` or `"release"`; no match omits `buildVersion`. For example, when
      a tag is `v5.6.4+175` and the IPA filename is just `Hackers.ipa`, use
-     `build_version_source = "tag"` and `build_version_pattern =
-     "\\+(\\d+)$"` to extract build 175.
+     `build_version_source = "tag"` and `build_version_pattern = '\+(\d+)$'` to extract build 175.
 
      Add `version_source = "ipa"` **only as a last resort**: first use
      `version_pattern` with the tag, release name, release body, or filename
@@ -634,7 +635,7 @@ change between apps.
 - [ ] `bundle_identifier` and `min_os_version` from the source or the ipa (`tools/ipa_bundle_id.py`) — no `com.example.*` placeholder
 - [ ] `versions[0].version` matches IPA `CFBundleShortVersionString`, and `versions[0].buildVersion` independently matches `CFBundleVersion` when build metadata exists; never append the build number to `version`
 - [ ] `version_source = "ipa"` is used only when stable tag/release-name/release-body/filename metadata cannot derive the IPA short version; build-number mismatches are fixed through their own `build_version_source` / `build_version_pattern`
-- [ ] every version regex accepts both `1.2.3` and `1.2` — the patch group is optional, `(\\d+\\.\\d+(?:\\.\\d+)?)`, never a hard `\\d+\\.\\d+\\.\\d+`
+- [ ] every version regex accepts both `1.2.3` and `1.2` — the patch group is optional, `(\d+\.\d+(?:\.\d+)?)`, never a hard `\d+\.\d+\.\d+`
 - [ ] ipa deleted afterwards
 - [ ] `apps/<AppName>/{config.toml, news.toml, icon.<ext>, images/*}` all present
 - [ ] icon and screenshots converted to WebP (step 3b) **before** rendering news; every `icon_url`, README `src` and `[app] screenshots` entry names the `.webp` file

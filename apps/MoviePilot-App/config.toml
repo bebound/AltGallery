@@ -34,7 +34,7 @@ min_os_version = "17.0"
 strip_v_prefix = true
 include_prereleases = false
 # Every release ships exactly one ipa: MoviePilot-<version>-unsigned.ipa
-asset_pattern = "MoviePilot-.*unsigned\\.ipa$"
+asset_pattern = 'MoviePilot-.*unsigned\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

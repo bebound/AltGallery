@@ -30,10 +30,10 @@ min_os_version = "16.0"
 
 [versions]
 include_prereleases = false
-version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = '^(\d+\.\d+(?:\.\d+)?)'
 # asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
 # Matches the Antunes versioned IPA release assets.
-asset_pattern = "Antunes-.*\\.ipa$"
+asset_pattern = 'Antunes-.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

@@ -29,11 +29,11 @@ min_os_version = "15.0"
 
 [versions]
 include_prereleases = false
-version_pattern = "(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = '(\d+\.\d+(?:\.\d+)?)'
 # asset_pattern is a regex rather than a glob; this selects the unsigned iOS IPA.
 # Match the unsigned iOS IPA, not the other platform release packages.
-asset_pattern = "^BiliSail-.*-ios-arm64-unsigned\\.ipa$"
-build_version_pattern = "\\+(\\d+)-ios-arm64-unsigned\\.ipa$"
+asset_pattern = '^BiliSail-.*-ios-arm64-unsigned\.ipa$'
+build_version_pattern = '\+(\d+)-ios-arm64-unsigned\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

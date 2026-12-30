@@ -34,7 +34,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
 # Compatible with both naming schemes: doer-unsigned.ipa and dexoflux-unsigned.ipa
-asset_pattern = ".*\\.ipa$"
+asset_pattern = '.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

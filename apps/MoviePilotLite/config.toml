@@ -34,11 +34,11 @@ include_prereleases = false
 # Three historical ipa naming schemes: ios-v<version>-<date>.ipa (recent),
 # app-unsigned.ipa (older v<version>-ios-<date> tags). The transitional
 # release-v1.0.8 also ships a bare v1.0.8-<date>.ipa which we exclude.
-asset_pattern = "(ios-.*|app-unsigned)\\.ipa$"
+asset_pattern = '(ios-.*|app-unsigned)\.ipa$'
 # Tags are like release-v1.2.3-2026-08-21; extract the clean semver (1.2.3)
 # from the release name (v1.2.3-2026-08-21).
 version_source = "release"
-version_pattern = "v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = 'v?(\d+\.\d+(?:\.\d+)?)'
 
 [news]
 title_template = "{name} {version} · {date}"

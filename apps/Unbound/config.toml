@@ -37,7 +37,7 @@ include_prereleases = false
 # not match the ipa's version (355.0_1.13.1).
 version_source = "ipa"
 # Each stable release ships a single Unbound.ipa (alongside .deb/.zip assets).
-asset_pattern = "^Unbound\\.ipa$"
+asset_pattern = '^Unbound\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

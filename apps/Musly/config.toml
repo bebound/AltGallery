@@ -33,7 +33,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): each release has exactly one ipa (musly-ios.ipa).
 # The Android build is .apk and desktop builds are .zip/.tar.gz; neither is matched.
-asset_pattern = "musly-ios\\.ipa$"
+asset_pattern = 'musly-ios\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

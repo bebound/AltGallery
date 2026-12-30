@@ -26,10 +26,10 @@ min_os_version = "16.0"
 
 [versions]
 include_prereleases = false
-version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = '^(\d+\.\d+(?:\.\d+)?)'
 # asset_pattern is a regex (not glob): match the versioned iReloc ipa assets.
 # Match versioned iReloc release ipa assets.
-asset_pattern = "iReloc-v.*\\.ipa$"
+asset_pattern = 'iReloc-v.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

@@ -43,12 +43,12 @@ include_prereleases = false
 # it matches wherever the number sits in the release name, and the patch part
 # is optional so a short "0.9" style version is accepted too. No match falls
 # back to the tag.
-version_pattern = "(\\d+\\.\\d+(?:\\.\\d+)?)"
-asset_pattern = ".*\\.ipa$"
+version_pattern = '(\d+\.\d+(?:\.\d+)?)'
+asset_pattern = '.*\.ipa$'
 # Assets are named RewindBox-Build530.ipa; that number is the IPA's real
 # CFBundleVersion and the project's way of telling hotfixes apart — expose it
 # as buildVersion so AltStore can compare builds.
-build_version_pattern = "-Build(\\d+)\\.ipa$"
+build_version_pattern = '-Build(\d+)\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

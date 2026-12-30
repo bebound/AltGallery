@@ -33,7 +33,7 @@ strip_v_prefix = true
 include_prereleases = true
 # asset_pattern is a regex (not glob): each release ships exactly one
 # Non-Jailbroken.ipa, match only that asset.
-asset_pattern = "Non-Jailbroken\\.ipa$"
+asset_pattern = 'Non-Jailbroken\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

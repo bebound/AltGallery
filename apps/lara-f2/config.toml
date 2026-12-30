@@ -29,9 +29,9 @@ min_os_version = "16.0"
 
 [versions]
 include_prereleases = false
-version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = '^v?(\d+\.\d+(?:\.\d+)?)'
 # asset_pattern is a regex (not glob).
-asset_pattern = "lara-f2\\.ipa$"
+asset_pattern = 'lara-f2\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

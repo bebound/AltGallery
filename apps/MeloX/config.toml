@@ -34,7 +34,7 @@ min_os_version = "26.0"
 strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): match the unsigned iOS ipa, not the macOS dmg releases
-asset_pattern = "MeloX-iOS-unsigned\\.ipa$"
+asset_pattern = 'MeloX-iOS-unsigned\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

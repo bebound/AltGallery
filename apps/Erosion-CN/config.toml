@@ -34,7 +34,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): each release ships one ipa,
 # Erosion_v<version>_<language>.ipa (zh-Hans on older releases, Bilingual since v0.9.0).
-asset_pattern = "Erosion_.*\\.ipa$"
+asset_pattern = 'Erosion_.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

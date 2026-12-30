@@ -30,10 +30,10 @@ min_os_version = "26.0"
 [versions]
 include_prereleases = false
 # Each release ships one IPA; asset_pattern is a regex, not a glob.
-asset_pattern = "^Hackers\\.ipa$"
-version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+asset_pattern = '^Hackers\.ipa$'
+version_pattern = '^v?(\d+\.\d+(?:\.\d+)?)'
 build_version_source = "tag"
-build_version_pattern = "\\+(\\d+)$"
+build_version_pattern = '\+(\d+)$'
 
 [news]
 title_template = "{name} {version} · {date}"

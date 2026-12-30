@@ -35,7 +35,7 @@ include_prereleases = false
 version_pattern = '(?i)^Shirox\s+(\d+\.\d+(?:\.\d+)?)'
 version_source = "release"
 # Each release ships a single ipa: Shirox.ipa
-asset_pattern = "Shirox\\.ipa$"
+asset_pattern = 'Shirox\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

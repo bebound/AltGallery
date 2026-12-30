@@ -34,7 +34,7 @@ include_prereleases = false
 # asset_pattern is a regex (not glob): each release ships exactly one signed
 # ipa named DLiPA_v<version>.ipa. Tags are v-prefixed (v1.4) or bare (1.0.0),
 # both valid once the v is stripped, so no version_pattern is needed.
-asset_pattern = "^DLiPA_v.*\\.ipa$"
+asset_pattern = '^DLiPA_v.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

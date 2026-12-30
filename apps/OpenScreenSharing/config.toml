@@ -31,7 +31,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): stay off the .pkg and dSYM assets.
 # Every release ships the iOS build as OpenScreenSharing.ipa.
-asset_pattern = "OpenScreenSharing\\.ipa$"
+asset_pattern = 'OpenScreenSharing\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

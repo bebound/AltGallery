@@ -31,10 +31,10 @@ min_os_version = "13.0"
 
 [versions]
 include_prereleases = false
-version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = '^v?(\d+\.\d+(?:\.\d+)?)'
 # asset_pattern is a regex (not glob): select this app's iOS IPA.
 # Match the iOS unsigned IPA; Android builds are also attached to releases.
-asset_pattern = "^pikapika-.*-ios_nosign-flutter_.*\\.ipa$"
+asset_pattern = '^pikapika-.*-ios_nosign-flutter_.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

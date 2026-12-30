@@ -38,7 +38,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): each release ships one ipa plus a
 # .ipa.sha256 checksum, which this pattern's end anchor excludes.
-asset_pattern = "Madeira-.*\\.ipa$"
+asset_pattern = 'Madeira-.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

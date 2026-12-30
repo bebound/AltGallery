@@ -32,9 +32,9 @@ min_os_version = "16.0"
 
 [versions]
 include_prereleases = false
-version_pattern = "^release-(\\d+\\.\\d+(?:\\.\\d+)?)$"
+version_pattern = '^release-(\d+\.\d+(?:\.\d+)?)$'
 # asset_pattern is a regex (not glob): match the qBitControl IPA release asset.
-asset_pattern = "^qBitControl\\.ipa$"
+asset_pattern = '^qBitControl\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

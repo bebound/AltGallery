@@ -33,7 +33,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): every release ships exactly one unsigned
 # ipa named RoamControl-<version>-build<build>.ipa (e.g. RoamControl-0.9.3-build63.ipa).
-asset_pattern = "^RoamControl-.*\\.ipa$"
+asset_pattern = '^RoamControl-.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

@@ -35,7 +35,7 @@ include_prereleases = false
 version_source = "ipa"
 # asset_pattern is a regex (not glob): every release ships exactly one
 # unsigned ios ipa named Asspp.ipa (Asspp.zip is the macOS build).
-asset_pattern = "^Asspp\\.ipa$"
+asset_pattern = '^Asspp\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

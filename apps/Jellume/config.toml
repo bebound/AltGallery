@@ -33,9 +33,9 @@ min_os_version = "15.0"
 include_prereleases = false
 # Releases are titled "Jellume <version>"; read the version from that title.
 version_source = "release"
-version_pattern = "^Jellume (\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = '^Jellume (\d+\.\d+(?:\.\d+)?)'
 # Select the iOS unsigned IPA, not the Android APKs.
-asset_pattern = "^Jellume-.*-ios-unsigned\\.ipa$"
+asset_pattern = '^Jellume-.*-ios-unsigned\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

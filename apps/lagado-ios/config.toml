@@ -30,11 +30,11 @@ min_os_version = "15.0"
 
 [versions]
 include_prereleases = false
-version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = '^v?(\d+\.\d+(?:\.\d+)?)'
 # asset_pattern is a regex (not glob): legado-ios-.*\.ipa$ matches release IPA assets
 # build_version_pattern captures the independent build number from the IPA filename.
-asset_pattern = "legado-ios-.*\\.ipa$"
-build_version_pattern = "build(\\d+)"
+asset_pattern = 'legado-ios-.*\.ipa$'
+build_version_pattern = 'build(\d+)'
 
 [news]
 title_template = "{name} {version} · {date}"

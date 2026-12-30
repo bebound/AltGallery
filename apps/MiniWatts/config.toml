@@ -37,7 +37,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): each release ships exactly one ipa,
 # MiniWatts-unsigned.ipa (the signed variant is built locally, never released).
-asset_pattern = "MiniWatts-unsigned\\.ipa$"
+asset_pattern = 'MiniWatts-unsigned\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

@@ -30,7 +30,7 @@ min_os_version = "17.0"
 strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): each release ships Atlas.ipa and Atlas.apk
-asset_pattern = "Atlas\\.ipa$"
+asset_pattern = 'Atlas\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

@@ -32,7 +32,7 @@ min_os_version = "18.0"
 strip_v_prefix = true
 include_prereleases = false
 # Each release contains a single ipa: Fathom.ipa
-asset_pattern = "Fathom\\.ipa$"
+asset_pattern = 'Fathom\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

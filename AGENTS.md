@@ -82,7 +82,12 @@ config.toml).
 
 AltGen version parsing lives in `[versions]` TOML settings; these settings are
 not CLI flags in `uvx altgen --help`. Check the current upstream README before
-changing them: https://github.com/bebound/AltGen. `version_source` defaults to
+changing them: https://github.com/bebound/AltGen. Regex-valued fields in
+`config.toml` (`asset_pattern`, `version_pattern`, and
+`build_version_pattern`) must use single-quoted TOML literal strings, such as
+`asset_pattern = '.*\.ipa$'` or `version_pattern = '^v?(\d+\.\d+(?:\.\d+)?)'`.
+Backslashes are literal inside single quotes; TOML double-quoted strings treat
+them as escapes and require doubled backslashes. `version_source` defaults to
 `"tag"` and accepts `tag`, `release`, `release_body`, `filename`, or `ipa`. Without
 `version_pattern`, AltGen uses the tag with `strip_v_prefix` applied. With a
 pattern, it searches the selected raw text (the tag still includes its leading
@@ -119,7 +124,7 @@ Build-number extraction is independent: `build_version_pattern` is paired
 with `build_version_source`, which defaults to `filename` and also accepts
 `tag` or `release`. No pattern or no match means `buildVersion` is omitted.
 When the build is encoded in a tag, select `build_version_source = "tag"` and
-extract it with its own pattern (e.g. `\\+(\\d+)$` for `v5.6.4+175`).
+extract it with its own pattern (e.g. `\+(\d+)$` for `v5.6.4+175`).
 
 Prefer stable release metadata over IPA parsing: start with the default
 tag-derived version, then use `version_pattern` against the tag, release name, release body,

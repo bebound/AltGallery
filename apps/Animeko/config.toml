@@ -33,7 +33,7 @@ min_os_version = "14.0"
 strip_v_prefix = true
 include_prereleases = false
 # Each release ships a single iOS ipa (e.g. ani-6.0.0.ipa)
-asset_pattern = ".*\\.ipa$"
+asset_pattern = '.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

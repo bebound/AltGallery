@@ -34,7 +34,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): each release also ships arm32/arm64
 # Android apks, so pin the ipa explicitly.
-asset_pattern = "-ios-unsigned\\.ipa$"
+asset_pattern = '-ios-unsigned\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

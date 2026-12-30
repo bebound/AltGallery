@@ -31,10 +31,10 @@ min_os_version = "16.4"
 
 [versions]
 include_prereleases = false
-version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = '^(\d+\.\d+(?:\.\d+)?)'
 # asset_pattern is a regex (not glob): APP_.*\.ipa$ matches release ipas
 # Release assets use the APP_<version>.ipa naming pattern
-asset_pattern = "APP_.*\\.ipa$"
+asset_pattern = 'APP_.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

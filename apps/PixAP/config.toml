@@ -34,9 +34,9 @@ min_os_version = "26.0"
 
 [versions]
 include_prereleases = false
-version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = '^v?(\d+\.\d+(?:\.\d+)?)'
 # asset_pattern is a regex (not glob): match the single iOS ipa asset
-asset_pattern = "PixAP-iOS\\.ipa$"
+asset_pattern = 'PixAP-iOS\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

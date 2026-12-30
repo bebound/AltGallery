@@ -33,7 +33,7 @@ strip_v_prefix = false
 include_prereleases = false
 # asset_pattern is a regex (not glob): the release ships OpenParsec.ipa plus
 # an identical OpenParsec.tipa; anchor on the exact filename to skip the tipa.
-asset_pattern = "^OpenParsec\\.ipa$"
+asset_pattern = '^OpenParsec\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

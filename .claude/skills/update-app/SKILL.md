@@ -187,15 +187,18 @@ which app was meant.
 
    ⚠️ **Release naming often differs in the new repo.** Check the latest
    release's asset names and re-derive `[versions]`:
-   - `asset_pattern` is a **regex**, not a glob — the exact new ipa filename
-     (e.g. `"^NewName\\.ipa$"`) or `".*\\.ipa$"` for any ipa;
+   - All regex-valued config fields (`asset_pattern`, `version_pattern`, and
+     `build_version_pattern`) use single-quoted TOML literal strings;
+     backslashes are literal there. `asset_pattern` is a **regex**, not a glob —
+     the exact new ipa filename
+     (e.g. `'^NewName\.ipa$'`) or `'.*\.ipa$'` for any ipa;
    - `strip_v_prefix`, `version_pattern`, `build_version_pattern`, and
      `include_prereleases` only when the new tags/assets need them — drop
      stale patterns that encode the old repo's scheme. With `version_pattern`,
      `strip_v_prefix` affects only the non-match tag fallback, not the regex
      input or successful match; omit it unless that fallback should strip `v`;
    - ⚠️ a version regex must accept **both `1.2.3` and `1.2`**: write the
-     patch part optional, `(\\d+\\.\\d+(?:\\.\\d+)?)`, not `(\\d+\\.\\d+\\.\\d+)`
+     patch part optional, `(\d+\.\d+(?:\.\d+)?)`, not `(\d+\.\d+\.\d+)`
      — releases without a patch number would otherwise be dropped. Keep the
      anchors/affixes the new repo's tags need derivable from them;
    - derive `version` and `buildVersion` independently: `version_pattern` /
@@ -204,7 +207,7 @@ which app was meant.
      `build_version_source` produce `buildVersion`. Compare them separately
      with IPA `CFBundleShortVersionString` / `CFBundleVersion`. For a tag like
      `v5.6.4+175`, use a version pattern that yields `5.6.4` and a separate
-     `build_version_source = "tag"`, `build_version_pattern = "\\+(\\d+)$"`
+     `build_version_source = "tag"`, `build_version_pattern = '\+(\d+)$'`
      that yields build `175`; never leave `5.6.4+175` in `version`;
    - `version_source = "ipa"` is **re-decided, never inherited blindly**: keep
      it only when step 3's check finds a `version` mismatch that stable

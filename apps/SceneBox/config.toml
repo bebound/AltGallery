@@ -33,7 +33,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob). Matches the iOS ipa (SceneBox-1.0.2.ipa)
 # while excluding the tvOS variant (SceneBox-1.0.2-tvOS.ipa) and the Mac DMG.
-asset_pattern = "SceneBox-[0-9]+\\.[0-9]+\\.[0-9]+\\.ipa$"
+asset_pattern = 'SceneBox-[0-9]+\.[0-9]+\.[0-9]+\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

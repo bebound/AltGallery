@@ -31,7 +31,7 @@ min_os_version = "16.0"
 strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): match CarWithin IPA release assets.
-asset_pattern = "^CarWithin-.*\\.ipa$"
+asset_pattern = '^CarWithin-.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

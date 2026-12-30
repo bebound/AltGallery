@@ -32,10 +32,10 @@ min_os_version = "15.0"
 [versions]
 include_prereleases = false
 # The release body reports Telegram 13.5, matching the IPA short version.
-version_pattern = "(?im)Telegram\\s+v?(\\d+\\.\\d+(?:\\.\\d+)?)\\b"
+version_pattern = '(?im)Telegram\s+v?(\d+\.\d+(?:\.\d+)?)\b'
 version_source = "release_body"
 # asset_pattern is a regex (not glob): match Jerkgram's IPA release assets.
-asset_pattern = "Jerkgram-.*\\.ipa$"
+asset_pattern = 'Jerkgram-.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

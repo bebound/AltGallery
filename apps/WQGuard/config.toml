@@ -33,7 +33,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): releases also ship the proxy shield
 # rules, so match only the ipa asset.
-asset_pattern = "WQGuard_v.*\\.ipa$"
+asset_pattern = 'WQGuard_v.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

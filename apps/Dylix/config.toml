@@ -37,7 +37,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): releases also ship source zips,
 # dylibs and debs, so match the app ipa name only.
-asset_pattern = "Dylix-.*\\.ipa$"
+asset_pattern = 'Dylix-.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

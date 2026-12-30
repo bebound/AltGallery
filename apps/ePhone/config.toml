@@ -33,12 +33,12 @@ min_os_version = "15.0"
 
 [versions]
 include_prereleases = false
-version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)(?:-build\\.\\d+)?$"
+version_pattern = '^v?(\d+\.\d+(?:\.\d+)?)(?:-build\.\d+)?$'
 # asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
 # Release assets use ePhone-<version>-adhoc.ipa.
-asset_pattern = "ePhone-.*-adhoc\\.ipa$"
+asset_pattern = 'ePhone-.*-adhoc\.ipa$'
 build_version_source = "tag"
-build_version_pattern = "-build\\.(\\d+)$"
+build_version_pattern = '-build\.(\d+)$'
 
 [news]
 title_template = "{name} {version} · {date}"

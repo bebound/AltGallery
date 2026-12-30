@@ -31,10 +31,10 @@ min_os_version = "26.0"
 [versions]
 include_prereleases = false
 # Tags are name-prefixed (andarium-1.2); extract the semver from the tag.
-version_pattern = "(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = '(\d+\.\d+(?:\.\d+)?)'
 # asset_pattern is a regex (not glob): match the Andarium iOS ipa.
-asset_pattern = "^Andarium-.*\\.ipa$"
-build_version_pattern = "-(\\d+)\\.ipa$"
+asset_pattern = '^Andarium-.*\.ipa$'
+build_version_pattern = '-(\d+)\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

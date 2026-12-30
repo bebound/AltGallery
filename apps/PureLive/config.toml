@@ -34,7 +34,7 @@ strip_v_prefix = true
 include_prereleases = false
 # Releases ship an iOS ipa only on some tags, named like
 # PureLive-<version>-<build>-ios-arm64-trollstore.ipa; match any ipa asset.
-asset_pattern = ".*\\.ipa$"
+asset_pattern = '.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

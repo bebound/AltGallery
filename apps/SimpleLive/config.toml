@@ -34,7 +34,7 @@ include_prereleases = false
 # asset_pattern is a regex (not glob): each app release ships exactly one iOS
 # build, named ios_no_sign.ipa. The TV releases carry no ipa at all, so they
 # are skipped for lack of a matching asset.
-asset_pattern = "ios_no_sign\\.ipa$"
+asset_pattern = 'ios_no_sign\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

@@ -33,7 +33,7 @@ min_os_version = "16.0"
 strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): every release ships one unsigned ipa
-asset_pattern = "TDrive-.*-ios-unsigned\\.ipa$"
+asset_pattern = 'TDrive-.*-ios-unsigned\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

@@ -39,7 +39,7 @@ include_prereleases = false
 # ipa inside it reports 2.3.1 (build 63).
 version_source = "ipa"
 # Each release ships a single ipa: AltStore_Classic_Notarized_<version>.ipa
-asset_pattern = "AltStore_Classic_Notarized_.*\\.ipa$"
+asset_pattern = 'AltStore_Classic_Notarized_.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

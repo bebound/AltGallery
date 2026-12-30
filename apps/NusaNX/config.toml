@@ -32,7 +32,7 @@ include_prereleases = false
 # asset_pattern is a regex (not glob): every release ships exactly one ipa
 # The ipa inside v0.1.1-beta still reports CFBundleShortVersionString 0.1 (build 1),
 # so the tag is the only place the real version lives — do not switch to ipa.
-asset_pattern = ".*\\.ipa$"
+asset_pattern = '.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

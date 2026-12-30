@@ -34,7 +34,7 @@ include_prereleases = false
 # asset_pattern is a regex (not glob): every release ships exactly one unsigned
 # ipa named AirCard-iOS.ipa. Tags are v-prefixed but not strict semver
 # (v1.3, v1.2.5), so no version_pattern is needed once the v is stripped.
-asset_pattern = "^AirCard-iOS\\.ipa$"
+asset_pattern = '^AirCard-iOS\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

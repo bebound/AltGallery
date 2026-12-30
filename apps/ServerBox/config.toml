@@ -33,9 +33,9 @@ min_os_version = "15.0"
 
 [versions]
 include_prereleases = false
-version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
-asset_pattern = "ServerBox_v.*_NoSign\\.ipa$"
-build_version_pattern = "^ServerBox_v\\d+\\.\\d+\\.(\\d+)_NoSign\\.ipa$"
+version_pattern = '^v?(\d+\.\d+(?:\.\d+)?)'
+asset_pattern = 'ServerBox_v.*_NoSign\.ipa$'
+build_version_pattern = '^ServerBox_v\d+\.\d+\.(\d+)_NoSign\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

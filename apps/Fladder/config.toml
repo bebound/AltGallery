@@ -33,7 +33,7 @@ min_os_version = "15.0"
 strip_v_prefix = true
 include_prereleases = false
 # Releases ship several platforms; only the iOS ipa is picked up.
-asset_pattern = "Fladder-iOS-.*\\.ipa$"
+asset_pattern = 'Fladder-iOS-.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

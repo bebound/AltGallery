@@ -33,11 +33,11 @@ min_os_version = "18.6"
 [versions]
 include_prereleases = true
 version_source = "release"
-version_pattern = "(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = '(\d+\.\d+(?:\.\d+)?)'
 # The release name and asset filename do not carry CFBundleVersion.
 # asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
 # Release candidates use different IPA filenames, so match any IPA asset
-asset_pattern = ".*\\.ipa$"
+asset_pattern = '.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

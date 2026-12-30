@@ -34,7 +34,7 @@ min_os_version = "16.0"
 [versions]
 strip_v_prefix = true
 include_prereleases = false
-asset_pattern = "^Recon_Bolt-v.*-Widgets\\.ipa$"
+asset_pattern = '^Recon_Bolt-v.*-Widgets\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

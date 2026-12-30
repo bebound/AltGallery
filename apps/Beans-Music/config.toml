@@ -35,7 +35,7 @@ min_os_version = "15.0"
 strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
-asset_pattern = "Beans-unsigned\\.ipa$"
+asset_pattern = 'Beans-unsigned\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

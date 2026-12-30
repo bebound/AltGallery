@@ -34,7 +34,7 @@ min_os_version = "16.0"
 strip_v_prefix = true
 include_prereleases = false
 # Each release contains a single ipa: Feather.ipa
-asset_pattern = "Feather\\.ipa$"
+asset_pattern = 'Feather\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

@@ -38,7 +38,7 @@ strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): each release ships one unsigned ipa
 # named rich4-<version>-unsigned.ipa
-asset_pattern = "rich4-.*-unsigned\\.ipa$"
+asset_pattern = 'rich4-.*-unsigned\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

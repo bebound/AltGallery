@@ -34,8 +34,8 @@ min_os_version = "15.0"
 [versions]
 include_prereleases = false
 # asset_pattern is a regex (not glob): it matches versioned iOS IPAs.
-asset_pattern = "PiliNara_ios_.*\\.ipa$"
-build_version_pattern = "\\+(\\d+)\\.ipa$"
+asset_pattern = 'PiliNara_ios_.*\.ipa$'
+build_version_pattern = '\+(\d+)\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

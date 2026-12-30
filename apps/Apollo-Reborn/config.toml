@@ -34,10 +34,10 @@ min_os_version = "15.0"
 [versions]
 include_prereleases = false
 # Match only the full build; the No Extensions asset has an extra suffix.
-asset_pattern = "^Apollo-Reborn-[0-9.]+\\.ipa$"
+asset_pattern = '^Apollo-Reborn-[0-9.]+\.ipa$'
 # Extract the app version from Apollo-Reborn-<version>.ipa.
 version_source = "filename"
-version_pattern = "^Apollo-Reborn-([0-9.]+)\\.ipa$"
+version_pattern = '^Apollo-Reborn-([0-9.]+)\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

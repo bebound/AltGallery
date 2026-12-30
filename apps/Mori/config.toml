@@ -37,7 +37,7 @@ min_os_version = "14.0"
 strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob); each release ships Mori-v<version>-iOS-Unsigned.ipa beside an apk
-asset_pattern = ".*\\.ipa$"
+asset_pattern = '.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

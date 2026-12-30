@@ -31,11 +31,11 @@ min_os_version = "14.0"
 [versions]
 include_prereleases = false
 # asset_pattern is a regex (not glob): release ipa filenames vary (2.2.0.ipa, _2.3.0_22.2.ipa, ...)
-asset_pattern = ".*\\.ipa$"
+asset_pattern = '.*\.ipa$'
 # Release tags are prefixed (e.g. "歌一刀2.3.0"), so pull the version from
 # the ipa asset filename instead of the tag.
 version_source = "filename"
-version_pattern = "(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = '(\d+\.\d+(?:\.\d+)?)'
 
 [news]
 title_template = "{name} {version} · {date}"

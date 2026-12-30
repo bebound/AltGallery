@@ -32,11 +32,11 @@ min_os_version = "13.0"
 [versions]
 include_prereleases = false
 # Each release ships a single iOS ipa (e.g. baka-5.0.7+0811-ios-unsigned.ipa)
-asset_pattern = ".*\\.ipa$"
+asset_pattern = '.*\.ipa$'
 # Tags are like 5.0.7+0811; extract the clean semver from the release name (5.0.7)
 version_source = "release"
-version_pattern = "^(\\d+\\.\\d+(?:\\.\\d+)?)"
-build_version_pattern = "\\+(\\d+).*\\.ipa$"
+version_pattern = '^(\d+\.\d+(?:\.\d+)?)'
+build_version_pattern = '\+(\d+).*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

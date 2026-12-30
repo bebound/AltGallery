@@ -32,7 +32,7 @@ min_os_version = "12.0"
 strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): each release publishes a single ipa, named anich-ios-no_sign-*.ipa
-asset_pattern = "anich-ios-no_sign-.*\\.ipa$"
+asset_pattern = 'anich-ios-no_sign-.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

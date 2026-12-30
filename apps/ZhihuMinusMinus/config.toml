@@ -30,10 +30,10 @@ min_os_version = "15.1"
 
 [versions]
 include_prereleases = false
-version_pattern = "^v?(\\d+\\.\\d+(?:\\.\\d+)?)"
+version_pattern = '^v?(\d+\.\d+(?:\.\d+)?)'
 # asset_pattern is a regex (not glob): each release ships one unsigned ipa
 # named zhihu-minus-minus-v<version>-unsigned.ipa
-asset_pattern = "zhihu-minus-minus-.*\\.ipa$"
+asset_pattern = 'zhihu-minus-minus-.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

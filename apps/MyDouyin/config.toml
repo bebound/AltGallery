@@ -30,8 +30,8 @@ min_os_version = "17.0"
 
 [versions]
 include_prereleases = false
-version_pattern = "^mobile-v(\\d+\\.\\d+(?:\\.\\d+)?)$"
-asset_pattern = "mydouyin-ios-.*-unsigned\\.ipa$"
+version_pattern = '^mobile-v(\d+\.\d+(?:\.\d+)?)$'
+asset_pattern = 'mydouyin-ios-.*-unsigned\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

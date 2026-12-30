@@ -30,7 +30,7 @@ min_os_version = "26.0"
 strip_v_prefix = true
 include_prereleases = false
 # asset_pattern is a regex (not glob): one versioned ipa per release, e.g. GestaltX_1.0.3.ipa
-asset_pattern = "GestaltX_.*\\.ipa$"
+asset_pattern = 'GestaltX_.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

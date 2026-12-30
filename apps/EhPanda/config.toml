@@ -37,7 +37,7 @@ min_os_version = "27.0"
 strip_v_prefix = true
 include_prereleases = false
 # Select the AltStore build from releases with multiple IPA variants: EhPanda-AltStore.ipa
-asset_pattern = "EhPanda-AltStore\\.ipa$"
+asset_pattern = 'EhPanda-AltStore\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"

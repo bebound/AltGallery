@@ -36,7 +36,7 @@ min_os_version = "13.0"
 strip_v_prefix = true
 include_prereleases = false
 # Each release contains a single iOS ipa: Kazumi_ios_<version>_no_sign.ipa
-asset_pattern = "Kazumi_ios_.*\\.ipa$"
+asset_pattern = 'Kazumi_ios_.*\.ipa$'
 
 [news]
 title_template = "{name} {version} · {date}"
