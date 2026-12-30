@@ -23,11 +23,11 @@
       "versions": [
         {
           "version": "2.2.2",
-          "buildVersion": "5726",
-          "date": "2026-12-27T13:25:45Z",
-          "localizedDescription": "修复 #3796 #3824\r\n修复 #3801 by @prolet1966\r\n修复 #3792 by @ShionjiArt\r\n修复 #3773 by @xiaquwan1001\r\n\r\n直播支持长按点赞点亮灯牌 #3776 co-by @Rim-World",
-          "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre2/PiliPlus_ios_2.2.2%2B5726.ipa",
-          "size": 25155285,
+          "buildVersion": "5765",
+          "date": "2026-12-30T06:08:53Z",
+          "localizedDescription": "修复直播间点赞 #3857\r\n修复 #3831 #3842 #3847\r\n修复重载评论时回顶 #3867\r\n修复 bug #3879 by @qianyouwu\r\n修复`粗体`跟随自定义字体粗细 #3805\r\n修复 DLNA, test #3822 by @qwe795138426\r\n修复 iOS 27 滑动卡顿 #3886 by @yddxyi\r\n修复下载文件写入方式 #3827 by @huocai250\r\n修复动态加载检查 offset #3828 by @huocai250\r\n修复登录输入时错误隐藏输入法 #3869 by @xiaquwan1001\r\n修复图片大图链接，支持关闭查看大图时显示加载进度条 #3868\r\n修复 WBI key #3826 by @huocai250 #3889 by @MiohalationM\r\n修复空检查 #3875 by @MiohalationM #3891 by @xiaquwan1001\r\n修复返回上一个视频后，晚到的播放地址不再替换当前视频 #3830 by @ShionjiArt\r\n\r\n桌面端隐藏标题栏时支持拖拽窗口 #3367\r\n增加 AppStream metainfo 文件 #3834 by @guoyunhe\r\n番剧复制链接时可选是否带播放进度 #3862 by @mmy-001\r\n本地黑名单UID框支持换行符分隔导入多条UID #3839 by @AoiAihana\r\n搜索放开结束时间可选范围，自动重置未改动起始时间 #3860 by @Alann454",
+          "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre3/PiliPlus_ios_2.2.2%2B5765.ipa",
+          "size": 25433314,
           "minOSVersion": "14.0"
         }
       ]
@@ -36,14 +36,14 @@
   "news": [
     {
       "appID": "com.example.piliplus",
-      "title": "PiliPlus 2.2.2 · 27 Dec 2026",
-      "identifier": "PiliPlus-release-2.2.2-pre2",
+      "title": "PiliPlus 2.2.2 · 30 Dec 2026",
+      "identifier": "PiliPlus-release-2.2.2-pre3",
       "caption": "PiliPlus 2.2.2 is available.",
-      "date": "2026-12-27T13:25:45Z",
+      "date": "2026-12-30T06:08:53Z",
       "tintColor": "#73b480",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PiliPlus/images/news.webp",
       "notify": true,
-      "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.2-pre2"
+      "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.2-pre3"
     }
   ]
 }

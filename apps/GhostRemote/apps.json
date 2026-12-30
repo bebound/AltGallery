@@ -22,11 +22,11 @@
       "versions": [
         {
           "version": "1.7.8",
-          "buildVersion": "482",
-          "date": "2026-12-30T02:15:51Z",
-          "localizedDescription": "iGhostVT 1.7.8-482 advances the marketing version to 1.7.8 with the mode-2031 theme sync and multi-scene focus fixes introduced in 1.7.7-481; it connects to devices on any 1.7 release.\n\n- A TUI in a remote or local session that reads the terminal's light or dark mode (DEC mode 2031) could stay stuck in the wrong color scheme when opened in a live session, when switching back to a tab, or when using a custom theme whose background differs from the system appearance. iGhostVT and Ghost Remote now sync the active tab's resolved terminal palette immediately when a program enables mode 2031, on tab switch, and when a scene or Mac window returns to focus, without repeating reports at an idle shell prompt or into unrelated programs after a TUI exits unexpectedly.\n- Returning an iOS scene to the background could send a false opposite-appearance theme report while iOS captured light and dark app-switcher snapshots, sometimes leaving stray `997;2n` characters at the prompt. Background snapshot reports are now suppressed until the scene becomes active again.\n- With more than one iOS window open (such as on iPad or iPhone Duo), text selection display stayed active on an unfocused terminal, key-bar updates leaked across windows, and an inactive scene could keep or steal the keyboard during background reconnects. Selection display now follows a single active terminal responder, key-bar geometry stays scoped to its window scene, and automatic focus restoration yields to another active window while user-initiated taps, tab switches, and unlocks take focus cleanly. (On iOS 27.2, returning to a previously visited warm scene can still lose the system Pinyin candidate bar due to an OS InputUI bug that also reproduces in a plain `UITextView`.)\n\nVerified on virtual iPhones running iOS 26.4 and iOS 27.0.1 (roothide) with live mode-2031 reporting across app switches, and in Ghost Remote on an iPhone Duo simulator (iOS 27.2) with a loopback remote session for both fixes. Mac Catalyst and native AppKit builds pass `make check`, `make mac-zip-check`, and `make test`; the Mac-only window-focus and appearance hooks were not exercised in a live Mac run.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.8-482-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.8-482.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.8-482/GhostRemote-1.7.8-482.ipa",
-          "size": 7207014,
+          "buildVersion": "483",
+          "date": "2026-12-30T10:52:37Z",
+          "localizedDescription": "iGhostVT 1.7.8-483 fixes rootless command execution and user lookup in `ighostvtd-io`; it connects to devices on any 1.7 release.\n\n- Running a command with an unprefixed executable path such as `/bin/sh` — including MCP `shell_exec` with its default shell and `ighostvt-cli new -- /bin/sh ...` — failed with `.invalidRequest` on rootless (`/var/jb`) devices because `ShellLaunch.validate` checked only the literal path. Command validation and login-shell lookup now resolve unprefixed paths under the active bootstrap prefix without double-prefixing paths already under `/var/jb`.\n- On rootless devices without `/var/jb/etc/passwd` (or without a `mobile` entry in the bootstrap passwd file), `ighostvtd-io` could fail to resolve `mobile` (uid 501) and leave sessions running without dropping privileges from root. `PasswdEntry` now checks the bootstrap passwd file (name then uid) before falling back to the system `/etc/passwd` and thread-safe libc `getpwnam_r`/`getpwuid_r` on iOS, while keeping macOS sessions scoped to the current user.\n\nVerified on virtual iPhones and iPads running iOS/iPadOS 26.4 and 27.x across both rootless (`/var/jb`, exercising the system `/etc/passwd` fallback to `uid=501` where `/var/jb/etc/passwd` is absent) and roothide bootstraps with `ighostvt-cli new -- /bin/sh -c ...` and default login shells, plus `make check`, `make mac-zip-check`, `make test`, and an `-O` optimized `PTYHarness` run.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.8-483-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.8-483.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.8-483/GhostRemote-1.7.8-483.ipa",
+          "size": 7207021,
           "minOSVersion": "15.0"
         }
       ]
@@ -36,13 +36,13 @@
     {
       "appID": "wiki.qaq.GhostRemote",
       "title": "Ghost Remote 1.7.8 · 30 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.8-482",
+      "identifier": "Ghost Remote-release-v1.7.8-483",
       "caption": "Ghost Remote 1.7.8 is available.",
-      "date": "2026-12-30T02:15:51Z",
+      "date": "2026-12-30T10:52:37Z",
       "tintColor": "#009051",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
       "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.8-482"
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.8-483"
     }
   ]
 }

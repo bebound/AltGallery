@@ -273,11 +273,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "5.6",
-          "date": "2026-12-28T20:24:14Z",
-          "localizedDescription": "Antunes 5.6 为双端带来更贴近原生体验的实体底栏与大图主页，补齐汽水音乐听歌时长同步，并围绕车载播放、歌词与歌单浏览完成一轮体验优化。\n\n## 新增\n\n1. **实体底栏（双端）**：在「设置 → 底栏与板块 → 底栏管理 → 底栏风格」中新增「实体底栏」。采用贴底全宽实体材质与顶部细分隔线，去除悬浮胶囊和模糊背景；迷你播放条改为实体圆角卡片搭配方形封面，竖屏叠放于导航栏上方，横屏自动并排展示。\n2. **大图主页（双端）**：在「设置 → 主页外观与壁纸 → 主页风格」中新增「大图主页」切换，默认仍为「列表主页」。顶部个人信息卡保持原有材质跟随；下方为仅展示图标的圆形快捷入口，材质跟随，并按开启数量自适应大小与间距。「最近播放」横滑栏固定以「已播歌曲」四格封面拼图居首并平滑过渡切换，其后按顺序展示歌单卡片及曲目数；「自建歌单 · 平台」「收藏歌单 · 平台」（含本地聚合）按平台分节向下排列，每节可横向滑动浏览两张半封面，大图模式下还可通过「歌单排序」按平台调整上下顺序。\n3. **汽水音乐听歌时长上报（双端）**：补齐汽水音乐完整听歌时长同步，升级至 PC 4.0.0 协议与完整上报字段；接入自动拉取的外部签名流程，账号凭证不出本机，并补发切歌／播完结束事件与短阶梯失败自动补报。\n4. **CarPlay 车载滚动歌词（iOS）**：连接 CarPlay 时，按车机屏幕可用宽度实时分段滚动显示当前歌词；同时优化车机播放页收藏、循环、随机等控制按钮的状态同步。\n5. **Android Auto 播控图标补全（Android）**：补齐车载界面的收藏、单曲循环、列表循环与随机播放自定义图标，完善车机端播放状态联动。\n\n## 优化\n\n1. **板块管理默认配置调整（双端）**：「搜索」板块改为默认开启，推荐、精选／探索、漫游、搜索、我的五个主板块默认全开；旧安装配置执行一次性迁移，此后仍尊重用户的手动开关。\n2. **QQ 音乐逐字歌词补全（iOS）**：QQ 音乐曲目在保留原歌词文本与标点的前提下，自动匹配并借用逐字时间轴，提升逐字高亮覆盖率。\n3. **歌词翻译与注音切换防跳动（iOS）**：开启或关闭翻译、注音时，按原文所在的屏幕位置锚定视图，减少歌词列表上下跳动。\n4. **横屏歌单 Cover Flow 跟随播放（iOS）**：横屏歌单切换或自动播放到下一首时，Cover Flow 封面自动滚动并对齐当前播放曲目。\n\n## 安装包\n\n- **Android**：[Antunes-5.6.apk](https://github.com/Anyu1014/Antunes/releases/download/5.6/Antunes-5.6.apk)（versionCode 56，v2 签名）\n  - SHA-256：`56765abe1662cae024b2a3fd92cad535eb6c4d85699a566a60399fa7b663c8f9`\n- **iOS**：[Antunes-5.6.ipa](https://github.com/Anyu1014/Antunes/releases/download/5.6/Antunes-5.6.ipa)（Build 73，arm64 侧载包）\n  - SHA-256：`bb73b133e372826a782103379023848ac72777ef06802f7878d8a57e1e6c6943`\n  - 普通证书安装时请按描述文件重签；TrollStore 可直接安装。",
-          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.6/Antunes-5.6.ipa",
-          "size": 14490315,
+          "version": "5.7",
+          "date": "2026-12-30T09:07:51Z",
+          "localizedDescription": "Antunes 5.7 为双端带来 DLNA 音频投送、歌词对应时间、板块管理实时预览与车机双栏播放页，同时重整设置页结构，并完成一轮播放控制条、缓存、登录验证与底部栏体验优化。\n\n## 新增\n\n1. **DLNA 音频投送（双端）**：播放页右上角操作列表的「睡眠定时」下方新增「DLNA」入口，支持自动搜索同一 Wi-Fi 下的 DLNA 音箱（如小爱音箱），也可手动输入音箱 IP 添加。投送期间手机静音续播，歌词与进度照常同步；再次点击已连接音箱即可切回本机播放。\n2. **歌词对应时间（双端）**：在「歌词显示」中新增「歌词对应时间」开关，默认关闭，需要时再打开。\n3. **板块管理实时模拟预览（双端）**：展开「底栏和播放控制条」「推荐页板块」「我的音乐板块」「右上角功能管理」时，顶部新增非壁纸状态下的实时模拟预览，调整开关、样式与顺序即刻可见，并同步反映进度条美化、切歌按钮与控制条歌词设置。\n4. **听歌时长上报时间展示（双端）**：在「设置 → 通用 → 听歌时长上报」中，各平台开关旁新增今日上报时长与最近上报时间，上报状态一目了然。\n5. **车机双栏播放页布局（双端）**：新增左封面控制、右侧滚动歌词的车机播放页布局，让车载场景也能兼顾封面操作与歌词浏览。\n\n## 优化\n\n1. **设置页结构整理（双端）**\n   - 「本地优先」移至「播放与音效」中「下载音质」与「提前预加载」之间；\n   - 「提前预加载」与「仅 Wi-Fi」移至「播放与音效」内；\n   - 「自动续播」与「允许与其他应用同时播放」移至「自动混音」下方；\n   - 「播放来源」提示独立分组并紧随「播放来源」设置下方，与音质设置隔离；\n   - 「冷启动板块」移至「通用」内；\n   - 「底栏管理」更名为「底栏和播放控制条」，播放控制条三项开关迁入其中，并与底栏设置分组隔离标注；「底栏文字」与「底栏图标粗细」移至「底栏风格」下方；\n   - 「板块管理」下的五个折叠项拆分为独立卡片。\n2. **歌曲缓存合并（iOS）**：自定义音频缓存及其索引与官方音源缓存合并管理。\n3. **自建玻璃播放控制条防误触（iOS）**：为自建玻璃模式下的播放控制条本体及边缘增加安全保护区与间距，避免点击时同时进入播放页或误触控制条下方内容。\n4. **Safari 底栏颜色文字自适应（iOS）**：根据底栏背景自动调整文字与图标配色。\n\n## 修复\n\n1. **汽水音乐登录验证码乱码（双端）**：修复汽水音乐登录短信安全验证页文字出现乱码的问题。\n2. **实体底栏进度条圆角（iOS）**：修复实体底栏开启播放控制条进度条美化后，进度条圆角与实体底栏弧度不一致的问题。\n\n## 安装包\n\n- **Android**：[Antunes-5.7.apk](https://github.com/Anyu1014/Antunes/releases/download/5.7/Antunes-5.7.apk)（versionCode 57，v2 签名）\n  - SHA-256：`4f391c2c8c0ce796575e1a638abdbc181f86014fa68d00322f4cbe67add49fa0`\n- **iOS**：[Antunes-5.7.ipa](https://github.com/Anyu1014/Antunes/releases/download/5.7/Antunes-5.7.ipa)（Build 74，arm64 侧载包）\n  - SHA-256：`9f60bf50fa3f2e14f39beae6e5b458524b73f57ca70949d6108f80f02e081618`\n  - 普通证书安装时请按描述文件重签；TrollStore 可直接安装。",
+          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.7/Antunes-5.7.ipa",
+          "size": 14679683,
           "minOSVersion": "16.0"
         }
       ]
@@ -326,11 +326,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "3.3.7",
-          "date": "2026-12-29T06:59:28Z",
-          "localizedDescription": "```js\r\n\r\n1.改进：“玻璃”的效果\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1ea73982-0074-4477-a789-fd6a841dbd79\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4e20142e-e2f9-401e-976f-f6be4484fbd3\" />",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.7/APP_3.3.7.ipa",
-          "size": 69202904,
+          "version": "3.3.8",
+          "date": "2026-12-30T12:09:07Z",
+          "localizedDescription": "```js\r\n\r\n1.修改：修改已知问题\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/10e32f51-ac2c-48ea-b3b4-86636f6fcdaf\" />",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.8/APP_3.3.8.ipa",
+          "size": 69218408,
           "minOSVersion": "16.4"
         }
       ]
@@ -676,11 +676,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "2.3.1",
-          "date": "2026-12-27T19:19:03Z",
-          "localizedDescription": "## v2.3.1 更新说明（Build 1324）\n\n本版本在 `v2.3`（Build `1305`）基础上累计合入 Build `1306`–`1324`（共 `35` 次提交），带来 **播放页联合投稿 UP 主展示与独立关注**、**站内转发到动态与删除自己动态**、**全局视频播放模式与返回应用自动续播**、**原生下拉刷新灵敏度**、**视频播放页视觉与间距精修**，以及 **PR #106 点播加载优化** 与 **PR #108 横屏画面对齐修复**。\n\n---\n\n### 一、播放页联合投稿 UP 主与多端自适应布局（Build `1318`–`1319`, `1323`）\n- **普通视频页 & 竖屏播放页统一支持联合投稿**：解析 `staff` 成员列表并批量拉取全员关注状态，支持按 `mid` 独立关注/取消关注（本人自动隐藏关注角标与关注操作）。\n- **视觉与交互**：头像右下角展示关注状态角标，右侧昵称上对齐头像顶部、B 站角色（`UP主 / 参演 / 后期 / 摄影` 等）下对齐头像底部；点击头像弹出系统原生菜单（进入个人空间 / 关注·取消关注），点击昵称直接进入个人空间；超出宽度时左右无羽化、贯穿屏幕横滑查看。\n- **iPhone Duo / iPad 适配（Build `1323`）**：修复 Duo 外屏右侧竖栏安全区导致的联合投稿行裁切问题，使其真正贯穿屏幕；Duo 内屏横屏 / iPad 横屏播放联合投稿视频时，联合投稿 UP 主行与点赞/投币/收藏/转发/更多按钮分两行展示（单 UP 视频维持单行宽屏布局）。\n\n### 二、站内转发到动态与删除自己动态（Build `1309`–`1313`）\n- **全站转发入口**：视频详情页操作栏升级为 5 枚圆形按钮（点赞 · 投币 · 收藏 · 转发 · 更多），动态列表与动态详情页（左上角顶部工具栏）全面支持站内转发动态与视频，支持 233 字配文、二次转发引用、表情选择与「同时评论」。\n- **浮动玻璃转发弹窗**：高度与交互样式对齐评论弹窗，顶部与操作按钮保持中性玻璃样式，视频详情页自动避让播放区不遮挡画面。\n- **删除自己的动态**：在动态详情页右上角 `···` 更多菜单内新增「删除动态」（仅本人动态可见，含二次确认），删除后实时同步移除动态流与个人空间列表并刷新缓存。\n\n### 三、全局视频播放模式与返回应用自动续播（Build `1314`–`1316`）\n- **全局视频播放模式**：「首页视频播放模式」升级为全局「视频播放模式」（经典 / 自动 / 竖屏），统一生效于首页、动态、搜索、UP 主空间、历史、收藏、稍后再看、相关推荐与深链入口。\n- **返回应用自动继续播放**：在 `我的 → 播放设置` 新增开关（默认关闭，纳入设置备份与搜索）；在未开启后台播放且未开启应用外画中画的情况下，播放中离开应用后返回前台可原地平滑继续播放。\n- **竖屏恢复画面对齐**：修复开启返回应用续播后，竖屏模式播放横屏视频切回前台时的画面垂直位移与双影叠化问题。\n\n### 四、原生下拉刷新灵敏度与播放页 UI 精修（Build `1306`–`1308`, `1317`, `1320`–`1321`）\n- **原生下拉刷新灵敏度**：在设置中新增「下拉刷新灵敏度」（系统默认 / 灵敏 `80pt` / 极敏 `64pt`），保留 100% 系统原生刷新控件样式，并在 `scrollViewWillEndDragging` 交由 UIKit 原生弹簧接管，消除非默认档位下拉及松手跳动。\n- **视频播放页 UI 与无障碍精修**：校准樱花粉亮/深色文本与按钮对比度至 WCAG AA；暂停折叠迷你条热区升至 `44×44 pt`；播放器底部进度条静息收细 `4pt`、拖动弹簧膨胀 `10pt` 并强化底缘暗晕；平衡详情页元数据 / 创作者 / 操作行 / 合集卡片四段视觉节奏。\n\n### 五、点播加载恢复与横屏画面对齐（PR #106 & PR #108，Build `1322`）\n- **点播索引恢复与拖动预热（PR #106）**：修复 SIDX 前置 box 偏移计算，为异常 SIDX 增加有界补读与校验，音视频轨道独立复用拖动预热。\n- **横屏画面对齐（PR #108）**：横屏旋转及系统全屏转场结束后按导航容器最终边界对齐视频图层，并在横屏稳定后响应迟到尺寸变化。\n\n---\n\n### 六、验证与产物校验信息\n- **自动化测试（`iPhone Duo`，iOS 27.1）**：合入与修复期间已先后通过联合投稿与操作栏回归（12/12）、PR #106/#108 播放与全屏旋转回归（37/37）、原生下拉刷新灵敏度回归（5/5）及全局播放模式与竖屏恢复回归（70/70）。\n- **对应提交**：`c30b6f96`（`main` 分支，标签 `v2.3.1`）\n- **应用版本**：`2.3.1`（Build `1324`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**（`bili-release-unsigned.ipa`，`26.07 MiB`，Bundle ID：`com.rayc.cilicili`）\n  - SHA-256：`eb728af48dd163c93280f192c9cba7cca1a49d3766bd757c653a6f39e81a78b5`\n- **源码归档包**（`cilicili-v2.3.1-source.zip`，`20.36 MiB`）\n  - SHA-256：`7d097d0bb2822af27d58173b952119c04cd4a1a916f13176e338ac9cfbbf02fe`",
-          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.3.1/bili-release-unsigned.ipa",
-          "size": 27333358,
+          "version": "2.3.2",
+          "date": "2026-12-30T11:53:42Z",
+          "localizedDescription": "## v2.3.2 更新说明（Build 1358）\n\n本版本在 `v2.3.1`（Build `1324`）基础上累计合入 Build `1325`–`1358`（共 `81` 次提交），带来 **全链路 P0/P1/P2 深度性能与起播加速重构**、**免登录 1080P 开关**、**闪退与内存水位诊断（支持一键复制与导出 `.txt`）**、**视频播放页 Apple HIG 纯白底体系与 App Store 同款操作按钮精修**、**原生 Liquid Glass 返回历史菜单全面修复（含设置页三级及以上页面）**、**动态页蜂窝 UP 列表与自动加载**、**评论自动展开折叠与无限加载修复**，以及 **PR #109 可选首页底栏** 与 **PR #110 分层水平边距重构**。\n\n---\n\n### 一、播放起播加速、免登录 1080P 与实验转正（Build `1342`–`1344`, `1348`, `1352`, `1355`）\n- **三轮全链路性能优化（P0 / P1 / P2，Build `1339`, `1342`–`1344`）**：\n  - 缓存 I/O、评论 gRPC 与消息解码全面移出主线程；`VideoRangeCache` 实现异步读盘、3 MiB/1 MiB 背压与原子零拷贝接管；收紧富文本/表情/评论缓存并消除图片双写，显著降低峰值内存占用。\n  - 解锁静态弹幕 120Hz、优化直播弹幕突发表演与 `LiveHLSLocalPrefetchProxy` 内存泄漏及连接复用；竖屏折叠改由 UIKit 驱动、二级滚动几何量化、消除 Zoomy CPU 离屏绘制。\n- **高码率起播 P90 长尾专项优化（Build `1348`）**：大首片优先走并行分块传输、起播慢速 CDN 主动切源、优化 Standby 预解码池提升缓冲保护并修复起播统计口径；首页与相关推荐增加 45ms 按压防抖并在开始拖拽时即时回收误触预热。\n- **免登录 1080P 开关（Build `1352`）**：在「我的 → 播放设置 → 画质与解码」新增「免登录 1080P」（默认开启，支持设置备份与搜索），全链路统一控制 `try_look=1` 与未登录画质上限（`1080P` / `720P`），按开关隔离 PlayURL 缓存并即时生效。\n- **实验功能正式转正（Build `1355`）**：将长期稳定运行的「断点续播预热」（常规 `220ms` / 保守网络 `280ms`）与「可播放降级限时」（`280ms`）固化为正式默认策略，移除开发者诊断页旧实验开关并清理退役配置键。\n\n### 二、闪退与内存水位诊断（Build `1353`–`1354`）\n- **新增「闪退与内存水位诊断」**：位于「我的 → 开发者诊断」，提供**默认关闭**的「后台静默监控」开关（关闭时零定时器、零写盘）。\n- **无副作用前台心跳与异常归因**：开启后仅在前台每 10 秒采样物理内存（`phys_footprint`）、系统剩余可用内存、发热/低电量、iPhone Duo 展开/合盖形态与脱敏页面轨迹；不挂载底层信号拦截器，不影响系统 `.ips` 与 MetricKit，下次冷启自动区分「疑似前台 OOM（Jetsam 强杀）」与「疑似前台崩溃或卡死强杀」。\n- **一键复制与导出**：支持一键复制脱敏文本报告或通过系统分享表导出 `.txt` 诊断文件（含可读趋势摘要与原始历史 JSON）。\n\n### 三、视觉精修与导航交互修复（Build `1325`–`1330`, `1345`–`1347`, `1349`–`1351`, `1356`–`1357`）\n- **返回按钮长按历史菜单全面回归原生（Build `1356`–`1357`）**：\n  - 将底部返回按钮从 `.contextMenu` 还原为原生 `Menu(..., primaryAction:)`，恢复 iOS 26/27 原生 Liquid Glass 原地平滑形变展开动画，消除全屏压暗与 `<` 图标漂移错位。\n  - 修复 `NavigationPath` + `NavigationLink` 混合导航栈校验问题，现在在设置页三级及更深层级页面也可正常长按 `<` 唤醒历史菜单并精准跳回任意上级页面或「我的」。\n- **视频详情页与 Apple HIG 视觉统一（Build `1345`–`1347`, `1349`–`1351`）**：\n  - 视频详情页切入 Apple HIG 标准内容纯白底体系（`systemBackground` + `secondarySystemBackground`），全局通用状态卡自动适配纯白/分组底色，消除「白底套白卡」。\n  - 普通样式圆操作按钮底色像素对齐 App Store 原生 `tertiarySystemFill`（`#EEEEEF`）浅灰底 + 次级灰图标。\n  - 预留 UP 主粉丝数等高占位条，消除进页加载期间 UP 主昵称纵向跳动。\n- **更多页面与布局升级（Build `1325`–`1330`）**：\n  - 合入 PR #109（支持隐藏首页底栏并从首个可见标签启动）与 PR #110（分层水平边距与自适应间距对齐）。\n  - 竖屏播放页新增默认开启的「竖屏原生右滑返回」开关；优化 UP 主个人空间头图、吸顶作者栏与更多菜单；修复动态详情顶栏柔边效果。\n\n### 四、动态与评论体验增强（Build `1331`–`1334`, `1340`–`1341`）\n- **动态页 UP 列表升级（Build `1331`–`1334`）**：新增 watchOS 风格竖向蜂窝 UP 布局、优化选中 UP 头部卡片与返回列表按钮、滚动近底自动加载更多关注 UP，并消除离屏绘制开销。\n- **评论阅读与加载修复（Build `1340`–`1341`）**：动态、视频详情与回复线程支持自动展开折叠评论；消除评论滚动加载更多令牌死锁并补充近底自动触发。\n\n---\n\n### 五、产物与校验信息\n- **对应提交**：`28940949`（`main` 分支，标签 `v2.3.2`）\n- **应用版本**：`2.3.2`（Build `1358`）\n- **最低系统要求**：`iOS 26.1+`\n- **未签名 IPA**（`bili-release-unsigned.ipa`，`26.66 MiB`，Bundle ID：`com.rayc.cilicili`）\n  - SHA-256：`dbaebf9ecd7db78060bcd5dcc4bd4cc1be04b1dfb58bd91df0e8ac812346d6c3`\n- **源码归档包**（`cilicili-v2.3.2-source.zip`，`20.48 MiB`）\n  - SHA-256：`3627a4e34201206105edd80255e7efe8ea544af55d7a3a0c2bee0bf272ff7d60`",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.3.2/bili-release-unsigned.ipa",
+          "size": 27950890,
           "minOSVersion": "26.1"
         }
       ]
@@ -1280,11 +1280,11 @@
       "versions": [
         {
           "version": "1.7.8",
-          "buildVersion": "482",
-          "date": "2026-12-30T02:15:51Z",
-          "localizedDescription": "iGhostVT 1.7.8-482 advances the marketing version to 1.7.8 with the mode-2031 theme sync and multi-scene focus fixes introduced in 1.7.7-481; it connects to devices on any 1.7 release.\n\n- A TUI in a remote or local session that reads the terminal's light or dark mode (DEC mode 2031) could stay stuck in the wrong color scheme when opened in a live session, when switching back to a tab, or when using a custom theme whose background differs from the system appearance. iGhostVT and Ghost Remote now sync the active tab's resolved terminal palette immediately when a program enables mode 2031, on tab switch, and when a scene or Mac window returns to focus, without repeating reports at an idle shell prompt or into unrelated programs after a TUI exits unexpectedly.\n- Returning an iOS scene to the background could send a false opposite-appearance theme report while iOS captured light and dark app-switcher snapshots, sometimes leaving stray `997;2n` characters at the prompt. Background snapshot reports are now suppressed until the scene becomes active again.\n- With more than one iOS window open (such as on iPad or iPhone Duo), text selection display stayed active on an unfocused terminal, key-bar updates leaked across windows, and an inactive scene could keep or steal the keyboard during background reconnects. Selection display now follows a single active terminal responder, key-bar geometry stays scoped to its window scene, and automatic focus restoration yields to another active window while user-initiated taps, tab switches, and unlocks take focus cleanly. (On iOS 27.2, returning to a previously visited warm scene can still lose the system Pinyin candidate bar due to an OS InputUI bug that also reproduces in a plain `UITextView`.)\n\nVerified on virtual iPhones running iOS 26.4 and iOS 27.0.1 (roothide) with live mode-2031 reporting across app switches, and in Ghost Remote on an iPhone Duo simulator (iOS 27.2) with a loopback remote session for both fixes. Mac Catalyst and native AppKit builds pass `make check`, `make mac-zip-check`, and `make test`; the Mac-only window-focus and appearance hooks were not exercised in a live Mac run.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.8-482-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.8-482.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.8-482/GhostRemote-1.7.8-482.ipa",
-          "size": 7207014,
+          "buildVersion": "483",
+          "date": "2026-12-30T10:52:37Z",
+          "localizedDescription": "iGhostVT 1.7.8-483 fixes rootless command execution and user lookup in `ighostvtd-io`; it connects to devices on any 1.7 release.\n\n- Running a command with an unprefixed executable path such as `/bin/sh` — including MCP `shell_exec` with its default shell and `ighostvt-cli new -- /bin/sh ...` — failed with `.invalidRequest` on rootless (`/var/jb`) devices because `ShellLaunch.validate` checked only the literal path. Command validation and login-shell lookup now resolve unprefixed paths under the active bootstrap prefix without double-prefixing paths already under `/var/jb`.\n- On rootless devices without `/var/jb/etc/passwd` (or without a `mobile` entry in the bootstrap passwd file), `ighostvtd-io` could fail to resolve `mobile` (uid 501) and leave sessions running without dropping privileges from root. `PasswdEntry` now checks the bootstrap passwd file (name then uid) before falling back to the system `/etc/passwd` and thread-safe libc `getpwnam_r`/`getpwuid_r` on iOS, while keeping macOS sessions scoped to the current user.\n\nVerified on virtual iPhones and iPads running iOS/iPadOS 26.4 and 27.x across both rootless (`/var/jb`, exercising the system `/etc/passwd` fallback to `uid=501` where `/var/jb/etc/passwd` is absent) and roothide bootstraps with `ighostvt-cli new -- /bin/sh -c ...` and default login shells, plus `make check`, `make mac-zip-check`, `make test`, and an `-O` optimized `PTYHarness` run.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.8-483-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.8-483.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.8-483/GhostRemote-1.7.8-483.ipa",
+          "size": 7207021,
           "minOSVersion": "15.0"
         }
       ]
@@ -1424,11 +1424,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.10.3",
-          "date": "2026-12-30T04:39:35Z",
-          "localizedDescription": "# HGhubX v3.10.3\n\n本版是标准版 `v3.10.2` 后的小幅体验修复更新，重点打磨移动端底部搜索栏唤出软键盘的平滑度、修复平板与展开屏标准底栏错位遮挡并优化主标签切换流畅度；覆盖标准版桌面端、移动端与 HarmonyOS（Android TV 本次无代码变更，继续沿用 `tv-v3.10.2`）。\n\n## 新增与优化\n1. **主标签切换流畅度与温热预解冻优化（#802）**：恢复已访问主标签 45 秒离屏温热驻留，并在按下底栏标签、搜索球或返回球时提前预解冻已休眠页签（取消按压 2.5 秒后自动回休眠）；温热回切跳过同步滚动回填，记忆化分类频道卡片与横轨并将回切尺寸重测延后至 210ms 转场结束后；同步停用隐藏态底栏圆球与收起胶囊的实时毛玻璃和阴影开销，并为进场页签补齐布局绘制隔离，显著减少平板与手机切页首帧卡顿。\n\n## 修复\n1. **平板与非侧栏展开屏标准底栏错位与遮挡修复（#802）**：修复 Android/iPad 平板竖横屏及非侧栏展开屏上悬浮底栏贴死左侧、右侧搜索球压住「我的」、搜索展开与下滑收拢失效及页面底部内容被底栏遮挡的问题；底栏恢复居中分离式胶囊布局与完整底部安全留白，iPhone Duo 侧边竖栏保持不变。\n2. **移动端点击搜索唤出软键盘抽搐跳动修复（#801）**：修复点击底部搜索栏或清空按钮时底栏上下抽搐、iOS 键盘动画中途重置视口偏移、竖屏高键盘误切换 48px 短横屏紧凑栏以及搜索球展开图标跳位与毛玻璃闪回的问题；键盘抬升改为纯 GPU 1:1 锁步跟踪，搜索球保持等高与固定 44px 图标槽位。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包（原地覆盖升级保留数据）与便携包 `HGhubX_3.10.3_x64_portable.zip`，Linux 提供 `HGhubX_3.10.3_amd64.deb` 与 `HGhubX_3.10.3_x86_64.rpm`，macOS 提供 `HGhubX_3.10.3_arm64.dmg`（Apple 芯片）与 `HGhubX_3.10.3_x86_64.dmg`（Intel 芯片）；三端桌面包均随包内置对应架构的 LGPL `libmpv`。\n- Android 按处理器架构提供签名 APK（`versionCode=3010003`），同签名覆盖安装可保留本机视频源、收藏与观看记录；iOS 的 `HGhubX_3.10.3_ios.ipa`（内置 LGPL `MPVKit`）与 HarmonyOS 的 `HGhubX_3.10.3_ohos_arm64_unsigned.hap` 需自行签名安装。\n- Android TV 本次无代码变更，继续使用独立的 `tv-v3.10.2` 安装包，不与标准版混装。\n\n## 验证\n- 合并前完整变更已通过 [CI #52672547624](https://github.com/zxsos/HGhubX/actions/runs/52672547624)（全部 11 项通过，含 4 组浏览器冒烟与 2 组播放回归）、主干 [TV CI #52672942377](https://github.com/zxsos/HGhubX/actions/runs/52672942377) 与 [Publish i18n Packs #52672942275](https://github.com/zxsos/HGhubX/actions/runs/52672942275)。\n- 发布前已完成本地版本字段同步、i18n 词典、文档链接、壳净度、体积预算、Apple 工作流核验与 Chromium 多视口（Android 平板横竖屏 / iPad / 手机 / iPhone Duo）实测；各平台正式安装包与签名校验由 `v3.10.3` Release workflow 执行。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.10.3/HGhubX_3.10.3_ios.ipa",
-          "size": 21896695,
+          "version": "3.10.4",
+          "date": "2026-12-30T12:02:29Z",
+          "localizedDescription": "# HGhubX v3.10.4\n\n本版是标准版 `v3.10.3` 后的小幅性能与界面体验更新，重点加速视频源切换、冷启动与切源静默预热及首页/分类跨源列表加载，并修复窄屏设置页下拉挤压变形与错误恢复按钮网格空槽问题；覆盖标准版桌面端、移动端与 HarmonyOS（Android TV 同步独立发布 `tv-v3.10.3`）。\n\n## 新增与优化\n1. **视频源切换加速、静默预热与跨源列表秒开缓存（#806）**：源目录快照与线路配置常驻内存，切源落盘不阻塞读路径；冷启动与切源后在后台静默预热当前视频源运行时（不发起额外网络请求），纯 HTTP 视频源跳过冗余的内置浏览器清理；健康主线路下延迟探测镜像源、合并连续快速切源的自动选线请求并防止跨源写回。前端快捷切源与「设置 → 视频源」首帧直出列表、图标按可见区域按需读取并按源精确订阅，首页与分类页新增跨源快照缓存（分别覆盖最近 12 源与 8 源），切入登录态源消除游客态先拉丢弃与登录后重拉的重复请求。\n\n## 修复\n1. **窄屏设置页下拉选择行挤压变形与对齐修复（#804）**：修复 320–430px 手机窄屏下「播放引擎」「硬件解码」「固定倍速」等选择行标题被压成竖排单字或长选项截断的问题 -> 窄屏改为标题占首行、下拉控件次行全宽展开，宽屏自动恢复三列横排；同步修复子标题与正文行图标对齐偏差，以及多源收藏、视频源筛选与定时关闭倒计时运行态的窄屏横向挤压。\n2. **错误恢复操作栏与「我的」页入口网格空槽修复（#805）**：修复页面加载失败提示遮罩在 3 项按钮组合下出现单列半宽空槽、「我的」页仅启用单一入口时右侧留白，以及「完成站点验证」按钮偶发通屏紧贴左右边界的问题 -> 1–4 项操作按钮对称铺满、奇数末项通栏对齐，「完成站点验证」统一收敛为居中胶囊按钮。\n3. **发布通知相册跳过校验清单文件（#803）**：Telegram 正式发布群通知不再附带 `SHA256SUMS.txt`，校验清单仅保留在 GitHub Release 页面。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包（原地覆盖升级保留数据）与便携包 `HGhubX_3.10.4_x64_portable.zip`，Linux 提供 `HGhubX_3.10.4_amd64.deb` 与 `HGhubX_3.10.4_x86_64.rpm`，macOS 提供 `HGhubX_3.10.4_arm64.dmg`（Apple 芯片）与 `HGhubX_3.10.4_x86_64.dmg`（Intel 芯片）；三端桌面包均随包内置对应架构的 LGPL `libmpv`。\n- Android 按处理器架构提供签名 APK（`versionCode=3010004`），同签名覆盖安装可保留本机视频源、收藏与观看记录；iOS 的 `HGhubX_3.10.4_ios.ipa`（内置 LGPL `MPVKit`）与 HarmonyOS 的 `HGhubX_3.10.4_ohos_arm64_unsigned.hap` 需自行签名安装。\n- Android TV 同步独立发布为 `tv-v3.10.3`，不与标准版混装。\n\n## 验证\n- PR #806 合并前已通过 [CI #52728670550](https://github.com/zxsos/HGhubX/actions/runs/52728670550)（全部 11 项通过，含 4 组浏览器冒烟与 2 组播放回归）、[TV CI #52728670659](https://github.com/zxsos/HGhubX/actions/runs/52728670659) 与 [i18n Packs Check #52728670655](https://github.com/zxsos/HGhubX/actions/runs/52728670655)；此前主干变更（#803–#805）已通过 [CI #52713169225](https://github.com/zxsos/HGhubX/actions/runs/52713169225) 与 [TV CI #52713169161](https://github.com/zxsos/HGhubX/actions/runs/52713169161)。\n- 发布前已完成本地版本字段同步、文档链接、壳净度、体积预算与 Apple 工作流核验；i18n 词典及各平台正式安装包与签名校验由 `v3.10.4` Release workflow 执行。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.10.4/HGhubX_3.10.4_ios.ipa",
+          "size": 21911095,
           "minOSVersion": "15.0"
         }
       ]
@@ -2311,11 +2311,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "0.4.23",
-          "date": "2026-12-29T14:46:52Z",
-          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.23-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.23-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android 启动稳定性、断点续传、平台排序与核心提速（Android & iOS）** 修复 Android 启动内核途中被系统强杀或清后台后永久停在「内核上次启动时崩溃了」且覆盖重装无法进入的问题（单次强杀自动重启、连续两次才拦截并兼容 0.4.22 旧标记自恢复，#1808）；Android & iOS 全播放器新增画面旋转与镜像（#1775）；抖音评论回复三端统一按 `reply_to_reply_id` 展示嵌套层级（#1806）；手机/电视红果短剧「追剧」先出列表再后台检查更新、秒开不等待（#1790）；手机「切换平台」支持长按拖动自由排序（#1791）；影视下载支持断点续传并可保存到手机公共目录（#1781）；小红书/Instagram/X/Reddit/知乎插件支持视频与单图直接保存到相册（#1776）。\n- **Android TV 遥控器交互统一与手势/刷新修复（Android & Android TV）** 统一 Android TV 短视频与长视频遥控器交互：左右键快进/快退（步长可设）、底部精简信息栏与操作面板、信息栏显示发布时间与 IP 属地、缓冲不再反复弹出已隐藏的信息栏（#736、#1792、#1796、#1797）；在当前频道再按 OK 即可刷新，抖音和聚合直播新增「刷新」按钮（#1795）。修复手机短视频从「弹/锁/横屏」或右侧按钮起滑无法切视频（#1783）；从直播间返回「关注直播」自动刷新列表（#1774）；App 推荐载入失败时显示明确报错与登录/重试入口（#1777）；移动端连接漏发中间证书的自建 Jellyfin/Emby 服务器自动补全证书链并信任用户 CA（#1772）。\n- **共享核心升级（Android & iOS）** 虎牙账号同步「我的关注」（#1793）；虎牙长播超 10 秒 GOP 缓存去重防卡顿（#1807）；B 站收藏夹支持播放「仅自己可见」视频（#1794）；macOS/iOS 播放含重复 AUD 的 HLS TS 直播不再画面跳动（#1779）；红果短剧片库、评论与核心能力对齐。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nSideStore Source：`https://mydouyin.pages.dev/mydouyin/sidestore-source.json`\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.23-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.23/mydouyin-ios-0.4.23-unsigned.ipa",
-          "size": 22933400,
+          "version": "0.4.24",
+          "date": "2026-12-30T08:05:11Z",
+          "localizedDescription": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.24-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.24-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **插件生态大升级：短剧播放器对齐红果与第三方插件订阅（Android）** Android 竖屏刷剧播放器不再硬编码绑定红果，懂片帝及第三方短剧插件均可使用选集、倍速、画质、下载、弹幕、上下滑切集与自动连播（#1825）；手机端「设置 › 插件市场 › 插件订阅」支持添加、删除、导入/导出订阅链接及单源一键安装/更新/卸载，并向第三方插件开放首页大屏轮播（`type: \"hero\"`）、榜单（`type: \"top10\"`）与影视详情版式，同时防止订阅源冒充或一键顶替官方插件（#1828）；Android TV 放开所有声明 `reader` 能力的第三方插件进入电视阅读器（#1832）。\n- **抖音原生动态照片保存、播完暂停、精简右侧栏与手势修复（Android）** 抖音「分享和更多 › 保存实况」升级为标准原生 Motion Photo（无损转封装短片并混入 AAC 配乐拼成单张 `_1MP.jpg`，适配 Google 相册 / 小米 / OPPO / vivo，#1837）；新增「播完暂停」开关（设置与更多面板均可切，优先于自动连播，#1820）；新增默认关闭的可选「精简右侧栏」4 键模式（聚合点赞/收藏/听抖音，#1845）；修复从作者名及左下角可点区起手上下滑无法切视频（#1844）。\n- **红果冷启动秒开、封面持久缓存、番茄听书后台保活与 B 站最常访问（Android & Android TV）** 修复 Android 封面磁盘缓存因含启动端口/token 与 CDN 签名导致每次重启全部重下的问题（全平台封面受益），叠加红果本地记录首刷免等云同步，冷启动秒出列表（#1819）；红果刷剧页修复右侧「分享」误开播放设置并在爱心上方补齐出品方头像入口（#1826），双端演职员与演员作品页对齐（#1817）；B 站「动态」顶部新增「最常访问」UP 主头像横排（#1827）；番茄官方听书接入前台服务与换章唤醒锁修复锁屏自动换章连不上内核报错，并修复书架更新检查超时误标已查（#1839）；Android TV 修复抖音上下键呼出面板不生效（补上一个/下一个按钮）、红果长按菜单误触发立即播放、返回主界面焦点跳搜索栏，并将「音量均衡」与「默认播放倍速」拆为独立两行（#1836）。\n- **共享核心升级（Android & iOS）** 红果取消本地/云端观看记录上限（#1841）；B 站收藏夹仅按抹空标题判失效彻底放行私密视频（#1794）；懂片帝 403 自动回退直连（#1847）；WebDAV 缩略图与 `imageHeaders`（#1846）；插件选集 `locked` 透传与下一集跳过（#1830）；番茄书城「全部」题材（#1818）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nSideStore Source：`https://mydouyin.pages.dev/mydouyin/sidestore-source.json`\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.24-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.24/mydouyin-ios-0.4.24-unsigned.ipa",
+          "size": 22949347,
           "minOSVersion": "17.0"
         }
       ]
@@ -2607,11 +2607,11 @@
       "versions": [
         {
           "version": "2.2.2",
-          "buildVersion": "5726",
-          "date": "2026-12-27T13:25:45Z",
-          "localizedDescription": "修复 #3796 #3824\r\n修复 #3801 by @prolet1966\r\n修复 #3792 by @ShionjiArt\r\n修复 #3773 by @xiaquwan1001\r\n\r\n直播支持长按点赞点亮灯牌 #3776 co-by @Rim-World",
-          "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre2/PiliPlus_ios_2.2.2%2B5726.ipa",
-          "size": 25155285,
+          "buildVersion": "5765",
+          "date": "2026-12-30T06:08:53Z",
+          "localizedDescription": "修复直播间点赞 #3857\r\n修复 #3831 #3842 #3847\r\n修复重载评论时回顶 #3867\r\n修复 bug #3879 by @qianyouwu\r\n修复`粗体`跟随自定义字体粗细 #3805\r\n修复 DLNA, test #3822 by @qwe795138426\r\n修复 iOS 27 滑动卡顿 #3886 by @yddxyi\r\n修复下载文件写入方式 #3827 by @huocai250\r\n修复动态加载检查 offset #3828 by @huocai250\r\n修复登录输入时错误隐藏输入法 #3869 by @xiaquwan1001\r\n修复图片大图链接，支持关闭查看大图时显示加载进度条 #3868\r\n修复 WBI key #3826 by @huocai250 #3889 by @MiohalationM\r\n修复空检查 #3875 by @MiohalationM #3891 by @xiaquwan1001\r\n修复返回上一个视频后，晚到的播放地址不再替换当前视频 #3830 by @ShionjiArt\r\n\r\n桌面端隐藏标题栏时支持拖拽窗口 #3367\r\n增加 AppStream metainfo 文件 #3834 by @guoyunhe\r\n番剧复制链接时可选是否带播放进度 #3862 by @mmy-001\r\n本地黑名单UID框支持换行符分隔导入多条UID #3839 by @AoiAihana\r\n搜索放开结束时间可选范围，自动重置未改动起始时间 #3860 by @Alann454",
+          "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre3/PiliPlus_ios_2.2.2%2B5765.ipa",
+          "size": 25433314,
           "minOSVersion": "14.0"
         }
       ]
@@ -3740,15 +3740,81 @@
   ],
   "news": [
     {
+      "appID": "com.pxx917144686.App",
+      "title": "APP 3.3.8 · 30 Dec 2026",
+      "identifier": "APP-release-3.3.8",
+      "caption": "APP 3.3.8 is available.",
+      "date": "2026-12-30T12:09:07Z",
+      "tintColor": "#50B080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/pxx917144686/APP/releases/tag/3.3.8"
+    },
+    {
       "appID": "com.hghubx.app",
-      "title": "HGhubX 3.10.3 · 30 Dec 2026",
-      "identifier": "HGhubX-release-v3.10.3",
-      "caption": "HGhubX 3.10.3 is available.",
-      "date": "2026-12-30T04:39:35Z",
+      "title": "HGhubX 3.10.4 · 30 Dec 2026",
+      "identifier": "HGhubX-release-v3.10.4",
+      "caption": "HGhubX 3.10.4 is available.",
+      "date": "2026-12-30T12:02:29Z",
       "tintColor": "#60CDFF",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
       "notify": true,
-      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.10.3"
+      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.10.4"
+    },
+    {
+      "appID": "com.rayc.cilicili",
+      "title": "cilicili 2.3.2 · 30 Dec 2026",
+      "identifier": "cilicili-release-v2.3.2",
+      "caption": "cilicili 2.3.2 is available.",
+      "date": "2026-12-30T11:53:42Z",
+      "tintColor": "#F06090",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.3.2"
+    },
+    {
+      "appID": "wiki.qaq.GhostRemote",
+      "title": "Ghost Remote 1.7.8 · 30 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.7.8-483",
+      "caption": "Ghost Remote 1.7.8 is available.",
+      "date": "2026-12-30T10:52:37Z",
+      "tintColor": "#009051",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.8-483"
+    },
+    {
+      "appID": "com.antunes.app",
+      "title": "Antunes 5.7 · 30 Dec 2026",
+      "identifier": "Antunes-release-5.7",
+      "caption": "Antunes 5.7 is available.",
+      "date": "2026-12-30T09:07:51Z",
+      "tintColor": "#222222",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.7"
+    },
+    {
+      "appID": "dev.margbug.mydouyin.ios",
+      "title": "MyDouyin 0.4.24 · 30 Dec 2026",
+      "identifier": "MyDouyin-release-mobile-v0.4.24",
+      "caption": "MyDouyin 0.4.24 is available.",
+      "date": "2026-12-30T08:05:11Z",
+      "tintColor": "#25F4EE",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.24"
+    },
+    {
+      "appID": "com.example.piliplus",
+      "title": "PiliPlus 2.2.2 · 30 Dec 2026",
+      "identifier": "PiliPlus-release-2.2.2-pre3",
+      "caption": "PiliPlus 2.2.2 is available.",
+      "date": "2026-12-30T06:08:53Z",
+      "tintColor": "#73b480",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PiliPlus/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.2-pre3"
     },
     {
       "appID": "app.polaris.ios",
@@ -3771,17 +3837,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
       "notify": true,
       "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.4.1"
-    },
-    {
-      "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.7.8 · 30 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.8-482",
-      "caption": "Ghost Remote 1.7.8 is available.",
-      "date": "2026-12-30T02:15:51Z",
-      "tintColor": "#009051",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.8-482"
     },
     {
       "appID": "org.zhaohe.MiniWatts",
@@ -3826,17 +3881,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp",
       "notify": true,
       "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.5"
-    },
-    {
-      "appID": "dev.margbug.mydouyin.ios",
-      "title": "MyDouyin 0.4.23 · 29 Dec 2026",
-      "identifier": "MyDouyin-release-mobile-v0.4.23",
-      "caption": "MyDouyin 0.4.23 is available.",
-      "date": "2026-12-29T14:46:52Z",
-      "tintColor": "#25F4EE",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.23"
     },
     {
       "appID": "com.twindesk.ios",
@@ -3892,17 +3936,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/master/apps/LiveContainer+SideStore/images/news.webp",
       "notify": true,
       "url": "https://github.com/LiveContainer/LiveContainer/releases/tag/nightly"
-    },
-    {
-      "appID": "com.pxx917144686.App",
-      "title": "APP 3.3.7 · 29 Dec 2026",
-      "identifier": "APP-release-3.3.7",
-      "caption": "APP 3.3.7 is available.",
-      "date": "2026-12-29T06:59:28Z",
-      "tintColor": "#50B080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/pxx917144686/APP/releases/tag/3.3.7"
     },
     {
       "appID": "com.local.STV",
@@ -3969,17 +4002,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TiebaPure/images/news.webp",
       "notify": true,
       "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.5.0"
-    },
-    {
-      "appID": "com.antunes.app",
-      "title": "Antunes 5.6 · 28 Dec 2026",
-      "identifier": "Antunes-release-5.6",
-      "caption": "Antunes 5.6 is available.",
-      "date": "2026-12-28T20:24:14Z",
-      "tintColor": "#222222",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.6"
     },
     {
       "appID": "cz.kolbi.wqfiles",
@@ -4070,17 +4092,6 @@
       "url": "https://github.com/Leviidev/Husk/releases/tag/3.5.1"
     },
     {
-      "appID": "com.rayc.cilicili",
-      "title": "cilicili 2.3.1 · 27 Dec 2026",
-      "identifier": "cilicili-release-v2.3.1",
-      "caption": "cilicili 2.3.1 is available.",
-      "date": "2026-12-27T19:19:03Z",
-      "tintColor": "#F06090",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.3.1"
-    },
-    {
       "appID": "com.ligg.animeflow",
       "title": "AnimeFlow 2.8.2 · 27 Dec 2026",
       "identifier": "AnimeFlow-release-v2.8.2",
@@ -4090,17 +4101,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AnimeFlow/images/news.webp",
       "notify": true,
       "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.2"
-    },
-    {
-      "appID": "com.example.piliplus",
-      "title": "PiliPlus 2.2.2 · 27 Dec 2026",
-      "identifier": "PiliPlus-release-2.2.2-pre2",
-      "caption": "PiliPlus 2.2.2 is available.",
-      "date": "2026-12-27T13:25:45Z",
-      "tintColor": "#73b480",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PiliPlus/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.2-pre2"
     },
     {
       "appID": "com.duke486.pixez.ipad",
