@@ -21,11 +21,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.4.0",
-          "date": "2026-12-28T12:45:02Z",
-          "localizedDescription": "# CarWithin iOS 1.4.0 (32)\n\n**使用本机 CarPlay 的 iPhone 用户请暂缓升级到 iOS 27.4。** 已升级的用户请等待后续适配。浏览器和支持的 Wi-Fi 仪表会自动切换到兼容模式，默认显示 GPS 数字仪表。\n\n- 打开 App 时已有可用 Wi-Fi 地址，浏览器投屏可直接启动。检测到切网或重新获取 IP 时仍会等待地址稳定。\n- 浏览器现在可以打开 http://c.local/。短地址默认开启，可自定义名称。旧默认端口 9888 会迁移到 80，自定义端口保留。\n- 在「设置 → 投屏模式」选择兼容模式，显示 GPS 数字仪表或动态测试画面。混合模式（实验）可将 CarPlay 主屏或副屏地图与 GPS 仪表分屏显示。\n- 改善通话和音频中断期间的投屏恢复。在「反馈与建议」一键导出日志或创建邮件草稿，日志包含应用版本、机型和系统版本。\n- 调整首驱 4.3 寸显示区域，新增春风 800NK 标准版 5 寸、三阳哈士奇 150 和巡弋 250 等车型预设。\n\n短地址需要车机支持 mDNS 并允许局域网访问。打不开时请使用 App 显示的 IP 地址。特斯拉浏览器尚未实车验证。混合模式可能增加发热和延迟，GPS 速度仅供参考。\n\n下载 `CarWithin-1.4.0-unsigned.ipa`，自行签名安装。覆盖升级请沿用原 Bundle ID 和兼容的签名配置。\n\n## English\n\n**If you use on-device CarPlay, hold off on upgrading to iOS 27.4.** On-device CarPlay support is pending. On iOS 27.4, browser and supported Wi-Fi dashboard outputs switch to Compatibility mode with the GPS speedometer by default.\n\n- Browser projection can start immediately when Wi-Fi already has an address at launch. The app still waits for the address to settle after network changes.\n- Open http://c.local/ in a browser. The alias is on by default and can be renamed. The old default port 9888 migrates to 80. Custom ports are retained.\n- Choose Compatibility mode for a GPS speedometer or animated test pattern. Experimental split view pairs the CarPlay home screen or secondary map with the speedometer.\n- Improved handling of calls and audio interruptions. Export logs or draft an email from Feedback. Logs include the app version, device model and OS version.\n- Adjusted the Shouqu 4.3-inch display area and added presets including the CFMOTO 800NK Standard 5-inch, SYM Husky 150 and SYM Cruisym 250.\n\nThe short address requires mDNS and LAN access. If it fails, use the IP address shown in the app. Tesla browsers have not been verified in a vehicle. Split view may increase heat and latency. GPS speed is for reference only.\n\nDownload and sign `CarWithin-1.4.0-unsigned.ipa`. To upgrade in place, keep your previous bundle ID and compatible signing settings.",
-          "downloadURL": "https://gh-proxy.com/https://github.com/xmz28/CarWithin/releases/download/v1.4.0/CarWithin-1.4.0-unsigned.ipa",
-          "size": 7551605,
+          "version": "1.4.1",
+          "date": "2026-12-30T02:20:15Z",
+          "localizedDescription": "# CarWithin iOS 1.4.1（33）\n\n**使用本机 CarPlay 的 iPhone 用户请暂缓升级到 iOS 27.4。已升级的用户请等待后续适配，可先在浏览器和支持的 Wi-Fi 仪表上使用兼容模式。**\n\n- 设置首页按用途分为五组。选择和添加 Wi-Fi 都在「Wi-Fi 与网络」，「主屏与副屏」和「画面与布局」分开设置。\n- iPhone 投屏到 Wi-Fi 仪表时，可在「后台与自动化 → 随车自动化」开启出画后自动锁屏，或设置断电 5、10、30、60 秒后停止投屏。倒计时内恢复供电会取消停止。\n- 快捷指令「停止 CarPlay」可在后台执行，等待连接时也能取消启动。\n- 浏览器投屏遇到 HTTP 80 端口被占用时，会尝试备用端口。请按 App 显示的完整地址访问。\n- 在「反馈与建议」导出日志时，可查看最近一次投屏的阶段、音频中断和输出切换记录。单独分享历史日志时，不再混入其他会话的摘要。\n\n### 锁屏前请留意\n\n先打开「锁屏与后台继续运行」。使用本机 CarPlay 时，还需在系统设置中开启「锁定时允许 CarPlay」。出画稳定约 30 至 45 秒后，系统才开始按自动锁定时长计时。持续操作可能延后锁屏。断电停止仅在检测到过充电后生效。\n\n下载 `CarWithin-1.4.1-unsigned.ipa` 后请自行签名。覆盖安装请沿用原 Bundle ID 和兼容签名。\n\n## English\n\n**If you use on-device CarPlay, hold off on upgrading to iOS 27.4. If you have already upgraded, use Compatibility mode with browsers and supported Wi-Fi dashboards while support is pending.**\n\n- Settings now has five groups. Add and select networks in Wi-Fi & Network. CarPlay Screen and Display & Layout have separate controls.\n- For Wi-Fi dashboards on iPhone, open Background & Automation → Vehicle automation to allow automatic locking after video starts or stop projection 5, 10, 30 or 60 seconds after power loss. Restoring power before the deadline cancels the stop.\n- The Stop CarPlay shortcut can run in the background and cancel a pending start.\n- Browser projection tries an alternate HTTP port when port 80 is busy. Use the full address shown in the app.\n- Logs exported from Feedback & Suggestions include the latest projection stage, audio interruptions and output changes. Individual historical logs omit the latest session summary.\n\nEnable background operation and, for on-device CarPlay, Allow CarPlay While Locked. The Auto-Lock timer starts about 30 to 45 seconds after stable video begins. Continued input may delay locking. Power-loss detection requires a previous charging state.\n\nSign `CarWithin-1.4.1-unsigned.ipa` before installing. For an in-place upgrade, keep your existing bundle ID and compatible signing settings.",
+          "downloadURL": "https://gh-proxy.com/https://github.com/xmz28/CarWithin/releases/download/v1.4.1/CarWithin-1.4.1-unsigned.ipa",
+          "size": 7568490,
           "minOSVersion": "16.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
-      "title": "CarWithin 1.4.0 · 28 Dec 2026",
-      "identifier": "CarWithin-release-v1.4.0",
-      "caption": "CarWithin 1.4.0 is available.",
-      "date": "2026-12-28T12:45:02Z",
+      "title": "CarWithin 1.4.1 · 30 Dec 2026",
+      "identifier": "CarWithin-release-v1.4.1",
+      "caption": "CarWithin 1.4.1 is available.",
+      "date": "2026-12-30T02:20:15Z",
       "tintColor": "#03E4BD",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
       "notify": true,
-      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.4.0"
+      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.4.1"
     }
   ]
 }

@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.10.0",
-          "date": "2026-12-26T16:25:26Z",
-          "localizedDescription": "# HGhubX v3.10.0\n\n本版围绕视觉重塑、播放体验升级与流畅度优化全面更新：带来全新影院曜石配色与晶透液态玻璃界面、分类页跨频道焦点轮播、播放定时关闭、最高 5× 倍速记忆、直播 HTTP-FLV 支持以及多项启动与滑动性能优化；覆盖标准版桌面端、移动端与 HarmonyOS（Android TV 同步独立发布 `tv-v3.10.0`）。\n\n## 新增与优化\n1. **全新影院曜石视觉与液态玻璃界面（#739、#740、#741、#743、#746）**：重塑经典风格配色、海报卡片比例、详情背景与自适应选集；Android 默认采用经典视觉，移动端底栏支持晶透液态玻璃质感与向下滚动自动折叠收纳，桌面端同步优化侧栏与播放控件层次。\n2. **分类页跨频道焦点轮播与去重整理（#743、#757）**：分类页顶部新增立体卡片轮播，按多频道轮询混排焦点推荐；自动去除快捷入口与频道列表中的重复分类项。\n3. **「我的」页继续观看横栏与设置聚类重组（#741、#745）**：在「我的」页新增横向滑动「继续观看」卡片栏；将「设置」页入口移入个人页并按功能分组展示，常见操作一步直达。\n4. **视频源站点图标缓存与快切默认分组（#747、#749）**：自动缓存并展示视频源站点图标，辨识更直观；打开「切换视频源」时默认定位到当前使用源所在分组并自动居中，无需每次从「全部」重新翻找。\n5. **跨平台定时关闭（#744）**：在「设置 → 播放」与播放页「更多」菜单新增定时关闭，支持「播完当前集」、15～90 分钟预设、1～480 分钟自定义与运行中延长 15 分钟，到点自动暂停播放。\n6. **最高 5× 倍速与固定倍速记忆（#737）**：倍速上限扩展至 5×，支持跨集、跨片记住固定播放倍速。\n7. **直播 HTTP-FLV 流式播放支持（#758）**：支持声明直播 FLV 能力的视频源直接流式播放，覆盖常见视频与音频编码，无整包缓冲超时问题。\n8. **跟随系统粗体文字（#738）**：支持在界面中响应系统粗体文字偏好。\n9. **启动、切页与后台缓存性能优化（#751、#753、#754、#755）**：精简启动阶段重复读写并提前预加载核心状态，合并底栏滚动折叠与分类书架重绘，限制非活跃视频源包内存占用并并行读取站点图标。\n\n## 修复\n1. **移动端横向滑动与底栏边界手势（#748、#752、#756）**：修复「继续观看」横栏与多源聚合搜索结果横滑时误触切换标签页或底层列表的问题；修复移动端底栏左右拖出屏幕边界的问题，恢复设置页玻璃质感与页面切换动效。\n2. **不支持 HEVC 设备的播放选流回退（#750）**：选择高画质流前先探测当前设备解码能力，避免不支持 HEVC 的设备直接选入黑屏流。\n3. **播放 Cookie 作用域隔离（#742）**：将视频源返回的媒体 Cookie 严格限定在对应媒体会话内，避免跨会话串用。\n4. **纯文本分集标题与图文详情调用（#734、#736）**：兼容非纯数字的分集标题展示并更新对应标签文案；修复部分图文源打开详情时未调用图文接口的问题。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包（支持覆盖升级保留数据）与便携包 `HGhubX_3.10.0_x64_portable.zip`；Linux 按发行版选择 `HGhubX_3.10.0_amd64.deb` 或 `HGhubX_3.10.0_x86_64.rpm`。\n- macOS 按芯片架构选择 `HGhubX_3.10.0_arm64.dmg`（Apple 芯片）或 `HGhubX_3.10.0_x86_64.dmg`（Intel 芯片）。\n- Android 按处理器架构选择签名 APK（`versionCode=3010000`），同签名覆盖安装可保留本机视频源、收藏与观看记录；iOS 的 IPA 与 HarmonyOS 的 HAP 需自行签名安装。\n- Android TV 请使用独立的 `tv-v3.10.0` 安装包，不与标准版混装。\n\n## 致谢\n- 感谢代码贡献者 @makisekurisu-jp 贡献纯文本分集标题兼容与图文详情接口修复（#734、#736）。\n\n## 验证\n- 主干代码已通过 [CI #51966197061](https://github.com/zxsos/HGhubX/actions/runs/51966197061)、[TV CI #51966197052](https://github.com/zxsos/HGhubX/actions/runs/51966197052) 与 [Publish i18n Packs #51966197042](https://github.com/zxsos/HGhubX/actions/runs/51966197042)。\n- 发布前已完成本地版本字段同步、i18n 词典、文档链接、壳净度、体积预算与 Apple 工作流核验；各平台正式安装包体积控制与签名构建由 `v3.10.0` Release workflow 执行。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/zxsos/HGhubX/releases/download/v3.10.0/HGhubX_3.10.0_ios.ipa",
-          "size": 8290643,
+          "version": "3.10.3",
+          "date": "2026-12-30T04:39:35Z",
+          "localizedDescription": "# HGhubX v3.10.3\n\n本版是标准版 `v3.10.2` 后的小幅体验修复更新，重点打磨移动端底部搜索栏唤出软键盘的平滑度、修复平板与展开屏标准底栏错位遮挡并优化主标签切换流畅度；覆盖标准版桌面端、移动端与 HarmonyOS（Android TV 本次无代码变更，继续沿用 `tv-v3.10.2`）。\n\n## 新增与优化\n1. **主标签切换流畅度与温热预解冻优化（#802）**：恢复已访问主标签 45 秒离屏温热驻留，并在按下底栏标签、搜索球或返回球时提前预解冻已休眠页签（取消按压 2.5 秒后自动回休眠）；温热回切跳过同步滚动回填，记忆化分类频道卡片与横轨并将回切尺寸重测延后至 210ms 转场结束后；同步停用隐藏态底栏圆球与收起胶囊的实时毛玻璃和阴影开销，并为进场页签补齐布局绘制隔离，显著减少平板与手机切页首帧卡顿。\n\n## 修复\n1. **平板与非侧栏展开屏标准底栏错位与遮挡修复（#802）**：修复 Android/iPad 平板竖横屏及非侧栏展开屏上悬浮底栏贴死左侧、右侧搜索球压住「我的」、搜索展开与下滑收拢失效及页面底部内容被底栏遮挡的问题；底栏恢复居中分离式胶囊布局与完整底部安全留白，iPhone Duo 侧边竖栏保持不变。\n2. **移动端点击搜索唤出软键盘抽搐跳动修复（#801）**：修复点击底部搜索栏或清空按钮时底栏上下抽搐、iOS 键盘动画中途重置视口偏移、竖屏高键盘误切换 48px 短横屏紧凑栏以及搜索球展开图标跳位与毛玻璃闪回的问题；键盘抬升改为纯 GPU 1:1 锁步跟踪，搜索球保持等高与固定 44px 图标槽位。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包（原地覆盖升级保留数据）与便携包 `HGhubX_3.10.3_x64_portable.zip`，Linux 提供 `HGhubX_3.10.3_amd64.deb` 与 `HGhubX_3.10.3_x86_64.rpm`，macOS 提供 `HGhubX_3.10.3_arm64.dmg`（Apple 芯片）与 `HGhubX_3.10.3_x86_64.dmg`（Intel 芯片）；三端桌面包均随包内置对应架构的 LGPL `libmpv`。\n- Android 按处理器架构提供签名 APK（`versionCode=3010003`），同签名覆盖安装可保留本机视频源、收藏与观看记录；iOS 的 `HGhubX_3.10.3_ios.ipa`（内置 LGPL `MPVKit`）与 HarmonyOS 的 `HGhubX_3.10.3_ohos_arm64_unsigned.hap` 需自行签名安装。\n- Android TV 本次无代码变更，继续使用独立的 `tv-v3.10.2` 安装包，不与标准版混装。\n\n## 验证\n- 合并前完整变更已通过 [CI #52672547624](https://github.com/zxsos/HGhubX/actions/runs/52672547624)（全部 11 项通过，含 4 组浏览器冒烟与 2 组播放回归）、主干 [TV CI #52672942377](https://github.com/zxsos/HGhubX/actions/runs/52672942377) 与 [Publish i18n Packs #52672942275](https://github.com/zxsos/HGhubX/actions/runs/52672942275)。\n- 发布前已完成本地版本字段同步、i18n 词典、文档链接、壳净度、体积预算、Apple 工作流核验与 Chromium 多视口（Android 平板横竖屏 / iPad / 手机 / iPhone Duo）实测；各平台正式安装包与签名校验由 `v3.10.3` Release workflow 执行。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/zxsos/HGhubX/releases/download/v3.10.3/HGhubX_3.10.3_ios.ipa",
+          "size": 21896695,
           "minOSVersion": "15.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.hghubx.app",
-      "title": "HGhubX 3.10.0 · 26 Dec 2026",
-      "identifier": "HGhubX-release-v3.10.0",
-      "caption": "HGhubX 3.10.0 is available.",
-      "date": "2026-12-26T16:25:26Z",
+      "title": "HGhubX 3.10.3 · 30 Dec 2026",
+      "identifier": "HGhubX-release-v3.10.3",
+      "caption": "HGhubX 3.10.3 is available.",
+      "date": "2026-12-30T04:39:35Z",
       "tintColor": "#60CDFF",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
       "notify": true,
-      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.10.0"
+      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.10.3"
     }
   ]
 }

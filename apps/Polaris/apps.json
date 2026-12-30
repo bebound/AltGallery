@@ -20,11 +20,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.7.0",
-          "date": "2026-12-29T11:46:06Z",
-          "localizedDescription": "## 本次变更（Polaris v0.7.0）\n\n- **新增第 6 款内置安装器 LiveContainer**：支持将安装包一键拉起至 LiveContainer 免安装容器运行，轻松突破免费 Apple ID 的 3 应用数量限制；应用卡片、待更新清单与设置页默认签名工具均自动支持切换并记住上次使用偏好。\n- **私有 GitHub Gist 一键跨设备同步**：在设置页新增零后端云端同步入口，点按即可跳转 GitHub 自动勾选最小权限生成同步令牌，无需填写任何备份编号即可自动查找或新建私有 Gist；支持收藏夹、自定义软件源与个人偏好的双向无损合并，并提供云端合并恢复、本机覆盖云端与断开同步等安全操作，同步令牌仅保存在本机、绝不写入云端或导出文件。\n- **双端开源库 100% 中文简介**：全部 iOS 与安卓收录应用均已补齐自然精炼的中文简介，快速浏览和筛选好应用一目了然。\n- **本地搜索支持意图同义词识别**：搜「漫画」「听歌」「播放器」「去广告」「自签」等中文场景词可直接命中对应的英文开源应用，搜英文关键词也能精准关联中文简介，找应用更顺手。\n- **自定义软件源健康度状态点与延迟提示**：软件源列表新增绿、黄、红三态健康度指示点与实时响应耗时，源站临时波动或刷新失败时自动保留上次缓存列表兜底不白屏。\n- **界面精简与体验打磨**：卡片采用更轻盈的无框三微标与标题行实心火苗提示，顶部升级为 6 等宽分类条在窄屏下更整齐稳重；同步精修了预发布版本号比对精度、软件源链接防误填校验与关于页细节文案。\n\n\n---\n\n**产物信息**：`polaris-v0.7.0-unsigned.ipa` · 1.93 MB · iOS 16.0+ · SHA-256 `602bffdfce2d96f763e4ce85541dc163f7bf43588db8458f8dd7f0c20faab343`\n\n<details>\n<summary>签名与安装说明</summary>\n\n### 1. 支持的签名与安装工具\n- 下载本页 Assets 中的 `polaris-v0.7.0-unsigned.ipa`（切勿下载 Source code），或通过软件源导入。\n- 可使用 **LCSign**、**Feather**、**SideStore**、**AltStore**、**TrollStore**（支持版本）或 **LiveContainer** 直接导入安装；本包为纯未签名产物，已校验不含 `embedded.mobileprovision`。\n\n### 2. Bundle ID 与 URL Scheme\n- 默认主包 Bundle ID：`app.polaris.ios`\n- 默认分享扩展 Bundle ID：`app.polaris.ios.ShareExtension`\n- 显式 App ID 证书或 LCSign 签名时可自由改写主包 Bundle ID（保留扩展时需保持 `<主包ID>.ShareExtension` 同前缀）。\n- 分享扩展采用 `polaris://import-source` URL Scheme 传参（主包同时兼容 `newworld://` 过渡），不强依赖 App Group 能力。\n\n### 3. 移除 Embedded 与扩展说明\n- 若你的证书或免费自签工具不支持签名 App Extension，请在签名工具中移除 `PlugIns/ShareExtension.appex` 后仅签主包。\n- 移除扩展不影响核心浏览、离线缓存、转签与软件源管理等全部功能。\n- 如提示存在旧的 Embedded 配置或扩展签名冲突，勾选「移除扩展 / 仅签主应用」或删除 `embedded.mobileprovision` 后重新签名即可。\n\n### 4. 版本与合规说明\n- 最低系统：iOS 16.0 · 文件大小：1.93 MB（2026353 字节）· 线上免签 PWA：[polaris.finn199502.workers.dev](https://polaris.finn199502.workers.dev/)\n- 本项目仅索引公开开源项目与外链，不托管安装包本体，不提供签名服务或证书销售；详见仓库 [README](https://github.com/capbeard/polaris#readme)。\n\n</details>",
-          "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.7.0/polaris-v0.7.0-unsigned.ipa",
-          "size": 2026353,
+          "version": "0.7.2",
+          "date": "2026-12-30T04:15:53Z",
+          "localizedDescription": "## 本次变更（Polaris v0.7.2）\n\n### 新增与升级\n- **软件源支持拖拽排序**：当订阅两个及以上软件源时，点击轮播下方更多菜单中的「调整顺序」，即可在半屏抽屉中按住右侧三横手柄自由拖拽排序；新的排列顺序会自动随本地备份与云端同步持久保存。\n- **「添加软件源」面板精简焕新**：输入框置顶成为第一视觉焦点，输入栏为空时右侧按钮自动显示「粘贴并添加」，键入链接后即刻切换为「添加」；下方推荐公开源取消复选框与多步勾选，改为单点胶囊按钮即可一键添加并解析。\n- **设置页令牌入口合二为一**：合并原有的云端同步与独立进阶令牌入口，统一收拢为「云端同步与 GitHub 令牌」，开启云端同步默认自动复用提额配额；仅需只读提额的用户仍可在抽屉底部折叠区单独配置，既有配置无缝保留。\n- **本地搜索支持英文名拼写容错**：搜索英文应用名时允许单字母拼写误差（如少打或误打一个字母仍可精准找回目标应用），同时保持精确命中与同义词联想优先排序。\n\n### 优化与修复\n- **修复 AltStore 官方公开源并无感迁移旧地址**：修正 AltStore 官方公开源直链地址以解决此前无法解析的问题，升级后会自动将老用户已订阅的旧地址无感迁移至新直链并自动去重，无需手动删源重添。\n- **增强严格软件源刷新兼容性**：部分软件源在强制刷新携带防缓存参数时会返回错误状态，现已支持自动回退纯净地址重试一次，显著提升拉取成功率。\n- **净化外部软件源简介**：自动去除外部软件源简介开头的搬运分类标签前缀，阅读更清爽；同一应用在收藏页合并展示时，优先保留开源库原本的干净简介。\n- **同步原生端自身更新追踪基线**：在 iOS 客户端收藏页中，Polaris 自身应用的更新追踪基线现已与当前真机安装版本严格对齐，与设置页「检查更新」保持完全一致。\n\n\n---\n\n**产物信息**：`polaris-v0.7.2-unsigned.ipa` · 1.94 MB · iOS 16.0+ · SHA-256 `b517cff0739acf01f7c78478ef58b4921fae9daee84c7c6584776db04eae59e4`\n\n<details>\n<summary>签名与安装说明</summary>\n\n### 1. 支持的签名与安装工具\n- 下载本页 Assets 中的 `polaris-v0.7.2-unsigned.ipa`（切勿下载 Source code），或通过软件源导入。\n- 可使用 **LCSign**、**Feather**、**SideStore**、**AltStore**、**TrollStore**（支持版本）或 **LiveContainer** 直接导入安装；本包为纯未签名产物，已校验不含 `embedded.mobileprovision`。\n\n### 2. Bundle ID 与 URL Scheme\n- 默认主包 Bundle ID：`app.polaris.ios`\n- 默认分享扩展 Bundle ID：`app.polaris.ios.ShareExtension`\n- 显式 App ID 证书或 LCSign 签名时可自由改写主包 Bundle ID（保留扩展时需保持 `<主包ID>.ShareExtension` 同前缀）。\n- 分享扩展采用 `polaris://import-source` URL Scheme 传参（主包同时兼容 `newworld://` 过渡），不强依赖 App Group 能力。\n\n### 3. 移除 Embedded 与扩展说明\n- 若你的证书或免费自签工具不支持签名 App Extension，请在签名工具中移除 `PlugIns/ShareExtension.appex` 后仅签主包。\n- 移除扩展不影响核心浏览、离线缓存、转签与软件源管理等全部功能。\n- 如提示存在旧的 Embedded 配置或扩展签名冲突，勾选「移除扩展 / 仅签主应用」或删除 `embedded.mobileprovision` 后重新签名即可。\n\n### 4. 版本与合规说明\n- 最低系统：iOS 16.0 · 文件大小：1.94 MB（2033994 字节）· 线上免签 PWA：[polaris.finn199502.workers.dev](https://polaris.finn199502.workers.dev/)\n- 本项目仅索引公开开源项目与外链，不托管安装包本体，不提供签名服务或证书销售；详见仓库 [README](https://github.com/capbeard/polaris#readme)。\n\n</details>",
+          "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.7.2/polaris-v0.7.2-unsigned.ipa",
+          "size": 2033994,
           "minOSVersion": "16.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "app.polaris.ios",
-      "title": "Polaris 0.7.0 · 29 Dec 2026",
-      "identifier": "Polaris-release-ipa-v0.7.0",
-      "caption": "Polaris 0.7.0 is available.",
-      "date": "2026-12-29T11:46:06Z",
+      "title": "Polaris 0.7.2 · 30 Dec 2026",
+      "identifier": "Polaris-release-ipa-v0.7.2",
+      "caption": "Polaris 0.7.2 is available.",
+      "date": "2026-12-30T04:15:53Z",
       "tintColor": "#F0B030",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Polaris/images/news.webp",
       "notify": true,
-      "url": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.7.0"
+      "url": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.7.2"
     }
   ]
 }

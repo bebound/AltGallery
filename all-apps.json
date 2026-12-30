@@ -248,11 +248,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "6.5.0",
-          "date": "2026-12-29T13:30:57Z",
-          "localizedDescription": "- 支持 DLNA 投屏到局域网电视，覆盖 Android 手机和平板、iOS 与桌面端，可遥控播放、自动切集，并在兼容设备上开启电视弹幕\n- 搜索支持关键词、番剧编号及番剧或剧集链接，并优化搜索建议 (#3503 by @rinnein)\n- Jellyfin 支持串流与转码播放，全平台支持外挂字幕并记住字幕选择 (#3726 by @chisaato)\n- 新增评论详情页和回复通知，可查看完整回复、从通知定位回复，并删除自己发布的评论\n- 新增弹幕质量筛选，可按评分切换弹幕档位，电视端支持使用遥控器调整 (#3774 by @GeneralK1ng)\n- 改进资源自动搜索与匹配，支持识别数据源使用的不同译名，以及收录在正篇页面中的 OVA\n\n----\n\n- 评论编辑器支持选中文字设置格式、批量上传图片和粘贴识别链接，图片以独立图片块显示，上传失败时可重试\n- 弹幕优先加载经过过滤的内容，各来源的弹幕加载完成后即可显示，减少等待 (#3754 by @GeneralK1ng)\n- 直接下载的视频文件在完成前增加可播放性检查，并明确提示无法播放的文件\n- 人物和角色详情支持复制姓名与基本信息，简介可选中文字，通过「显示更多」展开\n- 人物详情的参与作品支持显示配音作品与配音身份\n- 完善繁体中文台湾地区翻译 (#3670 by @monarchsofchaos004-gif)\n- 优化图片查看器的操作与关闭体验 (#3679 by @GeneralK1ng)\n- 手动查找资源时自动填入所选数据源的搜索关键词，并改善特殊符号、短词及剧场版等名称的关键词提取\n- 下载选源默认使用自动匹配，并在本次会话中保留选源模式和列表位置\n- 下载进度与速度实时更新，恢复历史缓存时增加完整性校验，避免损坏的缓存被标记为可播放 (#3821 by @leng-yue)\n- 缩短桌面端点击「重启更新」后的等待时间\n- 优化详情页封面加载，原图加载期间保留缩略图\n- 改善非中文系统下的中日韩文字显示 (#3749 by @NihilDigit)\n- 优化窄屏下的收藏统计显示，空间不足时自动缩写数字 (#3649 by @FatPanda8885)\n- 调整页面和个人信息区域的背景颜色，保持主题显示一致 (#3733 by @NihilDigit)\n- 降低弹幕播放时的内存开销 (#3708 by @myot233)\n- 优化半透明弹幕的绘制性能 (#3709 by @myot233)\n- 优化电视端侧边导航栏的动画性能 (#3712 by @myot233)\n- 减少电视端首页不必要的背景处理，降低资源占用 (#3721 by @myot233)\n- 优化电视端首页背景渲染，提升界面流畅度 (#3722 by @myot233)\n- 减少播放信息采集的性能开销，改善桌面端播放界面的流畅度\n- 修复网页视频和种子合集下载可能提前显示完成，导致文件不完整或无法播放的问题\n- 修复网络较慢或下载大文件时因耗时过长而反复重试、无法完成下载的问题\n- 修复部分投屏设备连接失败，以及开启代理时电视无法访问转发视频的问题\n- 修复后台下载导致投屏播放和控制卡住的问题\n- 修复合集种子中带有季数和集数的文件名识别错误，避免播放时选错剧集\n- 修复弹幕加载回退延迟和错集缓存问题，发送失败时保留编辑内容 (#3766 by @GeneralK1ng)\n- 修复顶部、底部和滚动弹幕的显示开关未生效的问题 (#3666 by @bighamx)\n- 修复掉帧或恢复播放后弹幕忽快忽慢的问题\n- 修复 iOS 打开视频增强菜单时的崩溃\n- 修复 iOS 界面图形兼容性问题\n- 修复鼠标停在播放器底栏或进度条上时控制栏仍自动隐藏的问题\n- 修复设置偶尔显示为默认值或未及时更新的问题\n- 修复 Bangumi 同步列表分页重复及由此导致的异常 (#3752 by @Verlintas)\n- 修复同一制作人员兼任多个职位时，导演等职位显示缺失的问题\n- 修复 macOS 应用异常退出后仍阻止显示器休眠的问题\n- macOS 安装包仅提供 Apple 芯片版本\n- fix(datasource-test-mcp): 用专属 dispatcher 运行无窗口 probe_video, 修复远程 HLS 的主线程校验误报 (#3628 by @wdw89)\n\n**Full Changelog**: https://github.com/open-ani/animeko/compare/v6.4.1...v6.5.0\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.5.0/ani-6.5.0-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.0/ani-6.5.0-windows-aarch64.zip\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.0/ani-6.5.0-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.5.0/ani-6.5.0-universal.apk\n\n[github-android-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v6.5.0/ani-6.5.0-arm64-v8a.apk\n\n[github-android-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v6.5.0/ani-6.5.0-armeabi-v7a.apk\n\n[github-android-x86_64]: https://github.com/open-ani/ani/releases/download/v6.5.0/ani-6.5.0-x86_64.apk\n\n[cf-win-x64]: https://d.myani.org/v6.5.0/ani-6.5.0-windows-x86_64.zip\n\n[cf-win-aarch64]: https://d.myani.org/v6.5.0/ani-6.5.0-windows-aarch64.zip\n\n[cf-linux-x64]: https://d.myani.org/v6.5.0/ani-6.5.0-linux-x86_64.appimage\n\n[cf-mac-aarch64]: https://d.myani.org/v6.5.0/ani-6.5.0-macos-aarch64.dmg\n\n[cf-ios]: https://d.myani.org/v6.5.0/ani-6.5.0.ipa\n\n[cf-android]: https://d.myani.org/v6.5.0/ani-6.5.0-universal.apk\n\n[cf-android-arm64-v8a]: https://d.myani.org/v6.5.0/ani-6.5.0-arm64-v8a.apk\n\n[cf-android-armeabi-v7a]: https://d.myani.org/v6.5.0/ani-6.5.0-armeabi-v7a.apk\n\n[cf-android-x86_64]: https://d.myani.org/v6.5.0/ani-6.5.0-x86_64.apk\n\n[ghproxy-win-x64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.0%2Fani-6.5.0-windows-x86_64.zip\n\n[ghproxy-win-aarch64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.0%2Fani-6.5.0-windows-aarch64.zip\n\n[ghproxy-linux-x64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.0%2Fani-6.5.0-linux-x86_64.appimage\n\n[ghproxy-mac-aarch64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.0%2Fani-6.5.0-macos-aarch64.dmg\n\n[ghproxy-ios]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.0%2Fani-6.5.0.ios\n\n[ghproxy-android]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.0%2Fani-6.5.0-universal.apk\n\n[ghproxy-android-arm64-v8a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.0%2Fani-6.5.0-arm64-v8a.apk\n\n[ghproxy-android-armeabi-v7a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.0%2Fani-6.5.0-armeabi-v7a.apk\n\n[ghproxy-android-x86_64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.0%2Fani-6.5.0-x86_64.apk\n\n[github-android-tv]: https://github.com/open-ani/ani/releases/download/v6.5.0/ani-tv-6.5.0-universal.apk\n\n[github-android-tv-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v6.5.0/ani-tv-6.5.0-arm64-v8a.apk\n\n[github-android-tv-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v6.5.0/ani-tv-6.5.0-armeabi-v7a.apk\n\n[github-android-tv-x86_64]: https://github.com/open-ani/ani/releases/download/v6.5.0/ani-tv-6.5.0-x86_64.apk\n\n[cf-android-tv]: https://d.myani.org/v6.5.0/ani-tv-6.5.0-universal.apk\n\n[cf-android-tv-arm64-v8a]: https://d.myani.org/v6.5.0/ani-tv-6.5.0-arm64-v8a.apk\n\n[cf-android-tv-armeabi-v7a]: https://d.myani.org/v6.5.0/ani-tv-6.5.0-armeabi-v7a.apk\n\n[cf-android-tv-x86_64]: https://d.myani.org/v6.5.0/ani-tv-6.5.0-x86_64.apk\n\n[ghproxy-android-tv]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.0%2Fani-tv-6.5.0-universal.apk\n\n[ghproxy-android-tv-arm64-v8a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.0%2Fani-tv-6.5.0-arm64-v8a.apk\n\n[ghproxy-android-tv-armeabi-v7a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.0%2Fani-tv-6.5.0-armeabi-v7a.apk\n\n[ghproxy-android-tv-x86_64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.0%2Fani-tv-6.5.0-x86_64.apk\n\n[macOS 无法打开解决方案]: https://myani.org/wiki/macos-unable-to-open\n\n[Windows下字体与背景颜色异常解决方案]: https://myani.org/wiki/windows-font-bg-color-issue\n\n[Linux 安装说明]: https://myani.org/wiki/linux-install\n\n[linux-issue]: https://github.com/open-ani/animeko/issues/944\n\n[iOS 自签]: https://myani.org/wiki/ios-install\n\n|                  | 下载                                               | 常见问题                                        |\n|------------------|--------------------------------------------------|---------------------------------------------|\n| 安卓 手机/平板         | [主线][cf-android] / [备线][ghproxy-android]         |                                             |\n| 安卓 电视            | [主线][cf-android-tv] / [备线][ghproxy-android-tv]   |                                             |\n| iOS              | [主线][cf-ios] / [备线][ghproxy-ios]                 | 需要[自签][iOS 自签]                                  |\n| Windows          | [主线][cf-win-x64] / [备线][ghproxy-win-x64]         | 1. 目录不要有中文或者空格 <br/> 2. [显示异常][Windows下字体与背景颜色异常解决方案] |\n| Windows (ARM64)  | [主线][cf-win-aarch64] / [备线][ghproxy-win-aarch64] | 同 Windows                                                             |\n| macOS (M 系列芯片)   | [主线][cf-mac-aarch64] / [备线][ghproxy-mac-aarch64] | ⚠️ [安装后打不开][macOS 无法打开解决方案]                      |\n| Linux AppImage   | [主线][cf-linux-x64] / [备线][ghproxy-linux-x64]     | ⚠️ [安装教程][Linux 安装说明]                        |\n\n[github-android-qr]: https://github.com/open-ani/ani/releases/download/v6.5.0/ani-6.5.0-universal.apk.github.qrcode.png\n\n[cf-android-qr]: https://d.myani.org/v6.5.0/ani-6.5.0-universal.apk.cloudflare.qrcode.png\n\n[cf-ios-qr]: https://d.myani.org/v6.5.0/ani-6.5.0.ipa.cloudflare.qrcode.png\n\n| 安卓 手机/平板                     | iOS IPA (需要[自签][iOS 自签])     | \n|------------------------------|--------------------------|\n| ![Cloudflare][cf-android-qr] | ![Cloudflare][cf-ios-qr] |\n\n\n<details>\n<summary> Android 细分架构下载 </summary>\n\n[//]: # (@formatter:off  因为\"版本\"前面不能换行)\n\n如果不知道自己是什么架构，建议下载 `universal` 版本。\n\n[//]: # (@formatter:on)\n\n| 处理器架构              | 适用于             | 下载                                                                                                      |\n|--------------------|-----------------|---------------------------------------------------------------------------------------------------------|\n| universal (推荐)     | 所有设备            | [主线][cf-android] / [备线][ghproxy-android] / [GitHub][github-android]                                     |\n| arm64-v8a (64 位)   | 几乎所有手机和平板       | [主线][cf-android-arm64-v8a] / [备线][ghproxy-android-arm64-v8a] / [GitHub][github-android-arm64-v8a]       |\n| armeabi-v7a (32 位) | 旧手机             | [主线][cf-android-armeabi-v7a] / [备线][ghproxy-android-armeabi-v7a] / [GitHub][github-android-armeabi-v7a] |\n| x86_64             | Chromebook 及模拟器 | [主线][cf-android-x86_64] / [备线][ghproxy-android-x86_64] / [GitHub][github-android-x86_64]                |\n\n电视版:\n\n| 处理器架构              | 适用于             | 下载                                                                                                                  |\n|--------------------|-----------------|---------------------------------------------------------------------------------------------------------------------|\n| universal (推荐)     | 所有电视和电视盒子       | [主线][cf-android-tv] / [备线][ghproxy-android-tv] / [GitHub][github-android-tv]                                        |\n| arm64-v8a (64 位)   | 大多数电视和电视盒子      | [主线][cf-android-tv-arm64-v8a] / [备线][ghproxy-android-tv-arm64-v8a] / [GitHub][github-android-tv-arm64-v8a]          |\n| armeabi-v7a (32 位) | 旧电视盒子           | [主线][cf-android-tv-armeabi-v7a] / [备线][ghproxy-android-tv-armeabi-v7a] / [GitHub][github-android-tv-armeabi-v7a]    |\n| x86_64             | 模拟器             | [主线][cf-android-tv-x86_64] / [备线][ghproxy-android-tv-x86_64] / [GitHub][github-android-tv-x86_64]                   |\n\n</details>",
-          "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.5.0/ani-6.5.0.ipa",
-          "size": 49912940,
+          "version": "6.5.1",
+          "date": "2026-12-30T00:22:07Z",
+          "localizedDescription": "- 修复 macOS 13.3 至 15.3 系统上无法播放视频的问题\n\n----\n\n**Full Changelog**: https://github.com/open-ani/animeko/compare/v6.5.0...v6.5.1\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-aarch64.zip\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-universal.apk\n\n[github-android-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-arm64-v8a.apk\n\n[github-android-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-armeabi-v7a.apk\n\n[github-android-x86_64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-x86_64.apk\n\n[cf-win-x64]: https://d.myani.org/v6.5.1/ani-6.5.1-windows-x86_64.zip\n\n[cf-win-aarch64]: https://d.myani.org/v6.5.1/ani-6.5.1-windows-aarch64.zip\n\n[cf-linux-x64]: https://d.myani.org/v6.5.1/ani-6.5.1-linux-x86_64.appimage\n\n[cf-mac-aarch64]: https://d.myani.org/v6.5.1/ani-6.5.1-macos-aarch64.dmg\n\n[cf-ios]: https://d.myani.org/v6.5.1/ani-6.5.1.ipa\n\n[cf-android]: https://d.myani.org/v6.5.1/ani-6.5.1-universal.apk\n\n[cf-android-arm64-v8a]: https://d.myani.org/v6.5.1/ani-6.5.1-arm64-v8a.apk\n\n[cf-android-armeabi-v7a]: https://d.myani.org/v6.5.1/ani-6.5.1-armeabi-v7a.apk\n\n[cf-android-x86_64]: https://d.myani.org/v6.5.1/ani-6.5.1-x86_64.apk\n\n[ghproxy-win-x64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-windows-x86_64.zip\n\n[ghproxy-win-aarch64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-windows-aarch64.zip\n\n[ghproxy-linux-x64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-linux-x86_64.appimage\n\n[ghproxy-mac-aarch64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-macos-aarch64.dmg\n\n[ghproxy-ios]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1.ios\n\n[ghproxy-android]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-universal.apk\n\n[ghproxy-android-arm64-v8a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-arm64-v8a.apk\n\n[ghproxy-android-armeabi-v7a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-armeabi-v7a.apk\n\n[ghproxy-android-x86_64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-x86_64.apk\n\n[github-android-tv]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-tv-6.5.1-universal.apk\n\n[github-android-tv-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-tv-6.5.1-arm64-v8a.apk\n\n[github-android-tv-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-tv-6.5.1-armeabi-v7a.apk\n\n[github-android-tv-x86_64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-tv-6.5.1-x86_64.apk\n\n[cf-android-tv]: https://d.myani.org/v6.5.1/ani-tv-6.5.1-universal.apk\n\n[cf-android-tv-arm64-v8a]: https://d.myani.org/v6.5.1/ani-tv-6.5.1-arm64-v8a.apk\n\n[cf-android-tv-armeabi-v7a]: https://d.myani.org/v6.5.1/ani-tv-6.5.1-armeabi-v7a.apk\n\n[cf-android-tv-x86_64]: https://d.myani.org/v6.5.1/ani-tv-6.5.1-x86_64.apk\n\n[ghproxy-android-tv]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-tv-6.5.1-universal.apk\n\n[ghproxy-android-tv-arm64-v8a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-tv-6.5.1-arm64-v8a.apk\n\n[ghproxy-android-tv-armeabi-v7a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-tv-6.5.1-armeabi-v7a.apk\n\n[ghproxy-android-tv-x86_64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-tv-6.5.1-x86_64.apk\n\n[macOS 无法打开解决方案]: https://myani.org/wiki/macos-unable-to-open\n\n[Windows下字体与背景颜色异常解决方案]: https://myani.org/wiki/windows-font-bg-color-issue\n\n[Linux 安装说明]: https://myani.org/wiki/linux-install\n\n[linux-issue]: https://github.com/open-ani/animeko/issues/944\n\n[iOS 自签]: https://myani.org/wiki/ios-install\n\n|                  | 下载                                               | 常见问题                                        |\n|------------------|--------------------------------------------------|---------------------------------------------|\n| 安卓 手机/平板         | [主线][cf-android] / [备线][ghproxy-android]         |                                             |\n| 安卓 电视            | [主线][cf-android-tv] / [备线][ghproxy-android-tv]   |                                             |\n| iOS              | [主线][cf-ios] / [备线][ghproxy-ios]                 | 需要[自签][iOS 自签]                                  |\n| Windows          | [主线][cf-win-x64] / [备线][ghproxy-win-x64]         | 1. 目录不要有中文或者空格 <br/> 2. [显示异常][Windows下字体与背景颜色异常解决方案] |\n| Windows (ARM64)  | [主线][cf-win-aarch64] / [备线][ghproxy-win-aarch64] | 同 Windows                                                             |\n| macOS (M 系列芯片)   | [主线][cf-mac-aarch64] / [备线][ghproxy-mac-aarch64] | ⚠️ [安装后打不开][macOS 无法打开解决方案]                      |\n| Linux AppImage   | [主线][cf-linux-x64] / [备线][ghproxy-linux-x64]     | ⚠️ [安装教程][Linux 安装说明]                        |\n\n[github-android-qr]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-universal.apk.github.qrcode.png\n\n[cf-android-qr]: https://d.myani.org/v6.5.1/ani-6.5.1-universal.apk.cloudflare.qrcode.png\n\n[cf-ios-qr]: https://d.myani.org/v6.5.1/ani-6.5.1.ipa.cloudflare.qrcode.png\n\n| 安卓 手机/平板                     | iOS IPA (需要[自签][iOS 自签])     | \n|------------------------------|--------------------------|\n| ![Cloudflare][cf-android-qr] | ![Cloudflare][cf-ios-qr] |\n\n\n<details>\n<summary> Android 细分架构下载 </summary>\n\n[//]: # (@formatter:off  因为\"版本\"前面不能换行)\n\n如果不知道自己是什么架构，建议下载 `universal` 版本。\n\n[//]: # (@formatter:on)\n\n| 处理器架构              | 适用于             | 下载                                                                                                      |\n|--------------------|-----------------|---------------------------------------------------------------------------------------------------------|\n| universal (推荐)     | 所有设备            | [主线][cf-android] / [备线][ghproxy-android] / [GitHub][github-android]                                     |\n| arm64-v8a (64 位)   | 几乎所有手机和平板       | [主线][cf-android-arm64-v8a] / [备线][ghproxy-android-arm64-v8a] / [GitHub][github-android-arm64-v8a]       |\n| armeabi-v7a (32 位) | 旧手机             | [主线][cf-android-armeabi-v7a] / [备线][ghproxy-android-armeabi-v7a] / [GitHub][github-android-armeabi-v7a] |\n| x86_64             | Chromebook 及模拟器 | [主线][cf-android-x86_64] / [备线][ghproxy-android-x86_64] / [GitHub][github-android-x86_64]                |\n\n电视版:\n\n| 处理器架构              | 适用于             | 下载                                                                                                                  |\n|--------------------|-----------------|---------------------------------------------------------------------------------------------------------------------|\n| universal (推荐)     | 所有电视和电视盒子       | [主线][cf-android-tv] / [备线][ghproxy-android-tv] / [GitHub][github-android-tv]                                        |\n| arm64-v8a (64 位)   | 大多数电视和电视盒子      | [主线][cf-android-tv-arm64-v8a] / [备线][ghproxy-android-tv-arm64-v8a] / [GitHub][github-android-tv-arm64-v8a]          |\n| armeabi-v7a (32 位) | 旧电视盒子           | [主线][cf-android-tv-armeabi-v7a] / [备线][ghproxy-android-tv-armeabi-v7a] / [GitHub][github-android-tv-armeabi-v7a]    |\n| x86_64             | 模拟器             | [主线][cf-android-tv-x86_64] / [备线][ghproxy-android-tv-x86_64] / [GitHub][github-android-tv-x86_64]                   |\n\n</details>",
+          "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.5.1/ani-6.5.1.ipa",
+          "size": 49913460,
           "minOSVersion": "14.0"
         }
       ]
@@ -629,11 +629,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.4.0",
-          "date": "2026-12-28T12:45:02Z",
-          "localizedDescription": "# CarWithin iOS 1.4.0 (32)\n\n**使用本机 CarPlay 的 iPhone 用户请暂缓升级到 iOS 27.4。** 已升级的用户请等待后续适配。浏览器和支持的 Wi-Fi 仪表会自动切换到兼容模式，默认显示 GPS 数字仪表。\n\n- 打开 App 时已有可用 Wi-Fi 地址，浏览器投屏可直接启动。检测到切网或重新获取 IP 时仍会等待地址稳定。\n- 浏览器现在可以打开 http://c.local/。短地址默认开启，可自定义名称。旧默认端口 9888 会迁移到 80，自定义端口保留。\n- 在「设置 → 投屏模式」选择兼容模式，显示 GPS 数字仪表或动态测试画面。混合模式（实验）可将 CarPlay 主屏或副屏地图与 GPS 仪表分屏显示。\n- 改善通话和音频中断期间的投屏恢复。在「反馈与建议」一键导出日志或创建邮件草稿，日志包含应用版本、机型和系统版本。\n- 调整首驱 4.3 寸显示区域，新增春风 800NK 标准版 5 寸、三阳哈士奇 150 和巡弋 250 等车型预设。\n\n短地址需要车机支持 mDNS 并允许局域网访问。打不开时请使用 App 显示的 IP 地址。特斯拉浏览器尚未实车验证。混合模式可能增加发热和延迟，GPS 速度仅供参考。\n\n下载 `CarWithin-1.4.0-unsigned.ipa`，自行签名安装。覆盖升级请沿用原 Bundle ID 和兼容的签名配置。\n\n## English\n\n**If you use on-device CarPlay, hold off on upgrading to iOS 27.4.** On-device CarPlay support is pending. On iOS 27.4, browser and supported Wi-Fi dashboard outputs switch to Compatibility mode with the GPS speedometer by default.\n\n- Browser projection can start immediately when Wi-Fi already has an address at launch. The app still waits for the address to settle after network changes.\n- Open http://c.local/ in a browser. The alias is on by default and can be renamed. The old default port 9888 migrates to 80. Custom ports are retained.\n- Choose Compatibility mode for a GPS speedometer or animated test pattern. Experimental split view pairs the CarPlay home screen or secondary map with the speedometer.\n- Improved handling of calls and audio interruptions. Export logs or draft an email from Feedback. Logs include the app version, device model and OS version.\n- Adjusted the Shouqu 4.3-inch display area and added presets including the CFMOTO 800NK Standard 5-inch, SYM Husky 150 and SYM Cruisym 250.\n\nThe short address requires mDNS and LAN access. If it fails, use the IP address shown in the app. Tesla browsers have not been verified in a vehicle. Split view may increase heat and latency. GPS speed is for reference only.\n\nDownload and sign `CarWithin-1.4.0-unsigned.ipa`. To upgrade in place, keep your previous bundle ID and compatible signing settings.",
-          "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.4.0/CarWithin-1.4.0-unsigned.ipa",
-          "size": 7551605,
+          "version": "1.4.1",
+          "date": "2026-12-30T02:20:15Z",
+          "localizedDescription": "# CarWithin iOS 1.4.1（33）\n\n**使用本机 CarPlay 的 iPhone 用户请暂缓升级到 iOS 27.4。已升级的用户请等待后续适配，可先在浏览器和支持的 Wi-Fi 仪表上使用兼容模式。**\n\n- 设置首页按用途分为五组。选择和添加 Wi-Fi 都在「Wi-Fi 与网络」，「主屏与副屏」和「画面与布局」分开设置。\n- iPhone 投屏到 Wi-Fi 仪表时，可在「后台与自动化 → 随车自动化」开启出画后自动锁屏，或设置断电 5、10、30、60 秒后停止投屏。倒计时内恢复供电会取消停止。\n- 快捷指令「停止 CarPlay」可在后台执行，等待连接时也能取消启动。\n- 浏览器投屏遇到 HTTP 80 端口被占用时，会尝试备用端口。请按 App 显示的完整地址访问。\n- 在「反馈与建议」导出日志时，可查看最近一次投屏的阶段、音频中断和输出切换记录。单独分享历史日志时，不再混入其他会话的摘要。\n\n### 锁屏前请留意\n\n先打开「锁屏与后台继续运行」。使用本机 CarPlay 时，还需在系统设置中开启「锁定时允许 CarPlay」。出画稳定约 30 至 45 秒后，系统才开始按自动锁定时长计时。持续操作可能延后锁屏。断电停止仅在检测到过充电后生效。\n\n下载 `CarWithin-1.4.1-unsigned.ipa` 后请自行签名。覆盖安装请沿用原 Bundle ID 和兼容签名。\n\n## English\n\n**If you use on-device CarPlay, hold off on upgrading to iOS 27.4. If you have already upgraded, use Compatibility mode with browsers and supported Wi-Fi dashboards while support is pending.**\n\n- Settings now has five groups. Add and select networks in Wi-Fi & Network. CarPlay Screen and Display & Layout have separate controls.\n- For Wi-Fi dashboards on iPhone, open Background & Automation → Vehicle automation to allow automatic locking after video starts or stop projection 5, 10, 30 or 60 seconds after power loss. Restoring power before the deadline cancels the stop.\n- The Stop CarPlay shortcut can run in the background and cancel a pending start.\n- Browser projection tries an alternate HTTP port when port 80 is busy. Use the full address shown in the app.\n- Logs exported from Feedback & Suggestions include the latest projection stage, audio interruptions and output changes. Individual historical logs omit the latest session summary.\n\nEnable background operation and, for on-device CarPlay, Allow CarPlay While Locked. The Auto-Lock timer starts about 30 to 45 seconds after stable video begins. Continued input may delay locking. Power-loss detection requires a previous charging state.\n\nSign `CarWithin-1.4.1-unsigned.ipa` before installing. For an in-place upgrade, keep your existing bundle ID and compatible signing settings.",
+          "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.4.1/CarWithin-1.4.1-unsigned.ipa",
+          "size": 7568490,
           "minOSVersion": "16.0"
         }
       ]
@@ -1279,12 +1279,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.7.7",
-          "buildVersion": "480",
-          "date": "2026-12-29T07:20:09Z",
-          "localizedDescription": "iGhostVT 1.7.7-480 lets you change the terminal's font on a Mac and in Ghost Remote, as 1.7.7-479 did on iPhone and iPad; it connects to devices on any 1.7 release.\n\n- The terminal on a Mac had one font. Open a `.igvtfont` file and iGhostVT asks to install it; Font is then in Settings under Appearance, and tabs that are already open change with it. The button beside it removes the font. Maple Mono CN, with Chinese characters exactly two columns wide and its own bold and italic, is the `maple-mono-cn.igvtfont.zip` of [igvt-font-maple-mono-cn](https://github.com/owngoal-dev/igvt-font-maple-mono-cn/releases); unzip it first.\n- Ghost Remote can use the same files. Open one in Files and choose it in Settings under Display. A font is removed by swiping it left on the Font page.\n- On a Mac, a relay configuration opened from a folder named `Inbox` in Documents was deleted once it was read. It stays where it is now.\n\nOn iPhone and iPad with custom firmware, fonts work as they did in 1.7.7-479.\n\nFonts were tried on a Mac in development builds that show a fixed text, not in the published app; on virtual iPhones on iOS 26.4, rootless, and iOS 27.3, roothide; and in Ghost Remote on a simulated iPhone and iPad on iOS 27.3. They were not tried on a real iPhone or iPad. When the font in use is replaced by a newer version, tabs already open keep the old one until they are opened again.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.7-480-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.7-480.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
-          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.7-480/GhostRemote-1.7.7-480.ipa",
-          "size": 7195059,
+          "version": "1.7.8",
+          "buildVersion": "482",
+          "date": "2026-12-30T02:15:51Z",
+          "localizedDescription": "iGhostVT 1.7.8-482 advances the marketing version to 1.7.8 with the mode-2031 theme sync and multi-scene focus fixes introduced in 1.7.7-481; it connects to devices on any 1.7 release.\n\n- A TUI in a remote or local session that reads the terminal's light or dark mode (DEC mode 2031) could stay stuck in the wrong color scheme when opened in a live session, when switching back to a tab, or when using a custom theme whose background differs from the system appearance. iGhostVT and Ghost Remote now sync the active tab's resolved terminal palette immediately when a program enables mode 2031, on tab switch, and when a scene or Mac window returns to focus, without repeating reports at an idle shell prompt or into unrelated programs after a TUI exits unexpectedly.\n- Returning an iOS scene to the background could send a false opposite-appearance theme report while iOS captured light and dark app-switcher snapshots, sometimes leaving stray `997;2n` characters at the prompt. Background snapshot reports are now suppressed until the scene becomes active again.\n- With more than one iOS window open (such as on iPad or iPhone Duo), text selection display stayed active on an unfocused terminal, key-bar updates leaked across windows, and an inactive scene could keep or steal the keyboard during background reconnects. Selection display now follows a single active terminal responder, key-bar geometry stays scoped to its window scene, and automatic focus restoration yields to another active window while user-initiated taps, tab switches, and unlocks take focus cleanly. (On iOS 27.2, returning to a previously visited warm scene can still lose the system Pinyin candidate bar due to an OS InputUI bug that also reproduces in a plain `UITextView`.)\n\nVerified on virtual iPhones running iOS 26.4 and iOS 27.0.1 (roothide) with live mode-2031 reporting across app switches, and in Ghost Remote on an iPhone Duo simulator (iOS 27.2) with a loopback remote session for both fixes. Mac Catalyst and native AppKit builds pass `make check`, `make mac-zip-check`, and `make test`; the Mac-only window-focus and appearance hooks were not exercised in a live Mac run.\n\nChoose `iphoneos-arm64e` for roothide, `iphoneos-arm64` for a rootless bootstrap, `iGhostVT-1.7.8-482-macos-notarized.zip` for a Mac — it is signed and notarized, so it opens without clearing quarantine, and updates itself — or `GhostRemote-1.7.8-482.ipa` for an iPhone or iPad without custom firmware, which your sideloading app signs as it installs it. To run the relay, use the attached `compose.yml`; the image is `ghcr.io/owngoal-dev/ighostvt-relay`, and the digest is in `relay-image.txt`. SHA-256 sums are in `SHA256SUMS`, and the Mac app's in `SHA256SUMS.macos`.",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.8-482/GhostRemote-1.7.8-482.ipa",
+          "size": 7207014,
           "minOSVersion": "15.0"
         }
       ]
@@ -1424,11 +1424,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.10.0",
-          "date": "2026-12-26T16:25:26Z",
-          "localizedDescription": "# HGhubX v3.10.0\n\n本版围绕视觉重塑、播放体验升级与流畅度优化全面更新：带来全新影院曜石配色与晶透液态玻璃界面、分类页跨频道焦点轮播、播放定时关闭、最高 5× 倍速记忆、直播 HTTP-FLV 支持以及多项启动与滑动性能优化；覆盖标准版桌面端、移动端与 HarmonyOS（Android TV 同步独立发布 `tv-v3.10.0`）。\n\n## 新增与优化\n1. **全新影院曜石视觉与液态玻璃界面（#739、#740、#741、#743、#746）**：重塑经典风格配色、海报卡片比例、详情背景与自适应选集；Android 默认采用经典视觉，移动端底栏支持晶透液态玻璃质感与向下滚动自动折叠收纳，桌面端同步优化侧栏与播放控件层次。\n2. **分类页跨频道焦点轮播与去重整理（#743、#757）**：分类页顶部新增立体卡片轮播，按多频道轮询混排焦点推荐；自动去除快捷入口与频道列表中的重复分类项。\n3. **「我的」页继续观看横栏与设置聚类重组（#741、#745）**：在「我的」页新增横向滑动「继续观看」卡片栏；将「设置」页入口移入个人页并按功能分组展示，常见操作一步直达。\n4. **视频源站点图标缓存与快切默认分组（#747、#749）**：自动缓存并展示视频源站点图标，辨识更直观；打开「切换视频源」时默认定位到当前使用源所在分组并自动居中，无需每次从「全部」重新翻找。\n5. **跨平台定时关闭（#744）**：在「设置 → 播放」与播放页「更多」菜单新增定时关闭，支持「播完当前集」、15～90 分钟预设、1～480 分钟自定义与运行中延长 15 分钟，到点自动暂停播放。\n6. **最高 5× 倍速与固定倍速记忆（#737）**：倍速上限扩展至 5×，支持跨集、跨片记住固定播放倍速。\n7. **直播 HTTP-FLV 流式播放支持（#758）**：支持声明直播 FLV 能力的视频源直接流式播放，覆盖常见视频与音频编码，无整包缓冲超时问题。\n8. **跟随系统粗体文字（#738）**：支持在界面中响应系统粗体文字偏好。\n9. **启动、切页与后台缓存性能优化（#751、#753、#754、#755）**：精简启动阶段重复读写并提前预加载核心状态，合并底栏滚动折叠与分类书架重绘，限制非活跃视频源包内存占用并并行读取站点图标。\n\n## 修复\n1. **移动端横向滑动与底栏边界手势（#748、#752、#756）**：修复「继续观看」横栏与多源聚合搜索结果横滑时误触切换标签页或底层列表的问题；修复移动端底栏左右拖出屏幕边界的问题，恢复设置页玻璃质感与页面切换动效。\n2. **不支持 HEVC 设备的播放选流回退（#750）**：选择高画质流前先探测当前设备解码能力，避免不支持 HEVC 的设备直接选入黑屏流。\n3. **播放 Cookie 作用域隔离（#742）**：将视频源返回的媒体 Cookie 严格限定在对应媒体会话内，避免跨会话串用。\n4. **纯文本分集标题与图文详情调用（#734、#736）**：兼容非纯数字的分集标题展示并更新对应标签文案；修复部分图文源打开详情时未调用图文接口的问题。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包（支持覆盖升级保留数据）与便携包 `HGhubX_3.10.0_x64_portable.zip`；Linux 按发行版选择 `HGhubX_3.10.0_amd64.deb` 或 `HGhubX_3.10.0_x86_64.rpm`。\n- macOS 按芯片架构选择 `HGhubX_3.10.0_arm64.dmg`（Apple 芯片）或 `HGhubX_3.10.0_x86_64.dmg`（Intel 芯片）。\n- Android 按处理器架构选择签名 APK（`versionCode=3010000`），同签名覆盖安装可保留本机视频源、收藏与观看记录；iOS 的 IPA 与 HarmonyOS 的 HAP 需自行签名安装。\n- Android TV 请使用独立的 `tv-v3.10.0` 安装包，不与标准版混装。\n\n## 致谢\n- 感谢代码贡献者 @makisekurisu-jp 贡献纯文本分集标题兼容与图文详情接口修复（#734、#736）。\n\n## 验证\n- 主干代码已通过 [CI #51966197061](https://github.com/zxsos/HGhubX/actions/runs/51966197061)、[TV CI #51966197052](https://github.com/zxsos/HGhubX/actions/runs/51966197052) 与 [Publish i18n Packs #51966197042](https://github.com/zxsos/HGhubX/actions/runs/51966197042)。\n- 发布前已完成本地版本字段同步、i18n 词典、文档链接、壳净度、体积预算与 Apple 工作流核验；各平台正式安装包体积控制与签名构建由 `v3.10.0` Release workflow 执行。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.10.0/HGhubX_3.10.0_ios.ipa",
-          "size": 8290643,
+          "version": "3.10.3",
+          "date": "2026-12-30T04:39:35Z",
+          "localizedDescription": "# HGhubX v3.10.3\n\n本版是标准版 `v3.10.2` 后的小幅体验修复更新，重点打磨移动端底部搜索栏唤出软键盘的平滑度、修复平板与展开屏标准底栏错位遮挡并优化主标签切换流畅度；覆盖标准版桌面端、移动端与 HarmonyOS（Android TV 本次无代码变更，继续沿用 `tv-v3.10.2`）。\n\n## 新增与优化\n1. **主标签切换流畅度与温热预解冻优化（#802）**：恢复已访问主标签 45 秒离屏温热驻留，并在按下底栏标签、搜索球或返回球时提前预解冻已休眠页签（取消按压 2.5 秒后自动回休眠）；温热回切跳过同步滚动回填，记忆化分类频道卡片与横轨并将回切尺寸重测延后至 210ms 转场结束后；同步停用隐藏态底栏圆球与收起胶囊的实时毛玻璃和阴影开销，并为进场页签补齐布局绘制隔离，显著减少平板与手机切页首帧卡顿。\n\n## 修复\n1. **平板与非侧栏展开屏标准底栏错位与遮挡修复（#802）**：修复 Android/iPad 平板竖横屏及非侧栏展开屏上悬浮底栏贴死左侧、右侧搜索球压住「我的」、搜索展开与下滑收拢失效及页面底部内容被底栏遮挡的问题；底栏恢复居中分离式胶囊布局与完整底部安全留白，iPhone Duo 侧边竖栏保持不变。\n2. **移动端点击搜索唤出软键盘抽搐跳动修复（#801）**：修复点击底部搜索栏或清空按钮时底栏上下抽搐、iOS 键盘动画中途重置视口偏移、竖屏高键盘误切换 48px 短横屏紧凑栏以及搜索球展开图标跳位与毛玻璃闪回的问题；键盘抬升改为纯 GPU 1:1 锁步跟踪，搜索球保持等高与固定 44px 图标槽位。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包（原地覆盖升级保留数据）与便携包 `HGhubX_3.10.3_x64_portable.zip`，Linux 提供 `HGhubX_3.10.3_amd64.deb` 与 `HGhubX_3.10.3_x86_64.rpm`，macOS 提供 `HGhubX_3.10.3_arm64.dmg`（Apple 芯片）与 `HGhubX_3.10.3_x86_64.dmg`（Intel 芯片）；三端桌面包均随包内置对应架构的 LGPL `libmpv`。\n- Android 按处理器架构提供签名 APK（`versionCode=3010003`），同签名覆盖安装可保留本机视频源、收藏与观看记录；iOS 的 `HGhubX_3.10.3_ios.ipa`（内置 LGPL `MPVKit`）与 HarmonyOS 的 `HGhubX_3.10.3_ohos_arm64_unsigned.hap` 需自行签名安装。\n- Android TV 本次无代码变更，继续使用独立的 `tv-v3.10.2` 安装包，不与标准版混装。\n\n## 验证\n- 合并前完整变更已通过 [CI #52672547624](https://github.com/zxsos/HGhubX/actions/runs/52672547624)（全部 11 项通过，含 4 组浏览器冒烟与 2 组播放回归）、主干 [TV CI #52672942377](https://github.com/zxsos/HGhubX/actions/runs/52672942377) 与 [Publish i18n Packs #52672942275](https://github.com/zxsos/HGhubX/actions/runs/52672942275)。\n- 发布前已完成本地版本字段同步、i18n 词典、文档链接、壳净度、体积预算、Apple 工作流核验与 Chromium 多视口（Android 平板横竖屏 / iPad / 手机 / iPhone Duo）实测；各平台正式安装包与签名校验由 `v3.10.3` Release workflow 执行。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.10.3/HGhubX_3.10.3_ios.ipa",
+          "size": 21896695,
           "minOSVersion": "15.0"
         }
       ]
@@ -2155,11 +2155,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.8.0",
-          "date": "2026-12-25T03:29:55Z",
-          "localizedDescription": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n\n## 新功能\n\n- **电池档案。** 历史 → 电池档案 可以导入 iOS 自己生成的分析日志（`Analytics-…`），查看循环次数、满充容量、最大容量、电芯内阻和每日电量区间，还能看趋势、导出 CSV。只在本机保存日期、时间和电池读数，不保存日志原文。日志需要先打开\"共享 iPhone 分析\"并至少等一天才会有，步骤写在页面里，部分设备可能没有。日志可以从系统分享菜单直接打开，也可以在页面里一次选多份导入。快捷指令里也多了\"导入电池日志\"操作。\n- **识别 AVS 可调电压。** 适配器页能认出 SPR AVS 档位，显示为范围（如 9–20 V × 3.00 A）并标明是推断；正在使用时，还会显示当前实际协商的电压和电流。iOS 没有给出电压的档位（多半是 PPS）现在也会列出来，不再隐藏。感谢 @JieHou3 提供 iPhone 18 Pro 的数据和实现。(#35, #36, #38)\n- **适配 iPhone Duo。** 内屏分成两栏，热力图画的是折叠屏的轮廓，灵动岛里的数值不再被截断。感谢 @rogercheng3 实现并在真机上测试。(#39)\n\n## 改进\n\n- 适配器页新增\"协议\"一行；\"协商档位\"改为显示实际协商的电压和电流，而不是菜单上限。\n- 设置 → 电池能量 可以采用根据最新日志满充容量估算的数值，不会自动修改。\n\n## 注意\n\n- 电池档案目前只用一台 iPhone Air（iOS 27）的真实日志验证过。其他机型如果导入失败，或者数值、日期看起来不对，请反馈。\n- 档案按日志覆盖的那一天记录，通常比文件名里的日期早一天。系统分享菜单每次只会传来一份日志，多份请用页面里的“导入日志”。\n- AVS 的界面在合并时做过调整，调整后只在模拟器里看过。如果你有支持 AVS 的手机和充电器，欢迎确认显示是否正确。\n- iPhone Duo 有两块电池。有用户实测，传感器只覆盖其中一块，所以显示的充电功率会明显低于实际值，这一版还没有处理。\n\n---\n\n## New\n\n- **Battery archive.** History → Battery archive imports the analytics logs iOS writes itself (`Analytics-…`) and shows cycle count, full charge capacity, maximum capacity, cell resistance and the daily level range, with trends and CSV export. Only dates, times and battery readings are stored, on the device; the log itself is not kept. The logs only exist once Share iPhone Analytics is on and at least a day has passed — the page has the steps — and some devices may have none. A log can be opened straight from the share sheet, or several picked at once on the page. Shortcuts gains an Import Battery Logs action.\n- **AVS profiles are recognised.** The Adapter page tells an SPR AVS profile from a fixed one, shows it as a range (such as 9–20 V × 3.00 A) marked as inferred, and, while it is in use, shows the voltage and current actually agreed on. Profiles iOS lists without a voltage, most likely PPS, are now listed too instead of hidden. Thanks to @JieHou3 for the iPhone 18 Pro data and the implementation. (#35, #36, #38)\n- **iPhone Duo support.** Two columns on the inner screen, a foldable outline in the heat map, and a Dynamic Island reading that is no longer cut off. Thanks to @rogercheng3, who built it and tested it on a Duo. (#39)\n\n## Improvements\n\n- The Adapter page names the protocol, and \"Negotiated max\" shows the voltage and current actually agreed on rather than the top of the menu entry.\n- Settings → Battery energy can take an estimate from the full charge capacity in the latest log. It is never applied by itself.\n\n## Notes\n\n- The battery archive has been checked against real logs from one iPhone Air on iOS 27 only. If an import fails on another model, or a value or date looks wrong, please report it.\n- Days are dated by what the log covers, usually the day before the one in its filename. The share sheet passes on one log at a time; for several, use Import logs on the page.\n- The AVS display was reworked while merging, and since then has only been seen in the simulator. If you have a phone and charger that support AVS, please tell me whether it looks right.\n- The iPhone Duo has two batteries. A user's measurements show the sensors covering only one of them, so the charging power shown is well below the real figure. This release does not address that yet.\n\n## New Contributors\n\n- @rogercheng3 made their first contribution in https://github.com/ResistanceTo/MiniWatts/pull/39\n- @JieHou3 made their first contribution in https://github.com/ResistanceTo/MiniWatts/pull/38\n\n**Full Changelog**: https://github.com/ResistanceTo/MiniWatts/compare/v1.7.1...v1.8.0",
-          "downloadURL": "https://github.com/ResistanceTo/MiniWatts/releases/download/v1.8.0/MiniWatts-unsigned.ipa",
-          "size": 3533319,
+          "version": "1.9.0",
+          "date": "2026-12-30T02:11:25Z",
+          "localizedDescription": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n\n## 新功能\n\n- **精确电池读数（可选，默认关闭）。** 在 设置 → 精确电池读数 导入 [idevice_pair](https://github.com/jkcoxson/idevice_pair) 为本机导出的配对文件后，MiniWatts 可以读到 iOS 平时不给 App 的电量计数据：剩余电量（mAh）、健康度和循环次数。放电功率改用电量计的电流计算，不再靠电量百分比估算；充电预计时间按 mAh 的变化计算；无线充电时也能显示输入功率。感谢 @zhiqiang02 实现。(#42)\n  - **Lockdown 文件**：通过本机 Wi-Fi 直连，不需要 VPN。需要打开无线调试，并连接有 IPv4 的 Wi-Fi，只有蜂窝网络时不能用。\n  - **Remote Pairing 文件**：需要回环 VPN 或局域网网关，端口会自动查找。\n- **充电时在后台保持运行（可选，默认关闭）。** 在 设置 → 记录 打开后，MiniWatts 会播放静音，让读数和充电记录在后台或锁屏时继续。连接充电器后需要打开一次 MiniWatts 才会开始，拔下充电器后自动停止。\n\n## 改进\n\n- 在 Raw data 里复制的内容会隐藏电池和充电器的序列号，方便贴到公开的反馈里。\n\n## 注意\n\n- 配对文件相当于这台手机的钥匙，请不要分享给别人。它只保存在本机，不参与备份；读到的数据也不会上传。\n- Lockdown 直连只在 iPhone Air（iOS 27.3.1）上验证过，其他系统版本可能会拒绝连接。连接失败时，常规读数不受影响。\n- 在后台时，实时活动仍可能显示为已暂停：iOS 会拒绝只在播放音频的 App 更新它。需要在后台看到会动的数字，请用“悬浮读数”。\n- 如果锁屏一段时间后读数中断，请带上机型和系统版本反馈。\n\n---\n\n## New\n\n- **Precise battery readings (optional, off by default).** Import this device's pairing file from [idevice_pair](https://github.com/jkcoxson/idevice_pair) in Settings → Precise battery readings, and MiniWatts can read the battery gauge that iOS normally keeps from apps: charge left in mAh, health and cycle count. Power on battery is worked out from the gauge's current instead of estimated from the level, the charge forecast follows the mAh, and wireless charging shows its input power. Thanks to @zhiqiang02 for the implementation. (#42)\n  - **A Lockdown file** connects directly over this device's own Wi-Fi address, with no VPN. It needs wireless debugging on and a Wi-Fi network with IPv4; it does not work on cellular alone.\n  - **A Remote Pairing file** needs a loopback VPN or a local gateway. The port is found automatically.\n- **Keep running in the background while charging (optional, off by default).** Turn it on in Settings → Recording and MiniWatts plays silence, so the readings and the charge recording carry on in the background or with the screen locked. It starts when you open MiniWatts with a charger connected, and stops after you unplug.\n\n## Improvements\n\n- Text copied from Raw data hides the battery's and the charger's serial numbers, so it can be pasted into a public issue.\n\n## Notes\n\n- A pairing file is a key to your phone: do not share it. It stays on the device and out of backups, and nothing that is read is uploaded.\n- The direct Lockdown connection has been checked on an iPhone Air with iOS 27.3.1 only; other versions may refuse it. If it fails, the standard readings carry on as before.\n- The Live Activity may still show as paused in the background: iOS refuses updates from an app that is only playing audio. For a number that moves while you are elsewhere, use the floating meter.\n- If readings stop after the screen has been locked for a while, please report it with your model and iOS version.\n\n## New Contributors\n\n- @zhiqiang02 made their first contribution in https://github.com/ResistanceTo/MiniWatts/pull/42\n\n**Full Changelog**: https://github.com/ResistanceTo/MiniWatts/compare/v1.8.0...v1.9.0",
+          "downloadURL": "https://github.com/ResistanceTo/MiniWatts/releases/download/v1.9.0/MiniWatts-unsigned.ipa",
+          "size": 5053770,
           "minOSVersion": "17.0"
         }
       ]
@@ -2238,9 +2238,9 @@
         {
           "version": "2.2.2",
           "date": "2026-12-28T23:56:38Z",
-          "localizedDescription": "MoviePilot **2.2.2** 更新手机、平板与电视的媒体库浏览和连接体验。\n\n### 本次更新\n\n- 发现页与媒体库可从右上角切换媒体来源，支持在已配置的存储实例中为本地媒体库分配目录。电视端可从发现详情直接打开当前成员已入库的作品。\n- 手机端简化登录页。电视端记住手动登录凭据，方便下次连接。\n- 修复 Android 媒体库详情、切集手势和电视配对超时问题。Android TV 通用包支持 Android 9。\n- 更新 Apple TV 应用图标与顶部货架图片，修复鸿蒙部分分库在来源切换菜单中不显示的问题。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.2.2` | `MoviePilot-2.2.2-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.2.2` | `MoviePilot-2.2.2-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Apple TV（tvOS）** | `2.2.2` | `MoviePilot-2.2.2-tvos-unsigned.ipa` | tvOS 17.4+，使用 AetherEngine 7.83.1，含 Top Shelf 扩展。下载后重签安装，重签时保持 App Groups（`group.com.moviepilot.app.tv`）一致。 |\n| **Android 手机/平板（推荐）** | `2.2.2` | `MoviePilot-2.2.2-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android 手机/平板（通用）** | `2.2.2` | `MoviePilot-2.2.2-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备与桌面模拟器。 |\n| **Android TV（推荐）** | `2.2.2` | `MoviePilot-2.2.2-android-tv-arm64-v8a.apk` | 独立电视端（`com.moviepilot.app.tv`），适用于 64 位 ARM Android TV / 智能电视与主流电视盒子（**Android 9+**），内置 MPV 4K 硬解与遥控器焦点体验。 |\n| **Android TV（通用）** | `2.2.2` | `MoviePilot-2.2.2-android-tv-universal.apk` | 独立电视端多架构通用包（`arm64-v8a` / `armeabi-v7a` / `x86_64`），兼容 32 位电视盒子与 x86 电视设备。 |\n| **HarmonyOS NEXT（手机/平板）** | `2.2.2` | `MoviePilot-2.2.2-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）** 手机与平板，供开发者配置签名后安装至真机或模拟器。 |\n| **HarmonyOS NEXT 智慧屏（TV）** | `2.2.2` | `MoviePilot-2.2.2-harmony-tv-unsigned.hap` | 独立鸿蒙智慧屏大屏客户端（`deviceTypes: [\"tv\"]`），支持自动解码、强制软解与全屏歌词，供配置签名后安装至鸿蒙智慧屏。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `61`（Android 版本代码 `2020261`，HarmonyOS 版本代码 `2020261`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[1a1c7533f87d50e16d55ca64eb10a7148fbb9e93](https://github.com/jxxghp/MoviePilot-App/commit/1a1c7533f87d50e16d55ca64eb10a7148fbb9e93)。",
+          "localizedDescription": "MoviePilot **2.2.2** 更新手机、平板与电视的媒体库浏览和连接体验。\n\n### 本次更新\n\n- 发现页与媒体库可从右上角切换媒体来源，支持在已配置的存储实例中为本地媒体库分配目录。电视端可从发现详情直接打开当前成员已入库的作品。\n- 手机端简化登录页。电视端记住手动登录凭据，方便下次连接。\n- 修复 Android 媒体库详情、切集手势和电视配对超时问题。Android TV 通用包支持 Android 9。\n- 更新 Apple TV 应用图标与顶部货架图片，修复鸿蒙部分分库在来源切换菜单中不显示的问题。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.2.2` | `MoviePilot-2.2.2-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.2.2` | `MoviePilot-2.2.2-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Apple TV（tvOS）** | `2.2.2` | `MoviePilot-2.2.2-tvos-unsigned.ipa` | tvOS 17.4+，使用 AetherEngine 7.83.1，含 Top Shelf 扩展。下载后重签安装，重签时保持 App Groups（`group.com.moviepilot.app.tv`）一致。 |\n| **Android 手机/平板（推荐）** | `2.2.2` | `MoviePilot-2.2.2-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android 手机/平板（通用）** | `2.2.2` | `MoviePilot-2.2.2-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备与桌面模拟器。 |\n| **Android TV（推荐）** | `2.2.2` | `MoviePilot-2.2.2-android-tv-arm64-v8a.apk` | 独立电视端（`com.moviepilot.app.tv`），适用于 64 位 ARM Android TV / 智能电视与主流电视盒子（**Android 9+**），内置 MPV 4K 硬解与遥控器焦点体验。 |\n| **Android TV（通用）** | `2.2.2` | `MoviePilot-2.2.2-android-tv-universal.apk` | 独立电视端多架构通用包（`arm64-v8a` / `armeabi-v7a` / `x86_64`），兼容 32 位电视盒子与 x86 电视设备。 |\n| **HarmonyOS NEXT（手机/平板）** | `2.2.2` | `MoviePilot-2.2.2-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）** 手机与平板，供开发者配置签名后安装至真机或模拟器。 |\n| **HarmonyOS NEXT 智慧屏（TV）** | `2.2.2` | `MoviePilot-2.2.2-harmony-tv-unsigned.hap` | 独立鸿蒙智慧屏大屏客户端（`deviceTypes: [\"tv\"]`），支持自动解码、强制软解与全屏歌词，供配置签名后安装至鸿蒙智慧屏。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `61`（Android 版本代码 `2020261`，HarmonyOS 版本代码 `2020261`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[0bef26eba598e85a1477064a15cfa2d9ae2cae75](https://github.com/jxxghp/MoviePilot-App/commit/0bef26eba598e85a1477064a15cfa2d9ae2cae75)。",
           "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.2/MoviePilot-2.2.2-ios-legacy-unsigned.ipa",
-          "size": 31546834,
+          "size": 31688899,
           "minOSVersion": "17.0"
         }
       ]
@@ -2709,11 +2709,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.7.0",
-          "date": "2026-12-29T11:46:06Z",
-          "localizedDescription": "## 本次变更（Polaris v0.7.0）\n\n- **新增第 6 款内置安装器 LiveContainer**：支持将安装包一键拉起至 LiveContainer 免安装容器运行，轻松突破免费 Apple ID 的 3 应用数量限制；应用卡片、待更新清单与设置页默认签名工具均自动支持切换并记住上次使用偏好。\n- **私有 GitHub Gist 一键跨设备同步**：在设置页新增零后端云端同步入口，点按即可跳转 GitHub 自动勾选最小权限生成同步令牌，无需填写任何备份编号即可自动查找或新建私有 Gist；支持收藏夹、自定义软件源与个人偏好的双向无损合并，并提供云端合并恢复、本机覆盖云端与断开同步等安全操作，同步令牌仅保存在本机、绝不写入云端或导出文件。\n- **双端开源库 100% 中文简介**：全部 iOS 与安卓收录应用均已补齐自然精炼的中文简介，快速浏览和筛选好应用一目了然。\n- **本地搜索支持意图同义词识别**：搜「漫画」「听歌」「播放器」「去广告」「自签」等中文场景词可直接命中对应的英文开源应用，搜英文关键词也能精准关联中文简介，找应用更顺手。\n- **自定义软件源健康度状态点与延迟提示**：软件源列表新增绿、黄、红三态健康度指示点与实时响应耗时，源站临时波动或刷新失败时自动保留上次缓存列表兜底不白屏。\n- **界面精简与体验打磨**：卡片采用更轻盈的无框三微标与标题行实心火苗提示，顶部升级为 6 等宽分类条在窄屏下更整齐稳重；同步精修了预发布版本号比对精度、软件源链接防误填校验与关于页细节文案。\n\n\n---\n\n**产物信息**：`polaris-v0.7.0-unsigned.ipa` · 1.93 MB · iOS 16.0+ · SHA-256 `602bffdfce2d96f763e4ce85541dc163f7bf43588db8458f8dd7f0c20faab343`\n\n<details>\n<summary>签名与安装说明</summary>\n\n### 1. 支持的签名与安装工具\n- 下载本页 Assets 中的 `polaris-v0.7.0-unsigned.ipa`（切勿下载 Source code），或通过软件源导入。\n- 可使用 **LCSign**、**Feather**、**SideStore**、**AltStore**、**TrollStore**（支持版本）或 **LiveContainer** 直接导入安装；本包为纯未签名产物，已校验不含 `embedded.mobileprovision`。\n\n### 2. Bundle ID 与 URL Scheme\n- 默认主包 Bundle ID：`app.polaris.ios`\n- 默认分享扩展 Bundle ID：`app.polaris.ios.ShareExtension`\n- 显式 App ID 证书或 LCSign 签名时可自由改写主包 Bundle ID（保留扩展时需保持 `<主包ID>.ShareExtension` 同前缀）。\n- 分享扩展采用 `polaris://import-source` URL Scheme 传参（主包同时兼容 `newworld://` 过渡），不强依赖 App Group 能力。\n\n### 3. 移除 Embedded 与扩展说明\n- 若你的证书或免费自签工具不支持签名 App Extension，请在签名工具中移除 `PlugIns/ShareExtension.appex` 后仅签主包。\n- 移除扩展不影响核心浏览、离线缓存、转签与软件源管理等全部功能。\n- 如提示存在旧的 Embedded 配置或扩展签名冲突，勾选「移除扩展 / 仅签主应用」或删除 `embedded.mobileprovision` 后重新签名即可。\n\n### 4. 版本与合规说明\n- 最低系统：iOS 16.0 · 文件大小：1.93 MB（2026353 字节）· 线上免签 PWA：[polaris.finn199502.workers.dev](https://polaris.finn199502.workers.dev/)\n- 本项目仅索引公开开源项目与外链，不托管安装包本体，不提供签名服务或证书销售；详见仓库 [README](https://github.com/capbeard/polaris#readme)。\n\n</details>",
-          "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.7.0/polaris-v0.7.0-unsigned.ipa",
-          "size": 2026353,
+          "version": "0.7.2",
+          "date": "2026-12-30T04:15:53Z",
+          "localizedDescription": "## 本次变更（Polaris v0.7.2）\n\n### 新增与升级\n- **软件源支持拖拽排序**：当订阅两个及以上软件源时，点击轮播下方更多菜单中的「调整顺序」，即可在半屏抽屉中按住右侧三横手柄自由拖拽排序；新的排列顺序会自动随本地备份与云端同步持久保存。\n- **「添加软件源」面板精简焕新**：输入框置顶成为第一视觉焦点，输入栏为空时右侧按钮自动显示「粘贴并添加」，键入链接后即刻切换为「添加」；下方推荐公开源取消复选框与多步勾选，改为单点胶囊按钮即可一键添加并解析。\n- **设置页令牌入口合二为一**：合并原有的云端同步与独立进阶令牌入口，统一收拢为「云端同步与 GitHub 令牌」，开启云端同步默认自动复用提额配额；仅需只读提额的用户仍可在抽屉底部折叠区单独配置，既有配置无缝保留。\n- **本地搜索支持英文名拼写容错**：搜索英文应用名时允许单字母拼写误差（如少打或误打一个字母仍可精准找回目标应用），同时保持精确命中与同义词联想优先排序。\n\n### 优化与修复\n- **修复 AltStore 官方公开源并无感迁移旧地址**：修正 AltStore 官方公开源直链地址以解决此前无法解析的问题，升级后会自动将老用户已订阅的旧地址无感迁移至新直链并自动去重，无需手动删源重添。\n- **增强严格软件源刷新兼容性**：部分软件源在强制刷新携带防缓存参数时会返回错误状态，现已支持自动回退纯净地址重试一次，显著提升拉取成功率。\n- **净化外部软件源简介**：自动去除外部软件源简介开头的搬运分类标签前缀，阅读更清爽；同一应用在收藏页合并展示时，优先保留开源库原本的干净简介。\n- **同步原生端自身更新追踪基线**：在 iOS 客户端收藏页中，Polaris 自身应用的更新追踪基线现已与当前真机安装版本严格对齐，与设置页「检查更新」保持完全一致。\n\n\n---\n\n**产物信息**：`polaris-v0.7.2-unsigned.ipa` · 1.94 MB · iOS 16.0+ · SHA-256 `b517cff0739acf01f7c78478ef58b4921fae9daee84c7c6584776db04eae59e4`\n\n<details>\n<summary>签名与安装说明</summary>\n\n### 1. 支持的签名与安装工具\n- 下载本页 Assets 中的 `polaris-v0.7.2-unsigned.ipa`（切勿下载 Source code），或通过软件源导入。\n- 可使用 **LCSign**、**Feather**、**SideStore**、**AltStore**、**TrollStore**（支持版本）或 **LiveContainer** 直接导入安装；本包为纯未签名产物，已校验不含 `embedded.mobileprovision`。\n\n### 2. Bundle ID 与 URL Scheme\n- 默认主包 Bundle ID：`app.polaris.ios`\n- 默认分享扩展 Bundle ID：`app.polaris.ios.ShareExtension`\n- 显式 App ID 证书或 LCSign 签名时可自由改写主包 Bundle ID（保留扩展时需保持 `<主包ID>.ShareExtension` 同前缀）。\n- 分享扩展采用 `polaris://import-source` URL Scheme 传参（主包同时兼容 `newworld://` 过渡），不强依赖 App Group 能力。\n\n### 3. 移除 Embedded 与扩展说明\n- 若你的证书或免费自签工具不支持签名 App Extension，请在签名工具中移除 `PlugIns/ShareExtension.appex` 后仅签主包。\n- 移除扩展不影响核心浏览、离线缓存、转签与软件源管理等全部功能。\n- 如提示存在旧的 Embedded 配置或扩展签名冲突，勾选「移除扩展 / 仅签主应用」或删除 `embedded.mobileprovision` 后重新签名即可。\n\n### 4. 版本与合规说明\n- 最低系统：iOS 16.0 · 文件大小：1.94 MB（2033994 字节）· 线上免签 PWA：[polaris.finn199502.workers.dev](https://polaris.finn199502.workers.dev/)\n- 本项目仅索引公开开源项目与外链，不托管安装包本体，不提供签名服务或证书销售；详见仓库 [README](https://github.com/capbeard/polaris#readme)。\n\n</details>",
+          "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.7.2/polaris-v0.7.2-unsigned.ipa",
+          "size": 2033994,
           "minOSVersion": "16.0"
         }
       ]
@@ -3740,6 +3740,72 @@
   ],
   "news": [
     {
+      "appID": "com.hghubx.app",
+      "title": "HGhubX 3.10.3 · 30 Dec 2026",
+      "identifier": "HGhubX-release-v3.10.3",
+      "caption": "HGhubX 3.10.3 is available.",
+      "date": "2026-12-30T04:39:35Z",
+      "tintColor": "#60CDFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.10.3"
+    },
+    {
+      "appID": "app.polaris.ios",
+      "title": "Polaris 0.7.2 · 30 Dec 2026",
+      "identifier": "Polaris-release-ipa-v0.7.2",
+      "caption": "Polaris 0.7.2 is available.",
+      "date": "2026-12-30T04:15:53Z",
+      "tintColor": "#F0B030",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Polaris/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.7.2"
+    },
+    {
+      "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
+      "title": "CarWithin 1.4.1 · 30 Dec 2026",
+      "identifier": "CarWithin-release-v1.4.1",
+      "caption": "CarWithin 1.4.1 is available.",
+      "date": "2026-12-30T02:20:15Z",
+      "tintColor": "#03E4BD",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.4.1"
+    },
+    {
+      "appID": "wiki.qaq.GhostRemote",
+      "title": "Ghost Remote 1.7.8 · 30 Dec 2026",
+      "identifier": "Ghost Remote-release-v1.7.8-482",
+      "caption": "Ghost Remote 1.7.8 is available.",
+      "date": "2026-12-30T02:15:51Z",
+      "tintColor": "#009051",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.8-482"
+    },
+    {
+      "appID": "org.zhaohe.MiniWatts",
+      "title": "MiniWatts 1.9.0 · 30 Dec 2026",
+      "identifier": "MiniWatts-release-v1.9.0",
+      "caption": "MiniWatts 1.9.0 is available.",
+      "date": "2026-12-30T02:11:25Z",
+      "tintColor": "#80F070",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MiniWatts/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.9.0"
+    },
+    {
+      "appID": "org.animeko.animeko",
+      "title": "Animeko 6.5.1 · 30 Dec 2026",
+      "identifier": "Animeko-release-v6.5.1",
+      "caption": "Animeko 6.5.1 is available.",
+      "date": "2026-12-30T00:22:07Z",
+      "tintColor": "#0050A0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Animeko/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/open-ani/animeko/releases/tag/v6.5.1"
+    },
+    {
       "appID": "com.ephone.app",
       "title": "ePhone 2.2.9 · 29 Dec 2026",
       "identifier": "ePhone-release-v2.2.9-build.76",
@@ -3773,17 +3839,6 @@
       "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.23"
     },
     {
-      "appID": "org.animeko.animeko",
-      "title": "Animeko 6.5.0 · 29 Dec 2026",
-      "identifier": "Animeko-release-v6.5.0",
-      "caption": "Animeko 6.5.0 is available.",
-      "date": "2026-12-29T13:30:57Z",
-      "tintColor": "#0050A0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Animeko/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/open-ani/animeko/releases/tag/v6.5.0"
-    },
-    {
       "appID": "com.twindesk.ios",
       "title": "TwinDesk 3.6.5 · 29 Dec 2026",
       "identifier": "TwinDesk-release-v3.6.5",
@@ -3793,17 +3848,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TwinDesk/images/news.webp",
       "notify": true,
       "url": "https://github.com/InukaAsith/TwinDesk/releases/tag/v3.6.5"
-    },
-    {
-      "appID": "app.polaris.ios",
-      "title": "Polaris 0.7.0 · 29 Dec 2026",
-      "identifier": "Polaris-release-ipa-v0.7.0",
-      "caption": "Polaris 0.7.0 is available.",
-      "date": "2026-12-29T11:46:06Z",
-      "tintColor": "#F0B030",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Polaris/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.7.0"
     },
     {
       "appID": "app.altriayu.jellume",
@@ -3848,17 +3892,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/master/apps/LiveContainer+SideStore/images/news.webp",
       "notify": true,
       "url": "https://github.com/LiveContainer/LiveContainer/releases/tag/nightly"
-    },
-    {
-      "appID": "wiki.qaq.GhostRemote",
-      "title": "Ghost Remote 1.7.7 · 29 Dec 2026",
-      "identifier": "Ghost Remote-release-v1.7.7-480",
-      "caption": "Ghost Remote 1.7.7 is available.",
-      "date": "2026-12-29T07:20:09Z",
-      "tintColor": "#009051",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GhostRemote/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.7-480"
     },
     {
       "appID": "com.pxx917144686.App",
@@ -3980,17 +4013,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi/images/news.webp",
       "notify": true,
       "url": "https://github.com/Predidit/Kazumi/releases/tag/2.5.2"
-    },
-    {
-      "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
-      "title": "CarWithin 1.4.0 · 28 Dec 2026",
-      "identifier": "CarWithin-release-v1.4.0",
-      "caption": "CarWithin 1.4.0 is available.",
-      "date": "2026-12-28T12:45:02Z",
-      "tintColor": "#03E4BD",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.4.0"
     },
     {
       "appID": "com.weiranzhang.Hackers",
@@ -4136,17 +4158,6 @@
       "url": "https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.8"
     },
     {
-      "appID": "com.hghubx.app",
-      "title": "HGhubX 3.10.0 · 26 Dec 2026",
-      "identifier": "HGhubX-release-v3.10.0",
-      "caption": "HGhubX 3.10.0 is available.",
-      "date": "2026-12-26T16:25:26Z",
-      "tintColor": "#60CDFF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HGhubX/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/zxsos/HGhubX/releases/tag/v3.10.0"
-    },
-    {
       "appID": "com.thm.orcaios",
       "title": "Orca 0.2.1 · 26 Dec 2026",
       "identifier": "Orca-release-v0.2.1",
@@ -4255,17 +4266,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MD3Music-iOS/images/news.webp",
       "notify": true,
       "url": "https://github.com/EPXiaohua/MD3Music-iOS/releases/tag/v6.4.1+56"
-    },
-    {
-      "appID": "org.zhaohe.MiniWatts",
-      "title": "MiniWatts 1.8.0 · 25 Dec 2026",
-      "identifier": "MiniWatts-release-v1.8.0",
-      "caption": "MiniWatts 1.8.0 is available.",
-      "date": "2026-12-25T03:29:55Z",
-      "tintColor": "#80F070",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MiniWatts/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.8.0"
     },
     {
       "appID": "ryuk2.anoxclan.com",
