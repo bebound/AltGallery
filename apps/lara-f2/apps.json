@@ -1,0 +1,47 @@
+{
+  "name": "lara-f2",
+  "subtitle": "lara-f2 AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for lara-f2",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lara-f2/icon.webp",
+  "website": "https://github.com/Ping-2o/lara-f2",
+  "tintColor": "#B010F0",
+  "apps": [
+    {
+      "name": "lara-f2",
+      "bundleIdentifier": "com.roooot.lara",
+      "developerName": "Ping-2o",
+      "subtitle": "Profile-driven customization toolbox for sideloaded iPhones",
+      "localizedDescription": "lara-f2 is a profile-driven customization toolbox for sideloaded iPhones, using an ANE F2 kernel read/write chain and remotely served, signed device-offset profiles. The project describes it as intended for authorized research on owned hardware, with data-only post-exploit operations and no kernel code execution or persistence.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lara-f2/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lara-f2/images/lara.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lara-f2/images/tweaks.webp"
+      ],
+      "tintColor": "#B010F0",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "2.0.4",
+          "date": "2026-12-28T20:35:38Z",
+          "localizedDescription": "# v2.0.4-terminus — MTE aned panic fix\r\n\r\nOff-main prerelease on `terminus-only` (main/release untouched).\r\n\r\n## Root cause\r\n\r\nTwo MTE-device panic reports (iPhone19,4 27.1 24A94232 and iPhone18,3 27.0.1\r\n24A446) both panicked in `aned` inside `AppleH16ANEInterface` with a\r\nsynchronous MTE tag check fault (`ESR 0x96000011`, corrupted pointer tag `0xf4`\r\nvs memory tag `0xf7`).\r\n\r\nConfirmed against `lxreeeeeeeeenz/mte-ane-research` findings: the ANE HWX\r\nparser DMA OOB write on MTE hardware bypasses tag storage and corrupts a\r\npointer at ANE engine descriptor +0xa0; aned's workloop later dereferences it\r\nand panics. The v2.0.3 beta-4 ANE-direct + persistent-bulk default on MTE made\r\nthis worse (every model load/unload is another DMA/teardown path). The socket\r\ncarrier itself is MTE-safe because its accesses are CPU-mediated and preserve\r\ntags via `lara_profile_preserve_ptr`.\r\n\r\n## Fixes (MTE-related code only)\r\n\r\n- MTE hardware default reverted to the beta-5 socket-carrier-only policy;\r\n  `-terminusdirect` / `-terminusbulk` are refused on MTE. MTE profile/geometry\r\n  failures and socket setup failures now fail closed (`-14`) instead of\r\n  falling back to legacy/ANE-direct. Runtime is retained after socket\r\n  activation (no teardown/public ANE model loads).\r\n- Added `krw_mte_patch_ane_object()` in `libkrw.m`: resolves `gConn` via the\r\n  profile's task IPC-space offsets to the `H11ANEInUserClient` kobject, scans\r\n  its 0x1a0-byte class allocation for a validated engine-descriptor pointer\r\n  (page offset 0x18, static vtable, valid +0xa0/+0xb0 pointers, pipe_count in\r\n  1..0x1000 at +0x1fec), then zeroes and verifies pipe_count so the kext's\r\n  `cbz` skips the aned crash block. Runs after proc context, before socket\r\n  setup; fails closed if no candidate is found. Structural ANE layout\r\n  constants only; no per-device kernel offsets.\r\n- Legacy F2 ANE model unloads and `IOServiceClose` are deferred before the\r\n  patch and retained on MTE afterwards (`gKrwMteCarrierOnly` teardown guard).\r\n- MTE selftest uses the socket read-only path (no ANE runtime calls).\r\n- 42-bit aperture check accepts logical tagged aperture pointers\r\n  (`0xfXfffd...`) while still rejecting the 39-bit band on 42-bit.\r\n\r\n## Verification\r\n\r\n- Release `iphoneos` build (unsigned): **BUILD SUCCEEDED**, version 2.0.4 (52).\r\n- Markers in built binary: `[mte_fix]` = 18, `mte-socket-active` = 1, literal\r\n  `\\n` = 0, `darksword` = 0, no kernelcache-download strings.\r\n- Static profile check: both affected lara profiles carry the required\r\n  task/IPC offsets and socket/PTOV fields; `terminus_port` supported.\r\n- Non-MTE regression on 24A435 (iPhone17,5, 39-bit): default classic path ran\r\n  (`carrier=socket`), `terminus selftest rc=0`, `libkrw selftest rc=0`,\r\n  RemoteCall initialized on SpringBoard, exit 0.\r\n- MTE hardware unavailable locally: MTE path is compile/static verified only.\r\n\r\n## SHA-256\r\n\r\n`944faf2427878e3bcefd4547c8ec4c5ccbfcf08ccfe42248ad0f21313cf10dc4  lara-f2.ipa`",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.0.4-terminus/lara-f2.ipa",
+          "size": 15668370,
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.roooot.lara",
+      "title": "lara-f2 2.0.4 · 28 Dec 2026",
+      "identifier": "lara-f2-release-v2.0.4-terminus",
+      "caption": "lara-f2 2.0.4 is available.",
+      "date": "2026-12-28T20:35:38Z",
+      "tintColor": "#B010F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/lara-f2/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Ping-2o/lara-f2/releases/tag/v2.0.4-terminus"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "Awe",
+  "subtitle": "Awe AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for Awe",
+  "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Awe/icon.webp",
+  "website": "https://github.com/huami1314/Awe",
+  "tintColor": "#70F0F0",
+  "apps": [
+    {
+      "name": "Awe",
+      "bundleIdentifier": "com.huami.awe",
+      "developerName": "huami1314",
+      "subtitle": "适配 iPhone Duo 与普通 iPhone 的抖音第三方客户端",
+      "localizedDescription": "面向 iPhone Duo 与普通 iPhone 的第三方抖音客户端，支持视频流、弹幕、清屏、听抖音及评论、私信等互动功能。需要 iOS 26 以上，部分互动功能需要登录抖音。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Awe/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Awe/images/comment.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Awe/images/video.webp"
+      ],
+      "tintColor": "#70F0F0",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.1.2",
+          "date": "2026-12-28T13:51:04Z",
+          "localizedDescription": "- 修复：iPhone Duo 横过来布局错乱、被锁在竖屏\n- 修复：iPad 离开视频页会被转回竖屏\n- 修复：横屏全屏时点画面不能暂停和继续，长按倍速、上下滑切换也没反应\n- 优化：横屏时进度条在暂停和倍速时才出来，继续播放就渐隐，不再突然闪一下\n- 优化：转屏时画面跟着一起放大，不再跳一下",
+          "downloadURL": "https://github.com/huami1314/Awe/releases/download/v1.1.2/Awe.ipa",
+          "size": 8297361,
+          "minOSVersion": "26.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.huami.awe",
+      "title": "Awe 1.1.2 · 28 Dec 2026",
+      "identifier": "Awe-release-v1.1.2",
+      "caption": "Awe 1.1.2 is available.",
+      "date": "2026-12-28T13:51:04Z",
+      "tintColor": "#70F0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Awe/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/huami1314/Awe/releases/tag/v1.1.2"
+    }
+  ]
+}
