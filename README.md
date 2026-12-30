@@ -102,6 +102,9 @@ PlayStation 2 emulator for ARM64 — a free, open-source fork of PCSX2 with nati
 ### <img src="apps/Asspp/icon.webp" alt="Asspp icon" width="24" align="top"> <a href="https://github.com/Lakr233/Asspp">Asspp</a>
 The ultimate multi-region App Store manager — switch storefronts instantly and keep an IPA library from any region without signing out.
 
+### <img src="apps/Awe/icon.webp" alt="Awe icon" width="24" align="top"> <a href="https://github.com/huami1314/Awe">Awe</a>
+适配 iPhone Duo 与普通 iPhone 的抖音第三方客户端 — 需要 iOS 26 以上
+
 ### <img src="apps/Beans-Music/icon.webp" alt="Beans Music icon" width="24" align="top"> <a href="https://github.com/XIaodou0416/Beans-Music">Beans Music</a>
 使用 SwiftUI 开发的多平台音乐播放器——内置网易云、QQ 与酷狗音乐源，支持本地歌单、离线下载与逐字歌词。
 
