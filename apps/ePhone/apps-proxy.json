@@ -25,12 +25,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.2.10",
-          "buildVersion": "77",
-          "date": "2026-12-30T16:48:37Z",
-          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.10, build 77.\n\n- **File:** `ePhone-2.2.10-adhoc.ipa` (63,332,640 bytes)\n- **SHA-256:** `0d2450bef9696ebcb78298659a27d20602f671a71fdd7e5cd43d816638313b32`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in 2.2.10\n\nVersion 2.2.10 gives ePhone and the docs a bigger app icon with no white space around it.\n\n- **App icon.** The icon now fills its whole square, edge to edge, with no white corners. The glowing phone is larger in the frame. iOS rounds the corners itself, so the icon matches the size of other apps on the Home Screen.\n- **Docs, README and app source.** The docs header, download card, favicon, README picture and AltStore/SideStore source use the same bigger icon. The rounded shape stays, with dark corners instead of white.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`3ea2c43`](https://github.com/ePhone-ios/ePhone/commit/3ea2c43638b6eabb09f2373fb273a6f55774e318) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/52789606192)).",
-          "downloadURL": "https://gh-proxy.com/https://github.com/ePhone-ios/ePhone/releases/download/v2.2.10-build.77/ePhone-2.2.10-adhoc.ipa",
-          "size": 63332640,
+          "version": "2.2.11",
+          "buildVersion": "78",
+          "date": "2026-12-31T15:15:30Z",
+          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.11, build 78.\n\n- **File:** `ePhone-2.2.11-adhoc.ipa` (89,265,108 bytes)\n- **SHA-256:** `ae05cddfaeffd49c0da9935738eaf391cd6d59cffdd7fb4c5da64c6b4885c2d6`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in 2.2.11\n\nVersion 2.2.11 adds memory, large-write and iOS 27 repeat-boot fixes for the problems that stopped large GSIs (ColorOS 16) and Xubit on new iPhones.\n\n- **More memory on iOS 27.** ePhone now asks for Apple's Increased Memory Limit permission (`com.apple.developer.kernel.increased-memory-limit`). Without it, iOS 27 gives a sideloaded app only about 3.3 GB, even on an iPhone 18 Pro, and iOS ended ePhone with no error when a large GSI used up that budget. With the permission, iOS gives ePhone about 6–8 GB. Xcode with a Personal Team, AltStore, current SideStore builds and iloader grant it on free Apple IDs. A signing tool that cannot grant it drops the permission, and ePhone still installs with the old limit.\n- **Steady large writes.** The ZIP and gzip unpackers, the firmware copy and the Android sparse image converter now flush to disk every 64 MB instead of keeping gigabytes of dirty data in memory. Large images unpack and copy without using up the app memory budget.\n- **Real engine errors.** When QEMU stops with a code, the card now shows QEMU's own last error message after the code, and the full text goes to `qemu-stderr.log` in the phone folder. Before, QEMU's message was lost and the card only said “QEMU exited with code 1.”\n- **Boots on iOS 27.** iOS 27 refuses to load engine copies from the app's data folder, so the temporary copies no longer load there. The IPA now carries five signed copies of each ARM64 engine instead of three: one app launch gives 5 boots with JIT off, or 5 JIT boots plus 5 interpreter fallback boots with JIT on. When the copies are used, the card now says to close ePhone fully from the app switcher, open it again and tap Boot. The IPA is about 25 MB larger.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`aaba50a`](https://github.com/ePhone-ios/ePhone/commit/aaba50a8d518b0dedbc71fb4a01931cea7cb7ae3) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/52987598728)).",
+          "downloadURL": "https://gh-proxy.com/https://github.com/ePhone-ios/ePhone/releases/download/v2.2.11-build.78/ePhone-2.2.11-adhoc.ipa",
+          "size": 89265108,
           "minOSVersion": "15.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.ephone.app",
-      "title": "ePhone 2.2.10 · 30 Dec 2026",
-      "identifier": "ePhone-release-v2.2.10-build.77",
-      "caption": "ePhone 2.2.10 is available.",
-      "date": "2026-12-30T16:48:37Z",
+      "title": "ePhone 2.2.11 · 31 Dec 2026",
+      "identifier": "ePhone-release-v2.2.11-build.78",
+      "caption": "ePhone 2.2.11 is available.",
+      "date": "2026-12-31T15:15:30Z",
       "tintColor": "#70C060",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/news.webp",
       "notify": true,
-      "url": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.10-build.77"
+      "url": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.11-build.78"
     }
   ]
 }

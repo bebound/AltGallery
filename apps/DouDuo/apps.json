@@ -20,11 +20,11 @@
       "category": "social",
       "versions": [
         {
-          "version": "3.3.0",
-          "date": "2026-12-25T12:07:02Z",
-          "localizedDescription": "# DouDuo 3.3.0\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新增功能\n- 「我的」里长按或多选，可以把自己的作品发到壁纸广场，不受下载开关限制\n- 壁纸广场横屏、竖屏都收，可以按横竖筛选\n- 不连电视也能逛壁纸广场、分享作品\n- 抖音作品显示原作者和原链接，可以复制，也能直接看原视频\n\n## 优化\n- 壁纸广场换新界面：首张放大，分类浮在底部，排序和横竖收进「更多」\n- 分享别人的作品前会先确认作者开放了下载，没开放的不能分享\n\n## 修复\n- 双击点赞的爱心出现在手指位置（感谢 @huami1314）\n- 电视壁纸支持连接多台电视，选哪台传哪台\n\n## 使用前要知道\n- 旧版不能再往壁纸广场分享抖音作品，更新到这一版就可以\n- 未公开的作品不能发到壁纸广场\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.3.0/DouDuo-3.3.0-unsigned.ipa",
-          "size": 25364557,
+          "version": "3.4.0",
+          "date": "2026-12-31T16:13:28Z",
+          "localizedDescription": "# DouDuo 3.4.0\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新增功能\n- 「更多」菜单加了画中画开关，打开后退出 App 会自动进小窗；菜单里显示哪些按钮和设置可以自己选\n- 评论和简介里的 @用户 可以点进主页\n- 私信能显示和播放语音消息\n- 手机号登录可以填国家/地区区号\n\n## 优化\n- 转发给朋友改回在网页朋友列表里亲手点发送，减少部分账号转发后掉登录的情况\n- 当前视频下载过慢时，自动换连接接着下\n- 「展开」加大，展开回复整行都能点，不容易误触暂停\n\n## 修复\n- 播放途中画面卡住、声音还在走时，会自动恢复\n- 系统锁定竖屏时不再被转成横屏\n- 搜索时切后台或熄屏，回来不再跳回推荐\n- 评论面板跟随当前视频更新；折叠屏展开时，从消息打开评论不再误弹底部面板\n- 弹幕偶尔整批消失\n- 看大图时双指滑动不再影响后面的首页\n- 私信转屏后输入栏位置不对\n- iPhone Duo 外屏直播间顶部按钮不再被摄像头挡住\n- 自动续火花：发送后如果登录失效，会自动关闭，不再反复重发\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.4.0/DouDuo-3.4.0-unsigned.ipa",
+          "size": 25406829,
           "minOSVersion": "26.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "me.rrmm.douduo",
-      "title": "DouDuo 3.3.0 · 25 Dec 2026",
-      "identifier": "DouDuo-release-v3.3.0",
-      "caption": "DouDuo 3.3.0 is available.",
-      "date": "2026-12-25T12:07:02Z",
+      "title": "DouDuo 3.4.0 · 31 Dec 2026",
+      "identifier": "DouDuo-release-v3.4.0",
+      "caption": "DouDuo 3.4.0 is available.",
+      "date": "2026-12-31T16:13:28Z",
       "tintColor": "#FE2C55",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.3.0"
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v3.4.0"
     }
   ]
 }

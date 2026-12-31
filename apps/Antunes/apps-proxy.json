@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "5.7",
-          "date": "2026-12-30T09:07:51Z",
-          "localizedDescription": "Antunes 5.7 为双端带来 DLNA 音频投送、歌词对应时间、板块管理实时预览与车机双栏播放页，同时重整设置页结构，并完成一轮播放控制条、缓存、登录验证与底部栏体验优化。\n\n## 新增\n\n1. **DLNA 音频投送（双端）**：播放页右上角操作列表的「睡眠定时」下方新增「DLNA」入口，支持自动搜索同一 Wi-Fi 下的 DLNA 音箱（如小爱音箱），也可手动输入音箱 IP 添加。投送期间手机静音续播，歌词与进度照常同步；再次点击已连接音箱即可切回本机播放。\n2. **歌词对应时间（双端）**：在「歌词显示」中新增「歌词对应时间」开关，默认关闭，需要时再打开。\n3. **板块管理实时模拟预览（双端）**：展开「底栏和播放控制条」「推荐页板块」「我的音乐板块」「右上角功能管理」时，顶部新增非壁纸状态下的实时模拟预览，调整开关、样式与顺序即刻可见，并同步反映进度条美化、切歌按钮与控制条歌词设置。\n4. **听歌时长上报时间展示（双端）**：在「设置 → 通用 → 听歌时长上报」中，各平台开关旁新增今日上报时长与最近上报时间，上报状态一目了然。\n5. **车机双栏播放页布局（双端）**：新增左封面控制、右侧滚动歌词的车机播放页布局，让车载场景也能兼顾封面操作与歌词浏览。\n\n## 优化\n\n1. **设置页结构整理（双端）**\n   - 「本地优先」移至「播放与音效」中「下载音质」与「提前预加载」之间；\n   - 「提前预加载」与「仅 Wi-Fi」移至「播放与音效」内；\n   - 「自动续播」与「允许与其他应用同时播放」移至「自动混音」下方；\n   - 「播放来源」提示独立分组并紧随「播放来源」设置下方，与音质设置隔离；\n   - 「冷启动板块」移至「通用」内；\n   - 「底栏管理」更名为「底栏和播放控制条」，播放控制条三项开关迁入其中，并与底栏设置分组隔离标注；「底栏文字」与「底栏图标粗细」移至「底栏风格」下方；\n   - 「板块管理」下的五个折叠项拆分为独立卡片。\n2. **歌曲缓存合并（iOS）**：自定义音频缓存及其索引与官方音源缓存合并管理。\n3. **自建玻璃播放控制条防误触（iOS）**：为自建玻璃模式下的播放控制条本体及边缘增加安全保护区与间距，避免点击时同时进入播放页或误触控制条下方内容。\n4. **Safari 底栏颜色文字自适应（iOS）**：根据底栏背景自动调整文字与图标配色。\n\n## 修复\n\n1. **汽水音乐登录验证码乱码（双端）**：修复汽水音乐登录短信安全验证页文字出现乱码的问题。\n2. **实体底栏进度条圆角（iOS）**：修复实体底栏开启播放控制条进度条美化后，进度条圆角与实体底栏弧度不一致的问题。\n\n## 安装包\n\n- **Android**：[Antunes-5.7.apk](https://github.com/Anyu1014/Antunes/releases/download/5.7/Antunes-5.7.apk)（versionCode 57，v2 签名）\n  - SHA-256：`4f391c2c8c0ce796575e1a638abdbc181f86014fa68d00322f4cbe67add49fa0`\n- **iOS**：[Antunes-5.7.ipa](https://github.com/Anyu1014/Antunes/releases/download/5.7/Antunes-5.7.ipa)（Build 74，arm64 侧载包）\n  - SHA-256：`9f60bf50fa3f2e14f39beae6e5b458524b73f57ca70949d6108f80f02e081618`\n  - 普通证书安装时请按描述文件重签；TrollStore 可直接安装。",
-          "downloadURL": "https://gh-proxy.com/https://github.com/Anyu1014/Antunes/releases/download/5.7/Antunes-5.7.ipa",
-          "size": 14679683,
+          "version": "5.8",
+          "date": "2026-12-31T19:03:43Z",
+          "localizedDescription": "Antunes 5.8 为双端带来词幕状态栏歌词、评论无限加载、电台滑动切歌、歌单批量删除、歌词简繁转换与 Cover Flow 交互，并继续打磨逐字歌词、迷你播放条、缓存管理和车机体验。\n\n## 新增\n\n1. **词幕状态栏歌词（Android）**：适配 Lyricon，支持逐字歌词、翻译与播放进度同步。\n2. **评论无限加载（双端）**：热门与最新评论均支持触底自动加载更多。\n3. **电台滑动切歌（双端）**\n4. **歌手页切换平台（双端）**：右上角可按歌手名直接替换当前页，切换五平台。\n5. **歌单批量删除（双端）**：多选操作栏新增删除按钮。\n6. **车机平台切换与汽水听歌模式（CarPlay）**：推荐、精选页补齐平台切换，汽水推荐页补上听歌模式。\n7. **歌词转为简体（双端）**：歌词显示设置新增简繁转换开关，默认开启，不影响日韩歌词。\n8. **音乐触感（iPhone，实验性）**：通用设置新增实验性开关，跟随实时音频频谱震动。\n9. **Cover Flow 交互（双端）**：支持跟随切歌、停滑 10 秒自动归位，以及随设备轻微倾斜。\n10. **听歌时长手动刷新与补报（双端）**：开关左侧新增手动刷新入口，并支持补报。\n11. **关于页赞助（双端）**：新增赞助入口，弹窗展示微信与支付宝二维码。（万一有人需要呢(｡ì _ í｡)）\n\n## 优化\n\n1. **逐字擦亮效果（双端）**：Apple Music 与默认播放器统一接入柔边逐字擦亮、上浮发光与长音放大。\n2. **默认播放器操作栏隐藏（双端）**：对齐 Apple Music，隐藏时不移动上方歌词、底部露出更多歌词；点击隐藏区直接唤起而不误触歌词。\n3. **迷你播放条滑动切歌（双端）**：预缓存相邻曲目并优化松手归位动画，减少卡顿与掉帧。\n4. **账号上限扩展（双端）**：已保存登录账号上限由 5 个扩展至 10 个。\n5. **歌词/评论缓存合并（双端）**：评论接入本地缓存，与歌词合并为「歌词/评论缓存」统一管理。\n6. **车机图标与切源细节（iOS）**：放大 CarPlay 底部操作图标；切源保留进度与歌词、快速跳过异常 Ogg、优化跨平台匹配与启动清理临时文件。\n7. **登录过期提示与底栏细节（双端）**：收藏或加歌单失败时补充登录态检查提示。\n8. **移除 iOS 26 尾项底栏 `.search` 角色。**\n\n## 修复\n\n1. **车机收藏与黑屏（CarPlay）**：修复收藏按钮无效，以及切账号或从外部音乐 App 切回黑屏的问题。\n2. **本地聚合竖屏定位（双端）**：修复竖屏模式定位当前歌曲按钮无效。\n3. **流光歌词颜色（iOS）**：修复首次修改流光颜色误改单色的问题。\n4. **播放控制条点击失效（双端）**：修复偶发无法点击进入播放页的问题。\n5. **听歌时长上报与括号歌词（双端）**：修复上报时间不匹配，以及逐字歌词丢失括号内容的问题。\n6. **网易云扫码登录与封面取色兼容性（Android）**：修复 Android 12 及以下或 HarmonyOS 4.x 因调用 `InputStream.readNBytes` 导致网易云扫码登录与封面取色报错的问题。\n\n## 安装包\n\n- **Android**：[Antunes-5.8.apk](https://github.com/Anyu1014/Antunes/releases/download/5.8/Antunes-5.8.apk)（versionCode 59，v2 签名）\n  - SHA-256：`806b6adf17e99e2836574ad5f840f65fee50e8224f25ab05caf2d65f13a0263a`\n- **iOS**：[Antunes-5.8.ipa](https://github.com/Anyu1014/Antunes/releases/download/5.8/Antunes-5.8.ipa)（Build 75，arm64 侧载包）\n  - SHA-256：`6b11e9c796458fe2b41586998f4ec837d51a6e4ab00782c9472ae4762f6a10a1`\n  - 普通证书安装时请按描述文件重签；TrollStore 可直接安装。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/Anyu1014/Antunes/releases/download/5.8/Antunes-5.8.ipa",
+          "size": 14838689,
           "minOSVersion": "16.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.antunes.app",
-      "title": "Antunes 5.7 · 30 Dec 2026",
-      "identifier": "Antunes-release-5.7",
-      "caption": "Antunes 5.7 is available.",
-      "date": "2026-12-30T09:07:51Z",
+      "title": "Antunes 5.8 · 31 Dec 2026",
+      "identifier": "Antunes-release-5.8",
+      "caption": "Antunes 5.8 is available.",
+      "date": "2026-12-31T19:03:43Z",
       "tintColor": "#222222",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Antunes/images/news.webp",
       "notify": true,
-      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.7"
+      "url": "https://github.com/Anyu1014/Antunes/releases/tag/5.8"
     }
   ]
 }
