@@ -95,7 +95,9 @@
       "card.github": "GitHub",
       "card.download": "Download IPA",
       "card.installOptions": "Install with…",
+      "card.installAltStore": "Install with AltStore",
       "card.installSideStore": "Install with SideStore",
+      "card.installFeather": "Install with Feather",
       "card.installLiveContainer": "Install with LiveContainer",
       "modal.close": "Close",
       "footer.note": "Catalog generated from GitHub Releases with AltGen; sources refresh every 6 hours.",
@@ -159,7 +161,9 @@
       "card.github": "GitHub",
       "card.download": "下载 IPA",
       "card.installOptions": "选择安装方式",
+      "card.installAltStore": "用 AltStore 安装",
       "card.installSideStore": "用 SideStore 安装",
+      "card.installFeather": "用 Feather 安装",
       "card.installLiveContainer": "用 LiveContainer 安装",
       "modal.close": "关闭",
       "footer.note": "目录由 AltGen 从 GitHub Releases 生成，每 6 小时更新一次。",
@@ -234,8 +238,10 @@
   const CHEV_LEFT = ["M9.6 3.6 5.2 8l4.4 4.4"];
   const CHEV_DOWN = ["M3.6 5.2 8 9.6l4.4-4.4"];
   const INSTALL_CLIENTS = [
+    { scheme: "livecontainer", label: "card.installLiveContainer", event: "Install with LiveContainer" },
+    { scheme: "altstore", label: "card.installAltStore", event: "Install with AltStore" },
     { scheme: "sidestore", label: "card.installSideStore", event: "Install with SideStore" },
-    { scheme: "livecontainer", label: "card.installLiveContainer", event: "Install with LiveContainer" }
+    { scheme: "feather", urlFormat: "path", label: "card.installFeather", event: "Install with Feather" }
   ];
 
   function proxyPrefix() {
@@ -375,11 +381,12 @@
     return "https://altdirect.app/?url=" + encodeURIComponent(url);
   }
 
-  function clientInstallURL(scheme, url) {
+  function clientInstallURL(scheme, url, format) {
     if (!url) return "";
     try {
       const download = new URL(proxyURL(url));
       if (download.protocol !== "https:") return "";
+      if (format === "path") return scheme + "://install/" + download.href;
       return scheme + "://install?url=" + encodeURIComponent(download.href);
     } catch (error) {
       return "";
@@ -1354,7 +1361,7 @@
     );
     const installLinks = [];
     for (const target of INSTALL_CLIENTS) {
-      const href = clientInstallURL(target.scheme, app.download);
+      const href = clientInstallURL(target.scheme, app.download, target.urlFormat);
       if (!href) continue;
       installLinks.push(h("a", {
         class: "btn btn-ghost",
