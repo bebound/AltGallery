@@ -1912,14 +1912,19 @@
             fetchJSON("config.json").catch(() => ({}))
           ]);
       installCatalog(source, config);
-      realignToHash();
-      // A deep link (#app=<bundle id>) opens straight onto that app.
-      const deepLink = sheetIdFromHash();
-      if (deepLink && appById.has(deepLink)) openModal(deepLink, null, true);
     } catch (error) {
       console.error(error);
       showError();
     }
+    realignToHash();
+    // A deep link (#app=<bundle id>) opens straight onto that app.
+    const deepLink = sheetIdFromHash();
+    if (deepLink && appById.has(deepLink)) openModal(deepLink, null, true);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        document.documentElement.classList.remove("catalog-loading");
+      });
+    });
   }
 
   document.querySelectorAll("#lang-seg button").forEach((button) => {
@@ -2121,6 +2126,51 @@
     },
     { passive: true }
   );
+
+  const scrollCue = $(".scroll-cue");
+  const scrollCueFab = $(".scroll-cue-fab");
+  const overviewSection = $("#overview");
+  const librarySection = $("#library");
+  if (
+    scrollCue &&
+    scrollCueFab &&
+    overviewSection &&
+    librarySection &&
+    window.matchMedia("(max-width: 560px)").matches &&
+    "IntersectionObserver" in window
+  ) {
+    let overviewCurrent = false;
+    let libraryCurrent = false;
+    let fullCueVisible = false;
+    const syncCueForms = () => {
+      const overviewIsCurrent = overviewCurrent && !libraryCurrent;
+      const fullCueFocused = scrollCue.matches(":focus");
+      scrollCue.classList.toggle(
+        "is-current",
+        fullCueVisible || (overviewIsCurrent && fullCueFocused)
+      );
+      scrollCueFab.classList.toggle(
+        "is-current",
+        overviewIsCurrent && !fullCueVisible && !fullCueFocused
+      );
+    };
+    document.documentElement.classList.add("mobile-cue-enhanced");
+    const sectionObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === overviewSection) overviewCurrent = entry.isIntersecting;
+        if (entry.target === librarySection) libraryCurrent = entry.isIntersecting;
+      }
+      syncCueForms();
+    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+    sectionObserver.observe(overviewSection);
+    sectionObserver.observe(librarySection);
+    new IntersectionObserver(([entry]) => {
+      fullCueVisible = entry.isIntersecting;
+      syncCueForms();
+    }, { threshold: 0 }).observe(scrollCue);
+    scrollCue.addEventListener("focus", syncCueForms);
+    scrollCue.addEventListener("blur", syncCueForms);
+  }
 
   initState();
   watchSections();

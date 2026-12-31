@@ -1,0 +1,25 @@
+AltGallery Library 跳转：改动与待查问题
+
+当前跳转方式
+- 已移除 JS 自定义滚动（固定 420ms）；`#library` 链接恢复浏览器原生锚点行为。
+- 原生平滑动画由 `site/style.css` 的 `html { scroll-behavior: smooth; }` 控制。
+- 直接访问 `/#library` 是页面初始锚点定位；目录加载后 `realignToHash()` 使用 instant 校正，因此它与点击锚点的动画路径不同。
+
+保留的相关改动
+- 首页两个 Library 跳转按钮在目录渲染完成后才显示；HTML/CSS/JS 位于 `site/index.html`、`site/style.css`、`site/app.js`。
+- 手机浮动小按钮只在 Overview 区域当前且大按钮不可见时显示；大按钮进入视口时显示，Library 区域隐藏小按钮。
+- 手机首页高度使用稳定的 `100svh`，首页按钮不再使用 backdrop-filter 模糊。
+
+尚未解决的问题
+- 用户报告：即使目录和图标已经加载，点击原生 Library 锚点仍会卡顿；卡片会消失再出现。直接打开 `/#library` 正常。
+- 目前代码中，锚点/滚动路径没有调用 `renderApps()`；目录网格在目录安装及搜索、筛选、排序等交互时渲染。尚未确认用户看到的是 DOM 重建、图标/内容重绘，还是滚动时视口移出再进入。
+- JS 固定时长滚动曾试过，用户反馈它不卡，但没有原生滚动流畅；本次已按要求恢复原生行为。
+- 尚未用真实浏览器性能记录或 DOM MutationObserver 确认卡片消失再出现的原因。
+
+建议后续验证
+- 点击时记录 Network，确认是否重新请求页面文档或 `catalog.json`。
+- 在 `#grid` 上观察 childList Mutation，判断跳转时卡片 DOM 是否真的被替换。
+- 记录测试浏览器/设备、点击的具体入口（顶部 Library、首页大按钮或浮动小按钮）及点击前的滚动位置。
+
+验证
+- 本次修改后运行 `node --check site/app.js`、`git diff --check` 和 `uv run tools/build_site.py`。
