@@ -1417,6 +1417,7 @@
     .m-head { gap: 14px; }
   }
   @media (max-width: 640px) {
+    .m-actions { display: grid; }
     .modal { align-items: flex-end; padding: 0; }
     .modal-panel {
       width: 100%;
@@ -1446,7 +1447,15 @@
     }
     .modal-scroll { padding-top: 26px; padding-bottom: max(26px, env(safe-area-inset-bottom, 0px)); }
     .m-head { padding-right: 64px; }
-    .m-actions .btn { flex: 1 1 auto; }
+    .m-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .m-actions .btn {
+      flex: none;
+      inline-size: 100%;
+      min-inline-size: 0;
+      min-block-size: 44px;
+      padding-inline: 8px;
+      font-size: 13px;
+    }
     .recent-card { flex-basis: min(72vw, 300px); }
   }
   @media (max-width: 560px) {
