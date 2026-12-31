@@ -17,11 +17,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.4.9",
-          "date": "2026-12-31T03:08:20Z",
-          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed some characters overlapping after applying a font.\n- Fixed some characters showing up as boxes after applying a font.\n\n---\n\n### 修复\n\n- 修复应用字体后部分字符重叠的问题。\n- 修复应用字体后部分字符显示为方框的问题。",
-          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.9/Facet_0.4.9.ipa",
-          "size": 4244297,
+          "version": "0.4.12",
+          "date": "2026-12-31T08:22:32Z",
+          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed the time colon overlapping the digits next to it with some fonts.\n- Fixed letters, digits, punctuation and Japanese kana sitting slightly off to one side after applying a font.\n- Fixed character size and line spacing adjustments having no effect on English, digits and Japanese.\n\n### Added\n\n- Added a Chinese punctuation spacing adjustment.\n\n---\n\n支持 iOS/iPadOS 27.0–27.2.1。\n\n### 修复\n\n- 修复部分字体的时间冒号与旁边数字重叠的问题。\n- 修复应用字体后英文、数字、标点和日文假名左右位置略有偏移的问题。\n- 修复字面大小和行距调整对英文、数字和日文不生效的问题。\n\n### 新增\n\n- 新增中文标点间距调整。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.12/Facet_0.4.12.ipa",
+          "size": 4251661,
           "minOSVersion": "16.0"
         }
       ]
@@ -30,14 +30,14 @@
   "news": [
     {
       "appID": "com.huami.facet",
-      "title": "Facet 0.4.9 · 31 Dec 2026",
-      "identifier": "Facet-release-v0.4.9",
-      "caption": "Facet 0.4.9 is available.",
-      "date": "2026-12-31T03:08:20Z",
+      "title": "Facet 0.4.12 · 31 Dec 2026",
+      "identifier": "Facet-release-v0.4.12",
+      "caption": "Facet 0.4.12 is available.",
+      "date": "2026-12-31T08:22:32Z",
       "tintColor": "#1C1C1E",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp",
       "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.9"
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.12"
     }
   ]
 }

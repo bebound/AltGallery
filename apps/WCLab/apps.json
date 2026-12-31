@@ -21,11 +21,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.0.5",
-          "date": "2026-12-16T08:43:18Z",
-          "localizedDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题",
-          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
-          "size": 1152643,
+          "version": "2.0.6",
+          "date": "2026-12-31T08:22:18Z",
+          "localizedDescription": "- 新增：实验配置里的「恢复官方配置」——灰度改乱后，一键删除微信下发的实验缓存，让微信重新拉取；删除前自动备份，免打扰设置不受影响\n- 说明：操作前请先彻底退出微信；重新下发的时间由微信服务器决定，不一定立刻恢复",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.6/WCLab_2.0.6.ipa",
+          "size": 1164982,
           "minOSVersion": "16.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.huami.wclab",
-      "title": "WCLab 2.0.5 · 16 Dec 2026",
-      "identifier": "WCLab-release-v2.0.5",
-      "caption": "WCLab 2.0.5 is available.",
-      "date": "2026-12-16T08:43:18Z",
+      "title": "WCLab 2.0.6 · 31 Dec 2026",
+      "identifier": "WCLab-release-v2.0.6",
+      "caption": "WCLab 2.0.6 is available.",
+      "date": "2026-12-31T08:22:18Z",
       "tintColor": "#00C060",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WCLab/images/news.webp",
       "notify": true,
-      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5"
+      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.6"
     }
   ]
 }

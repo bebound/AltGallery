@@ -21,11 +21,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "1.4.1",
-          "date": "2026-12-30T02:20:15Z",
-          "localizedDescription": "# CarWithin iOS 1.4.1（33）\n\n**使用本机 CarPlay 的 iPhone 用户请暂缓升级到 iOS 27.4。已升级的用户请等待后续适配，可先在浏览器和支持的 Wi-Fi 仪表上使用兼容模式。**\n\n- 设置首页按用途分为五组。选择和添加 Wi-Fi 都在「Wi-Fi 与网络」，「主屏与副屏」和「画面与布局」分开设置。\n- iPhone 投屏到 Wi-Fi 仪表时，可在「后台与自动化 → 随车自动化」开启出画后自动锁屏，或设置断电 5、10、30、60 秒后停止投屏。倒计时内恢复供电会取消停止。\n- 快捷指令「停止 CarPlay」可在后台执行，等待连接时也能取消启动。\n- 浏览器投屏遇到 HTTP 80 端口被占用时，会尝试备用端口。请按 App 显示的完整地址访问。\n- 在「反馈与建议」导出日志时，可查看最近一次投屏的阶段、音频中断和输出切换记录。单独分享历史日志时，不再混入其他会话的摘要。\n\n### 锁屏前请留意\n\n先打开「锁屏与后台继续运行」。使用本机 CarPlay 时，还需在系统设置中开启「锁定时允许 CarPlay」。出画稳定约 30 至 45 秒后，系统才开始按自动锁定时长计时。持续操作可能延后锁屏。断电停止仅在检测到过充电后生效。\n\n下载 `CarWithin-1.4.1-unsigned.ipa` 后请自行签名。覆盖安装请沿用原 Bundle ID 和兼容签名。\n\n## English\n\n**If you use on-device CarPlay, hold off on upgrading to iOS 27.4. If you have already upgraded, use Compatibility mode with browsers and supported Wi-Fi dashboards while support is pending.**\n\n- Settings now has five groups. Add and select networks in Wi-Fi & Network. CarPlay Screen and Display & Layout have separate controls.\n- For Wi-Fi dashboards on iPhone, open Background & Automation → Vehicle automation to allow automatic locking after video starts or stop projection 5, 10, 30 or 60 seconds after power loss. Restoring power before the deadline cancels the stop.\n- The Stop CarPlay shortcut can run in the background and cancel a pending start.\n- Browser projection tries an alternate HTTP port when port 80 is busy. Use the full address shown in the app.\n- Logs exported from Feedback & Suggestions include the latest projection stage, audio interruptions and output changes. Individual historical logs omit the latest session summary.\n\nEnable background operation and, for on-device CarPlay, Allow CarPlay While Locked. The Auto-Lock timer starts about 30 to 45 seconds after stable video begins. Continued input may delay locking. Power-loss detection requires a previous charging state.\n\nSign `CarWithin-1.4.1-unsigned.ipa` before installing. For an in-place upgrade, keep your existing bundle ID and compatible signing settings.",
-          "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.4.1/CarWithin-1.4.1-unsigned.ipa",
-          "size": 7568490,
+          "version": "1.5.0",
+          "date": "2026-12-31T07:39:21Z",
+          "localizedDescription": "# CarWithin iOS 1.5.0（34）\n\n**iOS 27.4 暂不支持本机 CarPlay。** 已升级的用户可先使用兼容模式显示 GPS 仪表。\n\n- 在「设置 → 投屏与显示」开启「启动后自动全屏」，iPhone 收到首帧后自动进入全屏。默认关闭，退出后本次投屏重连不会再次自动全屏。\n- CarPlay 图标新增「超大（实验）」档位。实际大小与菜单位置由系统和画布比例决定。\n- 改善音频中断结束后的后台投屏恢复，减少切换蓝牙设备时不必要的扬声器切换。诊断日志增加音频路由和恢复记录。\n\n## 安装与验证\n\n下载 `CarWithin-1.5.0-unsigned.ipa` 后自行签名。覆盖安装请沿用原有 Bundle ID 和兼容的签名方式。IPA 包含 MFi 测试身份，源码包不含该身份。\n\n开发版使用 iPhone 和 Mac 模拟春风 6.2 寸仪表，在模拟音频中断并使监听器失效后，两次均恢复后台画面。真实长通话和不同蓝牙耳机仍需实车验证。",
+          "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.5.0/CarWithin-1.5.0-unsigned.ipa",
+          "size": 7571396,
           "minOSVersion": "16.0"
         }
       ]
@@ -34,14 +34,14 @@
   "news": [
     {
       "appID": "com.hanlinzhou.SameDeviceCarPlayPoC",
-      "title": "CarWithin 1.4.1 · 30 Dec 2026",
-      "identifier": "CarWithin-release-v1.4.1",
-      "caption": "CarWithin 1.4.1 is available.",
-      "date": "2026-12-30T02:20:15Z",
+      "title": "CarWithin 1.5.0 · 31 Dec 2026",
+      "identifier": "CarWithin-release-v1.5.0",
+      "caption": "CarWithin 1.5.0 is available.",
+      "date": "2026-12-31T07:39:21Z",
       "tintColor": "#03E4BD",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CarWithin/images/news.webp",
       "notify": true,
-      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.4.1"
+      "url": "https://github.com/xmz28/CarWithin/releases/tag/v1.5.0"
     }
   ]
 }
