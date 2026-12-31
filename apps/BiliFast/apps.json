@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.6.2",
-          "date": "2026-12-20T10:01:04Z",
-          "localizedDescription": "## 更新内容\n\n- 播放视频时屏幕不再自动变暗熄灭\n- 修复竖屏视频偶尔进入横屏全屏的问题\n- 横屏全屏的锁屏按钮现在会锁住所有操作，不只是锁定方向\n\n感谢 @checkpoint1112 的反馈（#24）\n\n安装方法见 [README](https://github.com/KaiC5504/BiliFast#-%E5%AE%89%E8%A3%85)",
-          "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.6.2-1/BiliFast-1.6.2.ipa",
-          "size": 19785700,
+          "version": "1.7.0",
+          "date": "2026-12-31T04:44:46Z",
+          "localizedDescription": "## 更新内容\n\n- iPad 全新布局，双指开合即可进出全屏\n- iPad 新增直播、热门和消息\n- 离线缓存支持排序，收藏夹可单独关闭自动缓存\n- 非全屏也能查看视频章节\n- 关闭竖屏模式后，竖屏视频全屏不再变横屏\n- 修复底栏图标变糊、全屏手势失灵、iPad 评论图片显示不全等问题\n\n感谢 @checkpoint1112 的反馈（#24）和 @zzzazaki 的反馈（#35）\n\n安装方法见 [README](https://github.com/KaiC5504/BiliFast#-%E5%AE%89%E8%A3%85)",
+          "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.7.0-1/BiliFast-1.7.0.ipa",
+          "size": 19801356,
           "minOSVersion": "26.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.kaichuan.bilifast",
-      "title": "BiliFast 1.6.2 · 20 Dec 2026",
-      "identifier": "BiliFast-release-v1.6.2-1",
-      "caption": "BiliFast 1.6.2 is available.",
-      "date": "2026-12-20T10:01:04Z",
+      "title": "BiliFast 1.7.0 · 31 Dec 2026",
+      "identifier": "BiliFast-release-v1.7.0-1",
+      "caption": "BiliFast 1.7.0 is available.",
+      "date": "2026-12-31T04:44:46Z",
       "tintColor": "#FB7299",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/news.webp",
       "notify": true,
-      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.2-1"
+      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.7.0-1"
     }
   ]
 }

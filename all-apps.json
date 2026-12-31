@@ -478,11 +478,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.6.2",
-          "date": "2026-12-20T10:01:04Z",
-          "localizedDescription": "## 更新内容\n\n- 播放视频时屏幕不再自动变暗熄灭\n- 修复竖屏视频偶尔进入横屏全屏的问题\n- 横屏全屏的锁屏按钮现在会锁住所有操作，不只是锁定方向\n\n感谢 @checkpoint1112 的反馈（#24）\n\n安装方法见 [README](https://github.com/KaiC5504/BiliFast#-%E5%AE%89%E8%A3%85)",
-          "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.6.2-1/BiliFast-1.6.2.ipa",
-          "size": 19785700,
+          "version": "1.7.0",
+          "date": "2026-12-31T04:44:46Z",
+          "localizedDescription": "## 更新内容\n\n- iPad 全新布局，双指开合即可进出全屏\n- iPad 新增直播、热门和消息\n- 离线缓存支持排序，收藏夹可单独关闭自动缓存\n- 非全屏也能查看视频章节\n- 关闭竖屏模式后，竖屏视频全屏不再变横屏\n- 修复底栏图标变糊、全屏手势失灵、iPad 评论图片显示不全等问题\n\n感谢 @checkpoint1112 的反馈（#24）和 @zzzazaki 的反馈（#35）\n\n安装方法见 [README](https://github.com/KaiC5504/BiliFast#-%E5%AE%89%E8%A3%85)",
+          "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.7.0-1/BiliFast-1.7.0.ipa",
+          "size": 19801356,
           "minOSVersion": "26.0"
         }
       ]
@@ -502,12 +502,12 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.3.4",
-          "buildVersion": "7",
-          "date": "2026-12-27T07:27:33Z",
-          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观与显示 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐与过滤 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.4+7 · 应用内更新、快速设置与可定制连播 ⛵**\n\n本次汇总自 1.3.4+2 以来的更新。桌面和 Android 直发版可在应用内下载并校验更新。快速设置可预览常用偏好，普通视频可自定义连播顺序，精选在全屏和桌面小窗中也能连续切条。\n\n**⚙️ 更新与快速设置**\n\n- **应用内更新** 在「设置 → 关于」检查更新后，可按平台、架构和安装方式下载对应的安装包。核对文件大小与 SHA-256 后，再由你确认安装或另存。Windows 和 Android 可打开系统安装流程，macOS 可打开 DMG，Linux 根据包类型交给关联程序或另存。首次升级到支持此功能的版本仍需手动安装，iOS 继续从发布页下载。\n- **更新下载源** 版本检查和安装包下载共用所选线路。可选 GitHub 直连、预设镜像或自定义 HTTPS 镜像。旧预设 ghproxy.net 已移除，之前选用该地址的用户可在「设置 → 关于 → 更新下载源」换源。\n- **快速设置** 首次进入时可逐步预览外观布局、首页推荐、播放习惯、画质声音、弹幕字幕与片段跳过，确认后保存，也可直接跳过。宽屏并排显示预览与设置，窄屏可折叠预览。以后仍可从设置目录顶部重新打开。\n\n**🎬 连播、精选与播放修复**\n\n- **连续播放顺序** 在「播放与进度 → 连播与跳过」可开关并排序分 P、视频列表、视频合集和相关推荐，预览从列表进入与直接打开时的下一项。启用连续播放后，默认先播下一 P，从列表进入时接着播列表下一条，直接打开时接着播合集下一条。默认留在原播放列表内，相关推荐与跳出列表均可单独开启。普通视频的本地连播和投屏共用这套顺序，默认播放模式仍是「播完暂停」。\n- **精选与上下滑** 桌面全屏和小窗可用滚轮或方向键切条，画面连续上下滑动，小窗还原后保留当前视频和进度。全屏也可查看简介、评论及进行互动。「精选／上下滑自动连播」默认关闭，开启后播完自动接下一条。[反馈 #274](https://github.com/CKopoer/BiliSail/issues/274)\n- **精选预载** 切条时进度与缓冲条跟随滑入的画面。前台缓冲不足时暂缓未就绪的离屏预载，正在播放的视频优先使用带宽。记忆倍速变更也会同步到待播视频。\n- **桌面多路播放与退出** 改用事件通知读取 mpv 加载状态，缓解保留多个播放页时出现的周期性界面卡顿。小窗播放中退出时，先移除视频画面，再释放播放器。\n- **iOS 全屏与截图** 调整系统状态栏、播放器顶栏和图标明暗，避免系统栏仍显示时与播放器时钟重叠。修复 VideoToolbox 硬解画面截图时可能无法读取当前帧的问题。\n\n**📶 移动画质与流量**\n\n- **按网络选择画质** Android 手机、平板和 iOS 可分别设置 Wi-Fi 与移动数据下的视频和直播画质。升级后移动数据档初始沿用原来的画质选择。从 Wi-Fi 切到移动数据时会提示，可用更低档位时可一键切换。[反馈 #273](https://github.com/CKopoer/BiliSail/issues/273)\n- **B站定向流量支持** 可在清晰度菜单或播放器设置中开启，默认关闭。移动数据下，符合条件的在线点播和下载会尝试兼容线路，并保留普通线路作为备选。回退时会提示可能消耗通用流量，实际抵扣以运营商明细为准。\n\n**💬 分享、评论与账号**\n\n- **视频分享与私信撤回** 普通视频和精选可分享给多个站内联系人、附言或转发到动态，也可复制带分 P 和播放时间的链接。支持的平台可打开系统分享面板。单聊中可在两分钟内撤回符合条件的自己发送的消息。[反馈 #271](https://github.com/CKopoer/BiliSail/issues/271)\n- **楼中楼排序** 默认从最早的回复读起，可切换「最新」或「最热」。切换只刷新当前楼内回复，保留主评论的阅读位置和回复草稿。\n- **账号与推荐过滤** 扫码、密码和短信登录可选 Android 手机或平板身份，现有账号可继续使用。退出登录前会确认。推荐过滤新增 UP 主名称关键词，可在「推荐与过滤 → 内容过滤」中管理。\n\n**🖥️ 界面与 Windows 安装**\n\n- **全局过渡动画** 可在「外观与显示」控制标签、筛选、评论、私信、播放器面板和操作提示等过渡。展开动态、进出楼中楼时保留列表位置，精选关闭信息面板后可继续滑动。\n- **导航与播放页** 移动端内容可延伸到系统手势区，短列表滚动时底栏保持可见。多标签模式的播放页默认隐藏左侧工作区导航，可在「导航与布局 → 工作区」打开。收起视频信息区后，返回操作会先恢复信息区，侧栏开关也会随播放器控件一起淡出。\n- **窗口标题** 窗口标题随可见页面、视频或剧集更新。桌面双窗口分别显示浏览和播放内容，移动端同步系统场景或最近任务标题。[反馈 #278](https://github.com/CKopoer/BiliSail/issues/278)\n- **Windows 安装向导** MSI 和 EXE 完成页默认勾选打开 BiliSail，可自行勾选创建桌面快捷方式。\n\n完整更新范围：[v1.3.4+2 → v1.3.4+7](https://github.com/CKopoer/BiliSail/compare/v1.3.4%2B2...8d216beaade78d176c88818898d745e4b3bb676c)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：8d216beaade78d176c88818898d745e4b3bb676c\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/52074409834) 中所列的来源构建产物。\n- BiliSail-1.3.4+7-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.4+7-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
-          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4%2B7/BiliSail-1.3.4%2B7-ios-arm64-unsigned.ipa",
-          "size": 49308789,
+          "version": "1.3.5",
+          "buildVersion": "0",
+          "date": "2026-12-30T14:49:20Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **重要版本更新！！！各平台支持原生分层输出，高清晰度、HDR、杜比视界性能大幅优化，设置 → 画质与声音 → 视频输出开启，同时加入插帧、超分辨率，建议更新**\r\n\r\n**BiliSail 1.3.5+0 · 原生视频分层、画面增强与首页自定义 ⛵**\r\n\r\n本次汇总自 1.3.4+7 以来的更新。支持的设备可将点播画面与弹幕、字幕和控件分层显示。看番时可以开启 Anime4K 超分辨率，横放平板看竖屏视频也能保持横屏。首页标签支持隐藏和排序，评论与动态可分别过滤关键词和带货内容。\r\n\r\n**🎬 视频输出与画面增强**\r\n\r\n- **原生独立分层** Windows、macOS、iOS、Android 11 及以上和 Linux Wayland 支持在兼容设备上分层播放。新安装或旧版没有保存输出偏好时默认启用，升级会保留已保存的选择，包括「兼容渲染」。软件解码时暂用兼容渲染，Linux X11 沿用原有输出。\r\n- **画面异常时切换输出** 在「设置 → 画质与声音 → 视频输出」中选择「兼容渲染」，重新打开视频即可生效。Android 对应选项为「Android 视频输出」。在线点播失败时，播放器也会提示尝试更换「优先视频编码」或视频输出方式。离线文件只提示切换输出。\r\n- **Android HDR 直出** Android 14 及以上设备在硬解和屏幕支持时，可将音视频分轨的 HEVC HDR 画面直接输出到独立视频层。检测未通过时沿用原有渲染方式，HDR 截图保存为 SDR 图片。\r\n- **Anime4K 超分辨率** 在「画质与声音 → 画面增强」选择「效率」或「画质」，增强动画线条和放大后的细节。选定档位后默认只对番剧和国创自动开启，可取消这一限制。播放器内也能临时调整当前视频的档位，换 P 或换集后恢复全局设置。\r\n- **实验性插帧** 支持显示同步时，可混合相邻帧来减轻运动抖动，快速运动时可能有重影。超分和插帧默认关闭，仅适用于兼容的 SDR 点播画面。Android 使用独立视频层时，请在打开视频前启用画面增强，或改用兼容渲染。\r\n- **起播与清晰度** Windows 可直接在独立视频层起播，减少首帧等待，密集弹幕改为批量绘制。修复部分设备因临时播放列表写入失败而打不开媒体的问题。按原分辨率显示时对齐屏幕像素，减少居中或界面缩放引起的模糊。[反馈 #287](https://github.com/CKopoer/BiliSail/issues/287) · [反馈 #296](https://github.com/CKopoer/BiliSail/issues/296)\r\n\r\n**📱 全屏与播放页操作**\r\n\r\n- **全屏方向** 手机默认按视频方向全屏，平板和折叠大屏沿用应用方向。可在「播放与进度 → 全屏方向」指定横屏或竖屏，也能在全屏的「播放配置 → 播放」中临时调整。临时选择在换 P、换集和连播时保留，退出全屏后清除。[反馈 #290](https://github.com/CKopoer/BiliSail/issues/290)\r\n- **移动端播放导航** iOS 单、双标签播放页移除额外的固定标题栏。Android 和 iOS 的「返回」「回到主页」随播放器控件显隐。双标签下，点「回到主页」可保留播放页并切回浏览页，非全屏时点「关闭播放」可直接结束播放，无需逐条返回。[反馈 #299](https://github.com/CKopoer/BiliSail/issues/299)\r\n- **加载失败操作** 手机和平板加载播放页详情失败时，可在提示下方直接返回或回到主页，支持重试的页面也会显示「重试」按钮。\r\n- **精选与上下滑** 全屏时可用快捷键打开、切换或收起简介和评论。重新打开同一视频的评论面板时，保留已加载的内容与阅读位置。修复「还原画面」按钮被遮挡后无法点击的问题。[反馈 #280](https://github.com/CKopoer/BiliSail/issues/280) · [反馈 #286](https://github.com/CKopoer/BiliSail/issues/286)\r\n\r\n**🧭 首页、标签与外观**\r\n\r\n- **首页标签管理** 在「设置 → 导航与布局 → 首页标签管理」或快速设置中，可隐藏热门、直播、精选等入口，拖动手柄或点击箭头调整顺序。窄屏和宽屏共用显示开关，首页顶部、动态顶部、底栏和侧边栏的顺序可分别保存。首页、推荐、动态和我的始终显示，位置可调。[反馈 #297](https://github.com/CKopoer/BiliSail/issues/297)\r\n- **多标签拖动排序** 鼠标拖动标签图标或标题，触屏长按后拖动。工作区首页固定在首位。排序不会切换页面或打断播放，重启应用后不保留本次顺序。\r\n- **中性深灰主题** 可在「外观与显示 → 应用主题」或快速设置中预览并选择「中性深灰」。「跟随系统」在深色模式下仍使用原来的蓝灰配色。\r\n\r\n**💬 内容过滤、弹幕与直播**\r\n\r\n- **评论与动态过滤** 在「设置 → 推荐与过滤 → 评论与动态过滤」中，可分别设置关键词和带货屏蔽开关。楼中楼回复、转发的原动态和商品卡片也在过滤范围内。默认关闭，保存后立即筛选已加载的内容。\r\n- **推荐关键词扩容** 标题和分区各可保存 256 个关键词，UP 主名称可保存 1000 个。升级保留原有词表。设置页显示总数和前 3 个关键词，点开可编辑完整列表。\r\n- **桌面小窗弹幕** 视频、精选和直播小窗都能显示弹幕。字号随窗口缩小，还原后恢复原字号。小窗与普通播放页共用弹幕开关。[反馈 #281](https://github.com/CKopoer/BiliSail/issues/281)\r\n- **直播醒目留言** 在「设置 → 弹幕 → 直播间」开启「长期保留 SC」后，倒计时结束仍可查看本次观看期间最近的 100 条留言。已撤回的留言会移除，换房或切换账号后清空。此项默认关闭。\r\n\r\n**🖥️ 平台与界面修复**\r\n\r\n- **Windows 媒体键** 可在「播放与进度 → 开始播放」关闭默认开启的「系统媒体控制（SMTC）」。关闭后，哔帆退出系统媒体面板，停止响应键盘和耳机的系统媒体键，应用内快捷键仍可用。[反馈 #279](https://github.com/CKopoer/BiliSail/issues/279)\r\n- **macOS 双标签播放窗** 「返回」和「回到主页」移到播放器左上角，全屏时也可使用。回到主页会保留播放窗并切回浏览页。\r\n- **Android 启动与直播** 减少启动时因等待系统响应而停留在应用图标的情况。读取本地设置超过 5 秒时，可重试或导出日志。修复主播开始或结束 PK 时直播画面比例可能异常的问题。[反馈 #293](https://github.com/CKopoer/BiliSail/issues/293)\r\n- **界面缩放** 修复调整界面缩放后，滚动长专栏再选取文字时位置偏移的问题，以及 Android TV 全屏画面四周可能出现的黄色细框。[反馈 #284](https://github.com/CKopoer/BiliSail/issues/284)\r\n- **项目主页与 iOS 软件源** 可在[项目主页](https://ckopoer.github.io/BiliSail/)按设备查找安装包。iPhone 和 iPad 用户可用 Safari 打开[安装与更新](https://ckopoer.github.io/BiliSail/#ios)，通过 SideStore 或 LiveContainer 添加软件源。软件源跟随最新正式版。\r\n\r\n完整更新范围：[v1.3.4+7 → v1.3.5+0](https://github.com/CKopoer/BiliSail/compare/v1.3.4%2B7...61babb21f5c53f066240e2690e5e80092ab9f872)\r\n\r\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\r\n\r\n**📦 构建与安装说明**\r\n\r\n- 源码提交：61babb21f5c53f066240e2690e5e80092ab9f872\r\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/52770338351) 中所列的来源构建产物。\r\n- BiliSail-1.3.5+0-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\r\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\r\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\r\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\r\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\r\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.5+0-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\r\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.5%2B0/BiliSail-1.3.5%2B0-ios-arm64-unsigned.ipa",
+          "size": 49553154,
           "minOSVersion": "15.0"
         }
       ]
@@ -1156,11 +1156,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.4.8",
-          "date": "2026-12-30T20:09:16Z",
-          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed some symbols showing up blank after applying a font.\n\n---\n\n### 修复\n\n- 修复应用字体后部分符号显示为空白的问题。",
-          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.8/Facet_0.4.8.ipa",
-          "size": 4244344,
+          "version": "0.4.9",
+          "date": "2026-12-31T03:08:20Z",
+          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed some characters overlapping after applying a font.\n- Fixed some characters showing up as boxes after applying a font.\n\n---\n\n### 修复\n\n- 修复应用字体后部分字符重叠的问题。\n- 修复应用字体后部分字符显示为方框的问题。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.9/Facet_0.4.9.ipa",
+          "size": 4244297,
           "minOSVersion": "16.0"
         }
       ]
@@ -3814,6 +3814,28 @@
   ],
   "news": [
     {
+      "appID": "com.kaichuan.bilifast",
+      "title": "BiliFast 1.7.0 · 31 Dec 2026",
+      "identifier": "BiliFast-release-v1.7.0-1",
+      "caption": "BiliFast 1.7.0 is available.",
+      "date": "2026-12-31T04:44:46Z",
+      "tintColor": "#FB7299",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.7.0-1"
+    },
+    {
+      "appID": "com.huami.facet",
+      "title": "Facet 0.4.9 · 31 Dec 2026",
+      "identifier": "Facet-release-v0.4.9",
+      "caption": "Facet 0.4.9 is available.",
+      "date": "2026-12-31T03:08:20Z",
+      "tintColor": "#1C1C1E",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.9"
+    },
+    {
       "appID": "dev.infinityf4p.tiebapure",
       "title": "TiebaPure 1.5.1 · 30 Dec 2026",
       "identifier": "TiebaPure-release-v1.5.1",
@@ -3823,17 +3845,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/TiebaPure/images/news.webp",
       "notify": true,
       "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.5.1"
-    },
-    {
-      "appID": "com.huami.facet",
-      "title": "Facet 0.4.8 · 30 Dec 2026",
-      "identifier": "Facet-release-v0.4.8",
-      "caption": "Facet 0.4.8 is available.",
-      "date": "2026-12-30T20:09:16Z",
-      "tintColor": "#1C1C1E",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Facet/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.8"
     },
     {
       "appID": "com.yoroin.globalrefresh",
@@ -3889,6 +3900,17 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PixAP/images/news.webp",
       "notify": true,
       "url": "https://github.com/Duke486/PixAP/releases/tag/v3.0.4"
+    },
+    {
+      "appID": "dev.bilisail.bilisail",
+      "title": "BiliSail 1.3.5 · 30 Dec 2026",
+      "identifier": "BiliSail-release-v1.3.5+0",
+      "caption": "BiliSail 1.3.5 is available.",
+      "date": "2026-12-30T14:49:20Z",
+      "tintColor": "#F06080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.5+0"
     },
     {
       "appID": "com.pxx917144686.App",
@@ -4265,17 +4287,6 @@
       "url": "https://github.com/81199000/GuoDuo/releases/tag/v2.3"
     },
     {
-      "appID": "dev.bilisail.bilisail",
-      "title": "BiliSail 1.3.4 · 27 Dec 2026",
-      "identifier": "BiliSail-release-v1.3.4+7",
-      "caption": "BiliSail 1.3.4 is available.",
-      "date": "2026-12-27T07:27:33Z",
-      "tintColor": "#F06080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4+7"
-    },
-    {
       "appID": "com.aigch.OpenParsec",
       "title": "OpenParsec 2.1.0 · 26 Dec 2026",
       "identifier": "OpenParsec-release-2.1.0",
@@ -4626,17 +4637,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/YouProEXTRA/images/news.webp",
       "notify": true,
       "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa3"
-    },
-    {
-      "appID": "com.kaichuan.bilifast",
-      "title": "BiliFast 1.6.2 · 20 Dec 2026",
-      "identifier": "BiliFast-release-v1.6.2-1",
-      "caption": "BiliFast 1.6.2 is available.",
-      "date": "2026-12-20T10:01:04Z",
-      "tintColor": "#FB7299",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliFast/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.2-1"
     },
     {
       "appID": "com.carcanvas.wq",
