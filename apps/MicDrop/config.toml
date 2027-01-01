@@ -1,0 +1,40 @@
+# altgen config for the MicDrop AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "maskarauder/MicDrop"
+
+[source]
+name = "MicDrop"
+subtitle = "MicDrop AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for MicDrop"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MicDrop/icon.webp"
+website = "https://github.com/maskarauder/MicDrop"
+tint_color = "#D0A040"
+
+[app]
+name = "MicDrop"
+bundle_identifier = "com.maskarauder.micdrop"
+category = "utilities"
+developer_name = "maskarauder"
+subtitle = "Stream PC audio to your iPhone and use it as a wireless microphone"
+description = "MicDrop streams computer audio to your iPhone over Wi-Fi and can send your iPhone or headset microphone back to desktop apps. It supports Windows 11, macOS, and Linux hosts and works over your local network without an account or cloud service."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MicDrop/icon.webp"
+screenshots = ["https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MicDrop/images/01-connection-setup.webp"]
+tint_color = "#D0A040"
+min_os_version = "17.0"
+
+[versions]
+include_prereleases = false
+version_pattern = '^v?(\d+\.\d+(?:\.\d+)?)'
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+# Matches the unsigned iOS arm64 IPA asset published in releases.
+asset_pattern = '^MicDrop-\d+\.\d+(?:\.\d+)?-ios-arm64-unsigned\.ipa$'
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MicDrop/images/news.webp"
+
+[output]
+path = "apps.json"

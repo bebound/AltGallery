@@ -240,6 +240,9 @@ Profile-driven customization toolbox for sideloaded iPhones — uses the ANE F2 
 ### <img src="apps/Luma-Music/icon.webp" alt="Luma Music icon" width="24" align="top"> <a href="https://github.com/GimGyumin/Luma-Music">Luma Music</a>
 Your music, beautifully — a native player for your own Navidrome, OpenSubsonic, or supported Jellyfin library
 
+### <img src="apps/MicDrop/icon.webp" alt="MicDrop icon" width="24" align="top"> <a href="https://github.com/maskarauder/MicDrop">MicDrop</a>
+Stream PC audio to your iPhone and use it as a wireless microphone — Works over local Wi-Fi with Windows, macOS, and Linux hosts
+
 ### <img src="apps/Polaris/icon.webp" alt="Polaris icon" width="24" align="top"> <a href="https://github.com/capbeard/polaris">Polaris</a>
 Open-source app & sideload radar for iOS — search curated projects, custom feeds, and GitHub Releases.
 

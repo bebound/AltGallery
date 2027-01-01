@@ -240,6 +240,9 @@ iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱——基于 worse_que
 ### <img src="apps/Luma-Music/icon.webp" alt="Luma Music icon" width="24" align="top"> <a href="https://github.com/GimGyumin/Luma-Music">Luma Music</a>
 让自己的音乐更美好 — 为自建 Navidrome、OpenSubsonic 或兼容 Jellyfin 音乐库打造的原生播放器
 
+### <img src="apps/MicDrop/icon.webp" alt="MicDrop icon" width="24" align="top"> <a href="https://github.com/maskarauder/MicDrop">MicDrop</a>
+将电脑音频串流到 iPhone，并将其用作无线麦克风 — 通过本地 Wi-Fi 连接 Windows、macOS 和 Linux 主机
+
 ### <img src="apps/Polaris/icon.webp" alt="Polaris icon" width="24" align="top"> <a href="https://github.com/capbeard/polaris">Polaris</a>
 iOS 开源应用与侧载雷达 — 聚合精选开源项目、自定义软件源与 GitHub Releases，支持本地追更和一键转签。
 
