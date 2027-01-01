@@ -1,0 +1,45 @@
+# altgen config for the Swiftlili AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "un1dea/Swiftlili"
+
+[source]
+name = "Swiftlili"
+subtitle = "Swiftlili AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Swiftlili"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/icon.webp"
+website = "https://github.com/un1dea/Swiftlili"
+tint_color = "#F05090"
+
+[app]
+name = "Swiftlili"
+bundle_identifier = "life.vae.Swiftlili"
+category = "entertainment"
+developer_name = "un1dea"
+subtitle = "非官方哔哩哔哩原生客户端"
+description = "Swiftlili 是一款非官方的哔哩哔哩原生客户端，支持 iPhone、iPad、Apple TV 和 macOS。它使用 SwiftUI、UIKit 与 AVFoundation 构建，并采用液态玻璃风格设计。"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/images/iphone-1.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/images/iphone-2.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/images/iphone-3.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/images/iphone-4.webp",
+]
+tint_color = "#F05090"
+min_os_version = "16.0"
+
+[versions]
+include_prereleases = false
+version_pattern = '^v?(\d+\.\d+(?:\.\d+)?)'
+version_source = "tag"
+# Match the iOS IPA asset, not the macOS or tvOS release packages.
+asset_pattern = '^Swiftlili-\d+\.\d+(?:\.\d+)?-iOS\.ipa$'
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/images/news.webp"
+
+[output]
+path = "apps.json"
