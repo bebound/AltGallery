@@ -1,0 +1,46 @@
+# altgen config for the Cyanide AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "kolbicz/Cyanide-terminus"
+
+[source]
+name = "Cyanide"
+subtitle = "Cyanide AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Cyanide"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Cyanide/icon.webp"
+website = "https://github.com/kolbicz/Cyanide-terminus"
+tint_color = "#02D7E0"
+
+[app]
+name = "Cyanide"
+bundle_identifier = "com.zeroxjf.ios-cyanide1"
+category = "utilities"
+developer_name = "kolbicz"
+subtitle = "iOS 27 tweaks and system tools"
+description = "Cyanide Terminus provides tweaks and system tools for supported devices and builds on iOS and iPadOS 27.0 through 27.2.1. For older systems, use the separate Cyanide 1.x release."
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Cyanide/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Cyanide/images/home.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Cyanide/images/package.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Cyanide/images/settings.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Cyanide/images/sources.webp",
+]
+tint_color = "#02D7E0"
+min_os_version = "27.0"
+
+[versions]
+include_prereleases = false
+version_pattern = '(?i)app shows this beta as version\s+v?(\d+\.\d+(?:\.\d+)?)'
+version_source = "release_body"
+# asset_pattern is a regex (not glob): .*\.ipa$ matches all ipa assets
+# Release assets use the Cyanide-<version>-<beta>.ipa naming scheme.
+asset_pattern = '^Cyanide-.*\.ipa$'
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Cyanide/images/news.webp"
+
+[output]
+path = "apps.json"

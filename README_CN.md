@@ -144,6 +144,9 @@ BiliBili 第三方客户端，还是熟悉的味道，就是快了亿点点 — 
 ### <img src="apps/CoolapkDesktop/icon.webp" alt="CoolapkDesktop icon" width="24" align="top"> <a href="https://github.com/coolapk-desktop/coolapk-desktop">CoolapkDesktop</a>
 非官方酷安第三方客户端 — 基于 Tauri 2、Vue 3 和 Rust，支持浏览动态、搜索、收藏与私信。
 
+### <img src="apps/Cyanide/icon.webp" alt="Cyanide icon" width="24" align="top"> <a href="https://github.com/kolbicz/Cyanide-terminus">Cyanide</a>
+iOS 27 系统调整与工具 — 无需越狱，仅适用于受支持的设备与系统版本
+
 ### <img src="apps/D2RMobile/icon.webp" alt="D2R Mobile icon" width="24" align="top"> <a href="https://github.com/d2r-mobile/d2r-mobile">D2R Mobile</a>
 在 iPhone 和 iPad 上玩《暗黑破坏神 II：狱火重生》——离线运行，支持触屏或手柄，自备 Switch 游戏文件。
 

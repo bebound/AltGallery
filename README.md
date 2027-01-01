@@ -144,6 +144,9 @@ Imageboard browser for iOS and Android — a Flutter client with multi-column la
 ### <img src="apps/CoolapkDesktop/icon.webp" alt="CoolapkDesktop icon" width="24" align="top"> <a href="https://github.com/coolapk-desktop/coolapk-desktop">CoolapkDesktop</a>
 非官方酷安第三方客户端 — 基于 Tauri 2、Vue 3 和 Rust，支持浏览动态、搜索、收藏与私信。
 
+### <img src="apps/Cyanide/icon.webp" alt="Cyanide icon" width="24" align="top"> <a href="https://github.com/kolbicz/Cyanide-terminus">Cyanide</a>
+iOS 27 tweaks and system tools — works without a jailbreak on supported devices and builds
+
 ### <img src="apps/D2RMobile/icon.webp" alt="D2R Mobile icon" width="24" align="top"> <a href="https://github.com/d2r-mobile/d2r-mobile">D2R Mobile</a>
 Play Diablo II: Resurrected on iPhone and iPad — offline with touch or controller, bring your own Switch game files.
 
