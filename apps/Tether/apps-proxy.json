@@ -1,0 +1,48 @@
+{
+  "name": "Tether",
+  "subtitle": "Tether AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for Tether",
+  "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Tether/icon.webp",
+  "website": "https://github.com/viktor-svirsky/tether",
+  "tintColor": "#e04020",
+  "apps": [
+    {
+      "name": "Tether",
+      "bundleIdentifier": "com.vsvirskyi.phoneshare",
+      "developerName": "Viktor Svirsky",
+      "subtitle": "Hotspot traffic that leaves as the iPhone's own",
+      "localizedDescription": "Tether runs a WireGuard server on your iPhone's Personal Hotspot. Your laptop (Windows, Mac or Linux), Android phone, iPad or travel router connects to it with a WireGuard client, and Tether makes every connection again from the iPhone, so the traffic counts as the phone's own. Setup and caveats: https://github.com/viktor-svirsky/tether#readme. Questions: https://discord.gg/c9DVf9bjSE",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Tether/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Tether/images/add-device.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Tether/images/settings.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Tether/images/sharing.webp"
+      ],
+      "tintColor": "#e04020",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.19.0",
+          "date": "2027-01-01T01:45:46Z",
+          "localizedDescription": "Not signed with any identity. Sign it with SideStore, AltStore, Feather or your own certificate, see the [install guide](https://github.com/viktor-svirsky/tether/blob/main/docs/GUIDE.md#install).\n\nUsing SideStore or AltStore? [Add the source in one tap](https://viktor-svirsky.github.io/tether/add/) and get every update there.\n\n- Send traffic over cellular while sharing on Wi-Fi (#507)\n- One data limit for all devices together (#512)\n- Tether doesn't run full screen on the iPhone Duo (#513)\n- Fixed: Tether freezes in the background when the audio output goes away (#522)\n\nSHA-256 of Tether.ipa: `930ff6a9cdc2d2fdc85dcc4a97f61e309a705fc6cebcdc35d642d8152c786308`\n\nCheck it was built here, from this release's commit: `gh attestation verify Tether.ipa -R viktor-svirsky/tether --signer-workflow viktor-svirsky/tether/.github/workflows/release.yml`",
+          "downloadURL": "https://gh-proxy.com/https://github.com/viktor-svirsky/tether/releases/download/v1.19.0/Tether.ipa",
+          "size": 7313453,
+          "minOSVersion": "26.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.vsvirskyi.phoneshare",
+      "title": "Tether 1.19.0 · 01 Jan 2027",
+      "identifier": "Tether-release-v1.19.0",
+      "caption": "Tether 1.19.0 is available.",
+      "date": "2027-01-01T01:45:46Z",
+      "tintColor": "#e04020",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Tether/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/viktor-svirsky/tether/releases/tag/v1.19.0"
+    }
+  ]
+}

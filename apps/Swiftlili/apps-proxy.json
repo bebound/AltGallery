@@ -1,0 +1,49 @@
+{
+  "name": "Swiftlili",
+  "subtitle": "Swiftlili AltStore source by AltGallery & AltGen",
+  "description": "Auto-updated AltStore source for Swiftlili",
+  "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/icon.webp",
+  "website": "https://github.com/un1dea/Swiftlili",
+  "tintColor": "#F05090",
+  "apps": [
+    {
+      "name": "Swiftlili",
+      "bundleIdentifier": "life.vae.Swiftlili",
+      "developerName": "un1dea",
+      "subtitle": "非官方哔哩哔哩原生客户端",
+      "localizedDescription": "Swiftlili 是一款非官方的哔哩哔哩原生客户端，支持 iPhone、iPad、Apple TV 和 macOS。它使用 SwiftUI、UIKit 与 AVFoundation 构建，并采用液态玻璃风格设计。",
+      "iconURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/icon.webp",
+      "screenshots": [
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/images/iphone-1.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/images/iphone-2.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/images/iphone-3.webp",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/images/iphone-4.webp"
+      ],
+      "tintColor": "#F05090",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "2.2.5",
+          "date": "2027-01-01T04:56:59Z",
+          "localizedDescription": "非官方第三方哔哩哔哩原生客户端，支持 macOS、iPhone、iPad、Apple TV。\r\n\r\n## BUG 修复\r\n\r\n- 尝试修复部分 Mac 接外接 HDR 显示器时，HDR 视频无法播放\r\n- 首选线路中断或数据不完整时视频无法播放，现在会自动换到其他线路（macOS、iOS、tvOS）\r\n\r\n## 下载\r\n\r\n| 文件 | 平台 | 说明 |\r\n| --- | --- | --- |\r\n| Swiftlili-2.2.5-macOS.dmg | macOS 12+（Apple Silicon / Intel） | ad-hoc 签名，未经公证，首次启动见下方提示 |\r\n| Swiftlili-2.2.5-iOS.ipa | iOS / iPadOS 16+ | 未签名，需要用 AltStore、SideStore、Sideloadly 等工具以你自己的 Apple ID 重签后安装 |\r\n| Swiftlili-2.2.5-tvOS.ipa | tvOS 17+ | 未签名，用 Sideloadly 等工具重签后安装，或用 Xcode 从源码运行 |\r\n\r\n所有安装包均不含任何开发者证书。`SHA256SUMS.txt` 为校验值：\r\n\r\n```\r\na3a0b697613508a04026776591b3d80492c490977a2a0fab79324261aae5537b  Swiftlili-2.2.5-macOS.dmg\r\na0590853dc812e7bdd6a93577992db1734f607c7c720ad7d5290b7fdd4afc127  Swiftlili-2.2.5-iOS.ipa\r\n2ffd3bea03e77d23b53e8b96ecfd44332d26dcdfe16988c4bd16becf0ffe4e32  Swiftlili-2.2.5-tvOS.ipa\r\n```\r\n\r\n### macOS 首次启动被阻止\r\n\r\n前往 **系统设置 → 隐私与安全性 → 仍要打开**，或执行：\r\n\r\n```\r\nsudo xattr -rd com.apple.quarantine /Applications/Swiftlili.app\r\n```\r\n\r\n请仅对从本项目官方 Releases 下载的安装包执行上述命令。使用免费 Apple ID 重签的应用有效期为 7 天。\r\n\r\n本项目与哔哩哔哩（bilibili）无关，仅供学习与交流。",
+          "downloadURL": "https://gh-proxy.com/https://github.com/un1dea/Swiftlili/releases/download/v2.2.5/Swiftlili-2.2.5-iOS.ipa",
+          "size": 10991395,
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "life.vae.Swiftlili",
+      "title": "Swiftlili 2.2.5 · 01 Jan 2027",
+      "identifier": "Swiftlili-release-v2.2.5",
+      "caption": "Swiftlili 2.2.5 is available.",
+      "date": "2027-01-01T04:56:59Z",
+      "tintColor": "#F05090",
+      "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Swiftlili/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/un1dea/Swiftlili/releases/tag/v2.2.5"
+    }
+  ]
+}
