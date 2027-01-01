@@ -22,11 +22,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "3.2.3",
-          "date": "2026-12-29T05:49:02Z",
-          "localizedDescription": "### 新增\n\n- 支持下载音视频分离、分片和多初始化段的 fMP4 在线视频（HLS）\n- 自定义规则仓库支持多个同时启用；规则条目更新日期右侧会显示来源仓库名，默认自动按 GitHub 用户名/仓库名或编号命名，也支持自定义名称\n- 规则管理页可更新的规则新增独立的「更新」按钮\n\n### 优化\n\n- 规则管理及相关子页面适配纯黑背景（OLED 模式）\n- 自定义仓库改为左滑菜单（支持删除、重命名、复制），删除按钮为红色并优化确认弹窗位置与圆角显示；调整标题与状态标签排版，避免相互挤压\n- 规则测试页精简视觉样式，三条测试结果各自支持一键复制，移除右上角清空按钮\n- 统一各页面收藏状态提示的材质与位置（追番页移至顶部，播放页保留玻璃提示），导入页清空按钮与添加仓库按钮配色更清晰\n- 多处弹窗与二级页面顶栏补齐柔和滚动边缘过渡\n\n### 修复\n\n- 修复播放页切换收藏状态时同时弹出两条提示的问题\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n- 评论仍直连官方，官方域名不可达时评论加载不了\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n**交流群：** <https://t.me/kazumiswift>",
-          "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.2.3/Kazumi_ios_v3.2.3_no_sign.ipa",
-          "size": 21143556,
+          "version": "3.2.4",
+          "date": "2027-01-01T12:35:37Z",
+          "localizedDescription": "### 新增\n\n- 新增宽屏 / iPhone 横屏双栏设置，支持设置分类搜索与液态玻璃前进/后退按钮；竖屏设置首页支持下拉搜索\n\n### 优化\n\n- 优化大屏及窗口缩放时的播放器画面实时适配，切换全屏不再重建画面\n- 更换弹幕相关图标，更贴近系统图标风格\n- 压暗 11 个系统主题色的明度与饱和度，深色模式下更沉稳耐看；Mac 端隐藏「上滑时缩小底部标签栏」开关\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n- 评论仍直连官方，官方域名不可达时评论加载不了\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n**交流群：** <https://t.me/kazumiswift>",
+          "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.2.4/Kazumi_ios_v3.2.4_no_sign.ipa",
+          "size": 21189714,
           "minOSVersion": "26.0"
         }
       ]
@@ -35,14 +35,14 @@
   "news": [
     {
       "appID": "com.linkpass.kazumi",
-      "title": "Kazumi-Swift 3.2.3 · 29 Dec 2026",
-      "identifier": "Kazumi-Swift-release-v3.2.3",
-      "caption": "Kazumi-Swift 3.2.3 is available.",
-      "date": "2026-12-29T05:49:02Z",
+      "title": "Kazumi-Swift 3.2.4 · 01 Jan 2027",
+      "identifier": "Kazumi-Swift-release-v3.2.4",
+      "caption": "Kazumi-Swift 3.2.4 is available.",
+      "date": "2027-01-01T12:35:37Z",
       "tintColor": "#45A992",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi-Swift/images/news.webp",
       "notify": true,
-      "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.2.3"
+      "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.2.4"
     }
   ]
 }
