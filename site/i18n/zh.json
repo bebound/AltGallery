@@ -363,5 +363,9 @@
   "com.maskarauder.micdrop": {
     "subtitle": "将电脑音频串流到 iPhone，并将其用作无线麦克风",
     "description": "MicDrop 可通过 Wi-Fi 将电脑音频串流到 iPhone，并可将 iPhone 或耳机麦克风的声音传回桌面应用。它支持 Windows 11、macOS 和 Linux 主机，可通过本地网络使用，无需账号或云服务。"
+  },
+  "com.vsvirskyi.phoneshare": {
+    "subtitle": "让共享设备的流量以 iPhone 本机流量的形式传出",
+    "description": "Tether 会在 iPhone 的个人热点上运行 WireGuard 服务器。笔记本电脑（Windows、Mac 或 Linux）、Android 手机、iPad 或旅行路由器可通过 WireGuard 客户端连接，随后由 Tether 在 iPhone 上重新发起每个连接，因此流量会计入手机本身，而不是个人热点。设置与注意事项：https://github.com/viktor-svirsky/tether#readme。问题反馈：https://discord.gg/c9DVf9bjSE"
   }
 }

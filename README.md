@@ -249,6 +249,9 @@ Open-source app & sideload radar for iOS — search curated projects, custom fee
 ### <img src="apps/Swiftlili/icon.webp" alt="Swiftlili icon" width="24" align="top"> <a href="https://github.com/un1dea/Swiftlili">Swiftlili</a>
 非官方哔哩哔哩原生客户端 — 支持 iPhone、iPad、Apple TV 和 macOS
 
+### <img src="apps/Tether/icon.webp" alt="Tether icon" width="24" align="top"> <a href="https://github.com/viktor-svirsky/tether">Tether</a>
+Hotspot traffic that leaves as the iPhone's own — shared over WireGuard with computers, phones, tablets and travel routers
+
 ### <img src="apps/Hongguo/icon.webp" alt="红果独立版 icon" width="24" align="top"> <a href="https://github.com/OOIUa/hongguo-ios">红果独立版</a>
 在 iPhone 上发现好剧，随时接着看 — 基于 SwiftUI 与 AVFoundation 构建的原生 iOS 短剧客户端，请求签名、媒体解密与播放均在本机完成。
 

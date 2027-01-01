@@ -1,0 +1,43 @@
+# altgen config for the Tether AltStore source.
+# Run: uvx altgen -c config.toml
+
+[github]
+repo = "viktor-svirsky/tether"
+
+[source]
+name = "Tether"
+subtitle = "Tether AltStore source by AltGallery & AltGen"
+description = "Auto-updated AltStore source for Tether"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Tether/icon.webp"
+website = "https://github.com/viktor-svirsky/tether"
+tint_color = "#e04020"
+
+[app]
+name = "Tether"
+bundle_identifier = "com.vsvirskyi.phoneshare"
+category = "utilities"
+developer_name = "Viktor Svirsky"
+subtitle = "Hotspot traffic that leaves as the iPhone's own"
+description = "Tether runs a WireGuard server on your iPhone's Personal Hotspot. Your laptop (Windows, Mac or Linux), Android phone, iPad or travel router connects to it with a WireGuard client, and Tether makes every connection again from the iPhone, so the traffic counts as the phone's own. Setup and caveats: https://github.com/viktor-svirsky/tether#readme. Questions: https://discord.gg/c9DVf9bjSE"
+icon_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Tether/icon.webp"
+screenshots = [
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Tether/images/add-device.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Tether/images/settings.webp",
+  "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Tether/images/sharing.webp",
+]
+tint_color = "#e04020"
+min_os_version = "26.0"
+
+[versions]
+include_prereleases = false
+version_pattern = '^v?(\d+\.\d+(?:\.\d+)?)'
+# asset_pattern is a regex (not glob): Tether\.ipa$ matches the release ipa
+asset_pattern = 'Tether\.ipa$'
+
+[news]
+title_template = "{name} {version} · {date}"
+# shared promo image rendered by tools/render_news.py
+image_url = "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Tether/images/news.webp"
+
+[output]
+path = "apps.json"
