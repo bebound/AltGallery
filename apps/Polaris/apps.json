@@ -20,11 +20,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.8.0",
-          "date": "2027-01-01T00:12:16Z",
-          "localizedDescription": "### 中文\n- 聚焦纯 iOS 开源与侧载生态：全面聚焦 iOS 开源应用体验并移除安卓模块；旧版本中若曾保存其他平台偏好或备份，升级后将自动平滑切换至 iOS，不影响已有收藏与软件源。\n- 中英文双语与 6 大场景专题：新增完整英文界面并默认跟随系统语言自动切换；应用页新增中文圈热门、侧载必备、追番漫画、听歌电台、复古主机、极客自建 6 大精选专题。\n- 更新说明端侧翻译与维护状态微标：在支持的 iOS 系统上可一键调用系统本地翻译英文更新日志；卡片新增「已归档」与「超 1 年未更新」客观状态微标，并支持展示最低系统版本要求。\n- 桌面快捷方式与 60px 立体液态玻璃底栏：支持长按主屏幕图标快捷直达常用页面，展开卡片底部支持原生分享；底栏升级为 60px 立体液态玻璃质感。\n- 搜索与稳定性优化：GitHub 直搜支持跨端项目精确命中 .ipa、短词防误命中与无 .ipa 仓库自动折叠；修复收藏页卡死、巨魔商店误判、.tipa 转签、冷启动分享导入与弱网误弹离线提示。\n\n### English\n- Pure iOS open-source & sideload focus: streamlined exclusively for iOS (legacy prefs and backups migrate smoothly to iOS without losing favorites or sources).\n- Full English / Chinese UI & 6 curated collections: follows system language on first launch, with 6 scenario collections (Chinese Community Picks, Sideload Essentials, Anime & Manga, Music & Audio, Retro & Streaming, Self-Hosted & Geek).\n- On-device release-notes translation & activity badges: translate English changelogs locally on supported iOS devices; cards now show Archived / Inactive >1y status badges and minimum iOS requirements.\n- Home-screen shortcuts & 60px liquid-glass dock: long-press app icon shortcuts, native share sheet in expanded cards, and a refined 60px liquid-glass tab bar.\n- Search & stability fixes: cross-platform GitHub .ipa search, sharper short-word matching, non-IPA folding, plus fixes for Favorites freeze, TrollStore detection, .tipa handoff, cold-start share import, and false offline banners.\n\n<details>\n<summary>Artifact & Verification / 产物与校验信息</summary>\n\n- File: polaris-v0.8.0-unsigned.ipa (2,097,589 bytes, iOS 16.0+, unsigned)\n- SHA-256: 8dd1d1591205c747720b842a6514224d23efc2f2d1bcc573bd8aaecaffa703c0\n- Install via SideStore / AltStore / Feather / LCSign / TrollStore / LiveContainer.\n\n</details>",
-          "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.8.0/polaris-v0.8.0-unsigned.ipa",
-          "size": 2097589,
+          "version": "0.8.1",
+          "date": "2027-01-02T03:10:51Z",
+          "localizedDescription": "## 本次变更（Polaris v0.8.1）\n\n### 中文\n- **原生 IPA 下载与进度展示**：iOS 应用内支持原地下载 `.ipa` 安装包并实时显示进度，下载完成后自动拉起系统分享面板，并同步更新收藏页的已下载版本记录。\n- **更新行体验与签名器离线预检**：收藏页待更新列表同步接入原生下载；在启动或离线状态下预检本机签名器可用性，减少无效跳转。\n- **设置页新增「分享 Polaris」入口**：支持一键分享官网与开源仓库地址，并精简为紧凑单行入口，与同组列表高度保持一致。\n- **微交互与触觉反馈打磨**：复制直链后原地显示「已复制」状态反馈；点击当前底栏标签在已滚动时轻触觉平滑回顶并触发刷新；全局搜索切换范围时补充轻触觉反馈。\n- **图标兜底、搜索与更新说明修复**：补齐外部软件源空白图标占位兜底；去除全局搜索空状态重复提示；修复双语复合标题更新说明的端侧翻译识别，按当前界面语言截取正文。\n- **外部源日期与卡片细节修正**：外部软件源卡片不再误报停更警告，AltStore 格式源改为选取最新发布日期；同步精修卡片底栏与首页定位文案。\n\n### English\n- **Native IPA downloads with in-place progress**: Download `.ipa` packages directly inside the iOS app with live progress, open the system share sheet upon completion, and record the downloaded version in Favorites only after completion.\n- **Update row & offline signer precheck**: Brought native IPA downloads to updatable rows in Favorites and added offline signer availability prechecks to avoid dead redirects.\n- **Share Polaris in Settings**: Added a compact single-row entry in Settings to share the official site and open-source repository.\n- **Micro-interactions & haptics**: Copying a direct link now shows inline \"Copied\" feedback; tapping the active tab smoothly scrolls to top with light haptics when scrolled and refreshes; switching Global Search scope adds subtle selection haptics.\n- **Icon fallbacks, search & release notes fixes**: Added fallback placeholders for blank source icons, deduplicated Global Search empty states, and improved bilingual release notes detection to match the current interface language before on-device translation.\n- **External source dates & card polish**: External source cards no longer show false stale warnings, AltStore feeds now pick the latest release date, and card footers and home tagline copy have been refined.\n\n\n---\n\n**产物信息**：`polaris-v0.8.1-unsigned.ipa` · 2.02 MB · iOS 16.0+ · SHA-256 `a56a4af2ac27318c0a88792d1e64c9bad5f42a48ccb2e656ddab28d5cecd3236`\n\n<details>\n<summary>签名与安装说明</summary>\n\n### 1. 支持的签名与安装工具\n- 下载本页 Assets 中的 `polaris-v0.8.1-unsigned.ipa`（切勿下载 Source code），或通过软件源导入。\n- 可使用 **LCSign**、**Feather**、**SideStore**、**AltStore**、**TrollStore**（支持版本）或 **LiveContainer** 直接导入安装；本包为纯未签名产物，已校验不含 `embedded.mobileprovision`。\n\n### 2. Bundle ID 与 URL Scheme\n- 默认主包 Bundle ID：`app.polaris.ios`\n- 默认分享扩展 Bundle ID：`app.polaris.ios.ShareExtension`\n- 显式 App ID 证书或 LCSign 签名时可自由改写主包 Bundle ID（保留扩展时需保持 `<主包ID>.ShareExtension` 同前缀）。\n- 分享扩展采用 `polaris://import-source` URL Scheme 传参（主包同时兼容 `newworld://` 过渡），不强依赖 App Group 能力。\n\n### 3. 移除 Embedded 与扩展说明\n- 若你的证书或免费自签工具不支持签名 App Extension，请在签名工具中移除 `PlugIns/ShareExtension.appex` 后仅签主包。\n- 移除扩展不影响核心浏览、离线缓存、转签与软件源管理等全部功能。\n- 如提示存在旧的 Embedded 配置或扩展签名冲突，勾选「移除扩展 / 仅签主应用」或删除 `embedded.mobileprovision` 后重新签名即可。\n\n### 4. 版本与合规说明\n- 最低系统：iOS 16.0 · 文件大小：2.02 MB（2113996 字节）· 线上免签 PWA：[polarishub.app](https://polarishub.app/)\n- 本项目仅索引公开开源项目与外链，不托管安装包本体，不提供签名服务或证书销售；详见仓库 [README](https://github.com/capbeard/polaris#readme)。\n\n</details>",
+          "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.8.1/polaris-v0.8.1-unsigned.ipa",
+          "size": 2113996,
           "minOSVersion": "16.0"
         }
       ]
@@ -33,14 +33,14 @@
   "news": [
     {
       "appID": "app.polaris.ios",
-      "title": "Polaris 0.8.0 · 01 Jan 2027",
-      "identifier": "Polaris-release-ipa-v0.8.0",
-      "caption": "Polaris 0.8.0 is available.",
-      "date": "2027-01-01T00:12:16Z",
+      "title": "Polaris 0.8.1 · 02 Jan 2027",
+      "identifier": "Polaris-release-ipa-v0.8.1",
+      "caption": "Polaris 0.8.1 is available.",
+      "date": "2027-01-02T03:10:51Z",
       "tintColor": "#F0B030",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Polaris/images/news.webp",
       "notify": true,
-      "url": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.8.0"
+      "url": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.8.1"
     }
   ]
 }

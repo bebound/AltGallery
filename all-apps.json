@@ -248,11 +248,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "6.5.1",
-          "date": "2026-12-30T00:22:07Z",
-          "localizedDescription": "- 修复 macOS 13.3 至 15.3 系统上无法播放视频的问题\n\n----\n\n**Full Changelog**: https://github.com/open-ani/animeko/compare/v6.5.0...v6.5.1\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-aarch64.zip\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-universal.apk\n\n[github-android-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-arm64-v8a.apk\n\n[github-android-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-armeabi-v7a.apk\n\n[github-android-x86_64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-x86_64.apk\n\n[cf-win-x64]: https://d.myani.org/v6.5.1/ani-6.5.1-windows-x86_64.zip\n\n[cf-win-aarch64]: https://d.myani.org/v6.5.1/ani-6.5.1-windows-aarch64.zip\n\n[cf-linux-x64]: https://d.myani.org/v6.5.1/ani-6.5.1-linux-x86_64.appimage\n\n[cf-mac-aarch64]: https://d.myani.org/v6.5.1/ani-6.5.1-macos-aarch64.dmg\n\n[cf-ios]: https://d.myani.org/v6.5.1/ani-6.5.1.ipa\n\n[cf-android]: https://d.myani.org/v6.5.1/ani-6.5.1-universal.apk\n\n[cf-android-arm64-v8a]: https://d.myani.org/v6.5.1/ani-6.5.1-arm64-v8a.apk\n\n[cf-android-armeabi-v7a]: https://d.myani.org/v6.5.1/ani-6.5.1-armeabi-v7a.apk\n\n[cf-android-x86_64]: https://d.myani.org/v6.5.1/ani-6.5.1-x86_64.apk\n\n[ghproxy-win-x64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-windows-x86_64.zip\n\n[ghproxy-win-aarch64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-windows-aarch64.zip\n\n[ghproxy-linux-x64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-linux-x86_64.appimage\n\n[ghproxy-mac-aarch64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-macos-aarch64.dmg\n\n[ghproxy-ios]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1.ios\n\n[ghproxy-android]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-universal.apk\n\n[ghproxy-android-arm64-v8a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-arm64-v8a.apk\n\n[ghproxy-android-armeabi-v7a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-armeabi-v7a.apk\n\n[ghproxy-android-x86_64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-6.5.1-x86_64.apk\n\n[github-android-tv]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-tv-6.5.1-universal.apk\n\n[github-android-tv-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-tv-6.5.1-arm64-v8a.apk\n\n[github-android-tv-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-tv-6.5.1-armeabi-v7a.apk\n\n[github-android-tv-x86_64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-tv-6.5.1-x86_64.apk\n\n[cf-android-tv]: https://d.myani.org/v6.5.1/ani-tv-6.5.1-universal.apk\n\n[cf-android-tv-arm64-v8a]: https://d.myani.org/v6.5.1/ani-tv-6.5.1-arm64-v8a.apk\n\n[cf-android-tv-armeabi-v7a]: https://d.myani.org/v6.5.1/ani-tv-6.5.1-armeabi-v7a.apk\n\n[cf-android-tv-x86_64]: https://d.myani.org/v6.5.1/ani-tv-6.5.1-x86_64.apk\n\n[ghproxy-android-tv]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-tv-6.5.1-universal.apk\n\n[ghproxy-android-tv-arm64-v8a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-tv-6.5.1-arm64-v8a.apk\n\n[ghproxy-android-tv-armeabi-v7a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-tv-6.5.1-armeabi-v7a.apk\n\n[ghproxy-android-tv-x86_64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.1%2Fani-tv-6.5.1-x86_64.apk\n\n[macOS 无法打开解决方案]: https://myani.org/wiki/macos-unable-to-open\n\n[Windows下字体与背景颜色异常解决方案]: https://myani.org/wiki/windows-font-bg-color-issue\n\n[Linux 安装说明]: https://myani.org/wiki/linux-install\n\n[linux-issue]: https://github.com/open-ani/animeko/issues/944\n\n[iOS 自签]: https://myani.org/wiki/ios-install\n\n|                  | 下载                                               | 常见问题                                        |\n|------------------|--------------------------------------------------|---------------------------------------------|\n| 安卓 手机/平板         | [主线][cf-android] / [备线][ghproxy-android]         |                                             |\n| 安卓 电视            | [主线][cf-android-tv] / [备线][ghproxy-android-tv]   |                                             |\n| iOS              | [主线][cf-ios] / [备线][ghproxy-ios]                 | 需要[自签][iOS 自签]                                  |\n| Windows          | [主线][cf-win-x64] / [备线][ghproxy-win-x64]         | 1. 目录不要有中文或者空格 <br/> 2. [显示异常][Windows下字体与背景颜色异常解决方案] |\n| Windows (ARM64)  | [主线][cf-win-aarch64] / [备线][ghproxy-win-aarch64] | 同 Windows                                                             |\n| macOS (M 系列芯片)   | [主线][cf-mac-aarch64] / [备线][ghproxy-mac-aarch64] | ⚠️ [安装后打不开][macOS 无法打开解决方案]                      |\n| Linux AppImage   | [主线][cf-linux-x64] / [备线][ghproxy-linux-x64]     | ⚠️ [安装教程][Linux 安装说明]                        |\n\n[github-android-qr]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-universal.apk.github.qrcode.png\n\n[cf-android-qr]: https://d.myani.org/v6.5.1/ani-6.5.1-universal.apk.cloudflare.qrcode.png\n\n[cf-ios-qr]: https://d.myani.org/v6.5.1/ani-6.5.1.ipa.cloudflare.qrcode.png\n\n| 安卓 手机/平板                     | iOS IPA (需要[自签][iOS 自签])     | \n|------------------------------|--------------------------|\n| ![Cloudflare][cf-android-qr] | ![Cloudflare][cf-ios-qr] |\n\n\n<details>\n<summary> Android 细分架构下载 </summary>\n\n[//]: # (@formatter:off  因为\"版本\"前面不能换行)\n\n如果不知道自己是什么架构，建议下载 `universal` 版本。\n\n[//]: # (@formatter:on)\n\n| 处理器架构              | 适用于             | 下载                                                                                                      |\n|--------------------|-----------------|---------------------------------------------------------------------------------------------------------|\n| universal (推荐)     | 所有设备            | [主线][cf-android] / [备线][ghproxy-android] / [GitHub][github-android]                                     |\n| arm64-v8a (64 位)   | 几乎所有手机和平板       | [主线][cf-android-arm64-v8a] / [备线][ghproxy-android-arm64-v8a] / [GitHub][github-android-arm64-v8a]       |\n| armeabi-v7a (32 位) | 旧手机             | [主线][cf-android-armeabi-v7a] / [备线][ghproxy-android-armeabi-v7a] / [GitHub][github-android-armeabi-v7a] |\n| x86_64             | Chromebook 及模拟器 | [主线][cf-android-x86_64] / [备线][ghproxy-android-x86_64] / [GitHub][github-android-x86_64]                |\n\n电视版:\n\n| 处理器架构              | 适用于             | 下载                                                                                                                  |\n|--------------------|-----------------|---------------------------------------------------------------------------------------------------------------------|\n| universal (推荐)     | 所有电视和电视盒子       | [主线][cf-android-tv] / [备线][ghproxy-android-tv] / [GitHub][github-android-tv]                                        |\n| arm64-v8a (64 位)   | 大多数电视和电视盒子      | [主线][cf-android-tv-arm64-v8a] / [备线][ghproxy-android-tv-arm64-v8a] / [GitHub][github-android-tv-arm64-v8a]          |\n| armeabi-v7a (32 位) | 旧电视盒子           | [主线][cf-android-tv-armeabi-v7a] / [备线][ghproxy-android-tv-armeabi-v7a] / [GitHub][github-android-tv-armeabi-v7a]    |\n| x86_64             | 模拟器             | [主线][cf-android-tv-x86_64] / [备线][ghproxy-android-tv-x86_64] / [GitHub][github-android-tv-x86_64]                   |\n\n</details>",
-          "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.5.1/ani-6.5.1.ipa",
-          "size": 49913460,
+          "version": "6.5.2",
+          "date": "2027-01-02T01:19:24Z",
+          "localizedDescription": "- 修复宽屏下从搜索结果打开番剧时可能闪退的问题 (#3792 by @Claniel)\n- 修复播放时后台查询数据源失败可能导致闪退的问题，动漫花园搜索到末页后不再继续请求下一页 (#3827 by @Mystery406)\n- 修复 iOS 打开选择数据源、弹幕列表、投屏、弹幕设置和「查看全部」等弹窗时可能闪退的问题\n- 修复播放页在后台刷新条目信息后重新查询数据源并重新加载视频的问题，暂停中的视频不会再自行开始播放\n\n----\n\n**Full Changelog**: https://github.com/open-ani/animeko/compare/v6.5.1...v6.5.2\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-windows-aarch64.zip\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-universal.apk\n\n[github-android-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-arm64-v8a.apk\n\n[github-android-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-armeabi-v7a.apk\n\n[github-android-x86_64]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-x86_64.apk\n\n[cf-win-x64]: https://d.myani.org/v6.5.2/ani-6.5.2-windows-x86_64.zip\n\n[cf-win-aarch64]: https://d.myani.org/v6.5.2/ani-6.5.2-windows-aarch64.zip\n\n[cf-linux-x64]: https://d.myani.org/v6.5.2/ani-6.5.2-linux-x86_64.appimage\n\n[cf-mac-aarch64]: https://d.myani.org/v6.5.2/ani-6.5.2-macos-aarch64.dmg\n\n[cf-ios]: https://d.myani.org/v6.5.2/ani-6.5.2.ipa\n\n[cf-android]: https://d.myani.org/v6.5.2/ani-6.5.2-universal.apk\n\n[cf-android-arm64-v8a]: https://d.myani.org/v6.5.2/ani-6.5.2-arm64-v8a.apk\n\n[cf-android-armeabi-v7a]: https://d.myani.org/v6.5.2/ani-6.5.2-armeabi-v7a.apk\n\n[cf-android-x86_64]: https://d.myani.org/v6.5.2/ani-6.5.2-x86_64.apk\n\n[ghproxy-win-x64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-6.5.2-windows-x86_64.zip\n\n[ghproxy-win-aarch64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-6.5.2-windows-aarch64.zip\n\n[ghproxy-linux-x64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-6.5.2-linux-x86_64.appimage\n\n[ghproxy-mac-aarch64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-6.5.2-macos-aarch64.dmg\n\n[ghproxy-ios]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-6.5.2.ios\n\n[ghproxy-android]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-6.5.2-universal.apk\n\n[ghproxy-android-arm64-v8a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-6.5.2-arm64-v8a.apk\n\n[ghproxy-android-armeabi-v7a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-6.5.2-armeabi-v7a.apk\n\n[ghproxy-android-x86_64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-6.5.2-x86_64.apk\n\n[github-android-tv]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-tv-6.5.2-universal.apk\n\n[github-android-tv-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-tv-6.5.2-arm64-v8a.apk\n\n[github-android-tv-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-tv-6.5.2-armeabi-v7a.apk\n\n[github-android-tv-x86_64]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-tv-6.5.2-x86_64.apk\n\n[cf-android-tv]: https://d.myani.org/v6.5.2/ani-tv-6.5.2-universal.apk\n\n[cf-android-tv-arm64-v8a]: https://d.myani.org/v6.5.2/ani-tv-6.5.2-arm64-v8a.apk\n\n[cf-android-tv-armeabi-v7a]: https://d.myani.org/v6.5.2/ani-tv-6.5.2-armeabi-v7a.apk\n\n[cf-android-tv-x86_64]: https://d.myani.org/v6.5.2/ani-tv-6.5.2-x86_64.apk\n\n[ghproxy-android-tv]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-tv-6.5.2-universal.apk\n\n[ghproxy-android-tv-arm64-v8a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-tv-6.5.2-arm64-v8a.apk\n\n[ghproxy-android-tv-armeabi-v7a]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-tv-6.5.2-armeabi-v7a.apk\n\n[ghproxy-android-tv-x86_64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-tv-6.5.2-x86_64.apk\n\n[macOS 无法打开解决方案]: https://myani.org/wiki/macos-unable-to-open\n\n[Windows下字体与背景颜色异常解决方案]: https://myani.org/wiki/windows-font-bg-color-issue\n\n[Linux 安装说明]: https://myani.org/wiki/linux-install\n\n[linux-issue]: https://github.com/open-ani/animeko/issues/944\n\n[iOS 自签]: https://myani.org/wiki/ios-install\n\n|                  | 下载                                               | 常见问题                                        |\n|------------------|--------------------------------------------------|---------------------------------------------|\n| 安卓 手机/平板         | [主线][cf-android] / [备线][ghproxy-android]         |                                             |\n| 安卓 电视            | [主线][cf-android-tv] / [备线][ghproxy-android-tv]   |                                             |\n| iOS              | [主线][cf-ios] / [备线][ghproxy-ios]                 | 需要[自签][iOS 自签]                                  |\n| Windows          | [主线][cf-win-x64] / [备线][ghproxy-win-x64]         | 1. 目录不要有中文或者空格 <br/> 2. [显示异常][Windows下字体与背景颜色异常解决方案] |\n| Windows (ARM64)  | [主线][cf-win-aarch64] / [备线][ghproxy-win-aarch64] | 同 Windows                                                             |\n| macOS (M 系列芯片)   | [主线][cf-mac-aarch64] / [备线][ghproxy-mac-aarch64] | ⚠️ [安装后打不开][macOS 无法打开解决方案]                      |\n| Linux AppImage   | [主线][cf-linux-x64] / [备线][ghproxy-linux-x64]     | ⚠️ [安装教程][Linux 安装说明]                        |\n\n[github-android-qr]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-universal.apk.github.qrcode.png\n\n[cf-android-qr]: https://d.myani.org/v6.5.2/ani-6.5.2-universal.apk.cloudflare.qrcode.png\n\n[cf-ios-qr]: https://d.myani.org/v6.5.2/ani-6.5.2.ipa.cloudflare.qrcode.png\n\n| 安卓 手机/平板                     | iOS IPA (需要[自签][iOS 自签])     | \n|------------------------------|--------------------------|\n| ![Cloudflare][cf-android-qr] | ![Cloudflare][cf-ios-qr] |\n\n\n<details>\n<summary> Android 细分架构下载 </summary>\n\n[//]: # (@formatter:off  因为\"版本\"前面不能换行)\n\n如果不知道自己是什么架构，建议下载 `universal` 版本。\n\n[//]: # (@formatter:on)\n\n| 处理器架构              | 适用于             | 下载                                                                                                      |\n|--------------------|-----------------|---------------------------------------------------------------------------------------------------------|\n| universal (推荐)     | 所有设备            | [主线][cf-android] / [备线][ghproxy-android] / [GitHub][github-android]                                     |\n| arm64-v8a (64 位)   | 几乎所有手机和平板       | [主线][cf-android-arm64-v8a] / [备线][ghproxy-android-arm64-v8a] / [GitHub][github-android-arm64-v8a]       |\n| armeabi-v7a (32 位) | 旧手机             | [主线][cf-android-armeabi-v7a] / [备线][ghproxy-android-armeabi-v7a] / [GitHub][github-android-armeabi-v7a] |\n| x86_64             | Chromebook 及模拟器 | [主线][cf-android-x86_64] / [备线][ghproxy-android-x86_64] / [GitHub][github-android-x86_64]                |\n\n电视版:\n\n| 处理器架构              | 适用于             | 下载                                                                                                                  |\n|--------------------|-----------------|---------------------------------------------------------------------------------------------------------------------|\n| universal (推荐)     | 所有电视和电视盒子       | [主线][cf-android-tv] / [备线][ghproxy-android-tv] / [GitHub][github-android-tv]                                        |\n| arm64-v8a (64 位)   | 大多数电视和电视盒子      | [主线][cf-android-tv-arm64-v8a] / [备线][ghproxy-android-tv-arm64-v8a] / [GitHub][github-android-tv-arm64-v8a]          |\n| armeabi-v7a (32 位) | 旧电视盒子           | [主线][cf-android-tv-armeabi-v7a] / [备线][ghproxy-android-tv-armeabi-v7a] / [GitHub][github-android-tv-armeabi-v7a]    |\n| x86_64             | 模拟器             | [主线][cf-android-tv-x86_64] / [备线][ghproxy-android-tv-x86_64] / [GitHub][github-android-tv-x86_64]                   |\n\n</details>",
+          "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.5.2/ani-6.5.2.ipa",
+          "size": 49912613,
           "minOSVersion": "14.0"
         }
       ]
@@ -503,11 +503,11 @@
       "versions": [
         {
           "version": "1.3.5",
-          "buildVersion": "2",
-          "date": "2027-01-01T06:30:17Z",
-          "localizedDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **重要版本更新！！！各平台支持原生分层输出，高清晰度、HDR、杜比视界性能大幅优化，设置 → 画质与声音 → 视频输出开启，同时加入插帧、超分辨率，建议更新**\r\n\r\n**BiliSail 1.3.5+2 · 跨端续播、弹幕互动与收藏夹 ⛵**\r\n\r\n本次汇总自 1.3.5+0 以来的更新。登录后重新打开视频会优先从云端进度续播。视频、精选和上下滑观看支持弹幕互动，收藏视频时可以直接新建收藏夹，快速设置也加入了更多播放和画质选项。\r\n\r\n**🎬 播放与跨端续播**\r\n\r\n- **优先使用云端进度** 开启「记住播放进度」后，登录用户新打开视频、影视或课程时优先使用云端进度。直接进入番剧详情时，也会优先续播云端记录中仍可播放的剧集。读取进度时可先起播。云端读取失败时沿用本地进度，等实际播放推进后再恢复上报，暂停、退出或切换视频时提交最新位置。[反馈 #305](https://github.com/CKopoer/BiliSail/issues/305)\r\n- **Android 小窗与分屏全屏** 修复系统小窗和分屏内点击全屏时可能漏发方向请求的问题。播放器会铺满当前窗口，能否在多窗口内旋转仍由系统决定。\r\n\r\n**💬 弹幕与直播**\r\n\r\n- **弹幕互动** 在「设置 → 弹幕」或播放器的弹幕设置中开启「弹幕互动」，即可点按、右键或悬停弹幕打开菜单。支持普通播放、全屏、精选和上下滑观看。可复制弹幕全文，登录后可对符合条件的点播弹幕点赞或举报。该功能默认关闭。\r\n- **直播醒目留言** 聊天顶部的 SC 气泡和展开详情会在倒计时结束后收起。开启「长期保留 SC」时，仍可在 SC 页查看本次观看期间最近 100 条留言。SC 页默认跟随最新留言，向上滚动时保留阅读位置，回到底部后继续跟随。\r\n\r\n**🧭 收藏、搜索与快速设置**\r\n\r\n- **新建收藏夹** 视频的「收藏到」弹窗和「我的 → 我的收藏 → 我创建的收藏夹」都能新建收藏夹，可填写简介并选择公开或私密。在弹窗里新建的收藏夹会置顶并勾选，点「保存」即可将当前视频加入其中。\r\n- **收藏夹双列布局** 「收藏到」弹窗在宽度足够时显示两列，窄屏显示单列，调整窗口大小时保留勾选。[反馈 #306](https://github.com/CKopoer/BiliSail/issues/306)\r\n- **搜索分区** 修复综合搜索与视频搜索中选择「时尚」或「美食」时可能筛到错误分区的问题。\r\n- **快速设置** 支持预览推荐筛选和弹幕滚动速度，并可设置带货内容过滤、精选自动播放和连播、移动端全屏方向、视频输出、超分辨率与默认音量。点确认后统一应用。\r\n\r\n**🛠️ 更新与打包**\r\n\r\n- **更新提醒** 自动检查失败后，下次启动会重试。点「稍后再说」后，次日启动时仍可收到提醒。点「跳过此版本」可关闭该完整版本的自动提醒，仍可手动检查更新。\r\n- **Windows MSIX 更新** 修复部分 Windows 10 设备从应用内打开已下载的 MSIX 时提示解析失败的问题。从旧版升级时若仍遇到此提示，可选择「另存为」再手动安装。\r\n- **构建流程** 并行运行平台构建、测试和打包任务，复用固定版本的 Windows 视频 SDK、Flutter 引擎及封装库缓存，减少重复构建与下载。\r\n\r\n完整更新范围：[v1.3.5+0 → v1.3.5+2](https://github.com/CKopoer/BiliSail/compare/v1.3.5%2B0...a9bec032d4b3cbc75426b44435cd8be65ff74e55)\r\n\r\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\r\n\r\n**📦 构建与安装说明**\r\n\r\n- 源码提交：a9bec032d4b3cbc75426b44435cd8be65ff74e55\r\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/53097666911) 中所列的来源构建产物。\r\n- BiliSail-1.3.5+2-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\r\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\r\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\r\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\r\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\r\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.5+2-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\r\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
-          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.5%2B2/BiliSail-1.3.5%2B2-ios-arm64-unsigned.ipa",
-          "size": 49595076,
+          "buildVersion": "4",
+          "date": "2027-01-01T17:20:16Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **重要版本更新！！！各平台支持原生分层输出，高清晰度、HDR、杜比视界性能大幅优化，设置 → 画质与声音 → 视频输出开启，同时加入插帧、超分辨率，建议更新**\n\n**BiliSail 1.3.5+4 · 剪贴板播放链接、字幕偏好与播放页布局 ⛵**\n\n本次汇总自 1.3.5+2 以来的更新。复制哔哩哔哩链接后，切回哔帆即可确认打开。你可以选择何时自动显示 AI 字幕，在快速设置里预览不同宽度的播放页，也可以让精选视频的标题和互动按钮随播放控件一起隐藏。\n\n**🔗 剪贴板与快速设置**\n\n- **识别播放链接** 启动或切回应用时，哔帆会在本地识别剪贴板中的视频、直播、影视和课程链接，也支持 BV 号、AV 号和分享文案中的 b23.tv 短链。确认后才联网解析或打开，并保留链接中有效的分 P 和播放时间。\n- **剪贴板访问** 这项功能默认开启，手机系统可能提示剪贴板访问。可在「设置 → 导航与布局 → 工作区」关闭「自动识别剪贴板播放链接」。电视设备和电视模式下不会自动读取。\n- **播放页布局预览** 在「快速设置 → 播放页布局」中拖动「示例页宽」，可对比上下布局和左右分栏的效果。视频、番剧、课程和直播可分别设置标题与简介的位置，也可统一调整分栏起始宽度、右侧栏宽度和是否自动收起。确认后才保存。\n\n**🎬 字幕与播放界面**\n\n- **自动开启字幕** 在「设置 → 弹幕与字幕」、播放器设置或快速设置中，可选「默认不显示字幕」「优先选择非 AI 字幕」「跳过 AI 字幕」或「静音下允许 AI 字幕」。升级前已开启自动字幕的用户会默认选择「优先选择非 AI 字幕」，只有 AI 字幕时仍会显示。原来关闭的保持关闭。\n- **静音下允许 AI 字幕** 选用此项后，有非 AI 字幕时优先显示。只有 AI 字幕时，会在加载字幕或更改偏好时检查是否静音。播放中单独调节音量不会切换当前字幕。\n- **精选与上下滑** 在「设置 → 播放界面与手势 → 画面控件」中，可将作者、标题和互动按钮设为「默认显示」「默认隐藏」或「跟随播放控件」。用眼睛按钮临时切换后，在当前页面上下滑动或进出全屏都会保留选择。[反馈 #308](https://github.com/CKopoer/BiliSail/issues/308)\n- **窄屏播放控件** 普通播放和全屏都会按可用宽度排列按钮。底栏优先保留播放、时间和全屏等常用操作，放不下的选集、清晰度和倍速等可在顶部「更多播放选项」中找到。\n- **原生分层画面** 修复调整窗口大小时，画面边缘偶尔露出一条背景色细线的问题。\n\n**💬 弹幕与交互**\n\n- **弹幕选择** 开启弹幕互动后，经过播放器顶栏标题、时间和电量等位置的弹幕也能点选。鼠标悬停菜单会在指针附近展开，移向菜单时位置保持固定。\n- **精选弹幕输入** 修复点击弹幕输入框时，当前视频可能跟着向下一条滑动的问题。\n- **弹幕过滤与加载** 加快点播和直播的屏蔽词匹配，减少密集点播弹幕的解析和排序耗时。同一时刻的弹幕仍按原顺序显示。\n\n**🛠️ 字体与应用更新**\n\n- **字体调整** 移除内置 HarmonyOS Sans。原先使用该内置字体的界面、弹幕或字幕会自动改用抖音美好体，升级后会提示一次具体变更。其他字体选择保持不变，包括自行安装的同名字体。\n- **应用内更新** 窄屏下更新弹窗的操作按钮会自动换行。下载速度按实际速率切换显示单位，低速下载时也能看清进度。\n\n完整更新范围：[v1.3.5+2 → v1.3.5+4](https://github.com/CKopoer/BiliSail/compare/v1.3.5%2B2...0e08fc6e473190a2d5f63824188acad2bc46ffc3)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：0e08fc6e473190a2d5f63824188acad2bc46ffc3\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/runs/53170840161) 中所列的来源构建产物。\n- BiliSail-1.3.5+4-release-bundle.zip 汇总本次所选平台的安装包、签名公钥证书、构建信息、mux 源码归档、SHA-256 校验文件与第三方说明，可一次下载。\n- Windows 同时提供 MSIX、MSI 和 EXE 安装包；EXE 内嵌同一 MSI，任选一种安装。MSI 向导可选择安装目录，EXE 通过 Options → Browse 选择，升级默认沿用原目录。三者复用同一签名证书，测试签名需先信任包旁的 .cer。\n- Android 复用仓库配置的固定 release keystore；macOS 仅 ad-hoc 签名，未 notarize。\n- macOS 分别提供 Apple Silicon arm64 与 Intel x64 DMG，按芯片选择；打开后将 BiliSail.app 拖到 Applications 安装。\n- iOS 提供 arm64 未签名 IPA，安装前须使用自己的 Apple 证书及 provisioning profile 签名。\n- Linux x64 提供 AppImage、DEB 和 Flatpak。AppImage 和 DEB 以 Ubuntu 24.04 为基线，可在下载目录运行 sudo apt install ./BiliSail-1.3.5+4-linux-x64.deb 安装 DEB。Flatpak 使用 Freedesktop 25.08 runtime。优先使用原生 Wayland，兼容 X11 桌面。登录需可用的系统 Secret Service。\n- 构建成功不等于各平台播放验收；正式分发前仍需完成签名、资源许可和设备验证。",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.5%2B4/BiliSail-1.3.5%2B4-ios-arm64-unsigned.ipa",
+          "size": 32853733,
           "minOSVersion": "15.0"
         }
       ]
@@ -1112,12 +1112,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.2.17",
-          "buildVersion": "84",
-          "date": "2027-01-01T21:50:23Z",
-          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.17, build 84.\n\n- **File:** `ePhone-2.2.17-adhoc.ipa` (89,309,049 bytes)\n- **SHA-256:** `094cf9bbfb5540765ca26014fb4e3d2769c0d84b8e9574a8e737f9972bb3f05c`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in 2.2.17\n\nVersion 2.2.17 adds an error log to Settings so errors are easy to find and share.\n\n- **Error log.** Settings now has an Error log row. It shows saved errors from setup, downloads, boots, installs, system image imports, cores, backups and library actions, newest first. Each entry shows the time, area, phone or source, and message.\n- **Copy and clear.** Tap Copy to put the whole log on the clipboard, for example to paste it into the Discord server. Clear removes all saved errors. ePhone keeps the last 100 errors on this iPhone.\n- **What to do.** Install 2.2.17. Your installed phones stay as they are.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`e7a9d62`](https://github.com/ePhone-ios/ePhone/commit/e7a9d62f007facfe86c3a25baea26cc4c2184606) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/53204310262)).",
-          "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.17-build.84/ePhone-2.2.17-adhoc.ipa",
-          "size": 89309049,
+          "version": "2.2.18",
+          "buildVersion": "85",
+          "date": "2027-01-02T01:01:26Z",
+          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.18, build 85.\n\n- **File:** `ePhone-2.2.18-adhoc.ipa` (92,584,632 bytes)\n- **SHA-256:** `591611a03494061f4ba34d9a42c2b3a2ab30852d2cc3704e4953998bfdf8731e`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in 2.2.18\n\nePhone 2.2.18 brings Discord Rich Presence. You can show your virtual phone on your Discord profile, with the system you are running and how long it has been on.\n\n- **Show your phone on Discord.** Go to Settings → Discord Rich Presence and turn on Share on Discord. Confirm that you are 13 or older, then link your Discord account. Your profile will say “Playing ePhone”, show the system you are running, and keep a timer from when the phone started.\n- **Hide it any time.** Your Discord status clears when you stop the phone or send ePhone to the background. When you come back, it returns with the same start time. Turn the switch off or unlink your account to clear it.\n- **Link your account.** Linking opens the Discord app when you have it, or Discord in a web page when you do not. Your sign-in stays on this iPhone until you unlink it.\n- **Needs iOS 15.1 or later.** Discord Rich Presence is not available before iOS 15.1. The rest of ePhone still works on older iOS versions. Install 2.2.18 as usual and your phones stay as they are.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`31e85e0`](https://github.com/ePhone-ios/ePhone/commit/31e85e0b849271f0e0b1fd3c294715d3867c1398) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/53225942237)).",
+          "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.18-build.85/ePhone-2.2.18-adhoc.ipa",
+          "size": 92584632,
           "minOSVersion": "15.0"
         }
       ]
@@ -1723,11 +1723,11 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.36.0",
-          "date": "2027-01-01T11:12:28Z",
-          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n* Android TV 使用 libdovi 在本地将杜比视界 Profile 7 转为 8.1 by @eater-altria in https://github.com/eater-altria/Jellume/pull/8\n* 统一各端网络设置入口，将 HTTP 连接提醒与电视代理放在同一页 by @eater-altria in https://github.com/eater-altria/Jellume/pull/9\n* 修复 Emby 远程 STRM 原画播放报错，支持按服务器选择播放方式 by @eater-altria in https://github.com/eater-altria/Jellume/pull/10\n* 修复 Emby STRM 302 播放被 HTTP 策略与系统 TUN Fake IP 拦截的问题 by @lesir831 in https://github.com/eater-altria/Jellume/pull/11\n* 保持 HTTPS 默认限制，允许逐个确认和撤销媒体服务器的 HTTP 授权 by @eater-altria in https://github.com/eater-altria/Jellume/pull/13\n* 合并播放、浏览和备份维护分支，完善 HTTP 授权恢复与电视焦点 by @eater-altria in https://github.com/eater-altria/Jellume/pull/14\n* 修复播放失败和卡顿漏报，区分断流、缓冲与解码回退 by @eater-altria in https://github.com/eater-altria/Jellume/pull/15\n* 优化 Android TV 原画中继和 4K 起播，增加卡顿诊断日志 by @eater-altria in https://github.com/eater-altria/Jellume/pull/16\n* ：feat(player): 杜比视界片源支持调用外部播放器 by @sungamma in https://github.com/eater-altria/Jellume/pull/17\n* 为 Android、Android TV、iOS 和 Apple TV 接入原生杜比视界播放 by @eater-altria in https://github.com/eater-altria/Jellume/pull/18\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n* @GQingL made their first contribution in https://github.com/eater-altria/Jellume/pull/6\n* @lesir831 made their first contribution in https://github.com/eater-altria/Jellume/pull/11\n* @sungamma made their first contribution in https://github.com/eater-altria/Jellume/pull/17\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.36.0+177-g58b4ecbebc52",
-          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.36.0%2B177-g58b4ecbebc52/Jellume-1.36.0-ios-unsigned.ipa",
-          "size": 29197559,
+          "version": "1.38.0",
+          "date": "2027-01-02T04:43:31Z",
+          "localizedDescription": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n* Android TV 使用 libdovi 在本地将杜比视界 Profile 7 转为 8.1 by @eater-altria in https://github.com/eater-altria/Jellume/pull/8\n* 统一各端网络设置入口，将 HTTP 连接提醒与电视代理放在同一页 by @eater-altria in https://github.com/eater-altria/Jellume/pull/9\n* 修复 Emby 远程 STRM 原画播放报错，支持按服务器选择播放方式 by @eater-altria in https://github.com/eater-altria/Jellume/pull/10\n* 修复 Emby STRM 302 播放被 HTTP 策略与系统 TUN Fake IP 拦截的问题 by @lesir831 in https://github.com/eater-altria/Jellume/pull/11\n* 保持 HTTPS 默认限制，允许逐个确认和撤销媒体服务器的 HTTP 授权 by @eater-altria in https://github.com/eater-altria/Jellume/pull/13\n* 合并播放、浏览和备份维护分支，完善 HTTP 授权恢复与电视焦点 by @eater-altria in https://github.com/eater-altria/Jellume/pull/14\n* 修复播放失败和卡顿漏报，区分断流、缓冲与解码回退 by @eater-altria in https://github.com/eater-altria/Jellume/pull/15\n* 优化 Android TV 原画中继和 4K 起播，增加卡顿诊断日志 by @eater-altria in https://github.com/eater-altria/Jellume/pull/16\n* ：feat(player): 杜比视界片源支持调用外部播放器 by @sungamma in https://github.com/eater-altria/Jellume/pull/17\n* 为 Android、Android TV、iOS 和 Apple TV 接入原生杜比视界播放 by @eater-altria in https://github.com/eater-altria/Jellume/pull/18\n* 支持 WebDAV 和 SMB 原画播放、TMDB 本地媒体库与文件浏览 by @eater-altria in https://github.com/eater-altria/Jellume/pull/19\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n* @GQingL made their first contribution in https://github.com/eater-altria/Jellume/pull/6\n* @lesir831 made their first contribution in https://github.com/eater-altria/Jellume/pull/11\n* @sungamma made their first contribution in https://github.com/eater-altria/Jellume/pull/17\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.38.0+179-g1f70840be093",
+          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.38.0%2B179-g1f70840be093/Jellume-1.38.0-ios-unsigned.ipa",
+          "size": 30552907,
           "minOSVersion": "15.0"
         }
       ]
@@ -2832,11 +2832,11 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "0.8.0",
-          "date": "2027-01-01T00:12:16Z",
-          "localizedDescription": "### 中文\n- 聚焦纯 iOS 开源与侧载生态：全面聚焦 iOS 开源应用体验并移除安卓模块；旧版本中若曾保存其他平台偏好或备份，升级后将自动平滑切换至 iOS，不影响已有收藏与软件源。\n- 中英文双语与 6 大场景专题：新增完整英文界面并默认跟随系统语言自动切换；应用页新增中文圈热门、侧载必备、追番漫画、听歌电台、复古主机、极客自建 6 大精选专题。\n- 更新说明端侧翻译与维护状态微标：在支持的 iOS 系统上可一键调用系统本地翻译英文更新日志；卡片新增「已归档」与「超 1 年未更新」客观状态微标，并支持展示最低系统版本要求。\n- 桌面快捷方式与 60px 立体液态玻璃底栏：支持长按主屏幕图标快捷直达常用页面，展开卡片底部支持原生分享；底栏升级为 60px 立体液态玻璃质感。\n- 搜索与稳定性优化：GitHub 直搜支持跨端项目精确命中 .ipa、短词防误命中与无 .ipa 仓库自动折叠；修复收藏页卡死、巨魔商店误判、.tipa 转签、冷启动分享导入与弱网误弹离线提示。\n\n### English\n- Pure iOS open-source & sideload focus: streamlined exclusively for iOS (legacy prefs and backups migrate smoothly to iOS without losing favorites or sources).\n- Full English / Chinese UI & 6 curated collections: follows system language on first launch, with 6 scenario collections (Chinese Community Picks, Sideload Essentials, Anime & Manga, Music & Audio, Retro & Streaming, Self-Hosted & Geek).\n- On-device release-notes translation & activity badges: translate English changelogs locally on supported iOS devices; cards now show Archived / Inactive >1y status badges and minimum iOS requirements.\n- Home-screen shortcuts & 60px liquid-glass dock: long-press app icon shortcuts, native share sheet in expanded cards, and a refined 60px liquid-glass tab bar.\n- Search & stability fixes: cross-platform GitHub .ipa search, sharper short-word matching, non-IPA folding, plus fixes for Favorites freeze, TrollStore detection, .tipa handoff, cold-start share import, and false offline banners.\n\n<details>\n<summary>Artifact & Verification / 产物与校验信息</summary>\n\n- File: polaris-v0.8.0-unsigned.ipa (2,097,589 bytes, iOS 16.0+, unsigned)\n- SHA-256: 8dd1d1591205c747720b842a6514224d23efc2f2d1bcc573bd8aaecaffa703c0\n- Install via SideStore / AltStore / Feather / LCSign / TrollStore / LiveContainer.\n\n</details>",
-          "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.8.0/polaris-v0.8.0-unsigned.ipa",
-          "size": 2097589,
+          "version": "0.8.1",
+          "date": "2027-01-02T03:10:51Z",
+          "localizedDescription": "## 本次变更（Polaris v0.8.1）\n\n### 中文\n- **原生 IPA 下载与进度展示**：iOS 应用内支持原地下载 `.ipa` 安装包并实时显示进度，下载完成后自动拉起系统分享面板，并同步更新收藏页的已下载版本记录。\n- **更新行体验与签名器离线预检**：收藏页待更新列表同步接入原生下载；在启动或离线状态下预检本机签名器可用性，减少无效跳转。\n- **设置页新增「分享 Polaris」入口**：支持一键分享官网与开源仓库地址，并精简为紧凑单行入口，与同组列表高度保持一致。\n- **微交互与触觉反馈打磨**：复制直链后原地显示「已复制」状态反馈；点击当前底栏标签在已滚动时轻触觉平滑回顶并触发刷新；全局搜索切换范围时补充轻触觉反馈。\n- **图标兜底、搜索与更新说明修复**：补齐外部软件源空白图标占位兜底；去除全局搜索空状态重复提示；修复双语复合标题更新说明的端侧翻译识别，按当前界面语言截取正文。\n- **外部源日期与卡片细节修正**：外部软件源卡片不再误报停更警告，AltStore 格式源改为选取最新发布日期；同步精修卡片底栏与首页定位文案。\n\n### English\n- **Native IPA downloads with in-place progress**: Download `.ipa` packages directly inside the iOS app with live progress, open the system share sheet upon completion, and record the downloaded version in Favorites only after completion.\n- **Update row & offline signer precheck**: Brought native IPA downloads to updatable rows in Favorites and added offline signer availability prechecks to avoid dead redirects.\n- **Share Polaris in Settings**: Added a compact single-row entry in Settings to share the official site and open-source repository.\n- **Micro-interactions & haptics**: Copying a direct link now shows inline \"Copied\" feedback; tapping the active tab smoothly scrolls to top with light haptics when scrolled and refreshes; switching Global Search scope adds subtle selection haptics.\n- **Icon fallbacks, search & release notes fixes**: Added fallback placeholders for blank source icons, deduplicated Global Search empty states, and improved bilingual release notes detection to match the current interface language before on-device translation.\n- **External source dates & card polish**: External source cards no longer show false stale warnings, AltStore feeds now pick the latest release date, and card footers and home tagline copy have been refined.\n\n\n---\n\n**产物信息**：`polaris-v0.8.1-unsigned.ipa` · 2.02 MB · iOS 16.0+ · SHA-256 `a56a4af2ac27318c0a88792d1e64c9bad5f42a48ccb2e656ddab28d5cecd3236`\n\n<details>\n<summary>签名与安装说明</summary>\n\n### 1. 支持的签名与安装工具\n- 下载本页 Assets 中的 `polaris-v0.8.1-unsigned.ipa`（切勿下载 Source code），或通过软件源导入。\n- 可使用 **LCSign**、**Feather**、**SideStore**、**AltStore**、**TrollStore**（支持版本）或 **LiveContainer** 直接导入安装；本包为纯未签名产物，已校验不含 `embedded.mobileprovision`。\n\n### 2. Bundle ID 与 URL Scheme\n- 默认主包 Bundle ID：`app.polaris.ios`\n- 默认分享扩展 Bundle ID：`app.polaris.ios.ShareExtension`\n- 显式 App ID 证书或 LCSign 签名时可自由改写主包 Bundle ID（保留扩展时需保持 `<主包ID>.ShareExtension` 同前缀）。\n- 分享扩展采用 `polaris://import-source` URL Scheme 传参（主包同时兼容 `newworld://` 过渡），不强依赖 App Group 能力。\n\n### 3. 移除 Embedded 与扩展说明\n- 若你的证书或免费自签工具不支持签名 App Extension，请在签名工具中移除 `PlugIns/ShareExtension.appex` 后仅签主包。\n- 移除扩展不影响核心浏览、离线缓存、转签与软件源管理等全部功能。\n- 如提示存在旧的 Embedded 配置或扩展签名冲突，勾选「移除扩展 / 仅签主应用」或删除 `embedded.mobileprovision` 后重新签名即可。\n\n### 4. 版本与合规说明\n- 最低系统：iOS 16.0 · 文件大小：2.02 MB（2113996 字节）· 线上免签 PWA：[polarishub.app](https://polarishub.app/)\n- 本项目仅索引公开开源项目与外链，不托管安装包本体，不提供签名服务或证书销售；详见仓库 [README](https://github.com/capbeard/polaris#readme)。\n\n</details>",
+          "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.8.1/polaris-v0.8.1-unsigned.ipa",
+          "size": 2113996,
           "minOSVersion": "16.0"
         }
       ]
@@ -3173,9 +3173,9 @@
         {
           "version": "1.0.6",
           "date": "2026-10-08T13:11:34Z",
-          "localizedDescription": "iPad and Mac: the Library, Downloads, Upcoming, profiles, Settings and the pages of modules, manga, Simkl and Jellyfin now look like Home, with one title's artwork filling the page. Settings > General > Full-Screen Design brings the old pages back.\n\niCloud sync: in the TestFlight version, Settings > Backup & Restore can keep your progress, My Library, settings and modules the same on your devices. It is off by default. Make a backup before you turn it on. It needs an Apple signature that sideloaded copies don't have, so it isn't available there.\n\nMy Library: it opens on a list of everything, its lists and collections sit in a row under the title, and holding a title moves or removes it. Libraries and backups saved by old versions load again, and restoring a backup no longer adds titles twice.\n\nSearch: movies and shows can be searched with Simkl without signing in. AniList and MyAnimeList stand in for each other when one can't be reached.\n\nUpcoming: the last days, your list status and a country filter.\n\nFixes: streams show in Control Center again, subtitles show in Picture in Picture, your subtitle language is kept over several episodes, closing Video Details no longer closes the player, and module files can be added on sideloaded copies.\n\n\n**Downloads:** Shirox.ipa (iPhone, iPad), Shirox-macOS.dmg (Mac), Shirox-Catalyst.dmg (Mac, Catalyst build).",
+          "localizedDescription": "Novels: the reader shows the pictures in a chapter, in their place in the text, while scrolling and while turning pages. Some modules leave pictures out, and their chapters still have none.\n\nPlayer: in the new player, pressing the middle of the picture pauses and plays, even with the controls hidden. If you prefer the buttons there as in the old player, turn on Play Buttons in the Middle in Settings > Player.\n\n\n**Downloads:** Shirox.ipa (iPhone, iPad), Shirox-macOS.dmg (Mac), Shirox-Catalyst.dmg (Mac, Catalyst build).",
           "downloadURL": "https://github.com/xibrox/Shirox/releases/download/latest/Shirox.ipa",
-          "size": 28634192,
+          "size": 28838458,
           "minOSVersion": "15.0"
         }
       ]
@@ -3914,6 +3914,50 @@
   ],
   "news": [
     {
+      "appID": "app.altriayu.jellume",
+      "title": "Jellume 1.38.0 · 02 Jan 2027",
+      "identifier": "Jellume-release-direct-v1.38.0+179-g1f70840be093",
+      "caption": "Jellume 1.38.0 is available.",
+      "date": "2027-01-02T04:43:31Z",
+      "tintColor": "#D0E0F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.38.0+179-g1f70840be093"
+    },
+    {
+      "appID": "app.polaris.ios",
+      "title": "Polaris 0.8.1 · 02 Jan 2027",
+      "identifier": "Polaris-release-ipa-v0.8.1",
+      "caption": "Polaris 0.8.1 is available.",
+      "date": "2027-01-02T03:10:51Z",
+      "tintColor": "#F0B030",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Polaris/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.8.1"
+    },
+    {
+      "appID": "org.animeko.animeko",
+      "title": "Animeko 6.5.2 · 02 Jan 2027",
+      "identifier": "Animeko-release-v6.5.2",
+      "caption": "Animeko 6.5.2 is available.",
+      "date": "2027-01-02T01:19:24Z",
+      "tintColor": "#0050A0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Animeko/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/open-ani/animeko/releases/tag/v6.5.2"
+    },
+    {
+      "appID": "com.ephone.app",
+      "title": "ePhone 2.2.18 · 02 Jan 2027",
+      "identifier": "ePhone-release-v2.2.18-build.85",
+      "caption": "ePhone 2.2.18 is available.",
+      "date": "2027-01-02T01:01:26Z",
+      "tintColor": "#70C060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.18-build.85"
+    },
+    {
       "appID": "opensource.pikapika",
       "title": "Pikapika 1.8.33 · 01 Jan 2027",
       "identifier": "Pikapika-release-v1.8.33",
@@ -3925,17 +3969,6 @@
       "url": "https://github.com/ComicSparks/pikapika/releases/tag/v1.8.33"
     },
     {
-      "appID": "com.ephone.app",
-      "title": "ePhone 2.2.17 · 01 Jan 2027",
-      "identifier": "ePhone-release-v2.2.17-build.84",
-      "caption": "ePhone 2.2.17 is available.",
-      "date": "2027-01-01T21:50:23Z",
-      "tintColor": "#70C060",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.17-build.84"
-    },
-    {
       "appID": "dev.margbug.mydouyin.ios",
       "title": "MyDouyin 0.4.27 · 01 Jan 2027",
       "identifier": "MyDouyin-release-mobile-v0.4.27",
@@ -3945,6 +3978,17 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MyDouyin/images/news.webp",
       "notify": true,
       "url": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.27"
+    },
+    {
+      "appID": "dev.bilisail.bilisail",
+      "title": "BiliSail 1.3.5 · 01 Jan 2027",
+      "identifier": "BiliSail-release-v1.3.5+4",
+      "caption": "BiliSail 1.3.5 is available.",
+      "date": "2027-01-01T17:20:16Z",
+      "tintColor": "#F06080",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.5+4"
     },
     {
       "appID": "com.zeroxjf.ios-cyanide1",
@@ -3980,17 +4024,6 @@
       "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.2.4"
     },
     {
-      "appID": "app.altriayu.jellume",
-      "title": "Jellume 1.36.0 · 01 Jan 2027",
-      "identifier": "Jellume-release-direct-v1.36.0+177-g58b4ecbebc52",
-      "caption": "Jellume 1.36.0 is available.",
-      "date": "2027-01-01T11:12:28Z",
-      "tintColor": "#D0E0F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Jellume/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.36.0+177-g58b4ecbebc52"
-    },
-    {
       "appID": "com.armsx2.ios",
       "title": "ARMSX2 2.7.0 · 01 Jan 2027",
       "identifier": "ARMSX2-release-iOSv2.7.0",
@@ -4011,17 +4044,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/APP/images/news.webp",
       "notify": true,
       "url": "https://github.com/pxx917144686/APP/releases/tag/3.4.0"
-    },
-    {
-      "appID": "dev.bilisail.bilisail",
-      "title": "BiliSail 1.3.5 · 01 Jan 2027",
-      "identifier": "BiliSail-release-v1.3.5+2",
-      "caption": "BiliSail 1.3.5 is available.",
-      "date": "2027-01-01T06:30:17Z",
-      "tintColor": "#F06080",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BiliSail/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.5+2"
     },
     {
       "appID": "com.christianselig.Apollo",
@@ -4121,17 +4143,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Mornye/images/news.webp",
       "notify": true,
       "url": "https://github.com/mornyeapp/Mornye/releases/tag/v5.6.7"
-    },
-    {
-      "appID": "app.polaris.ios",
-      "title": "Polaris 0.8.0 · 01 Jan 2027",
-      "identifier": "Polaris-release-ipa-v0.8.0",
-      "caption": "Polaris 0.8.0 is available.",
-      "date": "2027-01-01T00:12:16Z",
-      "tintColor": "#F0B030",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Polaris/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.8.0"
     },
     {
       "appID": "com.maskarauder.micdrop",
@@ -4352,17 +4363,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MiniWatts/images/news.webp",
       "notify": true,
       "url": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.9.0"
-    },
-    {
-      "appID": "org.animeko.animeko",
-      "title": "Animeko 6.5.1 · 30 Dec 2026",
-      "identifier": "Animeko-release-v6.5.1",
-      "caption": "Animeko 6.5.1 is available.",
-      "date": "2026-12-30T00:22:07Z",
-      "tintColor": "#0050A0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Animeko/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/open-ani/animeko/releases/tag/v6.5.1"
     },
     {
       "appID": "io.github.emupc.EmuPC",

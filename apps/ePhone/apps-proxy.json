@@ -25,12 +25,12 @@
       "category": "utilities",
       "versions": [
         {
-          "version": "2.2.17",
-          "buildVersion": "84",
-          "date": "2027-01-01T21:50:23Z",
-          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.17, build 84.\n\n- **File:** `ePhone-2.2.17-adhoc.ipa` (89,309,049 bytes)\n- **SHA-256:** `094cf9bbfb5540765ca26014fb4e3d2769c0d84b8e9574a8e737f9972bb3f05c`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in 2.2.17\n\nVersion 2.2.17 adds an error log to Settings so errors are easy to find and share.\n\n- **Error log.** Settings now has an Error log row. It shows saved errors from setup, downloads, boots, installs, system image imports, cores, backups and library actions, newest first. Each entry shows the time, area, phone or source, and message.\n- **Copy and clear.** Tap Copy to put the whole log on the clipboard, for example to paste it into the Discord server. Clear removes all saved errors. ePhone keeps the last 100 errors on this iPhone.\n- **What to do.** Install 2.2.17. Your installed phones stay as they are.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`e7a9d62`](https://github.com/ePhone-ios/ePhone/commit/e7a9d62f007facfe86c3a25baea26cc4c2184606) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/53204310262)).",
-          "downloadURL": "https://gh-proxy.com/https://github.com/ePhone-ios/ePhone/releases/download/v2.2.17-build.84/ePhone-2.2.17-adhoc.ipa",
-          "size": 89309049,
+          "version": "2.2.18",
+          "buildVersion": "85",
+          "date": "2027-01-02T01:01:26Z",
+          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.18, build 85.\n\n- **File:** `ePhone-2.2.18-adhoc.ipa` (92,584,632 bytes)\n- **SHA-256:** `591611a03494061f4ba34d9a42c2b3a2ab30852d2cc3704e4953998bfdf8731e`\n- **Needs:** iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\n\n## What is new in 2.2.18\n\nePhone 2.2.18 brings Discord Rich Presence. You can show your virtual phone on your Discord profile, with the system you are running and how long it has been on.\n\n- **Show your phone on Discord.** Go to Settings → Discord Rich Presence and turn on Share on Discord. Confirm that you are 13 or older, then link your Discord account. Your profile will say “Playing ePhone”, show the system you are running, and keep a timer from when the phone started.\n- **Hide it any time.** Your Discord status clears when you stop the phone or send ePhone to the background. When you come back, it returns with the same start time. Turn the switch off or unlink your account to clear it.\n- **Link your account.** Linking opens the Discord app when you have it, or Discord in a web page when you do not. Your sign-in stays on this iPhone until you unlink it.\n- **Needs iOS 15.1 or later.** Discord Rich Presence is not available before iOS 15.1. The rest of ePhone still works on older iOS versions. Install 2.2.18 as usual and your phones stay as they are.\n\nDownload page, checksum and help: https://ephone-ios.github.io/ePhone/download/\nAll builds: https://github.com/ePhone-ios/ePhone/releases\nDiscord server: https://discord.gg/W5KYmvntRf\n\nBuilt automatically by GitHub Actions from commit [`31e85e0`](https://github.com/ePhone-ios/ePhone/commit/31e85e0b849271f0e0b1fd3c294715d3867c1398) ([run](https://github.com/ePhone-ios/ePhone/actions/runs/53225942237)).",
+          "downloadURL": "https://gh-proxy.com/https://github.com/ePhone-ios/ePhone/releases/download/v2.2.18-build.85/ePhone-2.2.18-adhoc.ipa",
+          "size": 92584632,
           "minOSVersion": "15.0"
         }
       ]
@@ -39,14 +39,14 @@
   "news": [
     {
       "appID": "com.ephone.app",
-      "title": "ePhone 2.2.17 · 01 Jan 2027",
-      "identifier": "ePhone-release-v2.2.17-build.84",
-      "caption": "ePhone 2.2.17 is available.",
-      "date": "2027-01-01T21:50:23Z",
+      "title": "ePhone 2.2.18 · 02 Jan 2027",
+      "identifier": "ePhone-release-v2.2.18-build.85",
+      "caption": "ePhone 2.2.18 is available.",
+      "date": "2027-01-02T01:01:26Z",
       "tintColor": "#70C060",
       "imageURL": "https://gh-proxy.com/https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ePhone/images/news.webp",
       "notify": true,
-      "url": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.17-build.84"
+      "url": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.18-build.85"
     }
   ]
 }
